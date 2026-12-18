@@ -19,6 +19,7 @@ export type SignalId =
   | "changed-bank-details"
   | "call-a-mobile"
   | "asks-for-images"
+  | "adult-approach" // an adult-style approach to a young person: meet up, secrecy, pictures, gifts
   | "image-threat"
   | "game-freebie"
   // The trained scoring model (model/score.ts): the whole message reads like scams it learned from
@@ -84,6 +85,8 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   // Pictures asked of a young person, and moves to a private place.
   { id: "asks-for-images", level: "warning", pattern: new RegExp(String.raw`\b(?:send|swap|share|show)\b${near(8)}\b(?:pics?|photos?|pictures?|selfies?|vids?|videos?)\b${near(14)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bswap (?:pics|photos|nudes)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b`, "gi") },
   { id: "moves-to-private-chat", level: "warning", pattern: new RegExp(String.raw`\bnot on here\b${near(30)}\b(?:add|dm|message|text) me\b|\bmeet me\b${near(30)}\b(?:after school|at the park|alone|tonight)\b`, "gi") },
+  // An approach that looks like grooming. It is a warning for anyone, with its own calm wording and route to a trusted adult.
+  { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\bdon'?t (?:bring|tell|show)\b${near(25)}\b(?:ur|your|my) (?:mum|mom|mam|dad|parents?)\b|\b(?:keep|stay) this (?:our |a )?(?:little )?(?:secret|between us)\b|\bour (?:little )?secret\b|\bdon'?t show anyone\b|\bsend me (?:a |some )?(?:pic|pics|photo|photos|picture|selfie)s?\b${near(12)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b|\bwhat school do (?:u|you) go to\b|\bmeet me\b${near(30)}\b(?:after school|at the park)\b|\bi'?m (?:1[0-7]) (?:as well|too)\b|\bi'?ll give (?:u|you) (?:a )?(?:vape|£\d+|money|cash)\b`, "gi") },
   // Voucher numbers: "buy me some vouchers … just need the numbers on the back".
   { id: "gift-card-or-crypto", level: "warning", pattern: new RegExp(String.raw`\b(?:vouchers?|gift ?cards?|itunes|google play|steam|amazon cards?)\b[^\n]{0,90}\b(?:numbers?|codes?|pins?)\b${near(30)}\b(?:back|photo|picture|pic|send|text|read)\b|\b(?:numbers?|codes?)\b${near(15)}\bon the back\b${near(40)}\b(?:vouchers?|gift ?cards?)\b`, "gi") },
   // An adult asking a young person to keep a meeting from their family.

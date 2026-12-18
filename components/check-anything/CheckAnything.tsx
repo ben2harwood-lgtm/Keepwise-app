@@ -99,6 +99,7 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
   "asks-for-images": "Asks for private pictures or videos. Never send them, and tell an adult you trust. You won't be in trouble.",
+  "adult-approach": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
   "image-threat": "Threatens to share pictures or videos. Don't pay or reply. Tell an adult you trust and report it: you won't be in trouble.",
   "reads-like-scam": "The way this message is written is very like scam messages we've learned from, even though no single phrase gave it away. Check it with the person or organisation, using a number or app you already know.",
   "game-freebie": "Offers free game money, skins or Nitro. These offers are a common way to steal accounts.",
@@ -435,6 +436,7 @@ function messageScope({ textIssue, links, coverage, signals }: CheckOutcome) {
 
 function messageAction({ textIssue, signals, links }: CheckOutcome) {
   const has = (id: SignalId) => signals.some((signal) => signal.id === id);
+  if (has("adult-approach")) return "Do not reply or meet them. Show this to an adult you trust.";
   if (has("image-threat") || has("asks-for-images")) return "Do not reply. Tell someone you trust.";
   if (has("family-new-number")) return "Call them on the number you've always had.";
   if (has("payment-alert") || has("safe-account")) return "Ring your bank on the number on your card.";
@@ -493,6 +495,7 @@ export function MessageResult({ outcome, text, headingRef }: {
       )}
 
       <NextSteps actions={outcome.actions} family={outcome.signals.some((s) => s.id === "family-new-number")} />
+      {outcome.signals.some((s) => s.id === "adult-approach") && <TrustedAdult />}
       <AskSomeone verdict={outcome.verdict} />
       <ReportIt />
       <p className={styles.limits}>
@@ -580,6 +583,22 @@ function AskSomeone({ verdict }: { verdict: Verdict }) {
         </>
       )}
     </div>
+  );
+}
+
+function TrustedAdult() {
+  return (
+    <>
+      <h3 className={styles.h3}>If this is about you, or a young person you know</h3>
+      <ul className={styles.report}>
+        <li>You are not in trouble, and it is not your fault. Don&apos;t reply, and don&apos;t meet them.</li>
+        <li>Tell a parent, carer, teacher or another adult you trust, today. Show them this message.</li>
+        <li>Keep the messages and screenshots. Don&apos;t delete them.</li>
+        <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
+        <li>Report it to the police&apos;s child protection team at <a href="https://www.ceop.police.uk/safety-centre/">CEOP</a>.</li>
+        <li>If someone is in danger right now, call <strong>999</strong>.</li>
+      </ul>
+    </>
   );
 }
 

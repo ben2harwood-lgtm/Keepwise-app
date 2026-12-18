@@ -8158,6 +8158,36 @@
       "owner": "Team 5 Check anything",
       "status": "pending-ben", "approvedBy": null, "approvedOn": null,
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-046",
+      "wording": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
+      "scope": "Signal line for the grooming-style warning.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
+    },
+    {
+      "id": "CLM-047",
+      "wording": "Do not reply or meet them. Show this to an adult you trust.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
+      "scope": "Do-this-now line for the grooming-style warning.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
+    },
+    {
+      "id": "CLM-048",
+      "wording": "Childline is free and private, any time",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker red-team round (18 Dec): grooming-style messages need a route to a trusted adult. Childline (0800 1111) and the CEOP Safety Centre are UK child-protection services; recheck monthly. See tests/check-anything/check.test.ts.",
+      "scope": "Route to Childline (0800 1111) and CEOP in the trusted-adult block.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
     }
   ]
 }

@@ -116,3 +116,25 @@ describe("Checker verdict summaries", () => {
     expect(summary(message("Send private photos at https://example.com"))[2]).toBe("Do not reply. Tell someone you trust.");
   });
 });
+
+describe("Adult route for grooming-style messages", () => {
+  it.each([
+    "u free tonight? meet me at the park, dont bring ur mum. i'll give u a vape",
+    "you seem really mature for your age. dont tell ur mum or dad about me. send me a pic",
+    "Let's keep this our little secret. Meet me after school and bring your phone, I'll give you £50",
+    "I need to verify you are over 18. Send a selfie holding your ID.",
+    "you're so pretty, dont show anyone our chat. what school do u go to? what's ur address?",
+    "send me a pic of u in ur school uniform",
+  ])("shows the trusted-adult route: %s", (text) => {
+    const html = message(text);
+    expect(html).toContain('data-verdict="check-first"');
+    expect(html).toMatch(/Show this to an adult you trust/);
+    expect(html).toMatch(/0800 1111/);
+    expect(html).toMatch(/ceop\.police\.uk/);
+    expect(html).toMatch(/not in trouble/);
+  });
+  it("does not show it for an ordinary scam or a family chat", () => {
+    expect(message("Your parcel is held. Pay £1.99 at evri-fee.top")).not.toMatch(/0800 1111/);
+    expect(message("Mum, are you bringing Dad to the park after school?")).not.toMatch(/0800 1111/);
+  });
+});
