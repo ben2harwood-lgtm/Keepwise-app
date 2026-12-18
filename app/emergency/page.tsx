@@ -71,7 +71,7 @@ export default function EmergencyPage() {
         </div>
       </header>
 
-      <div className={`emergency-band ${styles.urgent}`}>
+      <div className={`emergency-band ${styles.urgent}`} role="region" aria-label="In immediate danger">
         <div className="container">
           If a child is in immediate danger, call <Tel n="999" /> now.
         </div>
