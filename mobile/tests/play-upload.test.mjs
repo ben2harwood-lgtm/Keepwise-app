@@ -34,3 +34,25 @@ test("only the internal track, one version, draft or completed", () => {
   assert.throws(() => trackBody({ versionCode: 0, name: "x", status: "draft" }), /version code/);
   assert.throws(() => trackBody({ versionCode: 1, name: "x", status: "inProgress" }), /draft or completed/);
 });
+
+test("only the exact token endpoint is accepted, including when token_uri is omitted", () => {
+  assert.equal(serviceAccountJwt({ ...account, token_uri: undefined }).tokenUri, account.token_uri);
+  for (const token_uri of ["/other", "/token?q=x", ":8443/token", "/token#fragment"].map(s => "https://oauth2.googleapis.com" + s)
+    .concat(["", "https://user@oauth2.googleapis.com/token"])) {
+    assert.throws(() => serviceAccountJwt({ ...account, token_uri }), /unexpected token_uri/);
+  }
+});
+
+test("the token exchange and every Play request reject redirects", async (t) => {
+  const { upload } = await import("../scripts/play-upload.mjs");
+  t.mock.method(console, "log", () => {}); // The upload is simulated.
+  const calls = [];
+  const replies = [{ access_token: "fixture" }, { id: "edit" }, { versionCode: 7 }, {}, {}];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push([url, options.redirect]);
+    return Response.json(replies.shift());
+  });
+  await upload(new URL(import.meta.url), "test", account);
+  assert.equal(calls[0][0], account.token_uri);
+  assert.deepEqual(calls.map(([, redirect]) => redirect), Array(5).fill("error"));
+});

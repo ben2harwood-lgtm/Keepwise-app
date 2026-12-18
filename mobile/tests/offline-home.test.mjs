@@ -93,6 +93,7 @@ test("web links disappear offline or when connectivity is unknown and recover on
     assert.equal(elements["offline-note"].hidden, state === true);
     for (const link of links) assert.equal(link.href, state ? "https://keepwise.uk" + link.path : undefined);
     assert.equal(elements["check-form"].hidden, true);
+    assert.equal(elements["check-card"].hidden, true);
   }
   context.navigator.onLine = true;
   listeners.pageshow();
@@ -109,4 +110,30 @@ test("submission blocker 1 requires the privacy notice to be out of draft", () =
   const first = checklist.split("## Blockers before anyone presses Submit")[1].split("\n2.")[0];
   assert.match(first, /^1\. The privacy notice must be out of draft \(record complete, ICO number, support address\) before submit\./m);
   assert.match(first, /hello@keepwise\.uk/);
+});
+
+test("the account build flag controls sign-in, household, reminder and both deletion links", () => {
+  assert.match(home, /data-account hidden data-site="\/sign-in"/);
+  assert.match(home, /data-account hidden data-site="\/library\/household"/);
+  assert.match(home, /data-account hidden><a href="account-deletion.html"/);
+  assert.match(read("account-deletion.html"), /data-account hidden data-site="\/account\/delete"/);
+  assert.match(read("app.css"), /\[data-account\]\[hidden\] \{ display: none/);
+  for (const enabled of [false, true, undefined]) {
+    const item = {};
+    const context = vm.createContext({
+      KW_ACCOUNTS: enabled, addEventListener() {}, navigator: { onLine: true },
+      document: { getElementById: id => id === "offline-note" || id === "remind-status" ? {} : null,
+        querySelectorAll: selector => selector === "[data-account]" ? [item] : [] },
+    });
+    context.window = context;
+    vm.runInContext(read("logic.js"), context);
+    vm.runInContext(read("app.js"), context);
+    assert.equal(item.hidden, enabled !== true);
+  }
+});
+
+test("offline contacts and reminders lead the home, with no visible checker prompt in OFF", () => {
+  const visible = home.replace(/<section [^>]* hidden>[\s\S]*?<\/section>/g, "");
+  assert.doesNotMatch(visible, /check-title|check-form|check-intro|checker-off-note|Not sure about a message/);
+  assert.match(visible, /<h1 [^>]*>Something happening now\?<\/h1>[\s\S]*href="emergency.html"[\s\S]*Family check-in reminder[\s\S]*<nav/);
 });

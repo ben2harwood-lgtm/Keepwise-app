@@ -50,8 +50,10 @@ it("links every item from the gated index and keeps the pages free of forms and 
     const page = render(slug);
     expect(page.querySelectorAll("h1")).toHaveLength(1);
     expect(page.querySelector("form, input, script, iframe, img, video, audio")).toBeNull();
-    expect(page.querySelector("footer")?.text).toContain("tell us to stop and we will");
-    expect(page.text).not.toMatch(/\b(safe|protected|guarantee|detects|beats|stops|family|sign up|subscribe)\b/i);
+    expect(page.querySelector("footer")).toBeNull();
+    // The first-phone sheet must name three real settings screens: Apple's Family group, Choose Family, and Google's Family Link.
+    const withoutSettingNames = page.text.replace(/Apple Family group|Choose Family|Family Link/g, "");
+    expect(withoutSettingNames).not.toMatch(/\b(safe|protected|guarantee|detects|beats|stops|family|sign up|subscribe)\b/i);
   }
 });
 

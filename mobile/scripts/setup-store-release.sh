@@ -19,14 +19,51 @@ DRY="${DRY_RUN:-0}"
 gh_do() { if [ "$DRY" = 1 ]; then echo "[dry run] gh $*" >&2; cat >/dev/null || true; else gh "$@"; fi; }
 need() { command -v "$1" >/dev/null || { echo "Missing tool: $1" >&2; exit 1; }; }
 
+# Collect all pages before deleting anything, since deletion changes page boundaries.
+read_policies() {
+  gh api --paginate "$1" | jq -es '
+    [.[].branch_policies[]] as $rules
+    | if length > 0 and all(.[]; (.branch_policies | type) == "array" and .total_count == ($rules | length))
+      then $rules else error("Incomplete deployment policy list") end'
+}
+
+ultimate_only() {
+  jq -e 'map({type, name}) == [{type: "branch", name: "ultimate"}]' >/dev/null
+}
+
 ensure_environment() {
-  [ "$DRY" = 1 ] && { echo "[dry run] create environment $ENVIRONMENT with you as required reviewer" >&2; return; }
-  local me; me="$(gh api user --jq .id)"
-  gh api -X PUT "repos/$REPO/environments/$ENVIRONMENT" \
-    -F "reviewers[][type]=User" -F "reviewers[][id]=$me" \
+  [ "$DRY" = 1 ] && { echo "[dry run] would configure and verify $ENVIRONMENT" >&2; return; }
+  need jq
+  local api="repos/$REPO/environments/$ENVIRONMENT" policies ids id
+  local endpoint="$api/deployment-branch-policies"
+  if [[ ! "${BEN_GITHUB_ID:-}" =~ ^[1-9][0-9]*$ ]] || [[ "$(gh api user --jq .id)" != "$BEN_GITHUB_ID" ]]; then
+    echo "Set BEN_GITHUB_ID to Ben's independently confirmed numeric GitHub ID and sign in as Ben." >&2
+    exit 1
+  fi
+  gh api -X PUT "$api" \
+    -F "reviewers[][type]=User" -F "reviewers[][id]=$BEN_GITHUB_ID" \
     -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true" >/dev/null
-  gh api -X POST "repos/$REPO/environments/$ENVIRONMENT/deployment-branch-policies" -f name=ultimate >/dev/null 2>&1 || true
-  echo "Environment $ENVIRONMENT ready: only the ultimate branch, and you approve each run."
+
+  policies=$(read_policies "$endpoint")
+  if ! ultimate_only <<< "$policies"; then
+    ids=$(jq -r '.[].id | if type == "number" and (tostring | test("^[1-9][0-9]*$"))
+      then . else error("Invalid deployment policy ID") end' <<< "$policies")
+    for id in $ids; do
+      gh api -X DELETE "$endpoint/$id" >/dev/null
+    done
+    gh api -X POST "$endpoint" -f name=ultimate -f type=branch >/dev/null
+    policies=$(read_policies "$endpoint")
+    ultimate_only <<< "$policies" || { echo "Expected only the ultimate branch." >&2; exit 1; }
+  fi
+  gh api "$api" | jq -e --argjson ben "$BEN_GITHUB_ID" '
+    .deployment_branch_policy.custom_branch_policies == true
+    and .deployment_branch_policy.protected_branches == false
+    and ([.protection_rules[] | select(.type == "required_reviewers") | .reviewers[]
+          | {type, id: .reviewer.id}] == [{type: "User", id: $ben}])' >/dev/null || {
+    echo "Could not verify Ben as sole reviewer and custom branch restrictions." >&2
+    exit 1
+  }
+  echo "Verified $ENVIRONMENT: only the ultimate branch, with Ben as required reviewer."
 }
 
 set_secret() { # name, value-on-stdin
@@ -41,11 +78,11 @@ case "$cmd" in
     umask 077; mkdir -p "$KEYS"
     jks="$KEYS/keepwise-upload.jks"
     [ -e "$jks" ] && { echo "$jks already exists: keep it, don't make a second key." >&2; exit 1; }
-    pass="$(openssl rand -base64 36 | tr -dc 'A-Za-z0-9' | head -c 32)"
-    keytool -genkeypair -keystore "$jks" -alias keepwise-upload -keyalg RSA -keysize 4096 -validity 9125 \
-      -storepass "$pass" -keypass "$pass" -dname "CN=KeepWise, O=FRM SYSTEMS LTD, C=GB" >/dev/null 2>&1
-    printf '%s' "$pass" > "$KEYS/keepwise-upload.password"
     ensure_environment
+    pass="$(openssl rand -base64 36 | tr -dc 'A-Za-z0-9' | head -c 32)"
+    KW_UPLOAD_PASS="$pass" keytool -genkeypair -keystore "$jks" -alias keepwise-upload -keyalg RSA -keysize 4096 -validity 9125 \
+      -storepass:env KW_UPLOAD_PASS -keypass:env KW_UPLOAD_PASS -dname "CN=KeepWise, O=FRM SYSTEMS LTD, C=GB" >/dev/null 2>&1
+    printf '%s' "$pass" > "$KEYS/keepwise-upload.password"
     base64 < "$jks" | tr -d '\n' | set_secret ANDROID_KEYSTORE_B64
     printf '%s' "$pass" | set_secret ANDROID_KEYSTORE_PASSWORD
     printf '%s' "keepwise-upload" | set_secret ANDROID_KEY_ALIAS

@@ -23,7 +23,7 @@ The [decision table](decision-table.md) still numbers the original cases from 2A
 
 **A · Adult, read this example**
 
-> A chatbot says the first puppet in our show was a duck. I open our old programme. It lists a moth first, so I put the moth on our poster and name the programme.
+> A chatbot says our old programme lists a duck first. I open it and see a moth at the top of the list. I write on our poster, “Our programme lists the moth first.”
 
 **Finish the check** · Read the prompt, then let the child point or say which option they choose.
 

@@ -1,0 +1,11 @@
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>uk.keepwise.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>keepwise</string>
+			</array>
+		</dict>
+	</array>

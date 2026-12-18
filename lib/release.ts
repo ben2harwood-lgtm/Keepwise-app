@@ -1,3 +1,5 @@
+import { isFreeSiteOnly, deletionRollback } from "./account-release.mjs";
+export { accountPathAllowed, isFreeSiteOnly, deletionRollback } from "./account-release.mjs";
 import { CODE_WORD_JOIN, CODE_WORD_SHARE, isStudyBuild, shouldServe } from "./launch";
 import { isPreviewSite } from "./preview";
 
@@ -5,7 +7,7 @@ import { isPreviewSite } from "./preview";
  * R0 release card (master plan rev 3.2, sections 3 and 3.1): the free site goes online before sales open.
  * With KEEPWISE_RELEASE=r0 only the free pages below are served, and every purchase, billing, sign-in,
  * account and member-library route is switched off (404), even if LAUNCH_ALL is set. Pages hide their buy
- * links and the price section. Any other value (or none) keeps the ordinary launch list (lib/launch.ts).
+ * links and the price section. An unset release also keeps account creation, sign-in, household and deletion closed.
  * Opening sales (R1) is Ben's release-specific go; it is not something a builder switches.
  *
  * The value is fixed at build time (next.config.mjs `env`), so prerendered pages, the header and middleware
@@ -19,11 +21,6 @@ export const FREE_SITE_PATHS = [
 
 /** Free page families served with everything below them: the nine topic areas, the per-platform pages, the free guides and the trust centre. */
 export const FREE_SITE_PREFIXES = ["/topics", "/apps", "/guides", "/trust"] as const;
-
-/** True when this deployment is the free-only R0 site. Reads the server environment. */
-export function isFreeSiteOnly(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
-  return release?.trim().toLowerCase() === "r0";
-}
 
 /** True when purchase links and the price may be shown. */
 export function salesShown(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
@@ -42,6 +39,6 @@ export function isFreeSitePath(pathname: string): boolean {
 export function servedPath(href: string | undefined, sales: boolean = salesShown()): string | undefined {
   if (!href || isPreviewSite()) return href;
   const path = href.split(/[?#]/, 1)[0];
-  if (!sales && !isFreeSitePath(path)) return undefined;
+  if (!sales && !isFreeSitePath(path) && !(path === "/account/delete" && deletionRollback())) return undefined;
   return shouldServe(path, process.env.LAUNCH_ALL, false, isStudyBuild()) ? href : undefined;
 }

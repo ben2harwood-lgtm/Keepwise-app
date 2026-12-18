@@ -8,13 +8,13 @@ export default function Page() {
       <p>Put both phones on the table. Ask your child which app they want to try first. Use the section for their phone.</p>
       <PrintButton label="Print the first-phone sheet" />
       <h2>iPhone · Choose the overnight apps</h2>
-      <p>On your device, open your child’s Screen Time settings. Choose a passcode that differs from the phone unlock code and keep it private. Decide together which apps can be used overnight.</p>
+      <p>Once your child is in your Apple Family group, open Settings on your iPhone or iPad. Choose Family, your child’s name and then Screen Time. Set a private Screen Time passcode that’s different from the phone’s unlock code. Decide together which apps to allow overnight.</p>
       <Source guide="first-iphone" />
       <h2>Android · Agree a bedtime</h2>
-      <p>Set up supervision for your child’s Google Account. Keep both phones together until you see that supervision is on. Check which apps need your approval and agree a daily limit and bedtime together.</p>
+      <p>Open Family Link together. If your child already has a Google Account, they’ll need to agree to supervision on their device. If your child needs a new account, create it in Family Link. Keep both phones together until supervision shows as on. Check which apps need approval and agree a daily limit and bedtime.</p>
       <Source guide="first-android" />
       <h2>Before you put the phones away</h2>
-      <p>Talk through what you would both do if someone called asking for money or a password. Practise ending the call and ringing back on the number already in your contacts.</p>
+      <p>Practise what to do if a caller asks for money or a password. Hang up, keep your password private and don’t send money. Ask a trusted adult to help you check using a number you already know.</p>
     </KitPage>
   );
 }

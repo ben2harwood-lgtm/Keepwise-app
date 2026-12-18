@@ -58,6 +58,15 @@ const paragraphs = (html: string) => {
 };
 
 describe("legal notices by release", () => {
+  it("isolates the sales quote so store readers keep the renewal notice", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    const { terms } = await notices();
+    const { planPrices } = await import("../lib/offer");
+    expect(terms).toContain(`<span data-kw-buy="true">${planPrices()}</span>`);
+    expect(terms).toMatch(/<\/span>[^<]*If we ever change the renewal price/);
+  });
+
   it.each(["r0", "r1"])("renders the %s notices without unconfirmed provider arrangements", async release => {
     fixture();
     verified.value = false;
@@ -410,4 +419,22 @@ it("keeps build notes off the public pages and lists the launch conditions the w
   const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");
   expect(draft).toContain("MEMBERSHIP_ACCESS_DAYS=365");
   expect(draft).toContain("(`/account/delete`) is not on the launch list");
+});
+
+it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
+  fixture();
+  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  const { claims } = await import("../content/claims/register.json");
+  const ids = ["CLM-1000", "CLM-1001"];
+  const copy = claims.filter(c => ids.includes(c.id));
+  expect(copy).toHaveLength(2);
+  const current = text((await notices()).privacy);
+  for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
+  vi.resetModules();
+  vi.doMock("../content/claims/register.json", () => ({
+    claims: claims.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
+  }));
+  onTestFinished(() => vi.doUnmock("../content/claims/register.json"));
+  const approved = text((await notices()).privacy);
+  for (const c of copy) expect(approved).toContain(c.wording);
 });

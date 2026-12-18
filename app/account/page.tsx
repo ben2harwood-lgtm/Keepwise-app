@@ -20,6 +20,8 @@ import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { ScheduledDeletion } from "./ScheduledDeletion";
+import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
@@ -45,8 +47,8 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   </form>;
 }
 
-function Membership({ sub, state, progress, canUpgrade, storeApp }: {
-  sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
+function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
+  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
 }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
@@ -60,9 +62,9 @@ function Membership({ sub, state, progress, canUpgrade, storeApp }: {
         <button className="button button-primary" type="submit">End now</button></form>
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {renews && <p>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
-    {state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -105,6 +107,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  const deletion = servedPath("/account/delete");
+  const accountDb = deletion && getDb();
+  const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
   let progress: EndProgress = null;
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
@@ -164,17 +169,17 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p><Link href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
-      canUpgrade={!unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
+      queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {session.user.viaGift && session.user.accessEndsAt &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
       {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
-      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy>
+      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
         <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -184,7 +189,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       }
       return <article className="card" key={purchase.id}>
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
-        <p>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
+        <p data-kw-buy={purchase.paid_at ? undefined : true}>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
         <p>Purchase reference: {purchase.id}</p>
         {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
           {!purchase.refunded && !membership && <p>{refundMessage(purchase.paid_at)}</p>}
@@ -222,7 +227,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
-      {servedPath("/account/delete") && <p><Link href="/account/delete">Delete my account</Link></p>}
+      {queue?.due && <ScheduledDeletion due={queue.due} />}
+      {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
+      {deletion && <p><Link href="/account/delete">Delete my account</Link></p>}
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>

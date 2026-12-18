@@ -23,7 +23,7 @@ The [decision table](decision-table.md) still numbers the original cases from 8A
 
 **A · Adult, read this example**
 
-> A text asks for a sign-in code to renew my puzzle pass. I keep the code to myself and open my usual puzzle app. My pass still works. I leave the text alone.
+> A text asks for a sign-in code to renew my puzzle pass. I keep the code private and open my usual puzzle app with my grown-up. It says my pass isn’t due for renewal. We leave the text alone.
 
 **Finish the check** · Read the prompt, then let the child point or say which option they choose.
 

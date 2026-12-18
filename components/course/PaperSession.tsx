@@ -161,7 +161,7 @@ export function PaperSession({
             <p className={styles.lede}>
               Every case from all three routes. Open your route, cover the next step and let the youngest player decide first.{" "}
               {separateKeys
-                ? "Adult, keep the key separate. After each choice, read just that answer. Ask the question when you reach it."
+                ? "Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check."
                 : "Then check the answers at the end of the route."}{" "}
               Printing includes all three routes{children ? " and the extras at the end" : ""}.
             </p>
