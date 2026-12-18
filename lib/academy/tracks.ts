@@ -317,103 +317,148 @@ const AGES_11_12: Activity[] = [{
 /* ---------- Ages 13 to 14 ---------- */
 
 const AGES_13_14: Activity[] = [{
-  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 15,
-  summary: "Creators are often paid to post. Spotting an ad helps you decide how much to trust it.",
+  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 12,
+  summary: "After this, you can say how you’d tell if a post is paid, and what you’d check before you buy. Creators and friends can both gain from a post.",
   practice: [
-    { kind: "read", title: "Paid posts", body: [
-      "Creators can be paid to talk about products. UK rules say they should label it, with words like “ad” or “paid partnership”.",
-      "Not every creator does. So it helps to look for the clues yourself.",
+    { kind: "choice", title: "A creator you like", lead: "A creator you follow posts a glowing review. You’ve liked their videos for a year. What do you make of it?", cards: [{ from: "Creator post (made up)", text: "obsessed with this skin serum, cleared my skin in 3 DAYS 😍 use my code GLOW20 #gifted" }], options: [
+      hmm("Trust it, because they’ve been honest with you before and you’ve liked their videos for a year", "Being honest before counts for something. A code and #gifted still mean they gain when you buy. What else could you check?"),
+      no("It works: the comments are full of happy people, and lots of them say the same thing", "Comments can be from fans, or from people who got the same code. Look at who has nothing to gain from the post."),
+      ok("Probably paid or gifted: the code and #gifted are clues", "Yes. A code usually means they earn from it. That doesn’t make them a liar, and it does change how much weight to give the post."),
     ] },
-    { kind: "choice", title: "A glowing review", cards: [{ from: "Creator post (made up)", text: "obsessed with this skin serum, cleared my skin in 3 DAYS 😍 use my code GLOW20 #gifted" }], options: [
-      ok("It’s probably paid or gifted: the code and #gifted are clues", "Yes. A discount code usually means they earn from it."),
-      no("They’d only say it if it was true", "They might believe it. But being paid changes what gets said."),
-      hmm("It has lots of likes, so it works", "Likes show it’s popular, not that it works."),
+    { kind: "read", title: "What you just did", body: [
+      "You asked: what does this person gain? Paid posts, gifted items and codes all pay the person who posts.",
+      "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
+      "The rule: look for the clues, then ask what they gain. That’s your call to make, and being paid doesn’t always mean they’re lying.",
     ] },
-    { kind: "choice", title: "Before buying", lead: "You want to try it. What’s a sensible check?", options: [
-      ok("Look for reviews from people who weren’t paid", "Yes, and check what the product actually claims on its own label."),
-      no("Buy it now before the code runs out", "Hurry is a sales tool. The code will be back."),
+    { kind: "choice", title: "When a friend is the source", lead: "Your close friend messages you about the same serum. You trust them. Then they add one more line.", message: { from: "Your friend (made up)", text: "my cousin sells it, get 20 quid off with my link and I get a free one 😂 order tonight?" }, options: [
+      ok("Say thanks, and check what the serum really claims before you order", "Yes. You can like your friend and still check. The label on the product and reviews from people with nothing to gain tell you more than the post."),
+      hmm("Order it tonight, because it saves money and your friend would get one too", "Saving money is a fair reason. Does the price mean it works? Have a look at what the product itself says first."),
+      no("Say no and tell them they’re only trying to make money from you", "Your friend may just be sharing a deal. Try asking: “Is it any good, or is it just the free one?”"),
+      hmm("Ask your friend if they’ve used it", "Good question. Their answer is one view. Add a view from someone with nothing to gain."),
     ] },
-    { kind: "say", title: "Name the clues", prompt: "Teen, name two clues that a post might be paid.", example: ["Examples: “ad”, “gifted”, a discount code, a link to buy, “paid partnership”."] },
-    end("find three posts in your feed and sort them: ad, maybe, or not."),
+    { kind: "choice", title: "No label at all", lead: "A video from a creator has no “ad” label. They say: “Not sponsored, just my honest opinion.” The product is a sleep supplement they say “fixes your sleep”. The label rule doesn’t help here. What do you do?", options: [
+      no("No label means nobody paid them, so the video is just an honest opinion", "A missing label doesn’t tell you what is behind the video. Look at the clues in the video and where the claim comes from."),
+      hmm("See if they’ve posted about the same brand before, and how often", "That’s a useful clue. It doesn’t tell you if the claim is true, so you need a second check."),
+      ok("Treat it as an opinion, ask what they gain, and check the claim somewhere that isn’t them", "Yes. An opinion is worth hearing. A claim about sleep needs a source that isn’t the person selling or sharing it, such as the NHS."),
+      no("Ignore every creator from now on, because they’re all selling something", "Many opinions are real, and a lot of what you watch is just people enjoying things. What could help you sort the two?"),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult how you’d tell an ad from an opinion, in your own words. Then finish: “If a post makes me want to buy, then I ...” Adult: just listen, then ask “what would you check next?”", example: ["Example: “If a post makes me want to buy, then I look for ‘ad’ or a code, ask what they gain, and check the claim somewhere else.”"] },
+    end("find three posts in your feed and sort them: ad, maybe, or not.", ["Recall: without scrolling up, name two clues that a post might be paid.", "Come back in a week and see if your sort still looks right. Nothing is stored."]),
   ],
   mission: { title: "Sort your feed", steps: [
-    "Scroll your feed together for five minutes.",
-    "Sort what you see: clearly an ad, maybe paid, or not.",
-    "Talk about which creators you trust and why.",
+    "Pick a day this week and a time when you and your adult are both around.",
+    "Scroll your feed for five minutes. Sort what you see: clearly an ad, maybe paid, or not.",
+    "Choose one post and show your adult how you checked the claim.",
+    "Agree one if-then: “If a post makes me want to buy, then I wait a day and check it somewhere else.”",
   ] },
-  talk: ["Which creators do you trust most?", "Have you ever bought something because of a post?"],
+  talk: ["Which creators do you trust most, and why?", "Have you ever bought something because of a post?", "Adult: if your teen got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 15,
-  summary: "Know how you’d get your accounts back before you need to.",
+  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 12,
+  summary: "After this, you can say your plan for getting your accounts back if your phone goes missing, and set up the way in before you need it.",
   practice: [
-    { kind: "read", title: "Your phone has the keys", body: [
-      "Your phone often holds the codes that let you back into your accounts.",
-      "If it’s lost, you need another way in. Setting that up now takes ten minutes.",
+    { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re at a friend’s house now. It has your messages, photos and the codes for your accounts. What do you do first?", options: [
+      hmm("Ring your number from your friend’s phone", "Worth a try, but lock it first. Someone could open it before they answer. Then ring."),
+      no("Sign in to your accounts on the first computer you can find, to check for messages", "Another person’s device can keep your sign-in. Use your own settings or a device you trust to find and lock the phone."),
+      hmm("Wait a day to see if someone hands it in, since buses often send things to lost property", "It might turn up. In the meantime it can still open your accounts, so lock it."),
+      ok("Use a device you trust to lock or find it with Find My or Find Hub, then tell your adult", "Yes. Lock first, then look for it."),
     ] },
-    { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re home. What first?", options: [
-      ok("Use a grown-up’s device to find or lock it with Find My or Find Hub", "Yes. Lock it first, then try to find it."),
-      hmm("Wait and hope someone hands it in", "They might. Turning on remote lock straight away helps keep others out once the phone connects."),
+    { kind: "read", title: "What you just did", body: [
+      "Your phone often holds the codes that let you into your accounts. If it’s lost, you need another way in.",
+      "The rule: lock first, then get back in using a way you set up earlier. Setting it up takes about ten minutes.",
     ] },
-    { kind: "choice", title: "Getting back in", lead: "Your accounts want a code sent to the lost phone.", options: [
-      ok("Use the backup codes or recovery email you set up", "Yes. That’s why setting them up first matters."),
-      no("Ask a stranger online to help you get in", "Anyone offering to recover accounts for you is likely to take them."),
+    { kind: "choice", title: "Getting back in", lead: "Your account wants a code sent to the lost phone. You saved your backup codes in the Notes app, on the same phone.", options: [
+      hmm("Order a new SIM and use the code when it arrives in the post", "That can work for texts, and tell your mobile provider too. It takes time, and not every account sends codes that way. What else did you set up?"),
+      no("Ask a stranger online who says they can get you back in for a small fee", "People who offer this often want your login for themselves. Try your own recovery email or the app’s own help page."),
+      ok("Use your recovery email, or a paper copy of the codes if you have one", "Yes. A way in that doesn’t depend on the lost phone is the point. Next, put your codes on paper."),
     ] },
-    { kind: "say", title: "Your plan", prompt: "Teen, say your three-step plan if your phone goes missing.", example: ["Example: “Lock it, tell a grown-up, then use my backup codes to get into my accounts.”"] },
-    end("set up recovery for your two main accounts."),
+    { kind: "choice", title: "Nobody is around", lead: "You’re on a school trip with no adult from home. Your phone is gone and you can’t get to your recovery email either.", options: [
+      ok("Tell the trip leader and lock the phone from a trusted device", "Yes. You do the first step yourself and the rest can wait. Recovery isn’t a race."),
+      hmm("Wait until you’re home and do nothing until then, so you don’t make it worse", "Waiting is understandable. Locking takes two minutes and stops others using it."),
+      no("Sign in to your accounts on a friend’s phone and stay signed in so you can chat", "Your login can stay on their phone, and their things may mix with yours. Ask the trip leader to help you use a trusted device, and sign out after."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, tell your adult your plan if your phone goes missing, in your own words. Then finish: “If my phone goes missing, then I ...”", example: ["Example: “If my phone goes missing, then I lock it from a device I trust, tell someone, and use my backup codes from paper.”"] },
+    end("set up recovery for your two main accounts.", ["Recall: name where your backup codes are kept, without looking.", "Come back next month and check your recovery email still opens. Nothing is stored."]),
   ],
   mission: { title: "Set up recovery", steps: [
+    "Pick a time this week when you and your adult can both look at your accounts, and decide what your adult needs to know and what stays yours.",
     "For your two main accounts, check the recovery email and phone are ones you can get into.",
-    "Save backup codes somewhere at home, not on the phone.",
+    "Write backup codes on paper and keep them at home, not on the phone.",
     "Check Find My or Find Hub is on.",
+    "Agree one if-then: “If my phone goes missing, then I lock it first and use my paper codes.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
-  talk: ["Which account would be worst to lose?", "Who would you call first?"],
+  talk: ["Which account would be worst to lose?", "Who would you contact first?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
-  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 10,
-  summary: "Anything sent can be screenshotted and shared. Think about others’ messages and photos too.",
+  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 12,
+  summary: "After this, you can say what you’d do before passing on someone else’s message or photo, and what you’d do if you’ve already shared one.",
   practice: [
-    { kind: "read", title: "Nothing really disappears", body: [
-      "Even disappearing messages can be screenshotted. Once something is shared, you can’t control where it goes.",
-      "That goes for other people’s messages too.",
+    { kind: "choice", title: "A private message", lead: "A friend sends you a private message about a falling-out. A classmate hears about it and messages you.", message: { from: "Classmate (made up)", text: "send me a screenshot of what Sam said about Jo 👀" }, options: [
+      no("Send it, because they wrote it and it’s Sam’s own choice what happens to it", "Sam wrote it for you. Where else could it end up once you send it on?"),
+      hmm("Tell Sam someone is asking for it", "That helps Sam. You still need to answer your classmate."),
+      ok("Say no: it was written to you", "Yes. A screenshot moves a message to people it wasn’t written for."),
+      no("Send just the part that isn’t about Jo, as that bit is harmless", "A smaller piece is still Sam’s message. Say no to the whole thing."),
     ] },
-    { kind: "choice", title: "A private message", lead: "A friend sends you a private message about a falling-out. Someone asks you to share it.", options: [
-      ok("Keep it private: it wasn’t sent for others", "Yes. Sharing it could hurt your friend."),
-      no("Share it, it’s funny", "It might feel funny now. For your friend it might not be."),
+    { kind: "read", title: "What you just did", body: [
+      "Even disappearing messages can be screenshotted. Once something is shared on, you can’t control where it goes.",
+      "The rule: ask who it was written for before you pass it on. That’s true for messages, photos and voice notes.",
     ] },
-    { kind: "choice", title: "A photo of someone else", lead: "You took a silly photo of a friend. Post it?", options: [
-      ok("Ask them first", "Yes. It’s their face. Asking first is fair."),
-      hmm("Post it on a close-friends story only", "Smaller is better, but screenshots can still spread it. Ask first."),
+    { kind: "choice", title: "When your close friend sends it to you", lead: "Your best friend sends you a screenshot from a group chat you’re not in.", message: { from: "Your best friend (made up)", text: "look what Alex said about you!! 😳 should I send this round?" }, options: [
+      hmm("Reply to Alex straight away and ask what they meant by it", "It makes sense to want to. Anger and hurt can lead to a quick reply. Sleeping on it first can help."),
+      ok("Thank your friend, ask them not to send it round, and take time before you decide what to do", "Yes. It’s hard to read something like this. You can talk to Alex later, in person, or with an adult."),
+      no("Say yes and send it round, so everyone sees what Alex is really like", "It would feel fair in the moment. It spreads Alex’s message to more people, and it can come back on you."),
+      hmm("Ask your friend how they got the screenshot", "Fair question. A next step could be to ask them not to send it on."),
     ] },
-    { kind: "say", title: "Ask first", prompt: "Teen, say how you’d ask a friend before posting a photo of them.", example: ["Example: “Is it OK if I post this one? I can pick another.”"] },
-    end("check who can see your stories and posts."),
+    { kind: "choice", title: "When you’ve already shared it", lead: "You posted a photo of a friend from a party on your story three hours ago. They message you.", message: { from: "Your friend (made up)", text: "can you take that down? I look awful" }, options: [
+      hmm("Take it down quietly and say nothing, so it doesn’t turn into a thing", "Taking it down helps. A line like “sorry, it’s gone” helps your friend know."),
+      no("Say it’s too late now, because other people have already seen it", "It’s true that some people saw it. You can still take it down and ask them not to pass it on."),
+      ok("Take it down now, say sorry, and ask anyone who has a copy not to pass it on", "Yes. You can’t undo it all. You can still limit it."),
+      hmm("Ask a grown-up to get it removed", "Asking is never wrong. Here you can take it down yourself first, and an adult can help if it spreads."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I ask the person it’s about before I pass it on.”"] },
+    end("check who can see your stories and posts.", ["Recall: say the question to ask before you pass something on.", "Next week, notice one time you almost forwarded something. Nothing is stored."]),
   ],
   mission: { title: "Who sees your posts", steps: [
-    "Open privacy settings on your main app together.",
+    "Choose a time this week to open privacy settings on your main app with your adult nearby.",
     "Check who can see stories, posts and your friends list.",
     "Remove any followers you don’t actually know.",
+    "Agree one if-then: “If someone sends me a photo or message that isn’t theirs, then I don’t pass it on and I tell them why.”",
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
-  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?"],
+  talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
 }, {
   id: "why-this-feed", title: "Why am I seeing this?", pillar: "grow", minutes: 10,
-  summary: "Feeds learn from what you watch. You can steer them.",
+  summary: "After this, you can say why your feed shows what it does and name two things you can do to change it.",
   practice: [
-    { kind: "read", title: "The feed learns", body: [
-      "Apps notice what you watch, pause on and share, then show you more of it.",
-      "That can be great for hobbies. It can also fill a feed with one thing until it takes over your evenings.",
+    { kind: "choice", title: "Your feed changes", lead: "After a few clips of one game, your feed is nearly all that game, and your evenings vanish into it. What do you do?", options: [
+      hmm("Keep scrolling and wait, because it’ll probably change by itself soon", "It might. The feed learns from what you do, so scrolling past without a choice teaches it little."),
+      ok("Use “not interested”, and follow more of what you like", "Yes. You steer it with what you do."),
+      hmm("Delete the app", "That’s one choice and it’s yours to make. It also drops the parts you like. A smaller step may do the job."),
+      ok("Set your own timer for the evenings", "Yes. A limit you choose is easier to keep than one set for you."),
     ] },
-    { kind: "choice", title: "Your feed changes", lead: "After watching a few clips of one game, your feed is nothing but that game, and evenings vanish into it.", options: [
-      ok("Use “not interested”, and watch more of what you actually like", "Yes. You can steer the feed."),
-      hmm("Keep scrolling, it’ll change", "It might, but it learns from what you do. Steering helps it change faster."),
-      ok("Talk to someone about how the evenings are going", "Yes. That matters as much as the settings."),
+    { kind: "read", title: "What you just did", body: [
+      "Apps notice what you watch, pause on and share, then show you more of it. That can be great for hobbies.",
+      "The rule: what you do teaches the feed. You can steer it, and you can set the limit yourself.",
     ] },
-    { kind: "say", title: "Steer it", prompt: "Teen, name one thing you’d like more of in your feed.", example: ["Example: “More football skills, less drama.”"] },
-    end("tidy your feed for ten minutes together."),
+    { kind: "choice", title: "A creator you like", lead: "A creator you like starts posting angry videos about people they’ve fallen out with. Your feed fills with more. You notice you feel wound up after.", options: [
+      hmm("Unfollow the creator", "A fair choice. The feed may keep suggesting the same kind of video, so check other things as well."),
+      no("Comment to argue with them, so they know you disagree and others can see it", "On many apps, comments and replies can count as interest, so the feed may show you more. Look for a way to tell it you want less."),
+      ok("Use “not interested” on the ones that wind you up, even from someone you like", "Yes. How a feed makes you feel is a good clue, and you can tell it so."),
+      hmm("Watch to the end to see what they say", "Curiosity is normal. On many apps, finishing a video can tell the feed you want more. Is that what you want?"),
+    ] },
+    { kind: "choice", title: "When the tools don’t work", lead: "You’ve pressed “not interested” a few times and the same videos keep coming. The rule alone isn’t enough. What next?", options: [
+      no("Give up, because the app decides everything you see anyway", "The app has a lot of say, but it doesn’t have all of it. Look in settings for a reset."),
+      ok("Try a reset, search for what you want, take a break", "Yes. Several small steps can work where one doesn’t. Try one tonight."),
+      hmm("Keep pressing “not interested” every time one comes up, however long it takes", "It can help over time. Add a second step to speed it up."),
+      hmm("Ask a friend how they sort theirs", "A friend’s tips may help. Settings differ between apps, so check yours too."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult why your feed shows what it does, and one way you can change it. Then finish: “If my feed starts to take over, then I ...”", example: ["Example: “If my feed starts to take over, then I use not interested, reset it or set a timer.”"] },
+    end("tidy your feed for ten minutes.", ["Recall: name two things you can do to change your feed.", "Next week, check whether your feed looks different. Nothing is stored."]),
   ],
   mission: { title: "Tidy the feed", steps: [
+    "Pick a time this week. Your adult can sit with you or stay nearby, your choice.",
     "Find the “not interested” or “show less” option on your main app.",
-    "Use it on three things you don’t want more of.",
-    "Follow two accounts for something you love.",
+    "Use it on three things you don’t want more of, and follow two accounts for something you love.",
+    "Agree one if-then: “If my feed starts to take over, then I steer it and set my own timer.”",
   ], link: { href: "/guides/tiktok-family-pairing", label: "Open the TikTok guide" } },
-  talk: ["What does your feed think you like?", "Is it right?"],
+  talk: ["What does your feed think you like? Is it right?", "How do you feel after an hour of scrolling?", "Adult: if your teen says it’s fine, say “good, I’m glad” and let it go. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 15 to 16 ---------- */
