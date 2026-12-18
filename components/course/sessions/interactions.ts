@@ -20,7 +20,7 @@ const code = ["Leave the message.", "Find the number you already had for the des
 const practice: Partial<Record<number, Step[]>> = {
   3: [
     {
-      kind: "phrase", title: "The banner team", lead: "A friend wants you to share this. Which words make you feel rushed?",
+      kind: "phrase", title: "The banner team", lead: "A friend wants you to share this. Which words set a deadline for posting it?",
       options: [
         hmm("The club notes say", "That names a source. Which words give you less time to read it?"),
         hmm("every banner gets a prize.", "That’s the claim to check. Which words put you under pressure?"),
@@ -85,7 +85,7 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "The desk confirms your room is booked. You can leave the new number alone.",
     },
     {
-      kind: "sort", title: "Before band practice", lead: "Three messages arrive while you pack. What does each one ask you to do?",
+      kind: "sort", title: "Before band practice", lead: "Three messages arrive while you pack. For each one, would you reply, check first or leave it alone?",
       messages: [
         { text: "Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?", action: "Reply", why: "This is the question you expected. You can choose a song." },
         { text: "A stranger wants the sign-in code from your phone to unlock a bonus track.", action: "Leave alone", why: "Keep the code private. Show the message to a trusted adult." },

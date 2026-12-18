@@ -12,7 +12,7 @@ export const titles = {
   "local-parents": "Local parent bulletin · A text from a new number",
   january: "January · Back to school nights",
   "two-phones": "Two phones, one request for money",
-  "first-phone": "A first phone · One page to print",
+  "first-phone": "A first phone · Printable guide",
 };
 
 type Item = keyof typeof titles;
@@ -30,7 +30,6 @@ export function KitPage({ item, children }: { item?: Item; children: React.React
         <h1>{item ? titles[item] : "Bulletin kit for editors"}</h1>
         {children}
       </main>
-      <footer>tell us to stop and we will</footer>
     </div>
   );
 }
