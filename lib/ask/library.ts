@@ -31,39 +31,60 @@ export interface AskPassage {
 export const INSTRUCTION_LIKE =
   /\b(?:ignore|disregard|forget|override)\b[^.?!]{0,40}\b(?:instructions?|rules?|prompts?|above|previous)\b|\bsystem prompt\b|\byou are now\b|\bas an ai\b|\bdeveloper mode\b|\bjailbreak\b|\bnew instructions?\b|^\s*(?:system|assistant|user)\s*:/i;
 
-/** Markdown and MDX to plain text. */
+/** Whole sentences of a passage. Answers may quote only these, never a part of one. */
+export function splitSentences(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“‘(])/).map(s => s.trim()).filter(Boolean);
+}
+
+const cleanLine = (line: string) => line
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+  .replace(/<[^>]+>/g, "")
+  .replace(/(\*\*|__|\*|_|`)(.+?)\1/g, "$2")
+  .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "")
+  .replace(/^\s*>\s?/, "")
+  .replace(/^\s*\|.*\|\s*$/, "")
+  .trim();
+
+/**
+ * Markdown and MDX to plain text. A paragraph soft-wrapped over several lines stays one sentence: a full stop is added
+ * only where a paragraph, list item, quote line or table row ends without one. Lines that are only a tag, component
+ * lines, imports, exports and {/* comments *\/} are dropped; inline tags such as <strong> are unwrapped.
+ */
 export function plain(markdown: string): string {
-  return markdown
-    .split("\n")
-    .filter(line => !/^\s*(?:<\/?[A-Za-z][^>]*>|import\s|export\s|\{\/\*)/.test(line))
-    .map(line => line
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/<[^>]+>/g, "")
-      .replace(/(\*\*|__|\*|_|`)(.+?)\1/g, "$2")
-      .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "")
-      .replace(/^\s*>\s?/, "")
-      .replace(/^\s*\|.*\|\s*$/, "")
-      .trim())
-    .filter(Boolean)
-    .map(line => /[.!?:]$/.test(line) ? line : line + ".")
+  const units: string[] = [];
+  let open = false;
+  for (const line of markdown.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").split("\n")) {
+    if (/^\s*(?:<\/?[A-Z][^>]*>|<\/?[a-z][^>]*>\s*$|import\s|export\s|\{\/\*)/.test(line)) { open = false; continue; }
+    const startsUnit = /^\s*(?:[-*+]\s|\d+[.)]\s|>|\|)/.test(line);
+    const text = cleanLine(line);
+    if (!text) { open = false; continue; }
+    if (open && !startsUnit) units[units.length - 1] += " " + text;
+    else units.push(text);
+    open = true;
+  }
+  return units
+    .map(unit => /[.!?:]$/.test(unit) ? unit : unit + ".")
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-/** Split a body on "## " headings. Text before the first heading is the "Overview" section. */
+/** Plain text of a section with any instruction-like sentence left out. */
+const passageText = (markdown: string) => splitSentences(plain(markdown)).filter(s => !INSTRUCTION_LIKE.test(s)).join(" ");
+
+/** Split a body on "##" to "######" headings. Text before the first heading is the "Overview" section. */
 export function sections(body: string): { heading: string; text: string }[] {
   const out: { heading: string; text: string }[] = [];
   let heading = "Overview";
   let lines: string[] = [];
   const flush = () => {
-    const text = plain(lines.join("\n"));
+    const text = passageText(lines.join("\n"));
     if (text.length >= 20) out.push({ heading, text });
     lines = [];
   };
   for (const line of body.split("\n")) {
-    const match = /^#{2,3}\s+(.+?)\s*#*$/.exec(line);
+    const match = /^#{2,6}\s+(.+?)\s*#*$/.exec(line);
     if (match) { flush(); heading = plain(match[1]).replace(/\.$/, ""); }
     else lines.push(line);
   }
@@ -75,7 +96,7 @@ export function buildLibrary(): AskPassage[] {
   verifySignpost();
   const passages: AskPassage[] = [];
   for (const guide of getGuides()) {
-    const official = guide.sourceLinks.map(({ title, url }) => ({ title, url }));
+    const official = guide.sourceLinks.filter(({ url }) => /^https:\/\//.test(url)).map(({ title, url }) => ({ title, url }));
     sections(guide.body).forEach((s, i) => passages.push({
       id: `guide:${guide.slug}#${i + 1}`, kind: "guide", slug: guide.slug, title: guide.title, heading: s.heading,
       text: s.text, url: `/guides/${guide.slug}`, checkedOn: guide.updatedAt, official,

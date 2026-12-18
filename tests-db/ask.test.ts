@@ -91,12 +91,53 @@ it("purges old rows on the next call and erases an account's counts with the acc
   expect((await stack.sql("select * from kw_ask_usage where user_id=$1", [a.id])).rows).toEqual([]);
 });
 
+it("purges old rows even while Ask is closed, on an outcome count, and on its own", async () => {
+  const seed = async () => {
+    await reset();
+    const a = await adult();
+    await stack.sql("insert into kw_ask_usage(user_id,month,questions) values ($1,(date_trunc('month',now() at time zone 'Europe/London')-interval '2 months')::date,5)", [a.id]);
+    await stack.sql("insert into kw_ask_daily(day,questions) values ((now() at time zone 'Europe/London')::date-36,7)");
+    return a;
+  };
+  const left = async () => ({
+    usage: (await stack.sql("select count(*)::int as n from kw_ask_usage")).rows[0].n,
+    daily: (await stack.sql("select count(*)::int as n from kw_ask_daily where questions = 7")).rows[0].n,
+  });
+  const a = await seed();
+  expect(await take(a.id, 30, 0)).toEqual({ status: "day" });
+  expect(await left()).toEqual({ usage: 0, daily: 0 });
+  const b = await seed();
+  expect(await take(b.id, 0, 100)).toEqual({ status: "month" });
+  expect(await left()).toEqual({ usage: 0, daily: 0 });
+  await seed();
+  await stack.sql("select kw_ask_outcome('emergency')");
+  expect(await left()).toEqual({ usage: 0, daily: 0 });
+  await seed();
+  await stack.sql("select kw_ask_prune()");
+  expect(await left()).toEqual({ usage: 0, daily: 0 });
+});
+
+it("keeps daily rows 35 days old and deletes older ones", async () => {
+  await reset();
+  await stack.sql(`insert into kw_ask_daily(day,questions) values
+    ((now() at time zone 'Europe/London')::date-35,1), ((now() at time zone 'Europe/London')::date-36,1)`);
+  await stack.sql("select kw_ask_prune()");
+  expect((await stack.sql("select ((now() at time zone 'Europe/London')::date - day) as age from kw_ask_daily")).rows).toEqual([{ age: 35 }]);
+});
+
+it("indexes usage by month for the purge", async () => {
+  const { rows } = await stack.sql("select indexdef from pg_indexes where tablename = 'kw_ask_usage'");
+  expect(rows.map((r: { indexdef: string }) => r.indexdef).some((d: string) => /\(month\)/.test(d))).toBe(true);
+});
+
 it("only the server role can call the functions; nobody reads the tables directly", async () => {
   for (const role of ["anon", "authenticated", "service_role"]) {
     const result = await stack.sql(`select has_function_privilege($1,'kw_ask_take(uuid,integer,integer)','execute') as take,
       has_function_privilege($1,'kw_ask_outcome(text)','execute') as outcome,
+      has_function_privilege($1,'kw_ask_prune()','execute') as prune,
       has_table_privilege($1,'kw_ask_usage','select,insert,update,delete') as usage,
       has_table_privilege($1,'kw_ask_daily','select,insert,update,delete') as daily`, [role]);
-    expect(result.rows[0]).toEqual({ take: role === "service_role", outcome: role === "service_role", usage: false, daily: false });
+    expect(result.rows[0]).toEqual({ take: role === "service_role", outcome: role === "service_role", prune: role === "service_role",
+      usage: false, daily: false });
   }
 });

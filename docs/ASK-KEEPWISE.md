@@ -53,8 +53,8 @@ and no customer entitlement follows from this build. Owner for exceptions and da
 | Data | Where | Who can read it | Kept | Deleted |
 | --- | --- | --- | --- | --- |
 | The question | This request only | Nobody: never stored, logged or sent anywhere | Not kept | Ends with the request |
-| Questions this month, per account | `kw_ask_usage` (user id, month, count) | Server role through `kw_ask_take` only; no direct table access for any role | Current and previous month | Older rows purged on the next call; cascades on account erasure (`kwe_erase_account` deletes the user row) |
-| Daily totals: questions, answered, declined, refused, emergency | `kw_ask_daily` (no account reference) | Server role through the functions only | 35 days | Purged on the next call |
+| Questions this month, per account | `kw_ask_usage` (user id, month, count) | Server role through `kw_ask_take` only; no direct table access for any role | Current and previous month | Older rows purged by `kw_ask_prune` on every take (even when a cap refuses) and every outcome count; cascades on account erasure (`kwe_erase_account` deletes the user row) |
+| Daily totals: questions, answered, declined, refused, emergency | `kw_ask_daily` (no account reference) | Server role through the functions only | 35 days | Purged by `kw_ask_prune` on every take and outcome count; the server can also call it on its own |
 
 No IP address, device, answer, passage id or analytics event is recorded. The migration is **not** on the hosted
 install list: it is applied to the local stack only when `ASK_TEST_ADULTS` is set (`scripts/local-stack/stack.mjs`).
@@ -121,3 +121,5 @@ in the passage it cites. Change expectations only in a reviewed change that says
   kw-astra/reviews/walk). No horizontal scroll, every field labelled, visible focus in order, no console errors,
   production build 404s. Fixed: the emergency result now shows 999 and the numbers before the "can't help" line, and
   the stub no longer quotes the same sentence twice when it appears in two passages. Still manual: a screen reader pass.
+- H7: `askTester` must not be removed from `askEntitled` (`lib/ask/entitlement.ts`) until `askEntitled` checks a Family
+  Plus entitlement. `hasCurrentEntitlement` alone is any current membership, not Family Plus.

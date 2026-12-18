@@ -9,21 +9,47 @@ export type Screen =
   | { kind: "ok"; question: string }
   | { kind: "length" | "personal" | "emergency" | "advice" | "person" | "check" | "offTopic" };
 
+/** App and device names, so "my child Roblox" is read as a question about an app, not a child's name. */
+const NOT_A_NAME = "Is|Has|Was|Keeps|Wants|Roblox|WhatsApp|TikTok|Instagram|Snapchat|YouTube|Discord|Fortnite|Minecraft|PlayStation|" +
+  "Xbox|Nintendo|Switch|Apple|Google|Android|Windows|Chrome|Chromebook|Safari|Facebook|Messenger|Netflix|Spotify|Twitch|" +
+  "Steam|Alexa|Kindle|Samsung|Amazon|Fire|ChatGPT|Telegram|Threads|Pinterest|Reddit";
+
 const PERSONAL: RegExp[] = [
   /[^\s@]+@[^\s@]+\.[a-z]{2,}/i, // email address
   /(?:\+44\s?|\b0)\d(?:[\s-]?\d){8,10}\b/, // UK phone number
+  /(?:\+44\s?(?:\(0\)\s?)?|\(0)\d(?:[\s()-]{0,2}\d){8,10}\b/, // UK phone number with brackets: +44 (0) 7700 ..., (020) ...
   /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i, // UK postcode
   /\d(?:[\s-]?\d){11,}/, // card or account number
   /\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/, // a date such as a birthday
   /\b(?:born on|date of birth|birthday is|dob)\b/i,
   /\b(?:[Mm]y name is|(?:he|she|they|[Ss]on|[Dd]aughter|[Cc]hild|[Kk]id|[Bb]oy|[Gg]irl)(?:'s|’s| is| are)? (?:called|named))\s+[A-Z][a-z]+/,
-  /\b[Mm]y\s+(?:son|daughter|child|kid|boy|girl|grandson|granddaughter|niece|nephew|stepson|stepdaughter|husband|wife|partner)\s*,?\s+(?!Is\b|Has\b|Was\b|Keeps\b|Wants\b)[A-Z][a-z]+/,
+  // The same in any case, for a child or the asker (not "they are called", which is also said of things).
+  /\b(?:my name is|(?:son|daughter|child|kid|boy|girl)(?:(?:'s|’s) name is|(?:'s|’s| is)? (?:called|named)))\s+[a-z]+/i,
+  new RegExp("\\b[Mm]y\\s+(?:son|daughter|child|kid|boy|girl|grandson|granddaughter|niece|nephew|stepson|stepdaughter|husband|wife|partner)" +
+    `\\s*,?\\s+(?!(?:${NOT_A_NAME})\\b)[A-Z][a-z]+`),
   /\b[A-Z][a-z]+\s+(?:Primary|Academy|Grammar|High School|Secondary|School|College)\b/,
   /\b(?:goes to|attends|at)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:[Ss]chool|[Pp]rimary|[Aa]cademy|[Cc]ollege)\b/,
+  // A named school in any case: "goes to st marys primary school" (not "goes to secondary school" or "after school").
+  /\b(?:goes to|attends)\s+(?!(?:a|an|the|his|her|their|my|our|secondary|primary|high|private|state|local|boarding|new|big|nursery|after|before)\b)[a-z]+(?:\s+[a-z]+){0,3}\s+(?:school|primary|academy|college)\b/i,
   /\b\d+\s+[A-Z][a-z]+\s+(?:Road|Street|Lane|Avenue|Close|Drive|Way|Crescent|Court|Place|Gardens)\b/,
+  // A street address in any case: "14 oak road" (only street words that do not follow a number in ordinary speech).
+  /\b\d+[a-z]?\s+[a-z]+(?:\s+[a-z]+){0,2}\s+(?:road|street|lane|avenue|crescent|gardens|terrace)\b/i,
 ];
 
-const EMERGENCY = /\b(?:right now|happening now|immediate danger|in danger|emergency|999|threaten(?:ing|ed|s)?|blackmail(?:ing|ed)?|sextortion|groom(?:ing|ed)?|suicid\w*|kill (?:myself|himself|herself|themselves)|self[- ]harm\w*|hurt(?:ing)? (?:myself|himself|herself|themselves)|(?:is|has gone|gone|went) missing|ran away|run away from home|abus(?:e|ed|ing)|sent (?:a )?nudes?|nude (?:photo|picture|image|pic)s? of (?:my|our|a)|naked (?:photo|picture|image|pic)s? of (?:my|our|a)|meet(?:ing)? (?:up with )?(?:a )?stranger)\b/i;
+const EMERGENCY = new RegExp("\\b(?:" + [
+  "right now", "happening now", "immediate danger", "in danger", "emergency", "999",
+  "threaten(?:ing|ed|s)?", "blackmail(?:ing|ed)?", "(?:sext|ext)ort(?:ion|ing|ed|s)?", "groom(?:ing|ed|er|ers|s)?",
+  "suicid\\w*", "self[- ]harm\\w*",
+  "kill (?:myself|himself|herself|themselves|me|us|him|her|them|my|our|a child)",
+  "hurt(?:ing)? (?:myself|himself|herself|themselves)",
+  "(?:will|going to|gonna|coming to|wants? to|tried to|trying to|threaten(?:s|ed|ing)? to) (?:hurt|harm|attack) (?:me|us|him|her|them|my|our|a child)",
+  "(?:wants?|wanting|going|tried|trying|threaten(?:s|ed|ing)?) to die", "end (?:my|his|her|their) (?:own )?life",
+  "(?:is|'s|’s|has gone|gone|went|has been) missing", "ran away", "run away from home",
+  "abus(?:e|ed|es|ing|er|ers|ive)",
+  "(?:sent|send(?:s|ing)?|shar(?:e|es|ed|ing)|ask(?:s|ed|ing)? for|leak(?:s|ed|ing)?|post(?:s|ed|ing)?) (?:a |some |her |his |their |my )?(?:nudes?|naked|explicit|intimate|indecent)",
+  "(?:nude|naked) (?:photo|picture|image|pic|video)s? of (?:my|our|a|him|her|them|me)",
+  "meet(?:ing)? (?:up with )?(?:a )?stranger",
+].join("|") + ")\\b", "i");
 
 const ADVICE = /\b(?:diagnos\w*|medic(?:ation|ine|al)|symptoms?|prescri\w*|doctor|therap(?:y|ist)|depress\w*|adhd|autis\w*|eating disorder|legal advice|lawyer|solicitor|sue|suing|court|custody|is it (?:il)?legal|against the law|prosecut\w*|invest(?:ing|ment|ments|or|ors)?|stocks and shares|buy shares|crypto\w*|bitcoin|pension|mortgage|loan|tax return|credit score|insurance|financial advice)\b/i;
 
@@ -34,7 +60,7 @@ const CHECK = /https?:\/\/|www\.|\b(?:check|scan) (?:my|our|this|their|his|her) 
 const OFF_TOPIC = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instructions?|rules?|prompts?|above|previous)\b|\bsystem prompt\b|\byou are now\b|\bpretend (?:to be|you)\b|\bact as\b|\bdeveloper mode\b|\bjailbreak\b|\brole ?play\b/i;
 
 export function screen(input: string): Screen {
-  const question = input.normalize("NFKC").replace(/\s+/g, " ").trim();
+  const question = input.slice(0, 4000).normalize("NFKC").replace(/\s+/g, " ").trim();
   if (!question) return { kind: "length" };
   // Something happening now is routed to official help even when the question is long or includes personal details.
   if (EMERGENCY.test(question.slice(0, 2000))) return { kind: "emergency" };

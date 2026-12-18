@@ -148,12 +148,36 @@ it("reports both caps and fails closed when the database or the cost cap is miss
   mocks.db.mockReturnValue(null);
   expect(await askAction({ question })).toEqual({ status: "unavailable" });
   mocks.db.mockReturnValue({ rpc: mocks.rpc });
-  mocks.rpc.mockClear();
+  mocks.rpc.mockRejectedValueOnce(new Error("network"));
+  expect(await askAction({ question })).toEqual({ status: "unavailable" });
+});
+
+it("a missing or invalid cap setting closes Ask before the database, and is never shown as a used-up limit", async () => {
   vi.stubEnv("ASK_DAILY_COST_CAP_PENCE", undefined);
-  await askAction({ question });
-  expect(rpcCalls("kw_ask_take")[0][1]).toMatchObject({ p_day_allowance: 0 });
-  mocks.rpc.mockClear();
+  expect(await askAction({ question })).toEqual({ status: "unavailable" });
+  vi.stubEnv("ASK_DAILY_COST_CAP_PENCE", "200");
+  for (const bad of ["500", "0", "abc"]) {
+    vi.stubEnv("ASK_MONTHLY_CAP", bad);
+    expect(await askAction({ question }), bad).toEqual({ status: "unavailable" });
+  }
+  expect(rpcCalls("kw_ask_take")).toHaveLength(0);
+});
+
+it("shows official help without waiting on the database, whatever it or the cost cap does", async () => {
+  const emergency = "Someone is threatening my child right now";
+  mocks.rpc.mockImplementation(() => new Promise(() => {}));
+  const hung = await Promise.race([askAction({ question: emergency }), new Promise(r => setTimeout(() => r("timed out"), 1000))]);
+  expect(hung).toEqual({ status: "emergency" });
+  mocks.rpc.mockRejectedValue(new Error("down"));
+  expect(await askAction({ question: emergency })).toEqual({ status: "emergency" });
+  vi.stubEnv("ASK_DAILY_COST_CAP_PENCE", undefined);
   vi.stubEnv("ASK_MONTHLY_CAP", "500");
-  await askAction({ question });
-  expect(rpcCalls("kw_ask_take")[0][1]).toMatchObject({ p_month_cap: 0 });
+  expect(await askAction({ question: emergency })).toEqual({ status: "emergency" });
+  expect(rpcCalls("kw_ask_take")).toHaveLength(0);
+  expect(rpcCalls("kw_ask_outcome").length).toBeGreaterThan(0);
+});
+
+it("a tester name is matched whatever its case or spacing, and a missing one never matches", () => {
+  expect(askTester(" Tester@Example.test ")).toBe(true);
+  for (const bad of [undefined, null, 1]) expect(askTester(bad as never)).toBe(false);
 });

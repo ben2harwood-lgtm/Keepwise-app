@@ -1,4 +1,4 @@
-import { INSTRUCTION_LIKE, type AskPassage } from "./library";
+import { INSTRUCTION_LIKE, splitSentences, type AskPassage } from "./library";
 import { terms } from "./retrieve";
 
 /**
@@ -33,9 +33,7 @@ export interface AskProvider {
 
 const MAX_SENTENCES = 3;
 
-export function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“‘(])/).map(s => s.trim()).filter(Boolean);
-}
+export { splitSentences };
 
 /** Extractive, deterministic: the best-matching whole sentences, in a fixed order. */
 export const stubProvider: AskProvider = {

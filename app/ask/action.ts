@@ -33,15 +33,19 @@ export async function askAction(input: unknown): Promise<AskResult> {
   };
 
   const screened = screen(question);
-  // Official help is shown whatever the caps or the database say.
-  if (screened.kind === "emergency") { await outcome("emergency"); return { status: "emergency" }; }
+  // Official help is shown whatever the caps or the database say, and never waits on the count being written.
+  if (screened.kind === "emergency") { void outcome("emergency"); return { status: "emergency" }; }
   if (screened.kind !== "ok") { await outcome("refused"); return { status: "decline", reason: screened.kind }; }
 
-  if (!db) return closed;
+  // A missing or invalid cap setting is a closed service, not a used-up limit, and never reaches the database.
   const provider = activeProvider();
-  const { data, error } = await db.rpc("kw_ask_take", {
-    p_actor: session.user.id, p_month_cap: monthlyCap(), p_day_allowance: dailyAllowance(provider.maxCostPence),
-  });
+  const monthCap = monthlyCap(), dayAllowance = dailyAllowance(provider.maxCostPence);
+  if (!db || monthCap <= 0 || dayAllowance <= 0) return closed;
+  let response: { data: unknown; error: unknown };
+  try {
+    response = await db.rpc("kw_ask_take", { p_actor: session.user.id, p_month_cap: monthCap, p_day_allowance: dayAllowance });
+  } catch { return closed; }
+  const { data, error } = response;
   if (error || !data || typeof data !== "object") return closed;
   const taken = data as { status?: unknown; remaining?: unknown };
   if (taken.status === "month" || taken.status === "day") return { status: "capped", which: taken.status };

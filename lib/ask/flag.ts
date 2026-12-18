@@ -19,5 +19,5 @@ export function askEnabled(): boolean {
 }
 
 export function askTester(email: string): boolean {
-  return askEnabled() && testers().includes(email.toLowerCase());
+  return typeof email === "string" && askEnabled() && testers().includes(email.trim().toLowerCase());
 }

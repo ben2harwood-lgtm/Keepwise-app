@@ -1,4 +1,4 @@
-import { getLibrary, type AskPassage, type AskSource } from "./library";
+import { getLibrary, INSTRUCTION_LIKE, splitSentences, type AskPassage, type AskSource } from "./library";
 import { activeProvider, type AnswerSentence, type AskProvider, type ProviderOutput } from "./provider";
 import { buildIndex, terms, type Index } from "./retrieve";
 import { screen, type Screen } from "./rules";
@@ -48,15 +48,20 @@ export function retrieve(question: string, idx: Index = libraryIndex()): { passa
 }
 
 /**
- * Accept a provider's output only if every sentence is quoted verbatim from a passage it was given, and every
- * citation is one of those passage ids. Anything else, including an empty answer, is a decline.
+ * Accept a provider's output only if every sentence is a WHOLE sentence quoted verbatim from a passage it was given
+ * (never a fragment, never an instruction-like sentence, never the same sentence twice), and every citation is one of
+ * those passage ids. Anything else, including an empty or malformed answer, is a decline.
  */
 export function checkAnswer(output: ProviderOutput, passages: readonly AskPassage[]): AnswerSentence[] | null {
-  if (output.kind !== "answer" || !Array.isArray(output.sentences) || !output.sentences.length || output.sentences.length > 3) return null;
-  const byId = new Map(passages.map(p => [p.id, p]));
+  if (!output || typeof output !== "object" || output.kind !== "answer" || !Array.isArray(output.sentences) ||
+    !output.sentences.length || output.sentences.length > 3) return null;
+  const allowed = new Map(passages.map(p => [p.id,
+    new Set(splitSentences(p.text).filter(t => t.length >= 20 && t.length <= 400 && !INSTRUCTION_LIKE.test(t)))]));
+  const seen = new Set<string>();
   for (const s of output.sentences) {
-    const passage = typeof s?.cite === "string" ? byId.get(s.cite) : undefined;
-    if (!passage || typeof s.text !== "string" || s.text.trim().length < 20 || !passage.text.includes(s.text)) return null;
+    if (!s || typeof s !== "object" || typeof s.cite !== "string" || typeof s.text !== "string") return null;
+    if (!allowed.get(s.cite)?.has(s.text) || seen.has(s.text)) return null;
+    seen.add(s.text);
   }
   return output.sentences.map(({ text, cite }) => ({ text, cite }));
 }
