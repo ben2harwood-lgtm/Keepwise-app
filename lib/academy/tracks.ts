@@ -586,7 +586,7 @@ const AGES_17_18: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "When a gig sells out, fake resale posts appear fast.",
-      "Paying by card can sometimes give you a way to ask for your money back that a bank transfer to a stranger doesn’t. Check your card provider’s terms for the detail.",
+      "A bank transfer to a stranger is hard to get back. So slow down before sending one, and look for the event’s own resale first.",
     ] },
     { kind: "choice", title: "Search for the gig", lead: "You search for the event. The top result looks like the official page. What do you do?", cards: [{ from: "Search result, marked “Ad” (made up)", text: "Official Tickets: Sold Out? Get Yours Today. Only 4 left." }], options: [
       hmm("Check for the padlock in the address bar", "A padlock shows the connection is private, not who runs the site. Read the address carefully too."),
