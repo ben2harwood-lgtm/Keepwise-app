@@ -87,6 +87,19 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "moves-to-private-chat", level: "warning", pattern: new RegExp(String.raw`\bnot on here\b${near(30)}\b(?:add|dm|message|text) me\b|\bmeet me\b${near(30)}\b(?:after school|at the park|alone|tonight)\b`, "gi") },
   // An approach that looks like grooming. It is a warning for anyone, with its own calm wording and route to a trusted adult.
   { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\bdon'?t (?:bring|tell|show)\b${near(25)}\b(?:ur|your|my) (?:mum|mom|mam|dad|parents?)\b|\b(?:keep|stay) this (?:our |a )?(?:little )?(?:secret|between us)\b|\bour (?:little )?secret\b|\bdon'?t show anyone\b|\bsend me (?:a |some )?(?:pic|pics|photo|photos|picture|selfie)s?\b${near(12)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b|\bwhat school do (?:u|you) go to\b|\bmeet me\b${near(30)}\b(?:after school|at the park)\b|\bi'?m (?:1[0-7]) (?:as well|too)\b|\bi'?ll give (?:u|you) (?:a )?(?:vape|£\d+|money|cash)\b`, "gi") },
+  // Grooming-style wording in general: secrecy from family or others, being collected, a young person alone, cameras, pictures, gifts.
+  { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\b(?:no ?one|nobody|no ?1|they|your (?:mum|dad|parents)) (?:needs?|has|have|need|don'?t need|doesn'?t need|dont need) to know\b|\b(?:stay|keep|be) (?:quiet|hidden|secret)\b|\bkeep (?:us|this|it|me|our chat)\b${near(10)}\b(?:hidden|secret|quiet|private|between us)\b|\bit'?s (?:just )?between us\b|\bbut it'?s secret\b|\bdelete (?:it|this|our chat|the chat|these)\b${near(8)}\b(?:after|when|once)\b|\bdon'?t tell\b${near(6)}\b(?:any ?(?:one|1|body)|coach|teacher|mum|mom|dad|parents|friends)\b|\b(?:parents?|mum|dad|mom|your folks)\b${near(14)}\b(?:are out|is out|go to bed|are away|aren'?t (?:in|home)|won'?t be (?:in|home)|asleep|working late)\b|\bwhat time (?:do|does) (?:ur|your) (?:mum|dad|parents?)\b|\bpick (?:you|u) up\b${near(25)}\b(?:school|training|practice)\b${near(40)}\b(?:no ?one|tell|secret|quiet|don'?t|nobody)\b|\btell no ?(?:one|body)\b|\bwait (?:round|around|by|behind)\b|\bcome to my (?:car|house|place|flat)\b|\b(?:behind|round the back of) the (?:cinema|shops|school|park)\b|\bturn on (?:ur|your) (?:cam|camera|webcam)\b|\b(?:pic|photo|picture|snap)s? (?:of u |of you )?without (?:ur|your|any)\b|\bhow old (?:r|are) (?:u|you)\b|\b(?:i|we) like(?:s)? younger\b|\bsend (?:me )?(?:a )?(?:snap|selfie|pic|photo)\b${near(14)}\b(?:uniform|pe kit|swimming|bikini|bed|bath)\b|\bwon'?t tell anyone\b|\b(?:i'?ll|i will) (?:buy|get|give) (?:u|you) (?:a )?(?:new )?(?:phone|vape|vapes|lift|present|gift)\b|\bparents? (?:wouldn'?t|won'?t|don'?t) understand\b|\bswitch to (?:telegram|snap|snapchat|kik|whatsapp|discord)\b${near(30)}\b(?:private|secret|hidden)\b|\bearn (?:robux|v-?bucks|money)\b${near(20)}\b(?:model|photos|pics)\b|\bsend (?:some )?(?:photos|pics)\b${near(14)}\b(?:privately|private)\b|\bwe are special\b|\b(?:ur|you'?re|you are|i'?m|im) (?:1[0-7]|twelve|thirteen|fourteen|fifteen|sixteen)\b${near(30)}\b(?:i like|ok|fine|so)\b`, "gi") },
+  // Codes in fuller and sloppier words.
+  { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:reply|send|enter|give|read|share|tell|text)\b${near(40)}\b(?:verif\w*|authenti\w*|secur\w*|confirm\w*)\s+(?:cod\w*|num\w*|digits?)\b|\b(?:\d|six|four)[- ]?digit\b${near(40)}\b(?:send|screenshot|forward|read|tell|reply|enter)\b|\b(?:\d|six|four)[- ]?digit\b${near(20)}\bverif\w*\b|\breply with the number\b|\b(?:code|number)\b${near(70)}\bscreenshot (?:it|that|them)\b|\bscreenshot (?:it|the code)\b${near(15)}\b(?:for|to) me\b|\bsending (?:u|you) a (?:code|number)\b${near(40)}\b(?:send|screenshot|forward|tell|read)\b|\b(?:number|code)\b${near(30)}\b(?:about to|going to) (?:land|arrive|come)\b`, "gi") },
+  { id: "gift-card-or-crypto", level: "warning", pattern: /\b(?:cash ?app|venmo|zelle|western union|moneygram|paysafe(?:card)?)\b/gi },
+  // Scam-shaped notices that give no ask yet (grey).
+  { id: "account-threat", level: "check", pattern: new RegExp(String.raw`\b(?:new|unrecogni[sz]ed|unknown|different) (?:device|location|sign-?in|login)\b|\b(?:review|check) your (?:recent )?activity\b|\b(?:licen[cs]e|subscription|membership|office|antivirus)\b${near(30)}\b(?:expir\w+|renew now|runs out)\b|\brenew now\b|\byour tax code (?:has |is |was )?(?:changed|wrong|updated|new)\b|\bcheck the new code\b`, "gi") },
+  { id: "too-good-to-be-true", level: "warning", pattern: new RegExp(String.raw`\b(?:exclusive|private|vip|secret)\b${near(20)}\b(?:investment|trading|crypto|forex)\b${near(15)}\b(?:group|club|chat|channel)\b|\b\d+ ?% (?:a|per|every|each) (?:month|week|day)\b|\bmembers earn\b|\blimited places\b${near(40)}\b(?:invest|earn|profit)`, "gi") },
+  // Concepts, not phrases: a number or code that just arrived on the phone being asked for; keeping quiet to the bank or family; guaranteed gains.
+  { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:what'?s|whats|gimme|give me|let me have|need|send|get me|tell me)\b${near(30)}\b(?:number|digits|six[- ]digit thing|\d[- ]digit thing|code|pin|otp)\b${near(30)}\b(?:just |that )?(?:came|landed|arrived|texted|buzzed|popped up|was sent|is sent|got sent)\b`, "gi") },
+  { id: "secrecy", level: "warning", pattern: new RegExp(String.raw`\bkeep schtum\b|\bno need to (?:say|tell|mention)\b${near(15)}\b(?:at home|to (?:mum|dad|your parents|anyone)|anything)\b|\bkeep (?:a|this|it) secret\b|\bwanna keep a secret\b|\btell (?:the )?(?:bank|them) nothing\b`, "gi") },
+  { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\b(?:wanna|want to|can you) keep a secret\b|\b(?:in|to) my car\b${near(30)}\bafter school\b|\bafter school\b${near(30)}\b(?:in|to) my car\b|\bsomethin(?:g)? (?:4|for) (?:u|you)\b`, "gi") },
+  { id: "too-good-to-be-true", level: "warning", pattern: new RegExp(String.raw`\b(?:cannot|can'?t|won'?t) lose\b|\bgoing x ?\d+\b|\bguarantees? (?:you )?(?:a )?(?:profit|returns?|gains?)\b`, "gi") },
   // Voucher numbers: "buy me some vouchers … just need the numbers on the back".
   { id: "gift-card-or-crypto", level: "warning", pattern: new RegExp(String.raw`\b(?:vouchers?|gift ?cards?|itunes|google play|steam|amazon cards?)\b[^\n]{0,90}\b(?:numbers?|codes?|pins?)\b${near(30)}\b(?:back|photo|picture|pic|send|text|read)\b|\b(?:numbers?|codes?)\b${near(15)}\bon the back\b${near(40)}\b(?:vouchers?|gift ?cards?)\b`, "gi") },
   // An adult asking a young person to keep a meeting from their family.
@@ -189,6 +202,16 @@ export function findSignals(input: string): Signal[] {
         scan.lastIndex = start + 1;
         continue;
       }
+      // "Don't tell mum, I got her a birthday present" is a surprise, not secrecy about a person.
+      if (id === "adult-approach" && /^don'?t tell/i.test(match[0]) && /\b(?:surprise|birthday|present|gift|party|christmas|card for)\b/i.test(sentenceAround(text, start)) && !/\b(?:meet|pic|photo|selfie|snap|cam)\b/i.test(text)) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      // "To cancel call the number on your letter" is the number you already have.
+      if (id === "call-a-mobile" && /^call the number on (?:your|the) (?:letter|card|bill|statement|appointment|reminder|booking|invoice|paperwork|website|app)/i.test(text.slice(start, start + 60))) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
       // "I'll pay you back at the weekend" is the writer's own promise, not an ask.
       if (id === "asks-for-money" && /^(?:i'll|i will|i can|i'm going to|will) pay you (?:back|tomorrow|later|on)\b/i.test(match[0])) {
         scan.lastIndex = start + 1;
@@ -202,7 +225,7 @@ export function findSignals(input: string): Signal[] {
       break; // one cue of each kind is enough to explain it
     }
   }
-  const relation = RELATION.test(text);
+  const relation = RELATION.test(text) || /\b(?:it'?s|this is) me\b/i.test(text);
   for (const story of text.matchAll(PHONE_STORY)) {
     const at = story.index ?? 0;
     if ((relation || /my new (?:number|phone|mobile)/i.test(story[0])) && !negated(text, at)) {

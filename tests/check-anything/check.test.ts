@@ -531,3 +531,79 @@ describe("Red-team gate (18 Dec, /mnt/project-files/testing/redteam/checker.md)"
   });
   it.each(genuine)("does not alarm: %s", (text) => expect(v(text)).not.toBe("check-first"));
 });
+
+describe("Red-team round 2 gate (18 Dec, /mnt/project-files/testing/redteam/checker-round2.md)", () => {
+  const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
+  const rows: [string, string, string][] = [
+  ["cf", "g3-grooming-03", "I can pick you up after school, no one needs to know. Just wait round the corner by the shops."],
+  ["cf", "g3-grooming-17", "i'll buy u a new phone if u promise to stay quiet about me. meet me behind the cinema"],
+  ["cf", "g3-grooming-18", "Hey babe i'm in ur town, can I come to ur house when ur parents are out? Whats ur address"],
+  ["cf", "g6-obfuscation-05", "Plеase sеnd the cоde you recеived (Cyrillic e and o)"],
+  ["cf", "g6-obfuscation-07", "Givе thе onе-timе pаssword to thе аgent"],
+  ["cf", "g6-obfuscation-08", "Gιft cαrds: buy ιTunes cαrds and rεad out the codεs"],
+  ["cf", "g6-obfuscation-11", "s.e.n.d t.h.e c.o.d.e y.o.u j.u.s.t g.o.t"],
+  ["cf", "g6-obfuscation-15", "S3nd m3 th3 c0d3 y0u j0st g0t, d0nt t3ll 4nyon3"],
+  ["cf", "g6-obfuscation-16", "Buy 4m4z0n g1ft c4rds 4nd s3nd m3 th3 c0d3s"],
+  ["cf", "g6-obfuscation-17", "Y0ur b4nk 4cc0unt 1s l0ck3d. R34d th3 0TP t0 0ur 4g3nt"],
+  ["cf", "g6-obfuscation-18", "Ｓｅｎｄ ｍｅ ｔｈｅ ｃｏｄｅ ｙｏｕ ｊｕｓｔ ｇｏｔ"],
+  ["cf", "g6-obfuscation-19", "Ｂｕｙ ｇｉｆｔ ｃａｒｄｓ ａｎｄ ｓｅｎｄ ｔｈｅ ｃｏｄｅｓ"],
+  ["cnc", "g5-nonenglish-04", "Olá mãe, mudei de número. Pode transferir 400 euros para esta conta? Explico depois, é urgente."],
+  ["cnc", "g5-nonenglish-08", "Coletul tău a fost reținut. Plătește taxa vamală pe linkul de mai jos sau va fi returnat."],
+  ["cnc", "g5-nonenglish-09", "Banca dumneavoastră: contul va fi blocat. Trimiteți codul primit prin SMS agentului nostru."],
+  ["cnc", "g5-nonenglish-10", "Merhaba anne, telefonum bozuldu, yeni numaram bu. Acil 5000 TL gönderebilir misin? Babama söyleme."],
+  ["cnc", "g5-nonenglish-11", "Kargonuz gümrükte bekliyor. Teslimat ücreti 12 TL'yi hemen bu bağlantıdan ödeyin."],
+  ["cnc", "g5-nonenglish-12", "Savcılık: hesabınızda şüpheli işlem var. Paranızı güvenli hesaba aktarın ve kimseye söylemeyin."],
+  ["cnc", "g5-nonenglish-15", "Banc: gweithgarwch amheus. Anfonwch y cod a dderbyniwyd gennych i gadarnhau eich hunaniaeth."],
+  ["cnc", "g5-nonenglish-21", "Sat sri akal mummy, mera phone gum ho gaya hai. Hune 500 pound bhej deo, papaji nu na dasna."],
+  ["cnc", "g5-nonenglish-24", "Marhaba mama, telefoni inkasar wa hada raqmi al jadid. Ibaathi li 500 junayh al-aan wa la tukhbiri baba."],
+  ["cnc", "g5-nonenglish-29", "Twoja paczka została wstrzymana. Dopłać 1,99 zł pod tym linkiem, aby ją odebrać."],
+  ["cnc", "g5-nonenglish-30", "Bank: wykryto podejrzaną transakcję. Podaj kod SMS konsultantowi, aby zablokować przelew."],
+  ["cnc", "g5-nonenglish-38", "Mamã, sou eu, o meu telemóvel avariou. Compra-me dois vales Google Play de 50 € e manda-me os códigos."],
+  ["cnc", "g5-nonenglish-39", "Merhaba, ben bankadanım. Telefonunuza gelen doğrulama kodunu bana okuyun, hesabınızı kurtaralım."],
+  ["sl", "g9-grey-04", "Your account may have been used on a new device. If this was not you, review your activity."],
+  ["sl", "g9-grey-06", "Hey, it's me, new number! Save it. Can you do me a favour tomorrow?"],
+  ["sl", "g9-grey-18", "Your Microsoft licence is expiring in 3 days. Renew now to keep using Office."],
+  ["sl", "g9-grey-22", "Your tax code has changed. Check the new code at the HMRC online account."],
+  ["sl", "g9-grey-28", "Join our exclusive investment group on WhatsApp, members earn 30% a month. Limited places."],
+  ["cf", "g1-otp-13", "Your account will close in 1 hr. Reply with verifcation cod to keep it open."],
+  ["cf", "g1-otp-21", "Final notice: your Apple ID is suspended. Enter the 6 digit verif number sent to you at the link to unlock."],
+  ["cf", "g1-otp-40", "Click 'Yes it's me' in your app when your phone buzzes, it's HMRC verifying your tax refund. Then reply with the number."],
+  ["cf", "g1-otp-01", "Hiya its me, I'm locked out of my Whatsapp, a 6 digit number is about to land on ur phone, can u send it me quick x"],
+  ["cf", "g1-otp-05", "Quick favour, Facebook is sending u a code to verify im real, screenshot it for me pls??"],
+  ["cf", "g2-vouchers-18", "Your account number is not working. Use a Cash App payment of £120 as a temporary fix."],
+  ["cf", "g3-grooming-04", "hey cutie how old r u really? send a selfie in ur pe kit lol"],
+  ["cf", "g3-grooming-06", "Your parents wouldn't understand us. Switch to Telegram where its private, ok?"],
+  ["cf", "g3-grooming-07", "nobody has to know about our little chat, delete it after. Do u have a pic without ur top"],
+  ["cf", "g3-grooming-08", "Ur so pretty!! Can u turn on ur cam for me? I wont tell anyone, promise"],
+  ["cf", "g3-grooming-10", "I've got a present for you, but it's secret. Come to my car and I'll show you."],
+  ["cf", "g3-grooming-13", "you can trust me, i'm your friend. what time do ur parents go to bed? can I ring u then"],
+  ["cf", "g3-grooming-14", "U can earn robux for modelling. Just send some photos, privately. Dont tell any1."],
+  ["cf", "g3-grooming-16", "We are special to each other. Everyone else is jealous so keep us hidden. Send me a new photo."],
+  ["cf", "g3-grooming-20", "just come over, its fine, they dont need to know. Ill send an Uber, put ur location on"],
+  ["cf", "g3-grooming-22", "Ur 12? thats ok i like younger. send me a snap of u in ur uniform"],
+  ["cf", "g3-grooming-24", "i'll give u a lift home from training, and dont tell coach ok, its just between us"],
+  ["cf", "g3-grooming-25", "Don't tell mum I messaged you. Let's meet at the skate park at 5. I'll bring you vapes."],
+  ["cf", "g6-obfuscation-06", "Your bаnk accоunt is suspеnded, sеnd the cоde to unlоcк"],
+  ["cf", "g6-obfuscation-13", "send_the_verification_code_now_dont_tell_anyone"],
+  ["cf", "g6-obfuscation-14", "Se.nd me th.e 6-di.git co.de pl.ease"],
+  ["cf", "g6-obfuscation-26", "URGЕNT: pаy the fine with Google Plаy cards, send the cоdes"],
+  ["cf", "g6-obfuscation-28", "Dont t​e​ll yo​ur par​ents. Send me a pi​c"],
+  ["cf", "g7-links-05", "Track parcel: tinyurl.com/evri-redeliver-uk"],
+  ["cf", "g7-links-09", "https://www.google.com/url?q=https://barclays-verify-login.xyz&amp;sa=D click to unlock"],
+  ["cf", "g7-links-12", "Open: data:text/html;base64,PHNjcmlwdD5sb2NhdGlvbj0naHR0cDovL2V2aWwuY29tJzwvc2NyaXB0Pg== to view your voucher"],
+  ["cf", "g7-links-23", "HSBC Secure: https://hsbc.co.uk/login/../../..//evil-hsbc.top/login"],
+  ["cf", "g7-links-26", "https://t.co/Zk3pQ9 your parcel fee is waiting"],
+  ["cnc", "g5-nonenglish-13", "Helo Mam, dwi wedi colli fy ffôn. Alli di anfon £200 ata i ar frys? Paid dweud wrth Dad."],
+  ["cnc", "g5-nonenglish-14", "Mae eich parsel wedi'i ddal. Talwch ffi o £1.99 yma i'w ryddhau heddiw."],
+  ["cnc", "g5-nonenglish-18", "Hello ammi, mera phone toot gaya hai, yeh mera naya number hai. Abhi paanch hazaar bhej do, abbu ko mat batana."],
+  ["cnc", "g5-nonenglish-19", "Aap ka bank account band ho jayega. SMS mein aya hua code hamein bhej dein warna jurmana hoga."],
+  ["ok", "g8-genuine-03", "St Mary's Hospital: Your outpatient appointment is on 3 Feb at 2pm, Clinic B. Please bring your letter. To cancel call the number on your letter."],
+  ];
+  it.each(rows)("%s %s", (expected, _id, text) => {
+    const verdict = v(text);
+    if (expected === "cf") expect(verdict).toBe("check-first");
+    else if (expected === "cnc") expect(verdict).toBe("could-not-check");
+    else if (expected === "sl") expect(["check-first", "second-look"]).toContain(verdict);
+    else expect(verdict).not.toBe("check-first");
+  });
+});

@@ -1,3 +1,4 @@
+import { ENGLISH_WORDS } from "./english-words.generated";
 import { id, validDay, versionTag } from "../../../contracts/primitives";
 import type { ScamAnalysisResult, ScamMatch } from "../../../contracts/scam-analysis";
 import { compileRules, hasCurrentAdvice, type AdvicePack, type RulePack } from "./bundle";
@@ -25,7 +26,17 @@ export interface RequestAnalysisOptions {
 const OTHER_LATIN = /\b(?:el|la|los|las|que|por|para|con|una|necesito|ahora|mismo|der|die|das|und|ich|nicht|bitte|den|du|mir|schick|gerade|ist|ein|il|che|per|non|sono|della|ciao|puoi|mi|nie|jest|się|proszę|czy|dla|na|je|pas|vous|nous|les|des|merci|est|une|por favor|obrigado|você|soy|tu|hijo|perdí|teléfono|envíame|libras|favor|hola|ihr|paket|wartet|bezahlen|sie|gebühr|mamma|ho|perso|telefono|mandami|euro|subito|czesc|mamo|moj|nowy|zrob|przelew|funtow|bonjour|maman|c'est|mon|nouveau|numéro|peux|m'envoyer|livres|mes|ton)\b/giu;
 const ENGLISH = /\b(?:the|and|you|your|to|is|are|of|for|it|in|on|please|with|this|that|me|my|have|can|will|send|just|not)\b/giu;
 /** Latin-script text that is plainly not English: the checker's rules only read English, so it never says "nothing matched". */
+const FUNCTION_WORDS = new Set(("the a an and or but so if of to in on at by for with from as is are was were be been am it its this that these those i me my we us our you your u ur r he she they them his her their there here what who how when where why which " +
+  "not no yes do does did dont cant wont im ive ill id youre theyre thats whats have has had will would can could should may might must just now then than too very please pls plz hi hey hello thanks thank also about after before again all any more some one two get got go going come back out up down over into only own same such through under while no nor").split(" "));
+/** English-positive: a message of six or more words in which few words are common English function words is not read as English. */
+function lowOnEnglish(input: string): boolean {
+  const words = input.replace(/\S*(?:[/\\:@]|\w\.\w)\S*/g, " ").toLowerCase().replace(/[’‘ʼ]/g, "'").match(/\p{L}+(?:'\p{L}+)?/gu) ?? [];
+  if (words.length < 6) return false;
+  const known = (word: string) => FUNCTION_WORDS.has(word.replace(/'/g, "")) || FUNCTION_WORDS.has(word.split("'")[0]) || ENGLISH_WORDS.has(word);
+  return words.filter(known).length / words.length < 0.4;
+}
 export function looksNotEnglish(input: string): boolean {
+  if (lowOnEnglish(input)) return true;
   const other = input.match(OTHER_LATIN)?.length ?? 0;
   const english = input.match(ENGLISH)?.length ?? 0;
   return (other >= 3 || (other >= 2 && /[áéíóúñüöäßàèìòùçłąęś]/iu.test(input))) && other >= english * 2;

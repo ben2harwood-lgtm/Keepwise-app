@@ -38,6 +38,7 @@ export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: 
 const TEXT_ISSUES: Record<string, string> = {
   "empty-input": "Paste or type the message first.",
   "input-too-long": "That's longer than we can check. Paste the part that asks you to do something.",
+  "disguised-text": "This message uses look-alike, hidden or reversed characters. Scammers use them to slip past checks, so treat it with care and check it another way.",
   "unsupported-language": "We can only read messages in English for now.",
   "unsupported-format": "Paste the words as plain text.",
   "insufficient-context": "Paste the part of the message that asks you to do something.",
@@ -486,7 +487,7 @@ export function MessageResult({ outcome, text, headingRef }: {
             ))}
             {outcome.signals.map((signal) => (
               <li key={`s${signal.id}`}>
-                {signal.end > signal.start && <mark className={styles.mark}>{text.slice(signal.start, signal.end)}</mark>}
+                {signal.end > signal.start && <mark className={styles.mark}>{(outcome.read ?? text).slice(signal.start, signal.end)}</mark>}
                 <span className={styles.why}>{SIGNAL_COPY[signal.id]}</span>
               </li>
             ))}

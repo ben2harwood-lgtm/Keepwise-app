@@ -312,12 +312,14 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
     }
   }
   // An address that hands you on to another site ("…/signin?return=https://other.example") is only as safe as the other site.
-  const handOn = /[?&#](?:u|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:https?(?::|%3a)|%2f%2f|\/\/)[^&#\s]*)/i.exec(cleaned);
+  const handOn = /[?&#](?:u|q|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:https?(?::|%3a)|%2f%2f|\/\/)[^&#\s]*)/i.exec(cleaned);
   if (handOn) {
     let other = "";
     try { other = new URL(decodeURIComponent(handOn[1]).replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/^www\./, ""); } catch { other = "?"; }
     if (other !== host.replace(/^www\./, "")) findings.push("redirects-elsewhere");
   }
+  // "/login/../../..//evil.top": dot-dot steps and a doubled slash after the path hide where it ends up.
+  if (/\/(?:\.\.|%2e%2e|\.%2e|%2e\.)(?:\/|$)/i.test(cleaned) || /^[^/]*\/\/[^/]+\/[^?#]*\/\/[^/?#]*\.[a-z]{2,}/i.test(cleaned)) findings.push("redirects-elsewhere");
   if (parsed.notes.includes("user-info")) findings.push("user-info");
   if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
   if (parsed.notes.includes("ip")) findings.push("ip-address");
@@ -369,6 +371,11 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
 
 export function checkLinksInText(text: string): { links: LinkResult[]; truncated: boolean } {
   const results: LinkResult[] = [];
+  // "data:" and "javascript:" addresses carry a page or a script inside the link itself.
+  for (const match of text.matchAll(/\b(?:data:[a-z]+\/[a-z0-9.+-]+[;,]|javascript:)\S*/gi)) {
+    const start = match.index ?? 0;
+    results.push({ text: match[0], start, end: start + match[0].length, host: "", level: "warning", findings: ["unreadable-address"], brand: null });
+  }
   const found = findLinks(text);
   // Organisations are "named" by the words of the message, not by the links in it.
   let words = text;

@@ -5,6 +5,7 @@ import { presentMatches } from "../../request-check/ui/present-result";
 import { isFirstPartyShortener } from "./brands";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
+import { disguiseCount, readAsWritten } from "./normalise";
 import { meetingShare, negated, sentenceAround } from "./signals";
 import { featuresFor } from "../model/features";
 import { scoreFeatures, type ScamModel } from "../model/score";
@@ -31,6 +32,8 @@ export interface RequestFinding {
 }
 
 export interface CheckOutcome {
+  /** The message as it was read (look-alike letters, hidden characters and spacing tricks removed). The offsets below refer to it. */
+  read: string;
   verdict: Verdict;
   requests: RequestFinding[];
   actions: string[];
@@ -69,18 +72,8 @@ export function partlyReadScreenshot(text: string, confidence: number) {
 
 let counter = 0;
 
-/** Invisible characters inside ordinary words ("verifi\u200bcation code") are dropped before matching. Web addresses keep them, so hidden characters in a link are still reported. */
-function dropInvisible(input: string): string {
-  if (typeof input !== "string") return input;
-  // Defanged links ("hxxps://bank[.]com"), dotted letters ("o.t.p") and spaced-out letters ("c o d e") are read as written plainly.
-  let text = input.replace(/\bhxxp(s?):/gi, "http$1:").replace(/\[\.\]|\(\.\)/g, ".").replace(/\bo\.t\.p\b/gi, "otp")
-    .replace(/(?<![\p{L}\p{N}])(?:\p{L} ){3,}\p{L}(?![\p{L}\p{N}])/gu, (run) => run.replace(/ /g, ""));
-  if (!/[\u200b-\u200d\u2060\ufeff\u00ad]/.test(text)) return text;
-  return text.replace(/\S+/g, (token) => (/[./:@\\]/.test(token) ? token : token.replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, "")));
-}
-
 export function checkText(input: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
-  const text = dropInvisible(input);
+  const text = readAsWritten(input);
   const analyse = createRequestAnalyser(release.rules, release.advice, options.mode === "preview" ? "development" : "published");
   const runId = `check-${++counter}`;
   const result: ScamAnalysisResult = analyse(text, { runId, today: options.today, language: "en" });
@@ -206,13 +199,19 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   const cutShort = options.partOfMessage === true && verdict === "nothing-matched";
   if (cutShort) verdict = "could-not-check";
 
+  // Look-alike, hidden or reversed characters are how messages slip past checks, so they are never passed over.
+  const disguised = disguiseCount(input) >= 3 || /\u202e/.test(input);
+  let issue: string | null = null;
+  if (disguised && verdict === "second-look") verdict = "check-first";
+  else if (disguised && verdict === "nothing-matched") { verdict = "could-not-check"; issue = "disguised-text"; }
   return {
+    read: text,
     verdict,
     requests,
     actions: presented?.actions ?? [],
     links,
     signals,
-    textIssue: textFailed && !onlyLinks ? (proseReason ?? result.uncertaintyReasons[0] ?? "analysis-failed")
+    textIssue: issue ? issue : textFailed && !onlyLinks ? (proseReason ?? result.uncertaintyReasons[0] ?? "analysis-failed")
       : linkCheck.truncated ? "too-many-links" : partlyRead ? "screenshot-partly-read" : cutShort || options.partOfMessage ? "shared-text-cut" : null,
     coverage: incomplete ? (links.length ? "partial" : "none") : partlyRead || (!onlyLinks && result.coverage !== "complete") ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
@@ -265,7 +264,7 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access|one-?time) (?:number|code))s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:(?:just|have|has|'ve|already|only) ?)*(?:sent|texted|got|received|get)\b/gi;
 
 // An ask to act on a link, in link-lure wording. Bare nouns and everyday verbs ("update", "open", "visit", "call") are left out.
-const LINK_BAIT_ASK = /\b(?:click|tap|press|claim|verify|log ?in|sign ?in|unlock|restore|re-?book|re-?schedule|renew|activate|re-?activate|redeem|pay|(?:confirm|update|review) your|scan|follow the link)\b/gi;
+const LINK_BAIT_ASK = /\b(?:click|tap|press|claim|verify|log ?in|sign ?in|unlock|restore|re-?book|re-?schedule|renew|activate|re-?activate|redeem|pay|(?:confirm|update|review) your|scan|follow the link|track (?:your |my |the )?(?:parcel|package|order|delivery)|(?:parcel|delivery|redelivery|customs) fee|redeliver\w*)\b/gi;
 // "nothing to pay", "you needn't pay", "no need to click": the message is saying there is nothing to do.
 const NO_ASK = /\b(?:nothing|no need|not|never|without|\w+n't)\b[^.!?,;:\n]{0,18}$/i;
 function baitAsked(input: string): boolean {
