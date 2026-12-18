@@ -134,13 +134,9 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const paid = sub.payments.filter(isPaidInvoice);
   const latestEndMs = paid.reduce((latest, p) => Math.max(latest, Date.parse(p.periodEnd)), 0);
   const periodEnd = latestEndMs > 0 ? paid.find(p => Date.parse(p.periodEnd) === latestEndMs)!.periodEnd : null;
-  if (sub.status === "past_due") {
-    // Only a paid renewal beyond the first period that covers this renewal supersedes a failure.
-    const first = earliestFirstInvoice(paid);
-    const paidRenewal = !!first && latestEndMs > now && latestEndMs >= Date.parse(sub.currentPeriodEnd) &&
-      latestEndMs > Date.parse(first.periodEnd) && paid.some(p => p.renewal && Date.parse(p.periodEnd) === latestEndMs);
-    if (!paidRenewal) return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
-  }
+  // A failed renewal stays visible until Stripe's own status clears it. Our invoice list cannot tell a
+  // stale past_due from a fresh one, so a paid renewal never hides it (this keeps End now available).
+  if (sub.status === "past_due") return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
   // Only a verified paid checkout binds a subscription. The first invoice fills in paid_at later.
   if (!periodEnd) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,

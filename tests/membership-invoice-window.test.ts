@@ -46,13 +46,16 @@ describe("membership window from paid invoices only", () => {
     }
   });
 
-  it("clears past_due only with a paid renewal beyond the first period", () => {
-    const first = pay({});
-    const noFirst = pay({ renewal: true, periodEnd: "2027-06-02T12:00:00Z" });
-    const renewed = pay({ invoice: "in_2", renewal: true, periodEnd: "2028-06-02T12:00:00Z" });
-    const failing = { status: "past_due", currentPeriodEnd: "2027-06-02T12:00:00Z" };
-    expect(membershipState(adult(), sub(failing, [noFirst]), now("2027-06-01T12:00:00Z"))).toMatchObject({ kind: "past_due" });
-    expect(membershipState(adult(), sub(failing, [first, renewed]), now("2027-06-02T13:00:00Z"))).toMatchObject({ kind: "active" });
+  it("keeps past_due when a renewal has already been paid (Month 3, post-upgrade and Year 3 failures)", () => {
+    const first = pay({ invoice: "in_1", amountPence: 1100, periodEnd: "2027-02-28T12:00:00Z", paidAt: "2027-01-31T12:00:00Z" });
+    const month2 = pay({ invoice: "in_2", renewal: true, amountPence: 1100, paidAt: "2027-02-28T12:00:00Z", periodEnd: "2027-03-31T12:00:00Z" });
+    const failing = { plan: "family-month", status: "past_due", currentPeriodEnd: "2027-03-31T11:00:00Z" };
+    const at = now("2027-03-31T11:30:00Z");
+    expect(membershipState(adult(), sub(failing, [first, month2]), at)).toMatchObject({ kind: "past_due" });
+    expect(membershipState(adult(), sub({ ...failing, cancelAtPeriodEnd: true }, [first, month2]), at)).toMatchObject({ kind: "past_due" });
+    const upg = pay({ invoice: "in_upg", renewal: true, plan: "plus-year", periodEnd: "2028-06-15T12:00:00Z", amountPence: 14100 });
+    expect(membershipState(adult(), sub({ plan: "plus-year", status: "past_due", upgradeInvoice: "in_upg", currentPeriodEnd: "2028-06-14T12:00:00Z" }, [pay({}), upg]),
+      now("2028-06-14T13:00:00Z"))).toMatchObject({ kind: "past_due" });
   });
 
   it("takes reinstated Family cover from the paid Family invoice, not the subscription end date", () => {
