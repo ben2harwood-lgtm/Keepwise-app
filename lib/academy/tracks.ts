@@ -59,7 +59,7 @@ const AGES_8_10: Activity[] = [{
   practice: [
     { kind: "choice", title: "A box pops up in a game", lead: "You’re playing a made-up game. A box flashes up with a timer counting down. What do you do?", message: { from: "Pop-up in a made-up game", text: "Out of lives! Watch 5 ads to keep playing, or get unlimited lives now. Offer ends in 0:30" }, options: [
       no("Tap the big button before the timer runs out", "The timer is there to make you hurry. When something hurries you, that’s a clue to stop."),
-      hmm("Wait for the timer to run out and see what happens", "Waiting is a good idea. The offer might come back, so what else could you do while you wait?"),
+      hmm("Wait for the timer to run out and see what happens", "Timers like this are made to make you hurry. Closing the box or showing a grown-up is better than waiting."),
       ok("Stop, and show a grown-up", "Yes. You stopped before you tapped. A grown-up can read it with you."),
     ] },
     { kind: "read", title: "What you just did", body: [
@@ -73,8 +73,8 @@ const AGES_8_10: Activity[] = [{
     ] },
     { kind: "choice", title: "When your grown-up isn’t there", lead: "Your grown-up has gone out. A box pops up that says “Tap now for a free gift!”", options: [
       ok("Close the game and tell them when they’re back", "Yes. The gift can wait. Telling them helps them check the game’s settings too."),
-      no("Tap it, just this once", "Once is enough for a box like that. It might ask for money or sign you up."),
-      hmm("Ask your older brother to tap it", "An older brother can help you read it. Buying is still for the grown-up who looks after the card."),
+      no("Tap it, just this once", "A “free gift” box can ask for money or sign you up. It’s fine to close it and wait for your grown-up."),
+      hmm("Ask your older brother to tap it", "Your brother can help you read it, but nobody taps a “free gift” box. Close it and tell your grown-up."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Child, finish this in your own words: “If a box says hurry or buy, then I ...” Grown-up, say it back.", example: ["Example: “If a box says hurry or buy, then I stop and ask a grown-up first.”"] },
     end("check together that buying in your games needs a grown-up’s OK."),
@@ -92,7 +92,7 @@ const AGES_8_10: Activity[] = [{
   practice: [
     { kind: "choice", title: "A made-up photo", lead: "Imagine a photo of a child on a front doorstep in school uniform. The school badge is clear, and so is the door number, 14. What could a stranger learn from it?", options: [
       ok("Where the child goes to school, from the badge", "Yes. The badge shows the school. Anything else?"),
-      ok("Where the child lives, from the door number", "Yes. A number on a door shows which house. With the badge, it shows where they live and where they go to school."),
+      ok("Which house it is, from the door number", "Yes. A number on a door shows which house. With the badge, it shows where they live and where they go to school."),
       no("Nothing, it’s just a nice photo", "It is a nice photo. The badge and the number are clues about where the child lives and goes to school."),
       hmm("Only the face matters", "Faces matter, but places matter too. Look again at the badge and the door."),
     ] },
@@ -128,7 +128,7 @@ const AGES_8_10: Activity[] = [{
       no("Tell them, they’re your friend", "Friends can be kind and still make mistakes with a password. Keep it to yourself."),
       hmm("Tell them half of it", "Half a password is still a clue. Keep all of it private."),
       hmm("Say you’ll ask your grown-up first", "That’s a fair start. You can also just say no. A password is for you and the grown-up who looks after your accounts."),
-      ok("Say no thanks, and keep it secret", "Yes. You can say: “My grown-up says passwords stay private.”"),
+      ok("Say no thanks, and keep it private", "Yes. You can say: “My grown-up says passwords stay private.”"),
     ] },
     { kind: "read", title: "What you just did", body: [
       "A password opens your games and accounts, like a key opens a door. We don’t give our door key to friends at school. Passwords are the same.",
