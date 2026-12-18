@@ -59,7 +59,7 @@ export async function reviewerAccessToken(client: SupabaseClient, db: SupabaseCl
 export async function reviewerLocked(db: SupabaseClient): Promise<boolean> {
   try {
     const { data, error } = await db.rpc("kws_reviewer_locked");
-    return error || data !== false;
+    return !!error || data !== false;
   } catch { return true; }
 }
 export async function reviewerWrongCode(db: SupabaseClient): Promise<void> {
