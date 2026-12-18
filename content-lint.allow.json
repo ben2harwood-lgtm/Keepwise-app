@@ -5,6 +5,16 @@
       "file": "content/agebands/15-16.mdx",
       "phrase": "coach",
       "reason": "Age-band parenting-posture term only (co-use → co-set → coach → consult), per spec §10.3. Never service/membership framing."
+    },
+    {
+      "file": "features/check-anything/logic/signals.ts",
+      "phrase": "coach",
+      "reason": "Pattern list only, never shown to anyone: 'coach' is one of the words for a trusted person (teacher, coach, mum) in a rule that spots messages asking a young person to keep something from them. Not service or membership framing."
+    },
+    {
+      "file": "features/request-check/logic/english-words.generated.ts",
+      "phrase": "coach",
+      "reason": "Generated English word list used only to tell English text from other scripts; 'coach' is an ordinary dictionary word in it and is never shown to anyone."
     }
   ]
 }
