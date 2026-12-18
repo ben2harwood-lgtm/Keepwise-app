@@ -6,10 +6,12 @@ const purchase: AccountPurchase = { id: "intent", tier: "system", amount_pence: 
   paid_at: "2026-11-01T12:00:00.000Z", period_end: "2027-11-01T12:00:00.000Z", refunded: false, session_id: null };
 afterEach(() => vi.unstubAllEnvs());
 describe("refund window from the captured purchase", () => {
-  it("includes day 14, denies future captures, refunds and the next millisecond", () => {
-    const paid = Date.parse(purchase.paid_at!); const end = paid + 14 * 86400000;
-    expect(refundEligible(purchase, end)).toBe(true);
-    expect(refundEligible(purchase, end + 1)).toBe(false);
+  it("runs to the end of the 14th UK day (or next working day), denies future captures, refunds and the next millisecond", () => {
+    // Paid Sunday 1 Nov 2026 at noon: the 14th day is Sunday 15 Nov, so it runs to the end of Monday 16 Nov (GMT).
+    const paid = Date.parse(purchase.paid_at!); const end = Date.parse("2026-11-17T00:00:00Z");
+    expect(refundEligible(purchase, paid + 14 * 86400000 + 6 * 3600000)).toBe(true);
+    expect(refundEligible(purchase, end - 1)).toBe(true);
+    expect(refundEligible(purchase, end)).toBe(false);
     expect(refundEligible(purchase, paid - 1)).toBe(false);
     expect(refundEligible({ ...purchase, refunded: true }, paid)).toBe(false);
     expect(refundEligible({ ...purchase, paid_at: null }, paid)).toBe(false);

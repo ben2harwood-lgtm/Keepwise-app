@@ -9,10 +9,18 @@ import { POST } from "../app/api/ops/retention/route";
 
 const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_subject: `s${i}`, due: `2024-01-01T00:00:${String(i % 60).padStart(2, "0")}Z` });
 /** A fake database: `members` is the full lapsed list; kws_lapsed_members pages it by (ended, id). */
-function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]> } = {}) {
+function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[] } = {}) {
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
   const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
     calls.push({ fn, args });
+    if (fn === "kws_set_access_days") return { data: null, error: null };
+    if (fn === "kws_lapsed_signins") {
+      const sorted = [...(opts.signIns ?? [])].sort((a, b) => a.due.localeCompare(b.due) || a.auth_subject.localeCompare(b.auth_subject));
+      const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.auth_subject === args.after_id) + 1 : 0;
+      return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
+    }
+    if (fn === "kws_erase_signin") return { data: null, error: opts.signInRefuse?.includes(args.subject as string) ? { message: "P0001: not_lapsed" } : null };
     if (fn === "kws_lapsed_members") {
       if (opts.listError) return { data: null, error: { message: "boom" } };
       const sorted = [...members].sort((a, b) => a.due.localeCompare(b.due) || a.user_id.localeCompare(b.user_id));
@@ -43,12 +51,45 @@ describe("retention run time", () => {
 });
 
 describe("eraseLapsedMembers", () => {
+  it("uses independent job receipts without the member signing key and reports only the pending cancellation", async () => {
+    vi.stubEnv("ERASURE_RECEIPT_SECRET", undefined);
+    try {
+      const { db, calls } = fakeDb([row(1), row(2), row(3)], { refuse: { s2: "cancellation_pending" } });
+      const finish = vi.fn(async (_db: SupabaseClient, _receipt: string) => {});
+      const now = new Date();
+      const dry = await eraseLapsedMembers(db, now, { dryRun: true });
+      const run = await eraseLapsedMembers(db, now, { dryRun: false, finish });
+      expect(dry.found).toBe(3);
+      expect(run).toMatchObject({ found: dry.found, erased: 2, held: [{ user: "u0002", reason: "cancellation_pending" }] });
+      const attempts = calls.filter(c => c.fn === "kws_erase_lapsed").map(c => c.args);
+      expect(new Set(attempts.map(a => a.receipt_hash)).size).toBe(3);
+      expect(finish).toHaveBeenCalledTimes(2);
+      for (const [index, subject] of ["s1", "s3"].entries()) {
+        const key = finish.mock.calls[index][1];
+        expect(attempts).toContainEqual(expect.objectContaining({ subject, receipt_hash: receiptHash(key) }));
+      }
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it("a dry run counts pending jobs and lapsed members and changes nothing", async () => {
     const { db, calls } = fakeDb([row(1), row(2), row(3)], { pending: ["p1"] }); const finish = vi.fn();
     const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, finish, receipt });
     expect(calls[0]).toEqual({ fn: "kws_lapsed_members", args: { at: "2029-03-14T23:59:00.000Z", max_rows: 100 } });
     expect(calls.some(c => c.fn === "kws_erase_lapsed")).toBe(false); expect(finish).not.toHaveBeenCalled();
     expect(result).toMatchObject({ pending: 1, finished: 0, found: 3, erased: 0, held: [], dryRun: true });
+  });
+
+  it("mirrors the access period first, then lists and deletes abandoned sign-ups through the locked re-check (Astra, PR 76 round 7)", async () => {
+    const signIns = Array.from({ length: 101 }, (_, i) => ({ auth_subject: `a${String(i).padStart(3, "0")}`, due: "2028-01-01T00:00:00Z" }));
+    const { db, calls } = fakeDb([], { signIns, signInRefuse: ["a003"] });
+    const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish: vi.fn(), receipt, accessDays: 365 });
+    expect(calls[0]).toEqual({ fn: "kws_set_access_days", args: { days: 365 } });
+    expect(calls.filter(c => c.fn === "kws_lapsed_signins")).toHaveLength(2); // paged
+    expect(calls).toContainEqual({ fn: "kws_erase_signin", args: { subject: "a000", at: "2029-03-14T23:59:00.000Z" } });
+    expect(result.signIns).toEqual({ found: 101, erased: 100, held: 1 });
+    const dry = fakeDb([], { signIns });
+    expect((await eraseLapsedMembers(dry.db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, receipt })).signIns).toEqual({ found: 101, erased: 0, held: 0 });
+    expect(dry.calls.some(c => c.fn === "kws_erase_signin")).toBe(false);
   });
 
   it("erases through the locked re-check with the receipt's hash and the same cutoff, then finishes the provider step", async () => {
@@ -139,6 +180,14 @@ describe("POST /api/ops/retention", () => {
     const response = await call(`Bearer ${SECRET}`);
     expect(response.status).toBe(200); expect(response.headers.get("cache-control")).toContain("no-store");
     expect(await response.json()).toMatchObject({ found: 2, erased: 0, dryRun: true });
-    expect(fake.calls.every(c => c.fn === "kws_lapsed_members")).toBe(true);
+    expect(fake.calls.every(c => c.fn === "kws_lapsed_members" || c.fn === "kws_lapsed_signins")).toBe(true);
+  });
+
+  it("erases only with RETENTION_ERASE=1, the switch the privacy notice reads", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_ERASE", "");
+    const fake = fakeDb([row(1)]); mocks.db = fake.db;
+    const refused = await call(`Bearer ${SECRET}`, { mode: "erase" });
+    expect(refused.status).toBe(409); expect(await refused.json()).toEqual({ error: "erase_off" });
+    expect(fake.calls).toHaveLength(0);
   });
 });

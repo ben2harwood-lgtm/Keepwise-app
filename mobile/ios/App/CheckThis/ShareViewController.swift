@@ -2,27 +2,65 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// "Check with KeepWise" in the share sheet. Takes the shared text or link, leaves it in the app group
-/// for the app, and opens the app on the scam checker. Nothing is sent anywhere from here.
+/// When enabled, save in the app group and ask the system to open KeepWise.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
+    private let done = UIButton(type: .system)
     private var started = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        label.text = "Opening KeepWise…"
+        label.text = "KeepWise"
         label.font = .preferredFont(forTextStyle: .headline)
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(label)
+        done.setTitle("Done", for: .normal)
+        done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        done.titleLabel?.adjustsFontForContentSizeCategory = true
+        done.isHidden = true
+        // The stack collapses its hidden button to zero height until a result is ready.
+        let targetHeight = done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48)
+        targetHeight.priority = .defaultHigh
+        targetHeight.isActive = true
+
+        let scroll = UIScrollView()
+        let stack = UIStackView(arrangedSubviews: [label, done])
+        stack.axis = .vertical
+        stack.spacing = 16
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scroll)
+        scroll.addSubview(stack)
+        let margins = view.layoutMarginsGuide
+        let content = scroll.contentLayoutGuide
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            label.leadingAnchor.constraint(greaterThanOrEqualTo: view.layoutMarginsGuide.leadingAnchor),
+            scroll.leadingAnchor.constraint(equalTo: margins.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
+            scroll.topAnchor.constraint(equalTo: margins.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: margins.bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: content.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            stack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
         ])
+    }
+
+    private func prepareResult(_ message: String, action: Selector) {
+        label.text = message
+        done.addTarget(self, action: action, for: .touchUpInside)
+        UIAccessibility.post(notification: .layoutChanged, argument: label)
+    }
+
+    private func showResult(_ message: String) {
+        prepareResult(message, action: #selector(dismissResult))
+        done.isHidden = false
+    }
+
+    @objc private func dismissResult() {
+        extensionContext?.completeRequest(returningItems: nil)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -34,34 +72,55 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func handOver() async {
+        // A new share replaces whatever an earlier one left waiting, even if this one then fails, so the app can
+        // never open someone's earlier screenshot or text by mistake. Only this request's result is saved.
+        SharedImageInbox.discard()
+        SharedInbox.discard()
+        let request = ShareRequest.begin()
+        // Until the checker is live, nothing is read or saved: say so straight away.
+        guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
+            showResult("Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved.")
+            return
+        }
+        guard ShareRequest.current()?.id == request else {
+            await finish(saved: false)
+            return
+        }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
-            await finish(saved: SharedImageInbox.put(jpeg))
+            // A newer share started while this one was reading: it wins, and this result is dropped.
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
+            await finish(saved: SharedImageInbox.put(jpeg, request: request))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
-            await finish(saved: SharedInbox.put(text))
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
+            await finish(saved: SharedInbox.put(text, request: request))
             return
         }
-        label.text = offeredImage
+        showResult(offeredImage
             ? "KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot instead."
-            : "KeepWise can check text, links and screenshots."
-        try? await Task.sleep(nanoseconds: 2_400_000_000)
-        extensionContext?.completeRequest(returningItems: nil)
+            : "KeepWise can check text, links and screenshots.")
     }
 
     @MainActor
     private func finish(saved: Bool) async {
         if saved {
-            if let url = URL(string: "keepwise://check") { openApp(url) }
-            label.text = "Open KeepWise to see the check."
-            try? await Task.sleep(nanoseconds: 600_000_000)
+            label.text = "Open KeepWise to continue."
+            if await extensionContext?.open(SharedInbox.wakeURL) != true {
+                prepareResult("Tap Done, then open KeepWise.", action: #selector(dismissShare))
+                done.isHidden = false
+                return
+            }
+            dismissShare()
         } else {
-            label.text = "KeepWise couldn't save that for checking. Please try again."
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            showResult("KeepWise couldn't save that for checking. Please try again.")
         }
+    }
+
+    @objc private func dismissShare() {
         extensionContext?.completeRequest(returningItems: nil)
     }
 
@@ -87,7 +146,7 @@ final class ShareViewController: UIViewController {
                     if let jpeg { return jpeg }
                 } else if let data = loaded as? Data, let jpeg = SharedImageInbox.shrink(data: data) {
                     return jpeg
-                } else if let image = loaded as? UIImage, let jpeg = Self.shrink(image) {
+                } else if let image = loaded as? UIImage, let jpeg = SharedImageInbox.shrink(image: image) {
                     return jpeg
                 }
             }
@@ -102,23 +161,6 @@ final class ShareViewController: UIViewController {
                 done.resume(returning: url.flatMap { SharedImageInbox.shrink(url: $0) })
             }
         }
-    }
-
-    /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
-    /// it upright, instead of re-encoding the full picture.
-    private static func shrink(_ image: UIImage) -> Data? {
-        let size = image.size
-        let longest = max(size.width, size.height)
-        guard longest > 0 else { return nil }
-        let scale = min(1, SharedImageInbox.maxSide / longest)
-        let target = CGSize(width: max(1, (size.width * scale).rounded()), height: max(1, (size.height * scale).rounded()))
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))
-        }
-        guard let cgImage = drawn.cgImage else { return nil }
-        return SharedImageInbox.encode(cgImage)
     }
 
     /// Plain text first, then a web link.
@@ -143,17 +185,5 @@ final class ShareViewController: UIViewController {
         var seen = Set<String>()
         let joined = parts.filter { seen.insert($0).inserted }.joined(separator: "\n")
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    /// Extensions can't call UIApplication.open directly; walk the responder chain to the app object.
-    private func openApp(_ url: URL) {
-        var responder: UIResponder? = self
-        while let current = responder {
-            if let application = current as? UIApplication {
-                application.open(url, options: [:], completionHandler: nil)
-                return
-            }
-            responder = current.next
-        }
     }
 }

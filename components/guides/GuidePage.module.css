@@ -95,6 +95,7 @@
   line-height: var(--kw-leading-body);
 }
 
+.meta a,
 .sourceList a,
 .back a,
 .cardLink {
@@ -132,9 +133,18 @@
 
 .card {
   display: grid;
+  align-content: start;
   gap: var(--kw-space-2);
   min-width: 0;
   padding: var(--kw-space-5);
+}
+
+.card summary {
+  min-height: var(--kw-tap);
+  padding-block: var(--kw-space-2);
+  cursor: pointer;
+  color: var(--kw-color-link);
+  font-weight: 600;
 }
 
 .cardLink {
@@ -153,5 +163,47 @@
 @media (max-width: 239.98px) {
   .title {
     font-size: var(--kw-text-title-1);
+  }
+}
+
+.sheet button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: var(--kw-leading-title);
+}
+
+@media print {
+  .sheet button,
+  .page:has([data-print-test]) .hero,
+  .body:has([data-print-test]) > :not(.sheet) {
+    display: none;
+  }
+
+  .body:has([data-print-test]),
+  .sheet:has([data-print-test]) {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: white;
+    box-shadow: none;
+  }
+
+  .sheet,
+  .sheet * {
+    color: black;
+  }
+
+  .sheet .sourceList,
+  .sheet .note {
+    margin-block: 8pt;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .sheet a::after {
+    content: " " attr(href);
+    display: block;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
   }
 }

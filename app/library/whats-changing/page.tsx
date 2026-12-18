@@ -3,8 +3,15 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getHouseholdConsultations } from "../../../lib/member/changes";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MemberChanges } from "../../../components/MemberChanges";
-export const metadata = { title: "What's changing" };
+import { MemberGuideChanges } from "../../../components/guides/MemberGuideChanges";
+export const metadata = { title: "What's changed" };
 export default async function WhatsChangingPage() {
   await requireLibraryAccess();
-  return <MemberFrame title="What's changing"><MemberChanges consultations={getHouseholdConsultations()} /></MemberFrame>;
+  return (
+    <MemberFrame title={metadata.title}>
+      <MemberChanges consultations={getHouseholdConsultations()}>
+        <MemberGuideChanges />
+      </MemberChanges>
+    </MemberFrame>
+  );
 }

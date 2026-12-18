@@ -514,3 +514,84 @@ textarea.input {
   background: var(--kw-color-surface);
   box-shadow: var(--kw-shadow-1);
 }
+
+/* The first hour prints as a continuous checklist, with each step kept together. */
+@media print {
+  .urgentBand {
+    padding: 0 0 4pt;
+    border-bottom: 2pt solid;
+    background: white;
+    color: black;
+    font: bold 12pt/1.2 Arial, sans-serif;
+  }
+
+  .urgentBand > div,
+  .firstHour .hero,
+  .firstHour .hero > div,
+  .firstHour .stack {
+    display: block;
+    padding: 0;
+  }
+
+  .firstHour .title {
+    max-width: none;
+    margin-top: 6pt;
+    font-size: 16pt;
+  }
+
+  .firstHour .panel {
+    margin-top: 7pt;
+    padding: 0;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  .firstHour .panelHead {
+    gap: 4pt;
+  }
+
+  .firstHour .stepNumber,
+  .firstHour .panelTitle {
+    display: block;
+    width: auto;
+    height: auto;
+    font: bold 12pt/1.2 Arial, sans-serif;
+  }
+
+  .firstHour .stepNumber::after {
+    content: ".";
+  }
+
+  .firstHour .panelBody {
+    margin: 0;
+    font: 11pt/1.22 Arial, sans-serif;
+  }
+
+  .firstHour .panelBody p,
+  .firstHour .panelBody ul,
+  .firstHour .panelBody li,
+  .firstHour .legend {
+    max-width: none;
+    margin: 1.5pt 0 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .firstHour .callout {
+    margin-top: 3pt;
+    padding: 0 0 0 5pt;
+    border-color: black;
+    border-radius: 0;
+  }
+
+  .firstHour a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  .firstHour .source {
+    margin-top: 8pt;
+    font: 9pt/1.2 Arial, sans-serif;
+    break-inside: avoid;
+  }
+}

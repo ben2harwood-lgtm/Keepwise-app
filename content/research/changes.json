@@ -1,0 +1,13 @@
+{
+  "$comment": "What changed in the research library, newest first. Each entry is a dated, public note. Corrections to published summaries also go in content/corrections/log.json (Team 10).",
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Corrected after a second review: Ofcom harmful-content figures now have separate denominators, the under-16 notification step applies only to large services, refund figures updated to the regulator's 11 December dashboard, and several short answers narrowed to what the sources show."
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Library drafted: eight big-question summaries from 31 sources. Not yet published."
+    }
+  ]
+}

@@ -77,7 +77,9 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
     client = pg.getPgClient(DATABASE);
     await client.connect();
     await client.query(HOSTED_BASELINE);
-    for (const file of SQL_FILES) {
+    // Internal Circle rehearsals only. Never part of the hosted install list.
+    const files = process.env.CIRCLE_TEST_ADULTS?.trim() ? [...SQL_FILES, "supabase/migrations/kw_circle.sql"] : SQL_FILES;
+    for (const file of files) {
       const text = await readFile(path.join(ROOT, file), "utf8");
       const sha256 = createHash("sha256").update(text).digest("hex");
       const applied = await client.query("select sha256 from local_stack.applied where file = $1", [file]);
@@ -120,7 +122,13 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
     const apiUrl = `http://127.0.0.1:${server.address().port}`;
     return {
       apiUrl, outboxDir, sql, stop,
-      env: { LOCAL_BILLING: "1", BILLING_MODE: "off", NEXT_PUBLIC_LEGAL_NAME: "Fictional Local Seller", NEXT_PUBLIC_LEGAL_ADDRESS: "1 Fictional Street, Test Town", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test", SUPABASE_URL: apiUrl, SUPABASE_ANON_KEY: KEYS.anon, SUPABASE_SERVICE_ROLE_KEY: KEYS.service, APP_URL: appUrl },
+      /** A second, separate connection (for tests of concurrent transactions). The caller ends it. */
+      connect: async () => { const extra = pg.getPgClient(DATABASE); await extra.connect(); return extra; },
+      env: { LOCAL_BILLING: "1", BILLING_MODE: "off", NEXT_PUBLIC_LEGAL_NAME: "Fictional Local Seller Ltd",
+        NEXT_PUBLIC_COMPANY_NUMBER: "TEST0001", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Fictional Street, Test Town",
+        NEXT_PUBLIC_LEGAL_ADDRESS: "1 Fictional Street, Test Town", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test",
+        ERASURE_RECEIPT_SECRET: "local-stack-fictional-erasure-secret",
+        SUPABASE_URL: apiUrl, SUPABASE_ANON_KEY: KEYS.anon, SUPABASE_SERVICE_ROLE_KEY: KEYS.service, APP_URL: appUrl },
     };
   } catch (error) { await stop().catch(() => {}); throw error; }
 }

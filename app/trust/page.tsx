@@ -1,22 +1,28 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
-import { CORRECTION_PROMISE_HOURS } from "../../lib/trust/corrections";
+import { trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
+import { salesShown, servedPath } from "../../lib/release";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
+const INDEPENDENCE = "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.";
+const REVIEW = "No outside specialist has reviewed our advice yet.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust"),
   title: "How KeepWise checks its advice",
   description: LEDE,
 };
 
 /**
  * /trust (KW139, Team 10 Trust and sources): the trust strategy's seven questions, answered with today's real
- * workflow only. Every claim here is in content/claims/register.json. Off the launch list until Ben publishes it.
+ * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
 export default function TrustPage() {
   const email = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
@@ -31,11 +37,11 @@ export default function TrustPage() {
                 KeepWise is run by its founder, Ben. Much of the drafting, coding and checking is done by AI models
                 working to written rules. Ben approves every claim we make about KeepWise and decides what is published.
               </p>
-              <p>
-                No outside specialist has reviewed our advice yet. When one does, we will name them on{" "}
+              {trustPageClaim("CLM-011", REVIEW) && <p>
+                {REVIEW} When one does, we will name them on{" "}
                 <Link href="/trust/people">who is behind KeepWise</Link>, with their permission, and say exactly what
                 they looked at.
-              </p>
+              </p>}
             </div>
           </section>
         </li>
@@ -113,9 +119,8 @@ export default function TrustPage() {
             <h2 id="q-wrong" className={styles.h2}>6. What happens when you get something wrong?</h2>
             <div className={styles.prose}>
               <p>
-                We fix or withdraw a wrong set-up step within {CORRECTION_PROMISE_HOURS} hours of confirming it, and
-                record what changed, why and when in the <Link href="/trust/corrections">correction log</Link>. We
-                never quietly rewrite published advice.
+                For corrections and withdrawals, see the <Link href="/trust/corrections">correction log</Link> for
+                what changed, why and when.
               </p>
               <p>
                 {email ? (
@@ -132,16 +137,19 @@ export default function TrustPage() {
             <h2 id="q-money" className={styles.h2}>7. Who pays for KeepWise?</h2>
             <div className={styles.prose}>
               <p>
-                Families who choose a membership. The guides are free.{" "}
-                No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.
+                Families who choose a membership. The guides are free.
+                {trustPageClaim("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>
-                See <Link href="/pricing">what membership costs</Link> and <Link href="/privacy">how we handle your data</Link>.
+                See {salesShown() && servedPath("/pricing") && (
+                  <span data-kw-buy><Link href="/pricing">what membership costs</Link> and </span>
+                )}<Link href="/privacy">how we handle your data</Link>.
               </p>
             </div>
           </section>
         </li>
       </ol>
+      <Research surface="/trust" />
       <p className={styles.note}>
         This page describes how KeepWise works today, not plans. Edition 7 December 2026.
       </p>

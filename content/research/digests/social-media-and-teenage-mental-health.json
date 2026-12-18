@@ -1,0 +1,106 @@
+{
+  "slug": "social-media-and-teenage-mental-health",
+  "order": 1,
+  "shelf": "children-and-screens",
+  "question": "Does social media harm teenagers' mental health?",
+  "appliesTo": "Teenagers, mostly aged 11 to 17. Most studies are from outside the UK. The Scottish review covers digital media at all ages, a wider question than teenage social media.",
+  "answers": [
+    {
+      "heading": "Is more time on social media linked with poorer mental health?",
+      "certainty": "strong",
+      "why": "Many studies agree on a small average link. This is about a link on average, not about cause.",
+      "text": "Yes, slightly, on average, in studies that look at teenagers at one point in time. Those who spend more time on social media report slightly poorer mental health, and the link is small.",
+      "claims": [
+        "dsit-small-link",
+        "scot-mixed"
+      ]
+    },
+    {
+      "heading": "Does social media cause poorer mental health?",
+      "certainty": "limited",
+      "why": "The UK review panel said the ability to tell whether it causes changes remains poor, and most studies can't show cause.",
+      "text": "Nobody can say yet. Struggling teenagers may use it more, or other things in their lives may explain the link.",
+      "claims": [
+        "dsit-cause-poor",
+        "dsit-review-quality",
+        "scot-longitudinal"
+      ]
+    },
+    {
+      "heading": "Will cutting down improve my teenager's mental health?",
+      "certainty": "limited",
+      "why": "The UK pilot trial we found couldn't separate social media from the phone itself.",
+      "text": "Research can't tell you yet. The UK pilot trial we found couldn't isolate social media, and its tentative improvements weren't maintained.",
+      "claims": [
+        "dsit-no-trial-then",
+        "sullivan-pilot-result"
+      ]
+    }
+  ],
+  "uncertainty": "Whether social media causes poorer mental health, or whether struggling teenagers use it more, is still unknown.",
+  "implication": "Notice what your teenager sees and does online, and how they're sleeping and feeling, as well as how long they spend. If you're worried about their mood for more than a couple of weeks, talk to them and to their GP.",
+  "evidence": [
+    {
+      "claims": [
+        "dsit-small-link",
+        "dsit-review-quality",
+        "dsit-cause-poor",
+        "dsit-no-trial-then"
+      ]
+    },
+    {
+      "claims": [
+        "scot-mixed",
+        "scot-longitudinal",
+        "scot-support"
+      ]
+    },
+    {
+      "claims": [
+        "sullivan-pilot-result"
+      ]
+    },
+    {
+      "claims": [
+        "hbsc-problematic-rise",
+        "ofcom-harmful-recall",
+        "ofcom-harm-feed",
+        "ofcom-happy"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Some researchers and campaigners argue that smartphones and social media are a main cause of a rise in teenage anxiety and depression. The UK and Scottish reviews found the research doesn't yet show that.",
+    "claims": [
+      "dsit-cause-poor",
+      "scot-mixed"
+    ]
+  },
+  "official": {
+    "text": "Separate rules on who can hold a social media account are going through Parliament: see our summary on the law.",
+    "links": [
+      {
+        "href": "/research/children-and-the-law-online",
+        "label": "What's changing in the law for children online"
+      }
+    ]
+  },
+  "wedDo": {
+    "text": "Pay attention to what they see and do, keep phones out of bedrooms at night, and keep talking. Use settings to support that, not instead of it.",
+    "why": "The reviews can't show that a time limit on its own helps, and a phone in the bedroom at night can cut into sleep."
+  },
+  "changeMind": "A well-run trial showing that reducing social media alone improves mental health over months, or that it doesn't.",
+  "links": [
+    {
+      "href": "/trust/evidence/phones-out-of-bedrooms-at-night",
+      "label": "Trust centre card on phones at night"
+    }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}

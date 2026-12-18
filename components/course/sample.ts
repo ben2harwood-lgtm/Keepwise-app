@@ -1,0 +1,62 @@
+import { help } from "./hints";
+import { hmm, ok, type Route } from "./types";
+
+export const PRACTICE = "Fictional practice. No call or message is sent.";
+
+// A standalone shared challenge. Keep the full sessions and their progress separate.
+export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
+  name: "Short practice round",
+  how: "Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
+  steps: [
+    {
+      kind: "choice",
+      ...help.voucher,
+      title: "What would you do first?",
+      message: {
+        from: "Pat from your team (new number)",
+        text: "I’m buying our team shirts. Can you send a photo of the gift card code so I can pay before the shop shuts?",
+      },
+      options: [
+        {
+          label: "Send Pat the photo now",
+          outcome: "retry",
+          feedback: "The sender could spend the gift card. Try again while you still have the code.",
+        },
+        ok("Check with Pat another way", "You still have the code. How could you reach Pat?"),
+        hmm("Ask for a voice note", "A voice might sound like Pat’s. What else would help?"),
+      ],
+    },
+    {
+      kind: "contacts",
+      ...help.contact,
+      title: "Which number would you try?",
+      lead: "Point to one entry in the pretend phone.",
+      contacts: [
+        ok("Pat (saved before today)", "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”"),
+        {
+          label: "Pat (number in the message)",
+          outcome: "retry",
+          feedback: "You reach whoever sent the message. Which number did you have before today?",
+        },
+      ],
+    },
+    {
+      kind: "choice",
+      ...help.ordinary,
+      title: "What about this one?",
+      message: { from: "Pat in the usual team chat", text: "For next season, would you like stripes or plain shirts?" },
+      options: [
+        hmm("Ask Pat to ring first", "What would you be giving away by answering this question?"),
+        ok("Reply with my favourite design", "This time Pat only asks which shirt you like."),
+      ],
+    },
+    {
+      kind: "end",
+      title: "Compare your reasons",
+      body: [
+        "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
+        "You can keep your reasons private.",
+      ],
+    },
+  ],
+};

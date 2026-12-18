@@ -1,43 +1,200 @@
-# KeepWise notices and email (Team 12)
+# KeepWise notices and email (Team 2)
 
 What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, routes under `app/api/notices/**`,
-`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql`.
+`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql` and `kwn_confirmation.sql`. Apply `kwn_renewal_support.sql` after both for the daily support report.
 
 ## What we send
 
 | Email | Who gets it | Can they turn it off? | Why |
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
-| Renewal reminder, early | Yearly members, from 30 days before renewal | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
-| Renewal reminder, second | Yearly members, from 7 days before renewal | No, while the membership renews | DMCC Act 2024 s259 |
+| Cancellation acknowledgement | The paying adult on cancelling renewal, ending immediately or requesting a refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
+| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
+| Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
+| Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
-| Renewal cooling-off notice | Anyone whose renewal payment was just recorded (within 3 days) | No | DMCC Act 2024 s266, a separate notice on the first day of the cooling-off period |
+| Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
-| Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
+| Weekly scam radar | Sign-up closed. Existing choices are retained. The job requires a valid issue for the current UK week. | Yes, as above | Opt-in |
+
+Keep radar off the choices form and reject radar submissions until Team 12 confirms a named editor,
+cover and a valid issue for the next UK week. The first eligible week starts after sign-up.
+Adding an issue to `RADAR_ISSUES` alone does not reopen sign-up.
 
 Rules: no marketing; no household content in any email (the plan stays on the family's device); no tracking
 pixels or tracked links; statutory facts (date, price, how often, how to cancel) come first and stand out.
-The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). The windows
-(30 and 7 days, six months) must match the key pre-contract information: Team 2 states them in
-`lib/offer.ts` and terms section 5 when this sender is switched on.
+The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). For a
+membership bought before then (December 2026 founders) the renewal reminders and the 14 days after a renewal
+are our own promise (terms s6), and their emails say so instead of "the law requires it"
+(`underDmcc` in `lib/billing/subscription.ts`, contract date from `kwn_contract_made`).
 
-Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Founding members are
-`trialing` until their first renewal (trial end), so `trialing` counts as renewing.
+Use `kwn_payment_dates` to check the original order, renewal liability, capture, dispatch and delivery.
+A recorded determination in `info_duty_met` takes precedence over timing. With no determination, the
+calculation protects the extended period unless there is evidence of timely provision. Investigate missing
+dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
+copy counts when saved. A later delivery can extend the commercial promise within the correction window.
+
+We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
+Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
+See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
+
+Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
 ## How a run works
 
-`POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}` (counts only)
-or `{"mode":"send"}`. Once a day is enough. Statutory notices go first; a run sends at most 90 emails (Resend's
-free plan allows 100 a day). Every send is claimed in `notice_sends` before the provider is called and the
-ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Retries, up to 5 attempts in all:
+`POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}`
+or `{"mode":"send"}`. Dry runs read the queue without claiming or sending. Purchase confirmations go first.
+Then the job works by earliest last safe UK day. On a tie, cooling-off notices go before final reminders,
+then early reminders. Opt-ins come last.
+
+| Notice | First due | Last safe day used by the job |
+| --- | --- | --- |
+| Purchase confirmation | At payment | Immediately, flag any unsent on the payment day |
+| Yearly early reminder | 30 days before renewal | 8 days before renewal, because the query switches to the final reminder the next day |
+| Yearly final or eligible monthly reminder | 7 days before renewal | Day before renewal, even if the charge is late in the day |
+| Cooling-off notice | At renewal | Renewal day. The 400-day lookback lets the job recover late notices and does not extend this deadline |
+
+The job subtracts earlier Resend acceptances in `notice_deliveries` since midnight UTC from 90, including
+the payment webhook and confirmation retries. Each claim uses one slot during this run, even on failure.
+The [free plan](https://resend.com/pricing) allows 100 emails per UTC day. The margin is shared with other
+traffic such as sign-in codes. Usage is a snapshot, so avoid overlapping runs. Concurrent sends, unknown
+outcomes and mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
+least 125 ms apart within a run, below the default [team limit of 10 per second](https://resend.com/docs/api-reference/rate-limit).
+A 429 stops further attempts in that run.
+
+Every send is claimed in `notice_sends` before the provider is called. The ledger id and attempt basis
+form the provider's `Idempotency-Key`. Opt-in emails get up to 5 attempts:
 a send the provider refused (`failed`, any 4xx) is retried by any later run. A send whose outcome is unknown (no
 answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
 hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
 dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
-than risk a second copy. A refused key or a rate limit stops the run.
+than risk a second copy. Every notice the law requires (purchase confirmation, renewal reminders, renewal
+notice `cooling_off`) is the exception: no attempt cap, and past the 23 hours it is retried under a new key, so a
+timeout can be retried while the notice remains due. A second copy does no harm; a missing
+one does. The purchase confirmation and renewal notice give a deadline counted from the day they arrive, so every
+try works its words out afresh (new key), and none starts in the last 10 minutes of a UK day. A renewal notice
+stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
+key also stops the run.
 
-No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
-the `users` row and both tables cascade.
+## Cancellations
+
+Apply `kwn_cancellation.sql` after `kwn_ack.sql`. The membership route queues the dated notice in
+`notice_acknowledgements` before Stripe, then attempts billing and asks for an immediate send after the response.
+A failed initial write holds the request without calling Stripe. Later failures leave the original request in the queue.
+The notification time determines an immediate end. Cancelling future renewal uses the period end.
+
+**Ben owns support at hello@keepwise.uk.** Check incoming mail and post daily, including weekends.
+Accept any clear decision. No form or account visit is required. Match the sender to the paying adult and the
+correct subscription and invoice. Keep the original message or postmark securely with the case. Use its sending
+time with an explicit offset, even when read later. Keep just the opaque case reference in the database.
+Check the refund window at that time. Resolve uncertain dates, identity or intervening charges promptly with
+the customer. Preserve the earliest evidence and never restart a deadline on a retry.
+
+From a trusted service session call the following function with bound parameters. Never expose it or the
+service key to a browser. Choose `cancel` for stopping renewal, `end-now` for ending an unpaid renewal, or
+`refund` for cancelling a paid period with a refund. Supply the invoice only for a refund, otherwise null.
+Use `email` or `post` for the channel. The final true permits a new case after the checks above.
+
+```sql
+select * from kwn_request_cancellation(
+  :adult_uuid, :subscription_uuid, :action, :channel, :sent_at, :invoice, :case_reference, true
+);
+```
+
+Check the returned key and original time. For no row or conflicting evidence, investigate immediately and
+acknowledge manually using the best verified date. Check for a prior record before retrying. After recording,
+run the authenticated `POST /api/ops/notices` with `{"mode":"send","only":"cancellations"}` immediately.
+Schedule this same run every five minutes before enabling sales. Test first with `mode` set to `dry-run`,
+then use only the isolated test provider and approved inboxes. Dry runs make no billing or email changes.
+
+- The job retries outstanding billing on the exact subscription using the original time and payment key.
+  A pending refund stays open until provider success or verified refund evidence. Check Stripe for captures,
+  open invoices and refunds before intervening. Never issue a duplicate refund. Return any overpayment to
+  the original card. Confirm the outcome in Stripe and rerun the job.
+- The job retries refused or ambiguous acknowledgements with backoff. A timeout reuses the same key inside
+  23 hours, then gets a fresh key. Accepted mail waits for delivery or bounce. For missing delivery check the
+  provider and promptly send a durable copy by a verified alternative if needed. Keep evidence in the case.
+- Aim for immediate acknowledgement. Monitor 24 hours from account or email notification and the end of
+  the third UK working day after posting. Refund without delay, tracking the end of the 14th UK day after
+  notification. Alerts include failed or uncertain sends, unresolved billing, unconfirmed acknowledgements
+  within six hours of the limit, and refunds within 48 hours. Identical alerts share a key for six hours.
+- Use the alert key to check `notice_acknowledgements` and `notice_sends`. For `check_end`, reconcile the
+  end date and any charges since notification, send a dated correction if needed and clear that flag only
+  after recording the evidence. Never mark email delivered by hand.
+- Monitor missed runs, non-2xx responses and `cancellation_needs_support` independently of the sender.
+  Route these to Ben even if email is down. Inspect `select * from kwn_cancellation_work(now())` privately.
+  No deputy is assumed. Rehearse sender failure, a lost completion write and recovery before live charging.
+
+The notices tables store no email address. The job reads `users.email` at send time. Erasure deletes
+the `users` row and cascades to the choices, action records, sends and deliveries.
+
+## When a reminder fails
+
+- Route the daily job’s `renewal_delivery_needs_support` error to support and alert on missing runs or non-2xx
+  responses. Check `renewalSupport` in the authenticated send or dry-run response for unresolved counts by kind.
+  It includes failed and unknown sends, abandoned claims, bounces, missing delivery after 24 hours and retries
+  awaiting delivery. A provider acceptance alone does not clear a failure.
+- Support should check the undelivered `renewal_*` rows in `notice_sends` and their `notice_deliveries` events
+  privately. Check the provider, limits and address, resolve the cause and run the job again within the sending
+  budget. Never copy addresses into logs. Record a missed window for follow-up, even if the second email succeeds.
+- The next eligible run retries automatically. Refusals and bounces wait at least five minutes, increasing to
+  six hours. An unknown outcome reuses the same key within 23 hours. Later retries use a fresh key. An accepted
+  email without a delivery event becomes due again after 24 hours. The second reminder replaces the early one
+  when its window opens. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
+  visible to support even when no longer due.
+
+## Support: staffed hours and a demonstrated deputy handover
+
+**Accepted hold (Ben, 13 Dec 2026).** Ben alone handles replies to `hello@keepwise.uk` and delivery alerts.
+There is no deputy yet. Before paid sales, publish staffed hours and time the
+[five support cases](../launch/SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover)
+with Ben alone. Keep paid sales within what one person can support.
+
+### Ben's checklist for a busy day
+
+1. Read the protected run response. `due` counts eligible rows by kind. In a dry run, `backlog` estimates
+   what will remain after the available slots, assuming successful claims and sends. In a send run it counts
+   everything left unsent, including retries and rows after a provider stop. `sent` means accepted. Verify
+   delivery separately in `notice_sends.delivered_at` and the provider events.
+2. Route the scheduled endpoint's `notice_deadline_exceptions` error to support. It logs only the count
+   on send runs, including notices capped before a ledger row exists. Save the `exceptions` from each
+   run in the restricted operations record. Each entry gives `kind`, ledger
+   `key`, UK `lastSafeDay` and `reason`, without an email address. Dry runs predict last-day overflow
+   and flag already missed deadlines even when the job has room to catch up (`overdue`).
+   Send runs list unsent items on or past the last safe day, plus late sends (`sentLate`) and expired
+   corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
+   window replaces the early reminder or the renewal removes the final one.
+3. Act the same day. Check remaining provider quota, errors and delivery events. For a refusal or 429,
+   fix the cause or wait for the provider retry interval. For an active claim or retry backoff, allow it to
+   clear. Run the dry run again, then `{"mode":"send"}` while capacity and time remain. Use
+   `{"mode":"send","only":"confirmations"}` for a purchase retry. Never reset a claim or mark mail delivered
+   by hand. Check again after later renewals post, before the 23:50 UK delivery-date guard.
+4. If capacity is insufficient, the sender is off, a run fails or delivery is unconfirmed at the deadline,
+   escalate immediately to Team 2 for an approved alternative delivery route or extra capacity. Record the
+   outcome against each key. Do not send a stale reminder after renewal. Recover still-due cooling-off
+   notices through the job so the cancellation dates are recalculated. Refer expired cases to Team 2.
+
+**300 renewals on one UK day.** Even with no competing email, at least 210 cooling-off notices need
+intervention at the 90 cap. Arrange capacity before that date. In `tests/notices-capacity.test.ts` three
+purchases a day compete with 300 renewals. Both yearly reminder waves clear inside their windows despite
+a refusal and a 429. A separate cohort of 300 eligible monthly reminders also clears by the day before
+renewal. On renewal day the dry run predicts 213 outstanding. One further refusal leaves 86 cooling-off
+notices sent and 214 named exceptions. The test matches each exception to a simulated late delivery over
+the following three days. All 214 missed the renewal-day deadline. The default capacity fails this case.
+
+**Offline handover drill.** Give the person taking over the restricted exception list and the time of
+the last attempt. After the retry delay, check usage again. In this fixture 89 acceptances leave one
+slot, so a rerun still leaves 213 at risk. Escalate before the deadline. With a hypothetical budget of
+303 acceptances that day, a rerun can retry exactly the 214 outstanding keys. Even when the backlog is
+zero, one delivery event is still pending. Reconcile each key with its delivery time before closing it.
+The larger budget exists only in the test. Actual capacity and a staffed handover remain unproven.
+
+## Deadlines that must not slip
+
+- **Before the sale opens:** the sender must be on, because every purchase needs its confirmation email at once.
+  `confirmationsOn()` in `lib/notices/after-payment.ts` is the check Team 2's ready gate can use.
+- **Before 10 Nov 2027:** the daily run must be scheduled and rehearsed (dry run, then a test-mode purchase using
+  a test clock). Rehearse the two cohorts before sales open, including the support alert and retry.
 
 ## Switching it on (Ben's steps, all free)
 
@@ -49,21 +206,30 @@ the `users` row and both tables cascade.
    - `NOTICES_SENDER=resend`
    - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
    - `RESEND_API_KEY` (secret)
+   - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
+     `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered` and `email.bounced`, and copy
+     its signing secret here. Without the secret the sender stays off. The signed send event records
+     electronic dispatch. Delivery of the purchase confirmation opens access. A bounce reopens the
+     notice and an accepted required email without delivery is retried after 24 hours.
    - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
      links already sent)
    - `NOTICES_JOB_SECRET` (secret, 32+ random characters)
 4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
-   `{"mode":"dry-run"}` once first and read the counts.
+   `{"mode":"dry-run"}` first and check the backlog and exceptions. Also schedule `{"mode":"send","only":"confirmations"}`
+   every 15 minutes: it retries any purchase confirmation the webhook's quick send missed (waiting 5 minutes,
+   then longer, up to 6 hours, between tries, and never giving up). `due.purchase_confirmation` in the daily
+   run's answer counts confirmations not yet sent; above zero for a day means look at the sender. Once the sender
+   works again, the next run sends them; nothing needs resetting. Buyers can always download their confirmation
+   (the waiting screen, `/library/emails`, or the refunded view of `/library`).
 5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
    `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` into both the
    "Magic link" and "Confirm sign up" templates (its link format is the one `/auth/callback` needs; see
    `docs/launch/HOSTED_SETUP_NOTES.md` section 2). This moves sign-in mail off the provider's shared, rate-limited sender.
-6. Tell Team 2, who then state the reminder windows in the pre-contract information and switch off Stripe's
-   own upcoming-renewal email (or keep it as a backup; it doesn't count as our reminder).
+6. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
 7. Team 2 updates the privacy notice: the opt-in emails, Resend as the email sender, and that we keep a record of
    which notices were sent (deleted with the account).
 
-Until step 3, `/library/emails` says the optional emails are coming soon and the job answers `sender_off`.
+Until step 3, `/library/emails` shows quarterly reminders as unavailable and the job answers `sender_off`.
 
 For development, `NOTICES_SENDER=outbox` writes each email as a JSON file in `.local-stack/notices-outbox`
 (never in production).

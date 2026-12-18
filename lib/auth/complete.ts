@@ -40,6 +40,7 @@ export async function completeSignIn(
   }
   const response = NextResponse.redirect(destination, { status: 303, headers: AUTH_HEADERS });
   response.cookies.set(SESSION_COOKIE, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
+  response.cookies.set(ERASURE_COOKIE, "", cookieOptions(0));
   response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
   response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
   return response;

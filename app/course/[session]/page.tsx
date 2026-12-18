@@ -1,9 +1,14 @@
 import React from "react";
+import { courseRoutes } from "../../../components/course/worked-examples";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import { returnCardsFor } from "../../../components/course/return-cards";
+import player from "../../../components/course/SessionPlayer.module.css";
+import { mixedReview } from "../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../components/course/sessions";
 import { SessionData, summaries } from "../../../components/course/SessionData";
 import { COURSE_SESSIONS, COURSE_TITLE } from "../../../lib/course/sessions";
@@ -27,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ session: 
   if (!found) return {};
   return {
     title: `${found.meta.title}: session ${found.meta.number} of ${COURSE_TITLE}`,
-    description: `Session ${found.meta.number} of 10 of ${COURSE_TITLE}, a family course for ages 8 to 18 with an adult. The routine: ${found.content.routine}`,
+    description: `Session ${found.meta.number} of 10 of ${COURSE_TITLE}, a family course for ages 8 to 18 with an adult. Choose what to do, then talk it through together.`,
   };
 }
 
@@ -35,6 +40,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
   const found = find((await params).session);
   if (!found) notFound();
   const { meta, content } = found;
+  const routes = courseRoutes(meta.number, content.routes);
   return (
     <>
       <SiteHeader />
@@ -42,10 +48,10 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
         <section className={styles.hero}>
           <div className="narrow">
             <p className={styles.kicker}>
-              <a href="/course">{COURSE_TITLE}</a> · session {meta.number} of 10
+              <Link href="/course" prefetch={false}>{COURSE_TITLE}</Link> · session {meta.number} of 10
             </p>
             <h1 className={styles.title}>{meta.title}</h1>
-            <p className={styles.lede}>The routine your family keeps: {content.routine}</p>
+            <p className={styles.lede}>Let the youngest player choose first. Give them time to decide before you talk it through together.</p>
             <ul className={styles.meta} aria-label="About this session">
               <li>Ages 8 to 18, with an adult</li>
               <li>This exercise doesn&apos;t save or send your answers</li>
@@ -53,9 +59,11 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
           </div>
         </section>
         <div className={`narrow ${styles.stack}`}>
-          <SessionData id="session-data" routes={content.routes} />
-          <SessionPlayer sessionId={meta.id} routes={summaries(content.routes)} paperHref={`/course/${meta.id}/paper`} dataId="session-data" />
-          <section className={`kw-glass ${styles.panel}`} aria-labelledby="for-adults">
+          <SessionData id="session-data" routes={routes} />
+          <SessionPlayer key={meta.id} sessionId={meta.id} routes={summaries(routes)}
+            paperHref={`/course/${meta.id}/paper`} dataId="session-data"
+            review={mixedReview(meta.number)} returnCards={returnCardsFor(meta.id)} />
+          <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
               <p>Every case here is made up. Any of you can skip a step or stop at any time.</p>

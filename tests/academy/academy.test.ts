@@ -1,4 +1,8 @@
 import { existsSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PaperActivity } from "../../components/academy/PaperActivity";
+import { stepSpeech } from "../../components/course/SessionPlayer";
 import { isLaunchPath } from "../../lib/launch";
 import { describe, expect, it } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
@@ -96,6 +100,30 @@ describe("academy tracks", () => {
       expect(activityRoute(t, a).steps).toBe(steps);
       expect(findActivity(t.id, a.id)?.activity).toBe(a);
     }
+  });
+
+  it("asks for a retry for a screenshot of J and accepts telling a grown-up without a copy", () => {
+    const { track, activity } = findActivity("11-12", "first-group-chat")!;
+    const { steps } = activityRoute(track, activity);
+    const chat = steps.find((s) => s.title === "Someone is being picked on");
+    if (chat?.kind !== "choice") throw new Error("Missing group chat choice");
+
+    const screenshot = chat.options.find((o) => /screenshot/i.test(o.label));
+    expect(screenshot?.outcome).toBe("retry");
+    expect(screenshot?.feedback).toMatch(/^Don’t save the picture/);
+    const accepted = chat.options.filter((o) => o.outcome === "next").map((o) => o.label);
+    expect(accepted).toContain("Tell a grown-up you trust what happened");
+    expect(accepted.join(" ")).not.toMatch(/screenshot|save|keep|copy|forward/i);
+    expect(chat.lead).toContain("Don’t keep, save or forward");
+    expect(steps.find((s) => s.kind === "say")?.example.join(" ")).not.toMatch(/screenshot|here’s a copy/i);
+
+    const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
+    const [questions, answers] = paper.split("Answers</h3>");
+    for (const text of [questions, stepSpeech(chat, false)]) {
+      expect(text).toMatch(/Don’t keep, save or forward J’s picture.*Take a screenshot/s);
+    }
+    expect(answers).toContain("Tell a grown-up you trust what happened");
+    expect(answers).not.toMatch(/screenshot|save|keep|copy|forward/i);
   });
 
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {

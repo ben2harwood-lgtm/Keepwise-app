@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPlatform } from "../../../../lib/content";
@@ -33,9 +34,10 @@ export default async function PlatformPage(props: {
     return <MemberFrame title={guide.title}>
       <p>{guide.category} · Prepared 12 November 2026</p>
       {sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
-      <p>Source consulted <time dateTime={guide.source.consulted}>{guide.source.consulted}</time>: <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a>.</p>
+      <p>Pointer to the maker’s help · <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a></p>
+      <p>Source consulted <time dateTime={guide.source.consulted}>{guide.source.consulted}</time></p>
       <p>Menus and eligibility can change. Follow the provider’s current help if a screen differs. No device testing is recorded for this guide.</p>
-      <p><a href="/library/platforms">Back to all app guides</a></p>
+      <p><Link href="/library/platforms" prefetch={false}>Back to all app guides</Link></p>
     </MemberFrame>;
   }
   const article = <ContentArticle doc={doc} kicker="Platform guide" backLabel="Library" />;

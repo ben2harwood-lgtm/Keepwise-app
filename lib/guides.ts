@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { publishedScamTexts } from "../content/guides/scam-texts";
+import { readRecord, text, validDay } from "../contracts/primitives";
 import { byType, type ContentDoc } from "./content";
 import { getArea, type TopicArea } from "./topics/areas";
 
@@ -12,6 +14,9 @@ import { getArea, type TopicArea } from "./topics/areas";
 export interface GuideSource {
   title: string;
   url: string;
+  /** Consultation of this particular page, independent of the guide edit date. */
+  consultedOn?: string;
+  makerHelp?: boolean;
 }
 
 export interface Guide extends ContentDoc {
@@ -20,21 +25,29 @@ export interface Guide extends ContentDoc {
   /** Slug of the topic area the guide sits in (lib/topics/areas.ts). */
   areaSlug: string;
   sourceLinks: GuideSource[];
+  /** A recorded walkthrough of this guide. Only date and device are public. */
+  deviceTest?: { date: string; device: string; record: string };
 }
 
 const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
-function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks"> {
+function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
   const data = fs.existsSync(file) ? matter(fs.readFileSync(file, "utf8")).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",
     areaSlug: typeof data.area === "string" ? data.area : "",
+    deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
+      date: validDay, device: text(100), record: text(500),
+    }) ?? undefined,
     sourceLinks: links
-      .filter((l: unknown): l is GuideSource =>
-        !!l && typeof (l as GuideSource).title === "string" && typeof (l as GuideSource).url === "string")
-      .map(({ title, url }: GuideSource) => ({ title, url })),
+      .filter((link: GuideSource) => typeof link?.title === "string" && link.title.trim()
+        && typeof link.url === "string" && link.url.startsWith("https://") && URL.canParse(link.url))
+      .map(({ title, url, consultedOn, makerHelp }: GuideSource) => ({
+        title, url, makerHelp: makerHelp === true,
+        consultedOn: validDay(consultedOn) ? consultedOn : undefined,
+      })),
   };
 }
 
@@ -42,9 +55,9 @@ let cache: Guide[] | null = null;
 
 /** Every guide, in frontmatter `order`. */
 export function getGuides(): Guide[] {
-  if (cache) return cache;
-  cache = byType("guide").map((doc) => ({ ...doc, ...extras(doc.slug) }));
-  return cache;
+  cache ??= byType("guide").map((doc) => ({ ...doc, ...extras(doc.slug) }));
+  const scamTexts = publishedScamTexts();
+  return scamTexts.length ? [...cache, ...scamTexts] : cache;
 }
 
 export function getGuide(slug: string): Guide | undefined {

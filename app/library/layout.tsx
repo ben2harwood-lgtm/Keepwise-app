@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./dashboard.module.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFragment";
@@ -24,7 +25,7 @@ export default function LibraryLayout({
       <SiteHeader descriptor="Library" />
       <ClearSharedFragment />
       {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
-      <aside className="emergency-band" aria-label="Emergency help">
+      <aside className={`emergency-band ${styles.emergency}`} aria-label="Emergency help">
         <div className="container">
           If something is happening right now, see the{" "}
           <Link href="/emergency">emergency signpost</Link>.

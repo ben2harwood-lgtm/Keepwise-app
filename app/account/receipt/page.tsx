@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../../member.module.css";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
@@ -7,8 +8,11 @@ import { PrintButton } from "../../checklist/PrintButton";
 import { accountPurchases } from "../../../lib/billing/account";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
-import { legal } from "../../../lib/legal";
-import { gbp } from "../../../lib/pricing";
+import { sellerDisclosure } from "../../../lib/legal";
+import { gbpPence, plans } from "../../../lib/pricing";
+import { receiptMembership } from "../../../lib/billing/membership-state";
+import { memberSubscription, ukDay } from "../../../lib/billing/membership-account";
+
 export const dynamic = "force-dynamic";
 export default async function ReceiptPage(props: { searchParams: Promise<{ purchase?: string }> }) {
   const searchParams = await props.searchParams;
@@ -17,13 +21,19 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   const db = getDb(); if (!db) throw new Error("Receipt unavailable");
   const purchase = (await accountPurchases(db, session.user)).find(p => p.id === searchParams.purchase && p.paid_at);
   if (!purchase) notFound();
-  return <><SiteHeader /><main><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
-    <h1 className="page-title">Purchase receipt</h1><p>{legal.name} · {legal.address} · {legal.supportEmail}</p>
+  // If the subscription cannot be read, keep the receipt but never guess its period or renewal.
+  const sub = await memberSubscription(db, session.user).catch(() => undefined);
+  const receipt = receiptMembership(session.user, purchase, sub);
+  return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
+  <div className="container narrow"><div className="kw-glass">
+    <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
-    <p>{purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
-    <p>Paid: {purchase.paid_at} · Paid-through date: {purchase.period_end}</p>
-    <p>Status: {purchase.refunded ? "Refund confirmed" : "Paid"}</p>
+    <p>{purchase.tier === "gift" ? "Gift membership" : receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
+    <p>Paid: {ukDay(receipt.paidAt)} · {purchase.tier === "gift" ? "365 days from redemption. No automatic renewal." : receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
+    {purchase.tier !== "gift" && receipt.message && <p data-kw-commitment>{receipt.message}</p>}
+    {receipt.refund && <p>{receipt.refund}</p>}
+    <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
     <p><PrintButton /></p><Link href="/account">Back to your account</Link>
-  </div></section></main><SiteFooter /></>;
+  </div></div></main><SiteFooter /></>;
 }

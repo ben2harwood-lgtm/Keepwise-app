@@ -1,0 +1,152 @@
+import React, { useEffect, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { FirstPhoneQuestions } from "../components/FirstPhoneQuestions";
+import { FirstPhonePlan, FirstPhonePlanView } from "../components/FirstPhonePlan";
+import { assemblePlan } from "../lib/first-phone/assemble";
+import { STORAGE_KEY, type FirstPhoneChoices } from "../lib/first-phone/choices";
+import { publicFacts } from "../lib/first-phone/plan";
+import * as progress from "../lib/first-phone/progress";
+import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
+import { forgetTemporaryAnswers, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { RecheckReminder } from "../components/notices/RecheckReminder";
+import { claims } from "../content/claims/register.json";
+import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
+
+const push = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("react", async original => ({
+  ...await original<typeof import("react")>(),
+  useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
+  useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
+  useRef: (current: unknown) => ({ current }),
+  useEffect: vi.fn(),
+}));
+afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
+const choices: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
+
+it("makes a plan without writing answers across visits", () => {
+  const localStorage = { setItem: vi.fn(), removeItem: vi.fn(), getItem: () => null };
+  vi.stubGlobal("window", { localStorage, location: { assign: vi.fn() } });
+  FirstPhoneQuestions().props.onFinish(choices);
+  expect(localStorage.setItem).not.toHaveBeenCalled();
+  expect(push).toHaveBeenCalledWith("/plan");
+});
+
+it("offers an unchecked, shared-browser warning before keeping a plan", () => {
+  const plan = assemblePlan(publicFacts, { ...choices, apps: [] });
+  const html = renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} onKeep={vi.fn()} />);
+  expect(html).toContain("Keep my answers on this device");
+  expect(html).toContain("Anyone using this browser");
+  expect(html).toContain('type="checkbox"');
+  expect(html).not.toContain('checked=""');
+});
+
+const calendarClaim = claims.find(c => c.id === "CLM-033")!;
+const originalStatus = calendarClaim.status;
+afterEach(() => { calendarClaim.status = originalStatus; });
+const reminder = <RecheckReminder title="Guide" path="/guides/test" />;
+
+it("passes the rendered claims gate with the current calendar wording", () => {
+  const copy = renderToStaticMarkup(reminder).replace(/<[^>]+>/g, " ");
+  expect(checkRenderedClaims("/guides/test", copy, claims)).toEqual([]);
+});
+
+it.each(["pending-ben", "withdrawn"])("keeps the download without a %s calendar warning", (status) => {
+  calendarClaim.status = status;
+  const html = renderToStaticMarkup(reminder);
+  expect(html).toContain("Add to my calendar");
+  expect(html).not.toContain(calendarClaim.wording);
+  expect(html).not.toContain("aria-describedby");
+});
+
+it("warns before the calendar download about the title and link once approved", () => {
+  calendarClaim.status = "approved";
+  const html = renderToStaticMarkup(reminder);
+  expect(html.split("Add to my calendar")[0]).toMatch(/shared calendar.*guide title and link/i);
+  expect(html).toContain(calendarClaim.wording);
+  expect(html).toMatch(/<p id="([^"]+-warning)">.*<button [^>]*aria-describedby="\1"/);
+});
+
+function browser() {
+  const data = new Map<string, string>();
+  vi.stubGlobal("window", { localStorage: {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => data.set(key, value),
+    removeItem: (key: string) => data.delete(key),
+  } });
+  return data;
+}
+
+it.each([
+  // UTC instants either side of the clock changes and the adjacent BST midnights.
+  ["2026-03-29T00:59:59Z", "2026-03-29", "2026-03-29T01:00:00Z", "2026-03-29"],
+  ["2026-03-29T22:59:59Z", "2026-03-29", "2026-03-29T23:00:00Z", "2026-03-30"],
+  ["2026-10-24T22:59:59Z", "2026-10-24", "2026-10-24T23:00:00Z", "2026-10-25"],
+  ["2026-10-25T00:59:59Z", "2026-10-25", "2026-10-25T01:00:00Z", "2026-10-25"],
+])("uses the shared local day for saved answers at %s and a subsequent file import", async (before, savedDay, after, fileDay) => {
+  vi.stubEnv("TZ", "Europe/London");
+  const today = vi.spyOn(progress, "todayLocal");
+  onTestFinished(() => {
+    today.mockRestore();
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    forgetTemporaryAnswers();
+  });
+  browser();
+  setAnswers(choices, true);
+  const setPlan = vi.fn();
+  vi.mocked(useState).mockReturnValueOnce([assemblePlan(publicFacts, choices), setPlan]);
+  vi.mocked(useEffect).mockImplementationOnce(effect => { effect(); });
+  vi.setSystemTime(new Date(before));
+  const [, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  expect(setPlan).toHaveBeenCalledWith(assemblePlan(publicFacts, choices, savedDay));
+
+  vi.setSystemTime(new Date(after));
+  const file = new File([JSON.stringify(choices)], "answers.json");
+  input.props.onChange({ target: { files: [file] } });
+  await vi.waitFor(() => expect(setPlan).toHaveBeenCalledTimes(2));
+  expect(setPlan).toHaveBeenLastCalledWith(assemblePlan(publicFacts, choices, fileDay));
+  expect(today).toHaveBeenCalledTimes(2);
+});
+
+it("resets persistence when loading a file and clears temporary answers from the account", async () => {
+  const data = browser();
+  const plan = assemblePlan(publicFacts, choices);
+  vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
+  const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  view.props.onKeep(true);
+  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual(choices);
+  const replacement = { ...choices, childPhone: "android" };
+  const file = new File([JSON.stringify(replacement)], "answers.json");
+  input.props.onChange({ target: { files: [file] } });
+  await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
+  expect(data.size).toBe(0);
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  expect(readAnswers()).toBeNull();
+});
+
+it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {
+  const data = browser();
+  const { answersKept } = await import("../lib/first-phone/browser");
+  setAnswers(choices);
+  expect(readAnswers()).toEqual(choices);
+  expect(data.size).toBe(0);
+  setAnswers(choices, true);
+  expect([...data.keys()]).toEqual([STORAGE_KEY]);
+  vi.resetModules();
+  const reopened = await import("../lib/first-phone/browser");
+  expect(reopened.readAnswers()).toEqual(choices);
+  expect(reopened.answersKept()).toBe(true);
+  reopened.setAnswers(choices, false);
+  expect(reopened.readAnswers()).toEqual(choices);
+  expect(data.size).toBe(0);
+  setAnswers(choices, true);
+  const replacement = { ...choices, ageBand: "13-14" } as const;
+  setAnswers(replacement);
+  expect(answersKept()).toBe(false);
+  expect(readAnswers()).toEqual(replacement);
+  expect(data.size).toBe(0);
+  setAnswers(null);
+  expect(readAnswers()).toBeNull();
+});

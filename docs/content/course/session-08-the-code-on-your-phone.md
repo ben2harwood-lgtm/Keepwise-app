@@ -1,6 +1,6 @@
 # Session 8: The code on your phone
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: Own Mind L45 "Read the Ask, Not the Polish"; KeepWise guides "Hi Mum" texts and parcel texts; academy
 CUR-04. Shape and rules as in session 1.
 
@@ -16,9 +16,63 @@ decides.
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 8A.1, 8B.1 and 8C.1.
+
+**A · Adult, read this example**
+
+> A text asks for a sign-in code to renew my puzzle pass. I keep the code private and open my usual puzzle app with my grown-up. It says my pass isn’t due for renewal. We leave the text alone.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A message says our choir recording is locked. I’ve kept the code private. How should we check with the studio?
+
+- Call the studio using our original booking card
+- Call the help number in the message
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “Call the studio using our original booking card” The card came with our booking. We can ask about the recording without giving out the code.
+- A · Try again — “Call the help number in the message” That number came with the request. What did we get when we booked?
+- B · Adult, ask once. How could the club test a microphone without your sign-in code?
+- C · Adult, ask once. What evidence would you want before handing over the keyboard?
+
+On A, hand over to the child for “The pottery booking”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
+## How to start
+
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "Some messages pretend to be from a company or someone we know. They can look very real now.
+**The pottery booking**
+
+Your grown-up is about to text back. What do you say?
+
+> Clay Shed bookings
+>
+> To keep your place at the wheel, reply with the sign-in code we just sent.
+
+- “Text them the code.”
+- “Text back to ask which class.”
+- “Wait, don’t reply.”
+
+**After the choice.** Let the child try again if needed. The code stays private. Your grown-up can deal with the booking.
+
+**Which number will you choose?** Where should your grown-up ask about the pottery class?
+
+- Clay Shed desk (already saved)
+- Clay Shed bookings (number on the text)
+
+**After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
+
+**After the opening check:** "Some messages pretend to be from a company or someone we know. They can look very real now.
 So we don't go by the logo and colours. We read what it wants us to do."
 
 **The case.** A message on a parent's phone, with a parcel company logo: "Your parcel is waiting. Pay £1.49 within 12
@@ -34,6 +88,27 @@ Reveal: "Urgent, but it asks for nothing. That's fine."
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**The team stream**
+
+You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?
+
+> Broadcast crew message
+>
+> We’re testing the microphones. Send over the code on your phone so we can add you to the stream.
+
+- Send the code to the crew
+- Ask for a picture of the microphones first
+- Keep the code to myself and check the setup
+
+**After the choice.** You can sort out your place on the stream without sharing a code.
+
+**Who runs the broadcast?** Which number do you use to ask about the test?
+
+- School media club (already saved)
+- Setup number in the message
+
+**After the check.** The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
 
 **The case.** Four messages (from the Own Mind pack):
 - A: "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below."
@@ -60,6 +135,27 @@ deadline (1 hour), link from inside the message. Check in the game itself.
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
+**A sale on your account**
+
+You’ve sold a keyboard for £140. A text arrives as you’re packing it, followed by a sign-in code. What do you do?
+
+> Marketplace payout desk
+>
+> Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch.
+
+- Ask the buyer for a payment screenshot
+- Keep the code private and hold the parcel
+- Give the desk the code
+
+**After the choice.** You still have the keyboard. Check the sale independently before sending it.
+
+**Has the payment arrived?** Which number do you use to check the order?
+
+- Payout number supplied in the text
+- Marketplace support (already saved)
+
+**After the check.** Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.
+
 **Independent task (decide before any hint).** Four messages. For each: write the ask in one sentence, then choose
 what to do and where to check.
 
@@ -76,6 +172,73 @@ what to do and where to check.
 card, or 159 where the bank takes part.)
 
 **Tonight, off-screen (all routes):** adults show children where the real delivery and bank apps are on their phones.
+
+## A week later
+
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
+
+Your grown-up has a finger over the link. What do you say?
+
+> Crown hire notice
+>
+> Your crown is overdue. Pay the extra hire fee here today.
+
+- “Hang on, leave it alone.”
+- “Open it to see the bill.”
+- “Reply and ask how much.”
+
+**After the choice.** Let the child try again if needed. Your grown-up puts the phone down. What could they do about the crown?
+
+**How will you ask about the crown?** Choose who your grown-up rings about the hire fee.
+
+- Hire fees (number in the notice)
+- Wardrobe hire shop (already saved)
+
+**After the check.** The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
+
+### Route B · Alongside
+
+You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
+
+> Reading trail alert
+>
+> Your points expire at five. Use this link to sign in and move them to your new card.
+
+- Leave the link alone and check my points elsewhere
+- Sign in through the alert
+- Reply asking how many points I have
+
+**After the choice.** You can find out what happens to your points without opening that link.
+
+**What happens to the points?** Where do you ask about the change of card?
+
+- Card transfer line in the alert
+- Reading challenge desk (already saved)
+
+**After the check.** The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
+
+### Route C · Hard cases
+
+Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?
+
+> Café payroll update
+>
+> Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run.
+
+- Use the link before noon
+- Reply with the date of my first shift as a test
+- Leave the form closed and contact work separately
+
+**After the choice.** You can ask about tomorrow’s pay without entering any details.
+
+**What’s happening with payroll?** Which contact do you choose?
+
+- Café payroll office (already saved)
+- New payroll line at the foot of the message
+
+**After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.
 
 ## Notes for reviewers
 

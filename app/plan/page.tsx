@@ -1,4 +1,6 @@
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
+import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -7,6 +9,7 @@ import { PLAN_TITLE } from "../../lib/first-phone/assemble";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { canAccessLibrary } from "../../lib/guard";
 import { getCurrentUser } from "../../lib/access";
+import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
 
@@ -28,20 +31,24 @@ export default async function PlanPage() {
   // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
   const freeOnly = isFreeSiteOnly();
   const isMember = !freeOnly && await canAccessLibrary();
-  const notice = isMember || freeOnly ? null : await planNotice(await getCurrentUser());
+  const user = freeOnly ? null : await getCurrentUser();
+  const notice = isMember || freeOnly ? null : await planNotice(user);
   return (
     <>
       <SiteHeader descriptor="First-phone plan" />
-      <main>
-        <section className="page-hero fp-hero">
-          <div className="container narrow">
+      <main className={`kw-backdrop ${styles.screen}`}>
+        <section className="container narrow">
+          <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
             <p className="eyebrow">Your first-phone plan</p>
             <h1 className="fp-title">{PLAN_TITLE}</h1>
           </div>
         </section>
-        <section className="section fp-section">
-          <div className="container narrow">
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly} />
+        <section className="container narrow">
+          <div className="kw-glass">
+            {isMember && await renewalNotice(user)}
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly}>
+              {!freeOnly && !isMember && !notice && <PurchaseNotes surface="/plan" />}
+            </FirstPhonePlan>
           </div>
         </section>
       </main>

@@ -1,11 +1,10 @@
 import React from "react";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { hasLibraryAccess } from "../../../../lib/access";
-import { shouldServe } from "../../../../lib/launch";
+import { syncLive, syncPaused } from "../../../../lib/sync/switch";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
-import { SharingApp } from "../../../../components/sync/SharingApp";
-import { HelpIfWorried, QuickExit } from "../../../../components/sync/HelpIfWorried";
+import { SharingApp, SharingOff } from "../../../../components/sync/SharingApp";
 
 export const metadata = { title: "Share your household plan", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -19,13 +18,9 @@ export const dynamic = "force-dynamic";
 export default async function SharingPage() {
   const session = await getAdultSession();
   const signedIn = session.status === "authenticated";
-  const on = shouldServe("/api/sync", process.env.LAUNCH_ALL);
+  const on = syncLive();
   return <MemberFrame title="Share your household plan">
     {on ? <SharingApp baseSchema={getMemberSchema()} canStart={signedIn && hasLibraryAccess(session.user)} signedIn={signedIn} />
-      : <>
-        <QuickExit />
-        <p>Sharing the plan between adults is being tested and isn’t switched on yet. Your plan stays in this browser.</p>
-        <HelpIfWorried />
-      </>}
+      : <SharingOff baseSchema={getMemberSchema()} paused={syncPaused()} />}
   </MemberFrame>;
 }

@@ -2,8 +2,9 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../_shell/generated-state";
-import { STORAGE_KEY, parseAnswersFile } from "../../../lib/first-phone/choices";
-import { EMPTY_PROGRESS, PROGRESS_KEY, parseProgress, todayLocal } from "../../../lib/first-phone/progress";
+import { readAnswers } from "../../../lib/first-phone/browser";
+import { EMPTY_PROGRESS, progressFor, todayLocal } from "../../../lib/first-phone/progress";
+import { readSavedProgress } from "../../../components/FirstPhoneWalkthrough";
 import { useMember } from "../../../lib/member/browser";
 import type { MemberSchema } from "../../../lib/member/types";
 import { buildProgramme, type PhoneContext } from "../programme";
@@ -28,10 +29,10 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     if (!showPhone) return;
     function load() {
       try {
-        const storage = window.localStorage;
+        const choices = readAnswers();
         setPhone({
-          choices: parseAnswersFile(storage.getItem(STORAGE_KEY)),
-          progress: parseProgress(storage.getItem(PROGRESS_KEY)),
+          choices,
+          progress: choices ? progressFor(readSavedProgress(facts, choices.childPhone).plans, choices.childPhone) : EMPTY_PROGRESS,
         });
       } catch {
         setPhone(emptyPhone);
@@ -40,7 +41,7 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     load();
     window.addEventListener("storage", load);
     return () => window.removeEventListener("storage", load);
-  }, [showPhone]);
+  }, [showPhone, facts]);
 
   function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState) {
     setNote("");

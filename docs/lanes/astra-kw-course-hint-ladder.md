@@ -1,0 +1,1 @@
+| `astra/kw-course-hint-ladder` | Team 8 Content | Codex | 2 | Course hints and explained answers on repeated choices, including read aloud and adult paper keys. Off by default pending independent review, guides review and Ben’s wording approval. |

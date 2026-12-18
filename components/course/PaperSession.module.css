@@ -1,7 +1,8 @@
 /* Paper version of a course session (Team 8). Liquid Glass tokens only; prints black on white. */
 
-.page {
+main.page {
   min-width: 0;
+  background: var(--kw-color-surface);
   padding-bottom: var(--kw-space-9);
   overflow-wrap: anywhere;
 }
@@ -149,7 +150,6 @@ details[open] > .summary {
   border: 1px solid var(--kw-color-border-strong);
   border-radius: var(--kw-radius-md);
   background: var(--kw-color-surface);
-  break-before: auto;
 }
 
 .answers h3 {
@@ -170,6 +170,11 @@ details[open] > .summary {
 
 .answers p {
   margin: var(--kw-space-1) 0;
+}
+
+.scene {
+  margin-bottom: var(--kw-space-3);
+  break-inside: avoid;
 }
 
 .card {
@@ -205,6 +210,9 @@ details[open] > .summary {
 }
 
 @media print {
+  .answers {
+    break-before: page;
+  }
   .summary {
     padding: 0;
     border: 0;

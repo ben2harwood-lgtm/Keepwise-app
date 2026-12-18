@@ -5,7 +5,7 @@ import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
   MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
-  nextPersonId, personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
+  nextPersonId, personPhrase, readHouseholdMap, OUTSIDE_VIEWER, viewerStands, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { actionName, allActions } from "../../lib/household/plan";
@@ -332,6 +332,16 @@ describe("seen by another adult (household sharing)", () => {
     for (const bad of ["p3", "p1", "p9"]) expect(viewerOf(map, bad as never)).toBe("p1");
   });
 
+  it("an adult who isn't on the map sees nobody as You, and a removed person's choice no longer stands (Astra, PR 76 r6)", () => {
+    const map = family();
+    expect(map.people.map((p) => personLabel(map, p, OUTSIDE_VIEWER))).toEqual(["Adult who made the map", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(allActions(map, OUTSIDE_VIEWER).some((a) => /\byou\b/i.test(a.title) && a.key.startsWith("checks:p1"))).toBe(false);
+    expect(viewerStands(map, null)).toBe(true); expect(viewerStands(map, OUTSIDE_VIEWER)).toBe(true);
+    expect(viewerStands(map, "p2")).toBe(true);
+    expect(viewerStands(map, "p3")).toBe(false); // a child
+    expect(viewerStands(removePerson(map, "p2"), "p2")).toBe(false);
+  });
+
   it("words the viewer's own actions in the second person, with the same keys", () => {
     const map = updatePerson(family(), "p2", { account: "google" });
     const mine = allActions(map, "p2");
@@ -422,5 +432,34 @@ describe("an older relative viewing the shared map", () => {
     expect(actionName(family(), "calls:p5", undefined, "p5")).toBe("Get ready for calls that claim to be family");
     expect(actionName(family(), "firsthour:p5", undefined, "p5")).toBe("Keep the first-hour steps to hand");
     expect(actionName(family(), "calls:p5")).toMatch(/^Talk .+ through calls/);
+  });
+});
+
+describe("Astra post-merge (PR 58) household fixes", () => {
+  it("drops record entries that name a child as taking an action on, or people no longer on the map", () => {
+    const base = family();
+    const [stored, marks] = splitHousehold({ ...base, log: [`${today} own codeword p3`, `${today} own codeword p2`, `${today} done calls:p9`, `${today} done codeword`] });
+    const joined = joinHousehold(readHouseholdMap(stored)!, readHouseholdMarks(marks));
+    expect(joined.log).toEqual([`${today} own codeword p2`, `${today} done codeword`]);
+  });
+
+  it("a later correction that restores a withdrawn guide clears the withdrawal", () => {
+    const entry = (fixedOn: string, action: "corrected" | "withdrawn") => ({ id: `C-${fixedOn}`, page: "/library/platforms/broadband-router",
+      title: "Router guide", action, what: "x", why: "y", reportedOn: fixedOn, confirmedOn: fixedOn, fixedOn });
+    const open = (corrections: ReturnType<typeof entry>[]) =>
+      buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(open([entry("2026-12-10", "withdrawn")]).correction?.action).toBe("withdrawn");
+    expect(open([entry("2026-12-15", "corrected"), entry("2026-12-10", "withdrawn")]).correction).toBeUndefined();
+  });
+
+  it("a grandparent viewing the map reads other people plainly, not as the maker's relations", () => {
+    const one = startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, today);
+    const gran = one.people.find((p) => p.role === "older")!;
+    const child = one.people.find((p) => p.role === "child")!;
+    const partner = one.people.find((p) => p.relation === "partner")!;
+    expect(personPhrase(one, child, gran.id)).toBe("the child");
+    expect(personPhrase(one, partner, gran.id)).toBe("the partner");
+    expect(personPhrase(one, child, partner.id)).toBe("your child");
+    expect(personPhrase(one, child)).toBe("your child");
   });
 });

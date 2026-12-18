@@ -1,0 +1,182 @@
+.lede {
+  max-width: var(--kw-measure-text);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--kw-space-4);
+}
+
+.grid .tile,
+.journey,
+.activity,
+.spotlight,
+.worries {
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-5));
+}
+
+.spotlight,
+.activity,
+.worries,
+.journey {
+  margin-block: var(--kw-space-5);
+}
+
+.tile h2,
+.spotlight h2,
+.journey h2,
+.activity h2 {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  letter-spacing: var(--kw-tracking-title);
+  line-height: var(--kw-leading-title);
+}
+
+.spotlight h2,
+.journey h2 {
+  font-size: var(--kw-text-title-2);
+}
+
+.grid .tile p:last-child,
+.journey p {
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+.grid .tile p:first-child {
+  margin-bottom: var(--kw-space-2);
+  color: var(--kw-color-link);
+  font-size: var(--kw-text-caption);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.activity > p:first-child,
+.activity section > :first-child {
+  margin-top: 0;
+}
+
+.spotlight p,
+.activity > p:last-child {
+  margin-bottom: 0;
+}
+
+.grid a,
+.spotlight a,
+.worries a,
+.journey a,
+.activity a {
+  color: var(--kw-color-link);
+  text-underline-offset: 0.16em;
+}
+
+.worries ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--kw-space-2) var(--kw-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worries a,
+.tile h2 a,
+.spotlight h2 a {
+  display: flex;
+  align-items: center;
+  min-height: var(--kw-tap);
+}
+
+.journey {
+  scroll-margin-top: var(--kw-space-4);
+}
+
+.journey details {
+  margin-block: var(--kw-space-4);
+  border-block-start: 1px solid var(--kw-color-border);
+}
+
+.journey summary {
+  min-height: var(--kw-tap);
+  padding-block: var(--kw-space-3);
+  color: var(--kw-color-accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.journey p + p {
+  margin-top: var(--kw-space-3);
+}
+
+.activity fieldset {
+  margin: var(--kw-space-5) 0;
+  padding: 0;
+  border: 0;
+}
+
+.activity legend,
+.activity h3 {
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  font-weight: 650;
+}
+
+.activity :is(select, input[type="number"]) {
+  height: var(--kw-space-7);
+  margin-block: var(--kw-space-2);
+  border-color: var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+}
+
+.activity fieldset > label {
+  min-height: 56px;
+  border-bottom: 1px solid var(--kw-color-border);
+  cursor: pointer;
+}
+
+.activity input[type="radio"] {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0 var(--kw-space-2) 0 0;
+  vertical-align: middle;
+  accent-color: var(--kw-color-accent);
+}
+
+.activity fieldset > label:has(:checked) {
+  color: var(--kw-color-accent);
+  font-weight: 650;
+}
+
+@media screen {
+  .activity section {
+    margin-block: var(--kw-space-5);
+    padding: var(--kw-space-4);
+    border-radius: var(--kw-radius-md);
+    background: var(--kw-color-surface);
+    box-shadow: var(--kw-shadow-1);
+  }
+}
+
+@media print {
+  .activity,
+  .activity :is(h2, h3, p) {
+    color-scheme: light;
+    color: CanvasText;
+  }
+
+  .activity,
+  .journey,
+  .spotlight,
+  .grid .tile {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -110,6 +110,17 @@ describe("configured native Stripe route with mocked fetch/DB only", () => {
     const f = fixture(); expect((await POST(signed(notification(type)))).status).toBe(204);
     expect(f.rpc.mock.calls[0][1].e.kind).toBe("paid");
   });
+  it("binds a gift to the verified capture and its UK refund deadline, independently of the current price", async () => {
+    const f = fixture();
+    f.row.tier = "gift";
+    expect((await POST(signed())).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledWith("kw005_apply_event", expect.objectContaining({ e: expect.objectContaining({
+      tier: "gift", kind: "paid", giftRefundUntil: "2026-11-21T00:00:00.000Z",
+    }) }));
+    f.session.mode = "subscription";
+    expect((await POST(signed())).status).toBe(503);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+  });
   it("projects the renewal as updates only, without changing the selected package", async () => {
     const f = fixture(); f.row.tier = "stay-current"; f.row.amount_pence = 7900; f.row.price_id = "price_renewal";
     f.price.id = "price_renewal"; f.price.unit_amount = 7900;
@@ -198,8 +209,8 @@ describe("configured native Stripe route with mocked fetch/DB only", () => {
     const f = fixture(); expect((await POST(signed(notification(type, { object: "subscription", id: "sub_fixture" })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
   });
-  it("turning the founding coupon on later still reconciles one-off purchases and their refunds", async () => {
-    vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding-first-year");
+  it("switching to recurring prices still reconciles one-off purchases and their refunds", async () => {
+    vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_newyear");
     const f = fixture(); expect((await POST(signed())).status).toBe(204);
     Object.assign(f.charge, { amount_refunded: 7900, refunded: true });
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_fixture", livemode: false }, "evt_refund")))).status).toBe(204);

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ben",
+    "name": "Ben",
+    "role": "founder",
+    "credentials": ["Published author", "Master’s degree", "Named educator and safeguarding lead for the course"],
+    "confirmed": false,
+    "hasTaught": false,
+    "photo": "",
+    "alt": "",
+    "photoConsent": false,
+    "story": ""
+  },
+  {
+    "id": "lisa",
+    "name": "Lisa",
+    "role": "",
+    "credentials": ["Master’s degree in neuroscience"],
+    "confirmed": false,
+    "hasTaught": false,
+    "photo": "",
+    "alt": "",
+    "photoConsent": false,
+    "story": ""
+  }
+]

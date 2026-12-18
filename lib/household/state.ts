@@ -9,8 +9,8 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, keys,
-  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Relation, type Role, type SharedId,
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
+  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
 export const SLICE = "household-map";
@@ -34,12 +34,22 @@ export type Person = {
   ageBand?: AgeBand;
   /** The day the adult last confirmed a child's age band. Prompts a yearly "still right?" check. */
   bandOn?: string;
+  /** Local day of the most recent phone replacement, never a completion mark. */
+  swapped?: string;
+  charge?: keyof typeof CHARGE_PLACES;
+  away?: typeof AWAY_TIMES[number];
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
   account: AccountId;
   recovery: Link;
   checksWith: Link;
+  /**
+   * A random tag given when someone is added after the map was made, so two browsers that each add someone with
+   * the same first free id can tell different people apart (and the same person apart from an edited copy) when
+   * the shared plan is merged. Not shown, not personal; people from the first questions have none.
+   */
+  k?: string;
 };
 /** One action's done mark, set-aside and owner, as the plan reads them. */
 export type Done = { key: string; day: string; v: number };
@@ -49,10 +59,12 @@ export type Owner = { key: string; owner: PersonId };
 /**
  * Marks, keyed by action: "<day>/<version>" when done, ">"<day> when set aside until a day, "@<person>" when an
  * adult has taken it on, or any of them together in that order ("2026-12-07/1>2027-01-04@p2").
- * Compact on purpose: every action of the largest household fits.
+ * On the same day, /1 (done) precedes /r (phone replaced), then /1r (checked again, version 1).
+ * A second replacement uses /r2, then /1r2. One digit per check keeps even the largest
+ * fully assigned and deferred household inside the slice limit. The count resets daily.
  */
 export type Marks = Record<string, string>;
-const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?))?(?:>(\d{4}-\d{2}-\d{2}))?(?:@(p[1-9]\d?))?$/;
+const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?)?(r[2-9]?)?)?(?:>(\d{4}-\d{2}-\d{2}))?(?:@(p[1-9]\d?))?$/;
 
 /**
  * The household record: "<day> <what> <action>" or "<day> own <action> <person>". What the adult marked or decided,
@@ -83,7 +95,7 @@ export const isPersonId = (value: unknown): value is PersonId => typeof value ==
 /** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
 export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
 export const PERSON_ACTIONS = [
-  "checks", "account", "recovery", "bank", "calls", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
+  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "pact", "ai", "school", "phone", "bedtime", "tablet", "console", "schooldev", "aiadult",
 ] as const;
 /** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
 export const isActionKey = (value: unknown): value is string => {
@@ -97,6 +109,11 @@ export const isActionKey = (value: unknown): value is string => {
 };
 /** The person an action key belongs to, if any. */
 export const keyPerson = (key: string): PersonId | null => (key.split(":")[1] as PersonId | undefined) ?? null;
+/** A phone replacement invalidates these checks for this person only. */
+export function deviceCheckPerson(key: string) {
+  const [kind, id] = key.split(":");
+  return ["phone", "tablet", "console", "app", "schooldev", "downtime", "bedtime"].includes(kind) ? id : undefined;
+}
 const isLink = (value: unknown) => value === "self" || value === "outside" || value === "unsure" || isPersonId(value);
 
 function readPerson(value: unknown): Person | null {
@@ -106,13 +123,17 @@ function readPerson(value: unknown): Person | null {
     relation: oneOf(keys(RELATIONS)),
     ageBand: oneOf(AGE_BANDS),
     bandOn: validDay,
+    swapped: validDay,
+    charge: oneOf(keys(CHARGE_PLACES)),
+    away: oneOf(AWAY_TIMES),
     devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
     apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
     ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
     account: oneOf(keys(ACCOUNTS)),
     recovery: isLink,
     checksWith: isLink,
-  }, ["relation", "ageBand", "bandOn"]);
+    k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
+  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -122,6 +143,19 @@ function readPerson(value: unknown): Person | null {
   }
   if (person.recovery === "outside" || person.recovery === person.id || person.checksWith === "self" || person.checksWith === person.id) return null;
   return person;
+}
+
+/**
+ * Sharing's own note in the member record: the id of the last shared-plan result written into this browser's plan.
+ * Written in the same storage write as the plan, so a retry knows that write is done. No personal data.
+ */
+export const SYNC_SLICE = "household-sync";
+export type StoredSync = { version: 1; applied: string };
+export function readHouseholdSync(value: unknown): StoredSync | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const entry = value as Record<string, unknown>;
+  if (Object.keys(entry).sort().join() !== "applied,version" || entry.version !== 1) return null;
+  return typeof entry.applied === "string" && /^[a-z0-9.]{1,40}$/.test(entry.applied) ? { version: 1, applied: entry.applied } : null;
 }
 
 /** The slice reader registered for the member record. Returns the canonical map or null. */
@@ -144,18 +178,26 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
   return JSON.stringify(map).length <= MAX_MAP_CHARS ? map : null;
 }
 
-type Mark = { done?: { day: string; v: number }; until?: string; owner?: PersonId };
-function readMark(value: unknown): Mark | null {
+type Mark = { done?: { day: string; v: number }; reopen?: { day: string; count: number }; until?: string; owner?: PersonId };
+export function readMark(value: unknown): Mark | null {
   if (typeof value !== "string" || value === "") return null;
   const match = MARK.exec(value);
-  if (!match || (match[1] !== undefined && !validDay(match[1])) || (match[3] !== undefined && !validDay(match[3]))) return null;
+  if (!match) return null;
+  const [, day, version, reopen, until, owner] = match;
+  if (day && (!validDay(day) || (!version && !reopen))) return null;
+  if (until && !validDay(until)) return null;
   return {
-    ...(match[1] ? { done: { day: match[1], v: Number(match[2]) } } : {}),
-    ...(match[3] ? { until: match[3] } : {}),
-    ...(match[4] ? { owner: match[4] as PersonId } : {}),
+    ...(version && { done: { day, v: Number(version) } }),
+    ...(reopen && { reopen: { day, count: Number(reopen.slice(1) || 1) } }),
+    ...(until && { until }),
+    ...(owner && { owner: owner as PersonId }),
   };
 }
-const writeMark = ({ done, until, owner }: Mark) => `${done ? `${done.day}/${done.v}` : ""}${until ? `>${until}` : ""}${owner ? `@${owner}` : ""}`;
+export function writeMark({ done, reopen, until, owner }: Mark): string {
+  const day = done?.day ?? reopen?.day;
+  const swap = reopen ? `r${reopen.count === 1 ? "" : reopen.count}` : "";
+  return `${day ? `${day}/${done?.v ?? ""}${swap}` : ""}${until ? `>${until}` : ""}${owner ? `@${owner}` : ""}`;
+}
 
 export function readLogEntry(value: unknown): LogEntry | null {
   if (typeof value !== "string") return null;
@@ -178,7 +220,9 @@ export function readHouseholdMarks(value: unknown): StoredMarks | null {
       const keys = Reflect.ownKeys(marks);
       return keys.length <= MAX_MARKS && keys.every((key) => {
         const property = Object.getOwnPropertyDescriptor(marks, key);
-        return typeof key === "string" && isActionKey(key) && !!property?.enumerable && "value" in property && readMark(property.value) !== null;
+        if (typeof key !== "string" || !isActionKey(key) || !property?.enumerable || !("value" in property)) return false;
+        const mark = readMark(property.value);
+        return mark !== null && (!mark.reopen || !!deviceCheckPerson(key));
       });
     },
   });
@@ -201,7 +245,16 @@ export function joinHousehold(map: StoredMap, stored: StoredMarks | null): House
       if (rest) marks[key] = rest;
     } else marks[key] = value;
   }
-  return { ...map, marks };
+  // The record keeps only entries about people still on the map, and "took it on" only by adults on it.
+  const keep = (raw: string) => {
+    const entry = readLogEntry(raw);
+    if (!entry) return false;
+    const person = keyPerson(entry.key);
+    if (person !== null && !ids.has(person)) return false;
+    return entry.what !== "own" || (entry.person !== undefined && canOwn(map, entry.person));
+  };
+  const log = map.log?.filter(keep);
+  return { ...map, ...(log ? { log } : {}), marks };
 }
 
 export function splitHousehold({ marks, ...map }: HouseholdMap): [StoredMap, StoredMarks] {
@@ -220,7 +273,34 @@ const blank = (id: PersonId, role: Role): Person => ({
   id, role, devices: [], apps: [], ai: [], account: "unsure", recovery: "unsure", checksWith: "unsure",
 });
 
-/** Question 1: who is in the household. "You" is always first. */
+export type FirstPerson = Exclude<Role, "child"> | AgeBand;
+export type FirstConcern = "scams" | "apps" | "ai";
+
+/** Suggest one follow-up, never infer actual app or AI use from an age band or device. */
+export function firstSuggestion(who: FirstPerson, concern: FirstConcern, devices: DeviceId[]) {
+  const online = devices.some((d) => d !== "landline" && d !== "basic-phone");
+  if (!online || concern === "scams") return null;
+  if (concern === "ai") return who === "5-10" || who === "11-12" || devices.includes("ipad") ? "voice-assistant" : "chatgpt";
+  if (devices.includes("switch")) return "minecraft";
+  if (who === "5-10") return "youtube";
+  return who === "11-12" ? "roblox" : "whatsapp";
+}
+
+/** Keep the same map format and the maker entry even when someone else is the focus. */
+export function firstMap(who: FirstPerson, devices: DeviceId[], confirmed: ReturnType<typeof firstSuggestion>, today: string): HouseholdMap {
+  const draft: Draft = { adults: [], children: [], older: [] };
+  if (who === "adult") draft.adults.push("other-adult");
+  else if (who === "older") draft.older.push("other-relative");
+  else if (who !== "you") draft.children.push(who);
+  const map = startMap(draft, today);
+  const person = map.people.at(-1)!;
+  person.devices = devices;
+  if (confirmed === "voice-assistant" || confirmed === "chatgpt") person.ai.push(confirmed);
+  else if (confirmed) person.apps.push(confirmed);
+  return map;
+}
+
+/** "You" is always first. */
 export function startMap(draft: Draft, today: string): HouseholdMap {
   const people: Person[] = [blank("p1", "you")];
   const add = (person: Omit<Person, "id">) => {
@@ -250,10 +330,22 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
+/** Everyone gets a tag (people from the first questions have none), so a shared plan never has untagged people. */
+export function tagEveryone(map: StoredMap): StoredMap {
+  return map.people.every((person) => person.k !== undefined) ? map
+    : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };
+}
+
+/** Eight random lowercase letters and digits (WebCrypto). */
+function personTag(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+}
+
 export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: string, detail?: Relation | AgeBand): HouseholdMap {
   const id = nextPersonId(map);
   if (!id) return map;
-  const person = blank(id, role);
+  const person: Person = { ...blank(id, role), k: personTag() };
   if (role === "child") Object.assign(person, { ageBand: (detail as AgeBand) ?? AGE_BANDS[0], bandOn: today });
   else person.relation = (detail as Relation) ?? RELATIONS_FOR[role][0];
   return { ...map, people: [...map.people, person] };
@@ -291,6 +383,25 @@ export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Om
     const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
     return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
   }) };
+}
+
+/** Replace only the chosen phone. The same model can be new, and the map lists device types once. */
+export function replacePhone(map: HouseholdMap, id: PersonId, phone: NewPhone, today: string, old?: Mobile): HouseholdMap {
+  const person = map.people.find(p => p.id === id);
+  if (!person) return map;
+  const previous = old ?? person.devices.find(isMobile);
+  const devices = previous ? person.devices.map(d => d === previous ? phone : d) : [...person.devices, phone];
+  let next = updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
+  // Older completions keep their history via swapped. Same-day checks need an explicit
+  // reopen so a concurrent owner edit cannot restore the old completion during sync.
+  for (const { key, day } of doneMarks(map)) {
+    if (day === today && deviceCheckPerson(key) === id) {
+      next = changeMark(next, key, ({ reopen, until, owner }) => ({
+        reopen: { day: today, count: Math.min(9, (reopen?.count ?? 0) + 1) }, until, owner,
+      }));
+    }
+  }
+  return next;
 }
 
 export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {
@@ -342,13 +453,17 @@ export function setOwner(map: HouseholdMap, key: string, owner: PersonId | null,
 
 /** Mark an action done today, which also ends any set-aside. */
 export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
-  return record(changeMark(map, key, ({ owner }) => ({ done: { day: today, v }, owner })), { day: today, what: "done", key });
+  const next = changeMark(map, key, ({ owner, reopen }) => ({
+    done: { day: today, v }, reopen: reopen?.day === today ? reopen : undefined, owner,
+  }));
+  // Callback practice stays in the marks slice only, without a second entry in the map log.
+  return key.startsWith("practised:") ? next : record(next, { day: today, what: "done", key });
 }
 
 /** Undo a done mark. The record drops that day's "done" entry too, so it never shows something that was taken back. */
 export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
   const day = readMark(map.marks[key])?.done?.day;
-  const next = changeMark(map, key, ({ until, owner }) => ({ until, owner }));
+  const next = changeMark(map, key, mark => ({ ...mark, done: undefined }));
   if (!day || !next.log) return next;
   const gone = writeLog({ day, what: "done", key });
   const at = next.log.lastIndexOf(gone);
@@ -359,9 +474,9 @@ export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
 export function setLater(map: HouseholdMap, key: string, until: string | null, today?: string): HouseholdMap {
   let next = map;
   if (today) {
-    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, ({ done, owner }) => ({ done, owner }));
+    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, mark => ({ ...mark, until: undefined }));
   }
-  next = changeMark(next, key, ({ done, owner }) => ({ done, until: until ?? undefined, owner }));
+  next = changeMark(next, key, mark => ({ ...mark, until: until ?? undefined }));
   return until && today ? record(next, { day: today, what: "later", key }) : next;
 }
 
@@ -379,8 +494,19 @@ export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, ol
  * entry is the viewer, as on a map nobody shares.
  */
 export function viewerOf(map: StoredMap, viewer?: PersonId | null): PersonId {
+  // An adult who said they aren't on the map: nobody is "you" (OUTSIDE_VIEWER is never a person's id).
+  if (viewer === OUTSIDE_VIEWER) return OUTSIDE_VIEWER;
   const valid = viewer && map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
   return valid ? viewer : map.people.find((p) => p.role === "you")!.id;
+}
+/** "I'm not on this map": a sharing adult who isn't one of the people on it (never a valid person id, which starts at p1). */
+export const OUTSIDE_VIEWER = "p0" as PersonId;
+/**
+ * Whether a sharing adult's choice of person still stands on this map: the maker (null), "not on this map", or an
+ * adult or older relative who is still there. Removed by another adult, it no longer does, and they choose again.
+ */
+export function viewerStands(map: StoredMap, viewer: PersonId | null): boolean {
+  return viewer === null || viewer === OUTSIDE_VIEWER || map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
 }
 /** Is this person the one looking at the map? */
 export const isViewer = (map: StoredMap, person: Person, viewer?: PersonId | null) => person.id === viewerOf(map, viewer);
@@ -391,13 +517,22 @@ function makerLabel(map: StoredMap, viewer: PersonId): string {
 }
 
 /** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
+/**
+ * Whether relationships can be named from the viewer's side as the maker's ("your child", "your grandparent").
+ * True for the maker and a partner or co-parent; anyone else (a grandparent, a grown-up child) reads them plainly.
+ */
+function sharesRelations(map: StoredMap, viewer?: PersonId | null): boolean {
+  const who = map.people.find((p) => p.id === viewerOf(map, viewer));
+  return !who || who.role === "you" || who.relation === "partner" || who.relation === "co-parent";
+}
+
 export function personLabel(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
   if (isViewer(map, person, viewer)) return "You";
   if (person.role === "you") return makerLabel(map, viewerOf(map, viewer));
   if (person.role === "child") {
     const children = map.people.filter(({ role }) => role === "child");
     const n = children.findIndex(({ id }) => id === person.id) + 1;
-    return children.length > 1 ? `Child ${n}` : "Your child";
+    return children.length > 1 ? `Child ${n}` : sharesRelations(map, viewer) ? "Your child" : "The child";
   }
   const label = RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")];
   const same = map.people.filter((other) => other.role === person.role && other.relation === person.relation);
@@ -426,8 +561,9 @@ export function personPhrase(map: HouseholdMap, person: Person, viewer?: PersonI
   const label = personLabel(map, person, viewer);
   if (isViewer(map, person, viewer)) return "you";
   if (person.role === "you") return label === "Partner" ? "your partner" : "the adult who made the map";
-  if (person.role === "child") return label === "Your child" ? "your child" : label;
+  if (person.role === "child") return label === "Your child" ? "your child" : label === "The child" ? "the child" : label;
   const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
   const number = label.match(/ (\d+)$/)?.[0] ?? "";
-  return `${relation === "other-adult" ? "the" : "your"} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
+  const whose = relation === "other-adult" || !sharesRelations(map, viewer) ? "the" : "your";
+  return `${whose} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
 }

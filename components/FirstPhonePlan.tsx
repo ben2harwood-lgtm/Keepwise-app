@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { DEVICE_ONLY_LINE } from "./FirstPhoneQuestions";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
   formatDay,
@@ -13,12 +14,12 @@ import {
 } from "../lib/first-phone/assemble";
 import {
   MAX_ANSWERS_FILE_CHARS,
-  STORAGE_KEY,
   parseAnswersFile,
   serialiseChoices,
   type FirstPhoneChoices,
 } from "../lib/first-phone/choices";
 import type { NotSaid, Pairing } from "../lib/first-phone/facts";
+import { todayLocal } from "../lib/first-phone/progress";
 
 /**
  * The free first-phone plan (KW-A2). It is put together in the browser from the answers kept on this
@@ -27,7 +28,7 @@ import type { NotSaid, Pairing } from "../lib/first-phone/facts";
  */
 
 export const MEMBER_LINE =
-  "The membership opens each step with how to do it, a check that it worked, your family agreement and the printable pack.";
+  "Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.";
 export const ANSWERS_FILE_NAME = "first-phone-answers.json";
 export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
 export const LOADED_MESSAGE = "Answers loaded from your file.";
@@ -86,6 +87,7 @@ export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Appl
 }
 
 export function FirstPhonePlanView({
+  children,
   plan,
   isMember,
   notice = null,
@@ -94,7 +96,10 @@ export function FirstPhonePlanView({
   onDownload,
   onLoad,
   onClear,
+  kept = false,
+  onKeep,
 }: {
+  children?: React.ReactNode;
   plan: Plan<PublicStep>;
   isMember: boolean;
   /** Server-made words for a refunded, pending or confirming purchase; shown instead of the buy box. */
@@ -105,6 +110,8 @@ export function FirstPhonePlanView({
   onDownload?: () => void;
   onLoad?: () => void;
   onClear?: () => void;
+  kept?: boolean;
+  onKeep?: (keep: boolean) => void;
 }) {
   const { pairing } = plan;
   const maker = plan.choices.childPhone === "iphone" ? "Apple" : "Google";
@@ -116,6 +123,11 @@ export function FirstPhonePlanView({
       </p>
       <p className="fine">{DEVICE_ONLY_LINE}</p>
 
+      {onKeep && <label>
+        <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
+        <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
+      </label>}
+
       <PairingNote pairing={pairing} maker={maker} />
 
       <section data-steps aria-labelledby="fp-steps-title">
@@ -126,6 +138,7 @@ export function FirstPhonePlanView({
             <li className="fp-step" key={step.id}>
               <h3>{step.title}</h3>
               <p>{step.whatItIsFor}</p>
+              <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
               <p className="fp-time">About {step.minutes} minutes</p>
             </li>
           ))}
@@ -142,7 +155,7 @@ export function FirstPhonePlanView({
         ) : notice ? (
           notice
         ) : (
-          <div data-kw-buy=""><BuyBox withFree={false} sales={sales} /></div>
+          <div data-kw-buy=""><BuyBox withFree={false} sales={sales}>{children}</BuyBox></div>
         )}
       </section>
 
@@ -245,29 +258,31 @@ export function FirstPhonePlanView({
   );
 }
 
-function todayLocal(): string {
-  const now = new Date();
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-}
-
-export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }: { facts: FactSet<PublicStep>; isMember: boolean; notice?: React.ReactNode; sales?: boolean }) {
+export function FirstPhonePlan({ children, facts, isMember, notice = null, sales = true }: {
+  children?: React.ReactNode;
+  facts: FactSet<PublicStep>;
+  isMember: boolean;
+  notice?: React.ReactNode;
+  sales?: boolean;
+}) {
   const [plan, setPlan] = useState<Plan<PublicStep> | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [kept, setKept] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
   useEffect(() => {
     let saved: FirstPhoneChoices | null = null;
     try {
-      saved = parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+      saved = readAnswers();
     } catch {
       saved = null;
     }
     if (!saved) {
-      window.location.replace("/start");
+      window.location.replace("/start#no-plan");
       return;
     }
+    setKept(answersKept());
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -291,20 +306,33 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
       setMessage(BAD_FILE_MESSAGE);
       return;
     }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, serialiseChoices(loaded));
-    } catch {
-      // The plan still shows for this visit when the browser will not keep the answers.
-    }
     setPlan(assemblePlan(facts, loaded, todayLocal()));
-    setMessage(LOADED_MESSAGE);
+    setKept(false);
+    try {
+      setAnswers(loaded);
+      setMessage(LOADED_MESSAGE);
+    } catch {
+      setMessage(STORAGE_PROBLEM);
+    }
+  }
+
+  function keepAnswers(keep: boolean) {
+    if (!plan) return;
+    try {
+      setAnswers(plan.choices, keep);
+      setKept(keep);
+      setMessage(null);
+    } catch {
+      setMessage(STORAGE_PROBLEM);
+    }
   }
 
   function clear() {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      setAnswers(null);
     } catch {
-      // Nothing was kept, so there is nothing to clear.
+      setMessage(STORAGE_PROBLEM);
+      return;
     }
     window.location.assign("/start");
   }
@@ -329,7 +357,11 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
         onDownload={download}
         onLoad={() => fileInput.current?.click()}
         onClear={clear}
-      />
+        kept={kept}
+        onKeep={keepAnswers}
+      >
+        {children}
+      </FirstPhonePlanView>
       <input
         ref={fileInput}
         type="file"

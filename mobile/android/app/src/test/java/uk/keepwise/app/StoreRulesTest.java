@@ -10,6 +10,18 @@ import org.junit.Test;
 public class StoreRulesTest {
 
     @Test
+    public void deletionInApp() {
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete/extra"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account/extra"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/gift"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/account"));
+        assertFalse(StoreRules.isBlocked("https://localhost/account-deletion.html"));
+    }
+
+    @Test
     public void blocksBuyingPathsHoweverWritten() {
         String[] blocked = {
             "https://keepwise.uk/pricing", "https://keepwise.uk/pricing/", "https://KEEPWISE.UK/Pricing",
@@ -37,6 +49,17 @@ public class StoreRulesTest {
             ShareLink.checkUrl("https://keepwise.uk", "  Hi Mum, send £200? (now) "));
         assertNull(ShareLink.checkUrl("https://keepwise.uk", "  "));
         assertNull(ShareLink.checkUrl("https://keepwise.uk", null));
+    }
+
+    @Test
+    public void cutSharesSaySo() {
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < 4000; i++) s.append('a');
+        assertFalse(ShareLink.checkUrl("https://keepwise.uk", "  " + s + "  ").contains("&cut"));
+        String cut = ShareLink.checkUrl("https://keepwise.uk", s + "b");
+        assertTrue(cut.endsWith("&cut=1"));
+        assertEquals(4000, cut.length() - "https://keepwise.uk/library/check#share=".length() - "&cut=1".length());
+        assertEquals("https://keepwise.uk/library/check#share=a%26cut%3D1", ShareLink.checkUrl("https://keepwise.uk", "a&cut=1"));
     }
 
     @Test
