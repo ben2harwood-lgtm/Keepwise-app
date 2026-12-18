@@ -3,6 +3,16 @@ import plistlib
 import sys
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
+
+
+def checker_live(settings):
+    switches = [line for line in settings.splitlines() if "KW_CHECKER_LIVE" in line]
+    if switches == ["window.KW_CHECKER_LIVE = false;"]:
+        return False
+    if switches == ["window.KW_CHECKER_LIVE = true;"]:
+        return True
+    sys.exit("Missing or invalid KW_CHECKER_LIVE in bundled site.js")
 
 
 def check_app(app):
@@ -11,9 +21,7 @@ def check_app(app):
     live = info.get("KWCheckerLive")
     if not isinstance(live, bool):
         sys.exit("Missing or invalid KWCheckerLive in archived app")
-    settings = (app / "public/site.js").read_text().splitlines()
-    switches = [line for line in settings if "KW_CHECKER_LIVE" in line]
-    if switches != [f"window.KW_CHECKER_LIVE = {str(live).lower()};"]:
+    if checker_live((app / "public/site.js").read_text()) != live:
         sys.exit("Archived site.js disagrees with KWCheckerLive")
     schemes = [scheme for item in info.get("CFBundleURLTypes", [])
                for scheme in item.get("CFBundleURLSchemes", [])]
@@ -25,9 +33,41 @@ def check_app(app):
     print(f"Verified iOS share settings for KWCheckerLive={live}")
 
 
-def check_bundle(bundle):
+def check_android_shares(manifest, live):
+    android = "{http://schemas.android.com/apk/res/android}"
+    root = ElementTree.parse(manifest).getroot()
+    if root.tag != "manifest" or root.find("application") is None:
+        sys.exit("Invalid merged manifest")
+    aliases = root.findall("application/activity-alias")
+    sends = root.findall(f".//action[@{android}name='android.intent.action.SEND']")
+    if not live:
+        if aliases or sends:
+            sys.exit("Unexpected Android SEND entry with the checker off")
+        return
+    if len(aliases) != 1 or len(sends) != 2:
+        sys.exit("Expected one Android SEND alias with two filters")
+    alias = aliases[0]
+    types = []
+    for intent in alias.findall("intent-filter"):
+        data = intent.findall("data")
+        if len(data) != 1 or intent.find(f"action[@{android}name='android.intent.action.SEND']") is None:
+            sys.exit("Invalid Android SEND filter")
+        types.append(data[0].get(android + "mimeType", ""))
+    if (alias.get(android + "name") not in (".CheckThis", "uk.keepwise.app.CheckThis")
+            or alias.get(android + "targetActivity") not in (".MainActivity", "uk.keepwise.app.MainActivity")
+            or alias.get(android + "exported") != "true"
+            or sorted(types) != ["image/*", "text/plain"]):
+        sys.exit("Invalid Android SEND alias or MIME types")
+
+
+def check_bundle(bundle, manifests):
+    if not manifests:
+        sys.exit("Missing merged manifest for Android bundle")
     with zipfile.ZipFile(bundle) as archive:
         paths = set(archive.namelist())
+        live = checker_live(archive.read("base/assets/public/site.js").decode())
+    for manifest in manifests:
+        check_android_shares(manifest, live)
     if "base/manifest/AndroidManifest.xml" not in paths:
         sys.exit("Missing base manifest in Android bundle")
     pairs = {"armeabi-v7a": "arm64-v8a", "x86": "x86_64"}
@@ -50,6 +90,6 @@ package = Path(sys.argv[1])
 if package.suffix == ".app":
     check_app(package)
 elif package.suffix == ".aab":
-    check_bundle(package)
+    check_bundle(package, sys.argv[2:])
 else:
     sys.exit("Expected an archived .app or a final .aab")

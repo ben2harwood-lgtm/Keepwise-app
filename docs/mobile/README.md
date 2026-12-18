@@ -9,11 +9,12 @@ A Capacitor 9 shell (`mobile/`) with a home screen bundled in the app (`mobile/w
 opened inside the app for everything else. Only `keepwise.uk` can load inside the app (iOS app-bound domains,
 Capacitor `allowNavigation`); other links open in the phone's browser.
 
-What the apps do that the website can't (App Store rule 4.2, "minimum functionality"):
+What the apps do that the website can't (App Store rule 4.2, "minimum functionality").
+The sharing rows describe the enabled flow. The checker stays off in store builds.
 
 | Feature | iPhone | Android | Where |
 | --- | --- | --- | --- |
-| "Check with KeepWise" in the share sheet: share a text or link from Messages, WhatsApp, Mail, Safari and it opens in the scam checker | Share extension `CheckThis` | `SEND text/plain` alias | `ios/App/CheckThis/`, `MainActivity.java` |
+| "Check with KeepWise" in the share sheet: share a text or link from Messages, WhatsApp, Mail, Safari when enabled | `CheckThis` saves to the app group, then the user opens KeepWise | `SEND text/plain` alias | `ios/App/CheckThis/`, `MainActivity.java` |
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
@@ -62,10 +63,13 @@ Android runs the script at page load; a newer share reaches the same process at 
   file in the app group's Caches folder (excluded from backup, file protection on, claimed by rename and deleted once
   read). A picture older than 2 minutes (text: 10 minutes) is never handed over, and is deleted the next time
   KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
-- **Not live yet:** until `/library/check` is live on the release site, builds are configured without
-  `--checker-live`. Then nothing navigates to the checker: the iOS share extension says "opens soon" before it reads
-  or saves anything, Android drops the share before reading it, and the home screen hides its check box. No
-  shippable build may have the flag on until the checker is live. See RELEASE.md.
+- **Checker off.** Builds omit `--checker-live`. The home screen hides the checker, Android has no SEND alias,
+  and the iOS archive has no share extension or wake-up scheme. Nothing is sent to the checker.
+  If a stale intent reaches the app, Android reads shared text and the stream URI if present, then clears the intent before checking the flag
+  (`SharedPayload.take` in `MainActivity.openShared`). With the flag off, it stops before reading image bytes.
+  If an older extension still runs, iOS records a request ID and time locally (`ShareRequest.begin`) before checking the flag. The extension
+  says "opens soon" and returns without reading the shared text or image.
+  No shippable build may have the flag on until the checker is live. See RELEASE.md.
 - If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")
   rather than failing silently. The checker reads the picture with its own on-device OCR.
 
@@ -99,10 +103,10 @@ Before the first submission, walk the app signed out and signed in: no £ price,
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.
-- Reminder choice stays on the phone (`localStorage`). Shared text stays on the phone until the checker reads it.
+- Reminder choice stays on the phone (`localStorage`). With the checker off, neither app forwards shared content.
 - Android: no cloud backup or device transfer of app data (`allowBackup=false`, `data_extraction_rules.xml` with
   `path="."` on every domain), no cleartext traffic, WebView file and content access off.
-- iOS: shared text waits in one file in the app group's Caches folder, capped at 4,000 units before writing, excluded
+- iOS with the checker enabled: shared text waits in one file in the app group's Caches folder, capped at 4,000 units before writing, excluded
   from backup, file protection on, read once and gone after 10 minutes. Shared while offline: the app shows a note
   and drops the text rather than an error page holding it.
 - iOS: `ITSAppUsesNonExemptEncryption=false` (HTTPS only), so no export compliance paperwork.

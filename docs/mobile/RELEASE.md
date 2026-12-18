@@ -9,23 +9,40 @@ Do not submit the drafts or use the reviewer notes below while these holds remai
    (needs a D-U-N-S number, free, 1 to 2 weeks) so the store shows the company name.
 2. Google Play Console, US$25 once. Personal accounts made after 13 Nov 2023 must run a closed test with at least 12
    testers opted in for 14 days in a row before production. Organisation accounts (D-U-N-S) skip that.
-3. Create the App Store Connect API key and the Play service account, and add them as GitHub repository secrets
-   (names below). Claude can't hold these.
+3. Create the App Store Connect API key and the Play service account, and add them as GitHub environment secrets
+   in `store-release` (names below). Claude can't hold these.
 
 ## Signed builds (`mobile-release.yml`)
 
-Manual run only, `contents: read`, ultimate branch only, and every run waits for Ben's approval in the GitHub
-environment `store-release`. It runs the tests, rebuilds the native config with the checker OFF and fails if anything
-differs. Android builds a signed `.aab` (upload to the Play INTERNAL track only, as a draft). iOS archives with
-Apple cloud-managed signing and uploads to TestFlight. Version code / build number = the run number.
+Run **Mobile apps** on `ultimate` first. Both native jobs must pass on the exact commit to sign.
+If path filters missed that commit, dispatch `mobile.yml` manually on `ultimate`. If the branch moves,
+check the new commit before signing. The release guard uses `actions: read` to check that evidence.
 
-Ben runs `mobile/scripts/setup-store-release.sh` on his Mac (GitHub CLI signed in). Secrets never go in chat.
+Dispatch **Mobile release (signed)** manually on `ultimate` with a version such as `1.0` or `1.0.1`
+(two or three dot-separated numbers). The guard runs tests and checks the committed native config
+with the checker OFF. The signing jobs wait for Ben's approval in `store-release`. Upload defaults
+to off. When selected, Android goes to Play internal testing as a draft and iOS goes to TestFlight.
+The run number sets the version code and build number.
+
+Ben runs `mobile/scripts/setup-store-release.sh` on his Mac with GitHub CLI and `jq` installed.
+Sign in as Ben and export `BEN_GITHUB_ID` using Ben's independently confirmed numeric GitHub user ID.
+Do not derive it from the active CLI session. Setup reads back the sole required reviewer and checks
+that the only deployment rule is the exact `ultimate` branch. Resolve any mismatch before retrying.
+Keep all signing keys and passwords in environment secrets. Secrets never go in chat.
 
 | Command | Sets |
 | --- | --- |
 | `android` | `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (key made in `~/KeepWise-keys`; back it up offline) |
 | `apple --key-file --key-id --issuer-id --team-id` | `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Create the App Store Connect key with the **Admin** role: cloud-managed distribution signing may refuse App Manager |
 | `play --json-file` | `PLAY_SERVICE_ACCOUNT_JSON` (service account granted release rights in Play Console) |
+
+Before an Android release, inspect the upload certificate locally with
+`keytool -list -v -keystore ~/KeepWise-keys/keepwise-upload.jks -alias keepwise-upload`.
+Enter the password at the prompt. Ben must independently approve the SHA-256 fingerprint of the
+**upload** certificate. Save only that fingerprint as the GitHub Actions **repository variable**
+`ANDROID_UPLOAD_CERT_SHA256` (64 hex digits, optionally separated into pairs by colons).
+Setup never sets this value. A missing or mismatched pin blocks artifact publication and Play upload.
+The Play helper accepts only `https://oauth2.googleapis.com/token` and refuses redirects.
 
 The first bundle of a brand-new Play app may have to be uploaded by hand in the Console before the API accepts it.
 The listing text, privacy answers and reviewer notes for version 1 are in `SUBMISSION.md`.
@@ -34,7 +51,8 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
 - App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
-- URL scheme: `keepwise://` (only `keepwise://check`, used by the share extension)
+- iOS sharing stays off. In a future enabled build, only `keepwise://check` can wake the inbox.
+  If the system declines, tap Done and open KeepWise manually. Check pickup on cold launch and return from the background.
 
 ## Store listing facts (drafts; copy goes through the claims and content rules)
 
@@ -72,10 +90,16 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Checks before each submission
 
+- [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
+      `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
+      Check the app privacy manifest. Keep share-to-check out of the listing.
+
+Additional checks for a future checker-enabled release only
+
 - [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
-      list of the site the build points at. Only then configure with `node scripts/configure.mjs https://keepwise.uk
-      --checker-live`. Until then the apps say "checking opens soon" for every share, and the listing must not
-      claim share-to-check (see LISTING.md).
+      list of the site the build points at. Clear the holds below before configuring with `--checker-live`.
+      Verify the Android SEND filters, iOS scheme and embedded extension, and both privacy manifests.
+- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
       checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
       picture" and never the old picture; a share that can't be read shows the home-screen note
@@ -98,7 +122,6 @@ Before store submission (with or without the checker):
 - [ ] The live support, privacy and account-deletion contacts work (no "to be confirmed" placeholder).
 
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
-- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`

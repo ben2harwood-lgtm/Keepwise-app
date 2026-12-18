@@ -1,0 +1,229 @@
+import React from "react";
+import fs, { readFileSync } from "node:fs";
+import { renderToStaticMarkup as render } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import Home from "../../app/page";
+import Terms from "../../app/terms/page";
+import Checkout from "../../app/checkout/[tier]/page";
+import About from "../../app/about/page";
+import PeoplePage from "../../app/trust/people/page";
+import Trust from "../../app/trust/page";
+import { SiteFooter } from "../../components/SiteFooter";
+import { SiteHeader } from "../../components/SiteHeader";
+import { GuidePage } from "../../components/guides/GuidePage";
+import { Research } from "../../components/trust/Research";
+import { getEvidenceCard } from "../../lib/trust/evidence";
+import { getDigest } from "../../lib/research/library";
+import { People } from "../../components/trust/People";
+import { Testimonials } from "../../components/trust/Testimonials";
+import people from "../../content/trust/people.json";
+import { claims } from "../../content/claims/register.json";
+import { getGuides } from "../../lib/guides";
+import { freshnessSummary } from "../../lib/trust/freshness";
+import * as release from "../../lib/release";
+import { isLaunchPath } from "../../lib/launch";
+import { company } from "../../lib/company";
+import { trustViolations } from "../../scripts/trust-lint.mjs";
+
+vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+
+const original = claims.slice();
+const today = new Date().toISOString().slice(0, 10);
+const guide = getGuides()[0];
+const headline = "Built by an educator and a neuroscientist, for parents.";
+
+afterEach(() => {
+  claims.splice(0, claims.length, ...original);
+  vi.restoreAllMocks();
+});
+
+function allowAbout() {
+  vi.spyOn(release, "servedPath").mockImplementation(href => href);
+}
+
+function confirmClaims() {
+  claims.forEach((claim, i) => {
+    if (claim.owner === "KW-TRUST-A") claims[i] = Object.assign({}, claim, {
+      status: "approved", approvedBy: "Ben", approvedOn: today,
+    });
+  });
+}
+
+it("holds the additions off the launch lists even with confirmed copy", () => {
+  confirmClaims();
+  expect(isLaunchPath("/about")).toBe(false);
+  expect(release.isFreeSitePath("/about")).toBe(false);
+  expect(() => render(<About />)).toThrow(/404/);
+  for (const html of [render(<SiteHeader />), render(<PeoplePage />), render(<Trust />), render(<GuidePage guide={guide} />)]) {
+    expect(html).not.toMatch(/href="\/about"|Sources checked|Research we draw on|17364736/);
+  }
+});
+
+it("keeps pending copy hidden even with a reachable About page", () => {
+  allowAbout();
+  const records = claims.filter(c => c.owner === "KW-TRUST-A");
+  expect(records.map(c => c.wording)).toContain(headline);
+  for (const c of records) expect(c.status).toBe("pending-ben");
+  const html = render(<About />);
+  expect(html).toContain("AI models draft");
+  expect(html).not.toMatch(/Ben, founder|Lisa|Why we started|Research we draw on|17364736|Sources checked/);
+});
+
+it("shows only confirmed profiles, with a joint headline only for both and no empty story", () => {
+  const [ben, lisa] = people.map(p => ({ ...p, confirmed: true }));
+  expect(render(<People people={people} />)).toBe("");
+  const one = render(<People people={[ben, people[1]]} />);
+  expect(one).toContain(ben.name);
+  expect(one).not.toMatch(/Lisa|Why we started|neuroscientist|teachers/i);
+  const both = render(<People people={[{ ...ben, story: "A family story." }, { ...lisa, role: "Neuroscientist" }]} />);
+  expect(both).toContain(headline);
+  expect(both).toContain("Why we started");
+  expect(both).toContain("A family story.");
+  expect(both).toContain("Lisa");
+});
+
+it("withholds teaching descriptions until teaching is confirmed", () => {
+  const ben = { ...people[0], confirmed: true, story: "We were teachers." };
+  expect(render(<People people={[ben]} />)).not.toContain("teachers");
+  expect(render(<People people={[{ ...ben, hasTaught: true }]} />)).toContain(ben.story);
+});
+
+it("requires a local file, alt text and explicit photo consent", () => {
+  const person = { ...people[0], confirmed: true, photo: "/people/ben.jpg", alt: "Ben", photoConsent: true };
+  const photo = (changes = {}) => render(<People people={[{ ...person, ...changes }]} />);
+  expect(photo()).not.toContain("<img");
+  const file = vi.spyOn(fs, "existsSync").mockReturnValue(true);
+  expect(photo()).toContain('alt="Ben"');
+  expect(file).toHaveBeenCalledWith(expect.stringContaining("/public/people/ben.jpg"));
+  for (const change of [{ alt: "" }, { photoConsent: false }, { confirmed: false }, { photo: "/../private.jpg" }]) {
+    expect(photo(change)).not.toContain("<img");
+  }
+});
+
+const quote = {
+  quote: "A test quotation.", firstName: "Example", role: "parent of a 12-year-old", relationship: "friend of Ben",
+  dateGiven: "2026-01-01", usedKeepWise: true, consentToPublish: true, paidOrIncentivised: false,
+};
+
+it("renders no section or heading for an empty testimonials file", () => {
+  expect(render(<Testimonials />)).toBe("");
+  allowAbout();
+  confirmClaims();
+  expect(render(<Testimonials />)).toBe("");
+});
+
+it.each([{ usedKeepWise: false }, { consentToPublish: false }, { paidOrIncentivised: true },
+  { paidOrIncentivised: undefined }, { dateGiven: "2999-01-01" }, { quote: " " }, { relationship: undefined }])(
+  "withholds an incomplete or ineligible testimonial %j", changes => {
+    expect(render(<Testimonials entries={[{ ...quote, ...changes }]} />)).toBe("");
+  },
+);
+
+it("discloses the relationship and permission, without ratings", () => {
+  const html = render(<Testimonials entries={[quote]} />);
+  for (const s of [quote.quote, quote.firstName, quote.role, quote.relationship, "shared with permission"]) expect(html).toContain(s);
+  expect(html).not.toMatch(/★|stars/i);
+});
+
+it("links the reachable page, research, company and recorded checks only after confirmation", () => {
+  allowAbout();
+  confirmClaims();
+  const about = render(<About />);
+  expect(render(<SiteHeader />)).toContain('href="/about"');
+  const footer = render(<SiteFooter />);
+  expect(footer).toContain('href="/about"');
+  expect(footer).toContain('href="/trust/corrections"');
+  expect(footer).toContain("Report a mistake / see corrections");
+  const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(d => d && d <= today).sort().at(-1);
+  expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
+  expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736");
+  expect(footer).toContain(`mailto:${company.contactEmail}`);
+  expect(about).toContain(company.registeredOffice);
+  const page = render(<GuidePage guide={guide} />);
+  expect(page).toContain(`Last checked <time dateTime="${guide.updatedAt}"`);
+  expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Last checked <time");
+  for (const html of [about, render(<Trust />), page]) {
+    expect(html).toContain("Research we draw on");
+    expect(html).toContain("We cite these sources. None of them endorse KeepWise.");
+    expect(html).toContain('href="/trust/evidence/turn-on-automatic-updates"');
+    expect(html).toContain('href="/research/social-media-and-teenage-mental-health"');
+  }
+});
+
+it("links only to real entries and drops research digests while their route is closed", () => {
+  confirmClaims();
+  const paths = vi.spyOn(release, "servedPath").mockImplementation(href => href);
+  const html = render(<Research surface="/trust" />);
+  const links = Array.from(html.matchAll(/href="([^"]+)"/g), m => m[1]);
+  expect(links).toHaveLength(4);
+  for (const href of links) {
+    expect(href).toMatch(/^\/(trust\/evidence|research)\//);
+    const slug = href.split("/").at(-1)!;
+    expect(href.startsWith("/research/") ? getDigest(slug) : getEvidenceCard(slug)).toBeDefined();
+  }
+  paths.mockImplementation(href => href?.startsWith("/research/") ? undefined : href);
+  const limited = render(<Research surface="/trust" />);
+  expect(limited).not.toMatch(/Ofcom|UK government|\/research\//);
+  expect(limited).toContain("NCSC");
+  expect(limited).toContain("None of them endorse KeepWise.");
+});
+
+it("shows a confirmed profile only after its wording clears on the page", () => {
+  allowAbout();
+  const ben = people[0];
+  const saved = ben.confirmed;
+  try {
+    ben.confirmed = true;
+    expect(render(<About />)).not.toContain("Ben, founder");
+    confirmClaims();
+    for (const html of [render(<About />), render(<PeoplePage />)]) {
+      expect(html).toContain("Ben, founder");
+      expect(html).toContain("Published author");
+      expect(html).not.toMatch(/Lisa|Why we started|neuroscientist/);
+    }
+  } finally {
+    ben.confirmed = saved;
+  }
+});
+
+it("uses the full company block on terms and checkout, plus a link in the home page body", async () => {
+  allowAbout();
+  confirmClaims();
+  expect(render(<Home />).split("<main")[1].split("</main>")[0]).toContain('href="/about"');
+  const checkout = await Checkout({ params: Promise.resolve({ tier: "system" }) });
+  for (const html of [render(await Terms()), render(checkout)]) {
+    expect(html).toContain(company.registeredOffice);
+    expect(html).toContain(company.number);
+    expect(html).toContain(`mailto:${company.contactEmail}`);
+  }
+});
+
+it("fails closed on withdrawn registration and a withdrawn disclaimer", () => {
+  allowAbout();
+  confirmClaims();
+  for (const [i, claim] of claims.entries()) {
+    if (claim.owner === "KW-TRUST-A" && /registered in|None of them/.test(claim.wording)) {
+      claims[i] = { ...claim, status: "withdrawn" };
+    }
+  }
+  const html = render(<About />);
+  expect(html).not.toContain(company.number);
+  expect(html).not.toContain("Research we draw on");
+});
+
+it.each(["approved", "<Image src='/nspcc.svg' />", "<img src='x' />", "accredited", "approved by", "NCSC approved", "certified", "endorsed", "experts", "clinically proven"])(
+  "rejects trust markup or copy %s", copy => {
+    expect(trustViolations("components/trust/Example.tsx", copy)).not.toEqual([]);
+  },
+);
+
+it.each(["NSPCC", "Ofcom", "NCSC", "ICO", "OpenAI", "ChatGPT", "police", "Daybreak"])("rejects a %s asset", name => {
+  expect(trustViolations(`components/trust/marks/${name}.svg`, "")).not.toEqual([]);
+});
+
+it("provides the security mailbox and canonical file with a one-year expiry", () => {
+  const file = readFileSync("public/.well-known/security.txt", "utf8");
+  expect(file).toContain("Contact: mailto:security@keepwise.uk");
+  expect(file).toContain("Canonical: https://keepwise.uk/.well-known/security.txt");
+  expect(file).toContain("Expires: 2027-12-17T00:00:00Z");
+});

@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import guard from "../www/store-guard.js";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 // store-guard.js names the buying paths in order to hide them, so it is checked on its own below.
@@ -29,6 +31,53 @@ test("store builds point only at keepwise.uk", () => {
   assert.match(read("ios/App/App/Info.plist"), /<key>KWSite<\/key>\s*<string>https:\/\/keepwise\.uk<\/string>/);
   assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_site">https:\/\/keepwise\.uk</);
   assert.equal(config.android.webContentsDebuggingEnabled, false);
+});
+
+test("the home CSP allows bundled scripts and the exact injected buying guard style", () => {
+  const home = read("www/index.html");
+  const meta = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  assert.ok(meta && meta.index < home.search(/<link|<script/));
+  const hash = createHash("sha256").update(guard.CSS).digest("base64");
+  assert.deepEqual(meta[1].split(/;\s*/).sort(), [
+    "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
+    "img-src 'self'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'",
+  ].sort());
+});
+
+test("Android has no outbound file provider or broad path grants", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.doesNotMatch(manifest, /fileprovider|FILE_PROVIDER_PATHS|@xml\/file_paths/i);
+  assert.equal(existsSync(new URL("../android/app/src/main/res/xml/file_paths.xml", import.meta.url)), false);
+});
+
+test("App and CheckThis declare their required reasons without tracking or native collection", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  for (const target of ["App", "CheckThis"]) {
+    const manifest = read(`ios/App/${target}/PrivacyInfo.xcprivacy`);
+    assert.match(manifest, /<key>NSPrivacyTracking<\/key>\s*<false\/>/);
+    assert.match(manifest, /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/);
+    assert.match(manifest, /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/);
+    assert.match(manifest, /NSPrivacyAccessedAPICategoryFileTimestamp[\s\S]*?<string>C617\.1<\/string>/);
+    if (target === "App") assert.match(manifest, /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>CA92\.1<\/string>/);
+    else assert.doesNotMatch(manifest, /UserDefaults/);
+    const build = project.split(`Build configuration list for PBXNativeTarget "${target}"`)[1];
+    const phase = build.split("buildRules")[0].match(/(\w+) \/\* Resources \*\//)[1];
+    const resources = project.split(phase + " /* Resources */ = {")[1].split("};")[0];
+    assert.match(resources, /PrivacyInfo\.xcprivacy in Resources/);
+  }
+});
+
+test("CheckThis uses extension-only APIs and hands off on user launch or return", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  const configs = project.split("isa = XCBuildConfiguration;").filter(c => c.includes("INFOPLIST_FILE = CheckThis/Info.plist;"));
+  assert.equal(configs.length, 2);
+  for (const config of configs) assert.match(config, /APPLICATION_EXTENSION_API_ONLY = YES;/);
+  const share = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.doesNotMatch(share, /UIApplication|UIResponder|openApp\(|Opening KeepWise|keepwise:\/\/check/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /<string>keepwise<\/string>/);
+  assert.match(share, /if saved \{[\s\S]*?Open KeepWise/);
+  assert.match(read("ios/App/App/App.swift"), /phase == \.active .*openPendingShare\(\)/);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func viewDidAppear[\s\S]*?openPendingShare\(\)/);
 });
 
 test("Android keeps sign-in cookies out of backups and doesn't ask for exact alarms", () => {
@@ -76,9 +125,7 @@ test("both apps block the buying paths and Stripe, and load the same guard scrip
   assert.match(read("android/app/proguard-rules.pro"), /-keep class uk\.keepwise\.app\.\*\*/);
 });
 
-test("the guard hides buy elements and membership prices, not money in guides", async () => {
-  const { createRequire } = await import("node:module");
-  const guard = createRequire(import.meta.url)("../www/store-guard.js");
+test("the guard hides buy elements and membership prices, not money in guides", () => {
   for (const sel of ["[data-kw-buy]", "[data-buy]", 'a[href^="/pricing"]', 'a[href^="/checkout"]', 'a[href*="stripe.com"]']) {
     assert.ok(guard.CSS.includes(sel), sel);
   }

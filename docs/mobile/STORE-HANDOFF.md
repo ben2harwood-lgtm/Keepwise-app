@@ -22,10 +22,10 @@ Confirm the current console prompts, fees, eligibility and agreements yourself b
 ## 2. Reserve identifiers and create private records
 
 4. In Apple Developer → Certificates, Identifiers & Profiles → Identifiers, register explicit App IDs for
-   `uk.keepwise.app` (App) and `uk.keepwise.app.CheckThis` (embedded extension). Register the App Group
+   `uk.keepwise.app` (App) and `uk.keepwise.app.CheckThis` (future share extension). Register the App Group
    `group.uk.keepwise.app`, enable App Groups for both IDs and assign that group to both.
    Compare with [the Xcode project](../../mobile/ios/App/App.xcodeproj/project.pbxproj) and both targets' entitlements.
-   The extension belongs in the app archive. It has no separate listing.
+   Only checker-enabled archives embed the extension. It has no separate listing.
 5. In App Store Connect → Apps → New App, choose iOS, the main bundle ID, the agreed name and language,
    a unique private SKU you choose and restricted team access. Save the draft.
 6. In Play Console → Create app, choose the agreed name and language, app type and free download.
@@ -42,7 +42,8 @@ Confirm the current console prompts, fees, eligibility and agreements yourself b
 8. On your Mac open `mobile/ios/App/App.xcodeproj`. In Signing & Capabilities select the verified team for App and
    CheckThis, use automatic signing and verify the profiles include the shared group. Match version and build
    numbers on both targets and increment the build for each upload. Select App and a device destination,
-   Product → Archive, then validate the archive in Organizer. Check both signed bundles and their IDs.
+   Product → Archive, then validate the archive in Organizer. Check the signed App ID and privacy manifest.
+   Stop if the OFF archive contains `CheckThis.appex` or the `keepwise` wake-up scheme.
 9. Open `mobile/android` in Android Studio. Check the release version and use an unused, increasing versionCode.
    Choose Build → Generate Signed Bundle / APK → Android App Bundle → app → release. Use your existing upload key
    or create one privately for a first enrolment. Keep an encrypted backup outside the checkout, with credentials
@@ -90,7 +91,7 @@ Include the embedded website. Match the sign-in, membership and sharing switches
 | Data flow | Apple App Privacy | Google Play Data safety |
 | --- | --- | --- |
 | Bundled contacts and reminder choice | No collection for these local features. | No collection or sharing for local reminders or reading the bundled page. Notification permission is optional. |
-| Checker off | No message or photo collection by this disabled feature. | No shared text or image intake for checking. Reassess before any change. |
+| Checker off | No extension or wake-up scheme ships. If a stale extension runs, iOS records a request ID and time locally before checking the flag. The extension returns without reading the shared text or image. Nothing is sent to the checker. | No SEND alias ships. If a stale intent arrives, Android reads shared text and the stream URI if present, then clears the intent before checking the flag. It stops before reading image bytes. Nothing is sent to the checker. Reassess before any change. |
 | Web requests, including signed out | IP, page and time for delivery and security. Confirm retention and linkability before classifying identifiers and usage data. | Check device identifiers and app activity, transient processing and security use with the host. |
 | Adult sign-in if available | Email address, user ID and account activity linked to the account for app functionality. | Email, user IDs and sign-in activity collected for account management and security. Required for sign-in only. |
 | Membership if available | Review linked purchase history for entitlement and refunds. No card entry in the app. | Review purchase history and renewal status for account functionality. Distinguish existing web records from data sent by the app. |

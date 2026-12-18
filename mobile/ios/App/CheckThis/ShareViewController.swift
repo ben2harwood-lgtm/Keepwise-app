@@ -12,7 +12,7 @@ final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        label.text = "Opening KeepWise…"
+        label.text = "KeepWise"
         label.font = .preferredFont(forTextStyle: .headline)
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
@@ -49,7 +49,7 @@ final class ShareViewController: UIViewController {
         SharedImageInbox.discard()
         SharedInbox.discard()
         let request = ShareRequest.begin()
-        // Until the checker is live, nothing is read or saved: say so straight away.
+        // Refuse the payload if a stale extension runs with the checker off.
         guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
             label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
             try? await Task.sleep(nanoseconds: 2_400_000_000)
@@ -80,6 +80,7 @@ final class ShareViewController: UIViewController {
     @MainActor
     private func finish(saved: Bool) async {
         if saved {
+            label.text = "Open KeepWise to continue."
             if await extensionContext?.open(SharedInbox.wakeURL) != true {
                 label.text = "Tap Done, then open KeepWise."
                 done.isHidden = false

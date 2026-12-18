@@ -75,6 +75,7 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 60
           # The checker is OFF by default, so the share extension must not ship in this build.
+          test -f build/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy
           test ! -e build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/CheckThis.appex
       - name: Native unit tests (AppTests on an iPhone simulator, unsigned)
         working-directory: mobile/ios/App

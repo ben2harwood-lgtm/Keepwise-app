@@ -9,6 +9,8 @@ import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
+import { Research } from "../trust/Research";
+import { trustClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
@@ -95,6 +97,10 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
+          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
+            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          <Research surface="/guides/[slug]" />
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>
           </p>
