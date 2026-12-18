@@ -110,10 +110,11 @@ test("the account build flag controls sign-in, household, reminder and both dele
     const item = {};
     const context = vm.createContext({
       KW_ACCOUNTS: enabled, addEventListener() {}, navigator: { onLine: true },
-      document: { getElementById: id => id === "offline-note" ? {} : null,
+      document: { getElementById: id => id === "offline-note" || id === "remind-status" ? {} : null,
         querySelectorAll: selector => selector === "[data-account]" ? [item] : [] },
     });
     context.window = context;
+    vm.runInContext(read("logic.js"), context);
     vm.runInContext(read("app.js"), context);
     assert.equal(item.hidden, enabled !== true);
   }
