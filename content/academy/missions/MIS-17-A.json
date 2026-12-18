@@ -12,7 +12,8 @@
       "mis-17-a-objective"
     ],
     "behaviours": [
-      "Produce a cost breakdown with a cash outlay, period or balance, and an explicit list of assumptions."
+      "Produce a cost breakdown with a cash outlay, period or balance, and an explicit list of assumptions.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Fictional, handwritten or verbal calculations only. No bank data or live payment entry."
+          "Fictional, handwritten or verbal calculations only. No bank data or live payment entry.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did you work out the cash cost? What assumption could change your answer?"
         ]
       }
     ],
@@ -106,9 +109,14 @@
       "id": "check-and-label",
       "instruction": "Check your result: coins need 300 more, cost £3 and leave zero. Recurring payments total £22 for the stated four months. Mark renewal unknown in the recurring case and repeat if an input changes.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend or someone at home who spends on games. Say their name aloud; do not write it down. Pick one time: before the next purchase. Tell them your plan: “If a shop shows a clock or a 'last chance', then I work out the total in pounds before I decide.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A private short calculation showing cash paid, the covered period or leftover coins, known fees and remaining unknowns.",
+  "expectedOutput": "A private short calculation showing cash paid, the covered period or leftover coins, known fees and remaining unknowns. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop when the arithmetic and the assumptions are written. Leave any unsupported total open. No decision about affordability or payment is part of this exercise.",
   "evidence": "read-reflect",
   "checkId": null,
