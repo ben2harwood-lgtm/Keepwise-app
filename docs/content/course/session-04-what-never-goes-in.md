@@ -28,16 +28,18 @@ The [decision table](decision-table.md) still numbers the original cases from 4A
 
 We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?
 
-- A made-up shop with a stripy roof
 - Our street name and house number
+- A drawing of our own street with the house number left off
+- A made-up shop with a stripy roof
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Continue — “A made-up shop with a stripy roof” The stripes give us a design without telling anyone where we live.
 - A · Try again — “Our street name and house number” Those details point to our home. What could we invent for the picture?
+- A · Think again — “A drawing of our own street with the house number left off” Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?
+- A · Continue — “A made-up shop with a stripy roof” The stripes give us a design without telling anyone where we live.
 - B · Adult, ask once. What could you describe without copying the chat?
 - C · Adult, ask once. How could you arrange a swap while keeping the rota at work?
 
@@ -66,8 +68,8 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 **Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
 
-- Parade leader (already saved)
-- Design help (in the drawing tool)
+- Parade leader
+- Design help
 
 **After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
 
@@ -113,7 +115,7 @@ You’ve been asked to design stickers for your gaming team. What do you give th
 
 **What’s the brief?** Who do you ask about the sticker design?
 
-- Team captain I know from school (already saved)
+- Team captain I know from school
 - Sticker studio help line
 
 **After the check.** The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
@@ -159,7 +161,7 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 **How are swaps handled?** Who can confirm the process at your centre?
 
 - Planner support number on the upload page
-- Duty manager (already saved)
+- Duty manager
 
 **After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
 
@@ -203,8 +205,8 @@ Your grown-up wants a sound effect for a puppet show and starts looking through 
 
 **Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
 
-- Voice upload help (in the app)
-- Puppet theatre (already saved)
+- Voice upload help
+- Puppet theatre
 
 **After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
 
@@ -225,7 +227,7 @@ You’re making a treasure hunt for your cousins. How do you start?
 **Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
 
 - Puzzle tips number on the generator
-- Auntie Rae (already saved)
+- Auntie Rae
 
 **After the check.** Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
 
@@ -245,7 +247,7 @@ You’re putting together a portfolio for a paid design placement. A client’s 
 
 **What evidence do you need?** Who can tell you what the placement panel wants?
 
-- Placement coordinator (already saved)
+- Placement coordinator
 - Portfolio builder sales desk
 
 **After the check.** The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.

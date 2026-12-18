@@ -27,16 +27,18 @@ The [decision table](decision-table.md) still numbers the original cases from 5A
 
 I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?
 
-- Get the tool to fill the bubbles too
 - Write our own words and ask the teacher about any extra help
+- Get the tool to fill the bubbles too
+- Let the tool fill the bubbles now and tell the teacher what it did afterwards
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
 - A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
+- A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
+- A · Try again — “Let the tool fill the bubbles now and tell the teacher what it did afterwards” Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?
 - B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
 - C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
 
@@ -66,7 +68,7 @@ Your grown-up is about to open an AI tool for your map project. What do you say?
 **Who sets the rules for the map?** Where should your grown-up send the question about labels?
 
 - The homework group chat
-- Class teacher (already saved in the school app)
+- Class teacher
 
 **After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
 
@@ -105,7 +107,7 @@ You’ve written most of a poem for English. What do you do with this suggestion
 **What did the teacher set?** Where do you ask about the poetry task?
 
 - Friend doing a different English project
-- English department (already saved)
+- English department
 
 **After the check.** Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
 
@@ -153,7 +155,7 @@ Your design qualification depends partly on showing how your prototype changed. 
 
 **Where’s the boundary?** Who can clarify the assessment conditions?
 
-- Design course leader (already saved)
+- Design course leader
 - Graduate who posted a sample evaluation
 
 **After the check.** The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
@@ -203,7 +205,7 @@ Your grown-up has an idea for your music homework. What do you say?
 
 **Where will you ask about the quiz?** Pick a contact for your grown-up.
 
-- Music teacher (already saved in the school app)
+- Music teacher
 - The AI tool’s help chat
 
 **After the check.** The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
@@ -224,7 +226,7 @@ Your partner wants to practise for a French speaking task. How do you respond?
 
 **What counts as practice?** Who can explain the rules for this task?
 
-- Languages teacher (already saved)
+- Languages teacher
 - Pupil who sat last term’s test
 
 **After the check.** The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
@@ -246,7 +248,7 @@ Your college is grading a live business pitch. You have one evening to rehearse.
 **What’s allowed in rehearsal?** Whose answer applies to your pitch?
 
 - Tool provider’s training line
-- Business tutor (already saved)
+- Business tutor
 
 **After the check.** Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.
 

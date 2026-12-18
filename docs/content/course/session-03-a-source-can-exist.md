@@ -27,6 +27,7 @@ I’ve found the fair notice. It says each stall gets a chair. Two friends share
 
 - A chair each
 - One chair for the stall
+- Say it depends and tell them to bring their own chairs
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
@@ -35,6 +36,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “A chair each” That counts people. Find the word after “each” on the notice and try again.
 - A · Continue — “One chair for the stall” The notice counts stalls. We can ask the organiser if there’s a spare chair.
+- A · Think again — “Say it depends and tell them to bring their own chairs” That’s possible, but the notice already tells us what to promise. What does it count: stalls or people?
 - B · Adult, ask once. How would you explain the guest limit to the rest of the band?
 - C · Adult, ask once. Which part of the terms changes who can pay for the tools?
 
@@ -64,7 +66,7 @@ Your grown-up is about to post this in the family group. What do you say?
 **Where will you ask?** Your grown-up wants to hear the stall list. Pick a contact.
 
 - The person who posted in the chat
-- Swap organiser (already saved)
+- Swap organiser
 
 **After the check.** The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
 
@@ -108,7 +110,7 @@ You’re organising a band for the school showcase. A friend sends this. What do
 **What does the sheet say?** Where do you ask for the full line about guests?
 
 - Friend who quoted the two words
-- Showcase organiser (already saved)
+- Showcase organiser
 
 **After the check.** The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.
 
@@ -154,7 +156,7 @@ You’re about to spend £90 on tools for your apprenticeship. What do you do?
 
 **Whose terms apply?** Who can read you the rule for your intake?
 
-- Apprenticeship office (already saved)
+- Apprenticeship office
 - Kit shop recommended in the thread
 
 **After the check.** The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
@@ -204,7 +206,7 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 
 **Who will you ask about the seeds?** Where should your grown-up ask to hear the notebook entry?
 
-- Club gardener (already saved)
+- Club gardener
 - Replies under the garden post
 
 **After the check.** The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
@@ -225,7 +227,7 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 
 **Which entries count?** Choose who to ask for the exact wording.
 
-- Exhibition team (already saved)
+- Exhibition team
 - Another account sharing the drawing club post
 
 **After the check.** They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
@@ -247,7 +249,7 @@ You’re deciding whether to sell your handmade badges at a night market. Should
 **What comes with the pitch?** Where can you get the exact terms for your booking?
 
 - Seller who went to last year’s event
-- Night market bookings (already saved)
+- Night market bookings
 
 **After the check.** They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.
 

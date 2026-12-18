@@ -1,10 +1,11 @@
+import { Disclosure } from "./Disclosure";
 import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import { courseHints } from "./hints";
 import type { MixedReview } from "./mixed-review";
-import { CONSEQUENCE_HEADING, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
+import { CONSEQUENCE_HEADING, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 
@@ -29,10 +30,11 @@ const p = (text: string) => `<p>${esc(text)}</p>`;
 const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
-  let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.title)}</h3>`;
+  let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} Then read the example in the answers.`);
   if ("lead" in step && step.lead) out += p(step.lead);
+  if (step.kind === "contacts" && step.known) out += `<p class="${styles.known}">${esc(step.known)}</p>`;
   if (step.kind === "phrase") out += p("Point to the words or circle them.");
   if (step.kind === "order") {
     out += p("Point to the steps in order or number the boxes.");
@@ -63,7 +65,7 @@ function answerHtml(step: Step, showScenes: boolean): string {
   if (step.kind === "choice" || step.kind === "contacts" || step.kind === "phrase") {
     if (step.kind === "choice" && step.printRepairs) {
       const repairs = step.options.map(option => {
-        const action = option.outcome === "next" ? "Continue" : "Rewind and try again";
+        const action = option.outcome === "next" ? "Continue" : option.outcome === "stay" ? "Think again" : "Rewind and try again";
         return p(`“${option.label}” ${action}. ${option.feedback}`);
       });
       return `<li><strong>${esc(step.title)}</strong>${repairs.join("")}</li>`;
@@ -126,7 +128,7 @@ function routeHtml(route: Route): string {
   const foldKey = showScenes || route.separateKey || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
   const title = esc(`Answers for the adult: ${route.name}`);
   const answers = `${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
-${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
+${p(`\u201cRewind\u201d is never a telling-off: say \u201c${RETRY}\u201d`)}`;
   const key = foldKey
     ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
     : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>${answers}</div>`;
@@ -175,7 +177,7 @@ export function PaperSession({
             <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up.</p>
             <p>{PRACTICE} You can read silently, point and think through any spoken lines.</p>
             <p>
-              If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now, <a href="/emergency">see what to do now</a>.
+              <Disclosure numberClass={styles.nowrap} />
             </p>
           </section>
 

@@ -47,10 +47,16 @@ describe("session 1 decision table", () => {
       step.kind === "contacts" ? [step.contacts.filter(c => c.outcome === "next").map(c => c.label)] : []
     ));
     expect(accepted).toEqual([
-      [["Grandma (already saved)"], ["Kit (already saved)"]],
-      [["Dad (already saved)", "Mum (already saved)"], ["Nell (already saved)"]],
-      [["Bank (already saved from the back of your card)"], ["Sol (already saved)"]],
+      [["Grandma · 07700 900301"], ["Kit · 07700 900411"]],
+      [["Dad · 07700 900321", "Mum · 07700 900322"], ["Nell · 07700 900431"]],
+      [["Bank · 0345 000 0003"], ["Sol · 07700 900451"]],
     ]);
+    // The labels are neutral: no label may say which contact is right. The scene card says what the family had before.
+    for (const route of ROUTES) for (const step of route.steps) {
+      if (step.kind !== "contacts") continue;
+      for (const c of step.contacts) expect(`${c.label} ${c.playerLabel ?? ""}`).not.toMatch(/already saved|saved before|from the message|new number|number on the|from the text/i);
+      expect(step.known, step.title).toBeTruthy();
+    }
     const rehearsal = ROUTES.find(route => route.id === "alongside")!.steps[2];
     if (rehearsal.kind !== "say") throw new Error("Expected the learner to speak first");
     expect(rehearsal.example).toContainEqual(expect.stringMatching(/If Dad .*ring Mum on her normal number/));

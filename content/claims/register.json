@@ -1367,7 +1367,7 @@
     },
     {
       "id": "CLM-402",
-      "wording": "Who could you call to check using a number you already had?",
+      "wording": "Which of these numbers could the sender not have chosen?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "CLM-404",
-      "wording": "Where could you find a number away from the call or message?",
+      "wording": "Which of these numbers could the caller not have chosen?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1487,7 +1487,7 @@
     },
     {
       "id": "CLM-412",
-      "wording": "Who could help you check this another way?",
+      "wording": "Who could answer you without using this message?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1535,7 +1535,7 @@
     },
     {
       "id": "CLM-416",
-      "wording": "Where could you look for the original or another reliable source?",
+      "wording": "What would you need to see for yourself before you believed this?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1631,7 +1631,7 @@
     },
     {
       "id": "CLM-424",
-      "wording": "Who could show you the original?",
+      "wording": "Who was there when this was made or sent?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1679,7 +1679,7 @@
     },
     {
       "id": "CLM-428",
-      "wording": "Who set this piece of work?",
+      "wording": "Whose rules apply to this task?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1775,7 +1775,7 @@
     },
     {
       "id": "CLM-436",
-      "wording": "Who could tell you how this was made?",
+      "wording": "What do you know so far about where this came from?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1847,7 +1847,7 @@
     },
     {
       "id": "CLM-442",
-      "wording": "Where would you normally check this?",
+      "wording": "What would you do if this message had never arrived?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -1895,7 +1895,7 @@
     },
     {
       "id": "CLM-446",
-      "wording": "Which trusted adult could help you decide?",
+      "wording": "Who might know more than you do about this?",
       "sources": ["components/course/hints.ts"],
       "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
@@ -7873,6 +7873,479 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-2600",
+      "wording": "Look the dog walker up online and ring the number on their website",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.",
+      "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2601",
+      "wording": "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.",
+      "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2602",
+      "wording": "Search for the maker’s name online and use the first match",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/ai-writes-it-doesnt-know",
+        "/course/ai-writes-it-doesnt-know/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.",
+      "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2603",
+      "wording": "A search can help, but the first match might be about another maker. What came with the puppet itself?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/ai-writes-it-doesnt-know",
+        "/course/ai-writes-it-doesnt-know/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.",
+      "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2604",
+      "wording": "Say it depends and tell them to bring their own chairs",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/a-source-can-exist",
+        "/course/a-source-can-exist/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.",
+      "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2605",
+      "wording": "That’s possible, but the notice already tells us what to promise. What does it count: stalls or people?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/a-source-can-exist",
+        "/course/a-source-can-exist/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.",
+      "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2606",
+      "wording": "A drawing of our own street with the house number left off",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/what-never-goes-in",
+        "/course/what-never-goes-in/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.",
+      "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2607",
+      "wording": "Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/what-never-goes-in",
+        "/course/what-never-goes-in/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.",
+      "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2608",
+      "wording": "Let the tool fill the bubbles now and tell the teacher what it did afterwards",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/ai-and-schoolwork",
+        "/course/ai-and-schoolwork/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.",
+      "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2609",
+      "wording": "Telling the teacher is kind, but the sheet only mentions colours. Who can say what other help is allowed before we start?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/ai-and-schoolwork",
+        "/course/ai-and-schoolwork/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.",
+      "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2610",
+      "wording": "Ask the newsletter readers whether they saw bubbles that day",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/real-changed-or-cant-tell-yet",
+        "/course/real-changed-or-cant-tell-yet/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.",
+      "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2611",
+      "wording": "Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/real-changed-or-cant-tell-yet",
+        "/course/real-changed-or-cant-tell-yet/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.",
+      "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2612",
+      "wording": "Look for another post that says the same thing about the puppet show",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.",
+      "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2613",
+      "wording": "Another post may just repeat the same notice. Where could we find the theatre’s own notice and its date?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.",
+      "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2614",
+      "wording": "Ask a friend in the choir whether their recording is locked too",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/the-code-on-your-phone",
+        "/course/the-code-on-your-phone/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.",
+      "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2615",
+      "wording": "A friend can tell us what happened to theirs, but not what the studio has for us. What did we get when we booked?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/the-code-on-your-phone",
+        "/course/the-code-on-your-phone/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.",
+      "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2616",
+      "wording": "Wait and see whether the stranger messages again before doing anything",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.",
+      "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2617",
+      "wording": "Waiting is fine. While we wait, we can ask someone we know: how do we reach the organiser?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.",
+      "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2618",
+      "wording": "Show the message to the friend who came with us and see what they say",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.",
+      "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2619",
+      "wording": "A friend can give an opinion, but not an answer. Which contact did we have before the chat started?",
+      "sources": [
+        "components/course/worked-examples.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.",
+      "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-2620",
+      "wording": "Good place to stop for today",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2621",
+      "wording": "Break here",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2622",
+      "wording": "You can stop here and finish later today or another day. Nothing is saved, so there is nothing to lose.",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2623",
+      "wording": "When you come back, the second half starts with one question about the first half.",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2624",
+      "wording": "One question before we carry on. Say out loud the rule from the first half, in your own words. One go is enough.",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2625",
+      "wording": "Welcome back",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2626",
+      "wording": "Adult reads aloud · two sittings of about 8 minutes",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/two-part.test.tsx checks the split, the paper marker and that nothing is stored. Off unless COURSE_TWO_PART=1.",
+      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
     }
   ]
 }

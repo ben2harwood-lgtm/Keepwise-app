@@ -44,7 +44,8 @@ describe("session 10 Together", () => {
       const pause = choice.options.filter((o) => o.outcome === "next");
       expect(pause.map((o) => o.label)).toEqual([expect.stringMatching(/don't (reply|answer) yet/i)]);
       const saved = check.contacts.filter((o) => o.outcome === "next");
-      expect(saved.map((o) => o.label)).toEqual([expect.stringContaining("already saved")]);
+      expect(saved.map((o) => o.label)).toEqual([expect.stringMatching(/^(Uncle Dev|Miri) · 07700 900\d{3}$/)]);
+      expect(check.known).toContain(saved[0].label.split(" · ")[1]);
       expect(saved[0].feedback).toContain(index === 0 ? "I didn't send that" : "we've got all the lights");
       expect(stepSpeech(check, false)).not.toContain(saved[0].feedback);
       for (const option of choice.options) expect(stepSpeech(choice, false)).not.toContain(option.feedback);

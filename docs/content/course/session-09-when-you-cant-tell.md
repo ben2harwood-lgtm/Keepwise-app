@@ -35,6 +35,7 @@ A stranger in the craft chat wants our team list. I’ve left the message alone.
 
 - Ask the stranger if they’re in charge
 - Ask our grown-up to ring the organiser from their contacts
+- Wait and see whether the stranger messages again before doing anything
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
@@ -43,6 +44,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “Ask the stranger if they’re in charge” They could just say yes. Who did we know before the chat started?
 - A · Continue — “Ask our grown-up to ring the organiser from their contacts” We know how to reach the organiser. The list stays with us while we ask.
+- A · Think again — “Wait and see whether the stranger messages again before doing anything” Waiting is fine. While we wait, we can ask someone we know: how do we reach the organiser?
 - B · Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?
 - C · Adult, ask once. What would you do with the key if the owner couldn’t be reached?
 
@@ -71,8 +73,8 @@ Your grown-up is about to reply. Neither of you knows who runs this chat. What d
 
 **Who could help with the order?** Pick someone your grown-up could call.
 
-- Badge group helper (new chat)
-- Club leader (already saved)
+- Badge group helper
+- Club leader
 
 **After the check.** The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.
 
@@ -111,7 +113,7 @@ Your team is travelling home after a tournament. Two different pick-up times are
 **Who knows the plan?** Which contact can help you settle this while you stay with the group?
 
 - Number in the new chat
-- Team manager (already saved)
+- Team manager
 
 **After the check.** The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus.” Show the manager the message when they arrive.
 
@@ -159,7 +161,7 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 
 **Who can authorise a handover?** Which number do you choose?
 
-- Flat owner (already saved)
+- Flat owner
 - Owner’s number supplied by the neighbour
 
 **After the check.** The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
@@ -198,8 +200,8 @@ You and your grown-up have been looking for help with a broken bike. Your grown-
 
 **Who can help you decide?** Choose where your grown-up asks about the offer.
 
-- Auntie Sal at the bike workshop (already saved)
-- Repair helper (number under the offer)
+- Auntie Sal at the bike workshop
+- Repair helper
 
 **After the check.** Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.
 
@@ -219,7 +221,7 @@ You sent a short story to the school magazine. An account you don’t recognise 
 
 **Who’s editing page six?** Where do you ask about the proof?
 
-- Magazine teacher (already saved)
+- Magazine teacher
 - Contact in the account bio
 
 **After the check.** The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
@@ -241,7 +243,7 @@ You’ve paid a deposit for a daytime course. You’d prefer evenings, but your 
 **Can the deposit move?** Who can check your booking and the waiting list?
 
 - Enquiries number in the offer
-- Training centre bookings (already saved)
+- Training centre bookings
 
 **After the check.** Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.
 

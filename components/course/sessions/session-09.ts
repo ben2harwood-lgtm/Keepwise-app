@@ -23,13 +23,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Club leader.",
     ...help.contact,
     title: "Who could help with the order?",
     lead: "Pick someone your grown-up could call.",
     contacts: [
-      hmm("Badge group helper (new chat)", "You’re still in the chat you weren’t sure about. Who do you already know?",
+      hmm("Badge group helper", "You’re still in the chat you weren’t sure about. Who do you already know?",
         ["The same group replies.", "Leave the chat and ask someone you know."]),
-      ok("Club leader (already saved)", "The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.",
+      ok("Club leader", "The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.",
         ["The leader listens to your question.", "You can wait while they find out."]),
     ],
   },
@@ -53,13 +54,14 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Auntie Sal at the bike workshop.",
     ...help.contact,
     title: "Who can help you decide?",
     lead: "Choose where your grown-up asks about the offer.",
     contacts: [
-      ok("Auntie Sal at the bike workshop (already saved)", "Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.",
+      ok("Auntie Sal at the bike workshop", "Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.",
         ["Sal makes time to listen.", "You can leave the offer unanswered."]),
-      hmm("Repair helper (number under the offer)", "That takes you back to the same offer. Who else could you ask?",
+      hmm("Repair helper", "That takes you back to the same offer. Who else could you ask?",
         ["The same offer comes back.", "Leave it unanswered and ask someone outside it."]),
     ],
   },
@@ -156,13 +158,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Team manager.",
         ...help.contact,
         title: "Who knows the plan?",
         lead: "Which contact can help you settle this while you stay with the group?",
         contacts: [
           hmm("Number in the new chat", "That only reaches someone in the chat you’re unsure about.",
             ["You reach the same unknown group.", "Leave the chat and try your team contact."]),
-          ok("Team manager (already saved)", "The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus.” Show the manager the message when they arrive.",
+          ok("Team manager", "The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus.” Show the manager the message when they arrive.",
             ["The manager hears what happened.", "You can show the message when you meet."]),
         ],
       },
@@ -267,11 +270,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Magazine teacher.",
         ...help.contact,
         title: "Who’s editing page six?",
         lead: "Where do you ask about the proof?",
         contacts: [
-          ok("Magazine teacher (already saved)", "The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.",
+          ok("Magazine teacher", "The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.",
             ["The teacher checks the page and editor.", "You can discuss which name to print."]),
           hmm("Contact in the account bio", "The account you’re checking supplied those details.",
             ["The same account asks for your details.", "Leave it and contact the magazine through school."]),
@@ -305,11 +309,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Flat owner.",
         ...help.contact,
         title: "Who can authorise a handover?",
         lead: "Which number do you choose?",
         contacts: [
-          ok("Flat owner (already saved)", "The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.",
+          ok("Flat owner", "The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.",
             ["The owner picks up.", "You can ask about the collection yourself."]),
           hmm("Owner’s number supplied by the neighbour", "The person asking for the key picked that number.",
             ["Someone else could confirm the neighbour’s story.", "Use your own contact for the owner."]),
@@ -383,13 +388,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Training centre bookings.",
         ...help.contact,
         title: "Can the deposit move?",
         lead: "Who can check your booking and the waiting list?",
         contacts: [
           hmm("Enquiries number in the offer", "That puts you back in touch with the sender you’re unsure of.",
             ["The same offer comes back without a booking record.", "Try the centre independently."]),
-          ok("Training centre bookings (already saved)", "Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.",
+          ok("Training centre bookings", "Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.",
             ["The centre checks the booking.", "You can weigh up the new time against your shift."]),
         ],
       },

@@ -29,16 +29,18 @@ The [decision table](decision-table.md) still numbers the original cases from 6A
 
 A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?
 
-- Ask the photographer to show the original picture
 - Zoom in to see if the bubbles look real
+- Ask the photographer to show the original picture
+- Ask the newsletter readers whether they saw bubbles that day
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
 
 ### Adult key for the opening
 
-- A · Continue — “Ask the photographer to show the original picture” The original shows an empty playground. We can label the bubbles as an edit.
 - A · Try again — “Zoom in to see if the bubbles look real” Even a tidy edit can look real. Who could show us the picture before any changes?
+- A · Continue — “Ask the photographer to show the original picture” The original shows an empty playground. We can label the bubbles as an edit.
+- A · Think again — “Ask the newsletter readers whether they saw bubbles that day” Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?
 - B · Adult, ask once. What would you tell someone who thinks the mural is finished?
 - C · Adult, ask once. What would a buyer need to know about the edit?
 
@@ -67,7 +69,7 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 
 **Who could tell you about the picture?** Who should your grown-up ask how it was made?
 
-- Noor, club photographer (already saved)
+- Noor, club photographer
 - The chat that passed it on
 
 **After the check.** Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
@@ -114,7 +116,7 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 
 **How was the picture made?** Who do you ask about the roof?
 
-- Zali (already saved)
+- Zali
 - Fan who reposted the picture
 
 **After the check.** Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it.
@@ -159,7 +161,7 @@ You’re selling your old jacket. A friend sends back a brighter version of your
 **What changed in the edit?** Who can walk you through the edits?
 
 - Buyer who liked the preview
-- Bryn (already saved)
+- Bryn
 
 **After the check.** Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
 
@@ -200,8 +202,8 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
 **Where will you ask about the spin?** Choose who your grown-up calls about the routine.
 
-- Fan page (number below the clip)
-- Rink manager (already saved)
+- Fan page
+- Rink manager
 
 **After the check.** The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.
 
@@ -222,7 +224,7 @@ You’re picking clips for the end-of-term reel. A ball seems to bounce backward
 **Can you see the full take?** Who could show you the recording from before the throw?
 
 - Account running a trick shot poll
-- Pip (already saved)
+- Pip
 
 **After the check.** Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.
 
@@ -242,7 +244,7 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 
 **How long was the take?** Who has the camera file to compare?
 
-- Esme (already saved)
+- Esme
 - Another applicant who watched the clip
 
 **After the check.** Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.

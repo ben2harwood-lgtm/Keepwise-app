@@ -95,7 +95,9 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
           expect(check.contacts.some((o) => o.outcome !== "next")).toBe(true);
           const saved = check.contacts.filter((o) => o.outcome === "next");
           expect(saved.length).toBeGreaterThan(0);
-          for (const contact of saved) expect(contact.label).toContain("already saved");
+          for (const contact of saved) expect(contact.label).not.toMatch(/already saved|saved before/i);
+          expect(check.known).toBeTruthy();
+          expect(check.known).toContain(saved[0].label.split(" · ")[1] ?? saved[0].label);
 
           const { from, text: message } = decision.message!;
           const lines = [
@@ -126,8 +128,8 @@ it("puts the same sample on paper, with outcomes only in the adult key", () => {
   const [challenge, key] = paper.split('id="sample"')[1].split('id="route-together"')[0].split("Answers for the adult");
   expect(challenge).toContain("silently");
   expect(challenge).toContain("No call or message is sent.");
-  for (const label of ["Ask for a voice note", "Check with Pat another way", "Pat (saved before today)",
-    "Pat (number in the message)", "Reply with my favourite design"]) expect(challenge).toContain(label);
+  for (const label of ["Ask for a voice note", "Check with Pat another way", "Pat · 07700 900501",
+    "Pat · 07700 900502", "Reply with my favourite design"]) expect(challenge).toContain(label);
   expect(challenge).not.toMatch(/Pat answers|whoever sent the message/);
   expect(key).toContain("Pat answers");
   expect(key).toContain("whoever sent the message");
