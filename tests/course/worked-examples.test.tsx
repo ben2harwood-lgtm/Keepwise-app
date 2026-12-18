@@ -26,7 +26,7 @@ for (const { id, number } of COURSE_SESSIONS) {
 
     it("keeps both surfaces closed and the draft out of the default page data", async () => {
       const { routes, html, paper } = await pages();
-      expect(routes[0].steps[0].kind).toBe("choice");
+      expect(routes[0].steps.find(step => step.kind !== "say")!.kind).toBe("choice");
       expect(html + paper).not.toMatch(/Adult, read this example|Finish the check|Adult, ask once/);
       expect(isLaunchPath(`/course/${id}`)).toBe(false);
       expect(isLaunchPath(`/course/${id}/paper`)).toBe(false);
@@ -64,10 +64,12 @@ for (const { id, number } of COURSE_SESSIONS) {
       const { routes, paper } = await pages("1");
       for (const [i, route] of routes.entries()) {
         if (!i) continue;
-        const questionStep = route.steps[1];
+        // A leading spoken recall step may come first; the question sits on the opening decision or its contact check.
+        const at = number === 10 ? 1 : route.steps.findIndex(step => step.kind === "choice") + 1;
+        const questionStep = route.steps[at];
         expect(questionStep.kind).toBe(number === 10 ? "choice" : "contacts");
-        expect(route.steps[0]).toEqual(original.routes[i].steps[0]);
-        expect(route.steps.slice(2)).toEqual(original.routes[i].steps.slice(2));
+        const others = (steps: Route["steps"]) => steps.filter((_, j) => j !== at);
+        expect(others(route.steps)).toEqual(others(original.routes[i].steps));
         const section = paper.split(`id="route-${route.id}"`)[1].split('id="route-')[0];
         const [sheet, key] = section.split("Answers for the adult:");
         expect(sheet).not.toContain("Adult, ask once");
@@ -83,7 +85,7 @@ for (const { id, number } of COURSE_SESSIONS) {
       const [model, finish] = routes[0].steps;
       if (model.kind !== "read" || finish.kind !== "choice") throw new Error("Missing example");
       for (const line of [model.body[0], finish.lead, ...finish.options.flatMap(o => [o.label, o.feedback]),
-        ...routes.slice(1).map(r => r.steps[1]).map(s => "followUp" in s ? s.followUp : undefined)]) {
+        ...routes.slice(1).map(r => r.steps.find(s => "followUp" in s && s.followUp)).map(s => s && "followUp" in s ? s.followUp : undefined)]) {
         expect(script).toContain(line);
         expect(claims.some(c => c.wording === line && c.status === "pending-ben")).toBe(true);
       }
