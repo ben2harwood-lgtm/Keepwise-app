@@ -6,10 +6,23 @@ import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } 
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
+import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
 export function middleware(request: NextRequest) {
+  // TRACE and other unsupported methods get a plain 405, not a 500 from the router.
+  if (!methodSupported(request.method)) {
+    return new NextResponse("Method not allowed", {
+      status: 405, headers: { Allow: allowHeader(request.nextUrl.pathname), "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+  // Per-IP limit on /api and /auth (lib/edge-guard.ts). Webhooks and health checks are exempt.
+  if (isLimitedPath(request.nextUrl.pathname) && overLimit(clientIp(request.headers))) {
+    return new NextResponse("Too many requests. Please wait a minute and try again.", {
+      status: 429, headers: { "Retry-After": "60", "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
   // Block purchases before any release or preview exceptions, including client-side navigations.
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
