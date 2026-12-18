@@ -38,7 +38,9 @@ it("ships no return messages or paper extras by default", async () => {
       // Direct component rendering bypasses middleware and includes the held practice disclosure.
       const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
       expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
-      expect(checkRenderedClaims(path, held, claims)).toEqual(checkRenderedClaims(path, PRACTICE, claims));
+      // Sessions 8 and 9 carry their own pending claims (CLM-2451, CLM-2750); everything else must match the practice notice.
+      const own = (list: string[]) => list.filter((line) => !/CLM-(2451|2750)/.test(line));
+      expect(own(checkRenderedClaims(path, held, claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       const response = middleware(new NextRequest("https://example.test" + path));
       expect(response.status).toBe(404);
       const visible = await response.text();

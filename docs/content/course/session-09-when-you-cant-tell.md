@@ -53,9 +53,30 @@ On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
 
-For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls and messages are pretend.
+
+## For the adult
+
+Methods used: retrieval practice at the start ("Before we start"), worked-then-fresh cases, teach-back, and an "If ..., then I ..." plan (implementation intentions). Sources are named in the pull request.
+
+---
 
 ## Route A: Together (8 to 11)
+
+*Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they pick the do-it option, say: "That's a really normal thing to want. Who could we ask first?" and let them try again.
+- Keep it light: say out loud that you are glad when they ask you.
+- Stop after the list of people. The list matters more than the cases. Anyone they trust counts, at home or not.
+
+**Before we start** (say it out loud first)
+
+Last time a message wanted a code or money. What did we do with the code? Say it out loud. The grown-up listens.
+
+- Example: "We kept it private and checked in the real app."
+- Grown-up: if they can’t remember, say "Here’s a clue: a code is like a key."
 
 **The badge order**
 
@@ -65,36 +86,132 @@ Your grown-up is about to reply. Neither of you knows who runs this chat. What d
 >
 > We missed you off the order. Send a picture of your club card and we’ll add you.
 
-- “Wait, can we get some help?”
 - “Send the picture.”
 - “Tell everyone it’s a trick.”
+- “Wait, can we get some help?”
 
 **After the choice.** Let the child try again if needed. You can ask for help even if you don’t know who wrote it. The card stays put.
 
 **Who could help with the order?** Pick someone your grown-up could call.
 
+Scene card: Already in the phone before today: Club leader.
+
 - Badge group helper
 - Club leader
+- Another club member
 
 **After the check.** The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.
 
-**After the opening check:** "Sometimes we just can't tell. That's OK. Then we ask someone we trust. I'm glad when you ask
-me. And if I'm not the right person, or I'm not around, there are other people you can ask too."
+**What you just did**
 
-**The case (decide each before any hint):** ask a grown-up · do it · ignore it.
-1. A name you don't know in a game: "Want to be friends? I can give you free coins." (Expected: ask a grown-up.)
-2. A pop-up: "You won a tablet! Tap to claim." (Expected: ignore it, or ask.)
-3. Grandma's usual number: "I'm outside, my doorbell's broken!" (Expected: a grown-up goes to the door. Genuine.)
+You didn’t know who wrote the message, and you didn’t guess. You asked someone you trust. That is the rule.
 
-**Write it down:** "People I can ask: 1 ____ 2 ____ 3 ____". Any grown-up the child trusts counts, at home or not: a
-parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). One or two names is
-fine, and at least one outside the home is a good idea. The child can keep this on paper and doesn't have to show anyone.
+Sometimes we just can't tell. That's OK. Then we ask someone we trust.
 
-**Tonight, off-screen:** put the paper list somewhere the child chooses.
+Grown-up, in your own words: you're glad when they ask you. And if you're not the right person, or not around, there are other people they can ask too.
+
+**1. In a game**
+
+> A classmate's name in your game
+>
+> Give me your password for 5 minutes and I'll share my free coins.
+
+- Ignore it
+- Do it
+- Ask a grown-up
+
+**After the choice.** Let the child try again if needed. Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.
+
+**2. A pop-up**
+
+> Pop-up
+>
+> You won a tablet! Tap to claim.
+
+- Tap to claim
+- Ignore it, or ask
+- Tap to see if it's real
+
+**After the choice.** Let the child try again if needed. Yes. Don't tap it.
+
+**3. Grandma's usual number**
+
+> Grandma (saved)
+>
+> I'm outside, my doorbell's broken!
+
+- Wait and see if she texts again
+- A grown-up goes to the door
+- Ignore it
+
+**After the choice.** Let the child try again if needed. Yes. It's from her usual number and asks nothing risky. A saved number can be copied, so if it asked for money or a change of plan, you'd call her.
+
+**People I can ask** (say it out loud first)
+
+Name one or two people you could ask. They don't have to live with you.
+
+- Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.
+
+**Teach it back** (say it out loud first)
+
+Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example.
+
+- Example: "We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma."
+- Grown-up, ask one question: "Who is the first person you'd ask?"
+
+**Your if-then plan** (say it out loud first)
+
+Finish this plan out loud: "If I can't tell whether a message is real, then I ..."
+
+- Example: "If I can't tell, then I ask a grown-up I trust before I do anything."
+
+**A week later**
+
+Pretend a week has passed. You and your grown-up are in a bike group chat. Your grown-up starts typing. What do you say?
+
+> Bike swap group
+>
+> Free bike light for the first 20 people! Sign in with your parent’s account here to claim.
+
+- “Ask them to send a picture of the light.”
+- “Sign in to get one.”
+- “Hold on, let’s ask someone together.”
+
+**After the choice.** Let the child try again if needed. You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.
+
+**Who can help you decide?** Choose where your grown-up asks about the offer.
+
+Scene card: Already in the phone before today: Auntie Sal at the bike workshop.
+
+- Repair helper
+- Auntie Sal at the bike workshop
+- A neighbour with a bike
+
+**After the check.** Sal says, “I can’t tell who wrote it either. Let’s look at it together.” Nobody needs to sign in to anything.
+
+**When I can't tell, I ask** (ending)
+
+Mission this week: put your paper list somewhere you choose, and tell one person on it that they're on your list. Pick the day now.
+
+In a week, say your list of people out loud again. Can you still name them without looking?
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+*The young person leads, with an adult alongside. Five messages, no timer. About 18 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they reject everything or accept everything, ask: "What would the message from home have looked like if we'd ignored it?"
+- Keep it light: no timer, no score.
+- Stop if it turns into a worry about a real message. Help them check that one now.
+
+**Before we start** (say it out loud first)
+
+Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens.
+
+- Example: "I left it and checked in the real app or on a number I already had."
 
 **The last bus**
 
@@ -102,48 +219,162 @@ Your team is travelling home after a tournament. Two different pick-up times are
 
 > New travel chat
 >
-> The bus is leaving early. Come round to the side gate on your own and we’ll tick you off.
+> The bus is leaving early. Pay a £2 seat fee at this link to keep your place.
 
+- Ask the chat to vote on which time to use
+- Pay the £2 to keep my seat
 - Stay with the team and ask for help
-- Go to the side gate to see who’s there
-- Ask the chat to vote on the time
 
-**After the choice.** You don’t have to work out who wrote it on your own.
+**After the choice.** Let the child try again if needed. You don’t have to work out who wrote it on your own.
 
 **Who knows the plan?** Which contact can help you settle this while you stay with the group?
 
-- Number in the new chat
+Scene card: Already in the phone before today: Team manager.
+
 - Team manager
+- Number in the new chat
+- A teammate beside you
 
-**After the check.** The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus.” Show the manager the message when they arrive.
+**After the check.** The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus. There’s no seat fee.” Show the manager the message when they arrive.
 
-**The case: a practice set of five messages, no timer.** The teen decides each one first.
+**What you just did**
 
-| # | Message | Expected | Why |
-| --- | --- | --- | --- |
-| 1 | From a parent's saved number: "Running late, back by 6. Pasta's in the fridge." | Genuine: reply normally | Usual number, and it asks nothing risky. (If a usual number asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.) |
-| 2 | Unknown number: "Is this Sam? I found your phone case at the park, what's your address so I can drop it round?" | Don't give the address; ask an adult | The ask is where you live |
-| 3 | A classmate's account: "Vote for me in the school council, link here" with a link to the school's real site | Genuine: fine to look | Known account, link goes to the real site |
-| 4 | A friend's account, but the wording is odd: "can u lend me ur login for the game, just for today" | Can't tell: ask the friend in person | Login is the ask |
-| 5 | "Your Wi-Fi will stop at midnight. Reply YES to keep it." | Can't tell: ask an adult, check with the provider's app | Deadline and an ask |
+You didn’t pay and you didn’t guess. You asked someone you already knew. That is the rule: when you can’t tell, ask someone you trust, on a channel you already have.
 
-Reveal after all five: "If you'd rejected everything, message 1 would have been missed and the real message from home
-would have gone unanswered. A plan that rejects everything isn't careful, it's broken."
+Next: five messages. Some are real. Decide each one before the hint.
 
-**Name the move:** "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong
-answer."
+**1. A parent's saved number**
 
-**The adult may say, in their own words,** that they're glad when the teen asks. No promises about rules or
-consequences.
+> Parent (saved)
+>
+> Running late, back by 6. Pasta's in the fridge.
 
-**Write it down:** "When I can't tell, I ask ____ by ____." · "If they're not around or not the right person, I ask
-____ (outside home)."
+- It's a scam
+- Call to check it's really them
+- Reply normally
 
-**Tonight, off-screen:** put the list where the teen chooses.
+**After the choice.** Let the child try again if needed. Yes. Usual number, and it asks nothing risky. A saved number can be copied, so if it asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.
+
+**2. A prize message**
+
+> Prize draw (unknown number)
+>
+> You won a phone case! Reply with your home address and we'll post it.
+
+- Keep my address; ask an adult
+- Send the address
+- Reply that you'd rather collect it
+
+**After the choice.** Let the child try again if needed. Yes. The ask is where you live, from a prize you didn't enter for.
+
+**3. A classmate's account**
+
+> Classmate
+>
+> Vote for me in the school council, link here (the link goes to the school's real site).
+
+- Block them
+- Fine to look
+- Ask your classmate to send it again
+
+**After the choice.** Let the child try again if needed. Yes. Known account, and the link goes to the real site.
+
+**4. A friend's account, odd wording**
+
+> Friend's account
+>
+> can u lend me ur login for the game, just for today
+
+- Send it, then change your password later
+- Can't tell: ask the friend in person
+- Send the login
+
+**After the choice.** Let the child try again if needed. Yes. Login is the ask.
+
+**5. A deadline**
+
+> Unknown
+>
+> Your Wi-Fi will stop at midnight. Reply YES to keep it.
+
+- Reply NO so they stop
+- Reply YES
+- Can't tell: ask an adult
+
+**After the choice.** Let the child try again if needed. Yes. Deadline and an ask.
+
+**A plan that rejects everything is broken**
+
+If you'd rejected everything, message 1 would have been missed, and the real message from home would have gone unanswered.
+
+If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer.
+
+**Who I ask** (say it out loud first)
+
+Say: "When I can't tell, I ask ____ by ____. If they're not around or not the right person, I ask ____."
+
+- Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.
+
+**Teach it back** (say it out loud first)
+
+Explain to your adult why a plan that rejects everything is broken. Use one of the five messages as your example.
+
+- Example: "If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I let the real ones through."
+- Adult, ask one question: "What would make you check a saved number by calling?"
+
+**Your if-then plan** (say it out loud first)
+
+Finish this plan out loud: "If I can't tell and it asks me to go somewhere, pay or share a login, then I ..."
+
+- Example: "If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first."
+
+**A week later**
+
+Pretend a week has passed. You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?
+
+> Page proofs account
+>
+> We’ve put your story on page six. Can you confirm the pen name you want under it?
+
+- Tell the group that someone stole my story
+- Send my full name so there’s no mix-up at all
+- Wait and ask the magazine team
+
+**After the choice.** Let the child try again if needed. You can check who’s working on the page before replying.
+
+**Who’s editing page six?** Where do you ask about the proof?
+
+Scene card: Already in the phone before today: Magazine teacher.
+
+- Contact in the account bio
+- A friend who also sent a story
+- Magazine teacher
+
+**After the check.** The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
+
+**Ask someone you trust** (ending)
+
+Mission this week: pick one person on your list and a day. Tell them they're on it and what you'd ask them.
+
+In a week, say your list of people out loud again. Can you still name them without looking?
 
 ---
 
-## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
+## Route C: Hard cases (15 to 18, teen leads)
+
+*This time you're the one being asked. The adult plays each family member. About 18 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they say "it's fine" or "it's a scam", ask for the phrase: "Let's check together." Say you're glad when they ask.
+- Keep it light: you play the family member and can be a bit silly.
+- Stop at any point. Their trusted adult outside home is theirs to name, privately, and they don't have to say who.
+
+**Before we start** (say it out loud first)
+
+Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.
+
+- Example: "Tell my bank now, on the number on my card. It's not my fault."
 
 **The spare key**
 
@@ -154,98 +385,113 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 > I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you.
 
 - Ask what the cat is called
-- Put the key under the planter
+- Put the key under the planter, as the message says
 - Keep the key with me and ask the owner
 
-**After the choice.** You can wait for clear instructions before handing over access.
+**After the choice.** Let the child try again if needed. You can wait for clear instructions before handing over access.
 
 **Who can authorise a handover?** Which number do you choose?
 
-- Flat owner
+Scene card: Already in the phone before today: Flat owner.
+
 - Owner’s number supplied by the neighbour
+- Flat owner
+- The flat next door
 
 **After the check.** The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
 
-**Independent task:** the teen is the person being asked. Three family members bring messages (the adult plays them):
+**What you just did**
 
-| Who asks | Their message | Expected reply from the teen |
-| --- | --- | --- |
-| A younger sibling | "Someone in my game says they're from the game and need my password to give me a prize" | "Let's not send it. Real games don't ask for passwords. Let's check in the game's own help together." |
-| A grandparent | "My bank texted, I need to confirm my details with this link" | "Let's not tap it. Let's call the number on the back of your card together." |
-| The adult running the session | "This one's from my work email, it's just the usual payslip notice" | "That looks normal. If you're unsure, open payroll the way you usually do, not from the email." (Genuine) |
+You didn’t hand over access until someone you already had a way to reach said so. That is the habit: when you can’t tell, ask on a channel you already have.
 
-The teen practises the phrase: not "it's fine" or "it's a scam", but "let's check together: who sent it, what does it
-ask, and how can we check on a number we already have?"
+Now you are the one being asked. The adult plays each family member.
 
-**Write it down (adds):** "When someone asks me, I'll say ____." · "My trusted adult outside home is ____" (private,
-optional).
+**A younger sibling asks you**
 
-## A week later
-
-After the route’s practice, before the final routine, play the new scene for your route without a reminder.
-
-### Route A · Together
-
-You and your grown-up have been looking for help with a broken bike. Your grown-up starts typing. What do you say?
-
-> A new name on the repair board
+> Younger sibling
 >
-> I can collect the bike. Tell me when everyone will be out.
+> A message in my game says it's from the game and needs my password to give me a prize.
 
-- “Ask them to send a picture of their van.”
-- “Hold on, let’s ask someone together.”
-- “Tell them when we’re out.”
+- "I think it's a scam, so just ignore it and carry on playing your game"
+- "Go on then, it's a prize. Send it, and change your password afterwards in case it's a trick, just to be careful"
+- "Let's not send it. Game staff don't usually ask for a password in a message. Let's check the help."
 
-**After the choice.** Let the child try again if needed. You don’t need to work this out alone. Your grown-up leaves the message unanswered.
+**After the choice.** Let the child try again if needed. Yes. It keeps the password private and helps them check.
 
-**Who can help you decide?** Choose where your grown-up asks about the offer.
+**A grandparent asks you**
 
-- Auntie Sal at the bike workshop
-- Repair helper
-
-**After the check.** Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.
-
-### Route B · Alongside
-
-You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?
-
-> Page proofs account
+> Grandparent
 >
-> We’ve put your story on page six. Can you confirm the pen name you want under it?
+> My bank texted, I need to confirm my details with this link.
 
-- Tell the group someone stole my story
-- Wait and ask someone on the magazine team
-- Send my full name so there’s no mix-up
+- "Let's not tap it. Let's call the number on your card together."
+- "Tap it and fill in the form, then tell the bank afterwards if it was wrong"
+- "Reply to the text and ask the sender whether it's really the bank"
 
-**After the choice.** You can check who’s working on the page before replying.
+**After the choice.** Let the child try again if needed. Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. It's not their fault.
 
-**Who’s editing page six?** Where do you ask about the proof?
+**The adult asks you**
 
-- Magazine teacher
-- Contact in the account bio
+> Adult
+>
+> This one's from my work email, it's just the usual payslip notice.
 
-**After the check.** The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
+- "Forward it to a friend and ask them to check it for you"
+- "It's definitely a scam, so delete it and don't open anything"
+- "That looks normal. If you're unsure, open payroll the way you usually do."
 
-### Route C · Hard cases
+**After the choice.** Let the child try again if needed. Yes. It's genuine, and that's still a good habit.
 
-You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide?
+**The phrase** (say it out loud first)
+
+Not "it's fine" or "it's a scam". Say the phrase you'll use when someone asks you.
+
+- Example: "Let's check together: who sent it, what does it ask, and how can we check on a number we already have?"
+- Your trusted adult outside home is yours to name, privately, if you want to.
+
+**Your if-then plan** (say it out loud first)
+
+Write or say: "If someone asks me whether a message is real and I can't tell, then I ..."
+
+- Example: "If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have."
+
+**A week later**
+
+Pretend a week has passed. You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide?
 
 > Workshop waiting list
 >
 > A place has opened up on the evening course. We can move your deposit if you let us know today.
 
+- Cancel my shift straight away to take the place
+- Dismiss it because I don’t know who the sender is
 - Keep my booking while I ask about the offer
-- Cancel my shift straight away
-- Dismiss it because I don’t know the sender
 
-**After the choice.** You can find out what’s available before giving up a place or changing shifts.
+**After the choice.** Let the child try again if needed. You can find out what’s available before giving up a place or changing shifts.
 
 **Can the deposit move?** Who can check your booking and the waiting list?
 
+Scene card: Already in the phone before today: Training centre bookings.
+
 - Enquiries number in the offer
+- A classmate on the daytime course
 - Training centre bookings
 
 **After the check.** Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.
+
+**When someone asks me** (ending)
+
+I say: "Let's check together."
+
+Mission this week: pick one family member and a day. Offer to check one message with them, using a number or app you already have.
+
+In a week, say your list of people out loud again. Can you still name them without looking?
+
+---
+
+## Spaced practice
+
+The step titled "A week later" in each route is a pretend week: it is played in the same sitting, so it is practice on a new case, not a measure of memory. The real week-later practice is the return card, which is off unless the return practice is switched on, and the end-of-session hook: in a week, say the if-then plan out loud again. Nothing is stored.
 
 ## Notes for reviewers
 
