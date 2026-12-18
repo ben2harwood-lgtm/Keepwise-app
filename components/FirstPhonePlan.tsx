@@ -236,7 +236,7 @@ export function FirstPhonePlanView({
                   {group.urls.slice(1).map((url, i) => (
                     <span key={url}>
                       {i > 0 && ", "}
-                      <a href={url} rel="noopener noreferrer">{host(url)} ({i + 2})</a>
+                      <a href={url} rel="noopener noreferrer" aria-label={`${group.label}, page ${i + 2} (${host(url)})`}>{host(url)} ({i + 2})</a>
                     </span>
                   ))}
                 </li>

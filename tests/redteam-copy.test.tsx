@@ -159,3 +159,25 @@ describe("pricing held until checkout opens", () => {
     expect(pricingShown()).toBe(false);
   });
 });
+
+describe("small accessibility fixes", () => {
+  it("puts a skip link first in every page's body", async () => {
+    const { default: RootLayout } = await import("../app/layout");
+    const html = renderToStaticMarkup(RootLayout({ children: <main>Page</main> }));
+    const body = html.split("<body>")[1] ?? "";
+    expect(body.startsWith('<a class="')).toBe(true);
+    expect(body).toMatch(/^<a [^>]*href="#main-content"[^>]*>Skip to main content<\/a>/);
+  });
+
+  it("names each of the makers' other pages in the /plan sources by what it is", async () => {
+    const { FirstPhonePlanView } = await import("../components/FirstPhonePlan");
+    const { assemblePlan } = await import("../lib/first-phone/assemble");
+    const { publicFacts } = await import("../lib/first-phone/plan");
+    const plan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: ["roblox", "whatsapp"] }, "2026-12-18");
+    const html = renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} />);
+    const more = html.split("fp-more")[1] ?? "";
+    const links = [...more.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toMatch(/aria-label="[^"]+, page \d+ \([^)]+\)"/);
+  });
+});

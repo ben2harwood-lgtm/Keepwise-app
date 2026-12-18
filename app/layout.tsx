@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { SkipLink } from "@/components/SkipLink";
 
 export const metadata: Metadata = {
   title: {
@@ -33,6 +34,7 @@ export default function RootLayout({
         }} />
       </head>
       <body>
+        <SkipLink />
         <PreviewBanner />
         {children}
         <Analytics />
