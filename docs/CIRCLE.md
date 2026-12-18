@@ -25,7 +25,13 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
 - **Practices (drills).** The payer schedules a fixed practice for an adult on a date inside the paid period (at most
   12 upcoming each). It appears on that adult's own Circle page. An email reminder is sent the day before and on the day
   only if that adult switched reminders on for themselves (off by default). The email names no practice, plan, adult or
-  household. `lib/circle/reminders.ts` uses the existing `EmailSender`; it is **not wired to any schedule** yet.
+  household. `lib/circle/reminders.ts` uses the existing `EmailSender` and runs inside Team 12's daily notices run
+  (`POST /api/ops/notices`, mode `send` only, not the confirmations or cancellations runs). It goes after every
+  notice and only uses what is left of the daily cap (`DEFAULT_DAILY_CAP`); anything over the cap is released for the next
+  day. It never runs while `CIRCLE_PHASE2` is off and never in production (`circle2Enabled()`). Each email carries the
+  same signed one-click unsubscribe as the opt-in notices (`List-Unsubscribe` header and a "Stop Circle reminders" link,
+  kind `circle` in `lib/notices/tokens.ts`); it switches only that adult's Circle reminders off. Without
+  `NOTICES_TOKEN_SECRET` no reminder is sent, the same rule as the opt-in notices.
 - **"I checked this".** Any adult records a fixed check name with today's UK date. Only they see their check-ins.
 - **Leaving.** Any adult leaves at once. Nothing records who left or why; others see only the counts change. The payer
   can remove an adult or end the Circle for everyone.
@@ -95,7 +101,8 @@ only; it is not copied into Circle tables.
 - [ ] Visibility: adults see shared plan and own data only; payer sees seats, never check-ins (tests-db, view tests).
 - [ ] Fixed keys only, dates inside the paid period, no free text (tests-db/circle2.test.ts, tests/circle2.test.ts).
 - [ ] Exceptions: remove, leave, payer ends, grace then dark, refund, erasure (payer and adult), re-invite at cap.
-- [ ] Reminders: only opted-in adults, once each, none in grace, nothing about the plan in the email.
+- [ ] Reminders: only opted-in adults, once each, none in grace, nothing about the plan in the email, sent only from the
+      daily send run with the switch on, inside the cap, with a working one-click unsubscribe (tests/circle2.test.ts).
 - [ ] Migration applies twice without change.
 - [ ] Manual: 375 and 1280 pixels, keyboard only, screen reader labels on every checkbox.
 
@@ -109,7 +116,9 @@ only; it is not copied into Circle tables.
    your own tasks and only the counts of others.
 5. As the payer, set that adult's tasks and schedule a practice for tomorrow. As the adult, switch reminders on, record
    a check-in, then undo it. Confirm the payer cannot see the check-in.
-6. Run the drill reminder function against the local outbox only; confirm the email names nothing from the plan.
+6. With `NOTICES_TOKEN_SECRET`, `NOTICES_JOB_SECRET` and the local outbox sender set, call `POST /api/ops/notices` with
+   `{"mode":"send"}`; confirm the outbox email names nothing from the plan, then open its "Stop Circle reminders" link,
+   press the button and confirm reminders show as off on the Circle page.
 7. Use "New link for this seat", join from a third login, and confirm the second login now sees "No Circle".
 8. Leave as an adult; confirm the payer sees only the counts change. End the Circle as the payer.
 9. End the synthetic subscription and confirm grace; move its end 15 days back and confirm the Circle is gone.
@@ -130,9 +139,11 @@ leave with no record, counts-only view for non-payers, check-ins private to each
 contentless, grace then deletion, erasure cascade.
 
 Before any release Ben must: complete the DPIA and child-access check, approve the claims CLM-1300 to CLM-1313,
-decide whether the plan should be end-to-end encrypted, approve reminder wording and the stop route (today: switch off
-on the Circle page; no one-click unsubscribe yet), wire reminders into the daily notices run with Team 12, decide grace
-length and the new-purchase rule, and require separate second-model Tier 2 review. No customer entitlement follows.
+decide whether the plan should be end-to-end encrypted, approve reminder wording and the stop routes (switch off on the
+Circle page, or the one-click link in each email), confirm with Team 12 that Circle reminders may share the daily cap
+(they go last and are not yet counted in the Resend ledger, so later confirmation runs that day may see up to that
+many extra sends), decide grace length and the new-purchase rule, and require separate second-model Tier 2 review.
+No customer entitlement follows.
 
 ## Phase 1: what the test does
 

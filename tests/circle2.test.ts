@@ -7,6 +7,11 @@ import { circle2Enabled, circleTester } from "../lib/circle/entitlement";
 import { checkNames, circle2Copy, circle2Limits, drillKinds, planActions, readCircle2Request, ukDate } from "../lib/circle/phase2";
 import { guestActions } from "../lib/circle/plan";
 import { drillReminder, sendDrillReminders } from "../lib/circle/reminders";
+import { readUnsubscribe, unsubscribeQuery } from "../lib/notices/tokens";
+import type { EmailMessage } from "../lib/notices/provider";
+import { POST as unsubscribePost } from "../app/api/notices/unsubscribe/route";
+import { POST as dailyRun } from "../app/api/ops/notices/route";
+import * as provider from "../lib/notices/provider";
 import { circle2Action } from "../app/circle/action2";
 import { tokenHash } from "../lib/sync/server";
 import Page from "../app/circle/page";
@@ -201,29 +206,45 @@ describe("fixed lists", () => {
 });
 
 describe("drill reminders", () => {
-  const sender = () => ({ name: "outbox" as const, send: vi.fn(async () => ({ id: "x", delivered: true })) });
+  const sender = () => ({ name: "outbox" as const, send: vi.fn(async (_m: unknown) => ({ id: "x", delivered: true })) });
+  const secret = { NOTICES_TOKEN_SECRET: "s".repeat(40) };
 
-  it("send nothing while the switch is off or no sender is set", async () => {
+  it("send nothing while the switch is off, no sender is set, there is no unsubscribe secret or no cap left", async () => {
     vi.stubEnv("CIRCLE_PHASE2", undefined);
     const db = { rpc: mocks.rpc } as never;
     const s = sender();
-    expect(await sendDrillReminders(db, s, origin)).toMatchObject({ skipped: "off", sent: 0 });
+    expect(await sendDrillReminders(db, s, origin, { env: secret })).toMatchObject({ skipped: "off", sent: 0 });
     vi.stubEnv("CIRCLE_PHASE2", "1");
-    expect(await sendDrillReminders(db, null, origin)).toMatchObject({ skipped: "sender", sent: 0 });
+    vi.stubEnv("NODE_ENV", "production");
+    expect(await sendDrillReminders(db, s, origin, { env: secret })).toMatchObject({ skipped: "off", sent: 0 });
+    vi.stubEnv("NODE_ENV", "test");
+    expect(await sendDrillReminders(db, null, origin, { env: secret })).toMatchObject({ skipped: "sender", sent: 0 });
+    expect(await sendDrillReminders(db, s, origin, { env: {} })).toMatchObject({ skipped: "unsubscribe", sent: 0 });
+    expect(await sendDrillReminders(db, s, origin, { env: secret, limit: 0 })).toMatchObject({ skipped: "cap", sent: 0 });
     expect(mocks.rpc).not.toHaveBeenCalled();
     expect(s.send).not.toHaveBeenCalled();
   });
 
-  it("send each claimed reminder once, release failures, and say nothing about the plan", async () => {
-    const drills = [crypto.randomUUID(), crypto.randomUUID()];
+  it("send each claimed reminder once with a one-click unsubscribe, release failures and anything over the cap", async () => {
+    const drills = [crypto.randomUUID(), crypto.randomUUID(), crypto.randomUUID()];
     mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
-      ? { data: drills.map(drill => ({ drill, email: "adult@example.test", due: "2026-12-19" })) } : { data: null });
+      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) } : { data: null });
     const s = sender();
     s.send.mockResolvedValueOnce({ id: "1", delivered: true }).mockRejectedValueOnce(new Error("down"));
-    expect(await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin)).toEqual({ due: 2, sent: 1, failed: 1 });
+    expect(await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin, { env: secret, limit: 2 }))
+      .toEqual({ due: 3, sent: 1, failed: 1, capped: 1 });
+    expect(s.send).toHaveBeenCalledTimes(2);
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[0], p_sent: true });
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[1], p_sent: false });
-    const message = drillReminder("adult@example.test", drills[0], origin);
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[2], p_sent: false });
+    const sent = s.send.mock.calls[0][0] as EmailMessage;
+    const query = unsubscribeQuery(adult.id, "circle", secret)!;
+    expect(sent.headers).toEqual({ "List-Unsubscribe": `<${origin}/api/notices/unsubscribe?${query}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
+    expect(sent.text).toContain(`${origin}/emails/unsubscribe?${query}`);
+    const params = new URLSearchParams(query);
+    expect(readUnsubscribe({ u: params.get("u"), k: params.get("k"), t: params.get("t") }, secret)).toEqual({ userId: adult.id, kind: "circle" });
+    expect(readUnsubscribe({ u: params.get("u"), k: "radar", t: params.get("t") }, secret)).toBeNull();
+    const message = drillReminder("adult@example.test", drills[0], origin, "https://u.test/x");
     expect(message.idempotencyKey).toBe(`circle-drill-${drills[0]}`);
     const body = message.subject + message.text + message.html;
     for (const text of [...Object.values(drillKinds), ...Object.values(planActions), ...Object.values(checkNames), "Household", "Adult "]) {
@@ -231,5 +252,40 @@ describe("drill reminders", () => {
     }
     expect(body).toContain(`${origin}/circle`);
     expect(body).toMatch(/switch them off/);
+    expect(body).toContain("https://u.test/x");
+  });
+
+  it("run from the daily notices run, on the send run only, and only while the switch is on", async () => {
+    const job = "j".repeat(40);
+    vi.stubEnv("NOTICES_JOB_SECRET", job);
+    vi.stubEnv("NOTICES_TOKEN_SECRET", secret.NOTICES_TOKEN_SECRET);
+    const s = sender();
+    const spy = vi.spyOn(provider, "senderFromEnv").mockReturnValue(s);
+    const drill = crypto.randomUUID();
+    mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
+      ? { data: [{ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }], error: null } : { data: [], error: null });
+    const run = async (mode: string) => (await dailyRun(new Request(`${origin}/api/ops/notices`, { method: "POST",
+      headers: { Authorization: `Bearer ${job}` }, body: JSON.stringify({ mode }) }))).json();
+    try {
+      expect((await run("dry-run")).circle).toBeUndefined();
+      vi.stubEnv("CIRCLE_PHASE2", "0");
+      expect((await run("send")).circle).toBeUndefined();
+      expect(mocks.rpc).not.toHaveBeenCalledWith("kw_circle2_due_reminders");
+      vi.stubEnv("CIRCLE_PHASE2", "1");
+      expect((await run("send")).circle).toEqual({ due: 1, sent: 1, failed: 0 });
+      expect(s.send).toHaveBeenCalledTimes(1);
+      expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drill, p_sent: true });
+    } finally { spy.mockRestore(); }
+  });
+
+  it("one-click unsubscribe switches only that adult's Circle reminders off", async () => {
+    vi.stubEnv("NOTICES_TOKEN_SECRET", secret.NOTICES_TOKEN_SECRET);
+    mocks.rpc.mockResolvedValue({ data: { status: "ok" }, error: null });
+    const query = unsubscribeQuery(adult.id, "circle")!;
+    const response = await unsubscribePost(new Request(`${origin}/api/notices/unsubscribe?${query}`, { method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", origin }, body: "List-Unsubscribe=One-Click" }));
+    expect(response.status).toBe(200);
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2", { p_actor: adult.id, p_action: "reminders", p_args: { on: false } });
+    expect(mocks.rpc).not.toHaveBeenCalledWith("kwn_unsubscribe", expect.anything());
   });
 });

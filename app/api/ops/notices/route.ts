@@ -4,7 +4,9 @@ import { AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { funnelEnabled } from "../../../../lib/funnel";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
-import { runNotices } from "../../../../lib/notices/job";
+import { remainingBudget, runNotices } from "../../../../lib/notices/job";
+import { sendDrillReminders, type ReminderReport } from "../../../../lib/circle/reminders";
+import { circle2Enabled } from "../../../../lib/circle/entitlement";
 import { senderFromEnv } from "../../../../lib/notices/provider";
 
 export const runtime = "nodejs";
@@ -50,7 +52,19 @@ export async function POST(request: Request) {
     if (!report.dryRun && report.renewalSupport?.length) console.error("renewal_delivery_needs_support", report.renewalSupport);
     // Capped notices may have no ledger row. Keep the affected keys in the authenticated response.
     if (!report.dryRun && report.exceptions.length) console.error("notice_deadline_exceptions", report.exceptions.length);
-    return Response.json(report, { headers: AUTH_HEADERS });
+    // KW-CIRCLE2: Circle practice reminders go last, on the daily send run only, inside what is left of the cap.
+    // Dark: circle2Enabled() is never true in production or while CIRCLE_PHASE2 is off. A failure here never fails the notices.
+    let circle: ReminderReport | { error: "unavailable" } | undefined;
+    if (mode === "send" && !only && circle2Enabled()) {
+      try {
+        const sent = Object.values(report.sent).reduce((a, b) => a + b, 0);
+        // Resend usage is counted from the ledger; any other sender only from this run.
+        const left = await remainingBudget(db, sender, { now: new Date() });
+        const limit = sender?.name === "resend" ? left : Math.max(0, left - sent);
+        circle = await sendDrillReminders(db, sender, origin, { limit });
+      } catch { circle = { error: "unavailable" }; console.error("circle_reminders_failed"); }
+    }
+    return Response.json(circle ? { ...report, circle } : report, { headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

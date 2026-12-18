@@ -16,7 +16,7 @@ import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
 import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
-import { unsubscribeQuery, type OptInKind } from "./tokens";
+import { unsubscribeQuery, type OptInKind, type UnsubscribeKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
@@ -221,7 +221,8 @@ function byDeadline(a: Due, b: Due) {
   return a.lastSafeDay.localeCompare(b.lastSafeDay) || tie;
 }
 
-async function remainingBudget(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<number> {
+/** Sends left under today's cap. Also used by the Circle reminders that run after the notices (app/api/ops/notices). */
+export async function remainingBudget(db: SupabaseClient, sender: EmailSender | null, options: Pick<RunOptions, "cap" | "now">): Promise<number> {
   let cap = options.cap ?? DEFAULT_DAILY_CAP;
   // The payment webhook and confirmation retries share the UTC quota with the daily job.
   if (sender?.name === "resend") {
@@ -320,7 +321,7 @@ export function definitelyNotSent(error: unknown): boolean {
 }
 
 /** RFC 8058 one-click unsubscribe headers for the opt-in emails. */
-export function optInHeaders(origin: string, userId: string, kind: OptInKind, env: Record<string, string | undefined> = process.env): Record<string, string> | undefined {
+export function optInHeaders(origin: string, userId: string, kind: UnsubscribeKind, env: Record<string, string | undefined> = process.env): Record<string, string> | undefined {
   const q = unsubscribeQuery(userId, kind, env);
   if (!q) return undefined;
   return { "List-Unsubscribe": `<${origin}/api/notices/unsubscribe?${q}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };

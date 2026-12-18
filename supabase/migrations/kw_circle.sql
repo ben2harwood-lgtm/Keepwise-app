@@ -359,7 +359,9 @@ end $$;
 
 -- Optional drill reminders, only for adults who switched them on, never during grace. A claimed
 -- reminder is not sent twice; a failed send is released for the next run.
-create or replace function public.kw_circle2_due_reminders() returns table(drill uuid, email text, due date)
+-- The adult's account reference is returned only to sign their one-click unsubscribe link (kind "circle").
+drop function if exists public.kw_circle2_due_reminders();
+create or replace function public.kw_circle2_due_reminders() returns table(drill uuid, member uuid, email text, due date)
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare today date := (now() at time zone 'Europe/London')::date;
 begin
@@ -372,7 +374,7 @@ begin
         where d.member = m.member and m.reminders_on and g.window_end > now()
           and d.reminder = 'none' and d.due between today and today + 1
         returning d.id, d.member, d.due)
-    select c.id, u.email, c.due from claimed c join users u on u.id = c.member order by c.due, c.id;
+    select c.id, c.member, u.email, c.due from claimed c join users u on u.id = c.member order by c.due, c.id;
 end $$;
 
 create or replace function public.kw_circle2_reminder_done(p_drill uuid, p_sent boolean) returns void

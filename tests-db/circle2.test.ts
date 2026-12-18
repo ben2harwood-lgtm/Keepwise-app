@@ -314,11 +314,13 @@ describe("Circle phase 2 database", () => {
       await call(payer.id, "drill", { seat: String(who.seat), kind: "callback", due: ukDay(1) });
       await call(payer.id, "drill", { seat: String(who.seat), kind: "code-word", due: ukDay(5) });
     }
-    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders()")).rows as { drill: string; email: string; due: string }[];
+    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders()")).rows as { drill: string; member: string; email: string; due: string }[];
     expect(await due()).toEqual([]);
     await call(a.id, "reminders", { on: true });
     const first = await due();
     expect(first.map(r => r.email)).toEqual([a.email, a.email]);
+    // The account reference signs that adult's one-click unsubscribe link, and switching off stops the next run.
+    expect(first.map(r => r.member)).toEqual([a.id, a.id]);
     expect(await due()).toEqual([]);
     await stack.sql("select kw_circle2_reminder_done($1,true)", [first[0].drill]);
     await stack.sql("select kw_circle2_reminder_done($1,false)", [first[1].drill]);
