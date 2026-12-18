@@ -2,8 +2,7 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// "Check with KeepWise" in the share sheet. Takes the shared text or link, leaves it in the app group
-/// for the app, and asks the system to open it. Nothing is sent anywhere from here.
+/// When enabled, save in the app group and ask the system to open KeepWise.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
     private let done = UIButton(type: .system)
@@ -17,22 +16,51 @@ final class ShareViewController: UIViewController {
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
         label.numberOfLines = 0
-        var button = UIButton.Configuration.filled()
-        button.title = "Done"
-        button.buttonSize = .large
-        done.configuration = button
-        done.addTarget(self, action: #selector(dismissShare), for: .touchUpInside)
+        done.setTitle("Done", for: .normal)
+        done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        done.titleLabel?.adjustsFontForContentSizeCategory = true
         done.isHidden = true
+        // The stack collapses its hidden button to zero height until a result is ready.
+        let targetHeight = done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48)
+        targetHeight.priority = .defaultHigh
+        targetHeight.isActive = true
+
+        let scroll = UIScrollView()
         let stack = UIStackView(arrangedSubviews: [label, done])
         stack.axis = .vertical
-        stack.spacing = 12
+        stack.spacing = 16
+        scroll.translatesAutoresizingMaskIntoConstraints = false
         stack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stack)
+        view.addSubview(scroll)
+        scroll.addSubview(stack)
+        let margins = view.layoutMarginsGuide
+        let content = scroll.contentLayoutGuide
         NSLayoutConstraint.activate([
-            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
-            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+            scroll.leadingAnchor.constraint(equalTo: margins.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
+            scroll.topAnchor.constraint(equalTo: margins.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: margins.bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: content.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            stack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
         ])
+    }
+
+    private func prepareResult(_ message: String, action: Selector) {
+        label.text = message
+        done.addTarget(self, action: action, for: .touchUpInside)
+        UIAccessibility.post(notification: .layoutChanged, argument: label)
+    }
+
+    private func showResult(_ message: String) {
+        prepareResult(message, action: #selector(dismissResult))
+        done.isHidden = false
+    }
+
+    @objc private func dismissResult() {
+        extensionContext?.completeRequest(returningItems: nil)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -49,11 +77,9 @@ final class ShareViewController: UIViewController {
         SharedImageInbox.discard()
         SharedInbox.discard()
         let request = ShareRequest.begin()
-        // Refuse the payload if a stale extension runs with the checker off.
+        // Until the checker is live, nothing is read or saved: say so straight away.
         guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
-            label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
-            extensionContext?.completeRequest(returningItems: nil)
+            showResult("Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved.")
             return
         }
         let offeredImage = hasImage()
@@ -70,11 +96,9 @@ final class ShareViewController: UIViewController {
             await finish(saved: SharedInbox.put(text, request: request))
             return
         }
-        label.text = offeredImage
+        showResult(offeredImage
             ? "KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot instead."
-            : "KeepWise can check text, links and screenshots."
-        try? await Task.sleep(nanoseconds: 2_400_000_000)
-        extensionContext?.completeRequest(returningItems: nil)
+            : "KeepWise can check text, links and screenshots.")
     }
 
     @MainActor
@@ -82,14 +106,17 @@ final class ShareViewController: UIViewController {
         if saved {
             label.text = "Open KeepWise to continue."
             if await extensionContext?.open(SharedInbox.wakeURL) != true {
-                label.text = "Tap Done, then open KeepWise."
+                prepareResult("Tap Done, then open KeepWise.", action: #selector(dismissShare))
                 done.isHidden = false
                 return
             }
+            dismissShare()
         } else {
-            label.text = "KeepWise couldn't save that for checking. Please try again."
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            showResult("KeepWise couldn't save that for checking. Please try again.")
         }
+    }
+
+    @objc private func dismissShare() {
         extensionContext?.completeRequest(returningItems: nil)
     }
 
@@ -154,9 +181,5 @@ final class ShareViewController: UIViewController {
         var seen = Set<String>()
         let joined = parts.filter { seen.insert($0).inserted }.joined(separator: "\n")
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    @objc private func dismissShare() {
-        extensionContext?.completeRequest(returningItems: nil)
     }
 }

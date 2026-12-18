@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- The style hash permits the buying guard injected at document start (store-guard.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-M+mawdHpMu2aR5l2e5GZCP75e5SBkoN/07PJCTDsraQ='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-XcGqDkEMT/M3SdQHIBKRAiOOCHrSzHHOn90m2JNWmEc='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KeepWise</title>
   <link rel="stylesheet" href="app.css">
@@ -34,19 +34,22 @@
         <label><input type="radio" name="remind" value="quarterly"> Every 3 months</label>
       </fieldset>
       <p class="note" id="remind-status" role="status"></p>
+      <a class="button" href="check-in.html">Start a family check-in</a>
     </section>
 
-    <section id="check-card" class="card" aria-labelledby="check-title" hidden>
-      <h2 id="check-title">Check this</h2>
-      <p id="check-intro" hidden>Paste it here, or share it to KeepWise from any app. It opens in the scam checker. What you paste stays on this phone.</p>
-      <form id="check-form" novalidate hidden>
-        <label for="check-text" class="visually-hidden">Message or link to check</label>
-        <textarea id="check-text" rows="4" placeholder="Paste the message or link"></textarea>
-        <button type="submit" class="button">Check this</button>
-      </form>
-      <p class="note" id="offline-share-note" role="status" hidden>You're offline, so what you shared wasn't checked and wasn't kept. Share it again once you're connected.</p>
-      <p class="note" id="share-failed-note" role="status" hidden>KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot, or type the words into the box above.</p>
-    </section>
+    <template id="checker-template">
+      <section id="check-card" class="card" aria-labelledby="check-title" hidden>
+        <h2 id="check-title">Check this</h2>
+        <p id="check-intro" hidden>Paste it here, or share it to KeepWise from any app. It opens in the scam checker. What you paste stays on this phone.</p>
+        <form id="check-form" novalidate hidden>
+          <label for="check-text" class="visually-hidden">Message or link to check</label>
+          <textarea id="check-text" rows="4" placeholder="Paste the message or link"></textarea>
+          <button type="submit" class="button">Check this</button>
+        </form>
+        <p class="note" id="offline-share-note" role="status" hidden>You're offline, so what you shared wasn't checked and wasn't kept. Share it again once you're connected.</p>
+        <p class="note" id="share-failed-note" role="status" hidden>KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot, or type the words into the box above.</p>
+      </section>
+    </template>
 
     <nav class="tiles" aria-label="KeepWise">
       <a class="tile" data-site="/library/household">
@@ -73,5 +76,6 @@
   <script src="site.js"></script>
   <script src="logic.js"></script>
   <script src="app.js"></script>
+  <script src="reminder-tap.js"></script>
 </body>
 </html>
