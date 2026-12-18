@@ -8346,6 +8346,57 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2700",
+      "wording": "work submitted for assessment must be your own.",
+      "sources": [
+        "components/course/sessions/session-05.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Source: https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ , page read 18 Dec 2026 by the builder; not yet independently verified. Page says students must submit their own work, must reference AI tools with name and date, must keep prompts and output, and that AI misuse is malpractice with sanctions that can include lost marks and disqualification.",
+      "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
+    },
+    {
+      "id": "CLM-2701",
+      "wording": "say which parts came from AI, name the tool and when you used it, and keep your prompts and the AI's answers.",
+      "sources": [
+        "components/course/sessions/session-05.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Source: https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ , page read 18 Dec 2026 by the builder; not yet independently verified. Page says students must submit their own work, must reference AI tools with name and date, must keep prompts and output, and that AI misuse is malpractice with sanctions that can include lost marks and disqualification.",
+      "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
+    },
+    {
+      "id": "CLM-2702",
+      "wording": "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.",
+      "sources": [
+        "components/course/sessions/session-05.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Source: https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ , page read 18 Dec 2026 by the builder; not yet independently verified. Page says students must submit their own work, must reference AI tools with name and date, must keep prompts and output, and that AI misuse is malpractice with sanctions that can include lost marks and disqualification.",
+      "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
     }
   ]
 }
