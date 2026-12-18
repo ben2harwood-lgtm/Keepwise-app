@@ -205,9 +205,9 @@ const AGES_11_12: Activity[] = [{
       ok("Message J privately to check they’re OK", "That’s kind. Telling a grown-up as well helps sort it."),
     ] },
     { kind: "choice", title: "When it’s your friend", lead: "It’s your best friend who posted the picture of J. They message you: “It’s just a joke, don’t make it a thing.” What do you do?", options: [
-      no("Say nothing so you don’t fall out", "Saying nothing can feel easier. But J is the one being laughed at."),
-      hmm("Ask your friend to delete it", "That’s a good start. You can still tell a grown-up, even if they say yes."),
-      ok("Tell a grown-up, and say you’re happy to be asked about it", "Yes. It’s harder when it’s a friend, and telling a grown-up is still right."),
+      no("Say nothing so you don’t fall out", "Saying nothing can feel easier, and it’s hard when it’s your friend. J still needs help, and a grown-up can give it."),
+      hmm("Ask your friend to delete it", "That’s a good start. You can still tell a grown-up, even if they delete it."),
+      ok("Tell a grown-up what you saw", "Yes. It’s harder when it’s a friend, and telling a grown-up is still right."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save the picture, and I tell a grown-up I trust.”"] },
     end("check the group settings on your messaging app together."),
@@ -234,7 +234,7 @@ const AGES_11_12: Activity[] = [{
     ] },
     { kind: "choice", title: "A “generator” video", lead: "A video shows someone getting free gift card codes from a “generator” app. You just need to type in your account name and do a quick survey.", options: [
       no("Try the survey, it’s only a few minutes", "The survey is how they collect your details."),
-      hmm("Type only your account name, not your password", "Your account name is still something they want. They can use it to try to get in."),
+      no("Type only your account name, not your password", "Your account name is still something they want. They can use it to try to get in."),
       ok("Skip it: there’s no such thing as a free code generator", "Yes. Those apps collect accounts and details, and the codes don’t work."),
     ] },
     { kind: "choice", title: "When a friend sends it", lead: "A friend you trust sends you the link to a “free skins” page. They say, “It worked for me, I got 3.”", options: [
@@ -266,7 +266,7 @@ const AGES_11_12: Activity[] = [{
       "That can be useful. The question is who else can see it, and whether you chose it.",
     ] },
     { kind: "choice", title: "A friend asks", lead: "A friend you know from school asks you to turn on location sharing so you can “meet up easier”.", options: [
-      hmm("Turn it on, you know them", "You know them, but who else can see it, and for how long? Ask first."),
+      no("Turn it on, you know them", "You know them, but who else can see it, and for how long? Ask first, and share only for the meet-up if you agree it."),
       no("Turn it on for everyone so nobody has to ask", "That includes people you don’t know. Choose who, one by one."),
       ok("Say you’ll ask a grown-up, and share only for the meet-up if you agree it", "Yes. Sharing for a set time with one person is a choice you control."),
     ] },
@@ -300,7 +300,7 @@ const AGES_11_12: Activity[] = [{
     { kind: "choice", title: "When it’s a real message", lead: "Focus mode is on. Your mum texts to say she’s running late and you need to walk home with your friend.", options: [
       hmm("Turn off focus mode for good", "Then the buzzing comes back. There’s a better way."),
       ok("Let calls and messages from family through, and keep the rest quiet", "Yes. Most phones let you choose who can get through."),
-      no("Leave the phone in another room so you never see it", "You might miss something that matters. Choose who can get through."),
+      hmm("Leave the phone in another room so you never see it", "That can help, but family might need you. Let family through."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If my phone buzzes while I’m trying to do something else, then I ...”", example: ["Example: “If my phone buzzes while I’m doing homework, then I leave it until I’ve finished, and family can still get through.”"] },
     end("set up a focus mode for homework and sleep."),
