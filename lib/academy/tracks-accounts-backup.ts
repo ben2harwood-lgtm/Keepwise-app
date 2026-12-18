@@ -1,7 +1,7 @@
 /**
- * Academy activities for adults on passwords, updates and backup, ways back into an account, restore tests and
- * ending helper access (education-rigour batch L2). They turn the draft lessons CUR-07-L3, CUR-07-L4, CUR-15-L1,
- * CUR-15-L2 and CUR-12-L6 into the scene-first step format. Every case is made up. Nothing is typed in, stored or
+ * Academy activities for adults on passwords, updates and backup, ways back into an account, and restore
+ * tests (education-rigour batch L2). They turn the draft lessons CUR-07-L3, CUR-07-L4, CUR-15-L1
+ * and CUR-15-L2 into the scene-first step format. Every case is made up. Nothing is typed in, stored or
  * sent: no passwords, codes or account names are asked for.
  *
  * Methods used (named for the review note): retrieval practice (the recall prompt in each last step), worked
@@ -10,8 +10,7 @@
  * held topics (G2). Facts about guidance from NCSC, Apple and Google are in the claims register (CLM-2900 to
  * CLM-2907) with a dated source. Menus move between versions, so each platform step says “search the setting name”.
  *
- * CUR-12-L6 is marked held in content/academy/lessons (W22, real adult sharing). Here it is a made-up scene and a
- * conversation only: no real service, account or sharing feature is walked through. The JSON draft is left as it is.
+ * CUR-12-L6 (ending helper access) is held (W22) and is not built here; its JSON draft is unchanged.
  */
 import { hmm, no, ok, type Step } from "../../components/course/types";
 import type { Activity } from "./tracks";
@@ -164,39 +163,4 @@ export const L2_ADULTS: Activity[] = [{
     "Agree one if-then: “If a restore test matches, then I write down what it covered and what it did not.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["What would you most hate to lose?", "How would you know a restore had worked?", "Facilitator: if they say “it all works”, ask “what exactly came back?” Keep it light. Stop if anyone is about to overwrite a real file."],
-}, {
-  id: "ending-helper-access", title: "End a helper’s access", pillar: "setup", minutes: 8,
-  summary: "After this, you can ask whether help is still wanted, say how you would end it, and say what ending does not undo.",
-  practice: [
-    { kind: "choice", title: "The job is done", lead: "A made-up helper, Kit, set up a relative’s tablet last month. Kit still has the invitation card for helping. The relative, Ana, says: “I think we’re finished now.” What does Kit do?", options: [
-      no("Leave it open, because Ana might want help again", "That would be Kit’s choice, not Ana’s. Ana’s decision to stop comes first. Ask Ana what she wants."),
-      hmm("Ask Ana to say again next week whether she still wants it ended, to be sure", "Checking is kind. Ana has already said she is finished, so start by ending it."),
-      ok("End the role now with Ana, then check what a new attempt would show", "Yes. It is her choice, and checking afterwards shows it worked."),
-    ] },
-    { kind: "read", title: "What you just did", body: [
-      "The rule: ask if help is still wanted, then end it when the person says so.",
-      "In a made-up card exercise, once the role ends the helper’s card shows “Access ended”. The exercise does not show what a helper may remember or have copied. That is a separate talk.",
-      "On a real service, check its own instructions for ending sharing and how it shows the change took effect. Menus move, so search “sharing” or “access”. If you are unsure, keep sharing paused and look for official guidance.",
-    ] },
-    { kind: "choice", title: "Earlier copies", lead: "After access ends, Ana asks: “Does Kit still have my photos from the setup?”", options: [
-      hmm("Say they will all be gone now", "Ending access may not remove copies already made. Say what you do not know."),
-      no("Say it doesn’t matter, because access has ended and the helper has no way in now", "It matters to Ana. Ending access and earlier copies are two different questions."),
-      ok("Say what ending changes (new access) and what it may not (earlier copies)", "Yes. Being clear about what you do not know is part of respecting Ana’s choice."),
-    ] },
-    { kind: "choice", title: "A service you don’t know", lead: "Kit helped on a different service. Its help page is unclear about how to end sharing.", options: [
-      ok("Pause sharing if possible, read the official help, and ask Ana first", "Yes. Pausing is easy to undo while you look."),
-      no("Guess which button ends it and click through until something changes on the screen", "A wrong click might change something Ana has not chosen. Stop and read the official help."),
-      hmm("Ask Kit’s friend, who used the service once and says it was easy to end sharing", "A friend may know, but check the service’s own help too."),
-    ] },
-    { kind: "say", title: "Teach it back", prompt: "Say to another adult how you would end help for someone. Then finish: “If someone says they are finished with my help, then I ...” Listener: ask “what would you check afterwards?”", example: ["Example: “If someone says they are finished with my help, then I end it with them and check what a new attempt would show.”"] },
-    end("ask one person you help whether they still want it.", ["Recall first: without looking, say what ending access does and does not change.", "Ask again in three months. Nothing is stored."]),
-  ],
-  mission: { title: "Is help still wanted?", steps: [
-    "Name one person you help with a device or account, and pick a day this week.",
-    "Ask them: “Do you still want my help with this?” Listen to the answer.",
-    "If they say no, end it together using the service’s own instructions, and check what a new attempt would show.",
-    "Say plainly what ending does not change, such as copies already made.",
-    "Agree one if-then: “If someone says they are finished with my help, then I end it with them that day.”",
-  ] },
-  talk: ["Who helps you, and do you still want that?", "What would you want to know when help ends?", "Facilitator: if they find it awkward, say “it’s a kind question, not an accusation”. Keep it light. Stop if the person does not want to talk about it."],
 }];
