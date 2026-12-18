@@ -312,7 +312,7 @@ Live keys, DNS, publishing, real emails and spending stay with Ben.
 
 ## Membership holds recorded with the invoice-window fix (18 Dec 2026)
 
-PR 154 fixes the five earlier holds (R0 email transfer, unpaid terms, first-phone opt-in, renewal order, refund deadline). The renewal window now comes only from verified paid invoices. Neon's reviews of 18 Dec left these items open. Payments stay off until the 8 Jan review, and each must be closed or accepted by then:
+PR 154 fixes the five earlier holds (R0 email transfer, unpaid terms, first-phone opt-in, renewal order, refund deadline). The renewal window now comes only from verified paid invoices. Neon's reviews of 18 Dec left these items open. Payments stay off until the 8 Jan review, and the first must be fixed before any one-off purchase is sold, and the others are safe to accept at launch:
 
 1. **Manual purchase plus a redeemed gift year.** A one-off (non-subscription) purchase that also has gift cover takes its renewal window (`canRenew`) from the gift-extended end date. No one-off non-gift memberships are on sale, so this cannot happen at launch. Fix before any one-off purchase is sold: use the purchase's own period end, not the gift-extended end.
 2. **A stale `past_due` stays shown after the renewal is paid.** We cannot tell a stale `past_due` from a fresh one from our invoice list alone, so a `past_due` subscription always shows the failed-payment state with End now until Stripe's status read clears it (the same as before PR 154). The better display needs a stored `pastDueSince` (or failing invoice id) set on `invoice.payment_failed` and cleared on leaving `past_due`, plus a schema change. Not needed for launch.
