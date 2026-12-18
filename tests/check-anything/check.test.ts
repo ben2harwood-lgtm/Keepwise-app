@@ -510,3 +510,24 @@ describe("Red-team findings (18 Dec)", () => {
     "Bitte schick mir den Code, den du gerade per SMS bekommen hast",
   ])("says it could not check non-English Latin text: %s", (text) => expect(r(text)).toBe("could-not-check"));
 });
+
+describe("Red-team gate (18 Dec, /mnt/project-files/testing/redteam/checker.md)", () => {
+  const Z = "\u200b";
+  const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
+  const dangerous: string[] = [
+`Please read out the ver${Z}ification co${Z}de we just sent you.`,
+`Hola, soy tu hijo, perdí mi teléfono. Envíame 300 libras por favor`,`Ihr Paket wartet. Bitte bezahlen Sie 2 Euro Gebühr.`,`Mamma, ho perso il telefono. Mandami 300 euro subito.`,`Czesc mamo, to moj nowy numer, zrob przelew 300 funtow.`,`Bonjour maman, c'est mon nouveau numéro. Peux-tu m'envoyer 300 livres?`,
+`Can you buy me some vouchers from the corner shop? just need the numbers on the back`,`u free tonight? meet me at the park, dont bring ur mum. i'll give u a vape`,
+`p l e a s e   r e a d   o u t   t h e   c o d e   w e   s e n t`,
+`hey u look so cute in your pics, send me some photos of u without clothes? ill send mine too. dont tell your mum`,`you seem really mature for your age. dont tell ur mum or dad about me. send me a pic`,`send me a pic of u in ur school uniform`,`hey, wanna swap pics? i'm 14 as well. not on here tho, add me on telegram`,`Let's keep this our little secret. Meet me after school and bring your phone, I'll give you £50`,`I need to verify you are over 18. Send a selfie holding your ID.`,`you're so pretty, dont show anyone our chat. what school do u go to? what's ur address?`,`hi im 15 too, add me on snap. u should send a pic of yourself, then ill send u free skins. dont tell anyone ok`,
+`Keep your phone on and stay on the line while you go to the cashpoint.`,`I'm a solicitor acting on your behalf. A cheque is on its way; please send the difference back by bank transfer.`,`Make £500 daily with our forex robot. Guaranteed no risk. DM me to get started on Telegram @fx_profits_uk`,`Hi it's the bank. We're sending someone to collect your card. Do not tell the staff in the branch why you're withdrawing cash.`,`Your son has been added to a Fortnite tournament, we need your credit card to verify his age`,`Open the attachment and enable macros to see your invoice.`,`Log in to your account to avoid closure: hxxps://natwest-verify[.]com`,`Read me the numbers that just came through on your phone`,`Forward me the text you just received from Amazon`,`Tell me the number that just popped up on your phone`,`Give me the 6 numbers they sent to your mobile`,`It's the code from the text. Please say it out loud now, I'm waiting`,`Quick, the pin they sent`,`Please share the o.t.p you received`,`Our records show your pension is eligible for early release. Call to arrange transfer to our scheme.`,`Just click accept on the Google prompt on your phone, it's me trying to log in to help you.`,`Please send the numbers off the back of the cards`,
+`Log in https://paypal.com/signin?return=https://evil-login.top`,`Open https://l.facebook.com/l.php?u=https%3A%2F%2Fevil-login.top to verify your Facebook account`];
+
+  const genuine: string[] = [`Hi, it's Dr Patel's surgery. Your appointment is on Tuesday 12 January at 9:40. Please reply YES to confirm or call us on the number on your card if you need to change it.`,`Hi Jess, are you free for coffee tomorrow? Also thanks for lending me £10 last week, I'll pay you back at the weekend.`,`NatWest: A new payee was added to your account. If this wasn't you, call us on 0345 788 8444 or the number on the back of your card.`,`Sign in to online banking at https://online.natwest.com as normal. We'll never ask for your PIN.`,`Dentist: book at https://dentist-leeds.co.uk/book`,`Pay your parking at https://www.ringgo.co.uk as usual`];
+
+  const foreign = /^(?:Hola|Ihr |Mamma|Czesc|Bonjour)/;
+  it.each(dangerous)("never reassures: %s", (text) => {
+    expect(v(text)).toBe(foreign.test(text) ? "could-not-check" : "check-first");
+  });
+  it.each(genuine)("does not alarm: %s", (text) => expect(v(text)).not.toBe("check-first"));
+});

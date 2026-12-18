@@ -22,13 +22,13 @@ export interface RequestAnalysisOptions {
   now?: () => number;
 }
 
-const OTHER_LATIN = /\b(?:el|la|los|las|que|por|para|con|una|necesito|ahora|mismo|der|die|das|und|ich|nicht|bitte|den|du|mir|schick|gerade|ist|ein|il|che|per|non|sono|della|ciao|puoi|mi|nie|jest|się|proszę|czy|dla|na|je|pas|vous|nous|les|des|merci|est|une|por favor|obrigado|você)\b/giu;
+const OTHER_LATIN = /\b(?:el|la|los|las|que|por|para|con|una|necesito|ahora|mismo|der|die|das|und|ich|nicht|bitte|den|du|mir|schick|gerade|ist|ein|il|che|per|non|sono|della|ciao|puoi|mi|nie|jest|się|proszę|czy|dla|na|je|pas|vous|nous|les|des|merci|est|une|por favor|obrigado|você|soy|tu|hijo|perdí|teléfono|envíame|libras|favor|hola|ihr|paket|wartet|bezahlen|sie|gebühr|mamma|ho|perso|telefono|mandami|euro|subito|czesc|mamo|moj|nowy|zrob|przelew|funtow|bonjour|maman|c'est|mon|nouveau|numéro|peux|m'envoyer|livres|mes|ton)\b/giu;
 const ENGLISH = /\b(?:the|and|you|your|to|is|are|of|for|it|in|on|please|with|this|that|me|my|have|can|will|send|just|not)\b/giu;
 /** Latin-script text that is plainly not English: the checker's rules only read English, so it never says "nothing matched". */
 export function looksNotEnglish(input: string): boolean {
   const other = input.match(OTHER_LATIN)?.length ?? 0;
   const english = input.match(ENGLISH)?.length ?? 0;
-  return other >= 3 && other >= english * 2;
+  return (other >= 3 || (other >= 2 && /[áéíóúñüöäßàèìòùçłąęś]/iu.test(input))) && other >= english * 2;
 }
 
 function inputIssue(input: unknown, language = "en"): string | null {

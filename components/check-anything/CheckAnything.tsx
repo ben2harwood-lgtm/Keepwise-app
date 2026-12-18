@@ -56,6 +56,7 @@ const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string>
 };
 
 const LINK_COPY: Record<string, (link: LinkResult) => string> = {
+  "redirects-elsewhere": () => "Passes you on to a different website than the one it starts with.",
   "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.`,
   "brand-lookalike": (l) => `Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.`,
   "user-info": () => "Has an @ sign before the real address. The words before it are there to mislead.",

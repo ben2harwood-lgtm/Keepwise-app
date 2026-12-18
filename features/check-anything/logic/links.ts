@@ -11,6 +11,7 @@ export const MAX_LINKS = 200;
 export type LinkLevel = "warning" | "check" | "official" | "unknown";
 
 export type LinkFinding =
+  | "redirects-elsewhere" // the address passes you on to a different site
   | "brand-name-elsewhere" // uses an organisation's name but is not its address
   | "brand-lookalike" // spelt to look like an organisation's address
   | "user-info" // text before an @ can pose as the host
@@ -310,6 +311,13 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
       brand = named.name;
     }
   }
+  // An address that hands you on to another site ("…/signin?return=https://other.example") is only as safe as the other site.
+  const handOn = /[?&#](?:u|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:https?(?::|%3a)|%2f%2f|\/\/)[^&#\s]*)/i.exec(cleaned);
+  if (handOn) {
+    let other = "";
+    try { other = new URL(decodeURIComponent(handOn[1]).replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/^www\./, ""); } catch { other = "?"; }
+    if (other !== host.replace(/^www\./, "")) findings.push("redirects-elsewhere");
+  }
   if (parsed.notes.includes("user-info")) findings.push("user-info");
   if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
   if (parsed.notes.includes("ip")) findings.push("ip-address");
@@ -342,7 +350,7 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (cheapEnding) findings.push("cheap-domain-ending");
 
   const bareHost = host.replace(/^www\./, "");
-  const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
+  const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "redirects-elsewhere" || f === "brand-lookalike" || f === "user-info"
     || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
     // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
     || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null))

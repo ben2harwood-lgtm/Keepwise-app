@@ -72,8 +72,20 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   // Code asks in other words: "read me the 6 numbers that came through on your phone", "what are the numbers on the
   // text you just got", "the authentication number sent by SMS", "what your bank app is showing for approval".
   { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:read|tell|give|send|text|pass|forward|say)\b${near(12)}\b(?:the |those |that )?(?:(?:\d+|four|five|six|eight|few) )?(?:(?:authentication|authori[sz]ation|approval|verification|security|confirmation|login) )?(?:numbers?|digits|code|codes)\b${near(50)}\b(?:phone|text|sms|message|came|come|sent|got|app|email|screen)\b|\bwhat(?:'s| is| are)\b${near(8)}\b(?:numbers?|digits)\b${near(30)}\b(?:text|sms|message|phone|app)\b${near(30)}\b(?:just|you|your)\b|\b(?:tell|read|give|send) me\b${near(12)}\b(?:what|the)\b${near(25)}\b(?:bank|banking|authenticator|security) app\b${near(30)}\b(?:showing|says|shows|display)|\bwhat (?:your )?(?:bank|banking|authenticator|security) app (?:is )?(?:showing|says|shows)\b`, "gi") },
+  // More code asks: "the pin they sent", "it's the code from the text, say it out loud", "forward me the text you just received".
+  { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:pin|code|otp|o\.t\.p|passcode|numbers?)\b${near(15)}\b(?:they|you|we) (?:just )?(?:sent|texted|received|got)\b|\b(?:pin|code|otp)\b${near(8)}\bfrom the (?:text|sms|message)\b|\b(?:say|read|spell) (?:it|them|that)\b${near(8)}\b(?:out|aloud|loud)\b|\b(?:forward|screenshot) (?:me )?(?:the |that )?(?:text|sms|message)\b${near(25)}\bjust (?:received|got|sent)\b|\bnumbers? (?:off|on|from) the back of (?:the |your )?(?:gift )?cards?\b|\b(?:click|tap|press|hit) (?:accept|approve|yes|allow)\b${near(30)}\b(?:prompt|notification|request|phone)\b`, "gi") },
+  // Pressure and stories that only scams use.
+  { id: "pressure", level: "warning", pattern: new RegExp(String.raw`\bstay on the (?:line|phone)\b${near(60)}\b(?:cash ?point|atm|bank|branch|withdraw)|\bwhile you (?:go|walk|drive) to the (?:cash ?point|atm|bank|branch)\b`, "gi") },
+  { id: "asks-for-money", level: "warning", pattern: new RegExp(String.raw`\bcheque\b${near(70)}\b(?:send|pay|transfer|wire|refund)\b${near(40)}\b(?:back|difference|balance|rest|excess|remainder)\b`, "gi") },
+  { id: "too-good-to-be-true", level: "warning", pattern: new RegExp(String.raw`\bguaranteed\b${near(30)}\b(?:no risk|risk[- ]free|profits?|returns?)\b|\b(?:forex|crypto|trading) (?:robot|bot)\b|\bmake £?\d[\d,]*\b${near(12)}\b(?:daily|a day|per day|weekly)\b|\bpension\b${near(60)}\b(?:early release|unlock|release)\b|\bpension\b${near(40)}\beligible\b`, "gi") },
+  { id: "secrecy", level: "warning", pattern: new RegExp(String.raw`\bdo(?:n'?t| not) tell\b${near(40)}\b(?:staff|bank|branch|cashier|teller|anyone|your (?:family|bank))\b|\b(?:keep|stay) this (?:our |a )?(?:little )?(?:secret|between us)\b|\bour (?:little )?secret\b|\bdon'?t show anyone\b`, "gi") },
+  { id: "asks-for-details", level: "warning", pattern: new RegExp(String.raw`\bwe need your (?:credit |debit |bank )?card\b|\bwhat school do (?:u|you) go to\b`, "gi") },
+  { id: "asks-to-click", level: "warning", pattern: new RegExp(String.raw`\benable (?:macros|editing|content)\b`, "gi") },
+  // Pictures asked of a young person, and moves to a private place.
+  { id: "asks-for-images", level: "warning", pattern: new RegExp(String.raw`\b(?:send|swap|share|show)\b${near(8)}\b(?:pics?|photos?|pictures?|selfies?|vids?|videos?)\b${near(14)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bswap (?:pics|photos|nudes)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b`, "gi") },
+  { id: "moves-to-private-chat", level: "warning", pattern: new RegExp(String.raw`\bnot on here\b${near(30)}\b(?:add|dm|message|text) me\b|\bmeet me\b${near(30)}\b(?:after school|at the park|alone|tonight)\b`, "gi") },
   // Voucher numbers: "buy me some vouchers … just need the numbers on the back".
-  { id: "gift-card-or-crypto", level: "warning", pattern: new RegExp(String.raw`\b(?:vouchers?|gift ?cards?|itunes|google play|steam|amazon cards?)\b${near(90)}\b(?:numbers?|codes?|pins?)\b${near(30)}\b(?:back|photo|picture|pic|send|text|read)\b|\b(?:numbers?|codes?)\b${near(15)}\bon the back\b${near(40)}\b(?:vouchers?|gift ?cards?)\b`, "gi") },
+  { id: "gift-card-or-crypto", level: "warning", pattern: new RegExp(String.raw`\b(?:vouchers?|gift ?cards?|itunes|google play|steam|amazon cards?)\b[^\n]{0,90}\b(?:numbers?|codes?|pins?)\b${near(30)}\b(?:back|photo|picture|pic|send|text|read)\b|\b(?:numbers?|codes?)\b${near(15)}\bon the back\b${near(40)}\b(?:vouchers?|gift ?cards?)\b`, "gi") },
   // An adult asking a young person to keep a meeting from their family.
   { id: "secrecy", level: "warning", pattern: new RegExp(String.raw`\bdon'?t (?:bring|tell|let|show)\b${near(25)}\b(?:ur|your|my|the) (?:mum|mom|mam|dad|parents?|teacher|friends?|brother|sister)\b`, "gi") },
   { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:send|share|tell|give|read|forward|reply with|text|confirm|enter|provide|pass on|repeat)\b${near(40)}${CODE}|\b${CODE}${near(30)}\b(?:we|i) (?:just )?(?:sent|texted)|\bread (?:it|them) (?:back|out)\b|\bsent my ${CODE}|\b${CODE}${near(60)}\b(?:send|forward|pass|read|text|give) (?:it|them|that) (?:back|on|over|to me)|\b(?:code|number) (?:i'?ve |i have |we'?ve )?(?:just )?(?:sent|texted) (?:you|to you)${near(30)}\b(?:back|to me)\b|\bthe code [a-z]+ sends you\b|\bwhat(?:'s| is)\b${near(40)}\b(?:(?:\d|four|six|eight)[- ]digit |verification |security |one[- ]time |login |log-in |sign-in )(?:code|number|pin)\b|\bwhat(?:'s| is)\b${near(40)}${CODE}${near(40)}(?:\b(?:sent|texted|came through|just come|just got)\b|\bfrom (?:your|the) (?:bank|app|banking app)\b)|\b(?:pop|put|stick|type)\b${near(20)}\b(?:\d|four|six|eight) (?:numbers|digits)\b`, "gi") },
@@ -166,6 +178,16 @@ export function findSignals(input: string): Signal[] {
       }
       // "Enter the code on your TV" is the streaming sign-in the person started; it is typed into their own screen.
       if (id === "asks-for-code" && /^(?:enter|type)\b/i.test(match[0]) && ON_OWN_SCREEN.test(sentenceAround(text, start))) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      // "call us on the number on your card" is the safe callback, not a request for the card number.
+      if ((id === "asks-for-code" || id === "asks-for-details") && /\b(?:call|ring|phone|contact)\b[^.!?\n]{0,40}number on (?:the back of )?your card/i.test(sentenceAround(text, start))) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      // "I'll pay you back at the weekend" is the writer's own promise, not an ask.
+      if (id === "asks-for-money" && /^(?:i'll|i will|i can|i'm going to|will) pay you (?:back|tomorrow|later|on)\b/i.test(match[0])) {
         scan.lastIndex = start + 1;
         continue;
       }

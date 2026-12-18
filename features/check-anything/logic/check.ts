@@ -70,8 +70,12 @@ export function partlyReadScreenshot(text: string, confidence: number) {
 let counter = 0;
 
 /** Invisible characters inside ordinary words ("verifi\u200bcation code") are dropped before matching. Web addresses keep them, so hidden characters in a link are still reported. */
-function dropInvisible(text: string): string {
-  if (typeof text !== "string" || !/[\u200b-\u200d\u2060\ufeff\u00ad]/.test(text)) return text;
+function dropInvisible(input: string): string {
+  if (typeof input !== "string") return input;
+  // Defanged links ("hxxps://bank[.]com"), dotted letters ("o.t.p") and spaced-out letters ("c o d e") are read as written plainly.
+  let text = input.replace(/\bhxxp(s?):/gi, "http$1:").replace(/\[\.\]|\(\.\)/g, ".").replace(/\bo\.t\.p\b/gi, "otp")
+    .replace(/(?<![\p{L}\p{N}])(?:\p{L} ){3,}\p{L}(?![\p{L}\p{N}])/gu, (run) => run.replace(/ /g, ""));
+  if (!/[\u200b-\u200d\u2060\ufeff\u00ad]/.test(text)) return text;
   return text.replace(/\S+/g, (token) => (/[./:@\\]/.test(token) ? token : token.replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, "")));
 }
 
@@ -128,7 +132,8 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   // "If this wasn't you, call the number on the back of your card immediately" is the genuine advice.
   const safeCallback = typeof text === "string" && SAFE_CALLBACK.test(text);
   const softKinds = new Set(signals
-    .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert"))
+    .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert")
+      && !(safeCallback && signal.id === "asks-to-click" && /^call\b/i.test(text.slice(signal.start, signal.end))))
     .map((signal) => signal.id));
   // The safety floor: a message that asks for anything (pay, click, call back, reply, sign in…), mentions a sum
   // or links to a site we can't vouch for is never "nothing matched". It is at most "worth a second look".
@@ -251,7 +256,7 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
  */
 const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
 function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
-  if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official") && link.level !== "warning")) return signals;
+  if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official" || (link.level === "unknown" && !link.findings.length)) && link.level !== "warning")) return signals;
   return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
 }
 
