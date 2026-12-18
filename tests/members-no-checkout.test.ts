@@ -1,0 +1,58 @@
+import { NextRequest } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { middleware } from "../middleware";
+import { isMembersNoCheckout, isSalesPath, salesShown, servedPath } from "../lib/release";
+import { isFreeSiteOnly } from "../lib/account-release.mjs";
+
+// "Members, no checkout" (KEEPWISE_RELEASE=r0m): invited families can sign in and use the library and Founding Families,
+// and no route can start or change a payment.
+const origin = "https://keepwise.test";
+const status = (path: string, method = "GET") => middleware(new NextRequest(new URL(path, origin), { method })).status;
+beforeEach(() => { for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "LAUNCH_ALL", "KEEPWISE_STUDY"]) vi.stubEnv(key, ""); });
+afterEach(() => vi.unstubAllEnvs());
+
+const buyingRoutes = [
+  "/pricing", "/pricing/", "/checkout/system", "/checkout/stay-current", "/gift", "/api/billing/checkout", "/api/billing/webhook",
+  "/api/billing/local", "/api/billing/gift", "/api/account/membership", "/api/account/refund",
+];
+const memberRoutes = ["/sign-in", "/auth", "/account", "/account/delete", "/library", "/library/first-phone", "/founding", "/api/billing/founding"];
+const freeRoutes = ["/", "/start", "/plan", "/emergency", "/terms", "/privacy", "/guides", "/topics"];
+
+describe("members, no checkout", () => {
+  it("is its own release, neither free-only nor sales", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    expect(isMembersNoCheckout()).toBe(true);
+    expect(isFreeSiteOnly()).toBe(false);
+    expect(salesShown()).toBe(false);
+    vi.stubEnv("KEEPWISE_RELEASE", " R0M ");
+    expect(isMembersNoCheckout()).toBe(true);
+  });
+
+  it("closes every buying route, with any method", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    for (const path of buyingRoutes) for (const method of ["GET", "POST"]) expect(status(path, method), `${method} ${path}`).toBe(404);
+  });
+
+  it("opens sign-in, the account, the library and Founding Families, and the free site", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    for (const path of [...memberRoutes, ...freeRoutes]) expect(status(path), path).toBe(200);
+  });
+
+  it("keeps links to member pages and drops links to buying pages", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    for (const path of ["/library", "/account", "/sign-in", "/founding"]) expect(servedPath(path), path).toBe(path);
+    for (const path of ["/pricing", "/gift", "/checkout/system", "/api/billing/checkout"]) expect(servedPath(path), path).toBeUndefined();
+  });
+
+  it("does not widen the other releases", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    for (const path of [...memberRoutes, ...buyingRoutes]) expect(status(path), path).toBe(404);
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    for (const path of ["/pricing", "/gift", "/api/billing/founding"]) expect(status(path), path).toBe(200);
+  });
+
+  it("recognises buying paths exactly, and not Founding Families", () => {
+    for (const path of buyingRoutes) expect(isSalesPath(path), path).toBe(true);
+    for (const path of ["/api/billing/founding", "/library", "/pricingfoo", "/account"]) expect(isSalesPath(path), path).toBe(false);
+  });
+});

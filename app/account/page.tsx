@@ -12,7 +12,7 @@ import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
-import { servedPath } from "../../lib/release";
+import { salesShown, servedPath } from "../../lib/release";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
@@ -169,7 +169,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <div className={styles.actions}>
       <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && salesShown() && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
       <p><Link href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
@@ -178,13 +178,13 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {!founding && session.user.viaGift && session.user.accessEndsAt &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
-      {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
+      {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
         <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && salesShown() && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;

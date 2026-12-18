@@ -251,7 +251,7 @@ describe("school services stay on hold", () => {
   });
 });
 
-it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
+it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
   const paths = new Set<string>();
@@ -263,8 +263,13 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
-  expect(paths.has("/account/delete")).toBe(release === "r1");
-  expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release !== "r0");
+  expect(paths.has("/library/platforms/tiktok")).toBe(release !== "r0");
+  // Members, no checkout: the member side is open and every way to buy is closed.
+  if (release === "r0m") {
+    for (const path of ["/pricing", "/gift", "/checkout/system"]) expect(paths.has(path), path).toBe(false);
+    for (const path of ["/sign-in", "/account", "/library", "/founding"]) expect(paths.has(path), path).toBe(true);
+  }
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
     for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);
