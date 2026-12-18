@@ -9,6 +9,7 @@ import { getDb } from "../../lib/db";
 import { newInviteToken, tokenHash } from "../../lib/sync/server";
 
 const closed = { status: "unavailable" } as const;
+const notEligible = { status: "denied", reason: "not-eligible" } as const;
 
 // KW-CIRCLE2. Same gates as phase 1: flag, same-origin request, signed-in named tester. Only a token's
 // digest reaches the database; the token itself goes back once, to the payer who made it.
@@ -21,8 +22,9 @@ export async function circle2Action(input: unknown): Promise<Circle2State> {
   const session = await getAdultSession();
   if (session.status !== "authenticated" || !circleTester(session.user.email)) return closed;
   const user = session.user;
-  // Starting a Circle needs the adult's own current paid membership, never one shared or gifted.
-  if (request.action === "create" && !circlePayer(user)) return closed;
+  // Starting a Circle needs the adult's own current paid membership, never one shared or gifted. The database then
+  // requires an open subscription window (kw_circle2_can_start), refusing a one-off purchase with the same reason.
+  if (request.action === "create" && !circlePayer(user)) return notEligible;
 
   let token: string | undefined;
   let args: Record<string, unknown> = request.args;

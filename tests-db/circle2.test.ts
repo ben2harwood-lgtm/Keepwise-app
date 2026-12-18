@@ -6,6 +6,9 @@ import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { preparePlan } from "../lib/circle/plan";
+import { sendDrillReminders } from "../lib/circle/reminders";
+import { DEFAULT_DAILY_CAP, remainingBudget } from "../lib/notices/job";
+import { SendFailed, type EmailSender } from "../lib/notices/provider";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
 beforeAll(async () => {
@@ -85,11 +88,12 @@ describe("Circle phase 2 database", () => {
 
   it("lets only the server call the Circle functions and nobody read the tables directly", async () => {
     for (const role of ["anon", "authenticated", "service_role"]) {
-      for (const fn of ["kw_circle2(uuid,text,jsonb)", "kw_circle2_due_reminders()", "kw_circle2_reminder_done(uuid,boolean)"]) {
+      for (const fn of ["kw_circle2(uuid,text,jsonb)", "kw_circle2_due_reminders()", "kw_circle2_reminder_done(uuid,boolean)",
+        "kw_circle2_reminder_claim(uuid)"]) {
         expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`)
           .toBe(role === "service_role");
       }
-      for (const fn of ["kw_circle2_purge()", "kw_circle2_view(uuid)", "kw_circle2_keys(jsonb,text[])"]) {
+      for (const fn of ["kw_circle2_purge()", "kw_circle2_view(uuid)", "kw_circle2_keys(jsonb,text[])", "kw_circle2_can_start(uuid)"]) {
         expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`).toBe(false);
       }
       for (const table of ["kw_circle2_groups", "kw_circle2_members", "kw_circle2_invites", "kw_circle2_drills", "kw_circle2_checkins"]) {
@@ -111,6 +115,25 @@ describe("Circle phase 2 database", () => {
     expect((await call(free.id, "accept", { hash: digest() })).status).toBe("denied");
     expect((await call(free.id, "accept", { hash })).status).toBe("member");
     expect((await call((await adult()).id, "accept", { hash })).status).toBe("denied");
+  });
+
+  it("tells the page who may start a Circle, by the same rule that refuses a one-off buyer", async () => {
+    const free = await adult(), oneOff = await adult(), payer = await adult(true);
+    await stack.sql("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', now() - interval '2 days')", [oneOff.id]);
+    // Only an open own subscription window may start one: the view says so only then.
+    expect(await call(free.id, "state")).toEqual({ status: "none" });
+    expect(await call(oneOff.id, "state")).toEqual({ status: "none" });
+    expect(await call(payer.id, "state")).toEqual({ status: "none", canStart: true });
+    for (const who of [free, oneOff]) expect(await call(who.id, "create")).toEqual({ status: "denied", reason: "not-eligible" });
+    expect((await call(payer.id, "create")).status).toBe("member");
+    // Already in a Circle: no second one, and no offer.
+    expect(await call(payer.id, "create")).toEqual({ status: "denied", reason: "not-eligible" });
+    // A phase 1 participant with an open window is not offered one either.
+    const owner = await adult(true), hash = digest();
+    expect(await call(owner.id, "state")).toEqual({ status: "none", canStart: true });
+    await stack.sql("select kw_circle($1,'invite',$2,$3)", [owner.id, hash, (await preparePlan(["callback"])).sealed]);
+    expect(await call(owner.id, "state")).toEqual({ status: "none" });
+    expect(await call(owner.id, "create")).toEqual({ status: "denied", reason: "not-eligible" });
   });
 
   it("enforces 4 households and 8 adults in the database, counting pending invitations", async () => {
@@ -331,5 +354,62 @@ describe("Circle phase 2 database", () => {
     await call(b.id, "reminders", { on: true });
     await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour' where user_id=$1", [payer.id]);
     expect(await due()).toEqual([]);
+  });
+
+  it("counts each reminder send in the notices' delivery ledger, so later runs that day see it under the cap", async () => {
+    vi.stubEnv("CIRCLE_PHASE2", "1");
+    const env = { NOTICES_TOKEN_SECRET: "s".repeat(40) };
+    // The service calls, run straight on the database (the same functions the hosted client calls).
+    const db = {
+      rpc: async (name: string, args: Record<string, unknown> = {}) => {
+        const keys = Object.keys(args);
+        try {
+          const { rows } = await stack.sql(`select * from ${name}(${keys.map((k, i) => `${k} => $${i + 1}`).join(", ")})`, keys.map(k => args[k]));
+          const scalar = rows.length === 1 && Object.keys(rows[0]).length === 1 && name in rows[0];
+          return { data: scalar ? rows[0][name] : rows, error: null };
+        } catch (error) { return { data: null, error }; }
+      },
+      from: (table: string) => ({ select: () => ({ gte: async (column: string, value: string) => ({ error: null,
+        count: (await stack.sql(`select count(*)::int as n from ${table} where ${column} >= $1`, [value])).rows[0].n }) }) }),
+    } as never;
+    const resend = { name: "resend" } as EmailSender;
+    const ledger = async (member: string) => (await stack.sql(`select n.state, n.attempts, n.kind,
+        (select count(*)::int from notice_deliveries d where d.send_id = n.id) as accepted
+      from notice_sends n where n.user_id = $1 and n.kind = 'circle_drill' order by n.key`, [member])).rows;
+
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukToday() });
+    await call(payer.id, "drill", { seat: String(b.seat), kind: "pause", due: ukDay(1) });
+    for (const who of [a, b]) await call(who.id, "reminders", { on: true });
+    const before = await remainingBudget(db, resend, { now: new Date() });
+
+    let n = 0;
+    const sender: EmailSender = { name: "outbox", async send(message) {
+      n++;
+      // The first reminder goes; the second is refused by the provider (it certainly did not go).
+      if (message.to === b.email && n === 2) throw new SendFailed("status_422", false);
+      return { id: `em_circle_${randomUUID().replace(/-/g, "")}`, delivered: message.to === a.email };
+    } };
+    const order = (await stack.sql("select member from kw_circle2_drills where member = any($1) order by due, id", [[a.id, b.id]])).rows;
+    expect(order.map((r: { member: string }) => r.member)).toEqual([a.id, b.id]);
+    expect(await sendDrillReminders(db, sender, "http://localhost:3997", { env, limit: 5 })).toEqual({ due: 2, sent: 1, failed: 1 });
+    expect(await ledger(a.id)).toEqual([{ state: "sent", attempts: 1, kind: "circle_drill", accepted: 1 }]);
+    expect(await ledger(b.id)).toEqual([{ state: "failed", attempts: 1, kind: "circle_drill", accepted: 0 }]);
+    // A later run that day (a confirmation retry) now has one send fewer under the Resend cap.
+    expect(await remainingBudget(db, resend, { now: new Date() })).toBe(Math.max(0, before - 1));
+    expect(before).toBeLessThanOrEqual(DEFAULT_DAILY_CAP);
+
+    // The refused one was released, goes on the next run under the same ledger row, and is counted too.
+    expect(await sendDrillReminders(db, sender, "http://localhost:3997", { env, limit: 5 })).toEqual({ due: 1, sent: 1, failed: 0 });
+    expect(await ledger(b.id)).toEqual([{ state: "sent", attempts: 2, kind: "circle_drill", accepted: 1 }]);
+    expect(await remainingBudget(db, resend, { now: new Date() })).toBe(Math.max(0, before - 2));
+    // Nothing is sent twice, and no ledger row holds an email address or a practice name.
+    expect(await sendDrillReminders(db, sender, "http://localhost:3997", { env, limit: 5 })).toEqual({ due: 0, sent: 0, failed: 0 });
+    expect(n).toBe(3);
+    const keys = (await stack.sql("select key from notice_sends where kind = 'circle_drill' and user_id = any($1)", [[a.id, b.id]])).rows;
+    for (const { key } of keys) expect(key).toMatch(/^circle-drill:[0-9a-f-]{36}$/);
+    // Erasure removes the adult's ledger rows with the account, as for every notice.
+    await stack.sql("select kwe_erase_account($1,$2)", [a.subject, digest()]);
+    expect(await ledger(a.id)).toEqual([]);
   });
 });

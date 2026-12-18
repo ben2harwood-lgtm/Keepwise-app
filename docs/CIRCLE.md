@@ -16,7 +16,10 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
 
 ## Phase 2: what it does (KW-CIRCLE2)
 
-- **Circle.** One payer (their own current paid membership, not shared or gifted) starts a Circle. Up to 4 households and
+- **Circle.** One payer (their own current paid membership, not shared or gifted) starts a Circle. The database decides who
+  may start one (`kw_circle2_can_start`: an open window on the adult's own subscription, not already in a Circle or a phase 1
+  pair); the page offers "Start a Circle" only when the database reports `canStart`, so a one-off purchaser is not offered
+  it, and a refused start says why (claim CLM-1314, pending Ben). Up to 4 households and
   8 adults including the payer. Each adult is one account, numbered by seat (Adult 1 to 8) and placed in a household
   (A to D) by the payer. No names, emails or relationships are shown to anyone.
 - **Joining.** The payer creates a personal link per seat. It lasts 24 hours and the first other signed-in tester who
@@ -31,10 +34,15 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
   day. It never runs while `CIRCLE_PHASE2` is off and never in production (`circle2Enabled()`). Each email carries the
   same signed one-click unsubscribe as the opt-in notices (`List-Unsubscribe` header and a "Stop Circle reminders" link,
   kind `circle` in `lib/notices/tokens.ts`); it switches only that adult's Circle reminders off. Without
-  `NOTICES_TOKEN_SECRET` no reminder is sent, the same rule as the opt-in notices.
+  `NOTICES_TOKEN_SECRET` no reminder is sent, the same rule as the opt-in notices. Each send is claimed in the notices'
+  send ledger (`notice_sends`, kind `circle_drill`, via `kw_circle2_reminder_claim`) and finished with `kwn_finish`, as the
+  notices' own sends are: an accepted send is written to `notice_deliveries`, which the daily cap counts, so later runs
+  that day (confirmation retries, the payment webhook's quick runs) see Circle sends. A provider refusal is recorded as
+  failed and an unanswered send as unknown, then released for the next run under the same ledger row.
 - **"I checked this".** Any adult records a fixed check name with today's UK date. Only they see their check-ins.
 - **Leaving.** Any adult leaves at once. Nothing records who left or why; others see only the counts change. The payer
-  can remove an adult or end the Circle for everyone.
+  can remove an adult or end the Circle for everyone. Ending asks first ("End this Circle?", then "Yes, end it" or
+  "Keep it"); the server action and database still decide.
 
 ### Data stored (all in `supabase/migrations/kw_circle.sql`, service role only, row level security on, no direct grants)
 
@@ -49,6 +57,13 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
 No free text, names, emails, child details, messages, photos, locations or device data. Check constraints refuse any key
 not on the fixed lists in `lib/circle/phase2.ts`. The reminder run reads the adult's existing `users.email` at send time
 only; it is not copied into Circle tables.
+
+Outside the Circle tables, each reminder sent leaves one row in Team 12's send ledger (`notice_sends`, kind
+`circle_drill`, key `circle-drill:<practice id>`, the adult's account reference, attempts and times) and, once accepted,
+a `notice_deliveries` row (provider id and times). This is what lets the daily cap count Circle sends. It holds no email,
+practice name, plan or household, stays after the practice or the Circle is deleted (deleting it would undercount that
+day's sends), and cascades on account erasure like every notice. It does show the service that the account received a
+Circle reminder; see the DPIA note.
 
 ### Who can read what (`kw_circle2_view`)
 
@@ -103,6 +118,11 @@ only; it is not copied into Circle tables.
 - [ ] Exceptions: remove, leave, payer ends, grace then dark, refund, erasure (payer and adult), re-invite at cap.
 - [ ] Reminders: only opted-in adults, once each, none in grace, nothing about the plan in the email, sent only from the
       daily send run with the switch on, inside the cap, with a working one-click unsubscribe (tests/circle2.test.ts).
+- [ ] Reminder sends recorded in `notice_sends`/`notice_deliveries` and counted by the daily cap on later runs that day,
+      failures recorded as failed or unknown and retried under the same row (tests-db/circle2.test.ts).
+- [ ] Start offered only to an adult the database would accept; a one-off buyer is refused with a clear message
+      (tests-db/circle2.test.ts, tests/circle2.test.ts, tests/circle2-view.test.tsx).
+- [ ] Ending the Circle needs a second, labelled "Yes, end it" (tests/circle2-view.test.tsx).
 - [ ] Migration applies twice without change.
 - [x] Manual: 375 and 1280 pixels, keyboard only (18 Dec 2026, local stack, fictional logins; screenshots outside the
       repo in kw-astra/reviews/walk). Start, plan, invite to Household B, join, reminders on, check-in, schedule,
@@ -110,8 +130,9 @@ only; it is not copied into Circle tables.
       the production build returns 404 for /circle even with the switch and testers set. Fixed: a background refresh
       (window focus, timer) no longer disables the controls, which swallowed the first click after returning to the
       page; each "I checked this" and "Undo" button now names its check for screen readers. Still manual: a real
-      screen reader pass. Note: the page offers "Start a Circle" to a one-off (non-subscription) purchaser, but the
-      database refuses it without a subscription window; left for Ben (entitlement rule).
+      screen reader pass. Fixed after the walk: "Start a Circle" is offered only when the database would accept it (a
+      one-off purchaser is not offered it, and a refused start says why); ending the Circle asks for confirmation;
+      reminder sends are counted in the delivery ledger (tests-db/circle2.test.ts, tests/circle2*.test.ts*).
 
 ## Tester script (local only, fictional data)
 
@@ -141,15 +162,16 @@ keys, practice dates and check-in dates. Unlike phase 1, the plan is not end-to-
 are scheduled by the server, so it must read dates and keys. Content is limited to fixed keys, so no free text can be
 stored. Residual risks: membership itself reveals a family association; the payer sees seats and households; an
 adult under pressure may be asked to show their screen; reminder emails reveal Circle membership to anyone reading the
-inbox; a shared device; stale open pages (refreshed on focus and every minute). Mitigations: unilateral immediate
+inbox; a shared device; stale open pages (refreshed on focus and every minute); the send ledger row each reminder leaves
+shows the service that the account received a Circle reminder, kept like other notice rows until account erasure. Mitigations: unilateral immediate
 leave with no record, counts-only view for non-payers, check-ins private to each adult, reminders off by default and
 contentless, grace then deletion, erasure cascade.
 
-Before any release Ben must: complete the DPIA and child-access check, approve the claims CLM-1300 to CLM-1313,
+Before any release Ben must: complete the DPIA and child-access check, approve the claims CLM-1300 to CLM-1314,
 decide whether the plan should be end-to-end encrypted, approve reminder wording and the stop routes (switch off on the
 Circle page, or the one-click link in each email), confirm with Team 12 that Circle reminders may share the daily cap
-(they go last and are not yet counted in the Resend ledger, so later confirmation runs that day may see up to that
-many extra sends), decide grace length and the new-purchase rule, and require separate second-model Tier 2 review.
+and the send ledger (they go last, and each send is now recorded in `notice_sends`/`notice_deliveries` under kind
+`circle_drill`, which widens that table's kind check from the Circle migration), decide grace length and the new-purchase rule, and require separate second-model Tier 2 review.
 No customer entitlement follows.
 
 ## Phase 1: what the test does

@@ -133,14 +133,22 @@ describe("requests", () => {
       p_args: { seat: "4", hash: tokenHash(result.token) } });
   });
 
-  it("lets only an adult with their own current paid membership start a Circle", async () => {
+  it("lets only an adult with their own current paid membership start a Circle, and says clearly why not", async () => {
     for (const change of [{ viaHousehold: true }, { viaGift: true }, { isCurrent: false }, { hasPaidPurchase: false }]) {
       mocks.session.mockResolvedValueOnce({ status: "authenticated", user: { ...adult, ...change } });
-      expect(await circle2Action({ action: "create", consent: true })).toEqual({ status: "unavailable" });
+      expect(await circle2Action({ action: "create", consent: true })).toEqual({ status: "denied", reason: "not-eligible" });
     }
     expect(mocks.rpc).not.toHaveBeenCalled();
     mocks.rpc.mockResolvedValue({ data: member });
     expect(await circle2Action({ action: "create", consent: true })).toEqual(member);
+    // A one-off buyer passes the account check but has no subscription window: the database refuses, with the reason.
+    mocks.rpc.mockResolvedValue({ data: { status: "denied", reason: "not-eligible" } });
+    expect(await circle2Action({ action: "create", consent: true })).toEqual({ status: "denied", reason: "not-eligible" });
+    // The database's eligibility answer reaches the page unchanged; the action adds no rule of its own.
+    mocks.rpc.mockResolvedValue({ data: { status: "none", canStart: true } });
+    expect(await circle2Action({ action: "state" })).toEqual({ status: "none", canStart: true });
+    mocks.rpc.mockResolvedValue({ data: { status: "none" } });
+    expect(await circle2Action({ action: "state" })).toEqual({ status: "none" });
   });
 
   it("lets a free adult join, check in and leave", async () => {
@@ -227,13 +235,24 @@ describe("drill reminders", () => {
 
   it("send each claimed reminder once with a one-click unsubscribe, release failures and anything over the cap", async () => {
     const drills = [crypto.randomUUID(), crypto.randomUUID(), crypto.randomUUID()];
-    mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
-      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) } : { data: null });
+    const ledger = new Map(drills.map(drill => [drill, crypto.randomUUID()]));
+    mocks.rpc.mockImplementation(async (name: string, args?: { p_drill?: string }) => name === "kw_circle2_due_reminders"
+      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
+      : name === "kw_circle2_reminder_claim" ? { data: ledger.get(args!.p_drill!), error: null } : { data: null, error: null });
     const s = sender();
     s.send.mockResolvedValueOnce({ id: "1", delivered: true }).mockRejectedValueOnce(new Error("down"));
     expect(await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin, { env: secret, limit: 2 }))
       .toEqual({ due: 3, sent: 1, failed: 1, capped: 1 });
     expect(s.send).toHaveBeenCalledTimes(2);
+    // Each send is claimed and finished in the notices' own ledger (notice_sends, notice_deliveries), as the notices are.
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_claim", { p_drill: drills[0] });
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_claim", { p_drill: drills[1] });
+    expect(mocks.rpc).not.toHaveBeenCalledWith("kw_circle2_reminder_claim", { p_drill: drills[2] });
+    expect(mocks.rpc).toHaveBeenCalledWith("kwn_finish", { send: ledger.get(drills[0]), outcome: "sent", provider: "1", at: expect.any(String) });
+    expect(mocks.rpc).toHaveBeenCalledWith("kwn_delivery_event", { provider: "1", event: "delivered", at: expect.any(String) });
+    // An error with no provider answer may hide a send: "unknown", exactly as definitelyNotSent rules for the notices.
+    expect(mocks.rpc).toHaveBeenCalledWith("kwn_finish", { send: ledger.get(drills[1]), outcome: "unknown", provider: null, at: expect.any(String) });
+    expect(mocks.rpc.mock.calls.filter(([name]) => name === "kwn_finish")).toHaveLength(2);
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[0], p_sent: true });
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[1], p_sent: false });
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[2], p_sent: false });
@@ -255,6 +274,23 @@ describe("drill reminders", () => {
     expect(body).toContain("https://u.test/x");
   });
 
+  it("record a provider refusal as failed, and never send a reminder the ledger already holds as sent", async () => {
+    const drills = [crypto.randomUUID(), crypto.randomUUID()];
+    const send = crypto.randomUUID();
+    mocks.rpc.mockImplementation(async (name: string, args?: { p_drill?: string }) => name === "kw_circle2_due_reminders"
+      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
+      : name === "kw_circle2_reminder_claim" ? { data: args!.p_drill === drills[0] ? send : null, error: null } : { data: null, error: null });
+    const s = sender();
+    s.send.mockRejectedValueOnce(new provider.SendFailed("status_422", false));
+    expect(await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin, { env: secret, limit: 5 }))
+      .toEqual({ due: 2, sent: 0, failed: 1 });
+    expect(s.send).toHaveBeenCalledTimes(1);
+    expect(mocks.rpc).toHaveBeenCalledWith("kwn_finish", { send, outcome: "failed", provider: null, at: expect.any(String) });
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[0], p_sent: false });
+    // No ledger claim (already sent on an earlier run): not sent again, and the drill is marked sent.
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[1], p_sent: true });
+  });
+
   it("run from the daily notices run, on the send run only, and only while the switch is on", async () => {
     const job = "j".repeat(40);
     vi.stubEnv("NOTICES_JOB_SECRET", job);
@@ -263,7 +299,8 @@ describe("drill reminders", () => {
     const spy = vi.spyOn(provider, "senderFromEnv").mockReturnValue(s);
     const drill = crypto.randomUUID();
     mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
-      ? { data: [{ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }], error: null } : { data: [], error: null });
+      ? { data: [{ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }], error: null }
+      : name === "kw_circle2_reminder_claim" ? { data: crypto.randomUUID(), error: null } : { data: [], error: null });
     const run = async (mode: string) => (await dailyRun(new Request(`${origin}/api/ops/notices`, { method: "POST",
       headers: { Authorization: `Bearer ${job}` }, body: JSON.stringify({ mode }) }))).json();
     try {

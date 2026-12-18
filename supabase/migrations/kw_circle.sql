@@ -183,6 +183,16 @@ begin
   return keys;
 end $$;
 
+-- Who may start a Circle: the one rule, used by 'create' and shown to the page as canStart, so the page only offers what
+-- the database would accept. Not already in a phase 2 Circle or a phase 1 pair, and an open window on the adult's own
+-- subscription (a one-off purchase, a gift or household cover has none).
+create or replace function public.kw_circle2_can_start(p_actor uuid) returns boolean
+language sql stable security definer set search_path = public, pg_temp as $$
+  select not exists(select 1 from kw_circle2_members where member = p_actor)
+    and not exists(select 1 from kw_circles k where p_actor in (k.payer, k.guest))
+    and exists(select 1 from kws_subscription_window(p_actor) w where w.access_starts <= now() and w.access_ends > now());
+$$;
+
 -- What one adult may see. Everyone: the shared plan, their own tasks, drills and check-ins, and only
 -- the number of adults and households. The payer also sees seats (never names or emails), the tasks
 -- they set and the drills they scheduled. Nobody sees another adult's check-ins or why anyone left.
@@ -191,7 +201,9 @@ language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare m kw_circle2_members; g kw_circle2_groups; view jsonb;
 begin
   select * into m from kw_circle2_members where member = p_actor;
-  if not found then return '{"status":"none"}'::jsonb; end if;
+  if not found then
+    return case when kw_circle2_can_start(p_actor) then '{"status":"none","canStart":true}' else '{"status":"none"}' end::jsonb;
+  end if;
   select * into g from kw_circle2_groups where id = m.circle;
   view := jsonb_build_object('status', 'member',
     'role', case when g.payer = p_actor then 'payer' else 'adult' end,
@@ -255,10 +267,10 @@ begin
     if p_action = 'state' then
       null;
     elsif p_action = 'create' then
-      if joined or exists(select 1 from kw_circles k where p_actor in (k.payer, k.guest)) then return denied; end if;
+      if not kw_circle2_can_start(p_actor) then return '{"status":"denied","reason":"not-eligible"}'::jsonb; end if;
       select w.access_starts, w.access_ends into starts, ends from kws_subscription_window(p_actor) w
         where w.access_starts <= now() and w.access_ends > now();
-      if not found then return denied; end if;
+      if not found then return '{"status":"denied","reason":"not-eligible"}'::jsonb; end if;
       insert into kw_circle2_groups(payer, window_start, window_end) values (p_actor, starts, ends) returning * into g;
       insert into kw_circle2_members(member, circle, seat, household) values (p_actor, g.id, 1, 1);
     elsif p_action = 'invite' or p_action = 'reinvite' then
@@ -377,6 +389,30 @@ begin
     select c.id, c.member, u.email, c.due from claimed c join users u on u.id = c.member order by c.due, c.id;
 end $$;
 
+-- Each reminder send goes in Team 12's send ledger like a notice: claimed here in notice_sends (kind circle_drill, one row
+-- per practice), then finished with kwn_finish, which writes notice_deliveries when the provider accepts it. The daily cap
+-- (lib/notices/job.ts remainingBudget) counts notice_deliveries, so every later run that day sees Circle sends.
+-- Returns null when that practice's reminder is already recorded as sent (never send it twice) or is not claimed.
+-- The row holds the adult's account reference and the practice's random id only, and cascades on account erasure.
+alter table public.notice_sends drop constraint if exists notice_sends_kind_check;
+alter table public.notice_sends add constraint notice_sends_kind_check
+  check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
+    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','circle_drill'));
+create or replace function public.kw_circle2_reminder_claim(p_drill uuid) returns uuid
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare d kw_circle2_drills; send uuid;
+begin
+  select * into d from kw_circle2_drills where id = p_drill and reminder = 'claimed';
+  if not found then return null; end if;
+  insert into notice_sends as n (user_id, kind, key, state, claimed_at, first_claimed_at)
+    values (d.member, 'circle_drill', 'circle-drill:' || d.id, 'claimed', now(), now())
+  on conflict (kind, key) do update set state = 'claimed', attempts = least(n.attempts + 1, 10), claimed_at = now(),
+    sent_at = null, provider_id = null, ambiguous = n.ambiguous or n.state <> 'failed'
+    where n.state <> 'sent' and n.user_id = d.member
+  returning n.id into send;
+  return send;
+end $$;
+
 create or replace function public.kw_circle2_reminder_done(p_drill uuid, p_sent boolean) returns void
 language sql security definer set search_path = public, pg_temp as $$
   update kw_circle2_drills set reminder = case when p_sent then 'sent' else 'none' end
@@ -384,9 +420,9 @@ language sql security definer set search_path = public, pg_temp as $$
 $$;
 
 revoke all on function public.kw_circle2_caps(), public.kw_circle2_purge(), public.kw_circle2_keys(jsonb, text[]),
-  public.kw_circle2_view(uuid) from public, anon, authenticated, service_role;
+  public.kw_circle2_view(uuid), public.kw_circle2_can_start(uuid) from public, anon, authenticated, service_role;
 revoke all on function public.kw_circle2(uuid,text,jsonb), public.kw_circle2_due_reminders(),
-  public.kw_circle2_reminder_done(uuid, boolean) from public, anon, authenticated;
+  public.kw_circle2_reminder_done(uuid, boolean), public.kw_circle2_reminder_claim(uuid) from public, anon, authenticated;
 grant execute on function public.kw_circle2(uuid,text,jsonb), public.kw_circle2_due_reminders(),
-  public.kw_circle2_reminder_done(uuid, boolean) to service_role;
+  public.kw_circle2_reminder_done(uuid, boolean), public.kw_circle2_reminder_claim(uuid) to service_role;
 commit;

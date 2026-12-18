@@ -4,9 +4,11 @@
 // Run by the daily notices run (POST /api/ops/notices, mode "send"), after every notice, inside the same daily cap,
 // and only while CIRCLE_PHASE2 is on (never in production). Each email carries the same signed one-click
 // unsubscribe link as the opt-in notices (lib/notices/tokens.ts, kind "circle"); without NOTICES_TOKEN_SECRET none is sent.
+// Every send is claimed and finished in the notices' own ledger (notice_sends, notice_deliveries) the way the notices'
+// sends are, so the daily cap that later runs read (remainingBudget) counts Circle reminders too.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EmailMessage, EmailSender } from "../notices/provider";
-import { optInHeaders } from "../notices/job";
+import { definitelyNotSent, optInHeaders } from "../notices/job";
 import { unsubscribeQuery } from "../notices/tokens";
 import { circle2Enabled } from "./entitlement";
 
@@ -50,12 +52,38 @@ export async function sendDrillReminders(db: SupabaseClient, sender: EmailSender
     const query = unsubscribeQuery(row.member, "circle", env);
     let sent = false;
     if (budget > 0 && query) {
+      // The ledger row for this practice. None: already recorded as sent on an earlier run, so never send it again.
+      const { data: claim, error: claimError } = await db.rpc("kw_circle2_reminder_claim", { p_drill: row.drill });
+      if (claimError) {
+        // No ledger row, no send: released for a later run, so the cap can never miss it.
+        report.failed++;
+        await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: false });
+        continue;
+      }
+      if (typeof claim !== "string") {
+        await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: true });
+        continue;
+      }
       budget--;
+      let outcome: "sent" | "failed" | "unknown";
+      let provider: string | null = null;
+      let delivered = false;
       try {
-        await sender.send({ ...drillReminder(row.email, row.drill, origin, `${origin}/emails/unsubscribe?${query}`),
+        const result = await sender.send({ ...drillReminder(row.email, row.drill, origin, `${origin}/emails/unsubscribe?${query}`),
           headers: optInHeaders(origin, row.member, "circle", env) });
+        outcome = "sent"; provider = result.id; delivered = result.delivered === true;
         sent = true;
-      } catch { /* released below for a later run */ }
+      } catch (error) {
+        // Released below for a later run. As for the notices: failed only when the provider certainly did not send it.
+        outcome = definitelyNotSent(error) ? "failed" : "unknown";
+      }
+      const { error: finishError } = await db.rpc("kwn_finish", { send: claim, outcome, provider, at: new Date().toISOString() });
+      if (finishError) console.error("circle_reminder_ledger_failed");
+      if (delivered && provider) {
+        const at = new Date().toISOString();
+        await db.rpc("kwn_delivery_event", { provider, event: "sent", at });
+        await db.rpc("kwn_delivery_event", { provider, event: "delivered", at });
+      }
       if (sent) report.sent++; else report.failed++;
     } else report.capped = (report.capped ?? 0) + 1;
     await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: sent });

@@ -2,7 +2,7 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { blocksControls, Circle2View } from "../app/circle/Circle2";
+import { blocksControls, Circle2View, refusalNotice } from "../app/circle/Circle2";
 import { checkNames, circle2Copy, drillKinds, planActions, type Circle2Member, type Circle2State } from "../lib/circle/phase2";
 
 const today = "2026-12-18";
@@ -15,7 +15,8 @@ const payer: Circle2Member = { ...adult, role: "payer", seat: 1, household: 1, t
 
 function view(state: Circle2State | undefined, extra: Partial<Parameters<typeof Circle2View>[0]> = {}) {
   const send = vi.fn();
-  const element = Circle2View({ state, payer: false, joining: false, busy: false, notice: "", link: "", today, send, ...extra });
+  const element = Circle2View({ state, payer: false, joining: false, busy: false, notice: "", link: "", today, send,
+    confirmEnd: false, askEnd: vi.fn(), ...extra });
   return { send, element, html: renderToStaticMarkup(element) };
 }
 /** Expands function components so buttons inside them can be pressed in tests. */
@@ -40,16 +41,29 @@ const press = (element: ReactElement, label: string) => {
 
 describe("Circle page", () => {
   it("offers to start a Circle only to a payer, with explicit consent and nothing to buy", () => {
-    const { html } = view({ status: "none" }, { payer: true });
+    const { html } = view({ status: "none", canStart: true }, { payer: true });
     expect(html).toContain("Start a Circle");
     expect(html).toMatch(/<input type="checkbox" required=""[^>]*\/> I’m an adult and agree to start a Circle\./);
-    expect(view({ status: "none" }).html).not.toContain("Start a Circle");
+    expect(view({ status: "none", canStart: true }).html).not.toContain("Start a Circle");
     for (const state of [{ status: "none" } as const, adult, payer]) {
       const page = view(state, { payer: true }).html;
       expect(page).not.toMatch(/£|data-kw-buy|\/pricing|\/checkout|Buy|Upgrade/);
       expect(page).toContain(circle2Copy.noMonitoring);
       expect(page).toContain(circle2Copy.noChildData);
     }
+  });
+
+  it("hides Start a Circle from a buyer the database would refuse (a one-off purchase, no subscription window)", () => {
+    // The database decides eligibility (kw_circle2_can_start) and reports it as canStart; the page never guesses.
+    const { html } = view({ status: "none" }, { payer: true });
+    expect(html).not.toContain("Start a Circle");
+    expect(html).not.toContain("Start Circle");
+    expect(html).toContain("No Circle. Open a personal link to join.");
+    // A refused start, from the server action or the database, gets a clear message, not the generic one.
+    expect(refusalNotice({ status: "denied", reason: "not-eligible" })).toBe(circle2Copy.startRefused);
+    expect(circle2Copy.startRefused).toMatch(/can’t start a Circle/);
+    expect(refusalNotice({ status: "denied" })).toMatch(/could not be completed/);
+    expect(refusalNotice({ status: "unavailable" })).toMatch(/could not be completed/);
   });
 
   it("asks a joining adult for their own consent and sends no token from the view", () => {
@@ -112,9 +126,44 @@ describe("Circle page", () => {
       expect(html).toContain("This Circle closes on 2027-01-01.");
       expect(html).toContain(circle2Copy.grace);
       expect(html).not.toMatch(/I checked this<\/button>|Invite another adult|Save shared plan|Schedule practice/);
-      press(element, state.role === "payer" ? "End Circle for everyone" : "Leave Circle");
-      expect(send).toHaveBeenLastCalledWith({ action: "leave" });
+      if (state.role === "payer") {
+        press(element, "End Circle for everyone");
+        expect(send).not.toHaveBeenCalled();
+        const confirmed = view(state, { payer: true, confirmEnd: true });
+        press(confirmed.element, "Yes, end it");
+        expect(confirmed.send).toHaveBeenLastCalledWith({ action: "leave" });
+      } else {
+        press(element, "Leave Circle");
+        expect(send).toHaveBeenLastCalledWith({ action: "leave" });
+      }
     }
+  });
+
+  it("asks the payer to confirm before ending the Circle, with labelled keyboard buttons; the server still decides", () => {
+    const askEnd = vi.fn();
+    const first = view(payer, { payer: true, askEnd });
+    expect(first.html).not.toContain("End this Circle?");
+    press(first.element, "End Circle for everyone");
+    expect(first.send).not.toHaveBeenCalled();
+    expect(askEnd).toHaveBeenLastCalledWith(true);
+
+    const confirm = view(payer, { payer: true, askEnd, confirmEnd: true });
+    expect(confirm.html).toMatch(/<div role="group" aria-labelledby="circle-end-question">/);
+    expect(confirm.html).toMatch(/<p id="circle-end-question"><strong>End this Circle\?<\/strong>/);
+    expect(confirm.html).toMatch(/<button type="button"[^>]*>Yes, end it<\/button>/);
+    expect(confirm.html).toMatch(/<button type="button"[^>]*>Keep it<\/button>/);
+    expect(confirm.html).not.toContain("End Circle for everyone</button>");
+    press(confirm.element, "Keep it");
+    expect(confirm.send).not.toHaveBeenCalled();
+    expect(askEnd).toHaveBeenLastCalledWith(false);
+    press(confirm.element, "Yes, end it");
+    expect(confirm.send).toHaveBeenCalledTimes(1);
+    expect(confirm.send).toHaveBeenLastCalledWith({ action: "leave" });
+    // Busy (a change in flight) disables both answers.
+    expect(view(payer, { payer: true, askEnd, confirmEnd: true, busy: true }).html)
+      .toMatch(/<button type="button"[^>]*disabled=""[^>]*>Yes, end it<\/button>/);
+    // An adult (not the payer) leaves with one press, as before; only ending for everyone asks first.
+    expect(view(adult, { askEnd, confirmEnd: true }).html).not.toContain("End this Circle?");
   });
 
   it("names each check-in button for screen readers, starting with its visible words", () => {

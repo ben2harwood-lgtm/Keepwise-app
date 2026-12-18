@@ -8042,6 +8042,22 @@
       "owner": "KW-CIRCLE2",
       "status": "pending-ben",
       "withdrawWhen": "The wording or the underlying guidance changes."
+    },
+    {
+      "id": "CLM-1314",
+      "wording": "This account can’t start a Circle. Starting one needs your own current membership that renews. You can still join one by a personal link.",
+      "sources": [
+        "lib/circle/phase2.ts"
+      ],
+      "surfaces": [
+        "/circle (dark, named testers only)"
+      ],
+      "kind": "access",
+      "evidence": "kw_circle2_can_start (the one rule for 'create' and the page's canStart): an open window on the adult's own subscription, not already in a Circle or a phase 1 pair; app/circle/action2.ts refuses gifted, household and lapsed access first. Tests: tests-db/circle2.test.ts (one-off buyer refused and not offered), tests/circle2.test.ts, tests/circle2-view.test.tsx.",
+      "scope": "Circle phase 2 start, shown when a start is refused.",
+      "owner": "KW-CIRCLE2",
+      "status": "pending-ben",
+      "withdrawWhen": "Circle phase 2 data, visibility, retention or gating changes, or before any release beyond named testers."
     }
   ]
 }

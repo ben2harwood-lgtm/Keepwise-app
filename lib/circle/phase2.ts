@@ -43,6 +43,7 @@ export const circle2Copy = {
   remindersOff: "Email reminders are off unless you switch them on for yourself.",
   grace: "When the paid period ends, the Circle stays readable for 14 days, then everything in it is deleted.",
   noMonitoring: "Circle does not monitor anyone. Check-ins are ticks you choose to record.",
+  startRefused: "This account can’t start a Circle. Starting one needs your own current membership that renews. You can still join one by a personal link.",
 } as const;
 
 export type Seat = { seat: number; household: number; state: "joined"; tasks: PlanAction[] }
@@ -66,7 +67,12 @@ export type Circle2Member = {
   invited?: number;
   token?: string;
 };
-export type Circle2State = { status: "none" | "denied" | "unavailable" } | Circle2Member;
+/**
+ * canStart: the database's own answer (kw_circle2_can_start) to whether this adult may start a Circle, so the page offers it
+ * only when "create" would succeed. reason "not-eligible": a start was refused because the adult may not start one.
+ */
+export type Circle2State = { status: "none"; canStart?: true } | { status: "denied"; reason?: "not-eligible" }
+  | { status: "unavailable" } | Circle2Member;
 
 const has = (list: object, key: unknown) => typeof key === "string" && Object.prototype.hasOwnProperty.call(list, key);
 const keyList = (list: object, value: unknown) => Array.isArray(value) && value.length <= Object.keys(list).length &&

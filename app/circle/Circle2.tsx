@@ -9,6 +9,8 @@ import {
 type Send = (request: { action: string; [key: string]: unknown }) => void;
 type ViewProps = {
   state?: Circle2State; payer: boolean; joining: boolean; busy: boolean; notice: string; link: string; today: string; send: Send;
+  /** The payer pressed "End Circle for everyone" and is being asked to confirm. askEnd sets or clears it. */
+  confirmEnd: boolean; askEnd: (on: boolean) => void;
 };
 const primary = "button button-primary";
 const secondary = "button button-secondary";
@@ -106,7 +108,7 @@ function PayerTools({ state, busy, link, today, send }: { state: Circle2Member }
 }
 
 /** Everything on the page, from the state the database returned. No hooks, so it renders the same anywhere. */
-export function Circle2View({ state, payer, joining, busy, notice, link, today, send }: ViewProps) {
+export function Circle2View({ state, payer, joining, busy, notice, link, today, send, confirmEnd, askEnd }: ViewProps) {
   const member = state?.status === "member" ? state : undefined;
   const active = member?.phase === "active";
   return <main className="container narrow">
@@ -122,13 +124,13 @@ export function Circle2View({ state, payer, joining, busy, notice, link, today, 
       <label><input type="checkbox" required style={box} /> I’m an adult and agree to join this Circle.</label>
       <p><button className={primary} disabled={busy}>Join Circle</button></p>
     </form>}
-    {state?.status === "none" && !joining && payer && <form onSubmit={event => { event.preventDefault(); send({ action: "create", consent: true }); }}>
+    {state?.status === "none" && !joining && payer && state.canStart && <form onSubmit={event => { event.preventDefault(); send({ action: "create", consent: true }); }}>
       <h2>Start a Circle</h2>
       <p>You can then invite other adults. {circle2Copy.grace}</p>
       <label><input type="checkbox" required style={box} /> I’m an adult and agree to start a Circle.</label>
       <p><button className={primary} disabled={busy}>Start Circle</button></p>
     </form>}
-    {state?.status === "none" && !joining && !payer && <p>No Circle. Open a personal link to join.</p>}
+    {state?.status === "none" && !joining && !(payer && state.canStart) && <p>No Circle. Open a personal link to join.</p>}
 
     {member && <>
       {member.phase === "grace" && <p className="memo">The paid period has ended. This Circle closes on {member.closes}. {circle2Copy.grace}</p>}
@@ -154,14 +156,28 @@ export function Circle2View({ state, payer, joining, busy, notice, link, today, 
       {member.role === "payer" && active && <PayerTools state={member} busy={busy} link={link} today={today} send={send} />}
       <h2>Leave</h2>
       <p>{member.role === "payer" ? "Ending the Circle deletes it for everyone. Every account stays." : circle2Copy.leave}</p>
-      <p><button className={secondary} disabled={busy} onClick={() => send({ action: "leave" })}>
-        {member.role === "payer" ? "End Circle for everyone" : "Leave Circle"}</button></p>
+      {member.role !== "payer"
+        ? <p><button className={secondary} disabled={busy} onClick={() => send({ action: "leave" })}>Leave Circle</button></p>
+        : confirmEnd
+          // Two steps, as other destructive actions here ("Finish early", then "Yes, finish it now"). The server decides.
+          ? <div role="group" aria-labelledby="circle-end-question">
+            <p id="circle-end-question"><strong>End this Circle?</strong> It is deleted for everyone at once and can’t be undone.</p>
+            <p><button type="button" className={primary} disabled={busy} onClick={() => send({ action: "leave" })}>Yes, end it</button>{" "}
+              <button type="button" className={secondary} disabled={busy} autoFocus onClick={() => askEnd(false)}>Keep it</button></p>
+          </div>
+          : <p><button type="button" className={secondary} disabled={busy} onClick={() => askEnd(true)}>End Circle for everyone</button></p>}
     </>}
     <p><button className={secondary} disabled={busy} onClick={() => send({ action: "state" })}>Refresh</button></p>
   </main>;
 }
 
 type Props = { payer: boolean; callAction: (request: unknown) => Promise<Circle2State> };
+
+/** The message for a refused or failed request. A refused start (server action or database) says why. */
+export function refusalNotice(state: Circle2State) {
+  return state.status === "denied" && state.reason === "not-eligible" ? circle2Copy.startRefused
+    : "This request could not be completed. Check your login and link, then try again.";
+}
 
 /** Only a change the adult asked for disables the controls; a background "state" refresh never does. */
 export const blocksControls = (action: string) => action !== "state";
@@ -171,6 +187,7 @@ export function Circle2({ payer, callAction }: Props) {
   const [notice, setNotice] = useState("");
   const [link, setLink] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState(false);
   const token = useRef<string | null>(null);
   const sequence = useRef(0);
   const mutating = useRef(false);
@@ -188,7 +205,7 @@ export function Circle2({ payer, callAction }: Props) {
       const next = await callAction(full);
       if (current !== sequence.current) return;
       if (next.status === "denied" || next.status === "unavailable") {
-        setNotice("This request could not be completed. Check your login and link, then try again.");
+        setNotice(refusalNotice(next));
         return;
       }
       if (request.action === "accept") token.current = null;
@@ -202,6 +219,7 @@ export function Circle2({ payer, callAction }: Props) {
       if (current === sequence.current) {
         mutating.current = false;
         setBusy(false);
+        if (request.action === "leave") setConfirmEnd(false);
       }
     }
   }, [callAction]);
@@ -219,5 +237,5 @@ export function Circle2({ payer, callAction }: Props) {
 
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
   return <Circle2View state={state} payer={payer} joining={!!token.current} busy={busy} notice={notice} link={link}
-    today={today} send={request => { void send(request); }} />;
+    today={today} send={request => { void send(request); }} confirmEnd={confirmEnd} askEnd={setConfirmEnd} />;
 }
