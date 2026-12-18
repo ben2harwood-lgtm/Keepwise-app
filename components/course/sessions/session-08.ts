@@ -100,6 +100,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("That's fine", "Yes. Urgent, but it asks for nothing.",
             ["The boots stay by the door.", "You can check the club page for updates."]),
+          hmm("Ask the club to prove it", "It asks you for nothing, so there's nothing to prove. Let it be.",
+            ["The club says it's just a message.", "Read what the club actually asks for."]),
           hmm("It's a trick", "It's urgent, but what does it ask you to do? Nothing.",
             ["You might turn up to an empty pitch.", "Read what the club actually asks for."]),
         ],
@@ -163,6 +165,8 @@ export const ROUTES: readonly Route[] = [
             ["The sender might collect the fee.", "Leave the page and open the courier app yourself."]),
           ok("Leave it; check in the courier's own app", "Yes. The ask is money, fast, through a route the message gave you.",
             ["The link stays closed.", "You can look for the parcel in the app."]),
+          hmm("Reply \"stop\" to the sender", "Replying tells them your number works. Leave it and check the courier's own app.",
+            ["The sender knows your number is active.", "The link stays closed."]),
         ],
       },
       {
@@ -185,6 +189,8 @@ export const ROUTES: readonly Route[] = [
         title: "Message C",
         message: { from: "Security alert?", text: "Unusual sign-in detected. Verify your password within 24 hours." },
         options: [
+          hmm("Ignore it and carry on as normal", "Not tapping is right, but it's worth opening the real app yourself to check for an alert.",
+            ["Nothing happens, and you still don't know if there's a real alert.", "Open the app and look."]),
           no("Verify through the message", "The ask is your password, within 24 hours.",
             ["A password could reach the sender.", "Close the message and open the app yourself."]),
           ok("Leave it; open the real app or site yourself", "Yes. If something's wrong, the real app will show it.",
@@ -199,6 +205,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine: nothing to do", "Yes. D has a typo and it's the honest one. Spelling isn't the test any more, and it asks for nothing.",
             ["Your kit stays at home.", "You can wait for the next session."]),
+          hmm("Reply to ask the club if it's real", "You don't need to: it asks for nothing and the club site says the same.",
+            ["The club says yes, it's real.", "You can wait for the next session."]),
           hmm("It's a scam: look at the typo", "Spelling isn't the test any more. What does it ask? Nothing.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
         ],
@@ -213,6 +221,8 @@ export const ROUTES: readonly Route[] = [
             ["The link could collect your login.", "Leave the page and open the game yourself."]),
           ok("Check in the game itself", "Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.",
             ["The game opens without the message.", "You can look for a notice there."]),
+          hmm("Wait for the hour to run out and see", "Waiting doesn't help when the message wants a login. Check in the game itself.",
+            ["The hour passes and nothing changes in the game.", "Open the game and look for a notice."]),
         ],
       },
       {
@@ -289,6 +299,8 @@ export const ROUTES: readonly Route[] = [
         title: "Message 1",
         message: { from: "Unknown", text: "Earn £300 a week. Receive payments into your account and send them on; keep a cut." },
         options: [
+          hmm("Ask what the \"work\" is first", "Asking keeps the chat going. The ask is the use of your bank account, so don't reply.",
+            ["The sender sends more details and a link.", "Stop replying and tell an adult."]),
           no("Reply to find out more", "The ask is the use of your bank account.",
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
           ok("Don't reply; if you already said yes, tell an adult or your bank now", "Yes. This is money muling: moving money for someone else through your account.",
@@ -305,6 +317,8 @@ export const ROUTES: readonly Route[] = [
             ["Your login could reach the sender.", "Leave the link and check inside the game."]),
           ok("Leave it; check inside the game or app itself", "Yes.",
             ["The link stays closed.", "You can look for an appeal notice in the game."]),
+          hmm("Ask a friend to log in for you", "A friend logging in through the link has the same problem. Check inside the game.",
+            ["Your friend's login reaches the sender.", "Look for a notice in the game."]),
         ],
       },
       {
@@ -313,6 +327,8 @@ export const ROUTES: readonly Route[] = [
         title: "Message 3",
         message: { from: "Courier?", text: "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours." },
         options: [
+          hmm("Pay a smaller amount", "The ask is the problem, not the amount. Check the courier's own app.",
+            ["The sender gets your card details.", "Look for the parcel in the app."]),
           no("Pay", "Pay is the ask, through their route.",
             ["The fee could go to the wrong person.", "Pause and match the order to the courier record."]),
           ok("Leave it; check the courier's own app with the shop's tracking number", "Yes.",
@@ -327,6 +343,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Genuine", "Yes. It asks nothing, and it's already in the real app.",
             ["The entry matches your payment.", "There’s nothing else to send."]),
+          hmm("Reply to the notification to check", "It's inside your own bank's app and asks for nothing. There's nothing to reply to.",
+            ["A reply goes nowhere.", "Compare it with the purchase you made."]),
           hmm("Leave it: it could be a scam", "It's inside your bank's own app, about a payment you made. This one is real.",
             ["An ordinary payment might cause needless worry.", "Compare it with the purchase you made."]),
         ],

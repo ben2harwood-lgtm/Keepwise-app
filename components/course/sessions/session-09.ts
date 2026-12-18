@@ -101,6 +101,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Ignore it, or ask", "Yes. Don't tap it.",
             ["The pop-up gets no reply.", "You can show a grown-up what appeared."]),
+          hmm("Tap to see if it's real", "Tapping is the ask, and prizes you didn't enter for are the trick. Ignore it or show a grown-up.",
+            ["A new page opens and wants details.", "Step away and tell a grown-up."]),
           no("Tap to claim", "Prizes you didn't enter for are the trick.",
             ["A new page might open.", "Step away and tell a grown-up."]),
         ],
@@ -113,6 +115,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("A grown-up goes to the door", "Yes. It's real, and a grown-up goes.",
             ["Grandma gets a welcome.", "Your grown-up takes care of the door."]),
+          hmm("Wait and see if she texts again", "She's outside and it's her usual number. A grown-up going to the door is quick.",
+            ["Grandma stays on the step.", "Show your grown-up her message."]),
           hmm("Ignore it", "It's Grandma's usual number and she's asking for nothing risky. Rejecting everything has a cost too.",
             ["Grandma might be left waiting.", "Show your grown-up her message."]),
         ],
@@ -170,6 +174,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Reply normally", "Yes. Usual number, and it asks nothing risky. If a usual number asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.",
             ["Someone at home knows you got the supper plan.", "Any travel change can wait for a call."]),
+          hmm("Call to check it's really them", "You can, but this asks nothing risky. Save calling back for a request to go somewhere or change who collects you.",
+            ["Your parent says yes, I'm just late.", "You can reply normally."]),
           hmm("It's a scam", "It asks nothing risky. Rejecting everything has a cost.",
             ["Your family might wonder if you saw the plan.", "Read the supper message again."]),
         ],
@@ -184,6 +190,8 @@ export const ROUTES: readonly Route[] = [
             ["A stranger could learn where you live.", "Keep the address private and ask for help."]),
           ok("Don't give the address; ask an adult", "Yes. The ask is where you live.",
             ["Your address stays private.", "You can work out what to do together."]),
+          hmm("Say you don't live near the park", "That still tells a stranger something about where you are. Don't give details, and ask an adult.",
+            ["The stranger asks where you do live.", "Show an adult the message."]),
         ],
       },
       {
@@ -194,6 +202,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine to look", "Yes. Known account, and the link goes to the real site.",
             ["The school page opens.", "You can read about the vote."]),
+          hmm("Ask your classmate to send it again", "It's a known account and the link goes to the real site. There's no need to ask again.",
+            ["Your classmate sends the same link.", "The school page opens."]),
           hmm("Block them", "It's a known account and the school's real site.",
             ["You might miss a chance to vote.", "Look for the invitation on the school page."]),
         ],
@@ -204,6 +214,8 @@ export const ROUTES: readonly Route[] = [
         title: "4. A friend's account, odd wording",
         message: { from: "Friend's account", text: "can u lend me ur login for the game, just for today" },
         options: [
+          hmm("Send it, then change your password later", "Once it's sent, they can use it. Ask the friend in person first.",
+            ["Someone else is in your account.", "Ask in person before sending anything."]),
           no("Send the login", "Login is the ask.",
             ["Someone else could use your account.", "Offer help without handing over your login."]),
           ok("Can't tell: ask the friend in person", "Yes. Login is the ask.",
@@ -220,6 +232,8 @@ export const ROUTES: readonly Route[] = [
             ["The sender could get a reply from your number.", "Leave the text and ask an adult."]),
           ok("Can't tell: ask an adult, and check the provider's app", "Yes. Deadline and an ask.",
             ["The reply stays unsent.", "You can look for the notice together."]),
+          hmm("Reply NO so they stop", "Any reply tells the sender your number works. Ask an adult and check the provider's app.",
+            ["The sender knows your number is active.", "Look for the notice in the provider's app."]),
         ],
       },
       {
@@ -321,6 +335,8 @@ export const ROUTES: readonly Route[] = [
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
+          hmm("\"Reply to the text and ask if it's the bank\"", "A reply goes to the same sender. Use a number you already have.",
+            ["The text sender replies helpfully.", "Find the card and call the number on it."]),
           no("\"Just do what it says\"", "The link came from the message.",
             ["The details could go straight to the sender.", "Leave it closed and help find the card."]),
           ok("\"Let's not tap it. Let's call the number on the back of your card together.\"", "Yes. A number you already have.",
@@ -335,6 +351,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("\"That looks normal. If you're unsure, open payroll the way you usually do, not from the email.\"", "Yes. It's genuine, and that's still a good habit.",
             ["The notice needs no reply.", "You can check the payslip through the usual route."]),
+          hmm("\"Forward it to a friend to check\"", "Forwarding doesn't settle it. The check is opening payroll the way you usually do.",
+            ["Your friend isn't sure either.", "Open payroll yourself, not from the email."]),
           hmm("\"It's definitely a scam\"", "Nothing here asks for anything risky. Rejecting everything has a cost.",
             ["A routine update could be missed.", "Check what the notice actually asks for."]),
         ],

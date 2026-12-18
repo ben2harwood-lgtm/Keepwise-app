@@ -15,6 +15,8 @@ const OPENING: Step[] = [
         ["Neighbours might search all afternoon.", "Hold the request and look for an update."]),
       ok("“Wait before you send it on.”", "You can find out when the appeal began.",
         ["Nobody has started searching yet.", "You can check the date together."]),
+      hmm("“Add a photo of the hall so people can help.”", "That's kind, but first find out when the appeal was written. Is it still needed?",
+        ["More people see an appeal that might be old.", "Look for the date first."]),
     ],
   },
   {
@@ -97,6 +99,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Real photo, wrong day", "Yes. The photo is real, but it isn't from today.",
             ["The photo matches but the dates differ.", "You leave today’s caption off."]),
+          hmm("Real photo, but the newspaper must be wrong", "The clue card shows an earlier date for the same photo. Go with what the trail shows.",
+            ["You doubt the oldest record.", "Compare the dates before deciding."]),
           hmm("It's a fake photo", "The photo is real. It's the day that's wrong.",
             ["A real photo might get thrown out.", "Compare the dates before deciding."]),
         ],
@@ -109,6 +113,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("This one's right", "Yes. The school posted it itself, today.",
             ["You show your family today’s school notice.", "You can change your plans together."]),
+          hmm("Wait a day and see if others say it too", "Waiting costs you here: the school posted it itself, today.",
+            ["You wait and school is closed.", "Look at the school's own page and the date."]),
           hmm("It's an old photo", "The school posted it itself, today. Some surprising things are true.",
             ["You might set off for school anyway.", "Look again at the date beside the school name."]),
         ],
@@ -181,6 +187,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Real video, new story", "Yes. Sharing it could worry a lot of people.",
             ["The concert footage keeps its original story.", "The local warning stops here."]),
+          hmm("Real video, but share it in case it helps", "The first upload was four years ago in a different city. Sharing it as new would worry people.",
+            ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
           hmm("A fake video", "The video is real. The caption is new.",
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
         ],
@@ -191,6 +199,8 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "A post", text: "Government confirms schools shut all week. (over a real storm photo)" },
         options: [
+          hmm("Ask the person who sent it where it came from", "That's a fair question, but they may have only seen it too. Check the council or school site.",
+            ["Your friend says they got it from a group.", "The official site hasn't been looked at."]),
           no("Share it: the photo is real", "A real photo doesn't make the caption true.",
             ["A storm photo could become a closure notice.", "Look for a decision from the school."]),
           ok("Check the council or school site", "Yes. Real photo, invented claim. The official source settles it.",
@@ -205,6 +215,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine to believe", "Yes. And there's still no need to forward it.",
             ["The street matches the report on the news site.", "You can show where the news came from."]),
+          hmm("Share it so others know", "Believing it is fine, but there's no need to pass it on. People can follow the outlet themselves.",
+            ["The post spreads wider than the outlet's own.", "You can show where the news came from."]),
           hmm("Hold it", "The outlet posted it on its own account and its website. This one checks out.",
             ["You might miss a current local report.", "Compare the post with the news site."]),
         ],
@@ -319,6 +331,8 @@ export const ROUTES: readonly Route[] = [
             ["Someone could rely on the post later.", "Take it down and tell the same audience what changed."]),
           ok("Delete it, say so, and share the correction", "Yes. Correcting yourself is what careful people do.",
             ["The old post comes down.", "Readers can follow the correction to its source."]),
+          hmm("Delete it quietly", "Taking it down helps, but others saw it. Say what was wrong as well.",
+            ["The post vanishes and the people who saw it still believe it.", "Tell the same audience what changed."]),
         ],
       },
       {

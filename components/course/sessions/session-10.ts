@@ -131,6 +131,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 9",
         message: { from: "Grandad (saved)", text: "Well done in your play today!" },
         options: [
+          hmm("Call Grandad to check", "You can, but it asks for nothing. Save calling back for a request to go somewhere or change who collects you."),
           ok("It's fine: say thank you", "Yes. Genuine. A change to who collects you or where would be different: check that with your own grown-up first, even from a usual number."),
           hmm("It's a trick", "It asks for nothing. Rejecting everything has a cost."),
         ],
@@ -182,6 +183,7 @@ export const ROUTES: readonly Route[] = [
           { from: "Wildlife trust page", text: "Hedgehogs hibernate through the winter, usually from about November to March." },
         ],
         options: [
+          hmm("Use it, but say it came from a chatbot", "Saying where it came from doesn't make it true. The article can't be found."),
           hmm("Use it: it has a reference", "A reference only counts if you find it and it says that."),
           ok("Don't use it: the article can't be found, and the trust's page says winter", "Yes. Look for the cited article and check it says that; here it isn't there, and hedgehogs hibernate in winter."),
         ],
@@ -221,6 +223,7 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Elsewhere", text: "Local news shows the same storm today in its own reporter's footage." }],
         options: [
           ok("Genuine", "Yes. A named first source, and an independent one with its own footage."),
+          hmm("Hold it until a friend confirms", "A friend isn't a first source. Here a named first source and an independent one already match."),
           hmm("Hold it: it looks too dramatic", "How it looks doesn't settle it. Who posted it, and who else has it?"),
         ],
       },
@@ -245,6 +248,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 9",
         message: { from: "Football club leader (saved)", text: "Training moved to 6pm." },
         options: [
+          hmm("Reply and ask them to confirm", "It asks for nothing risky. Training moving is ordinary."),
           ok("Genuine: fine", "Yes. A change to who collects you or where would be different: check it with your own grown-up first, even from a usual number."),
           hmm("It's a scam", "It asks for nothing risky."),
         ],
