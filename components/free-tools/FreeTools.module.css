@@ -595,3 +595,46 @@ textarea.input {
     break-inside: avoid;
   }
 }
+
+/* ---------- Return hook, recall prompt, facilitator note and easy-read (education-rigour F1) ---------- */
+
+.easyRead {
+  font-size: 1.375rem;
+  line-height: 1.9;
+}
+
+.easyRead h2,
+.easyRead h3 {
+  line-height: 1.3;
+}
+
+.easyRead ul,
+.easyRead ol {
+  max-width: 30ch;
+  margin: var(--kw-space-3) 0;
+  padding-left: 1.25em;
+}
+
+.easyRead li {
+  margin: 0 0 var(--kw-space-3);
+}
+
+.easyRead p {
+  max-width: 30ch;
+  margin: 0 0 var(--kw-space-3);
+}
+
+.noteList {
+  margin: var(--kw-space-2) 0 var(--kw-space-3);
+}
+
+.reveal summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media print {
+  .easyReadPrint {
+    break-before: page;
+  }
+}
