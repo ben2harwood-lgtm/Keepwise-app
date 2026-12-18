@@ -182,9 +182,14 @@ export const SELF_SUBJECT = /(?<!\b(?:can|could|shall|may) )\b(?:i|we)(?:'ve|'m|
 
 /** True only when a prohibition in the same clause governs the cue, as in "we will never ask for gift cards". */
 export function negated(text: string, start: number): boolean {
-  let prefix = text.slice(Math.max(0, start - 60), start).replace(NOT_A_PROHIBITION, " ");
+  let prefix = text.slice(Math.max(0, start - 110), start).replace(NOT_A_PROHIBITION, " ");
   let cut = -1;
-  for (const brk of prefix.matchAll(CLAUSE_BREAK)) cut = (brk.index ?? 0) + brk[0].length;
+  for (const brk of prefix.matchAll(CLAUSE_BREAK)) {
+    const end = (brk.index ?? 0) + brk[0].length;
+    // "we will never ask for your PIN, or to move money": a list that carries on after a comma stays inside the "never".
+    if (/^[,;]/.test(brk[0]) && (/^\s*(?:or|and|nor)\b/i.test(prefix.slice(end)) || /^[^,;.!?]{0,40}[,;]\s*(?:or|and|nor)\b/i.test(prefix.slice(end)))) continue;
+    cut = end;
+  }
   if (cut >= 0) prefix = prefix.slice(cut);
   return NEGATION.test(prefix);
 }
@@ -223,6 +228,11 @@ export function findSignals(input: string): Signal[] {
       }
       // "Don't tell mum, I got her a birthday present" is a surprise, not secrecy about a person.
       if (id === "adult-approach" && /^don'?t tell/i.test(match[0]) && /\b(?:surprise|birthday|present|gift|party|christmas|card for)\b/i.test(sentenceAround(text, start)) && !/\b(?:meet|pic|photo|selfie|snap|cam)\b/i.test(text)) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      // "enter the code printed on the proof card" is a code already in your hands, not one you were sent.
+      if (id === "asks-for-code" && /\b(?:printed|written|shown) on (?:the |your |a )?(?:proof|card|voucher|ticket|leaflet|letter|label|back|bottom|box)/i.test(sentenceAround(text, start))) {
         scan.lastIndex = start + 1;
         continue;
       }

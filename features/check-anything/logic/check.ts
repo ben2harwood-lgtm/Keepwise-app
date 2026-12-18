@@ -110,7 +110,7 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
   // A WiFi password or door code between family ("tell me your password for the wifi") is not a security code.
   const found = presented?.requests ?? [];
-  const requests = found.filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start).replace(/[‘’ʼ]/g, "'"))
+  const requests = found.filter((request) => !negated(text, request.start) && !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start).replace(/[‘’ʼ]/g, "'"))
     && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25))
     // "Share your screen in the meeting so we can see the slides" is a work call, not remote access.
     && !(/screen/i.test(text.slice(request.start, request.end)) && meetingShare(sentenceAround(text, request.start))));
@@ -126,7 +126,7 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   const safeCallback = typeof text === "string" && SAFE_CALLBACK.test(text);
   const officialOnly = links.length > 0 && links.every((link) => link.level === "official" || (link.host && PUBLIC_SUFFIX.test(link.host)));
   const softKinds = new Set(signals
-    .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert")
+    .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(signal.id === "asks-for-money" && BILL_NOTICE.test(text)) && !(safeCallback && signal.id === "payment-alert")
       && !(safeCallback && signal.id === "asks-to-click" && /^call\b/i.test(text.slice(signal.start, signal.end))))
     .filter((signal) => !(officialOnly && (signal.id === "pressure" || signal.id === "asks-to-log-in-or-pay-by-link")))
     .map((signal) => signal.id));
@@ -238,7 +238,7 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  * "Can you transfer £20 for the pizza?" from a friend is a normal ask: with nothing else in the message (no
  * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
  */
-const BILL_NOTICE = /\b(?:is|are|was|will be|has been|have been) (?:due|taken|collected|paid|debited|charged)\b|\bdirect debit\b|\bminimum payment\b/i;
+const BILL_NOTICE = /\b(?:is|are|was|will be|has been|have been) (?:due|taken|collected|paid|debited|charged)\b|\bdirect debit\b|\bminimum payment\b|\busual (?:login|log-in|link|account|app|sign-?in)\b|\bis now open\b/i;
 const CHANGED_PAYEE = /\b(?:new|changed|updated) (?:bank|account|payee|details|sort code)\b|\bpay(?:ing)? (?:into|to) (?:this|the following|our new)\b/i;
 const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
 
@@ -248,8 +248,9 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
   const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");
   if (!money) return signals;
   const others = signals.filter((signal) => signal !== money && signal.id !== "asks-to-act");
+  const strongOthers = others.filter((signal) => signal.level === "warning");
   // "Your payment of £25 is due on 5 Jan", "£31.60 will be taken by Direct Debit": a notice of a payment already arranged, not an ask.
-  if (!others.length && BILL_NOTICE.test(text) && !CHANGED_PAYEE.test(text) && !links.some((link) => link.level === "warning" || link.level === "check")) {
+  if (!strongOthers.length && BILL_NOTICE.test(text) && !CHANGED_PAYEE.test(text) && !links.some((link) => link.level === "warning" || link.level === "check")) {
     return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
   }
   if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
@@ -266,6 +267,8 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
  */
 const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
 function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
+  // "Log in to your account to top up" with no link given points at no place we can judge, so it is a note, not a warning.
+  if (!links.length) return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" && signal.level === "warning" ? { ...signal, level: "check" } : signal));
   if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official" || (link.level === "unknown" && !link.findings.length)) && link.level !== "warning")) return signals;
   return signals.map((signal) => ((signal.id === "asks-to-log-in-or-pay-by-link" || signal.id === "pressure") ? { ...signal, level: "check" } : signal));
 }
