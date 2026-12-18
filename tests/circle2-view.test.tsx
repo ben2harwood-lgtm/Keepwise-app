@@ -2,7 +2,7 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Circle2View } from "../app/circle/Circle2";
+import { blocksControls, Circle2View } from "../app/circle/Circle2";
 import { checkNames, circle2Copy, drillKinds, planActions, type Circle2Member, type Circle2State } from "../lib/circle/phase2";
 
 const today = "2026-12-18";
@@ -115,5 +115,16 @@ describe("Circle page", () => {
       press(element, state.role === "payer" ? "End Circle for everyone" : "Leave Circle");
       expect(send).toHaveBeenLastCalledWith({ action: "leave" });
     }
+  });
+
+  it("names each check-in button for screen readers, starting with its visible words", () => {
+    const { html } = view(adult);
+    for (const label of Object.values(checkNames)) expect(html).toContain(`aria-label="I checked this: ${label.replace(/'/g, "&#x27;")}"`);
+    expect(html).toContain(`aria-label="Undo: ${checkNames["phone-updates"].replace(/'/g, "&#x27;")}, 2026-12-18"`);
+  });
+
+  it("never disables the controls for a background refresh (the focus refresh would swallow the adult's click)", () => {
+    expect(blocksControls("state")).toBe(false);
+    for (const action of ["create", "leave", "checkin", "reminders", "invite"]) expect(blocksControls(action)).toBe(true);
   });
 });

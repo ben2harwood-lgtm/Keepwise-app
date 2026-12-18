@@ -140,10 +140,12 @@ export function Circle2View({ state, payer, joining, busy, notice, link, today, 
       <h2>I checked this</h2>
       <p>{circle2Copy.ownOnly}</p>
       {active && <ul>{Object.entries(checkNames).map(([id, label]) => <li key={id}>{label}{" "}
-        <button className={secondary} disabled={busy} onClick={() => send({ action: "checkin", name: id as CheckName })}>I checked this</button>
+        <button className={secondary} disabled={busy} aria-label={`I checked this: ${label}`}
+          onClick={() => send({ action: "checkin", name: id as CheckName })}>I checked this</button>
       </li>)}</ul>}
       {member.checkins.length ? <ul>{member.checkins.map(c => <li key={c.name + c.on}>{c.on}: {checkNames[c.name]}{" "}
-        <button className={secondary} disabled={busy} onClick={() => send({ action: "uncheck", name: c.name, on: c.on })}>Undo</button>
+        <button className={secondary} disabled={busy} aria-label={`Undo: ${checkNames[c.name]}, ${c.on}`}
+          onClick={() => send({ action: "uncheck", name: c.name, on: c.on })}>Undo</button>
       </li>)}</ul> : <p>No check-ins yet.</p>}
       <h2>Email reminders</h2>
       <p>{circle2Copy.remindersOff}</p>
@@ -161,6 +163,9 @@ export function Circle2View({ state, payer, joining, busy, notice, link, today, 
 
 type Props = { payer: boolean; callAction: (request: unknown) => Promise<Circle2State> };
 
+/** Only a change the adult asked for disables the controls; a background "state" refresh never does. */
+export const blocksControls = (action: string) => action !== "state";
+
 export function Circle2({ payer, callAction }: Props) {
   const [state, setState] = useState<Circle2State>();
   const [notice, setNotice] = useState("");
@@ -175,8 +180,9 @@ export function Circle2({ payer, callAction }: Props) {
     if (mutating.current) return;
     mutating.current = request.action !== "state";
     const current = ++sequence.current;
-    setBusy(true);
-    setNotice("");
+    // A background refresh (on load, window focus or the timer) must not disable the controls: the focus refresh
+    // runs as the adult clicks back into the page, and a disabled button would swallow that click.
+    if (blocksControls(request.action)) { setBusy(true); setNotice(""); }
     try {
       const full = request.action === "accept" && token.current ? { ...request, token: token.current } : request;
       const next = await callAction(full);

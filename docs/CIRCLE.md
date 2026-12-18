@@ -104,7 +104,14 @@ only; it is not copied into Circle tables.
 - [ ] Reminders: only opted-in adults, once each, none in grace, nothing about the plan in the email, sent only from the
       daily send run with the switch on, inside the cap, with a working one-click unsubscribe (tests/circle2.test.ts).
 - [ ] Migration applies twice without change.
-- [ ] Manual: 375 and 1280 pixels, keyboard only, screen reader labels on every checkbox.
+- [x] Manual: 375 and 1280 pixels, keyboard only (18 Dec 2026, local stack, fictional logins; screenshots outside the
+      repo in kw-astra/reviews/walk). Start, plan, invite to Household B, join, reminders on, check-in, schedule,
+      leave and end all worked; no horizontal scroll, every field labelled, visible focus in order, no console errors;
+      the production build returns 404 for /circle even with the switch and testers set. Fixed: a background refresh
+      (window focus, timer) no longer disables the controls, which swallowed the first click after returning to the
+      page; each "I checked this" and "Undo" button now names its check for screen readers. Still manual: a real
+      screen reader pass. Note: the page offers "Start a Circle" to a one-off (non-subscription) purchaser, but the
+      database refuses it without a subscription window; left for Ben (entitlement rule).
 
 ## Tester script (local only, fictional data)
 
