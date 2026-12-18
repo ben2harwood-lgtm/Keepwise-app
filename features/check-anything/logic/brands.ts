@@ -71,7 +71,7 @@ export const NOT_IMITATIONS: readonly string[] = ["lloydspharmacy.com", "applebe
 /** Link shorteners hide where a link goes. Listed, not exhaustive. */
 export const SHORTENERS: readonly string[] = [
   "bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "ow.ly", "rebrand.ly",
-  "t.ly", "s.id", "shorturl.me", "bl.ink", "goo.su", "v.gd", "qrco.de", "linktr.ee", "short.gy", "tiny.one",
+  "t.ly", "s.id", "shorturl.me", "bl.ink", "goo.su", "v.gd", "qrco.de", "linktr.ee", "short.gy", "tiny.one", "lnk.at", "bit.do",
   // Organisations' own shorteners still hide where the link goes.
   "goo.gl", "forms.gle", "amzn.to", "amzn.eu", "fb.me", "apple.co", "youtu.be", "lnkd.in", "wa.link",
 ];

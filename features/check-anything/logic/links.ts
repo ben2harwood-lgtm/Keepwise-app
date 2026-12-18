@@ -234,7 +234,14 @@ export function findLinks(text: string): { start: number; end: number; text: str
 const RISKY_HOST_WORDS = /(?:^|[.-])(?:verify|verification|secure|security|login|signin|update|account|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|track(?:ing)?|payment|billing|unlock|suspend(?:ed)?|confirm|wallet|reward|prize|bonus|giveaway|free|gift|support|helpdesk|recover(?:y)?|fine|penalty|toll)(?=$|[.-]|\d)/i;
 const CHEAP_ENDING = /\.(?:top|xyz|icu|live|shop|click|online|site|info|cyou|buzz|rest|sbs|cfd|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|support|help|life|work|link|club|fun|space|store)$/i;
 const CHAT_REDIRECT = /^(?:wa\.me|t\.me|api\.whatsapp\.com\/send|signal\.me|m\.me)(?:[/?#]|$)/i;
+// Endings that are almost only bought for throwaway sites. A made-up hyphenated or multi-part name on one of these is
+// how scam pages are named ("parking-fines-uk.cfd", "who-viewed.live"), so it is a warning, not just a check.
+const THROWAWAY_ENDING = /\.(?:top|xyz|icu|click|cfd|cyou|buzz|rest|sbs|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|live)$/i;
 const PUBLIC_HOST = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk|ac\.uk)$/i;
+
+function decodeURIComponentSafe(value: string): string {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
 
 export function checkLink(address: string, messageText = ""): LinkResult | null {
   // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
@@ -260,6 +267,16 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (inHost) {
     findings.push(inHost.kind === "name" ? "brand-name-elsewhere" : "brand-lookalike");
     brand = inHost.brand.name;
+  }
+  // A page anyone can publish that puts an organisation's name in its path ("sites.google.com/view/natwest-secure-login")
+  // is using that name, not owned by it.
+  if (!inHost && isUserHosted(host)) {
+    const pathWords = ` ${decodeURIComponentSafe(parsed.path).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `;
+    const named = mentionedBrands(pathWords).find((candidate) => !isOfficialFor(host, candidate));
+    if (named) {
+      findings.push("brand-name-elsewhere");
+      brand = named.name;
+    }
   }
   if (parsed.notes.includes("user-info")) findings.push("user-info");
   if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
@@ -296,7 +313,8 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
     || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
     // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
     || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null))
-    || (findings.includes("risky-host-words") && findings.includes("cheap-domain-ending"));
+    || (findings.includes("risky-host-words") && findings.includes("cheap-domain-ending"))
+    || (cheapEnding && THROWAWAY_ENDING.test(host) && (/-/.test(host) || host.split(".").length >= 3));
   let level: LinkLevel;
   if (warning) level = "warning";
   else if (findings.length) level = "check";

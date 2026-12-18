@@ -139,7 +139,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // A shared file or a "book club" is everyday, so only a link cue that isn't just free hosting counts, and only an ask
   // to act on the link (not "download", "read" or "book").
   const linkAsk = links.some((link) => link.level === "check" && link.findings.some((finding) => finding !== "user-hosted"))
-    && (requests.length > 0 || signals.some((signal) => signal.id === "asks-to-act" && LINK_BAIT_ASK.test(text.slice(signal.start, signal.end))));
+    && (requests.length > 0 || signals.some((signal) => signal.id === "asks-to-act" && LINK_BAIT_ASK.test(text.slice(signal.start, signal.end))
+      && !NO_ASK.test(text.slice(Math.max(0, signal.start - 25), signal.end))));
   const warning = warningFound || combined || linkAsk;
   if (warning) verdict = "check-first";
   else if (incomplete) verdict = "could-not-check";
@@ -237,6 +238,8 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access|one-?time) (?:number|code))s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:(?:just|have|has|'ve|already|only) ?)*(?:sent|texted|got|received|get)\b/gi;
 
 const LINK_BAIT_ASK = /\b(?:pay|click|tap|press|claim|verify|confirm|update|log ?in|sign ?in|unlock|restore|review|collect|re-?book|re-?schedule|renew|call|reply|respond|activate|re-?activate|approve|scan|follow|visit|open|enter)\b/i;
+// "nothing to pay", "no need to click": the message is saying there is nothing to do.
+const NO_ASK = /\b(?:nothing|no need|not|never|n't|without|don't|won't|nobody|no one)\b[^.!?]{0,25}$/i;
 const CODE_REQUEST = /^(?:(?:can|could|may) |(?:give|tell|read|pass|send) (?:me|us) |what|code|pin|passcode|otp|digits|verification|security|confirmation|access|one-?time)/i;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */

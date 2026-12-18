@@ -403,3 +403,16 @@ describe("A link with a cheap-to-hide cue plus an ask to act on it", () => {
     expect(run("Message me at wa.me/447700900123", false).links[0].findings).toContain("chat-redirect");
   });
 });
+
+describe("Throwaway-ending names and pages that borrow a name", () => {
+  const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-18", mode: "preview", reader });
+  it.each([true, false])("flags made-up hyphenated names on throwaway endings (reader %s)", (reader) => {
+    for (const text of ["Settle at parking-fines-uk.cfd/pay/KT8", "Find out who at https://who-viewed.live/me", "https://sites.google.com/view/natwest-secure-login-uk"])
+      expect(run(text, reader).verdict, text).toBe("check-first");
+  });
+  it.each([true, false])("leaves ordinary sites alone (reader %s)", (reader) => {
+    for (const text of ["Ben's link for the football pitch booking: https://tinyurl.com/pitch-sat-9am. It's free for members, nothing to pay.",
+      "Here's the rota https://docs.google.com/spreadsheets/d/1abcDEF/edit", "Recipe https://www.bbcgoodfood.com/recipes/lasagne"])
+      expect(run(text, reader).verdict, text).not.toBe("check-first");
+  });
+});
