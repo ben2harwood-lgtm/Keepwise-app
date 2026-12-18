@@ -639,7 +639,8 @@ const ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can start a talk calmly, keep it going when they close up, and put it right if you got it wrong.",
-      "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “Come to me, and you won’t be in trouble.”",
+      "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “You won’t be in trouble for telling me.”",
+      "That line is a promise about trouble, not about action. If a child is in danger, you still act.",
       "You’ll try the hard moments next. You can get any of them wrong here. Nothing is stored.",
     ] },
     { kind: "choice", title: "“It’s nothing”", lead: "Your opener worked a little. But now they shrug and say, “It’s nothing.” You can see it isn’t. What do you say?", options: [
@@ -662,7 +663,7 @@ const ADULTS: Activity[] = [{
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Say your opener for tonight aloud, as you’d say it to your child. Then finish: “If my child says ‘it’s nothing’, then I ...”", example: ["Example opener: “What’s the funniest thing you saw online this week?”", "Example plan: “If my child says ‘it’s nothing’, then I say they’re not in trouble, and I leave the door open.”"] },
     { kind: "end", title: "Now do it for real", body: [
-      "Recall, without looking back: what were the three things that help? (Little and often. Open questions. “Come to me, and you won’t be in trouble.”)",
+      "Recall, without looking back: what were the three things that help? (Little and often. Open questions. “You won’t be in trouble for telling me.”)",
       "Your mission: have one five-minute chat this week with no rules in it. The steps are below this practice round.",
       "Come back next week and try it again. If something real comes up, stop the practice and talk to them. If you do this with a partner or friend, keep it light: if an answer misses, just ask, “What would that sound like to a twelve-year-old?”",
     ], links: [{ label: "See the mission", href: "#mission" }] },
@@ -671,10 +672,10 @@ const ADULTS: Activity[] = [{
     "Pick a relaxed moment with your child: a car journey, cooking, a walk.",
     "Ask one open question about what they like online.",
     "Just listen. Save any rules for another day.",
-    "Tell your child, in your own words, “If anything online feels odd, come to me and you won’t be in trouble.”",
+    "Tell your child, in your own words, “If anything online feels odd, you won’t be in trouble for telling me.”",
     "Agree one if-then for yourself: “If my child says ‘it’s nothing’, then I say they’re not in trouble and ask again another day.”",
   ], link: { href: "/guides/growing-up-online", label: "Open the growing up online guide" } },
-  talk: ["What do you wish adults understood about your online life?", "What worries you about mine?"],
+  talk: ["What did I say last time my child told me something hard, and what would I keep?", "What makes it hard for me to stay calm?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
 }, {
   id: "settings-arent-everything", title: "Settings aren’t the whole answer", pillar: "setup", minutes: 10,
   summary: "Controls help, but teens find ways round them. After this, you can pair settings with agreements, and know what to do when a limit is beaten.",
@@ -700,7 +701,7 @@ const ADULTS: Activity[] = [{
       miss("“While you live under my roof, you do as you’re told.”", "That can end the talk, and the setting stays beaten. Try again: ask what feels unfair, and agree something together."),
       hmm("“Okay, I’ll turn everything off and we’ll see how it goes.”", "It shows you listened. But you may still want some of it. Go through the settings together and keep what you both agree on."),
     ] },
-    { kind: "say", title: "Say it aloud", prompt: "Choose one setting you use. Say aloud why, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “Purchases need my OK because in-game buying is designed to be quick.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we agree a new one.”"] },
+    { kind: "say", title: "Say it aloud", prompt: "Choose one setting you use. Say aloud why, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “Purchases need my OK so nothing gets bought by accident.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we agree a new one.”"] },
     { kind: "end", title: "Now do it for real", body: [
       "Recall, without looking back: why do agreements last longer than settings set without telling them?",
       "Your mission: explain each setting you’ve turned on to your child. The steps are below this practice round.",
@@ -713,7 +714,7 @@ const ADULTS: Activity[] = [{
     "Agree one you’ll relax when they reach the next age band.",
     "Agree one if-then: “If you find a way round a limit, then you tell me, and we change it together.”",
   ], link: { href: "/guides/screen-time-agreement", label: "Agree screen time together" } },
-  talk: ["Which setting do you think is unfair?", "What would earn more freedom?"],
+  talk: ["Which of my settings do I find hardest to explain?", "What would I be ready to relax as they grow?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
 }, {
   id: "posting-about-children", title: "Posting about your children", pillar: "grow", minutes: 10,
   summary: "Photos you share now become part of their footprint later. After this, you can decide what to post, and ask them when they’re old enough.",
@@ -726,7 +727,7 @@ const ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can choose what to post about your children, and who can see it.",
-      "Many children have a footprint online before they own a phone, made by the adults around them.",
+      "Some children have photos online before they own a phone, shared by the adults around them.",
       "Some photos they’ll be glad of. Others they may not want classmates to see in five years. Asking them, and sharing with only the people you choose, keeps the choice with them.",
     ] },
     { kind: "choice", title: "Grandma’s post", lead: "Your mum posts a photo of your 7-year-old in school uniform, with their full name, on a public page. You can’t control her account. What do you do?", options: [
@@ -752,25 +753,25 @@ const ADULTS: Activity[] = [{
     "Tell your child your rule in your own words, and ask if there’s a photo they’d like gone.",
     "Agree one if-then: “If I want to post a photo of you, then I ask you first.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
-  talk: ["Are there photos of you online you don’t like?", "Who should we ask before posting?"],
+  talk: ["Which of my posts would I think about again?", "Who sees what I share about my children?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
 }, {
   id: "help-without-taking-over", title: "Help an older relative without taking over", pillar: "setup", minutes: 10,
   summary: "Help them stay independent: show, don’t do, and never hold their passwords. After this, you can help in a way that keeps them in charge.",
   practice: [
     { kind: "choice", title: "Passwords", lead: "Your mum offers to give you all her passwords “just in case”. What do you say?", options: [
       hmm("“No thanks, that’s your business”", "It respects her. But she’s trying to plan for a problem, and a flat no leaves that worry. Offer another way back in."),
-      ok("“Thanks. Let’s set up a way back in that you control”", "Yes. For example an Apple Recovery Contact, or a recovery email or phone number she chooses. She can get back in without anyone holding her passwords."),
+      ok("“Thanks. Let’s set up a way back in that you control”", "Yes. For example an Apple Recovery Contact, who can give her a code to reset her password but can’t open her account. Or a recovery email or phone number she chooses."),
       miss("“Yes please, write them all down for me”", "A list in your hands makes you the one who can get into everything. If it’s lost, others could too. Try again: help her set up a way back in that she controls."),
       miss("“Use one simple password for everything, so it’s easy”", "One password for everything means one slip opens everything. Try again: help her choose a long one for her email, and show her how to recover the rest."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
-      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up and call back on a number you already have.",
-      "Show, don’t do. Never hold their passwords.",
+      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "Show, don’t do. Avoid holding their passwords.",
     ] },
     { kind: "choice", title: "The phone call", lead: "Your grandad rings you, worried. Someone said they’re from his bank and told him to move his money to a “safe account”. You’re not there. What do you say?", options: [
       miss("“You should never answer your phone to numbers you don’t know”", "That blames him, and it makes him less likely to ring you next time. Try again: tell him what to do right now."),
-      miss("“Ask for their name and a number you can ring them back on”", "A number a caller gives you can lead straight back to them. Try again: use a number you already have, such as the one on the back of his card."),
+      miss("“Ask for their name and a number you can ring them back on”", "A number a caller gives you can lead straight back to them. Try again: use a number you found yourself, such as the one on the back of his card."),
       ok("“Hang up, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. He feels backed up, and the callback rule does the work."),
       hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up and calls the bank on a number he already has."),
     ] },
@@ -792,7 +793,7 @@ const ADULTS: Activity[] = [{
     "Leave them the callback card, and tell them the callback rule in your own words.",
     "Agree one if-then: “If you’re ever unsure about a call or message, then you ring me before you pay or share anything.”",
   ], link: { href: "/library/programmes", label: "Open Programmes" } },
-  talk: ["What would you like to be able to do online?", "What worries you most?"],
+  talk: ["Where do I step in too fast?", "What would help me trust them to try?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
 }];
 
 export const TRACKS: readonly Track[] = [
