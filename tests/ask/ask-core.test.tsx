@@ -148,6 +148,27 @@ describe("rendered results", () => {
     expect(html).toContain('href="/emergency"');
     expect(html).toContain("NSPCC Helpline 0808 800 5000");
     expect(html).toContain("Childline 0800 1111");
+    // 999 and the numbers come before anything else, including the "can't help" line.
+    const text = html.replace(/<[^>]+>/g, "\n").split("\n").map(l => l.trim()).filter(Boolean);
+    expect(text[0]).toBe(reusedCopy.emergencyBand.text);
+    expect(html.indexOf("Childline 0800 1111")).toBeLessThan(html.indexOf(askCopy.emergencyLead.replace(/’/g, "&#x27;").slice(0, 20)));
+  });
+
+  it("keeps the page's side padding at 375 pixels (container not on the kw-home-section element)", () => {
+    for (const file of ["app/ask/Ask.tsx", "app/ask/page.tsx"]) {
+      const source = readFileSync(file, "utf8");
+      expect(source, file).not.toMatch(/className="[^"]*container[^"]*kw-home-section|className="[^"]*kw-home-section[^"]*container/);
+      expect(source, file).toContain('<main className="kw-home-section"><div className="container narrow">');
+    }
+  });
+
+  it("an answer never quotes the same sentence twice", async () => {
+    const same = "The free family code word and callback card takes five minutes.";
+    const passages = ["a", "b"].map(id => ({ id: `guide:${id}`, title: id, heading: id, url: `/guides/${id}`, checkedOn: null, official: [],
+      text: `${same} Ask a question only they could answer, or use your family code word.` }));
+    const out = await stubProvider.answer({ question: "How do I set up a family code word?", passages: passages as never });
+    expect(out.kind).toBe("answer");
+    if (out.kind === "answer") expect(new Set(out.sentences.map(s => s.text)).size).toBe(out.sentences.length);
   });
 
   it("an answer shows its sources, dates and the boundary line", async () => {

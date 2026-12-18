@@ -17,7 +17,8 @@ and no customer entitlement follows from this build. Owner for exceptions and da
 4. **Screening** (`lib/ask/rules.ts`), before anything is counted or retrieved:
    - something happening now (threats, grooming, blackmail, self-harm, missing child, abuse, "right now") goes to
      official help: the existing "If a child is in immediate danger, call 999 now." band, the hash-pinned signpost
-     from `lib/signpost.ts` verbatim, and a link to `/emergency`. Never blocked by a cap or the database;
+     from `lib/signpost.ts` verbatim, then the "Ask KeepWise can't help with that" line and a link to `/emergency`,
+     in that order, so 999 and the contact numbers come first. Never blocked by a cap or the database;
    - over 280 characters, or obvious personal data (email, phone, postcode, card or account number, a date, a
      name after "my son/daughter…", "called…", a school, a street address): refused, nothing processed further;
    - prompt-injection or role-play requests; identifying or finding a specific person; checking a device, link or
@@ -116,4 +117,7 @@ in the passage it cites. Change expectations only in a reviewed change that says
 - H3: build-time serialised index (and its freshness check) before any hosted build.
 - H4: a real model provider is a separate Tier 2 piece, with its own measured cost, data-processing terms and review.
 - H5: the per-account count in the account export, or a recorded decision that a count alone need not be exported.
-- H6: adult walk at 375 and 1280 pixels on the local stack with fictional logins.
+- H6: done 18 Dec 2026 on the local stack with fictional logins at 375 and 1280 pixels (screenshots outside the repo,
+  kw-astra/reviews/walk). No horizontal scroll, every field labelled, visible focus in order, no console errors,
+  production build 404s. Fixed: the emergency result now shows 999 and the numbers before the "can't help" line, and
+  the stub no longer quotes the same sentence twice when it appears in two passages. Still manual: a screen reader pass.

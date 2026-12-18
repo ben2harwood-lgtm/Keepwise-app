@@ -30,10 +30,11 @@ export function Result({ result, signpost }: { result: AskResult; signpost: stri
         </li>)}</ol>
       </section>;
     case "emergency":
+      // 999 and the contact numbers come first; the "Ask KeepWise can't help" line follows them.
       return <section aria-live="assertive">
-        <p>{askCopy.emergencyLead}</p>
         <p className="emergency-band"><strong>{reusedCopy.emergencyBand.text}</strong></p>
         {signpost.map(line => <p key={line}>{line}</p>)}
+        <p>{askCopy.emergencyLead}</p>
         <p><a href="/emergency">{askCopy.emergencyLink}</a></p>
       </section>;
     case "decline":
@@ -59,7 +60,8 @@ export function Ask({ callAction, signpost }: Props) {
     finally { setBusy(false); }
   }
 
-  return <main className="container narrow kw-home-section">
+  // kw-home-section sets padding: X 0, so the container (and its side padding) sits inside it, not on the same element.
+  return <main className="kw-home-section"><div className="container narrow">
     <h1 className="page-title">{askCopy.heading}</h1>
     <p>{askCopy.intro}</p>
     <p>{askCopy.privacy}</p>
@@ -70,5 +72,5 @@ export function Ask({ callAction, signpost }: Props) {
       <button className="button button-primary" type="submit" disabled={busy || !question.trim()}>{askCopy.heading}</button>
     </form>
     {result && <Result result={result} signpost={signpost} />}
-  </main>;
+  </div></main>;
 }

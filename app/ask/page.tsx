@@ -14,11 +14,11 @@ export const metadata = {
 };
 
 function Unavailable() {
-  return <main className="container narrow kw-home-section">
+  return <main className="kw-home-section"><div className="container narrow">
     <div className="kw-glass kw-home-card">
       <h1 className="page-title">{askCopy.unavailable}</h1>
     </div>
-  </main>;
+  </div></main>;
 }
 
 /** Dark (KW-ASK1): 404 unless the flag, a development or test build and a named tester all hold. Never in search. */

@@ -52,8 +52,11 @@ export const stubProvider: AskProvider = {
       if (score > 0) candidates.push({ text, cite: p.id, score, rank, at });
     }));
     if (!candidates.length) return { kind: "decline" };
+    // The same sentence can appear in two passages (a guide and its card): quote it once, from the best-ranked one.
+    const seen = new Set<string>();
     const best = candidates
       .sort((a, b) => b.score - a.score || a.rank - b.rank || a.at - b.at)
+      .filter(c => !seen.has(c.text) && !!seen.add(c.text))
       .slice(0, MAX_SENTENCES)
       // Read in library order: by passage rank, then position in the passage.
       .sort((a, b) => a.rank - b.rank || a.at - b.at);
