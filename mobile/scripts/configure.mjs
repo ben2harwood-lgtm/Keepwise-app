@@ -19,7 +19,7 @@ export function configure(site = PRODUCTION, { checkerLive = false } = {}) {
   const url = new URL(site);
   const origin = url.origin;
   if (!ALLOWED.has(origin)) throw new Error(`Unknown KeepWise site: ${origin}. Allowed: ${[...ALLOWED].join(", ")}`);
-  const hosts = origin === PRODUCTION ? ["keepwise.uk", "www.keepwise.uk"] : [url.host];
+  const hosts = [url.host];
   writeFileSync(join(root, "www/site.js"), `// Written by scripts/configure.mjs. Do not edit by hand.\nwindow.KW_SITE = ${JSON.stringify(origin)};\nwindow.KW_CHECKER_LIVE = ${checkerLive};\nwindow.KW_ACCOUNTS = ${accounts};\n`);
   const configPath = join(root, "capacitor.config.json");
   const config = JSON.parse(readFileSync(configPath, "utf8"));

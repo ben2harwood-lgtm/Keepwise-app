@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-store-t2d` (PR 302) | Team 2 / Gate and release | Codex | 2 | Keep account and email referrers on-site while preserving form POST origins |
 | `astra/kw-store-t2a` | Team 2 Money, account and legal | Codex | 2 | PR 305 keeps scheduled erasure independent of the member receipt signing key |
 | `astra/kw-ui-member-polish` | Team 2 / Style | Codex | 1 | Liquid Glass layout for account, plan, pricing, checkout and gift. Visuals only |
 | `astra/kw-kw168-crosswalk-test` | Team 8 Content / Team 11 Programmes and academy | Codex | 1 | KW168 curriculum crosswalk coverage, guidance dates and endorsement checks |

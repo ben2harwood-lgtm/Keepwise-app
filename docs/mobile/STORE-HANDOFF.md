@@ -90,7 +90,7 @@ Include the embedded website. Match the sign-in, membership and sharing switches
 | Data flow | Apple App Privacy | Google Play Data safety |
 | --- | --- | --- |
 | Bundled contacts and reminder choice | No collection for these local features. | No collection or sharing for local reminders or reading the bundled page. Notification permission is optional. |
-| Checker off | No message or photo collection by this disabled feature. | No shared text or image intake for checking. Reassess before any change. |
+| Checker off | iOS records a request ID and time locally before checking the flag. The extension returns without reading the shared text or image. Nothing is sent to the checker. | Android reads shared text and the stream URI if present, then clears the intent before checking the flag. It stops before reading image bytes. Nothing is sent to the checker. Reassess before any change. |
 | Web requests, including signed out | IP, page and time for delivery and security. Confirm retention and linkability before classifying identifiers and usage data. | Check device identifiers and app activity, transient processing and security use with the host. |
 | Adult sign-in if available | Email address, user ID and account activity linked to the account for app functionality. | Email, user IDs and sign-in activity collected for account management and security. Required for sign-in only. |
 | Membership if available | Review linked purchase history for entitlement and refunds. No card entry in the app. | Review purchase history and renewal status for account functionality. Distinguish existing web records from data sent by the app. |
