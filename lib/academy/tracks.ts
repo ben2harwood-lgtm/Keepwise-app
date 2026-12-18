@@ -9,6 +9,7 @@
  * and of online harms only cyberbullying, online challenges, livestreaming and doxxing. No course scenarios.
  */
 import { hmm, no, ok, type Route, type Step } from "../../components/course/types";
+import { L2_ADULTS } from "./tracks-accounts-backup";
 
 export type Pillar = "spot" | "setup" | "grow";
 export const PILLARS: Record<Pillar, string> = {
@@ -722,7 +723,7 @@ export const TRACKS: readonly Track[] = [
   { id: "17-18", name: "Ages 17 to 18", ages: "Ages 17 to 18, adult alongside", band: "17-18", route: "hard-cases", course: "Hard cases",
     how: "Getting ready for independence. Talk it through together after. About 15 minutes each.", activities: AGES_17_18 },
   { id: "adults", name: "For adults", ages: "Parents, carers and helpers", route: "alongside", course: "any route, alongside your child",
-    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: ADULTS },
+    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: [...ADULTS, ...L2_ADULTS] },
 ];
 
 export const findTrack = (id: string) => TRACKS.find((t) => t.id === id) ?? null;
