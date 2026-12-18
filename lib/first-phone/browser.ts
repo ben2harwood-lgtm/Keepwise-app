@@ -67,10 +67,25 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
     temporary = null;
   } else {
     const next = checkedCopy(choices);
+    const previousClearFailed = storageClearFailed;
     if (!clearStoredKey()) {
-      let stillStored = false;
-      try { stillStored = window.localStorage.getItem(STORAGE_KEY) !== null; } catch { /* unreadable */ }
-      if (stillStored) throw new Error("Could not clear saved choices");
+      let stillKept = false;
+      try {
+        const remaining = window.localStorage.getItem(STORAGE_KEY);
+        if (remaining !== null) {
+          let legacy = false;
+          try {
+            legacy = remaining.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(remaining)) !== null;
+          } catch { /* a corrupt record counts as still stored */ }
+          // An old auto-save is already hidden, so it does not block saving temporary answers.
+          stillKept = !legacy;
+        }
+      } catch { /* unreadable */ }
+      if (stillKept) {
+        // The kept record is still on disk and still readable. Do not pretend it was withdrawn.
+        storageClearFailed = previousClearFailed;
+        throw new Error("Could not clear saved choices");
+      }
     }
     temporary = next;
   }

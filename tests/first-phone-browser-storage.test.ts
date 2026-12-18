@@ -62,4 +62,29 @@ describe("first-phone answers in this browser", () => {
     expect(b.readAnswers()).toBeNull();
     expect(b.answersKept()).toBe(false);
   });
+
+  it("keeps the kept record readable and says so when withdrawal fails", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    failRemove = true;
+    expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
+    expect(b.answersKept()).toBe(true);
+    expect(b.readAnswers()).not.toBeNull();
+  });
+
+  it("still saves temporary answers when only an old auto-save cannot be removed", async () => {
+    const b = await import("../lib/first-phone/browser");
+    data.set(STORAGE_KEY, legacy);
+    failRemove = true;
+    expect(() => b.setAnswers(a, false)).not.toThrow();
+    expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
+  });
+
+  it("copies answers on the way in", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const mine = { ...(a as object), apps: ["whatsapp"] } as never;
+    b.restoreTemporaryAnswers(mine);
+    (mine as { apps: string[] }).apps.push("tiktok");
+    expect(b.readAnswers()).toEqual({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: ["whatsapp"] });
+  });
 });

@@ -309,3 +309,11 @@ Company details for the Worker build settings: FRM SYSTEMS LTD, company number 1
 Stripe live keys and the live webhook stay for the readiness review, never earlier.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
+
+## Membership holds recorded with the invoice-window fix (18 Dec 2026)
+
+PR 154 fixes the five earlier holds (R0 email transfer, unpaid terms, first-phone opt-in, renewal order, refund deadline). The renewal window now comes only from verified paid invoices. Neon's reviews of 18 Dec left these items open. Payments stay off until the 8 Jan review, and each must be closed or accepted by then:
+
+1. **Manual purchase plus a redeemed gift year.** A one-off (non-subscription) purchase that also has gift cover takes its renewal window (`canRenew`) from the gift-extended end date. No one-off non-gift memberships are on sale, so this cannot happen at launch. Fix before any one-off purchase is sold: use the purchase's own period end, not the gift-extended end.
+2. **Failed renewal after a later paid invoice.** A `past_due` subscription is shown as paid up when an earlier paid renewal invoice already reaches the subscription's current period end. This needs Stripe's renewal dates to match our stored period ends across short months, clock changes and leap days, which is still unreconciled (see the Stripe Billing section). The proper fix stores when the renewal failed and requires a renewal paid after that. Until then a monthly plan may show active for a failed Month 3 or later renewal that is within an hour of a clock-change mismatch. Check this on the sandbox with a monthly plan across 28 March 2027 before charging.
+3. **Receipt text after a lagging payments read.** If the invoice list lags behind the access window, the account page can say access has ended while library access is still open. Access itself is decided separately in `lib/access.ts`.

@@ -115,7 +115,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (!intent?.refunded && !facts.endedNow && sub.upgradeInvoice && sub.status === "canceled" &&
       sub.plan !== "plus-year" && !sub.payments.some(p => p.invoice !== sub.upgradeInvoice && p.refunded)) {
     // The remaining cover is the paid Family invoice's own period, not the subscription's end date.
-    const familyEnd = sub.payments.filter(p => p.invoice !== sub.upgradeInvoice && isPaidInvoice(p))
+    const familyEnd = sub.payments.filter(p => p.invoice !== sub.upgradeInvoice && p.plan !== "plus-year" && isPaidInvoice(p))
       .reduce((latest, p) => Math.max(latest, Date.parse(p.periodEnd)), 0);
     if (familyEnd > 0 && accessOpen(new Date(familyEnd).toISOString(), now)) {
       return { kind: "active", source: "manual", control: null, canRenew: false,
@@ -179,15 +179,20 @@ export function renewalMarker(state: MembershipState) {
   return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : "covered";
 }
 
-/** A paid invoice has a positive amount, a payment date and a real period end, and is not refunded. */
-function isPaidInvoice(payment: MemberPayment): boolean {
-  return !payment.refunded && Number.isSafeInteger(payment.amountPence) && payment.amountPence > 0 &&
+/** A recorded invoice has a positive amount, a payment date and a real period end. */
+function isRecordedInvoice(payment: MemberPayment): boolean {
+  return Number.isSafeInteger(payment.amountPence) && payment.amountPence > 0 &&
     Date.parse(payment.paidAt) > 0 && Date.parse(payment.periodEnd) > 0;
+}
+
+/** A paid invoice is a recorded one that has not been refunded. */
+function isPaidInvoice(payment: MemberPayment): boolean {
+  return !payment.refunded && isRecordedInvoice(payment);
 }
 
 /** The first (non-renewal) invoice is the one with the earliest period, whatever the list order. */
 function earliestFirstInvoice(payments: MemberPayment[]): MemberPayment | null {
-  return payments.filter(p => !p.renewal).reduce<MemberPayment | null>((earliest, p) =>
+  return payments.filter(p => !p.renewal && Date.parse(p.periodEnd) > 0).reduce<MemberPayment | null>((earliest, p) =>
     !earliest || Date.parse(p.periodEnd) < Date.parse(earliest.periodEnd) ? p : earliest, null);
 }
 
@@ -195,7 +200,7 @@ function earliestFirstInvoice(payments: MemberPayment[]): MemberPayment | null {
  * the first invoice supplies the verified first period (the intent's calendar year is an estimate). */
 export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, sub: MemberSubscription | null | undefined) {
   const mine = sub?.intentId === purchase.id ? sub : null;
-  const first = mine ? earliestFirstInvoice(mine.payments) ?? undefined : undefined;
+  const first = mine ? earliestFirstInvoice(mine.payments.filter(isRecordedInvoice)) ?? undefined : undefined;
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
   const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });

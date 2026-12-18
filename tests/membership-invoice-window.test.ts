@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { membershipState } from "../lib/billing/membership-state";
+import { membershipState, receiptMembership } from "../lib/billing/membership-state";
 
 // The renewal window comes only from verified paid invoices (Neon review of the membership holds).
 const pay = (over: Record<string, unknown>) => ({ invoice: "in_1", paymentId: "pi_1", amountPence: 9900, renewal: false,
@@ -63,5 +63,26 @@ describe("membership window from paid invoices only", () => {
       .toMatchObject({ kind: "active", message: "Your Family membership runs until 2 June 2027. It will not renew." });
     expect(membershipState(adult(), sub(canceled, [family, upgrade]), now("2027-07-01T12:00:00Z")).kind).not.toBe("active");
     expect(membershipState(adult(), sub(canceled, [{ ...family, refunded: true }, upgrade]), now("2027-03-01T12:00:00Z")).kind).toBe("refunded");
+  });
+
+  it("does not take Plus renewals as Family cover", () => {
+    const family = pay({ invoice: "in_fam" });
+    const upgrade = pay({ invoice: "in_upg", renewal: true, plan: "plus-year", periodEnd: "2027-09-02T12:00:00Z", refunded: true });
+    const plus2 = pay({ invoice: "in_plus_2", renewal: true, plan: "plus-year", periodEnd: "2028-09-02T12:00:00Z" });
+    const canceled = { status: "canceled", plan: "family-year", upgradeInvoice: "in_upg", endedAt: "2028-09-02T12:00:00Z" };
+    const s = membershipState(adult(), sub(canceled, [family, upgrade, plus2]), now("2027-07-01T12:00:00Z"));
+    expect(s.kind).not.toBe("active");
+  });
+
+  it("builds a receipt only from recorded invoices, whatever the order", () => {
+    const purchase = { id: "p1", paid_at: "2026-06-02T12:00:00Z", refunded: false, amount_pence: 9900, period_end: "2027-06-02T12:00:00Z", tier: "family" } as never;
+    const trial = pay({ invoice: "in_trial", amountPence: 0, periodEnd: "2026-07-02T12:00:00Z" });
+    const bad = pay({ invoice: "in_bad", periodEnd: "invalid" });
+    const ok = pay({ invoice: "in_ok" });
+    for (const list of [[trial, bad, ok], [ok, bad, trial], [bad, ok, trial]]) {
+      const r = receiptMembership(adult(), purchase, sub({}, list));
+      expect(r.paidThrough).toBe("2027-06-02T12:00:00Z");
+      expect(r.amountPence).toBe(9900);
+    }
   });
 });
