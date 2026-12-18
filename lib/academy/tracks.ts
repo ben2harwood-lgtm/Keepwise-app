@@ -546,13 +546,13 @@ const AGES_17_18: Activity[] = [{
       "The check: see it or meet them, check the name matches, then pay. A hurry is a reason to slow down.",
     ] },
     { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
-      hmm("Ring the number the landlord texted from, and ask if the name is right", "Calling is never wrong. That number came from the same person, so a scammer could answer it. Also find the agent’s number on their own website."),
+      no("Ring the number the landlord texted from, and ask if the name is right", "Calling is never wrong. That number came from the same person, so a scammer could be the one who answers. Find the agent’s number on their own website and ring that."),
       no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Let the warning decide."),
       ok("Pause, and check the name with the agent’s own website or a number you found", "Yes. The warning is there for a reason. Wait for a name that matches."),
       no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Check the name first."),
     ] },
     { kind: "choice", title: "A bank you know, and a deadline", lead: "You get a text while you’re at work. It uses your bank’s name and a clock is ticking. What do you do?", cards: [{ from: "Northbank (made up)", text: "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example" }], options: [
-      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. A real bank doesn’t ask you to move money to another account. Open your bank app yourself."),
+      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. Banks don’t normally ask you to move money to another account. Open your bank app yourself."),
       ok("Ignore the text and open your bank app yourself", "Yes. A deadline plus a name you trust is the pattern. Go to the bank the way you always do."),
       hmm("Check your bank app for the £850 payment, and leave the text alone", "Good first move. Add one thing: if the payment is there or you tapped the link, ring the number on your card straight away."),
       no("Reply STOP to cancel the payment", "A reply tells them the number works. Leave the text, and look in your bank app yourself."),
@@ -664,8 +664,8 @@ const AGES_17_18: Activity[] = [{
       no("Take his phone home and finish it there", "You’d have his phone and everything on it. Do it with him there, so he sees each step."),
     ] },
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you from her landline. A caller says he is from her bank and wants a code from her phone. You are at work. What do you tell her?", options: [
-      hmm("Hang up, then ring the bank back from the same phone straight away", "Hanging up is right. With some calls the line can stay open, so she should check for a dial tone or use another phone."),
-      no("Read the code to him so he can check it’s her", "A real bank never needs her code. Don’t read it to anyone."),
+      no("Hang up, then ring the bank back from the same phone straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first."),
+      no("Read the code to him so he can check it’s her", "A bank doesn’t normally need a code read out. She shouldn’t read it to anyone."),
       no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. Hang up, and call the bank yourself."),
       ok("Hang up, then use another phone or wait, and ring the number on her card", "Yes. The rule alone, “call back”, isn’t enough if the line is still open."),
     ] },
