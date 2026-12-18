@@ -1971,10 +1971,10 @@
       "sources": ["components/course/sessions/session-10.ts"],
       "surfaces": ["/course/our-family-plan", "/course/our-family-plan/paper"],
       "kind": "boundary",
-      "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
+      "evidence": "Replaced by CLM-2803 when session 10 was rebuilt as a capstone (S4). Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Mixed practice introduction.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The practice decision or its feedback changes."
     },
     {
@@ -8346,6 +8346,91 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2451",
+      "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
+      "sources": [
+        "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Same claim as CLM-2451 in the K2 and S3 PRs (reused here, not a new claim; merge into one entry listing every source file). Read 2026-12-18 by this builder at http://stopscamsuk.org.uk/159: the page describes 159 as a route back to your bank after an unexpected phone call about a financial matter, connecting customers of many UK banks. No coverage figure is used in the wording. Not every bank takes part.",
+      "scope": "Session 10 Hard cases (ages 15 to 18), sample answer to a stranger asking for money to be sent on.",
+      "owner": "KW-EDU-S4",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2800",
+      "wording": "A saved number can be copied",
+      "sources": [
+        "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Hedged with 'can'. Not sourced: this builder did not open a source for how phone numbers can be imitated in this run. Before approval, attach a dated read of a UK regulator or telecoms page.",
+      "scope": "Session 10 Together case 9 and Alongside case 9: why a saved number that asks for a link, code or money still needs a check. Advice about messages, not about any named network.",
+      "owner": "KW-EDU-S4",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2801",
+      "wording": "A voice can be copied too, and you'd still be in this chat.",
+      "sources": [
+        "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Hedged with 'can'. Not sourced: this builder did not open a source about voice copying in this run. Before approval, attach a dated read of a UK regulator or consumer-body page.",
+      "scope": "Session 10 Alongside case 9: why a voice note is not proof. Advice about messages, not about any named tool.",
+      "owner": "KW-EDU-S4",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2802",
+      "wording": "A caller can't prove who they are by what they know.",
+      "sources": [
+        "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Reasoning claim, hedged to the practice case. Not sourced: no source was opened in this run. Before approval, attach a dated read of a bank or regulator page on call-back checks.",
+      "scope": "Session 10 Hard cases case 1: why asking for a student number does not check a caller.",
+      "owner": "KW-EDU-S4",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2803",
+      "wording": "Try nine cases. Each one mixes ideas from two earlier sessions in a new place. Decide what you’d do before you discuss it. Some of these made-up messages show ordinary requests. Recognising those matters too.",
+      "sources": [
+        "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/our-family-plan",
+        "/course/our-family-plan/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces CLM-452 after the S4 capstone rebuild. Describes the practice round only; see docs/content/course/session-10-our-family-plan.md.",
+      "scope": "Family course practice only. Mixed practice introduction, shown with hints on.",
+      "owner": "KW-EDU-S4",
+      "status": "pending-ben",
+      "withdrawWhen": "The practice round or its wording changes."
     }
   ]
 }

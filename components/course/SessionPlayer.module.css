@@ -632,3 +632,42 @@
   background: var(--kw-color-surface-sunken);
   color: var(--kw-color-text-strong);
 }
+
+.plan {
+  margin: var(--kw-space-3) 0;
+  padding-left: var(--kw-space-5);
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.planInput {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: var(--kw-space-1);
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  font: inherit;
+}
+
+.planExample {
+  display: block;
+  margin-top: var(--kw-space-1);
+  color: var(--kw-color-text-strong);
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+  .planInput {
+    border: 0;
+    border-bottom: 1px solid #000;
+    border-radius: 0;
+    background: none;
+    color: #000;
+  }
+}

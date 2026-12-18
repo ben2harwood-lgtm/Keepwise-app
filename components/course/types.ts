@@ -36,6 +36,8 @@ export type Step =
     known?: string })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
+  /** The family plan: each "If ..., then I ..." is said aloud first. Typed words live in the page's memory only and can be printed. */
+  | { kind: "plan"; title: string; prompt: string; routines: { when: string; example: string }[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
 
 export interface Route {
