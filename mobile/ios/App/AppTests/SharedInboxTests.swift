@@ -48,6 +48,38 @@ final class SharedInboxTests: XCTestCase {
         XCTAssertLessThan(abs(ShareRequest.startedAt()!.timeIntervalSinceNow), 5)
     }
 
+    func testForegroundFailureWithSurvivingMarkerDropsWaitingPicture() throws {
+        let a = ShareRequest.begin()
+        let marker = dir.appendingPathComponent("share-request")
+        let original = try Data(contentsOf: marker)
+        let site = "https://keepwise.uk"
+        let page = URL(string: site + "/library/check")
+        let now = Date()
+        var delivery = ShareDelivery()
+        delivery.wait(jpeg: Data([1]), expires: now.addingTimeInterval(30), request: a)
+        XCTAssertEqual(delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: now), .poll)
+
+        // Split View: no background transition, resume, or successful extension wake-up.
+        // Forbid both replacement and unlink, while keeping A's marker readable.
+        let fm = FileManager.default
+        try fm.setAttributes([.posixPermissions: 0o444], ofItemAtPath: marker.path)
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: dir.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: dir.path) }
+        let b = ShareRequest.begin()
+        XCTAssertEqual(try Data(contentsOf: marker), original)
+        XCTAssertFalse(ShareRequest.isCurrent(b))
+        XCTAssertEqual(delivery.tick(pageReady: true, url: page, site: site,
+                                     newestRequest: ShareRequest.current()?.id, now: now), .dropped)
+        XCTAssertFalse(delivery.isWaiting)
+        XCTAssertFalse(ShareRequest.isCurrent(a))
+        XCTAssertEqual(delivery.tick(pageReady: true, url: page, site: site,
+                                     newestRequest: ShareRequest.current()?.id, now: now), .nothing)
+
+        try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: dir.path)
+        let c = ShareRequest.begin()
+        XCTAssertTrue(ShareRequest.isCurrent(c))
+    }
+
     func testTextIsTakenOnceWithItsRequestAndCutFlag() throws {
         XCTAssertTrue(SharedInbox.put(String(repeating: "x", count: 4500), request: "r1"))
         let taken = try XCTUnwrap(SharedInbox.take())
