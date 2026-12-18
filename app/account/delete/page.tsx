@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Delete my account" };
 
 const support = <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>;
-const removed = <p>Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.</p>;
+const removed = <p>Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.</p>;
 const explanation = <>
   {removed}
   <p>{PAYMENT_RETENTION} Copies saved on your devices stay there.</p>

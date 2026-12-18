@@ -7345,14 +7345,12 @@
     },
     {
       "id": "CLM-820",
-      "wording": "Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.",
+      "wording": "Deletion permanently removes your sign-in account, account email address and any households, questionnaires and plans we hold for you alone. Support emails you sent us and records held by our payment provider are handled separately under our privacy notice.",
       "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
+        "mobile/www/account-deletion.html"
       ],
       "surfaces": [
-        "account-deletion.html",
-        "/account/delete"
+        "account-deletion.html"
       ],
       "kind": "privacy",
       "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
@@ -7511,7 +7509,7 @@
     },
     {
       "id": "CLM-1040",
-      "wording": "Our policy is to keep payment records for six years to meet tax requirements, even if you delete your account. These records include amounts, currency, dates, status, payment provider references and billing events.",
+      "wording": "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.",
       "sources": [
         "lib/payment-retention.ts",
         "mobile/www/account-deletion.html",
@@ -7559,6 +7557,38 @@
       "kind": "access",
       "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
       "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1043",
+      "wording": "Spotted something wrong? Include the page and what you saw.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1044",
+      "wording": "to correct or delete your account. No deletion request has been submitted by viewing this page.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "The contact address or deletion process changes."

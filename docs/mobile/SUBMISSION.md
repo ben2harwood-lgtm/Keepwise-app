@@ -15,6 +15,9 @@ for the emergency page, which names services for sexual abuse and blackmail.
 
 1. The privacy notice must be out of draft (record complete, ICO number, support address) before submit.
    Check the [evidence checklist](STORE-HANDOFF.md#privacy-evidence-checklist) and seller details.
+   Reconcile Apple App Privacy labels and Google Play Data safety (including embedded web flows: Email Address,
+   User ID, Purchase History for retained payment records, user content where accounts or sync are on, and
+   Google Play's web deletion URL with the six-year tax-retention disclosure) against the published privacy notice.
    Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` at build. Verify that support, privacy and deletion
    requests reach that inbox. Check the deployed privacy notice and terms for draft banners.
 2. In-app account deletion: the bundled page is a local notice that submits nothing. Apple 5.1.1(v) needs a real,

@@ -128,9 +128,15 @@ and the retention number blank until Ben can supply the complete record for one 
 - [ ] **Email sender**. Confirm the sender, role, processing locations, subprocessors and transfer safeguards
   for addresses, messages and delivery records.
 - [ ] **Payments (Stripe)**. Check its role, processing locations, subprocessors and transfer safeguards for
-  payment references and billing events. Use UK-only wording only where supported by evidence.
-- [ ] **Retention job**. Verify the monthly schedule for `POST /api/ops/retention` in erase mode, the presence
-  of its job secret and `RETENTION_ERASE=1`. Keep secrets out of the evidence.
+  payment references and billing events. Confirm the retained billing event records exclude unnecessary personal
+  data (such as raw webhook email or address fields) and note the provider's own retention after account deletion.
+  Use UK-only wording only where supported by evidence.
+- [ ] **Retention job**. If the notice says automated monthly deletion is running, verify the monthly schedule
+  for `POST /api/ops/retention` in erase mode, the presence of its job secret and `RETENTION_ERASE=1`. Otherwise
+  verify the live notice says automated deletion is not running yet. Keep secrets out of the evidence.
+- [ ] **Store privacy disclosures**. Confirm the Apple App Privacy labels and the Google Play Data safety form
+  match the live privacy notice and the enabled app switches, including Purchase History for retained payment
+  records and the web deletion URL.
 - [ ] **Completed erasure**. Check dated run history and redacted results for a synthetic account. Confirm
   removal of account and sign-in records, resolution of pending provider work and retention of the expected
   financial records. A dry run or a configuration flag alone cannot show that deletion finished.

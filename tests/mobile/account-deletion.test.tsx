@@ -79,7 +79,7 @@ it("explains the tax policy on both deletion views and in the draft notice for a
   const { default: Privacy } = await import("../../app/privacy/page");
   const { default: Delete } = await import("../../app/account/delete/page");
   const { PAYMENT_RETENTION } = await import("../../lib/payment-retention");
-  expect(PAYMENT_RETENTION).toMatch(/payment records for six years.*tax.*amounts, currency, dates, status, payment provider references and billing events/);
+  expect(PAYMENT_RETENTION).toMatch(/payment records for six years from the end of the financial year.*UK tax and accounting law.*then delete or anonymise them.*amounts, currency, dates, status, payment provider references and minimal billing event records.*payment provider also keeps its own payment records/);
   session.mockResolvedValue({ status: "absent" });
   const signedOut = renderToStaticMarkup(await Delete({}));
   session.mockResolvedValue({ status: "authenticated", user: { id: "fixture", hasPaidPurchase: true } });
