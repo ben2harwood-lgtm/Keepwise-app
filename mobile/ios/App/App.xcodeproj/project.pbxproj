@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A7ADC28E36A4C97510E5CB0E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */; };
+		93B2316248D9EBB4DE4FD3DA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */; };
 		05E2A08F8A2B0750FA0EA37C /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F4AA533E9745FF0A315148 /* ShareViewController.swift */; };
 		21D1AC76F5E970F7377FB78B /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB1F419A8FE0D5533063977 /* SharedInbox.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
@@ -60,6 +62,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeepWiseBridge.swift; sourceTree = "<group>"; };
 		027D96B9760A8CE59FD02446 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedInboxTests.swift; sourceTree = "<group>"; };
@@ -118,6 +122,7 @@
 				83F4AA533E9745FF0A315148 /* ShareViewController.swift */,
 				BDB1F419A8FE0D5533063977 /* SharedInbox.swift */,
 				9BBD75D94572C5D630B2270A /* Info.plist */,
+				5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */,
 				F37FA5EBD003D7D3904753D7 /* CheckThis.entitlements */,
 			);
 			name = CheckThis;
@@ -174,6 +179,7 @@
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
+				AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
 				013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */,
@@ -301,6 +307,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A7ADC28E36A4C97510E5CB0E /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,6 +315,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				93B2316248D9EBB4DE4FD3DA /* PrivacyInfo.xcprivacy in Resources */,
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
@@ -574,6 +582,7 @@
 		C01672D9FC1F58B0B81014BC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = CheckThis/CheckThis.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -599,6 +608,7 @@
 		F978CFE2D067B1C85AC583C8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = CheckThis/CheckThis.entitlements;
 				CODE_SIGN_STYLE = Automatic;

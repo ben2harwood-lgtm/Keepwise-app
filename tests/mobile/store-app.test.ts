@@ -67,4 +67,29 @@ describe("store apps never reach the buying routes", () => {
     const guide = middleware(new NextRequest("https://keepwise.uk/emergency", { headers: { "user-agent": APP_UA } }));
     expect(guide.status).not.toBe(404);
   });
+
+  it.each([
+    [APP_UA, "r1", 404],
+    [SAFARI_UA, "r1", 200],
+    [SAFARI_UA, "r0", 404],
+  ] as const)("prevents caching buying routes for %s in %s", (ua, release, status) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    try {
+      for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout"]) {
+        const response = middleware(new NextRequest(`https://keepwise.uk${path}`, { headers: { "user-agent": ua } }));
+        expect(response.status, path).toBe(status);
+        expect(response.headers.get("vary"), path).toBe("User-Agent");
+        expect(response.headers.get("cache-control"), path).toBe("no-store");
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("prevents caching other store app 404s", () => {
+    const response = middleware(new NextRequest("https://keepwise.uk/missing", { headers: { "user-agent": APP_UA } }));
+    expect(response.status).toBe(404);
+    expect(response.headers.get("vary")).toBe("User-Agent");
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
 });

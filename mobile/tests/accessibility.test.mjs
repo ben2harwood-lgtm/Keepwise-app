@@ -27,10 +27,19 @@ test("the whole top instruction calls 999 and every number has a service name", 
   assert.match(help, /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
   const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud",
     "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC" };
-  const links = [...help.matchAll(/<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g)];
+  const contact = /<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g;
+  // Count each service once per incident, then check every action including both renewed calls.
+  const links = help.split('<section class="card">').flatMap(section =>
+    [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
   assert.equal(links.length, 14);
-  for (const [,number,attrs,visible] of links) {
+  const actions = [...help.matchAll(contact)];
+  assert.deepEqual(actions.map(match => match[1]), [
+    "999", "999", "999", "101", "999", "101", "03001232040", "101",
+    "999", "999", "08001111", "85258", "116123", "999", "101", "08088005000",
+  ]);
+  for (const [,number,attrs,visible] of actions) {
     const label = attrs.match(/aria-label="([^"]+)"/)?.[1] || "";
+    assert.equal(visible.replace(/\D/g, ""), number);
     assert.ok(label.includes(visible));
     assert.match(label, new RegExp(names[number], "i"));
   }

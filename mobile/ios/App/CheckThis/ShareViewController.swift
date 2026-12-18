@@ -2,8 +2,7 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// "Check with KeepWise" in the share sheet. Takes the shared text or link, leaves it in the app group
-/// for the app, and opens the app on the scam checker. Nothing is sent anywhere from here.
+/// When enabled, leave the share in the app group for the next time the user opens KeepWise.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
     private let done = UIButton(type: .system)
@@ -12,7 +11,7 @@ final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        label.text = "Opening KeepWise…"
+        label.text = "KeepWise"
         label.font = .preferredFont(forTextStyle: .headline)
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
@@ -97,9 +96,9 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func finish(saved: Bool) {
+        // A Share extension cannot launch its containing app. The app checks the inbox on launch and resume.
         if saved {
-            if let url = URL(string: "keepwise://check") { openApp(url) }
-            showResult("Open KeepWise to see the check.")
+            showResult("Open KeepWise to continue.")
         } else {
             showResult("KeepWise couldn't save that for checking. Please try again.")
         }
@@ -166,17 +165,5 @@ final class ShareViewController: UIViewController {
         var seen = Set<String>()
         let joined = parts.filter { seen.insert($0).inserted }.joined(separator: "\n")
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    /// Extensions can't call UIApplication.open directly; walk the responder chain to the app object.
-    private func openApp(_ url: URL) {
-        var responder: UIResponder? = self
-        while let current = responder {
-            if let application = current as? UIApplication {
-                application.open(url, options: [:], completionHandler: nil)
-                return
-            }
-            responder = current.next
-        }
     }
 }

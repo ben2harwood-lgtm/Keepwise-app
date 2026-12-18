@@ -37,16 +37,30 @@ defaults:
 
 jobs:
   guard:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     steps:
-      - name: Only from ultimate
+      - name: Only from ultimate with a numeric marketing version
+        env:
+          KW_VERSION_NAME: ${{ inputs.version }}
         working-directory: .
         run: |
           [ "${GITHUB_REF}" = "refs/heads/ultimate" ] || { echo "Signed builds only run from the ultimate branch."; exit 1; }
+          [[ "$KW_VERSION_NAME" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Use a version like 1.0 or 1.0.1."; exit 1; }
       - uses: actions/checkout@v4
+      - name: Require successful native CI on this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/check-native-ci.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Test the bundle signer check without release secrets
+        run: bash tests/verify-bundle.sh
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Tests
         run: npm test
       - name: Release settings (store site, checker off, no buying)
@@ -54,7 +68,10 @@ jobs:
           node scripts/configure.mjs
           grep -q 'window.KW_SITE = "https://keepwise.uk";' www/site.js
           grep -q 'window.KW_CHECKER_LIVE = false;' www/site.js
-          grep -q '<string name="keepwise_checker_live">false</string>' android/app/src/main/res/values/strings.xml
+          grep -Eq '<string name="keepwise_checker_live"[^>]*>false</string>' android/app/src/main/res/values/strings.xml
+          for plist in ios/App/App/Info.plist ios/App/CheckThis/Info.plist; do
+            tr -d '[:space:]' < "$plist" | grep -q '<key>KWCheckerLive</key><false/>' || { echo "$plist: checker switch is not false"; exit 1; }
+          done
           git diff --exit-code -- www android ios || { echo "configure.mjs changed committed files: commit the release settings first."; exit 1; }
 
   android:
@@ -65,13 +82,18 @@ jobs:
     env:
       KW_VERSION_CODE: ${{ github.run_number }}
       KW_VERSION_NAME: ${{ inputs.version }}
+      RELEASE_NUMBER: ${{ github.run_number }}
     steps:
+      - name: Version must be plain digits (it reaches Gradle and shell commands)
+        working-directory: .
+        run: |
+          [[ "$KW_VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx cap sync android
       - name: Build the signed bundle
         env:
@@ -84,11 +106,13 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           export KW_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
           cd android && ./gradlew --no-daemon bundleRelease
-      - name: Check it is signed with the upload key
-        run: |
-          aab=android/app/build/outputs/bundle/release/app-release.aab
-          jarsigner -verify "$aab" | grep -q "jar verified"
-          rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Verify the bundle against the approved upload certificate
+        env:
+          ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+        run: java scripts/VerifyBundle.java android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: keepwise-android-release-aab
@@ -102,7 +126,7 @@ jobs:
           PLAY_STATUS: draft
         run: |
           [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] || { echo "PLAY_SERVICE_ACCOUNT_JSON isn't set: run mobile/scripts/setup-store-release.sh play"; exit 1; }
-          node scripts/play-upload.mjs android/app/build/outputs/bundle/release/app-release.aab "KeepWise ${{ inputs.version }} (${{ github.run_number }})"
+          node scripts/play-upload.mjs android/app/build/outputs/bundle/release/app-release.aab "KeepWise $KW_VERSION_NAME ($RELEASE_NUMBER)"
 
   ios:
     if: inputs.platform == 'both' || inputs.platform == 'ios'
@@ -116,10 +140,14 @@ jobs:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
     steps:
+      - name: Version must be plain digits (it reaches xcodebuild)
+        working-directory: .
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx cap sync ios
       - name: Archive (signed by Apple's cloud-managed certificates)
         env:
@@ -136,8 +164,10 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -n 40
           test -d "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app/PlugIns/CheckThis.appex"
       - name: Export (and upload to TestFlight when asked)
+        env:
+          UPLOAD: ${{ inputs.upload }}
         run: |
-          destination=export; [ "${{ inputs.upload }}" = "true" ] && destination=upload
+          destination=export; [ "$UPLOAD" = "true" ] && destination=upload
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
