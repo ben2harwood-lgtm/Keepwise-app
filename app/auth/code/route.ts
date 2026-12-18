@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../lib/db";
 import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
-import { isReviewerCode, reviewerAccessToken } from "../../../lib/auth/reviewer";
+import { isReviewerCode, isReviewerEmail, reviewerAccessToken, reviewerLocked, reviewerRightCode, reviewerWrongCode } from "../../../lib/auth/reviewer";
 import {
   appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
   readSignInCode, safeReturnPath, sameOriginPost, validEmail,
@@ -47,10 +47,14 @@ export async function POST(request: NextRequest) {
     const db = getDb();
     if (!client || !db) return back("unavailable");
     let token: string | undefined;
-    if (isReviewerCode(email, code)) {
-      // The store-review account (lib/auth/reviewer.ts): a fixed code from server settings, a real provider session.
+    if (isReviewerEmail(email)) {
+      // The store-review account (lib/auth/reviewer.ts): a fixed code from server settings, a real provider session,
+      // and a lockout after five wrong codes. Locked, wrong and unknown all look the same from outside.
+      if (await reviewerLocked(db)) return back("code-invalid");
+      if (!isReviewerCode(email, code)) { await reviewerWrongCode(db); return back("code-invalid"); }
       token = (await reviewerAccessToken(client, db, email)) ?? undefined;
       if (!token) return back("unavailable");
+      await reviewerRightCode(db);
     } else {
       const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
       // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.

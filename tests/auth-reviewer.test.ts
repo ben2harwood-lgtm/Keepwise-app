@@ -5,7 +5,7 @@ import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
 const mocks = vi.hoisted(() => ({
   getAuthClient: vi.fn(), verifyProviderIdentity: vi.fn(), ensureAdultIdentity: vi.fn(), identityStore: vi.fn(),
   revokeProviderSession: vi.fn(), getDb: vi.fn(), signInWithOtp: vi.fn(), verifyOtp: vi.fn(),
-  generateLink: vi.fn(), createUser: vi.fn(),
+  generateLink: vi.fn(), createUser: vi.fn(), rpc: vi.fn(),
 }));
 vi.mock("../lib/auth/session", () => mocks);
 vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
@@ -37,7 +37,8 @@ beforeEach(() => {
   vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(NOW);
   vi.stubEnv("APP_URL", ORIGIN);
   mocks.getAuthClient.mockReturnValue({ auth: { signInWithOtp: mocks.signInWithOtp, verifyOtp: mocks.verifyOtp } });
-  mocks.getDb.mockReturnValue({ auth: { admin: { generateLink: mocks.generateLink, createUser: mocks.createUser } } });
+  mocks.getDb.mockReturnValue({ rpc: mocks.rpc, auth: { admin: { generateLink: mocks.generateLink, createUser: mocks.createUser } } });
+  mocks.rpc.mockImplementation(async (name: string) => name === "kws_reviewer_locked" ? { data: false, error: null } : { data: null, error: null });
   mocks.identityStore.mockReturnValue({});
   mocks.signInWithOtp.mockResolvedValue({ error: null });
   mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: TOKEN } }, error: null });
@@ -105,13 +106,37 @@ describe("store-review sign-in routes", () => {
     expect(mocks.createUser).toHaveBeenCalledWith({ email: REVIEWER, email_confirm: true });
     expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
   });
-  it("treats a wrong code for the review address like any wrong code", async () => {
+  it("treats a wrong code for the review address like any wrong code, and counts it", async () => {
     on();
-    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status: 403 } });
     const response = await typeCode(form("/auth/code", "code=4829105737", withCookies(REVIEWER)));
+    expect(reasonOf(response)).toBe("code-invalid");
+    expect(mocks.rpc).toHaveBeenCalledWith("kws_reviewer_failed");
+    expect(mocks.generateLink).not.toHaveBeenCalled();
+    expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+  });
+  it("refuses even the right code while locked, and does not touch the provider", async () => {
+    on();
+    mocks.rpc.mockImplementation(async (name: string) => name === "kws_reviewer_locked" ? { data: true, error: null } : { data: null, error: null });
+    const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("code-invalid");
     expect(mocks.generateLink).not.toHaveBeenCalled();
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
+  });
+  it.each([
+    ["the counter errors", async () => ({ data: null, error: { message: "down" } })],
+    ["the counter throws", async () => { throw new Error("down"); }],
+    ["the counter returns nothing", async () => ({ data: null, error: null })],
+  ])("fails closed when %s", async (_name, impl) => {
+    on();
+    mocks.rpc.mockImplementation(impl as never);
+    const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
+    expect(reasonOf(response)).toBe("code-invalid");
+    expect(mocks.generateLink).not.toHaveBeenCalled();
+  });
+  it("clears the count after a good sign-in", async () => {
+    on();
+    await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
+    expect(mocks.rpc).toHaveBeenCalledWith("kws_reviewer_reset");
   });
   it("never lets the fixed code sign in another address, or anyone once it has expired", async () => {
     on();
