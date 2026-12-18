@@ -16,7 +16,9 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
 
 ## Phase 2: what it does (KW-CIRCLE2)
 
-- **Circle.** One payer (their own current paid membership, not shared or gifted) starts a Circle. The database decides who
+- **Circle.** One payer (their own current paid membership, not shared, and never a gift alone) starts a Circle. An adult
+  who pays for their own current membership may start one even while a gift also covers them: refusing a paying customer
+  is a complaints risk, so this follows the coordinator's request (mirroring PR 316's Family Plus rule). The database decides who
   may start one (`kw_circle2_can_start`: an open window on the adult's own subscription, not already in a Circle or a phase 1
   pair); the page offers "Start a Circle" only when the database reports `canStart`, so a one-off purchaser is not offered
   it, and a refused start says why (claim CLM-1314, pending Ben). Up to 4 households and

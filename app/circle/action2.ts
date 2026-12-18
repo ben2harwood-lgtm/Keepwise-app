@@ -22,7 +22,8 @@ export async function circle2Action(input: unknown): Promise<Circle2State> {
   const session = await getAdultSession();
   if (session.status !== "authenticated" || !circleTester(session.user.email)) return closed;
   const user = session.user;
-  // Starting a Circle needs the adult's own current paid membership, never one shared or gifted. The database then
+  // Starting a Circle needs the adult's own current paid membership, never one shared or a gift alone (an adult who also
+  // pays keeps it while their own paid window is open). The database then
   // requires an open subscription window (kw_circle2_can_start), refusing a one-off purchase with the same reason.
   if (request.action === "create" && !circlePayer(user)) return notEligible;
 

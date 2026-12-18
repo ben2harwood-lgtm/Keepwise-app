@@ -24,6 +24,13 @@ export function circleTester(email: string) {
   return circleEnabled() && testers().includes(email.toLowerCase());
 }
 
-export function circlePayer(user: AccessUser) {
-  return user.hasPaidPurchase && user.isCurrent && !user.viaGift && !user.viaHousehold;
+// The adult's own current paid membership. Household cover never counts, and a gift grants nothing, but an adult who also
+// pays keeps payer status while their own paid window (ownAccessEndsAt, never the gift's date) is still open. Refusing a
+// paying customer because they were also given a gift is a complaints risk (coordinator's request, mirroring PR 316).
+// The database still has the last word: kw_circle2_can_start reads only the adult's own subscription window.
+export function circlePayer(user: AccessUser, now = Date.now()) {
+  if (!user.hasPaidPurchase || !user.isCurrent || user.viaHousehold) return false;
+  if (!user.viaGift) return true;
+  const ownEnd = Date.parse(user.ownAccessEndsAt ?? "");
+  return Number.isFinite(ownEnd) && ownEnd > now;
 }

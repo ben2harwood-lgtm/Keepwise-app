@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { middleware } from "../middleware";
-import { circle2Enabled, circleTester } from "../lib/circle/entitlement";
+import { circle2Enabled, circlePayer, circleTester } from "../lib/circle/entitlement";
 import { checkNames, circle2Copy, circle2Limits, drillKinds, planActions, readCircle2Request, ukDate } from "../lib/circle/phase2";
 import { guestActions } from "../lib/circle/plan";
 import { drillReminder, sendDrillReminders } from "../lib/circle/reminders";
@@ -131,6 +131,33 @@ describe("requests", () => {
     if (result.status !== "member" || !result.token) throw Error("no invitation");
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2", { p_actor: adult.id, p_action: "reinvite",
       p_args: { seat: "4", hash: tokenHash(result.token) } });
+  });
+
+  it("lets an adult who pays for their own current membership start a Circle even while a gift also covers them", async () => {
+    const later = new Date(Date.now() + 30 * 86_400_000).toISOString();
+    const gifted = { ...adult, isAdmin: false, viaGift: true, accessEndsAt: new Date(Date.now() + 300 * 86_400_000).toISOString(), ownAccessEndsAt: later };
+    expect(circlePayer(gifted)).toBe(true);
+    mocks.session.mockResolvedValue({ status: "authenticated", user: gifted });
+    mocks.rpc.mockResolvedValue({ data: member });
+    expect(await circle2Action({ action: "create", consent: true })).toEqual(member);
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2", { p_actor: adult.id, p_action: "create", p_args: {} });
+  });
+
+  it("still refuses a gift alone, an ended or refunded own membership under a gift, and household cover", () => {
+    const earlier = new Date(Date.now() - 86_400_000).toISOString();
+    const later = new Date(Date.now() + 30 * 86_400_000).toISOString();
+    for (const [why, user] of [
+      ["gift only, no payment of their own", { ...adult, hasPaidPurchase: false, viaGift: true }],
+      ["gift with no own paid end", { ...adult, viaGift: true }],
+      ["gift with an expired own membership", { ...adult, viaGift: true, ownAccessEndsAt: earlier }],
+      ["gift with an unreadable own end", { ...adult, viaGift: true, ownAccessEndsAt: "not a date" }],
+      ["gift with a refunded own membership (no paid window left)", { ...adult, hasPaidPurchase: false, viaGift: true, ownAccessEndsAt: later }],
+      ["gift whose cover is not current", { ...adult, isCurrent: false, viaGift: true, ownAccessEndsAt: later }],
+      ["household cover", { ...adult, viaHousehold: true, ownAccessEndsAt: later }],
+      ["household cover with a gift", { ...adult, viaHousehold: true, viaGift: true, ownAccessEndsAt: later }],
+      ["not current", { ...adult, isCurrent: false }],
+      ["no paid purchase", { ...adult, hasPaidPurchase: false }],
+    ] as const) expect(circlePayer({ ...user, isAdmin: false }), why).toBe(false);
   });
 
   it("lets only an adult with their own current paid membership start a Circle, and says clearly why not", async () => {
