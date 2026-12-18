@@ -29,7 +29,10 @@
         "limits": [
           "Adult self-directed learning. Participation and spoken responses are optional.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "Every choice is text-only. Nothing is entered, opened or sent."
+          "Every choice is text-only. Nothing is entered, opened or sent.",
+          "Aim: after this, you can pause, name the sign-in request and avoid deciding who sent the fictional notice on appearance alone.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What was the action the note wanted? Where could you check that the note did not point you to? Say your plan aloud to someone."
         ]
       }
     ],
@@ -99,7 +102,7 @@
   "nodes": [
     {
       "id": "notice",
-      "prompt": "An unexpected note says, “A prize is waiting for you. Sign in this afternoon to collect it.” What would you do first?",
+      "prompt": "Recall first: what is one thing you can do with a message you did not expect, before you do what it asks? An unexpected note says, “A prize is waiting for you. Sign in this afternoon to collect it.” What would you do first?",
       "choices": [
         {
           "id": "enter-details",
@@ -118,20 +121,20 @@
           "kind": "alternative"
         },
         {
-          "id": "inspect",
-          "text": "Read the words again and name the request.",
-          "feedback": "Look at the action in the message and the reason it gives for doing it.",
-          "nextNodeId": "identify",
-          "rationale": "Read the displayed text without using any outside route.",
-          "kind": "preferred"
-        },
-        {
           "id": "independent",
           "text": "Check through the organiser’s published contact route.",
           "feedback": "A separate route can answer whether the offer exists. The message still has a request to identify.",
           "nextNodeId": "identify",
           "rationale": "Known routes avoid relying on details from the inbound message.",
           "kind": "alternative"
+        },
+        {
+          "id": "inspect",
+          "text": "Read the words again and name the request.",
+          "feedback": "Look at the action in the message and the reason it gives for doing it.",
+          "nextNodeId": "identify",
+          "rationale": "Read the displayed text without using any outside route.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -157,6 +160,14 @@
           "nextNodeId": "open",
           "rationale": "Stopping is acceptable even if the action was never identified.",
           "kind": "uncertain"
+        },
+        {
+          "id": "repair-reply",
+          "text": "Reply to the note and ask if the prize is real.",
+          "kind": "repair",
+          "nextNodeId": "identify",
+          "feedback": "A reply goes to the same sender, so it cannot tell you who they are. Go back to the words in the note and work out what it asks you to do.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -201,7 +212,7 @@
       "prompt": "Request identified",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You paused and named the request. The prize and who sent the message can remain unconfirmed.",
+      "feedback": "You paused and named the request. The prize and who sent the message can remain unconfirmed. Your plan: If a note I did not expect asks me to sign in, then I name what it wants and check through a route I already know. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -209,7 +220,7 @@
       "prompt": "Left undecided",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The practice ends here. You can leave the message unanswered or come back to practising how to spot the request.",
+      "feedback": "The practice ends here. You can leave the message unanswered or come back to practising how to spot the request. Your plan: If a note I did not expect asks me to sign in, then I name what it wants and check through a route I already know. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
