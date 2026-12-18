@@ -528,6 +528,22 @@
       "approvedOn": "2026-12-13"
     },
     {
+      "id": "CLM-920",
+      "wording": "Tap Done, then open KeepWise.",
+      "sources": [
+        "mobile/ios/App/CheckThis/ShareViewController.swift"
+      ],
+      "surfaces": [
+        "iOS share extension"
+      ],
+      "kind": "boundary",
+      "evidence": "ShareViewController.finish shows Done when the system declines to open the app. App.swift checks the shared inbox on activation. Device verification outstanding.",
+      "scope": "Manual handoff after a saved share in a future checker-enabled build only. The extension is absent from the OFF archive.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The handoff, button or activation behaviour changes, or device testing contradicts this instruction."
+    },
+    {
       "id": "CLM-031",
       "wording": "Keep my answers on this device",
       "sources": [

@@ -28,6 +28,15 @@ final class SharedInboxTests: XCTestCase {
                                               ofItemAtPath: dir.appendingPathComponent(name).path)
     }
 
+    func testOnlyExactWakeURL() throws {
+        XCTAssertTrue(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: "keepwise://check"))))
+        for value in ["keepwise://check/", "keepwise://check/path", "keepwise://check?text=x",
+                      "keepwise://check#x", "keepwise://check:123", "keepwise://user@check",
+                      "keepwise://other", "https://check", "keepwise://check?", "keepwise://check#"] {
+            XCTAssertFalse(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: value))), value)
+        }
+    }
+
     func testRequests() {
         XCTAssertNil(ShareRequest.current())
         let first = ShareRequest.begin()
@@ -158,13 +167,20 @@ extension SharedInboxTests {
     }
 }
 
-/// Both executables compile SharedInbox. Check the built bundles for ITMS-91053.
+/// Both targets compile SharedInbox. Check every shipped bundle for ITMS-91053.
 final class PrivacyManifestTests: XCTestCase {
     func testBothBundlesShipPrivacyManifests() throws {
         let app = Bundle.main
-        let plugins = try XCTUnwrap(app.builtInPlugInsURL)
-        let checkThis = try XCTUnwrap(Bundle(url: plugins.appendingPathComponent("CheckThis.appex")))
-        for bundle in [app, checkThis] {
+        let live = try XCTUnwrap(app.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool)
+        let extensionURL = app.bundleURL.appendingPathComponent("PlugIns/CheckThis.appex")
+        XCTAssertEqual(FileManager.default.fileExists(atPath: extensionURL.path), live)
+        var bundles = [app]
+        if live {
+            let checkThis = try XCTUnwrap(Bundle(url: extensionURL))
+            XCTAssertEqual(checkThis.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool, true)
+            bundles.append(checkThis)
+        }
+        for bundle in bundles {
             let url = try XCTUnwrap(bundle.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
             let data = try Data(contentsOf: url)
             let plist = try PropertyListSerialization.propertyList(from: data, format: nil)

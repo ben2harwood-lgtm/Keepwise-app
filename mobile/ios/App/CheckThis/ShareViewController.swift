@@ -2,9 +2,11 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// When enabled, leave the share in the app group for the next time the user opens KeepWise.
+/// "Check with KeepWise" in the share sheet. Takes the shared text or link, leaves it in the app group
+/// for the app, and asks the system to open it. Nothing is sent anywhere from here.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
+    private let done = UIButton(type: .system)
     private var started = false
 
     override func viewDidLoad() {
@@ -15,12 +17,21 @@ final class ShareViewController: UIViewController {
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(label)
+        var button = UIButton.Configuration.filled()
+        button.title = "Done"
+        button.buttonSize = .large
+        done.configuration = button
+        done.addTarget(self, action: #selector(dismissShare), for: .touchUpInside)
+        done.isHidden = true
+        let stack = UIStackView(arrangedSubviews: [label, done])
+        stack.axis = .vertical
+        stack.spacing = 12
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            label.leadingAnchor.constraint(greaterThanOrEqualTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
         ])
     }
 
@@ -38,7 +49,7 @@ final class ShareViewController: UIViewController {
         SharedImageInbox.discard()
         SharedInbox.discard()
         let request = ShareRequest.begin()
-        // Until the checker is live, nothing is read or saved: say so straight away.
+        // Refuse the payload if a stale extension runs with the checker off.
         guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
             label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
             try? await Task.sleep(nanoseconds: 2_400_000_000)
@@ -68,13 +79,17 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func finish(saved: Bool) async {
-        // A Share extension cannot launch its containing app. The app checks the inbox on launch and resume.
         if saved {
             label.text = "Open KeepWise to continue."
+            if await extensionContext?.open(SharedInbox.wakeURL) != true {
+                label.text = "Tap Done, then open KeepWise."
+                done.isHidden = false
+                return
+            }
         } else {
             label.text = "KeepWise couldn't save that for checking. Please try again."
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
         }
-        try? await Task.sleep(nanoseconds: 2_400_000_000)
         extensionContext?.completeRequest(returningItems: nil)
     }
 
@@ -139,5 +154,9 @@ final class ShareViewController: UIViewController {
         var seen = Set<String>()
         let joined = parts.filter { seen.insert($0).inserted }.joined(separator: "\n")
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    @objc private func dismissShare() {
+        extensionContext?.completeRequest(returningItems: nil)
     }
 }

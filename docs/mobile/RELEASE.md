@@ -51,7 +51,8 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
 - App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
-- iOS sharing stays off. In a future enabled build, open KeepWise manually after sharing. Check pickup on cold launch and return from the background.
+- iOS sharing stays off. In a future enabled build, only `keepwise://check` can wake the inbox.
+  If the system declines, tap Done and open KeepWise manually. Check pickup on cold launch and return from the background.
 
 ## Store listing facts (drafts; copy goes through the claims and content rules)
 
@@ -90,10 +91,16 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Checks before each submission
 
+- [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
+      `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
+      Check the app privacy manifest. Keep share-to-check out of the listing.
+
+Additional checks for a future checker-enabled release only
+
 - [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
-      list of the site the build points at. Only then configure with `node scripts/configure.mjs https://keepwise.uk
-      --checker-live`. Until then the apps say "checking opens soon" for every share, and the listing must not
-      claim share-to-check (see LISTING.md).
+      list of the site the build points at. Clear the holds below before configuring with `--checker-live`.
+      Verify the Android SEND filters, iOS scheme and embedded extension, and both privacy manifests.
+- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
       checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
       picture" and never the old picture; a share that can't be read shows the home-screen note
@@ -116,7 +123,6 @@ Before store submission (with or without the checker):
 - [ ] The live support, privacy and account-deletion contacts work (no "to be confirmed" placeholder).
 
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
-- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`

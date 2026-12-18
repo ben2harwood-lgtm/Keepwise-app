@@ -63,10 +63,11 @@ Android runs the script at page load; a newer share reaches the same process at 
   file in the app group's Caches folder (excluded from backup, file protection on, claimed by rename and deleted once
   read). A picture older than 2 minutes (text: 10 minutes) is never handed over, and is deleted the next time
   KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
-- **Checker off.** Builds omit `--checker-live`. The home screen hides the check box and nothing is sent to the checker.
-  Android reads shared text and the stream URI if present, then clears the intent before checking the flag
+- **Checker off.** Builds omit `--checker-live`. The home screen hides the checker, Android has no SEND alias,
+  and the iOS archive has no share extension or wake-up scheme. Nothing is sent to the checker.
+  If a stale intent reaches the app, Android reads shared text and the stream URI if present, then clears the intent before checking the flag
   (`SharedPayload.take` in `MainActivity.openShared`). With the flag off, it stops before reading image bytes.
-  iOS records a request ID and time locally (`ShareRequest.begin`) before checking the flag. The extension
+  If an older extension still runs, iOS records a request ID and time locally (`ShareRequest.begin`) before checking the flag. The extension
   says "opens soon" and returns without reading the shared text or image.
   No shippable build may have the flag on until the checker is live. See RELEASE.md.
 - If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")

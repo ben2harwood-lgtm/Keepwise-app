@@ -4,7 +4,7 @@
 // Writes www/site.js (read by the home screen) and the allowed hosts in capacitor.config.json.
 // Store builds always use https://keepwise.uk. Test builds may use the preview site.
 // --checker-live: shared messages and screenshots open the scam checker (/library/check). Only pass it once that page
-// is live on the site the build points at; without it, a share shows "checking opens soon" on the home screen.
+// is live on the site the build points at. OFF omits both share entries and the iOS wake-up scheme.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -13,11 +13,36 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PRODUCTION = "https://keepwise.uk";
 const ALLOWED = new Set([PRODUCTION, "https://keepwise-preview.ben2harwood.workers.dev"]);
 
+function shareEntry(xml, name, enabled) {
+  const start = "<!-- " + name + " -->\n";
+  const end = "<!-- /" + name + " -->";
+  const from = xml.indexOf(start);
+  const to = xml.indexOf(end);
+  if (from < 0 || to < from) throw new Error("Missing configuration markers for " + name);
+  const entry = enabled ? readFileSync(join(root, "scripts", name + ".xml"), "utf8") : "";
+  return xml.slice(0, from + start.length) + entry + xml.slice(xml.lastIndexOf("\n", to) + 1);
+}
+
+// Keep the standalone CheckThis target and shared sources. Only attach its copy phase
+// and build dependency to App when live. Refuse to guess if Xcode rewrites either reference.
+function configureExtension(enabled) {
+  const path = join(root, "ios/App/App.xcodeproj/project.pbxproj");
+  let project = readFileSync(path, "utf8");
+  for (const id of ["95C0BDA17FCACFEFE638BDFF", "7B8B6A47D7900FA29A85F946"]) {
+    const reference = new RegExp("^([ \\t]*)(?:// )?(" + id + " /\\* .* \\*/,)$", "gm");
+    if (project.match(reference)?.length !== 1) throw new Error("Expected one Xcode reference to " + id);
+    project = project.replace(reference, enabled ? "$1$2" : "$1// $2");
+  }
+  writeFileSync(path, project);
+}
+
 export function configure(site = PRODUCTION, { checkerLive = false } = {}) {
+  if (typeof checkerLive !== "boolean") throw new TypeError("checkerLive must be a boolean");
   const url = new URL(site);
   const origin = url.origin;
   if (!ALLOWED.has(origin)) throw new Error(`Unknown KeepWise site: ${origin}. Allowed: ${[...ALLOWED].join(", ")}`);
   const hosts = [url.host];
+  configureExtension(checkerLive);
   writeFileSync(join(root, "www/site.js"), `// Written by scripts/configure.mjs. Do not edit by hand.\nwindow.KW_SITE = ${JSON.stringify(origin)};\nwindow.KW_CHECKER_LIVE = ${checkerLive};\n`);
   const configPath = join(root, "capacitor.config.json");
   const config = JSON.parse(readFileSync(configPath, "utf8"));
@@ -31,10 +56,12 @@ export function configure(site = PRODUCTION, { checkerLive = false } = {}) {
   const next = pattern.test(plist) ? plist.replace(pattern, bound) : plist.replace(/<dict>\n/, `<dict>\n\t${bound}\n`);
   const withSite = next.replace(/(<key>KWSite<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${origin}$2`);
   const live = (text) => text.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`);
-  writeFileSync(plistPath, live(withSite));
+  writeFileSync(plistPath, shareEntry(live(withSite), "wake-scheme", checkerLive));
   // The share extension checks it too, before it reads or saves anything.
   const extPlistPath = join(root, "ios/App/CheckThis/Info.plist");
   writeFileSync(extPlistPath, live(readFileSync(extPlistPath, "utf8")));
+  const manifestPath = join(root, "android/app/src/main/AndroidManifest.xml");
+  writeFileSync(manifestPath, shareEntry(readFileSync(manifestPath, "utf8"), "send-alias", checkerLive));
   // Android reads the site for shared text from a string resource.
   const stringsPath = join(root, "android/app/src/main/res/values/strings.xml");
   const strings = readFileSync(stringsPath, "utf8");

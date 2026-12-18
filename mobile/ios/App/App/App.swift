@@ -11,6 +11,13 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
+                    // Never forward malformed wake-ups or their payloads to the web view.
+                    if url.scheme?.lowercased() == "keepwise" {
+                        if SharedInbox.isWakeURL(url), let bridge = KeepWiseBridgeViewController.current, bridge.checkerLive {
+                            bridge.openPendingShare()
+                        }
+                        return
+                    }
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in

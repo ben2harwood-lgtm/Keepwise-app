@@ -43,8 +43,9 @@
   if (!checkerLive) {
     document.getElementById("check-form").hidden = true;
     document.getElementById("check-intro").hidden = true;
-    document.getElementById("checker-off-note").hidden = false;
+    document.getElementById("check-card").hidden = true;
   } else {
+    document.getElementById("check-card").hidden = false;
     document.getElementById("check-form").hidden = false;
     document.getElementById("check-intro").hidden = false;
   }

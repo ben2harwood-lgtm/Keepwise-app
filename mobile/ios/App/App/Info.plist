@@ -12,6 +12,8 @@
 	<string>https://keepwise.uk</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- wake-scheme -->
+	<!-- /wake-scheme -->
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
