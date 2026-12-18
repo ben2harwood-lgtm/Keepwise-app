@@ -4594,6 +4594,186 @@
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
+      "id": "CLM-1015",
+      "wording": "Built by an educator and a father, for families facing the AI age.",
+      "sources": [
+        "components/trust/People.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1016",
+      "wording": "Taught in international schools",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1017",
+      "wording": "Father",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1018",
+      "wording": "I've worked in education for years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly.",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1019",
+      "wording": "What KeepWise is, exactly",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1020",
+      "wording": "KeepWise is plain, practical guidance for families on scams, AI, apps, games, devices, screen time and privacy, checked against named sources.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1021",
+      "wording": "Free guides, each dated and sourced.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1022",
+      "wording": "A first-phone plan made from your answers.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1023",
+      "wording": "An AI course for parents.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1024",
+      "wording": "It isn't monitoring software or emergency help.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1025",
+      "wording": "See what you get",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
       "id": "CLM-205",
       "wording": "Pause before sending money. Call your child on the number you already have for them. Keep that contact even if the message asks you to replace it.\n\nIf you’ve already paid, call your bank now on the number on your card and ask whether they can stop or recall the transfer.\n\nIt’s hard to leave a message unanswered when you think your child is stuck. You can still help while you check. If their usual phone goes to voicemail, try someone who might be with them. Ask that person to get in touch with your child and have them call you.\n\nAvoid offering clues in the new chat. Even asking “Is that you, Sam?” gives the sender a name. Wait until you’ve spoken independently before discussing the bill.\n\n## Fictional example\n\n“Hi Mum, phone broke. Save this number instead. Can you pay my rent while I sort the banking app?”\n\n## What to do now\n\n1. Leave the new number unanswered and hold off on the transfer.\n2. Ring your child using the contact you saved before this message.\n3. If you can’t get through, try another relative or someone who is with them.",
       "sources": [
@@ -7510,23 +7690,6 @@
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
-      "id": "CLM-850",
-      "wording": "Built by an educator and a neuroscientist, for parents.",
-      "sources": [
-        "components/trust/People.tsx"
-      ],
-      "surfaces": [
-        "/about",
-        "/trust/people"
-      ],
-      "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
-      "owner": "KW-TRUST-A",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
-    },
-    {
       "id": "CLM-851",
       "wording": "Why we started",
       "sources": [
@@ -7537,8 +7700,8 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
+      "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
@@ -7554,8 +7717,8 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
+      "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
@@ -7607,23 +7770,6 @@
       "kind": "boundary",
       "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
       "scope": "Ben only. No adviser or institutional endorsement.",
-      "owner": "KW-TRUST-A",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
-    },
-    {
-      "id": "CLM-856",
-      "wording": "Master’s degree in neuroscience",
-      "sources": [
-        "content/trust/people.json"
-      ],
-      "surfaces": [
-        "/about",
-        "/trust/people"
-      ],
-      "kind": "boundary",
-      "evidence": "Lisa to confirm the description and supply the exact credential. Draft from the 17 December brief.",
-      "scope": "Lisa only. No adviser or institutional endorsement.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
