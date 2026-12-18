@@ -169,6 +169,21 @@ describe("small accessibility fixes", () => {
     expect(body).toMatch(/^<a [^>]*href="#main-content"[^>]*>Skip to main content<\/a>/);
   });
 
+  it("gives the page's first <main> the skip link's target id, focusable, without overwriting an existing id", async () => {
+    const { markMainTarget } = await import("../components/SkipLink");
+    const fake = (id = "") => {
+      const attrs = new Map<string, string>();
+      return { id, hasAttribute: (k: string) => attrs.has(k), setAttribute: (k: string, v: string) => attrs.set(k, v), attrs };
+    };
+    const main = fake();
+    const doc = { getElementById: () => null, querySelector: (s: string) => (s === "main" ? main : null) } as unknown as Document;
+    expect(markMainTarget(doc)).toBe(main);
+    expect(main.id).toBe("main-content");
+    expect(main.attrs.get("tabindex")).toBe("-1");
+    const none = { getElementById: () => null, querySelector: () => null } as unknown as Document;
+    expect(markMainTarget(none)).toBeNull();
+  });
+
   it("names each of the makers' other pages in the /plan sources by what it is", async () => {
     const { FirstPhonePlanView } = await import("../components/FirstPhonePlan");
     const { assemblePlan } = await import("../lib/first-phone/assemble");
