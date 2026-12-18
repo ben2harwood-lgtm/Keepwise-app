@@ -439,7 +439,7 @@ const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, £250 lands in your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
       miss1516("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank may take it back from you. Look at who has really lost out here."),
       ok("Send nothing. Tell your bank who asked and why", "Yes. Being paid first, then asked to pass money on, is a known pattern."),
-      miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. A payment can show as cleared and be taken back days later. Look at your bank’s own help page on payments you didn’t expect."),
+      miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. A payment that shows in your account can be taken back later if it turns out to be fake. Look at your bank’s own help page on payments you didn’t expect."),
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
     { kind: "choice", title: "A friend’s offer", lead: "The rule “don’t pay first” doesn’t fit this one, because nobody asks you to pay. Your friend says they earn £50 a week from a “payments job”. They message you.", message: { from: "Your friend (made up)", text: "My boss needs more accounts. Let them pay into yours as well. You get £20 each time, just give me your sort code and number." }, options: [
@@ -454,11 +454,11 @@ const AGES_15_16: Activity[] = [{
   mission: { title: "Bank app check", steps: [
     "Open your bank app’s security settings together.",
     "Turn on payment notifications and check the app lock.",
-    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you think it’s a scam.",
+    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
     "Next week, look at the job posts in your feed and sort them: pays you, or asks for money.",
     "Agree one if-then: “If a job asks me to pay or to pass money on, then I stop and tell my bank and a grown-up.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["Have you seen job offers like this online?", "What would a real first job ask you for?"],
+  talk: ["What would a real first job ask you for, and what would it never ask for?", "If a friend told you about a job that pays into your account, what would you say?", "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row."],
 }, {
   id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 12,
   summary: "After this, you can check what comes up when someone searches your name, and change what you can.",
@@ -495,7 +495,7 @@ const AGES_15_16: Activity[] = [{
     "In a month, search again and see what changed.",
     "Agree one if-then: “If I find something I’d rather wasn’t public, then I change it that day and tell a grown-up if I can’t.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
-  talk: ["What surprised you?", "What would you like your online self to say?"],
+  talk: ["What came up when you searched your name, and what would you change?", "What would you say to a friend whose old page shows where they live?", "Adult: if your teen finds something they’d rather hide, say “thanks for showing me, what would help?” Don’t ask for the details. Stop if it feels like a telling-off."],
 }, {
   id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 12,
   summary: "After this, you can set up a strong sign-in for an account and say what to do when someone asks you for a code.",
@@ -513,7 +513,7 @@ const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "Choosing a password", lead: "You’re making a new account. What do you pick?", options: [
       miss1516("Your name and birth year", "Not quite. People can guess it from your profile. Look at what a stranger could find out about you."),
       hmm("Three random words you remember, the same on all your accounts", "Long and random is good. Using it everywhere is the problem, so use a different one each time."),
-      ok("A passkey, or a long password from a password manager", "Yes. The NCSC says passkeys first, and a password manager makes long passwords easy."),
+      ok("A passkey, or a long password from a password manager", "Yes. The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy."),
     ] },
     { kind: "choice", title: "A friend asks for a code", lead: "Passwords aren’t the only thing people ask for. A text arrives with a sign-in code you didn’t ask for. Seconds later, your friend messages you.", message: { from: "Your friend (made up)", text: "omg sorry, I typed your number by mistake. Can you send me the code that just came? I’m locked out" }, options: [
       miss1516("Send it, it’s your friend", "Not quite. A code opens an account, and it may not be your friend sending this. Look at who the code is really for."),
@@ -531,7 +531,7 @@ const AGES_15_16: Activity[] = [{
     "Next week, check that you can still get into both accounts with the new sign-in.",
     "Agree one if-then: “If anyone asks me for a code or a password, then I say no and tell a grown-up.”",
   ] },
-  talk: ["Which accounts would you most hate to lose?", "Does anyone else know your passwords?"],
+  talk: ["Which account would you most hate to lose, and is it locked with two-step yet?", "What would you say if a friend asked you for a code?", "Adult: if your teen says they’ve shared a code or password, say “thanks for telling me, let’s change it now.” Don’t ask whose fault it was. Stop if it gets heated."],
 }, {
   id: "buying-and-selling", title: "Buying and selling online", pillar: "spot", minutes: 12,
   summary: "After this, you can keep a deal in the app, and check a payment is real before you hand anything over.",
@@ -544,7 +544,7 @@ const AGES_15_16: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Selling old clothes or buying a second-hand console is normal. Many problems start when someone moves the deal off the app.",
-      "Inside the app, there’s often some buyer or seller help. Outside, there usually isn’t. The rule: payment and chat stay in the app.",
+      "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t. The rule: payment and chat stay in the app.",
     ] },
     { kind: "choice", title: "A bargain", lead: "A console is half the usual price. The seller wants payment first, by bank transfer. What do you do?", options: [
       ok("Walk away, or pay through the app checkout", "Yes. A low price plus “pay first by transfer” is a pattern."),
@@ -567,7 +567,7 @@ const AGES_15_16: Activity[] = [{
     "Next time you buy or sell, check the payment is in your own account before you hand anything over.",
     "Agree one if-then: “If anyone asks me to move a deal off the app, then I say no and tell a grown-up.”",
   ] },
-  talk: ["Have you bought or sold anything online?", "What went well?"],
+  talk: ["What was the last thing you bought or sold online, and how did you pay?", "What would you say to a buyer who wants to move the chat to another app?", "Adult: if your teen says a deal went wrong, say “that happens, what would you do differently?” and leave it there. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 17 to 18 ---------- */
