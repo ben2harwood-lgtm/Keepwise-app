@@ -53,6 +53,8 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
+**Before we start (recall from session 1).** Last time, a message asked for something and we called back on a number we already had. Say out loud what we did, and why. The grown-up listens. If they can't remember, say "Here's a clue: it began with a pause." Then move on.
+
 **The quiz sheet**
 
 Your grown-up is about to print the answer sheet for the town quiz. What do you say?
@@ -62,8 +64,8 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 > The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
 
 - “Print Blue Plum.”
+- “Ask the chatbot to say it again, to be sure.”
 - “Leave that answer blank for now.”
-- “Ask the chatbot to say it again.”
 
 **After the choice.** Let the child try again if needed. There’s room to fill it in later. Where could you find the words in the logbook?
 
@@ -71,11 +73,12 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 
 - Reed Yard archive
 - Quiz help
+- Town library information desk
 
 **After the check.** The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.
 
 **After the opening check:** "A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes
-they are, and sometimes it makes things up, even books that don't exist. So we find it before we use it."
+they are, and sometimes they aren't. So we find it before we use it."
 
 **The case.** A chatbot answer on screen:
 > "An octopus has three hearts. Source: Sea Secrets Annual, volume 12, page 88."
@@ -90,7 +93,7 @@ And a bookshelf picture with about twenty book spines. "Sea Secrets Annual" isn'
 
 **The trail.** Child taps the sentence that really says the fact (Card 1). Then looks for "Sea Secrets Annual" on the
 shelf, and doesn't find it there.
-Reveal: "The fact is true! The aquarium sheet says so. But we haven't found the book the chatbot named, so we can't use it as our source. Card 2 is about an
+Reveal: "The aquarium sheet says so. But we haven't found the book the chatbot named, so we can't use it as our source. Card 2 is about an
 octopus but doesn't say anything about hearts. So we keep the fact and use the real source."
 
 **Fresh case.**
@@ -100,13 +103,18 @@ Reveal: "The source corrects the chatbot. We use what the source says."
 
 **Write it down:** "Before I put an AI fact in my work, I ____" · "A good place to check is ____".
 
+**Teach it back.** Tell your grown-up what we do before we use a fact from a chatbot, and how we found the real source today. No peeking. The grown-up asks one question: "What did we do when we couldn't find the book?" A pause is fine.
+
+**Your if-then plan.** Say out loud: "If a chatbot gives me a fact and a book or a page number, then I look for the book before I use the fact."
+
 **Ending screen:** "Rule two: find it before you use it."
-**Tonight, off-screen:** the grown-up asks a chatbot on their own account, while you watch, for a fact about your favourite animal, then find it in a book
-or on a trusted site.
+**Mission this week:** pick one person at home, say their name now, and choose the day. Ask them for a fact about your favourite animal, then find it together in a book or on a trusted site, without using a chatbot on your own account.
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**Before we start (recall from session 1).** What are the four things to look out for, and what is the check? Say it in your own words. The adult listens, and if a part is missing says "Good start. What else was on the list?" without giving the answer.
 
 **The stadium caption**
 
@@ -126,6 +134,7 @@ You’re writing a caption for the school sports page. What goes under your phot
 
 - Brindle club secretary
 - Stadium facts line suggested by the tool
+- School sports page editor
 
 **After the check.** The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.
 
@@ -159,12 +168,18 @@ destroyed" and corrects the architect (Wren, not Newton). The date and the baker
 **Write it down:** "When an AI gives me a fact for school, I ____ before I use it" · "If I can't find it anywhere, I
 ____".
 
+**Teach it back.** Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet, using the Apollo or Great Fire case. No notes. The adult asks: "What do you do with something nobody has found?"
+
+**Your if-then plan.** Say out loud: "If an AI gives me a quote, then I look for the quote in the original before I use it."
+
 **Ending screen:** "Find it before you use it."
-**Tonight, off-screen:** show an adult one thing a chatbot got wrong, and where you found the right answer.
+**Mission this week:** choose one person, such as a sibling, a friend or a grandparent, and a day. Show them one thing a chatbot got wrong and where you found the right answer.
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
+
+**Before we start (recall from session 1).** A caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it out loud. The adult listens.
 
 **Costing a print run**
 
@@ -184,6 +199,7 @@ You’ve taken your first paid order for gig posters. You need to quote a price 
 
 - Discounts desk listed in the AI reply
 - Ink Orchard orders
+- Friend who printed posters last year
 
 **After the check.** The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.
 
@@ -204,10 +220,16 @@ sentence they'd actually put in the essay.
 | "Blue light is the main cause" | Hold | Nothing provided supports "main cause" |
 | Teen's own sentence | e.g. "Guidance suggests a regular bedtime and keeping screens out of the bedroom." | Backed by the page provided |
 
-**Coach the adult:** the teen shows the adult how to check one AI-provided reference in under two minutes, on the
+**Teach it back.** The teen explains to the adult why a reference that looks real still has to be found and read, using the sleep essay. No notes. The adult asks: "What would you write instead?"
+
+**Show the adult:** the teen shows the adult how to check one AI-provided reference in under two minutes, on the
 adult's own example if they have one.
 
+**Your if-then plan.** Say out loud: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
+
 **Write it down:** "My rule for citations from AI: ____".
+
+**Mission this week:** pick one adult or classmate and a day. Show them how to check one AI-provided reference, on their own example if they have one.
 
 ## A week later
 
@@ -230,6 +252,7 @@ You’re helping make a radio show. Your grown-up is about to read this out. Wha
 **Who can read you the guide?** Choose a call for your grown-up to make.
 
 - Guide orders
+- Town newsletter editor
 - Moss Hall desk
 
 **After the check.** The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.
@@ -243,7 +266,7 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 > The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet.
 
 - Say I’ll get the details before we plan the trip
-- Tell everyone to turn up on Wednesday
+- Tell everyone to turn up on Wednesday, since the planner said so
 - Tell my cousin there’s no workshop
 
 **After the choice.** There’s time to find out whether you need to book.
@@ -251,6 +274,7 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 **Who has the leaflet?** Which contact do you choose for the summer timetable?
 
 - Day trips line in the AI answer
+- Cousin
 - Ripple Mill desk
 
 **After the check.** The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.
@@ -273,6 +297,7 @@ You’ve been offered a weekend shift across town. This answer would make the jo
 
 - Copper Loop pass office
 - Fares helpline supplied by the chatbot
+- Friend with the same pass
 
 **After the check.** The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.
 
