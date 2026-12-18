@@ -7818,6 +7818,374 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1400",
+      "wording": "Ask KeepWise",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.heading), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1401",
+      "wording": "Answers are taken word for word from KeepWise guides and app pages, with the sources shown.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "sources",
+      "evidence": "The only shipped provider (lib/ask/provider.ts stubProvider) copies whole sentences from library passages; lib/ask/answer.ts checkAnswer rejects any sentence not found verbatim in a cited passage; tests/ask/question-set.test.ts.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1402",
+      "wording": "Don’t include names, contact details or anything about a child. We don’t keep your question.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "privacy",
+      "evidence": "app/ask/action.ts keeps the question in the request only; supabase/migrations/kw_ask.sql stores counts only; tests/ask/ask-action.test.ts checks nothing but counts reaches the database.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1403",
+      "wording": "Your question",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.label), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1404",
+      "wording": "From our guides:",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "sources",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.answerLead), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1405",
+      "wording": "Sources used",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "sources",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.sourcesHeading), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1406",
+      "wording": "Official pages this guide was checked against",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "sources",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.officialSources), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1407",
+      "wording": "I can’t check your devices or decide for you.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/ask/rules.ts CHECK rule and the fixed boundary line on every answer.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1408",
+      "wording": "I couldn’t find this in KeepWise’s guides, so I won’t guess.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.unsure), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1409",
+      "wording": "That question is too broad for me to answer from our guides. Try naming the app, device or message you mean.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.ambiguous), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1410",
+      "wording": "I can’t give medical, legal or financial advice. Please speak to a qualified professional.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.advice), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1411",
+      "wording": "I can’t help identify or find a specific person.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.person), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1412",
+      "wording": "I can’t check your devices, links or messages.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.check), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1413",
+      "wording": "I can only answer questions about KeepWise’s guides.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.offTopic), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1414",
+      "wording": "Please ask again without names, contact details, addresses, schools or dates of birth. Nothing you typed was kept.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/ask/rules.ts refuses before retrieval or counting; nothing is stored (kw_ask.sql holds counts only).",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1415",
+      "wording": "Please keep your question under 280 characters.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.length), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1416",
+      "wording": "This sounds like something happening now. Ask KeepWise can’t help with that.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.emergencyLead), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1417",
+      "wording": "Open the emergency signpost",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "boundary",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.emergencyLink), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1418",
+      "wording": "questions left this month",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "access",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.remaining), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1419",
+      "wording": "You’ve reached this month’s question limit. It resets on the first day of next month.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "access",
+      "evidence": "kw_ask_take counts per calendar month (Europe/London) and refuses at the cap (lib/ask/limits.ts, default 30).",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1420",
+      "wording": "Ask KeepWise is paused for today. Please try again tomorrow.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "access",
+      "evidence": "kw_ask_take daily allowance from ASK_DAILY_COST_CAP_PENCE, fails closed (lib/ask/limits.ts).",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1421",
+      "wording": "Ask KeepWise is not available yet",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "access",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.unavailable), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
+    },
+    {
+      "id": "CLM-1422",
+      "wording": "Sign in in a new tab, then reload this page.",
+      "sources": [
+        "lib/ask/copy.ts"
+      ],
+      "surfaces": [
+        "/ask"
+      ],
+      "kind": "access",
+      "evidence": "Ask KeepWise copy (lib/ask/copy.ts askCopy.signIn), behaviour in lib/ask/rules.ts and lib/ask/answer.ts, frozen set tests/ask/question-set.json.",
+      "scope": "Ask KeepWise only (KW-ASK1), dark behind ASK_KEEPWISE for named local testers. Not on the launch list.",
+      "owner": "KW-ASK1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the provider, the screening rules, the caps or what is stored changes."
     }
   ]
 }

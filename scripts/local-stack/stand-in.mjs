@@ -21,6 +21,7 @@ const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_e
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
 const FUNCTIONS = [
   ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
+  ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome"] : []),
   "kws_prepare_upgrade", "kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
   "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
