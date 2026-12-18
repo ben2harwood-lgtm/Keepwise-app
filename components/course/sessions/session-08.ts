@@ -165,7 +165,7 @@ export const ROUTES: readonly Route[] = [
             ["The sender might collect the fee.", "Leave the page and open the courier app yourself."]),
           ok("Leave it; check in the courier's own app", "Yes. The ask is money, fast, through a route the message gave you.",
             ["The link stays closed.", "You can look for the parcel in the app."]),
-          hmm("Reply \"stop\" to the sender", "Replying tells them your number works. Leave it and check the courier's own app.",
+          hmm("Reply \"stop\" to the sender", "Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
             ["The sender knows your number is active.", "The link stays closed."]),
         ],
       },
@@ -205,7 +205,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine: nothing to do", "Yes. D has a typo and it's the honest one. Spelling isn't the test any more, and it asks for nothing.",
             ["Your kit stays at home.", "You can wait for the next session."]),
-          hmm("Reply to ask the club if it's real", "You don't need to: it asks for nothing and the club site says the same.",
+          hmm("Reply to ask the club if it's real", "Asking is never wrong. Here you don't need to: it asks for nothing and the club site says the same.",
             ["The club says yes, it's real.", "You can wait for the next session."]),
           hmm("It's a scam: look at the typo", "Spelling isn't the test any more. What does it ask? Nothing.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
@@ -343,8 +343,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Genuine", "Yes. It asks nothing, and it's already in the real app.",
             ["The entry matches your payment.", "There’s nothing else to send."]),
-          hmm("Reply to the notification to check", "It's inside your own bank's app and asks for nothing. There's nothing to reply to.",
-            ["A reply goes nowhere.", "Compare it with the purchase you made."]),
+          hmm("Call the bank to check it", "Calling is never wrong. Here the notification is already in your bank's own app about a payment you made, so there's nothing to fix.",
+            ["The bank says the payment is yours.", "Compare it with the purchase you made."]),
           hmm("Leave it: it could be a scam", "It's inside your bank's own app, about a payment you made. This one is real.",
             ["An ordinary payment might cause needless worry.", "Compare it with the purchase you made."]),
         ],

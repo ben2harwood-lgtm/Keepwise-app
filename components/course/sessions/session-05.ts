@@ -225,7 +225,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Yes", "Yes. It's yours, for fun.",
             ["You hear another way to tell the story.", "You choose which voice you prefer."]),
-          hmm("Yes, and hand it in as your own work", "Fun is fine here. Handing it in is a different step, and the rule for that is the school's.",
+          hmm("Yes, and hand it in as your own work", "Handing it in as yours when it isn't is the problem. Ask your teacher what's allowed.",
             ["You hear another way to tell the story.", "Ask your teacher before it goes in any work."]),
           hmm("No", "Nobody marks this. It's your choice.",
             ["You might miss a fun experiment.", "Try a variation and keep your original too."]),

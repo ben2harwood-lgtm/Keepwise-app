@@ -131,7 +131,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 9",
         message: { from: "Grandad (saved)", text: "Well done in your play today!" },
         options: [
-          hmm("Call Grandad to check", "You can, but it asks for nothing. Save calling back for a request to go somewhere or change who collects you."),
+          hmm("Call Grandad to check", "Calling is never wrong. For a message that asks for nothing, you don't need to. Save it for a request to go somewhere or change who collects you."),
           ok("It's fine: say thank you", "Yes. Genuine. A change to who collects you or where would be different: check that with your own grown-up first, even from a usual number."),
           hmm("It's a trick", "It asks for nothing. Rejecting everything has a cost."),
         ],

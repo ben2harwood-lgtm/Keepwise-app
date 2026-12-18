@@ -215,7 +215,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine to believe", "Yes. And there's still no need to forward it.",
             ["The street matches the report on the news site.", "You can show where the news came from."]),
-          hmm("Share it so others know", "Believing it is fine, but there's no need to pass it on. People can follow the outlet themselves.",
+          hmm("Share it so others know", "Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.",
             ["The post spreads wider than the outlet's own.", "You can show where the news came from."]),
           hmm("Hold it", "The outlet posted it on its own account and its website. This one checks out.",
             ["You might miss a current local report.", "Compare the post with the news site."]),

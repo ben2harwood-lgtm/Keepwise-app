@@ -327,7 +327,7 @@ export const ROUTES: readonly Route[] = [
         ...help.details,
         title: "The health and family details",
         options: [
-          hmm("Keep them, and ask the AI to keep them private", "Asking isn't something you can check. Take them out and decide yourself who knows.",
+          no("Keep them, and ask the AI to keep them private", "Asking isn't something you can check. Take them out and decide yourself who knows.",
             ["The AI replies kindly, but you can't tell where the details end up.", "Take them out and decide later."]),
           hmm("Keep them in the prompt", "They're sensitive. Who should decide who knows?",
             ["Your personal history could reach a wider audience.", "Keep it in a private draft while you decide."]),

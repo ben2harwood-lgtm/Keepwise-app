@@ -120,7 +120,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("It matches", "Yes. Good sources often do. You can believe this one.",
             ["Both cards point to Friday.", "You can mark sports day together."]),
-          hmm("Ask the school to say it again", "You could, but the calendar already says the same. When sources match, that's a good sign.",
+          hmm("Ask the school to say it again", "Asking is never wrong. Here you don't need to: the calendar already says the same, and matching sources are a good sign.",
             ["Someone at school says yes, Friday.", "You can mark sports day now."]),
           hmm("It's a trick", "Checking is good, and this one checks out. The calendar says the same.",
             ["You might miss sports day.", "Check the two days side by side."]),
