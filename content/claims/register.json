@@ -7869,7 +7869,7 @@
     },
     {
       "id": "CLM-2453",
-      "wording": "A payment that shows in your account can be taken back later if it turns out to be fake.",
+      "wording": "A cheque that looks cleared can be taken back once the bank finds it was fake.",
       "sources": [
         "lib/academy/tracks.ts"
       ],
@@ -7877,8 +7877,8 @@
         "/academy"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Action Fraud, counterfeit cheques (actionfraud.police.uk/fraud-protection/counterfeit-cheques): when a cheque is found to be fake, the bank debits its value from your account. Also Lloyds Bank cheque-fraud guidance, which says to check with the bank that a cheque has definitely been paid in. Child-facing line is about fake or fraudulent payments only.",
-      "scope": "Ages 15 to 16 academy activity “Easy money job offers”, feedback on waiting for a payment to show.",
+      "evidence": "Read 2026-12-18. Action Fraud, counterfeit cheques (actionfraud.police.uk/fraud-protection/counterfeit-cheques): when the banking system identifies a cheque as a fake, the bank debits its value from your account. Lloyds Bank cheque-fraud guidance: check with the bank that a cheque has definitely been paid in. Wording is about fake cheques only.",
+      "scope": "Ages 15 to 16 academy activity “Easy money job offers”, a made-up cheque paid in by a fake employer.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."

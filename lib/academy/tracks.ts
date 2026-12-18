@@ -436,10 +436,10 @@ const AGES_15_16: Activity[] = [{
       "Part-time work from home can be real. But some “jobs” are built to take money from you, not pay you.",
       "The rule: a real job pays you. It doesn’t ask you to pay first, for a kit, training or a sign-up fee.",
     ] },
-    { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, £250 lands in your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
+    { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, a cheque for £250 is paid into your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
       miss1516("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank may take it back from you. Look at who has really lost out here."),
       ok("Send nothing. Tell your bank who asked and why", "Yes. Being paid first, then asked to pass money on, is a known pattern."),
-      miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. A payment that shows in your account can be taken back later if it turns out to be fake. Look at your bank’s own help page on payments you didn’t expect."),
+      miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. A cheque that looks cleared can be taken back once the bank finds it was fake. Look at your bank’s own help page on payments you didn’t expect."),
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
     { kind: "choice", title: "A friend’s offer", lead: "The rule “don’t pay first” doesn’t fit this one, because nobody asks you to pay. Your friend says they earn £50 a week from a “payments job”. They message you.", message: { from: "Your friend (made up)", text: "My boss needs more accounts. Let them pay into yours as well. You get £20 each time, just give me your sort code and number." }, options: [
