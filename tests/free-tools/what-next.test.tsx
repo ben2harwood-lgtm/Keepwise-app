@@ -37,7 +37,8 @@ describe("What next", () => {
     for (const [path, element] of pages) {
       const html = renderToStaticMarkup(element);
       expect(html, path).not.toContain("Share this page link");
-      if (path === "/checklist" || path === "/sample") expect(html).toContain("See the household membership");
+      // Held until /pricing is back on the launch list (checkout open; lib/release.ts pricingShown).
+      if (path === "/checklist" || path === "/sample") expect(html).not.toContain("See the household membership");
       if (path.startsWith("/guides/")) expect(html).toContain("Remind me to recheck");
     }
   });
@@ -58,7 +59,7 @@ describe("What next", () => {
       expect(isFreeSitePath(target)).toBe(true);
       expect(servedPath(target)).toBe(target);
       const urgent = path === "/first-hour" || path === "/emergency";
-      const sales = release === "r1" && !urgent;
+      const sales = false; // no membership link on any release while /pricing is held (checkout not open)
       expect(ending.querySelectorAll("a").map((a: Element) => a.getAttribute("href")), path)
         .toEqual(sales ? [target, "/pricing"] : [target]);
       expect(page.querySelectorAll("main [data-kw-buy]"), path).toHaveLength(sales ? 1 : 0);

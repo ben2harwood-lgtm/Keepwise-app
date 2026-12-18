@@ -11,7 +11,7 @@ import { canAccessLibrary } from "../../lib/guard";
 import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
-import { isFreeSiteOnly } from "../../lib/release";
+import { isFreeSiteOnly, pricingShown } from "../../lib/release";
 
 // Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
 export const dynamic = "force-dynamic";
@@ -46,8 +46,8 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly}>
-              {!freeOnly && !isMember && !notice && <PurchaseNotes surface="/plan" />}
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={pricingShown()}>
+              {pricingShown() && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>
         </section>

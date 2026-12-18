@@ -54,7 +54,7 @@ export function Moments() {
         <div className="kw-home-head">
           <p className="kw-home-label">What it feels like</p>
           <h2 id="kw-moments-title" className="kw-home-h2">
-            {moments.length < 7 ? "What you can try with your family." : "Seven moments that turn worry into a family routine."}
+            {moments.length < MOMENTS.length ? "What you can try with your family." : "Six moments that turn worry into a family routine."}
           </h2>
           {moments.some(m => m.status === "planned") && <p className="kw-home-sub">Some are ready today. The rest are being built, and each is marked.</p>}
         </div>

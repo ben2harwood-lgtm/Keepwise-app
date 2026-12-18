@@ -15,7 +15,11 @@ describe("KW-A8 locked library view", () => {
   it("signed out: a sign-in link and the buy box", () => {
     expect(signedOut).toContain('href="/sign-in?next=/library"');
     expect(signedOut.match(/data-buy-box/g)).toHaveLength(1);
-    expect(signedOut).toContain('href="/checkout/system"');
+    // /pricing is held off the launch list until checkout opens, so the buy link is hidden; it returns with /pricing.
+    expect(signedOut).not.toContain('href="/checkout/system"');
+    vi.stubEnv("LAUNCH_ALL", "1");
+    expect(renderToStaticMarkup(<LibraryLockedView email={null} />)).toContain('href="/checkout/system"');
+    vi.unstubAllEnvs();
     expect(text(signedOut)).not.toContain("Signed in as");
   });
   it("signed in without a paid purchase: says so, with the buy box", () => {

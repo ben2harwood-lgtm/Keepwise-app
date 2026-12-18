@@ -11,7 +11,7 @@ import { availability, type Availability } from "../../components/marketing/prod
 import { displayItems, servedPath } from "../../components/marketing/served";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
-import { salesShown } from "../../lib/release";
+import { pricingShown } from "../../lib/release";
 
 export const metadata: Metadata = {
   ...searchMetadata("/how-it-works"),
@@ -63,7 +63,7 @@ const steps: Step[] = [
 
 /** /how-it-works: the journey from a free start to a plan kept current. Team 7 (Style). */
 export default function HowItWorksPage() {
-  const sales = salesShown();
+  const sales = pricingShown();
   const visibleSteps = steps.map(step => ({ ...step, items: displayItems(step.items) }))
     .filter(step => step.items.length > 0);
   return (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { salesShown } from "../../lib/release";
+import { pricingShown } from "../../lib/release";
 import { prompts } from "./prompts";
 import { PrintButton } from "./PrintButton";
 export const metadata = { ...searchMetadata("/checklist"), title: "Free First Phone checklist" };
@@ -32,7 +32,7 @@ export default function ChecklistPage() {
     <p><PrintButton /></p>
     <WhatNext page="/checklist">
       <p><Link href="/sample">Try a fictional sample plan</Link> or <Link href="/start">make your own plan</Link>.</p>
-      {salesShown() && <p data-kw-buy=""><Link href="/pricing">See the household membership</Link></p>}
+      {pricingShown() && <p data-kw-buy=""><Link href="/pricing">See the household membership</Link></p>}
     </WhatNext>
   </div></section></main><SiteFooter /></>;
 }

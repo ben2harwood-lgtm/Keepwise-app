@@ -20,6 +20,7 @@ import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/bi
 import { RefundedHelp } from "../../../components/StandingNote";
 import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../../../lib/membership";
 import { RENEWAL_PATH } from "../../../lib/launch";
+import { pricingShown } from "../../../lib/release";
 
 export const dynamic = "force-dynamic";
 
@@ -175,9 +176,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
               </form>}
               <p className={styles.actions}>
-                <Link className="button button-secondary" href="/pricing" data-kw-buy>
+                {pricingShown() && <><Link className="button button-secondary" href="/pricing" data-kw-buy>
                   Back to pricing
-                </Link>{" "}
+                </Link>{" "}</>}
                 <Link className="button button-secondary" href="/start">
                   Answer the questions first, free
                 </Link>

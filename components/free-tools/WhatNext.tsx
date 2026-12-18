@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { nextTools, type ToolPage } from "../../lib/free-tools/next";
 import type { Guide } from "../../lib/guides";
-import { salesShown } from "../../lib/release";
+import { pricingShown } from "../../lib/release";
 import { SharePageButton } from "./SharePageButton";
 import styles from "./FreeTools.module.css";
 
@@ -16,7 +16,7 @@ export function WhatNext(props: Props) {
 
   const path = props.page === "guide" ? `/guides/${props.guide.slug}` as const : props.page;
   const next = nextTools[props.page === "guide" && props.guide.areaSlug === "devices-and-home" ? "deviceGuide" : props.page];
-  const showMembership = path !== "/emergency" && path !== "/first-hour" && salesShown();
+  const showMembership = path !== "/emergency" && path !== "/first-hour" && pricingShown();
   return (
     <section className={`${styles.panel} ${styles.solidPanel} ${styles.screenOnly}`} aria-labelledby="what-next">
       <h2 id="what-next" className={styles.panelTitle}>What next?</h2>

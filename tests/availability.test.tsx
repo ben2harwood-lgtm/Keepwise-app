@@ -45,11 +45,11 @@ it("keeps privacy visible and only offers pricing from Trust when served", () =>
   expect(money().querySelector('a[href="/privacy"]')).toBeTruthy();
   expect(money().text).not.toContain("what membership costs");
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
-  expect(money().querySelector('[data-kw-buy] a[href="/pricing"]')).toBeTruthy();
-  const { servedPath } = release;
-  vi.spyOn(release, "servedPath").mockImplementation(path => path === "/pricing" ? undefined : servedPath(path));
+  // /pricing is held off the launch list until checkout opens (lib/release.ts pricingShown).
   expect(money().querySelector('a[href="/pricing"]')).toBeNull();
   expect(money().querySelector('a[href="/privacy"]')).toBeTruthy();
+  vi.stubEnv("LAUNCH_ALL", "1");
+  expect(money().querySelector('[data-kw-buy] a[href="/pricing"]')).toBeTruthy();
 });
 
 it.each(["check-ai-answers-another-way", "dont-trust-how-it-looks-or-sounds"])(
@@ -73,7 +73,9 @@ it("distinguishes a member benefit from a free link on all three pages", () => {
     const pack = items.find(item => item.includes("Step-by-step set-up and printable pack"));
     expect(pack).toContain(">With membership<");
     expect(pack).not.toMatch(/<a |Available now/);
-    expect(items.find(item => item.includes('href="/library/household"'))).toContain(">With membership<");
+    // Members-only household features are listed as plain text: public pages never link into the library.
+    expect(html).not.toContain('href="/library/household"');
+    expect(items.find(item => item.includes("Household map"))).toContain(">With membership<");
     expect(items.find(item => item.includes('href="/code-word"'))).toContain(">Available now<");
     for (const item of items.filter(row => row.includes(">Available now<"))) {
       const href = item.match(/href="([^"]+)"/)?.[1];
@@ -144,7 +146,7 @@ it("withdraws the printable pack from lists and membership summaries if its rout
   vi.spyOn(release, "servedPath").mockImplementation(path =>
     path === "/library/first-phone/pack" ? undefined : servedPath(path));
   for (const html of pages()) {
-    expect(html).toContain('href="/library/household"');
+    expect(html).toContain("Household map");
     expect(html.match(/printable pack|Membership today|What membership gives you today/gi)).toBeNull();
   }
 });
