@@ -298,7 +298,7 @@ export function SessionPlayer({
     chooseRoute({
       ...TOGETHER, name: "Another message", how: "", practice: true,
       steps: [returnCards[number - 1], {
-        kind: "end", title: "Time to pause", body: ["You can try a different message next time."],
+        kind: "end", title: "Time to pause", body: ["Choose “Try another message” for a different case while this page is open, or pick another card on paper."],
       }],
     });
   }
@@ -306,7 +306,7 @@ export function SessionPlayer({
   const practiceOffer = returnCards && finished && !changing && (
     <div className={styles.track}>
       <p id="practice-note" className={styles.text}>
-        If you marked this session finished, choosing another message saves its case number in this browser. We don’t save your answers.
+        If this session is marked finished in this browser, we’ll try to save the new case number here when you choose another message. Someone else using this browser could tell which case you tried. We don’t save your answers.
       </p>
       <button type="button" className="button button-secondary" aria-describedby="practice-note" onClick={tryAnother}>
         Try another message
@@ -488,7 +488,7 @@ export function SessionPlayer({
         {step.title}
       </h2>
       {course && <p id={inPhone ? "phone-practice" : undefined} className={styles.context}>{PRACTICE}</p>}
-      {practice && saveFailed && <p role="status">This browser couldn’t save the case number. You can still play.</p>}
+      {practice && saveFailed && <p role="status">We couldn’t confirm that this browser saved the case number. You can still play.</p>}
       {cue && <p className={styles.text}>{cue}</p>}
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 

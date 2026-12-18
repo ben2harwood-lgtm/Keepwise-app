@@ -244,7 +244,7 @@ describe("Learning Review player", () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
     const page = mount(player, "", {}, { speechSynthesis, fetch });
-    page.click("Three-minute sample");
+    page.click("Short practice round");
     page.click("Skip this step");
     expect(speechSynthesis.speak).not.toHaveBeenCalled();
     page.click("Read aloud");
@@ -266,7 +266,7 @@ describe("Learning Review player", () => {
   it("offers a short shared round without giving the answer away or crediting a full session", () => {
     const page = mount(player, "#route-alongside");
     expect(page.html()).toContain('href="/paper#sample"');
-    page.click("Three-minute sample");
+    page.click("Short practice round");
     const first = page.html();
     expect(first).toContain("Both");
     expect(first).toContain("privately");
@@ -562,7 +562,7 @@ describe("course front door", () => {
     const opening = mount(player).html();
     expect(opening).toContain("Youngest player’s age?");
     const choices = opening.match(/<button\b.*?<\/button>/gs) ?? [];
-    expect(choices.pop()).toContain("Three-minute sample");
+    expect(choices.pop()).toContain("Short practice round");
     expect(choices).toHaveLength(3);
     ROUTES.forEach(({ name, ages, how }, i) => {
       expect(choices[i]).toContain(name);
@@ -599,7 +599,7 @@ describe("course front door", () => {
 
   it("leaves the single-route Academy chooser alone", () => {
     const page = mount(() => player([ROUTES[0]]), "#route-together");
-    expect(page.html()).not.toMatch(/Three-minute sample|#for-adults/);
+    expect(page.html()).not.toMatch(/Short practice round|#for-adults/);
     expect(page.html()).not.toContain("Start Together");
     page.click("Ages 8 to 11");
     page.click("Change route");
@@ -656,7 +656,7 @@ describe("worked opening controls", () => {
     expect(page.html()).toContain('role="group" aria-label="What do you do?"');
     expect(hear()).not.toContain("We had that number");
     page.click("The number at the end");
-    expect(hear()).toContain("Which number did we have yesterday?");
+    expect(hear()).toContain("Which number did we already have for the dog walker?");
     expect(page.html()).not.toContain("We had that number");
     page.click("The dog walker’s number");
     expect(hear()).toContain("We had that number");
@@ -687,7 +687,7 @@ describe("worked opening controls", () => {
 describe("course hints on repeated choices", () => {
   const clue = "What could someone do with the code?";
   const reason = "The code could let someone into the account.";
-  const contact = "Which contact was there before the message arrived?";
+  const contact = "Who could you call to check using a number you already had?";
 
   async function enabled() {
     vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1");
@@ -965,7 +965,7 @@ describe("Try another message", () => {
     storage.setItem = () => { throw new Error("QuotaExceededError"); };
     const page = visit(storage);
     page.click("Try another message");
-    expect(page.html()).toContain("couldn’t save the case number");
+    expect(page.html()).toContain("couldn’t confirm that this browser saved the case number");
     expect(page.html()).toContain("Request 2");
     page.click("Skip this step");
     expect(page.html()).not.toContain("Only after choosing");

@@ -10,7 +10,7 @@ const START: Step = {
   title: "Nine mixed cases",
   body: [
     courseHints
-      ? "One case from each session so far. Decide each one first. Some are genuine, and letting those through counts as much as stopping the others."
+      ? "Try one case for each of the nine earlier sessions. Decide what you’d do before you discuss it. Some of these made-up messages show ordinary requests. Recognising those matters too."
       : "One case from each session so far. Decide each one first: there are no hints. Some are genuine, and letting those through counts as much as stopping the others.",
     "Nothing is scored, and this exercise doesn't save or send your answers.",
   ],

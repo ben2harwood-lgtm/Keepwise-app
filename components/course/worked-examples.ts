@@ -15,16 +15,16 @@ const retry = (label: string, feedback: string): Option => ({ label, feedback, o
 const openings: Record<number, Opening> = {
   1: {
     model: "A voice note sounds like my cousin. It asks for a photo of my door key. I leave the message alone and ring my cousin on the number I already had. She says she never asked. The photo stays with me.",
-    lead: "A message from our dog walker asks for the gate code. I’ve stopped before replying. Which number should I use to check?",
+    lead: "A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?",
     options: [
-      retry("The number at the end of the message", "That takes us back to the person who asked. Which number did we have yesterday?"),
+      retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?"),
       ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private."),
     ],
     alongside: "Adult, ask once. What would you do if the first person you rang didn’t answer?",
     "hard-cases": "Adult, ask once. How do you know the caller didn’t choose the number you rang?",
   },
   2: {
-    model: "A chatbot says the first puppet in our show was a duck. I open our old programme. It lists a moth first, so I put the moth on our poster and name the programme.",
+    model: "A chatbot says our old programme lists a duck first. I open it and see a moth at the top of the list. I write on our poster, “Our programme lists the moth first.”",
     lead: "The chatbot also names the puppet maker. I’ve left a gap on the poster. Where could we check the name?",
     options: [
       ok("Look at the maker’s name on the puppet’s tag", "The tag names the maker. We can use that name and say where we found it."),
@@ -61,7 +61,7 @@ const openings: Record<number, Opening> = {
       ok("Write our own words and ask the teacher about any extra help", "We can explain our own lines. The teacher can clear up what else is allowed."),
     ],
     alongside: "Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?",
-    "hard-cases": "Adult, ask once. How would you show which parts of the evaluation are your own work?",
+    "hard-cases": "Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?",
   },
   6: {
     model: "A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.",
@@ -84,7 +84,7 @@ const openings: Record<number, Opening> = {
     "hard-cases": "Adult, ask once. How would you check which festival the advert belongs to?",
   },
   8: {
-    model: "A text asks for a sign-in code to renew my puzzle pass. I keep the code to myself and open my usual puzzle app. My pass still works. I leave the text alone.",
+    model: "A text asks for a sign-in code to renew my puzzle pass. I keep the code private and open my usual puzzle app with my grown-up. It says my pass isn’t due for renewal. We leave the text alone.",
     lead: "A message says our choir recording is locked. I’ve kept the code private. How should we check with the studio?",
     options: [
       ok("Call the studio using our original booking card", "The card came with our booking. We can ask about the recording without giving out the code."),

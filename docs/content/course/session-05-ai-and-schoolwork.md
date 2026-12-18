@@ -38,7 +38,7 @@ the opening case and choose a contact before asking the one question for their r
 - A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
 - A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
 - B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
-- C · Adult, ask once. How would you show which parts of the evaluation are your own work?
+- C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
 
 On A, hand over to the child for “The map project”. Read the choices without hints.
 On paper, keep later steps covered. All calls and messages are pretend.

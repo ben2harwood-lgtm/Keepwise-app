@@ -29,7 +29,7 @@ The [decision table](decision-table.md) still numbers the original cases from 1A
 
 **Finish the check** · Read the prompt, then let the child point or say which option they choose.
 
-A message from our dog walker asks for the gate code. I’ve stopped before replying. Which number should I use to check?
+A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?
 
 - The number at the end of the message
 - The dog walker’s number in our address book
@@ -39,7 +39,7 @@ the opening case and choose a contact before asking the one question for their r
 
 ### Adult key for the opening
 
-- A · Try again — “The number at the end of the message” That takes us back to the person who asked. Which number did we have yesterday?
+- A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
 - A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private.
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?

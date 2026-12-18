@@ -355,7 +355,7 @@ export function acknowledgement(f: {
   }
   return render("KeepWise: your membership has ended", "We received your cancellation", [
     ended,
-    { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a renewal payment went through while we were ending your membership, we will refund it to your card." },
+    { p: "Your unpaid renewal has been cancelled. Nothing more is due. We check for renewal payments taken from the time you asked us to end your membership. You’re due a full refund of any such payment to the card you paid with. This email doesn’t confirm that a refund has been issued." },
   ], foot);
 }
 

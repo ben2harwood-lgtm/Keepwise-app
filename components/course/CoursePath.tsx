@@ -164,7 +164,7 @@ export function CoursePath({ returnPractice = false }: { returnPractice?: boolea
         {finished > 0 && (
           <p className={styles.forget}>
             {returnPractice && progress?.cases
-              ? "This browser keeps the sessions you finished, the day and the last practice case number for each session you tried again."
+              ? "This browser keeps each session marked finished and the day it was first marked. If you use “Try another message”, it can also keep the last case number saved for that session."
               : "Kept in this browser only: which sessions are finished, and the day."}{" "}
             <button type="button" className={styles.textButton} onClick={forget}>
               Forget progress on this device
