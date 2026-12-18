@@ -56,3 +56,7 @@ Exit 0 prints the version, window, unknown attribution and four totals.
 One unknown day makes that measure unknown for the entire window. In the
 example the totals are one purchase, two refunds and two unknown measures.
 Invalid input or overflow exits 2 with a fixed message and no report.
+
+## Founding Families are not sales
+
+A Founding Families grant (free, invited, 12 months, `kw_founding_grants`) never creates a purchase, subscription, payment, refund or renewal row. It must never appear in `eligibleArrivals`, `purchases`, `refunds` or `usefulReturns`, in the sell test, in paying-household counts, in the paid-ads trigger or in revenue. Count them only on their own line with `node scripts/founding-codes.mjs report`.
