@@ -7,6 +7,8 @@ import { finishRecheck, setStopped } from "../../lib/recheck/schedule";
 import { RecheckView, type RecheckViewProps } from "../../components/recheck/YearlyRecheckCard";
 import { yearlyRecheckData } from "../../lib/recheck/load";
 import { RECHECK_COPY } from "../../lib/recheck/copy";
+import { readFileSync } from "node:fs";
+import styles from "../../components/recheck/recheck.module.css";
 
 const map = startMap({ adults: [], children: ["11-12"], older: [] }, "2027-01-15");
 const noop = () => {};
@@ -66,5 +68,22 @@ describe("dark server wrapper", () => {
     vi.stubEnv("KEEPWISE_YEARLY_RECHECK", "1");
     vi.stubEnv("NODE_ENV", "production");
     expect(await yearlyRecheckData()).toBeNull();
+  });
+});
+
+describe("yearly re-check card: browser walk (18 Dec)", () => {
+  it("keeps the email choice a normal checkbox with a 44px row, not the site's uppercase form label and full-width input", () => {
+    const html = view({ email: { available: true, on: false } });
+    const label = html.match(/<label[^>]*>/)?.[0] ?? "";
+    expect(label).toMatch(/text-transform:none/);
+    expect(label).toMatch(/min-height:44px/);
+    expect(label).toContain(`class="${styles.choice}"`);
+    expect(readFileSync("components/recheck/recheck.module.css", "utf8")).toMatch(/\.choice input\[type="checkbox"\] \{[^}]*width: 24px/);
+  });
+  it("gives each bundle link a tap target at least 44px tall", () => {
+    const html = view({ changed: [{ path: "/guides/parcel-texts", title: "Parcel texts", raisedOn: "2027-06-01" }] });
+    const links = html.match(/<a [^>]*>/g) ?? [];
+    expect(links.length).toBe(4);
+    for (const a of links) expect(a).toMatch(/min-height:44px/);
   });
 });

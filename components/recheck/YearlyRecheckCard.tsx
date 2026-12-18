@@ -15,6 +15,7 @@ import { buildBundle, type ChangedPage } from "../../lib/recheck/bundle";
 import { RECHECK_COPY as C } from "../../lib/recheck/copy";
 import { finishRecheck, recheckState, setStopped, type RecheckRecord } from "../../lib/recheck/schedule";
 import { formatDay } from "../household/parts";
+import styles from "./recheck.module.css";
 import type { RecheckEmail } from "../../lib/recheck/load";
 
 
@@ -65,12 +66,17 @@ export interface RecheckViewProps {
   actions: { done: () => void; stop: () => void; resume: () => void; toggleEmail: (on: boolean) => void; saveEmail: () => void };
 }
 
+// Browser walk (18 Dec): the site-wide form rules (brand.css) make every label small uppercase and every input full width,
+// which turned this one checkbox into a 13px bar over a shouted sentence. Links stand alone in the list, so they get 44px.
+const EMAIL_LABEL: React.CSSProperties = { display: "flex", alignItems: "center", gap: "0.5rem", minHeight: 44, textTransform: "none", letterSpacing: "normal", fontSize: "inherit", fontWeight: "normal", cursor: "pointer" };
+const TAP: React.CSSProperties = { display: "inline-block", verticalAlign: "top", minHeight: 44 };
+
 /** The card itself, from its inputs only (tested without a browser). */
 export function RecheckView({ map, record, today, changed, email, emailOn, pending, note, emailNote, actions }: RecheckViewProps) {
   const due = recheckState(map, record, today);
   // Shown only once the adult is signed in; turning it on needs a working sender, turning it off never does.
   const emailForm = email && (email.available || email.on) && <p>
-    <label><input type="checkbox" checked={emailOn} disabled={!email.available && !emailOn} onChange={(e) => actions.toggleEmail(e.target.checked)} /> {C.email}</label>{" "}
+    <label className={styles.choice} style={EMAIL_LABEL}><input type="checkbox" checked={emailOn} disabled={!email.available && !emailOn} onChange={(e) => actions.toggleEmail(e.target.checked)} /> {C.email}</label>{" "}
     <button type="button" className="button button-secondary" disabled={pending} onClick={actions.saveEmail}>Save</button>
     <span role="status" aria-live="polite"> {emailNote}</span>
   </p>;
@@ -94,13 +100,13 @@ export function RecheckView({ map, record, today, changed, email, emailOn, pendi
     <h2 id="yearly-recheck">{C.heading}</h2>
     <p>{C.intro}</p>
     <ol>
-      <li><a href={bundle.phoneCheck}>{C.phoneCheck}</a></li>
-      <li><a href={bundle.plan.href}>{C.plan}</a> Next check-in: {formatDay(bundle.plan.checkInDueOn)}.
+      <li><a href={bundle.phoneCheck} style={TAP}>{C.phoneCheck}</a></li>
+      <li><a href={bundle.plan.href} style={TAP}>{C.plan}</a> Next check-in: {formatDay(bundle.plan.checkInDueOn)}.
         {bundle.plan.bandsToConfirm > 0 && ` Age bands to confirm: ${bundle.plan.bandsToConfirm}.`}</li>
       <li>{bundle.changed.length ? <>{C.changed}<ul>
-        {bundle.changed.map((page) => <li key={page.path}><a href={page.path}>{page.title}</a></li>)}
+        {bundle.changed.map((page) => <li key={page.path}><a href={page.path} style={TAP}>{page.title}</a></li>)}
       </ul></> : C.noneChanged}</li>
-      <li><a href={bundle.agreement}>{C.agreement}</a></li>
+      <li><a href={bundle.agreement} style={TAP}>{C.agreement}</a></li>
     </ol>
     <p>{C.privacy}</p>
     <p>
