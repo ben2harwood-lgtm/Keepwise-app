@@ -8,7 +8,7 @@
  * no statistics without a claims register entry; no topics held for the safeguarding review (G2): no AI companions,
  * and of online harms only cyberbullying, online challenges, livestreaming and doxxing. No course scenarios.
  */
-import { hmm, no, ok, type Route, type Step } from "../../components/course/types";
+import { hmm, no, ok, type Option, type Route, type Step } from "../../components/course/types";
 
 export type Pillar = "spot" | "setup" | "grow";
 export const PILLARS: Record<Pillar, string> = {
@@ -623,89 +623,174 @@ const AGES_17_18: Activity[] = [{
 
 /* ---------- Adults ---------- */
 
+/** A wrong turn for adults: says what it can do, then what to try. No "trick" wording: nobody here is being fooled. */
+const miss = (label: string, feedback: string): Option =>
+  ({ label, outcome: "retry", feedback });
+
 const ADULTS: Activity[] = [{
-  id: "talk-without-a-row", title: "Talk about online life without a row", pillar: "grow", minutes: 15,
-  summary: "Curiosity first, rules second. Staying calm makes it easier for them to tell you next time.",
+  id: "talk-without-a-row", title: "Talk about online life without a row", pillar: "grow", minutes: 12,
+  summary: "Curiosity first, rules second. After this, you can open a chat, stay calm when they say “it’s nothing”, and repair it if it goes wrong.",
   practice: [
-    { kind: "read", title: "The first reaction", body: [
-      "When a child tells you something online went wrong, your first reaction decides whether they tell you next time.",
-      "Calm first, questions second, consequences much later, if at all.",
+    { kind: "choice", title: "Something happened", lead: "Your 12-year-old comes out of their room, fed up. They say someone in a game chat said something nasty. What do you say first?", options: [
+      miss("“Right, that’s it. No more gaming tonight.”", "It can feel like looking after them. It can also teach them to keep quiet next time. Try again: start with thanks, then ask what happened."),
+      hmm("“Who was it? Show me the chat.”", "Wanting to see it is natural. Asking first can feel like an inspection. Try asking what happened, and let them offer to show you."),
+      ok("“Thanks for telling me. What happened?”", "Yes. Thanks makes telling feel worth it, and “what happened?” is open. It doesn’t sound like blame."),
+      hmm("“Just ignore it. People are like that.”", "Ignoring can be right in the end. But they came to you, so they need to be heard first. Ask what happened before you give advice."),
     ] },
-    { kind: "choice", title: "Something happened", lead: "Your 12-year-old says someone in a game chat said something nasty to them.", options: [
-      ok("“Thanks for telling me. What happened?”", "Yes. Thanking them makes telling feel worth it."),
-      no("“Right, no more gaming.”", "Removing the game can teach them not to tell you next time."),
-      hmm("“Just ignore it.”", "Sometimes right, but first find out what happened."),
+    { kind: "read", title: "What you just did", body: [
+      "Aim: after this, you can start a talk calmly, keep it going when they close up, and put it right if you got it wrong.",
+      "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “Come to me, and you won’t be in trouble.”",
+      "You’ll try the hard moments next. You can get any of them wrong here. Nothing is stored.",
     ] },
-    { kind: "say", title: "Practise your opener", prompt: "Say how you’d open a conversation about their online life tonight.", example: ["Example: “What’s the funniest thing you saw online this week?”"] },
-    end("have one five-minute chat this week with no rules in it."),
+    { kind: "choice", title: "“It’s nothing”", lead: "Your opener worked a little. But now they shrug and say, “It’s nothing.” You can see it isn’t. What do you say?", options: [
+      ok("“Okay. You’re not in trouble. I’m here when you want to talk.”", "Yes. You didn’t push, and you said the line that makes telling easier."),
+      miss("“It’s clearly not nothing. Tell me what’s going on, right now.”", "Pushing can make a closed door close harder. Try again: step back, say they’re not in trouble, and leave the door open."),
+      hmm("“Okay, if you say so. Shout if you want anything.”", "Giving space is fine. Add one line so they know the door is open, like “I’m around later if you want.”"),
+      miss("“Why won’t you just tell me? I’m only trying to help.”", "“Why” can sound like blame, even when you don’t mean it. Try again: say you’re not in a rush, and that you’re not cross."),
+    ] },
+    { kind: "choice", title: "Putting it right", lead: "Last week you snapped when your child told you about a message, and they haven’t mentioned anything since. Tonight you’re in the car together. What do you say?", options: [
+      miss("“Well, you shouldn’t have been on that so late anyway, should you?”", "That puts the blame back on them, and they may stop telling you. Try again: own your part first, then ask."),
+      ok("“I got last week wrong, and I’m sorry I snapped. Can we talk?”", "Yes. Saying sorry out loud shows them they can tell you things. A car journey, with no eye contact, can make talking easier."),
+      hmm("“Let’s just forget about last week and move on, shall we?”", "That’s kindly meant. But they may still be waiting to see if you’ll snap again. Name it once, in a line, and say sorry."),
+      miss("“I said sorry already, so what’s the problem?”", "That asks them to hurry up and forgive you. Try again: say what you’d do differently, then give them time."),
+    ] },
+    { kind: "choice", title: "When they haven’t told you", lead: "Your 15-year-old’s phone lights up on the table. You can’t help seeing a nasty message from someone. They haven’t told you. What do you do?", options: [
+      hmm("Bring it up straight away, at the table, with the whole family there to hear", "Your worry is real. But a calm moment suits this more than a crowded table. Try a car journey, or while you’re cooking."),
+      miss("Pick the phone up and read the rest", "It breaks trust, and they may hide things better next time. Try again: wait for a calm moment and tell them what you saw."),
+      hmm("Say nothing and hope it passes", "Giving them room can be kind. But they may be dealing with it alone. Choose a calm moment and say one line."),
+      ok("Pick a calm moment. Say what you saw, and that they’re not in trouble", "Yes. Telling them honestly beats saying nothing. Here the thank-you line doesn’t fit, because they didn’t tell you. So you start with what you saw."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Say your opener for tonight aloud, as you’d say it to your child. Then finish: “If my child says ‘it’s nothing’, then I ...”", example: ["Example opener: “What’s the funniest thing you saw online this week?”", "Example plan: “If my child says ‘it’s nothing’, then I say they’re not in trouble, and I leave the door open.”"] },
+    { kind: "end", title: "Now do it for real", body: [
+      "Recall, without looking back: what were the three things that help? (Little and often. Open questions. “Come to me, and you won’t be in trouble.”)",
+      "Your mission: have one five-minute chat this week with no rules in it. The steps are below this practice round.",
+      "Come back next week and try it again. If something real comes up, stop the practice and talk to them. If you do this with a partner or friend, keep it light: if an answer misses, just ask, “What would that sound like to a twelve-year-old?”",
+    ], links: [{ label: "See the mission", href: "#mission" }] },
   ],
   mission: { title: "One chat, no rules", steps: [
-    "Pick a relaxed moment: a car journey, cooking, a walk.",
+    "Pick a relaxed moment with your child: a car journey, cooking, a walk.",
     "Ask one open question about what they like online.",
     "Just listen. Save any rules for another day.",
+    "Tell your child, in your own words, “If anything online feels odd, come to me and you won’t be in trouble.”",
+    "Agree one if-then for yourself: “If my child says ‘it’s nothing’, then I say they’re not in trouble and ask again another day.”",
   ], link: { href: "/guides/growing-up-online", label: "Open the growing up online guide" } },
   talk: ["What do you wish adults understood about your online life?", "What worries you about mine?"],
 }, {
   id: "settings-arent-everything", title: "Settings aren’t the whole answer", pillar: "setup", minutes: 10,
-  summary: "Controls help, but teens find ways round them. Pair them with agreements and co-use.",
+  summary: "Controls help, but teens find ways round them. After this, you can pair settings with agreements, and know what to do when a limit is beaten.",
   practice: [
-    { kind: "read", title: "Controls and trust", body: [
-      "Family controls are useful, especially early on. But they can’t cover everything, and they work best when children know why they’re there.",
-      "Agreements made together last longer than settings set in secret.",
+    { kind: "choice", title: "Found a way round", lead: "Your 14-year-old is still playing after the screen time limit said “time’s up”. They’ve found a way round it. What do you do?", options: [
+      miss("Add more restrictions and don’t tell them about it", "It can feel like closing a gap. It often starts a race, and it spends trust. Try again: say what you noticed, and ask about it."),
+      ok("Ask what happened, then reset the limit together", "Yes. A limit they helped set is one they’re more likely to keep."),
+      hmm("Take the phone away for the whole weekend, no questions", "That ends tonight’s problem. It doesn’t tell you why the limit was beaten. Add one calm question: “What was it getting in the way of?”"),
+      hmm("Pretend you didn’t notice", "Giving a little room is fine. But then the limit means nothing. Say what you noticed, calmly, and ask."),
     ] },
-    { kind: "choice", title: "Found a way round", lead: "Your 14-year-old has found a way round the screen time limit.", options: [
-      ok("Talk about why the limit exists and agree a new one together", "Yes. A limit they helped set is one they’re more likely to keep."),
-      no("Add more restrictions without saying", "That often starts an arms race."),
+    { kind: "read", title: "What you just did", body: [
+      "Aim: after this, you can explain why each setting is there, and agree changes with your child.",
+      "Family controls are useful, especially early on. But they can’t cover everything. They work best when children know why they’re there.",
+      "Agreements made together last longer than settings set without telling them.",
     ] },
-    { kind: "say", title: "Explain a setting", prompt: "Choose one setting you use and explain why, as you would to your child.", example: ["Example: “Purchases need my OK because in-game buying is designed to be quick.”"] },
-    end("explain each setting you’ve turned on to your child."),
+    { kind: "choice", title: "Somewhere with no settings", lead: "Your 11-year-old is sleeping at a friend’s house. Your home filter and limits won’t be there. What helps most?", options: [
+      hmm("Ask the friend’s parents to copy all your settings and limits", "You can ask, and that’s fine. You can’t set up every place they’ll ever be. So also make sure your child knows why."),
+      miss("Say no to sleepovers until you’ve checked every setting there", "That can leave them out, and settings still wouldn’t reach everywhere. Try again: think about what they can carry with them."),
+      ok("Make sure they know who to tell if something upsets them", "Yes. Settings stay at home. What they know goes with them."),
+    ] },
+    { kind: "choice", title: "“That’s spying”", lead: "Your 16-year-old says you’ve got no right to see their screen time or their location. “That’s spying.” What do you say?", options: [
+      ok("“Fair. Let’s look at what’s on and agree what stays.”", "Yes. You’re treating them as someone with a say, and you keep your worry in the conversation."),
+      miss("“While you live under my roof, you do as you’re told.”", "That can end the talk, and the setting stays beaten. Try again: ask what feels unfair, and agree something together."),
+      hmm("“Okay, I’ll turn everything off and we’ll see how it goes.”", "It shows you listened. But you may still want some of it. Go through the settings together and keep what you both agree on."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Choose one setting you use. Say aloud why, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “Purchases need my OK because in-game buying is designed to be quick.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we agree a new one.”"] },
+    { kind: "end", title: "Now do it for real", body: [
+      "Recall, without looking back: why do agreements last longer than settings set without telling them?",
+      "Your mission: explain each setting you’ve turned on to your child. The steps are below this practice round.",
+      "Come back in a month and ask which setting still feels fair. If it gets heated, stop and come back another day. Nothing here needs fixing tonight.",
+    ], links: [{ label: "See the mission", href: "#mission" }] },
   ],
   mission: { title: "Explain the settings", steps: [
     "List the controls you’ve turned on.",
-    "Explain each one to your child, and why.",
+    "Explain each one to your child in your own words, and why.",
     "Agree one you’ll relax when they reach the next age band.",
+    "Agree one if-then: “If you find a way round a limit, then you tell me, and we change it together.”",
   ], link: { href: "/guides/screen-time-agreement", label: "Agree screen time together" } },
   talk: ["Which setting do you think is unfair?", "What would earn more freedom?"],
 }, {
   id: "posting-about-children", title: "Posting about your children", pillar: "grow", minutes: 10,
-  summary: "Photos you share now become part of their footprint later. Ask them when they’re old enough.",
+  summary: "Photos you share now become part of their footprint later. After this, you can decide what to post, and ask them when they’re old enough.",
   practice: [
-    { kind: "read", title: "Their footprint starts with ours", body: [
+    { kind: "choice", title: "A funny photo", lead: "You’ve got a funny photo of your 9-year-old mid-tantrum. What do you do with it?", options: [
+      miss("Post it on your public profile. Everyone will laugh", "It might be funny today. It’s also their worst moment, and it stays. Try again: ask them first, or keep it for family."),
+      hmm("Post it, but leave their name off", "That helps a little. A photo can still show clues, like a school badge or a street, if they’re in the picture. Ask them as well."),
+      ok("Ask them. If yes, share it with family only", "Yes. Asking now builds the habit for later. They may say no, and that’s a fine answer."),
+      ok("Keep it in the family album", "Yes. Not everything needs posting. You can still laugh about it together."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "Aim: after this, you can choose what to post about your children, and who can see it.",
       "Many children have a footprint online before they own a phone, made by the adults around them.",
-      "Some photos they may be glad of. Others they may not want classmates to see in five years.",
+      "Some photos they’ll be glad of. Others they may not want classmates to see in five years. Asking them, and sharing with only the people you choose, keeps the choice with them.",
     ] },
-    { kind: "choice", title: "A funny photo", lead: "A funny photo of your 9-year-old mid-tantrum. Post it?", options: [
-      ok("Ask them, and share it privately if they say yes", "Yes. Asking now builds the habit for later."),
-      no("Post it publicly, it’s hilarious", "It might be. But it’s their moment too."),
+    { kind: "choice", title: "Grandma’s post", lead: "Your mum posts a photo of your 7-year-old in school uniform, with their full name, on a public page. You can’t control her account. What do you do?", options: [
+      miss("Message her: “Take that down now, it’s not your photo.”", "It may be hurtful, and she meant it kindly. Try again: thank her first, then explain."),
+      ok("Thank her, and ask her to share with family only", "Yes. You keep it warm, and you give her something she can do. Offer to show her the setting."),
+      hmm("Say nothing, because it’s only family who’ll see it", "A public page isn’t only family. Say a gentle word, and offer to show her the setting."),
     ] },
-    { kind: "say", title: "Your rule", prompt: "Say your family rule for photos of the children.", example: ["Example: “We ask first, and only share with family.”"] },
-    end("review your last ten posts that include your children."),
+    { kind: "choice", title: "“Please delete it”", lead: "Your 13-year-old says they hate a photo of them you posted years ago, and wants it gone. What do you do?", options: [
+      hmm("Say you’ll think about it, and talk at the weekend", "That can sound like no. Give them a clear answer, and a time, so they know it’s being heard."),
+      miss("“It’s a lovely photo, you’re being silly about it”", "They’ve shown you what matters to them. Try again: thank them for saying, and ask which others bother them."),
+      ok("Thank them, hide the photo, and ask about others", "Yes. Doing it quickly shows them they can ask. And you’ve found out what else matters."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Say your family rule for photos of your children, as you’d tell them. Then finish: “If I want to post a photo of my child, then I ...”", example: ["Example: “We ask first, and only share with family.”", "Example plan: “If I want to post a photo of my child, then I ask them, and I choose who can see it.”"] },
+    { kind: "end", title: "Now do it for real", body: [
+      "Recall, without looking back: who gets to decide, and what do you do first?",
+      "Your mission: review your last ten posts that include your children. The steps are below this practice round.",
+      "Come back at the start of next term and ask them again. If they get upset about an old photo, just listen, then act on it.",
+    ], links: [{ label: "See the mission", href: "#mission" }] },
   ],
   mission: { title: "Review your posts", steps: [
     "Look back at your last ten posts with your children in them.",
     "Check who can see them, and make any private you’re not sure about.",
-    "Agree a rule with your children for the future.",
+    "Tell your child your rule in your own words, and ask if there’s a photo they’d like gone.",
+    "Agree one if-then: “If I want to post a photo of you, then I ask you first.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
   talk: ["Are there photos of you online you don’t like?", "Who should we ask before posting?"],
 }, {
   id: "help-without-taking-over", title: "Help an older relative without taking over", pillar: "setup", minutes: 10,
-  summary: "Help them stay independent: show, don’t do, and never hold their passwords.",
+  summary: "Help them stay independent: show, don’t do, and never hold their passwords. After this, you can help in a way that keeps them in charge.",
   practice: [
-    { kind: "read", title: "Their device, their choices", body: [
-      "Helping a parent or grandparent online can drift into doing everything for them.",
-      "They stay more confident, and less exposed to scams, when they can do things themselves and know the callback rule.",
+    { kind: "choice", title: "Passwords", lead: "Your mum offers to give you all her passwords “just in case”. What do you say?", options: [
+      hmm("“No thanks, that’s your business”", "It respects her. But she’s trying to plan for a problem, and a flat no leaves that worry. Offer another way back in."),
+      ok("“Thanks. Let’s set up a way back in that you control”", "Yes. For example an Apple Recovery Contact, or a recovery email or phone number she chooses. She can get back in without anyone holding her passwords."),
+      miss("“Yes please, write them all down for me”", "A list in your hands makes you the one who can get into everything. If it’s lost, others could too. Try again: help her set up a way back in that she controls."),
+      miss("“Use one simple password for everything, so it’s easy”", "One password for everything means one slip opens everything. Try again: help her choose a long one for her email, and show her how to recover the rest."),
     ] },
-    { kind: "choice", title: "Passwords", lead: "Your mum offers to give you all her passwords “just in case”.", options: [
-      ok("Set you up as an Apple Recovery Contact, or agree recovery details together", "Yes. An Apple Recovery Contact helps her get back in without seeing her account. On other accounts, a recovery email or phone can reset the password, so agree together whose it is."),
-      hmm("Take them on a piece of paper", "Some families do. A way back in that she chose keeps her in charge."),
+    { kind: "read", title: "What you just did", body: [
+      "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
+      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up and call back on a number you already have.",
+      "Show, don’t do. Never hold their passwords.",
     ] },
-    { kind: "say", title: "Your role", prompt: "Say how you’d describe your role to them.", example: ["Example: “I’m here to show you, and you can always call me before you pay or share anything.”"] },
-    end("use the relative-going-online programme together."),
+    { kind: "choice", title: "The phone call", lead: "Your grandad rings you, worried. Someone said they’re from his bank and told him to move his money to a “safe account”. You’re not there. What do you say?", options: [
+      miss("“You should never answer your phone to numbers you don’t know”", "That blames him, and it makes him less likely to ring you next time. Try again: tell him what to do right now."),
+      hmm("“Ask for their name and a number you can ring them back on”", "A number they give you can lead back to them. Use a number you already have, such as the one on the back of his card."),
+      ok("“Hang up, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. He feels backed up, and the callback rule does the work."),
+      hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up and calls the bank on a number he already has."),
+    ] },
+    { kind: "choice", title: "“I can do it myself”", lead: "A week later, he says, “I can do it myself, I don’t want you looking over my shoulder.” What do you say?", options: [
+      hmm("“Okay, I’ll leave you to it then, if that’s what you want”", "You’re respecting him. But he may not know where to turn when stuck. Add that you’re at the end of the phone."),
+      ok("“Good. Ring me before you pay or share anything.”", "Yes. He stays in charge, and he knows he won’t be told off for ringing."),
+      miss("“Last time you got caught out, so I’m doing it for you”", "It takes over, and it brings up something that’s hard. Try again: let him lead, and offer to be there."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Say how you’d describe your role to them, as you would to your relative. Then finish: “If they ask me to do it all for them, then I ...”", example: ["Example: “I’m here to show you, and you can always call me before you pay or share anything.”", "Example plan: “If they ask me to do it all for them, then I show them one step and let them do it.”"] },
+    { kind: "end", title: "Now do it for real", body: [
+      "Recall, without looking back: what does “show, don’t do” mean, and who keeps the passwords?",
+      "Your mission: use the relative-going-online programme together. The steps are below this practice round.",
+      "Come back next month and ask what they’ve done on their own. If they don’t want help, that’s allowed. Just leave the callback card where they can find it.",
+    ], links: [{ label: "See the mission", href: "#mission" }] },
   ],
   mission: { title: "Start the programme", steps: [
     "Open Programmes and start “A relative going online” for them.",
     "Do the first step together.",
-    "Leave them the callback card.",
+    "Leave them the callback card, and tell them the callback rule in your own words.",
+    "Agree one if-then: “If you’re ever unsure about a call or message, then you ring me before you pay or share anything.”",
   ], link: { href: "/library/programmes", label: "Open Programmes" } },
   talk: ["What would you like to be able to do online?", "What worries you most?"],
 }];
