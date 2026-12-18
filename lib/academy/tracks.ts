@@ -59,7 +59,7 @@ const AGES_8_10: Activity[] = [{
   practice: [
     { kind: "choice", title: "A box pops up in a game", lead: "You’re playing a made-up game. A box flashes up with a timer counting down. What do you do?", message: { from: "Pop-up in a made-up game", text: "Out of lives! Watch 5 ads to keep playing, or get unlimited lives now. Offer ends in 0:30" }, options: [
       no("Tap the big button before the timer runs out", "The timer is there to make you hurry. When something hurries you, that’s a clue to stop."),
-      hmm("Wait for the timer to run out and see what happens", "Timers like this are made to make you hurry. Closing the box or showing a grown-up is better than waiting."),
+      hmm("Wait for the timer to run out and see what happens", "Timers like this are made to make you hurry. Closing the box or showing a grown-up works, and waiting does not."),
       ok("Stop, and show a grown-up", "Yes. You stopped before you tapped. A grown-up can read it with you."),
     ] },
     { kind: "read", title: "What you just did", body: [
