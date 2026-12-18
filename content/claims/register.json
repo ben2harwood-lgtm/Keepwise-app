@@ -7818,6 +7818,120 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3100",
+      "wording": "56% of 10-year-olds to 83% of 11-year-olds",
+      "sources": [
+        "content/playbooks/is-this-normal.mdx",
+        "content/playbooks/age-up-cards.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/is-this-normal",
+        "/library/playbooks/age-up-cards"
+      ],
+      "kind": "sources",
+      "evidence": "Source read in full on 2026-12-18: Ofcom, 'Younger phone owners, the rise of AI, and consumption over creation' (https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives), page dated 21 May 2026. The page states the figures quoted. The fuller Ofcom 2025-6 report PDF could not be read as text in this build, so nothing is taken from it.",
+      "scope": "Phone ownership by age in Ofcom's 2026 reporting. A UK-wide average, not advice for one child.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "Ofcom corrects or replaces the figure, or the page is removed."
+    },
+    {
+      "id": "CLM-3101",
+      "wording": "AI tools are used by over half of 8 to 17s",
+      "sources": [
+        "content/playbooks/is-this-normal.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/is-this-normal"
+      ],
+      "kind": "sources",
+      "evidence": "Source read in full on 2026-12-18: Ofcom, 'Younger phone owners, the rise of AI, and consumption over creation' (https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives), page dated 21 May 2026. The page states the figures quoted. The fuller Ofcom 2025-6 report PDF could not be read as text in this build, so nothing is taken from it.",
+      "scope": "Share of 8 to 17s using AI tools, as reported by Ofcom on 21 May 2026.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "Ofcom corrects or replaces the figure, or the page is removed."
+    },
+    {
+      "id": "CLM-3102",
+      "wording": "two-thirds (66%) of 16 to 17s",
+      "sources": [
+        "content/playbooks/is-this-normal.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/is-this-normal"
+      ],
+      "kind": "sources",
+      "evidence": "Source read in full on 2026-12-18: Ofcom, 'Younger phone owners, the rise of AI, and consumption over creation' (https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives), page dated 21 May 2026. The page states the figures quoted. The fuller Ofcom 2025-6 report PDF could not be read as text in this build, so nothing is taken from it.",
+      "scope": "Share of 16 to 17s using AI tools, as reported by Ofcom on 21 May 2026.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "Ofcom corrects or replaces the figure, or the page is removed."
+    },
+    {
+      "id": "CLM-3103",
+      "wording": "On 18 November 2025 it announced a drive on online pricing tactics, including drip pricing and pressure selling.",
+      "sources": [
+        "content/playbooks/dark-patterns.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/dark-patterns"
+      ],
+      "kind": "sources",
+      "evidence": "Read on 2026-12-18 as a copy of the CMA press release on wired-gov.net (https://wired-gov.net/wg/news.nsf/articles/cma+launches+major+consumer+protection+drive+focused+on+online+pricing+practices+18112025132000?open=), dated 18 November 2025. The gov.uk original could not be opened (404 on the address tried), so a reviewer should check the CMA's own release.",
+      "scope": "What the CMA announced on that date. Not a statement about any named business.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "The CMA release is corrected or withdrawn."
+    },
+    {
+      "id": "CLM-3104",
+      "wording": "its rules for cryptoasset promotions took effect on 8 October 2023",
+      "sources": [
+        "content/playbooks/crypto-finance.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/crypto-finance"
+      ],
+      "kind": "sources",
+      "evidence": "Read on 2026-12-18: FCA statement 'Common issues in cryptoasset marketing' (https://www.fca.org.uk/news/statements/common-issues-crypto-marketing), first published 25 October 2023, last updated 6 February 2026. It states the start date.",
+      "scope": "The FCA cryptoasset promotions regime start date.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "The FCA corrects the date or the page is removed."
+    },
+    {
+      "id": "CLM-3105",
+      "wording": "promotions need prominent risk warnings",
+      "sources": [
+        "content/playbooks/crypto-finance.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/crypto-finance"
+      ],
+      "kind": "sources",
+      "evidence": "Read on 2026-12-18: the same FCA statement says promotions must be labelled with prominent risk warnings. It does not quote the warning wording, so the page does not either.",
+      "scope": "FCA rules for cryptoasset promotions at the date read.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "The FCA rules change."
+    },
+    {
+      "id": "CLM-3106",
+      "wording": "Its site says it is open to everyone and has a separate route for under-18s.",
+      "sources": [
+        "content/playbooks/cyberbullying.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/cyberbullying"
+      ],
+      "kind": "sources",
+      "evidence": "Read on 2026-12-18: home page of https://reportharmfulcontent.com/ says it helps everyone report harmful content online, with a separate link for under-18s, and does not take reports of sexual images of under-18s. It says nothing about reduced service, so the old note about a limited service was removed.",
+      "scope": "Who can use Report Harmful Content, at the date read.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "The service changes who it accepts reports from."
     }
   ]
 }
