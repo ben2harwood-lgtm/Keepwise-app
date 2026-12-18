@@ -21,6 +21,16 @@ for the emergency page, which names services for sexual abuse and blackmail.
 5. Reviewer demo sign-in created; Ben approves CLM-167–169 and CLM-980–983, including the captions and reviewer note.
 6. Play: closed-test and declarations in the Console. Apple: App Privacy and age answers.
 
+## Reviewer sign-in (store review account)
+
+Reviewers cannot read an inbox, so one synthetic adult account signs in with a fixed code (`lib/auth/reviewer.ts`).
+Set three server settings only for the review window, and remove them when it ends:
+`REVIEWER_EMAIL` (an address on keepwise.uk, for example app-review@keepwise.uk), `REVIEWER_CODE` (ten random digits,
+never written in the repo or chat) and `REVIEWER_UNTIL` (an ISO date at most 45 days ahead; it switches itself off).
+No email is sent for it, it holds no membership, and if a reviewer deletes it (the deletion test) it is created
+again on the next sign-in. Put the address and code in App Review Information (Apple) and App access (Play), with
+this line: "Sign in with this address; type the 10-digit code shown here instead of an emailed code."
+""
 ## Retake and check the screenshots
 
 1. Use the final signed iPhone, iPad and Android builds. Record each build and tester in the device
