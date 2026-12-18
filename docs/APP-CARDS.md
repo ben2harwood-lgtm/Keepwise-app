@@ -81,6 +81,8 @@ The state file starts empty: no source has been fetched yet (there was no networ
 - `APP_CARDS_PREVIEW=1` opens `/library/app-cards` only when `NODE_ENV` is development or test, and never on the R0
   free site or the preview site (`lib/appcards/flag.ts`). Production returns 404 (page `notFound()`, and the route
   is not on the launch list, so middleware also returns 404).
+- To see it on a development server, also set `LAUNCH_ALL=1` (as `docs/launch/LOCAL_RUN.md` already does for
+  unlaunched pages): the route is not on the launch list, so middleware returns 404 without it even with the flag on.
 - When open, the page uses the existing library access guard (`requireLibraryAccess`). There is no separate Family
   Plus entitlement helper in the repository, and Plus is not on sale.
 - Not in the sitemap, robots, launch list or member navigation. `noindex, nofollow`.

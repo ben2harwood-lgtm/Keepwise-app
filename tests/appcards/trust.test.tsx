@@ -75,3 +75,12 @@ describe("app cards: the page shows a smaller coverage list instead", () => {
     expect(html).not.toMatch(/data-kw-buy|\/checkout|\/pricing|£|\bbuy\b/i);
   });
 });
+
+describe("app cards: browser walk (18 Dec)", () => {
+  it("gives every coverage link a tap target at least 44px tall", () => {
+    const html = renderToStaticMarkup(<AppCardsView partition={partitionCards(appCards, quiet, card.lastChecked)} watch={quiet} />);
+    const links = html.match(/<a href="#[^"]+"[^>]*>/g) ?? [];
+    expect(links).toHaveLength(appCards.length);
+    for (const a of links) expect(a).toMatch(/min-height:44px/);
+  });
+});

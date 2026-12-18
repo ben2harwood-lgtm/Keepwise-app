@@ -10,7 +10,9 @@ export function AppCardsView({ partition, watch }: { partition: Partition; watch
     {withdrawn.length > 0 && <p role="status">{copy.withdrawn}</p>}
     <h2>{copy.coverage}</h2>
     <ul data-appcards-coverage="">
-      {shown.map(({ card }) => <li key={card.slug}><a href={`#${card.slug}`}>{card.name}</a></li>)}
+      {shown.map(({ card }) => <li key={card.slug}>
+        <a href={`#${card.slug}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>{card.name}</a>
+      </li>)}
     </ul>
     {shown.map(({ card, status }) => {
       const byId = new Map(card.sources.map((s) => [s.id, s]));
