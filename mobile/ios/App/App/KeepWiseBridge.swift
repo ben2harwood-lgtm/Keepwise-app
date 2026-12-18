@@ -20,7 +20,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var failedWhileAway = false
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
-    private var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
+    var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()

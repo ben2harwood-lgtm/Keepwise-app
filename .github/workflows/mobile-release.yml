@@ -113,6 +113,11 @@ jobs:
         env:
           ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
         run: java scripts/VerifyBundle.java android/app/build/outputs/bundle/release/app-release.aab
+      - name: Check the signed bundle before upload
+        run: |
+          aab=android/app/build/outputs/bundle/release/app-release.aab
+          # Check the merged release XML, including library declarations. A missing glob fails closed.
+          python3 scripts/check-package.py "$aab" android/app/build/intermediates/merged_manifest*/release/*/AndroidManifest.xml
       - uses: actions/upload-artifact@v4
         with:
           name: keepwise-android-release-aab
@@ -162,7 +167,7 @@ jobs:
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
             DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -n 40
-          test -d "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app/PlugIns/CheckThis.appex"
+          python3 ../../scripts/check-package.py "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
       - name: Export (and upload to TestFlight when asked)
         env:
           UPLOAD: ${{ inputs.upload }}

@@ -206,12 +206,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
-				95C0BDA17FCACFEFE638BDFF /* Embed Foundation Extensions */,
+				// 95C0BDA17FCACFEFE638BDFF /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				7B8B6A47D7900FA29A85F946 /* PBXTargetDependency */,
+				// 7B8B6A47D7900FA29A85F946 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (

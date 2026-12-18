@@ -2,7 +2,7 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// When enabled, leave the share in the app group for the next time the user opens KeepWise.
+/// When enabled, save in the app group and ask the system to open KeepWise.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
     private let done = UIButton(type: .system)
@@ -19,8 +19,11 @@ final class ShareViewController: UIViewController {
         done.setTitle("Done", for: .normal)
         done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
         done.titleLabel?.adjustsFontForContentSizeCategory = true
-        done.addTarget(self, action: #selector(dismissResult), for: .touchUpInside)
         done.isHidden = true
+        // The stack collapses its hidden button to zero height until a result is ready.
+        let targetHeight = done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48)
+        targetHeight.priority = .defaultHigh
+        targetHeight.isActive = true
 
         let scroll = UIScrollView()
         let stack = UIStackView(arrangedSubviews: [label, done])
@@ -45,11 +48,15 @@ final class ShareViewController: UIViewController {
         ])
     }
 
-    private func showResult(_ message: String) {
+    private func prepareResult(_ message: String, action: Selector) {
         label.text = message
-        done.isHidden = false
-        done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true
+        done.addTarget(self, action: action, for: .touchUpInside)
         UIAccessibility.post(notification: .layoutChanged, argument: label)
+    }
+
+    private func showResult(_ message: String) {
+        prepareResult(message, action: #selector(dismissResult))
+        done.isHidden = false
     }
 
     @objc private func dismissResult() {
@@ -79,14 +86,14 @@ final class ShareViewController: UIViewController {
         if offeredImage, let jpeg = await sharedImage() {
             // A newer share started while this one was reading: it wins, and this result is dropped.
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            finish(saved: SharedImageInbox.put(jpeg, request: request))
+            await finish(saved: SharedImageInbox.put(jpeg, request: request))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            finish(saved: SharedInbox.put(text, request: request))
+            await finish(saved: SharedInbox.put(text, request: request))
             return
         }
         showResult(offeredImage
@@ -95,13 +102,22 @@ final class ShareViewController: UIViewController {
     }
 
     @MainActor
-    private func finish(saved: Bool) {
-        // A Share extension cannot launch its containing app. The app checks the inbox on launch and resume.
+    private func finish(saved: Bool) async {
         if saved {
-            showResult("Open KeepWise to continue.")
+            label.text = "Open KeepWise to continue."
+            if await extensionContext?.open(SharedInbox.wakeURL) != true {
+                prepareResult("Tap Done, then open KeepWise.", action: #selector(dismissShare))
+                done.isHidden = false
+                return
+            }
+            dismissShare()
         } else {
             showResult("KeepWise couldn't save that for checking. Please try again.")
         }
+    }
+
+    @objc private func dismissShare() {
+        extensionContext?.completeRequest(returningItems: nil)
     }
 
     private func hasImage() -> Bool {

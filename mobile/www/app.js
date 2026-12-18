@@ -33,16 +33,36 @@
   window.addEventListener("offline", updateConnection);
   window.addEventListener("pageshow", updateConnection);
   updateConnection();
-  if (!document.getElementById("check-form")) return; // Everything below is home-only.
+  if (!document.getElementById("checker-soon-note")) return; // Everything below is home-only.
 
-  // Until the checker is live on the site this build points at, the check box isn't offered at all, so nobody pastes
-  // a private message into a box that can't check it.
+  // Keep the form out of the OFF document, even before scripts run.
+  var template = document.getElementById("checker-template");
+  if (window.KW_CHECKER_LIVE === true && template) template.replaceWith(template.content);
+
+  // The app lands here with #offline-share when something was shared while offline.
+  // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
+  // The app can land here again while this page is open (only the #fragment changes), so listen for that too.
+  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note" };
+  function showShareNote() {
+    var hash = window.location.hash;
+    if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
+    Object.keys(notes).forEach(function (key) {
+      var note = document.getElementById(notes[key]);
+      if (note) note.hidden = key !== hash;
+    });
+    history.replaceState(null, "", window.location.pathname);
+  }
+  window.addEventListener("hashchange", showShareNote);
+  showShareNote();
+
+  if (!document.getElementById("check-form")) return;
   var checkerLive = window.KW_CHECKER_LIVE === true;
   if (!checkerLive) {
     document.getElementById("check-form").hidden = true;
     document.getElementById("check-intro").hidden = true;
-    document.getElementById("checker-off-note").hidden = false;
+    document.getElementById("check-card").hidden = true;
   } else {
+    document.getElementById("check-card").hidden = false;
     document.getElementById("check-form").hidden = false;
     document.getElementById("check-intro").hidden = false;
   }
@@ -56,19 +76,6 @@
     }
     go(logic.checkUrl(site, document.getElementById("check-text").value));
   });
-
-  // The app lands here with #offline-share when something was shared while offline.
-  // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
-  // The app can land here again while this page is open (only the #fragment changes), so listen for that too.
-  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note" };
-  function showShareNote() {
-    var hash = window.location.hash;
-    if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
-    Object.keys(notes).forEach(function (key) { document.getElementById(notes[key]).hidden = key !== hash; });
-    history.replaceState(null, "", window.location.pathname);
-  }
-  window.addEventListener("hashchange", showShareNote);
-  showShareNote();
 })();
 
 // Serialise native changes, including refresh on home load and return from Settings.

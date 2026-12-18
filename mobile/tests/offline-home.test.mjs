@@ -93,8 +93,15 @@ test("web links disappear offline or when connectivity is unknown and recover on
     assert.equal(elements["offline-note"].hidden, state === true);
     for (const link of links) assert.equal(link.href, state ? "https://keepwise.uk" + link.path : undefined);
     assert.equal(elements["check-form"].hidden, true);
+    assert.equal(elements["check-card"].hidden, true);
   }
   context.navigator.onLine = true;
   listeners.pageshow();
   for (const link of links) assert.equal(link.href, "https://keepwise.uk" + link.path);
+});
+
+test("offline contacts and reminders lead the home, with no visible checker prompt in OFF", () => {
+  const visible = home.replace(/<section [^>]* hidden>[\s\S]*?<\/section>/g, "");
+  assert.doesNotMatch(visible, /check-title|check-form|check-intro|checker-off-note|Not sure about a message/);
+  assert.match(visible, /<h1 [^>]*>Something happening now\?<\/h1>[\s\S]*href="emergency.html"[\s\S]*Family check-in reminder[\s\S]*<nav/);
 });

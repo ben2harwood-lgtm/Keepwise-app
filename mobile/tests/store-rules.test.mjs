@@ -84,7 +84,7 @@ test("Android keeps sign-in cookies out of backups and doesn't ask for exact ala
   const manifest = read("android/app/src/main/AndroidManifest.xml");
   assert.match(manifest, /android:allowBackup="false"/);
   assert.match(manifest, /SCHEDULE_EXACT_ALARM" tools:node="remove"/);
-  assert.match(manifest, /android\.intent\.action\.SEND[\s\S]*text\/plain/);
+  assert.doesNotMatch(manifest, /activity-alias|android\.intent\.action\.SEND/);
 });
 
 test("iOS and Android build the same checker link as the home screen", () => {
@@ -162,8 +162,7 @@ test("the share extension's Info.plist names its bundle (Xcode refuses to embed 
 });
 
 test("screenshot sharing: images go to the checker in memory, never in the URL", () => {
-  const manifest = read("android/app/src/main/AndroidManifest.xml");
-  assert.match(manifest, /android:mimeType="image\/\*"/);
+  // SEND and MIME filters are checked on the ON manifest in configure.test.mjs.
   const java = read("android/app/src/main/java/uk/keepwise/app/ShareImage.java");
   const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
@@ -262,14 +261,15 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.doesNotMatch(main, /share-image=|#share-image\?/);
 });
 
-test("until the checker is live on the release site, shares and the home check say 'opens soon' instead of a missing page", async () => {
+test("OFF keeps the form hidden and still handles stale shares without opening a missing page", async () => {
   assert.match(read("www/site.js"), /window\.KW_CHECKER_LIVE = false;/);
   assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
   assert.match(read("ios/App/App/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\)\)[\s\S]{0,300}showHomeNote\("checker-soon"\)/);
   assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard checkerLive else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
   assert.match(read("www/app.js"), /var checkerLive = window\.KW_CHECKER_LIVE === true;\s*if \(!checkerLive\) \{\s*document\.getElementById\("check-form"\)\.hidden = true;/);
-  assert.match(read("www/index.html"), /id="checker-off-note"/);
+  assert.doesNotMatch(read("www/index.html"), /checker-off-note/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /CFBundleURLTypes/);
   // The iOS share extension checks the switch before it reads or saves anything.
   assert.match(read("ios/App/CheckThis/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
   const ext = read("ios/App/CheckThis/ShareViewController.swift");
@@ -300,4 +300,22 @@ test("Android wipes every share payload from the Activity's Intent, checker on o
   assert.doesNotMatch(main, /intent\.get(CharSequence|Parcelable|String)Extra|IntentCompat/);
   assert.match(payload, /intent\.replaceExtras\(new Bundle\(\)\);\s*intent\.setClipData\(null\);\s*intent\.setDataAndType\(null, null\);/);
   assert.match(read("../docs/mobile/RELEASE.md"), /HOLD iPad B3[\s\S]*HOLD Android S1[\s\S]*HOLD S5/);
+});
+
+test("the Android app explicitly targets the centrally configured SDK", () => {
+  assert.match(read("android/app/build.gradle"), /defaultConfig\s*\{[^}]*\btargetSdk\s*=\s*rootProject\.ext\.targetSdkVersion\b/);
+});
+
+test("only the exact wake-up reaches the inbox, and the extension offers a persistent manual fallback", () => {
+  const app = read("ios/App/App/App.swift");
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.match(inbox, /static let wakeURL = URL\(string: "keepwise:\/\/check"\)!/);
+  assert.match(inbox, /url\.absoluteString == wakeURL\.absoluteString/);
+  assert.match(app, /SharedInbox\.isWakeURL\(url\)[\s\S]{0,140}openPendingShare/);
+  assert.match(app, /url\.scheme\?\.lowercased\(\) == "keepwise"[\s\S]{0,250}return\s*\}\s*SceneDelegateProxy/);
+  assert.doesNotMatch(ext, /UIApplication|UIResponder/);
+  assert.match(ext, /extensionContext\?\.open\(SharedInbox\.wakeURL\)/);
+  assert.match(ext, /Tap Done, then open KeepWise\.[\s\S]{0,130}done\.isHidden = false\s*return/);
+  assert.match(ext, /done\.addTarget[\s\S]*@objc private func dismissShare\(\) \{\s*extensionContext\?\.completeRequest/);
 });

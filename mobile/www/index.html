@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- The style hash permits the buying guard injected at document start (store-guard.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-M+mawdHpMu2aR5l2e5GZCP75e5SBkoN/07PJCTDsraQ='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-XcGqDkEMT/M3SdQHIBKRAiOOCHrSzHHOn90m2JNWmEc='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KeepWise</title>
   <link rel="stylesheet" href="app.css">
@@ -15,26 +15,41 @@
   </header>
 
   <main>
-    <section class="card card--accent" aria-labelledby="check-title">
-      <h1 id="check-title">Not sure about a message or link?</h1>
-      <p id="check-intro" hidden>Paste it here, or share it to KeepWise from any app. It opens in the scam checker. What you paste stays on this phone.</p>
-      <p id="checker-off-note" hidden>Checking messages and screenshots in the app opens soon. Until then, please don't paste or share private messages here. If money or a child is at risk, use the routes under "Something happening now?" below.</p>
-      <form id="check-form" novalidate hidden>
-        <label for="check-text" class="visually-hidden">Message or link to check</label>
-        <textarea id="check-text" rows="4" placeholder="Paste the message or link"></textarea>
-        <button type="submit" class="button">Check this</button>
-      </form>
-      <p class="note" id="offline-share-note" role="status" hidden>You're offline, so what you shared wasn't checked and wasn't kept. Share it again once you're connected.</p>
-      <p class="note" id="share-failed-note" role="status" hidden>KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot, or type the words into the box above.</p>
-      <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
-      <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
-    </section>
+    <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
+    <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
 
     <section class="card card--urgent" aria-labelledby="now-title">
-      <h2 id="now-title">Something happening now?</h2>
+      <h1 id="now-title">Something happening now?</h1>
       <p>Who to contact for scams, blackmail, images and distress. Works without a connection.</p>
       <a class="button button--urgent" href="emergency.html">Who to contact</a>
     </section>
+
+    <section class="card card--accent" aria-labelledby="remind-title">
+      <h2 id="remind-title">Family check-in reminder</h2>
+      <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
+      <fieldset class="choices">
+        <legend class="visually-hidden">How often</legend>
+        <label><input type="radio" name="remind" value="off"> Off</label>
+        <label><input type="radio" name="remind" value="monthly"> Every month</label>
+        <label><input type="radio" name="remind" value="quarterly"> Every 3 months</label>
+      </fieldset>
+      <p class="note" id="remind-status" role="status"></p>
+      <a class="button" href="check-in.html">Start a family check-in</a>
+    </section>
+
+    <template id="checker-template">
+      <section id="check-card" class="card" aria-labelledby="check-title" hidden>
+        <h2 id="check-title">Check this</h2>
+        <p id="check-intro" hidden>Paste it here, or share it to KeepWise from any app. It opens in the scam checker. What you paste stays on this phone.</p>
+        <form id="check-form" novalidate hidden>
+          <label for="check-text" class="visually-hidden">Message or link to check</label>
+          <textarea id="check-text" rows="4" placeholder="Paste the message or link"></textarea>
+          <button type="submit" class="button">Check this</button>
+        </form>
+        <p class="note" id="offline-share-note" role="status" hidden>You're offline, so what you shared wasn't checked and wasn't kept. Share it again once you're connected.</p>
+        <p class="note" id="share-failed-note" role="status" hidden>KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot, or type the words into the box above.</p>
+      </section>
+    </template>
 
     <nav class="tiles" aria-label="KeepWise">
       <a class="tile" data-site="/library/household">
@@ -50,19 +65,6 @@
         <strong>The first hour after a scam</strong><span>What to do, in order</span>
       </a>
     </nav>
-
-    <section class="card" aria-labelledby="remind-title">
-      <h2 id="remind-title">Family check-in reminder</h2>
-      <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
-      <fieldset class="choices">
-        <legend class="visually-hidden">How often</legend>
-        <label><input type="radio" name="remind" value="off"> Off</label>
-        <label><input type="radio" name="remind" value="monthly"> Every month</label>
-        <label><input type="radio" name="remind" value="quarterly"> Every 3 months</label>
-      </fieldset>
-      <p class="note" id="remind-status" role="status"></p>
-      <a class="button" href="check-in.html">Start a family check-in</a>
-    </section>
   </main>
 
   <footer class="foot">
