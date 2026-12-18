@@ -127,3 +127,12 @@ describe("Check anything: a request for a code someone was sent is never 'nothin
     }
   });
 });
+
+describe("The lift threshold of the shipped models", () => {
+  it.each([true, false])("is finite and sits between soft and warn (reader %s)", (reader) => {
+    const { soft, lift, warn } = modelFor(reader).thresholds;
+    expect(Number.isFinite(lift)).toBe(true);
+    expect(soft).toBeLessThanOrEqual(lift);
+    expect(lift).toBeLessThanOrEqual(warn);
+  });
+});

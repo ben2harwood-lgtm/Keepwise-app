@@ -26,7 +26,7 @@ import { scoreFeatures, type ScamModel } from "../../../features/check-anything/
 const WARN_FALSE_ALARM = 0.02;
 const SOFT_FALSE_ALARM = 0.10;
 /** A second-look message with an independent cue is lifted to check-first at this score (between soft and warn). */
-const LIFT_FALSE_ALARM = Number(process.env.LIFT_FA ?? 0.035);
+const LIFT_FALSE_ALARM = 0.045;
 /** Messages where the rules found nothing but a bare ask need a stronger score to warn. */
 const STRICT_FALSE_ALARM = 0.01;
 /** Messages where the rules found nothing at all need the highest bar. */
@@ -115,7 +115,7 @@ for (const k of Object.keys(weights)) {
 }
 const model: ScamModel = {
   version: new Date().toISOString().slice(0, 10),
-  trainedOn: `${items.length} training-only items, structured reader ${READER ? "on" : "off"}: ${files.join(", ")}`,
+  trainedOn: `${items.length} training-only items, structured reader ${READER ? "on" : "off"}, lift at ${LIFT_FALSE_ALARM * 100}% held-out false alarms: ${files.join(", ")}`,
   weights,
   thresholds: { none: Math.round(none * 1000) / 1000, strict: Math.round(strict * 1000) / 1000, warn: Math.round(warn * 1000) / 1000, soft: Math.round(soft * 1000) / 1000, lift: Math.round(lift * 1000) / 1000 },
 };

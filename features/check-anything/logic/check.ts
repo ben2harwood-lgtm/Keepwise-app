@@ -2,6 +2,7 @@ import type { ScamAnalysisResult } from "../../../contracts/scam-analysis";
 import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
+import { isFirstPartyShortener } from "./brands";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
 import { meetingShare, negated, sentenceAround } from "./signals";
@@ -129,18 +130,18 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const floor = signals.length || tooLong ? null : askFloor(text);
   if (floor) signals = [...signals, floor];
   const softer = links.some((link) => link.level === "check" || link.level === "unknown") || signals.length > 0;
-  const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;
+  // A chat link alone ("reply on wa.me/…") is a note, not a second cue.
+  const combined = softKinds.size + (links.some((link) => link.level === "check" && !link.findings.every((finding) => finding === "chat-redirect")) ? 1 : 0) >= 2;
 
   let verdict: Verdict;
   // A failed or incomplete check never becomes "nothing matched" or "worth a second look": only a warning
   // found independently can override it.
-  // A link that is only a "check" cue (a shortened link, a cheap ending, another firm's name) is the usual bait when the
-  // message also asks you to do something: that pair is how these scams read, so it is a warning, not a second look.
-  // A shared file or a "book club" is everyday, so only a link cue that isn't just free hosting counts, and only an ask
-  // to act on the link (not "download", "read" or "book").
-  const linkAsk = links.some((link) => link.level === "check" && link.findings.some((finding) => finding !== "user-hosted"))
-    && (requests.length > 0 || signals.some((signal) => signal.id === "asks-to-act" && LINK_BAIT_ASK.test(text.slice(signal.start, signal.end))
-      && !NO_ASK.test(text.slice(Math.max(0, signal.start - 25), signal.end))));
+  // A link whose address is cheap to hide (a shortened link that isn't the organisation's own, a throwaway ending) plus an
+  // ask to act on it is the usual bait, so it is a warning, not a second look. Plain http, free hosting, another firm's
+  // name and a chat link alone are everyday and don't count.
+  const baitLink = links.some((link) => link.level === "check" && !isFirstPartyShortener(link.host)
+    && link.findings.some((finding) => finding === "shortener" || finding === "cheap-domain-ending"));
+  const linkAsk = baitLink && (requests.length > 0 || baitAsked(text));
   const warning = warningFound || combined || linkAsk;
   if (warning) verdict = "check-first";
   else if (incomplete) verdict = "could-not-check";
@@ -166,8 +167,13 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     const raise = score >= bar && !calmRule() ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
     // Two independent leads: a second look that also has a cue of its own (not just a bare ask) and a score between the
     // second-look and warning bars reads like a scam, not like a stray ask.
-    const independentCue = signals.some((signal) => signal.id !== "asks-to-act" && !(bareMoneyOnly && signal.id === "asks-for-money")) || links.some((link) => link.level === "check");
-    const lifted = verdict === "second-look" && independentCue && options.model.thresholds.lift !== undefined
+    const allPublic = links.length > 0 && links.every((link) => link.host && PUBLIC_SUFFIX.test(link.host) && link.level !== "warning");
+    const cueKinds = new Set(softKinds);
+    if (bareMoneyOnly) cueKinds.delete("asks-for-money");
+    if (allPublic) cueKinds.delete("asks-to-log-in-or-pay-by-link");
+    const independentCue = cueKinds.size > 0 || links.some((link) => link.level === "check" && !isFirstPartyShortener(link.host)
+      && link.findings.some((finding) => finding !== "user-hosted" && finding !== "not-encrypted"));
+    const lifted = verdict === "second-look" && independentCue && Number.isFinite(options.model.thresholds.lift)
       && score >= options.model.thresholds.lift && !calmRule();
     if (lifted) {
       signals = [...signals, { id: "reads-like-scam", level: "warning", start: 0, end: 0 }];
@@ -245,9 +251,17 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 // one-time code is never "nothing matched", however it is worded.
 const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access|one-?time) (?:number|code))s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:(?:just|have|has|'ve|already|only) ?)*(?:sent|texted|got|received|get)\b/gi;
 
-const LINK_BAIT_ASK = /\b(?:pay|click|tap|press|claim|verify|confirm|update|log ?in|sign ?in|unlock|restore|review|collect|re-?book|re-?schedule|renew|call|reply|respond|activate|re-?activate|approve|scan|follow|visit|open|enter)\b/i;
-// "nothing to pay", "no need to click": the message is saying there is nothing to do.
-const NO_ASK = /\b(?:nothing|no need|not|never|n't|without|don't|won't|nobody|no one)\b[^.!?]{0,25}$/i;
+// An ask to act on a link, in link-lure wording. Bare nouns and everyday verbs ("update", "open", "visit", "call") are left out.
+const LINK_BAIT_ASK = /\b(?:click|tap|press|claim|verify|log ?in|sign ?in|unlock|restore|re-?book|re-?schedule|renew|activate|re-?activate|redeem|pay|(?:confirm|update|review) your|scan|follow the link)\b/gi;
+// "nothing to pay", "you needn't pay", "no need to click": the message is saying there is nothing to do.
+const NO_ASK = /\b(?:nothing|no need|not|never|without|\w+n't)\b[^.!?,;:\n]{0,18}$/i;
+function baitAsked(input: string): boolean {
+  const text = input.replace(/[\u2018\u2019\u02bc]/g, "'");
+  for (const match of text.matchAll(LINK_BAIT_ASK)) {
+    if (!NO_ASK.test(text.slice(Math.max(0, match.index - 30), match.index))) return true;
+  }
+  return false;
+}
 const CODE_REQUEST = /^(?:(?:can|could|may) |(?:give|tell|read|pass|send) (?:me|us) |what|code|pin|passcode|otp|digits|verification|security|confirmation|access|one-?time)/i;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */

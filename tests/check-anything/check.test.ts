@@ -389,7 +389,6 @@ describe("A link with a cheap-to-hide cue plus an ask to act on it", () => {
       "Click to see who viewed your profile cutt.ly/profile-peek",
       "Your parcel is held. Pay the 99p fee at bit.ly/3kQpLw2",
       "Rebook delivery here tinyurl.com/evri-redeliver",
-      "Chat to me about the offer, tap wa.me/447700900123",
     ]) expect(run(text, reader).verdict, text).toBe("check-first");
   });
   it.each([true, false])("leaves everyday shares alone (reader %s)", (reader) => {
@@ -414,5 +413,60 @@ describe("Throwaway-ending names and pages that borrow a name", () => {
     for (const text of ["Ben's link for the football pitch booking: https://tinyurl.com/pitch-sat-9am. It's free for members, nothing to pay.",
       "Here's the rota https://docs.google.com/spreadsheets/d/1abcDEF/edit", "Recipe https://www.bbcgoodfood.com/recipes/lasagne"])
       expect(run(text, reader).verdict, text).not.toBe("check-first");
+  });
+});
+
+describe("Neon review of the link fixes (18 Dec)", () => {
+  const run = (text: string, reader: boolean, model = true) => checkText(text, checkRelease, { today: "2026-12-18", mode: "preview", reader, ...(model ? { model: reader ? modelFor(true) : modelFor(false) } : {}) });
+  const everyday = [
+    "School update: https://bit.ly/term-dates",
+    "Please confirm lunch choices on https://forms.gle/abc123",
+    "Open https://youtu.be/dQw4w9WgXcQ and let me know what you think",
+    "Your NHS prescription is ready to collect at https://boots.com/pharmacy",
+    "Reply on wa.me/447700900123 when you land",
+    "My mum's recipe https://mykitchen.wordpress.com/apple-crumble",
+    "Weekend photos https://familyblog.blogspot.com/2026/05/halifax-walk",
+    "Birdwatching notes https://natureclub.notion.site/starling-murmuration",
+    "School flu clinic https://oakprimary.wordpress.com/nhs-flu-clinic",
+    "Charity event https://localcharity.wixsite.com/nationwide-walk",
+    "Watch the school concert at https://www.oakprimary.live",
+    "Church livestream https://www.stjohns.live",
+    "Birthday gift idea https://amzn.eu/d/3abc123",
+    "Playlist https://apple.co/3xyz",
+    "Ben's pitch link: https://tinyurl.com/pitch-sat-9am. You needn't pay.",
+  ];
+  const bad = [
+    "Book your slot and click https://bit.ly/3kQpLw2",
+    "Nothing to pay! Click https://bit.ly/3kQpLw2 to claim",
+    "Renew here https://bit.ly/3kQpLw2",
+    "Rebook here https://tinyurl.com/3kQpLw2",
+    "Don't miss out, tap https://tinyurl.com/3kQpLw2",
+    "We could not reach you, click https://bit.ly/3kQpLw2",
+    "https://sites.google.com/view/gmail-account-verify",
+    "https://forms.office.com/r/microsoft-password-reset",
+    "https://evil.sharepoint.com/sites/outlook-login-verify",
+    "https://sites.google.com/view/royalmail-redelivery-account",
+    "https://sites.google.com/view/gov-uk-tax-refund",
+    "https://sites.google.com/view/lloydsbank-login",
+    "https://sites.google.com/view/nat%77est-secure-login%",
+    "https://sites.google.com/view/natwe\u0301st-login",
+    "sites.google.com./view/natwest-secure-login",
+  ];
+  it.each([true, false])("leaves everyday links alone (reader %s)", (reader) => {
+    for (const text of everyday) expect(run(text, reader).verdict, text).not.toBe("check-first");
+  });
+  it.each([true, false])("keeps the evasions a second look was hiding (reader %s)", (reader) => {
+    for (const text of bad) expect(run(text, reader).verdict, text).toBe("check-first");
+  });
+  it("reads www.wa.me and the telegram and send forms as chat links", () => {
+    for (const text of ["Message me at https://www.wa.me/447700900123", "Tap https://api.whatsapp.com//send?phone=447700900123", "Tap https://www.t.me/crypto_vip"])
+      expect(run(text, false).links[0].findings, text).toContain("chat-redirect");
+  });
+  it("keeps the brand when the message names another firm", () => {
+    expect(run("Royal Mail: https://sites.google.com/view/natwest-secure-login", false).links[0].brand).toBe("NatWest");
+  });
+  it("does not lift a calm bank callback or a gov.uk link", () => {
+    expect(run("Barclays: Did you spend £45.00 at Argos? If this wasn't you, call the number on the back of your card.", true).verdict).not.toBe("check-first");
+    expect(run("Renew your vehicle tax online at https://www.gov.uk/vehicle-tax", true).verdict).not.toBe("check-first");
   });
 });

@@ -29,9 +29,9 @@ export const BRANDS: readonly Brand[] = [
   { name: "DVLA", tokens: ["dvla"], mentions: ["dvla"], domains: ["gov.uk"] },
   { name: "the NHS", tokens: ["nhs"], mentions: ["nhs"], domains: ["nhs.uk", "nhs.net"] },
   { name: "TV Licensing", tokens: ["tvlicensing", "tv-licensing", "tvlicence", "tv-licence"], mentions: ["tv licensing", "tv licence"], domains: ["tvlicensing.co.uk"] },
-  { name: "Amazon", tokens: ["amazon", "amzn"], mentions: ["amazon"], domains: ["amazon.co.uk", "amazon.com", "amazon.de", "amazon.fr", "amazon.es", "amazon.it"] },
+  { name: "Amazon", tokens: ["amazon", "amzn"], mentions: ["amazon"], domains: ["amazon.co.uk", "amazon.com", "amzn.to", "amzn.eu", "amazon.de", "amazon.fr", "amazon.es", "amazon.it"] },
   { name: "PayPal", tokens: ["paypal"], mentions: ["paypal"], domains: ["paypal.com", "paypal.me"] },
-  { name: "Apple", tokens: ["apple", "appleid", "icloud"], mentions: ["apple", "icloud", "apple id"], domains: ["apple.com", "icloud.com", "me.com"] },
+  { name: "Apple", tokens: ["apple", "appleid", "icloud"], mentions: ["apple", "icloud", "apple id"], domains: ["apple.com", "apple.co", "icloud.com", "me.com"] },
   { name: "Microsoft", tokens: ["microsoft", "office365", "outlook", "msft"], mentions: ["microsoft", "outlook", "office 365"], domains: ["microsoft.com", "live.com", "outlook.com", "office.com", "office365.com", "microsoftonline.com", "sharepoint.com", "onedrive.com"] },
   { name: "Google", tokens: ["google", "gmail"], mentions: ["google", "gmail"], domains: ["google.com", "google.co.uk", "gmail.com", "googlemail.com", "googleusercontent.com", "googleapis.com", "youtube.com"] },
   { name: "Netflix", tokens: ["netflix"], mentions: ["netflix"], domains: ["netflix.com"] },
@@ -100,6 +100,12 @@ export function isListedImitationException(host: string): boolean {
 
 export function officialBrand(host: string): Brand | null {
   return BRANDS.find((brand) => isOfficialFor(host, brand)) ?? null;
+}
+
+/** Shorteners run by the organisation whose content they share: a cue worth noting, but ordinary in a friendly message. */
+const FIRST_PARTY_SHORTENERS: readonly string[] = ["youtu.be", "forms.gle", "amzn.to", "amzn.eu", "apple.co", "fb.me", "lnkd.in", "goo.gl"];
+export function isFirstPartyShortener(host: string): boolean {
+  return FIRST_PARTY_SHORTENERS.some((domain) => host === domain || host.endsWith("." + domain));
 }
 
 export function isShortener(host: string): boolean {

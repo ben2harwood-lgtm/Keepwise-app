@@ -45,7 +45,7 @@ export interface LinkResult {
 const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]{0,61}[\p{L}\p{M}\p{N}])?`;
 const DOT = "[.。．｡]";
 // Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
-const LINK = new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
+const LINK = new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?:${DOT}(?=:\d{1,5}|[/?#]))?(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
 // Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
 const TRAILING = /^[.,!?;:'"\])]$/u;
 const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
@@ -233,14 +233,31 @@ export function findLinks(text: string): { start: number; end: number; text: str
 
 const RISKY_HOST_WORDS = /(?:^|[.-])(?:verify|verification|secure|security|login|signin|update|account|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|track(?:ing)?|payment|billing|unlock|suspend(?:ed)?|confirm|wallet|reward|prize|bonus|giveaway|free|gift|support|helpdesk|recover(?:y)?|fine|penalty|toll)(?=$|[.-]|\d)/i;
 const CHEAP_ENDING = /\.(?:top|xyz|icu|live|shop|click|online|site|info|cyou|buzz|rest|sbs|cfd|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|support|help|life|work|link|club|fun|space|store)$/i;
-const CHAT_REDIRECT = /^(?:wa\.me|t\.me|api\.whatsapp\.com\/send|signal\.me|m\.me)(?:[/?#]|$)/i;
+const CHAT_REDIRECT = /^(?:(?:www\.)?(?:wa\.me|t\.me|telegram\.me|signal\.me|m\.me)|(?:api|web)\.whatsapp\.com\/+send)(?:[/?#]|$)/i;
 // Endings that are almost only bought for throwaway sites. A made-up hyphenated or multi-part name on one of these is
 // how scam pages are named ("parking-fines-uk.cfd", "who-viewed.live"), so it is a warning, not just a check.
 const THROWAWAY_ENDING = /\.(?:top|xyz|icu|click|cfd|cyou|buzz|rest|sbs|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|live)$/i;
 const PUBLIC_HOST = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk|ac\.uk)$/i;
 
-function decodeURIComponentSafe(value: string): string {
-  try { return decodeURIComponent(value); } catch { return value; }
+/** Reads a path as a person would: valid %xx runs decoded one by one, combining marks and compatibility forms folded away. */
+function readPath(value: string): string {
+  const decoded = value.replace(/(?:%[0-9a-f]{2})+/gi, (run) => { try { return decodeURIComponent(run); } catch { return run; } });
+  return decoded.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+const PATH_RISK = /(?:^|-)(?:verify|verification|secure|security|log-?in|sign-?in|update|account|accounts|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|payment|billing|unlock|suspend(?:ed)?|confirm|password|reset|portal|bank|tax|support|helpdesk|recover(?:y)?|pass|id)(?=$|-)/;
+
+/** An organisation's name used in the path of a page anyone can publish, with an account or payment word beside it. */
+function brandInPath(path: string): Brand | null {
+  const text = readPath(path);
+  const spaced = ` ${text.replace(/[^\p{L}\p{N}]+/gu, " ")} `;
+  const squashed = text.replace(/[^\p{L}\p{N}]+/gu, "");
+  const slug = text.replace(/[^\p{L}\p{N}]+/gu, "-");
+  if (!PATH_RISK.test(slug)) return null;
+  return BRANDS.find((brand) => brand.tokens.some((token) => {
+    const bare = token.replace(/[^a-z0-9]/g, "");
+    return bare.length >= 5 ? squashed.includes(bare) : new RegExp(`(?<![\\p{L}\\p{N}])${bare}(?![\\p{L}\\p{N}])`, "u").test(spaced);
+  })) ?? null;
 }
 
 export function checkLink(address: string, messageText = ""): LinkResult | null {
@@ -268,11 +285,10 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
     findings.push(inHost.kind === "name" ? "brand-name-elsewhere" : "brand-lookalike");
     brand = inHost.brand.name;
   }
-  // A page anyone can publish that puts an organisation's name in its path ("sites.google.com/view/natwest-secure-login")
-  // is using that name, not owned by it.
-  if (!inHost && isUserHosted(host)) {
-    const pathWords = ` ${decodeURIComponentSafe(parsed.path).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `;
-    const named = mentionedBrands(pathWords).find((candidate) => !isOfficialFor(host, candidate));
+  // A page anyone can publish (or a throwaway site) that puts an organisation's name and an account word in its path
+  // ("sites.google.com/view/natwest-secure-login") is using that name, not owned by it.
+  if (!inHost && (isUserHosted(host) || CHEAP_ENDING.test(host))) {
+    const named = brandInPath(parsed.path);
     if (named) {
       findings.push("brand-name-elsewhere");
       brand = named.name;
@@ -283,14 +299,14 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (parsed.notes.includes("ip")) findings.push("ip-address");
   if (isShortener(host)) findings.push("shortener");
   // A link that only moves the chat to another app or number is how many scams take a conversation private.
-  if (CHAT_REDIRECT.test(host + parsed.path)) findings.push("chat-redirect");
+  if (CHAT_REDIRECT.test(host + readPath(parsed.path))) findings.push("chat-redirect");
   const userHosted = isUserHosted(host);
   if (userHosted) findings.push("user-hosted");
   const official = userHosted ? null : officialBrand(host);
   const mentioned = mentionedBrands(messageText);
   // A link to the own site of any organisation the message names ("your Evri parcel from Amazon: evri.com") is fine.
   const ownSiteOfNamed = !userHosted && mentioned.some((candidate) => isOfficialFor(host, candidate));
-  if (!inHost && !ownSiteOfNamed) {
+  if (!inHost && !findings.includes("brand-name-elsewhere") && !ownSiteOfNamed) {
     // The message names one organisation but links somewhere that isn't theirs, including another firm's site.
     const named = mentioned.find((candidate) => !isOfficialFor(host, candidate)
       && (!official || official.name !== candidate.name) && !(official && candidate.domains.some((d) => official.domains.includes(d))));
@@ -309,12 +325,13 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (riskyWords) findings.push("risky-host-words");
   if (cheapEnding) findings.push("cheap-domain-ending");
 
+  const bareHost = host.replace(/^www\./, "");
   const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
     || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
     // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
     || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null))
     || (findings.includes("risky-host-words") && findings.includes("cheap-domain-ending"))
-    || (cheapEnding && THROWAWAY_ENDING.test(host) && (/-/.test(host) || host.split(".").length >= 3));
+    || (cheapEnding && THROWAWAY_ENDING.test(host) && (/-/.test(bareHost) || bareHost.split(".").length >= 3));
   let level: LinkLevel;
   if (warning) level = "warning";
   else if (findings.length) level = "check";
