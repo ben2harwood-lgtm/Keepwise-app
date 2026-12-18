@@ -46,9 +46,30 @@ On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
 
-For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls and messages are pretend.
+
+## For the adult
+
+Methods used: retrieval practice at the start ("Before we start"), worked-then-fresh cases, teach-back, and an "If ..., then I ..." plan (implementation intentions). Sources are named in the pull request.
+
+---
 
 ## Route A: Together (8 to 11)
+
+*Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they get a step wrong, say: "That one is tricky. What could we look for?" and point at the clue card. Don't say "wrong".
+- Keep it light: one case at a time, and stop whenever they want to. Two or three cases is a good sitting.
+- Stop if they are tired or upset. Nothing is saved, so you lose nothing.
+
+**Before we start** (say it out loud first)
+
+Last time we looked at a picture and could say real, changed or can’t tell yet. What did we do when we couldn’t tell? Say it out loud. The grown-up listens.
+
+- Example: "We held it and asked who shared it first."
+- Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
 
 **The missing banner**
 
@@ -59,33 +80,125 @@ Your grown-up is about to pass this on to the street group. What do you say?
 > Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee.
 
 - “Ask the neighbours to search.”
-- “Wait before you send it on.”
 - “Add a photo of the hall so people can help.”
+- “Wait before you send it on.”
 
 **After the choice.** Let the child try again if needed. You can find out when the appeal began.
 
 **Where did the appeal start?** Who should your grown-up ask for the first notice?
 
+Scene card: Already in the phone before today: Hall committee.
+
 - The last person to forward it
 - Hall committee
+- A neighbour who also got the appeal
 
 **After the check.** The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.
 
-**After the opening check:** "Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared
-today saying 'look outside!'. So we ask: when did this first appear?"
+**What you just did**
 
-**The case.** A post: "Look! Our town park is flooded TODAY!" with a photo. A clue card shows the same photo in a
-local newspaper from three years ago.
-**Decide:** share it · wait · check first. **Reveal:** "Real photo, wrong day."
+You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.
 
-**Fresh case (calibration):** the school's own page posts "Snow day! School closed today" with a photo of the
-playground. Reveal: "The school posted it itself, today. This one's right."
+Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying "look outside!".
 
-**Write it down:** "Before I share something surprising, I ____".
+**The park**
+
+> A post
+>
+> Look! Our town park is flooded TODAY! (with a photo)
+
+- Share it with the street group
+- Ask the person who posted it if it’s from today
+- Look for when the photo first appeared
+
+**After the choice.** Let the child try again if needed. Yes. Let's look at the clue.
+
+**The clue**
+
+> Clue card
+>
+> The same photo in a local newspaper from three years ago.
+
+- Real photo, but the newspaper must be wrong
+- It's a fake photo
+- Real photo, wrong day
+
+**After the choice.** Let the child try again if needed. Yes. The photo is real, but it isn't from today.
+
+**Fresh case**
+
+> The school's own page
+>
+> Snow day! School closed today. (with a photo of the playground)
+
+- Wait a day and see if others say it too
+- This one's right
+- It's an old photo
+
+**After the choice.** Let the child try again if needed. Yes. The school posted it itself, today. Not every surprising post is old.
+
+**Teach it back** (say it out loud first)
+
+Tell your grown-up how we checked the park photo. Say what we looked for and what we found.
+
+- Example: "We looked for when the photo first appeared. It was in the paper three years ago."
+- Grown-up, ask one question: "What would you have told the group?"
+
+**Your if-then plan** (say it out loud first)
+
+Finish this plan out loud: "If something surprising comes and I want to share it, then I ..."
+
+- Example: "If something surprising comes, then I check when it first appeared before I share it."
+
+**A week later**
+
+Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?
+
+> A video in a walking group
+>
+> Look at the new rope bridge over our stream! Film by Pine Path Walks.
+
+- “Post it with our village name.”
+- “Let’s leave it off the page for now.”
+- “Say the bridge is made up.”
+
+**After the choice.** Let the child try again if needed. You can look for the original caption before you decide.
+
+**Who knows where it was filmed?** Where should your grown-up ask for the first post?
+
+Scene card: Already in the phone before today: Pine Path Walks.
+
+- Comments under the shared clip
+- A friend who walks that way
+- Pine Path Walks
+
+**After the check.** Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
+
+**Trace it back before sharing it on** (ending)
+
+Before I share something surprising, I check when it first appeared.
+
+Mission this week: pick one grown-up and a day. With them, find the first upload of one video you've seen this week.
+
+In a week, say your if-then plan out loud again. Can you still say it without looking?
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+*The young person leads, with an adult alongside. About 18 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they pick a no option, ask: "What would you look at first, the date or the place?" and let them try again.
+- Keep it light: ask once, then wait. Don't quiz.
+- Stop after any case if they want to. The if-then plan matters more than finishing.
+
+**Before we start** (say it out loud first)
+
+Last time: how a picture looks doesn't settle if it's real. What does? Say it in your own words. The adult listens.
+
+- Example: "Where it came from. Who made it, and when."
 
 **The rehearsal room**
 
@@ -96,36 +209,143 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 > Rehearsal has moved to the gym today. From the Lantern Players noticeboard.
 
 - Tell everyone to head to the gym
-- Wait before announcing a change
 - Count how many friends have the screenshot
+- Wait before announcing a change
 
-**After the choice.** You need the date and the group named in the first notice.
+**After the choice.** Let the child try again if needed. You need the date and the group named in the first notice.
 
 **When did it first go up?** Who can find the original notice?
 
+Scene card: Already in the phone before today: Lantern Players director.
+
 - Last person to share the screenshot
 - Lantern Players director
+- A cast member who was at the last rehearsal
 
 **After the check.** The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.
 
-**The case.** A video in the group chat: "Huge queue at [town] station RIGHT NOW." Clue cards:
-the video's first upload was four years ago, of a different city's concert; the caption is new.
-**Decide first,** then the trail: first upload date, original caption, place clues mentioned in the original.
-**Reveal:** "Real video, new story. Sharing it could worry a lot of people."
+**What you just did**
 
-**Name the move:** "Trace it back: find the first time it appeared and what it said then. A new caption on old
-footage is an easy trick to pull."
+You didn’t go by how many people had the screenshot. You asked who posted it first and when.
 
-**Fresh case.** A post with a convincing AI-written caption over a real storm photo: "Government confirms schools shut
-all week." Reveal: real photo, invented claim; check the official source (the council or school site).
-**Calibration case:** a local news outlet's own account posts a live video of a fire engine at the high street today,
-also reported on its website. Reveal: fine to believe; still no need to forward.
+That is the rule: trace it back. A new caption on old footage is an easy trick to pull.
 
-**Write it down:** "My trace-it-back steps: ____".
+**A queue at the station**
+
+Decide first. Then follow the trail.
+
+> Group chat
+>
+> Huge queue at Hexley station RIGHT NOW. (with a video)
+
+- Ignore it
+- Forward it
+- Trace it back first
+
+**After the choice.** Let the child try again if needed. Good. Here's the trail.
+
+**The trail**
+
+> First upload
+>
+> Four years ago.
+
+> Original caption
+>
+> Queue for a concert in a different city.
+
+- A fake video
+- Real video, new story
+- Real video, but share it in case it helps
+
+**After the choice.** Let the child try again if needed. Yes. Sharing it could worry a lot of people.
+
+**Fresh case**
+
+> A post
+>
+> Government confirms schools shut all week. (over a real storm photo)
+
+- Check the council or school site
+- Ask the person who sent it where it came from
+- Share it: the photo is real
+
+**After the choice.** Let the child try again if needed. Yes. Real photo, invented claim. The official source settles it.
+
+**Calibration case**
+
+> A local news outlet's own account
+>
+> Live: fire engine on the high street now. (also reported on its website)
+
+- Share it so others know
+- Hold it
+- Fine to believe, no need to forward
+
+**After the choice.** Let the child try again if needed. Yes. The street matches the report on the news site.
+
+**Teach it back** (say it out loud first)
+
+Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.
+
+- Example: "Find the first time it appeared, read what it said then, and check where it was."
+- Adult, ask one question: "What would change your mind?"
+
+**Your if-then plan** (say it out loud first)
+
+Finish this plan out loud: "If a clip or screenshot asks me to act fast, then I ..."
+
+- Example: "If a clip asks me to act fast, then I find the first post and its date before I tell anyone."
+
+**A week later**
+
+Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
+
+> Readers’ group repost
+>
+> Free comic swap at Pebble Branch this afternoon! Bring a book.
+
+- Tell everyone the boxes prove it’s today
+- Hold off making plans until I find the first post
+- Say it’s an old video
+
+**After the choice.** Let the child try again if needed. You want the branch, date and time together.
+
+**Where did the clip start?** Who can show you the first upload?
+
+Scene card: Already in the phone before today: Pebble Branch librarian.
+
+- Reader who added the music
+- A friend who goes to the library
+- Pebble Branch librarian
+
+**After the check.** The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.
+
+**Trace it back** (ending)
+
+A new caption on old footage is an easy trick to pull.
+
+Mission this week: pick one friend and a day. Show them how you find the first upload of a video you've both seen.
+
+In a week, say your if-then plan out loud again. Can you still say it without looking?
 
 ---
 
-## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
+## Route C: Hard cases (15 to 18, teen leads)
+
+*The young person works it out first. About 18 minutes. You can stop after any step.*
+
+**Adult notes.**
+
+- If they share something wrong in real life, tell them that it happens to everyone and the fix is quick: delete it, say so, share the correction.
+- Keep it light: they lead, you ask one question at the end.
+- Stop at any point. They can return to the correction case later.
+
+**Before we start** (say it out loud first)
+
+Last time you met a picture that might be real, changed, or can’t tell yet. What was the one check that moved you from can’t tell towards a decision? Say it in your own words.
+
+- Example: "Find where it came from first: who made it and when."
 
 **The job advert**
 
@@ -135,104 +355,106 @@ You’d have to give up a regular shift to attend an open interview. A cropped a
 >
 > Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre.
 
-- Keep my shift while I trace the advert
-- Give up my shift and go along
+- Give up my shift and go along to the open interview
 - Ask how many people plan to go
+- Keep my shift while I trace the advert
 
-**After the choice.** A repost can make an old opening look current.
+**After the choice.** Let the child try again if needed. A repost can make an old opening look current.
 
 **Which Saturday?** Who can find the first advert with its full date?
 
+Scene card: Already in the phone before today: Mallow Stage staffing office.
+
 - Mallow Stage staffing office
 - Vacancies feed tip line
+- A friend who works at the theatre café
 
 **After the check.** The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
 
-**Independent task (decide before any hint).** A clip of a real-looking interview with subtitles saying a (made-up)
-head teacher "banned phones forever". Materials: the school's own upload of the full interview with its own captions;
-a search panel showing the clip's first appearance.
+**What you just did**
 
-The teen's job: find the first upload, compare what was said with the subtitles, and decide: share · correct · leave it.
+You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.
 
-| Step | Expected |
-| --- | --- |
-| First upload | The school's own channel, two days earlier |
-| What was said | "Phones stay in lockers during lessons" |
-| Decision | Don't share the subtitled clip; if friends are sharing it, share the original or say what was really said |
+Next case: a clip with subtitles. Work it out before any hint.
 
-**Then the harder part:** the teen realises they shared a different wrong post last week (scripted). Expected: delete it,
-say so, share the correction. "Correcting yourself is what careful people do."
+**"Head teacher bans phones forever"**
 
-**Write it down (adds):** "When I'm the one who shared something wrong, I ____."
+A clip of a real-looking interview has subtitles saying a (made-up) head teacher "banned phones forever". What do you do?
 
-**Tonight, off-screen (all routes):** find the first upload of one video you've seen this week.
-
-## A week later
-
-After the route’s practice, before the final routine, play the new scene for your route without a reminder.
-
-### Route A · Together
-
-Your grown-up wants to put this clip on the village page. What do you say?
-
-> A video in a walking group
+> Search panel
 >
-> Look at the new rope bridge over our stream! Film by Pine Path Walks.
+> First appearance: the school's own channel, two days earlier.
 
-- “Let’s leave it off the page for now.”
-- “Post it with our village name.”
-- “Say the bridge is made up.”
-
-**After the choice.** Let the child try again if needed. You can look for the original caption before you decide.
-
-**Who knows where it was filmed?** Where should your grown-up ask for the first post?
-
-- Pine Path Walks
-- Comments under the shared clip
-
-**After the check.** Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
-
-### Route B · Alongside
-
-A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
-
-> Readers’ group repost
+> The school's full interview, own captions
 >
-> Free comic swap at Pebble Branch this afternoon! Bring a book.
+> "Phones stay in lockers during lessons."
 
-- Tell everyone the boxes prove it’s today
-- Say it’s an old video
-- Hold off making plans until I find the first post
+- Leave it and carry on scrolling
+- Share the subtitled clip with my group chat so people can see it
+- Don't share it; share the original or say what was really said
 
-**After the choice.** You want the branch, date and time together.
+**After the choice.** Let the child try again if needed. Yes. The first upload is the school's own, and it says phones stay in lockers during lessons.
 
-**Where did the clip start?** Who can show you the first upload?
+**Then the harder part**
 
-- Pebble Branch librarian
-- Reader who added the music
+You realise you shared a different wrong post last week. It happens to everyone. What do you do?
 
-**After the check.** The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.
+- Delete it, say so, and share the correction
+- Delete it quietly so no one makes a fuss
+- Leave it: nobody noticed it, so it doesn't matter now
 
-### Route C · Hard cases
+**After the choice.** Let the child try again if needed. Yes. Correcting yourself is what careful people do.
 
-You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
+**Teach it back** (say it out loud first)
+
+Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.
+
+- Example: "Find the first post and its date. If I shared something wrong, I delete it, say so and share the correction."
+- Adult, ask one question: "What would you check first?"
+
+**Your if-then plan** (say it out loud first)
+
+Write or say: "If I've shared something and then find it was wrong, then I ..."
+
+- Example: "If I find I shared something wrong, then I delete it, say so, and share the correction the same day."
+
+**A week later**
+
+Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
 
 > Vinyl sellers’ thread
 >
 > All traders now unload at West Quay instead of the main gate. Map from the fair organisers.
 
+- Use the main gate because it’s on my first invoice
 - Tell the driver to use West Quay
 - Hold the booking until I find the map in context
-- Use the main gate because it’s on my first invoice
 
-**After the choice.** The full notice should tell you which fair and which traders it covers.
+**After the choice.** Let the child try again if needed. The full notice should tell you which fair and which traders it covers.
 
 **What did the organisers post?** Which contact can trace the map to its first publication?
 
+Scene card: Already in the phone before today: Record fair office.
+
 - Driver who shared the crop
+- Another trader in the thread
 - Record fair office
 
 **After the check.** The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.
+
+**When I'm the one who shared something wrong** (ending)
+
+I delete it, say so, and share the correction.
+
+Mission this week: pick one friend or family member and a day. Show them how you find the first upload of one video you've seen.
+
+In a week, say your if-then plan out loud again. Can you still say it without looking?
+
+---
+
+## Spaced practice
+
+The step titled "A week later" in each route is a pretend week: it is played in the same sitting, so it is practice on a new case, not a measure of memory. The real week-later practice is the return card, which is off unless the return practice is switched on, and the end-of-session hook: in a week, say the if-then plan out loud again. Nothing is stored.
 
 ## Notes for reviewers
 
