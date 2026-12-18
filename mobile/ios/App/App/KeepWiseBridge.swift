@@ -135,10 +135,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
 
-    private func act(on outcome: ShareDelivery.Outcome, _ webView: WKWebView) {
+    private func act(on outcome: ShareDelivery.Outcome, _ webView: WKWebView, request: String? = nil) {
         switch outcome {
         case .poll: startPolling(webView)
-        case .deliver(let jpeg, let cutoff): handOver(jpeg, cutoff: cutoff, webView)
+        case .deliver(let jpeg, let cutoff): handOver(jpeg, cutoff: cutoff, request: request, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); loadHomeNote(webView, "share-failed")
         case .dropped: stopPolling()
@@ -151,11 +151,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func startPolling(_ webView: WKWebView) {
         stopPolling()
         readyPoll = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self, weak webView] _ in
-            guard let self, let webView else { return }
+            guard let self, let webView, let request = self.delivery.request else { return }
             webView.evaluateJavaScript(CheckerPage.readyProbe) { [weak self, weak webView] result, _ in
-                guard let self, let webView, let site = self.site, self.delivery.isWaiting else { return }
+                guard let self, let webView, let site = self.site, self.delivery.request == request else { return }
                 self.act(on: self.delivery.tick(pageReady: (result as? Bool) == true, url: webView.url, site: site,
-                                                newestRequest: ShareRequest.current()?.id, now: Date()), webView)
+                                                newestRequest: ShareRequest.current()?.id, now: Date()), webView, request: request)
             }
         }
     }
@@ -168,13 +168,15 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// The page said it was ready a moment ago and every check passed: hand the picture over now. The script's own
     /// deadline is a quarter of a second away, so if the page stopped being ready in between, it gives up (with the
     /// in-page "couldn't check" note) instead of holding the picture.
-    private func handOver(_ jpeg: Data, cutoff: Date, _ webView: WKWebView) {
+    private func handOver(_ jpeg: Data, cutoff: Date, request: String?, _ webView: WKWebView) {
         stopPolling()
         let deadline = ShareDelivery.scriptDeadline(cutoff: cutoff, now: Date())
         guard deadline > Date(), let site, let script = CheckerPage.handOverScript(jpeg, site: site, deadline: deadline) else {
             loadHomeNote(webView, "share-failed")
             return
         }
+        // The extension can replace the request while we encode the picture.
+        guard let request, ShareRequest.isCurrent(request) else { return }
         webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
@@ -281,9 +283,7 @@ struct ShareDelivery {
         return .deliver(waiting, cutoff: until)
     }
 
-    /// The app went into the background while a picture was waiting. Sharing anything else means leaving the app,
-    /// so the waiting picture is dropped and reported, whatever the share-request marker says (even if a newer
-    /// request could neither write its marker nor remove the old one).
+    /// Backgrounding drops the waiting picture independently of the foreground request checks.
     mutating func leftApp() -> Outcome {
         guard jpeg != nil else { return .nothing }
         cancel()

@@ -82,6 +82,10 @@ final class ShareViewController: UIViewController {
             showResult("Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved.")
             return
         }
+        guard ShareRequest.current()?.id == request else {
+            await finish(saved: false)
+            return
+        }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
             // A newer share started while this one was reading: it wins, and this result is dropped.

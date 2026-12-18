@@ -108,13 +108,20 @@ Additional checks for a future checker-enabled release only
 
 Named holds from Astra's PR 75 review (round 6). Each must be closed before `--checker-live` is switched on:
 
-- [ ] **HOLD iPad B3:** on an iPad in Split View or Slide Over, with picture A waiting on the checker and KeepWise
-      still in the foreground, start a share B from the other app that fails (and, in a test build, make B's
-      request marker unwritable and unremovable). A must never be delivered. Add a native test for this case.
-- [ ] **HOLD Android S1:** exercise a provider that ignores cancellation: the share is reported as failed at about
-      16 seconds, its late result is dropped, and with all eight workers stuck a ninth share shows the failure note.
-- [ ] **HOLD S5:** close the remaining replacement-test gaps Astra listed (the B3 foreground case above; Android
-      saturation).
+- [ ] **HOLD iPad B3:** run the [real iPad check](IPAD-B3.md) in Split View and Slide Over. With KeepWise
+      still in the foreground and B unable to replace or remove the marker, A must never reach the checker.
+- [ ] **HOLD Android S1:** run the [Android device check](ANDROID-S1.md). Confirm failure around 16 seconds,
+      no late picture and an immediate failure note for the ninth share with all eight workers stuck.
+- [ ] **HOLD S5:** confirm both native replacement tests in Mobile apps CI. The local checks below cover
+      the indicated logic and wiring only. Neither device walk has been completed.
+  - [x] Foreground B3 logic in a local Swift Foundation harness using the body of
+        `SharedInboxTests.testForegroundFailureWithSurvivingMarkerDropsWaitingPicture`.
+        Node checks the bridge wiring in “B3: the foreground poll and final script submission both require the current request”.
+  - [x] Android saturation wiring in Node, “S5: Android wires eight workers with no queue and reports rejection on the home screen”.
+  - [x] Shared JavaScript in Node, “S5: a failed replacement stops the old page timer even if its callback is already queued”.
+  - [ ] iOS CI must pass `SharedInboxTests.testForegroundFailureWithSurvivingMarkerDropsWaitingPicture` in AppTests.
+  - [ ] Android CI must pass `ShareReadsTest.ninthShareReportsFailureWhileEightProvidersIgnoreCancellation`,
+        `uncooperativeProviderFailsAtSixteenSecondsAndLateResultIsDropped` and both callback-order tests.
 
 Before store submission (with or without the checker):
 

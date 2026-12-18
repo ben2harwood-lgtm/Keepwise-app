@@ -28,25 +28,19 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class MainActivity extends BridgeActivity {
     private String storeGuard = "";
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
     private final PendingShare pending = new PendingShare();
     private String handOverTemplate = null;
-    /** Each share gets a number, so a slow picture never lands after a newer share. Main thread only. */
-    private int shareGeneration = 0;
-    /** Pictures are read and shrunk here, off the main thread (a cloud photo can take a while). A newer share
-     *  cancels the older read rather than waiting behind it. A stalled provider is cut off after READ_TIMEOUT_MS
-     *  (cancel signal, then closing its stream). A provider that ignores both can still hold its worker, so up to
-     *  eight reads may run at once, and a share whose read hasn't finished by then is reported as failed anyway
-     *  (shareTimer) rather than left hanging. */
-    private final ThreadPoolExecutor shareWorker =
-        new ThreadPoolExecutor(0, 8, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
-    private Future<?> shareRead = null;
-    /** Cancels the provider call of the read in progress, so a newer share frees its worker straight away. */
-    private volatile CancellationSignal shareCancel = null;
+    private final ShareReads reads = new ShareReads(shareTimer) {
+        @Override void runOnUiThread(Runnable action) { MainActivity.this.runOnUiThread(action); }
+        @Override void showHomeNote(String note) { MainActivity.this.showHomeNote(note); }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,8 +95,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onDestroy() {
-        shareWorker.shutdownNow();
-        shareTimer.shutdownNow();
+        reads.close();
         super.onDestroy();
     }
 
@@ -123,14 +116,8 @@ public class MainActivity extends BridgeActivity {
         SharedPayload shared = SharedPayload.take(intent);
         if (shared == null) return;
         // A new share replaces anything still waiting: in the app, in a read still running, and in the page.
-        shareGeneration++;
         pending.cancel();
-        if (shareRead != null) shareRead.cancel(true);
-        // The old share's generation is already retired above, so whatever it returns is dropped; the provider
-        // cancel itself runs off the main thread (it can block).
-        ShareReader.cancelInBackground(shareCancel);
-        shareRead = null;
-        if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
+        reads.replace(bridge == null ? null : bridge.getWebView());
         // Until the checker is live on the release site, say so instead of opening a page that isn't there.
         if (!Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) {
             if (bridge != null) showHomeNote("checker-soon");
@@ -161,42 +148,89 @@ public class MainActivity extends BridgeActivity {
             showHomeNote("offline-share");
             return;
         }
-        final int generation = shareGeneration;
         final String site = getString(R.string.keepwise_site);
         final String template = handOverTemplate;
         // The clock starts when the picture is shared, not when the page loads.
         final long sharedAt = SystemClock.elapsedRealtime();
         final long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
-        try {
-            shareRead = shareWorker.submit(() -> {
-                String script;
-                try {
-                    byte[] jpeg = shrink(stream);
-                    if (Thread.currentThread().isInterrupted()) return;
-                    script = ShareImage.handOverScript(template, site, jpeg, deadline);
-                } catch (Exception | OutOfMemoryError e) {
-                    // Whatever went wrong, the person hears that the picture wasn't checked (deliverImage, null).
-                    script = null;
-                }
-                final String handOver = script;
-                runOnUiThread(() -> deliverImage(generation, site, handOver, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
-            });
-            // If the provider ignores cancellation and the read is still stuck after its time limit, tell the person
-            // now; whatever it returns later is dropped (the share's generation is retired).
-            shareTimer.schedule(() -> runOnUiThread(() -> readOverdue(generation)),
-                ShareImage.READ_TIMEOUT_MS + 1000, TimeUnit.MILLISECONDS);
-        } catch (RejectedExecutionException e) {
-            // Eight reads already stuck on providers that ignore cancellation: say so rather than queue behind them.
-            showHomeNote("share-failed");
-        }
+        reads.submit(signal -> ShareImage.handOverScript(template, site, shrink(stream, signal), deadline),
+            script -> deliverImage(site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
     }
 
-    private void readOverdue(int generation) {
-        if (generation != shareGeneration || shareRead == null || shareRead.isDone() || bridge == null || isFinishing()) return;
-        shareRead.cancel(true);
-        shareRead = null;
-        shareGeneration++;
-        showHomeNote("share-failed");
+    /** Main-thread ownership of the current read. A finished worker can still have a result queued on the UI
+     * thread. Whichever callback runs first must enforce the same deadline and retire the read exactly once. */
+    abstract static class ShareReads {
+        final ThreadPoolExecutor shareWorker =
+            new ThreadPoolExecutor(0, 8, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+        private final ScheduledExecutorService shareTimer;
+        private int shareGeneration;
+        private Future<?> shareRead;
+        private CancellationSignal shareCancel;
+
+        ShareReads(ScheduledExecutorService timer) { shareTimer = timer; }
+
+        abstract void runOnUiThread(Runnable action);
+        abstract void showHomeNote(String note);
+
+        void replace(WebView view) {
+            shareGeneration++;
+            cancelRead();
+            if (view != null) view.post(() -> view.evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
+        }
+
+        private void cancelRead() {
+            if (shareRead != null) shareRead.cancel(true);
+            ShareReader.cancelInBackground(shareCancel);
+            shareCancel = null;
+            shareRead = null;
+        }
+
+        void submit(Function<CancellationSignal, String> read, Consumer<String> deliver) {
+            int generation = shareGeneration;
+            long readDeadline = SystemClock.elapsedRealtime() + ShareImage.READ_TIMEOUT_MS + 1000;
+            CancellationSignal signal = new CancellationSignal();
+            shareCancel = signal;
+            try {
+                shareRead = shareWorker.submit(() -> {
+                    String script;
+                    try {
+                        script = read.apply(signal);
+                    } catch (Exception | OutOfMemoryError e) {
+                        script = null;
+                    }
+                    String result = script;
+                    runOnUiThread(() -> {
+                        if (generation != shareGeneration || shareRead == null) return;
+                        if (SystemClock.elapsedRealtime() >= readDeadline) {
+                            readOverdue(generation);
+                            return;
+                        }
+                        shareRead = null;
+                        shareCancel = null;
+                        deliver.accept(result);
+                    });
+                });
+                shareTimer.schedule(() -> runOnUiThread(() -> readOverdue(generation)),
+                    ShareImage.READ_TIMEOUT_MS + 1000, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                // No queue behind eight providers that ignore both signals and interrupts.
+                replace(null);
+                showHomeNote("share-failed");
+            }
+        }
+
+        private void readOverdue(int generation) {
+            if (generation != shareGeneration || shareRead == null) return;
+            cancelRead();
+            shareGeneration++;
+            showHomeNote("share-failed");
+        }
+
+        void close() {
+            replace(null);
+            shareWorker.shutdownNow();
+            shareTimer.shutdownNow();
+        }
     }
 
     /**
@@ -213,9 +247,8 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    private void deliverImage(int generation, String site, String script, long expires) {
-        if (generation != shareGeneration || bridge == null || isFinishing()) return;
-        shareRead = null;
+    private void deliverImage(String site, String script, long expires) {
+        if (bridge == null || isFinishing()) return;
         if (script == null || SystemClock.elapsedRealtime() > expires) {
             showHomeNote("share-failed");
             return;
@@ -232,22 +265,22 @@ public class MainActivity extends BridgeActivity {
 
     /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon). */
     private void showHomeNote(String note) {
-        bridge.getWebView().post(() -> bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note));
+        if (bridge == null || isFinishing()) return;
+        int generation = reads.shareGeneration;
+        bridge.getWebView().post(() -> {
+            if (generation == reads.shareGeneration && bridge != null && !isFinishing()) {
+                bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note);
+            }
+        });
     }
 
     /** Reads the picture once (capped, time-limited, cancellable by a newer share), then shrinks it (ShareReader). */
-    private byte[] shrink(Uri uri) {
-        CancellationSignal cancel = new CancellationSignal();
-        shareCancel = cancel;
-        try {
-            byte[] input = ShareReader.readCapped(signal -> {
-                AssetFileDescriptor afd = getContentResolver().openAssetFileDescriptor(uri, "r", signal);
-                return afd == null ? null : afd.createInputStream();
-            }, cancel, shareTimer, ShareImage.READ_TIMEOUT_MS);
-            return ShareReader.shrink(input);
-        } finally {
-            if (shareCancel == cancel) shareCancel = null;
-        }
+    private byte[] shrink(Uri uri, CancellationSignal cancel) {
+        byte[] input = ShareReader.readCapped(signal -> {
+            AssetFileDescriptor afd = getContentResolver().openAssetFileDescriptor(uri, "r", signal);
+            return afd == null ? null : afd.createInputStream();
+        }, cancel, shareTimer, ShareImage.READ_TIMEOUT_MS);
+        return ShareReader.shrink(input);
     }
 
     private boolean isOnline() {
