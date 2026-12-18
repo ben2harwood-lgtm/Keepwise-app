@@ -83,9 +83,10 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
-> KeepWise helps UK families handle scams and online risks. In the app: set a family check-in reminder (local
-> notification), and the Who to contact page works offline with tap-to-call. The scam checker is off in version 1. Memberships are bought on our website; the app has no
-> purchases and shows no prices. Demo member sign-in: [created before submission].
+> Family check-in reminders. Read UK contact numbers offline. Calls, texts and websites need service.
+> The scam checker is off in version 1.
+> The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.
+> Demo member sign-in: [created before submission].
 
 ## Checks before each submission
 

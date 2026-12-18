@@ -58,6 +58,15 @@ const paragraphs = (html: string) => {
 };
 
 describe("legal notices by release", () => {
+  it("isolates the sales quote so store readers keep the renewal notice", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    const { terms } = await notices();
+    const { planPrices } = await import("../lib/offer");
+    expect(terms).toContain(`<span data-kw-buy="true">${planPrices()}</span>`);
+    expect(terms).toMatch(/<\/span>[^<]*If we ever change the renewal price/);
+  });
+
   it.each(["r0", "r1"])("renders the %s notices without unconfirmed provider arrangements", async release => {
     fixture();
     verified.value = false;
