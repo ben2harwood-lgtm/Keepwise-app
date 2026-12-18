@@ -1,0 +1,333 @@
+// KW-CIRCLE2: Circle phase 2 in the real database (supabase/migrations/kw_circle.sql).
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { randomBytes, randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { createServer, type AddressInfo } from "node:net";
+import path from "node:path";
+import { startStack } from "../scripts/local-stack/stack.mjs";
+import { preparePlan } from "../lib/circle/plan";
+
+let stack: Awaited<ReturnType<typeof startStack>>;
+beforeAll(async () => {
+  vi.stubEnv("CIRCLE_TEST_ADULTS", "adult@example.test");
+  const pgPort = await new Promise<number>((resolve, reject) => {
+    const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
+      const { port } = probe.address() as AddressInfo;
+      probe.close(() => resolve(port));
+    });
+  });
+  stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "circle2"), pgPort,
+    apiPort: 0, appUrl: "http://localhost:3997", reset: true });
+});
+afterAll(async () => { vi.unstubAllEnvs(); await stack?.stop(); });
+
+type View = Record<string, unknown> & { status: string };
+const digest = () => randomBytes(32).toString("hex");
+const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+const ukDay = (days: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" })
+  .format(new Date(Date.now() + days * 86_400_000));
+
+async function adult(paying = false) {
+  const subject = randomUUID();
+  const email = subject + "@example.test";
+  const { rows: [user] } = await stack.sql("insert into users(email,auth_subject) values ($1,$2) returning id", [email, subject]);
+  if (paying) {
+    // An open own window, including the confirmation and start request required by kws_subscription_window.
+    await stack.sql(`with i as (
+      insert into billing_intents(user_id,auth_subject,tier,plan,price_id,amount_pence,period_start,period_end,session_id,paid_at,payment_id)
+      select id,auth_subject,'system','family-year','price_madeup',9900,now()-interval '2 days',
+        now()-interval '2 days'+interval '1 year','cs_test_' || replace(id::text,'-',''),now()-interval '2 days','pi_' || replace(id::text,'-','')
+      from users where id=$1 returning *
+    ), s as (
+      insert into billing_subscriptions(user_id,intent_id,provider_subscription,plan,status,access_starts,current_period_end,status_at)
+      select user_id,id,'sub_' || replace(id::text,'-',''),plan,'active',period_start,period_end,now() from i returning *
+    ), p as (
+      insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      select 'in_' || replace(s.id::text,'-',''),s.id,i.payment_id,9900,'GBP',false,i.paid_at,i.period_end from i,s returning *
+    ), r as (
+      insert into kws_start_requests(intent_id,requested_at,wording)
+      select id,paid_at-interval '1 minute',case when (paid_at at time zone 'Europe/London')::date < date '2027-01-01'
+        then '2026-12-11.2' else '2027-01-01.1' end from i
+    ) insert into notice_sends(user_id,kind,key,state,attempts,claimed_at,first_claimed_at,sent_at,provider_id)
+      select $1,'purchase_confirmation_copy',invoice_id,'sent',1,now(),now(),now(),'test' from p`, [user.id]);
+  }
+  return { id: user.id as string, subject, email };
+}
+async function call(actor: string, action: string, args: Record<string, unknown> = {}): Promise<View> {
+  return (await stack.sql("select kw_circle2($1,$2,$3) as result", [actor, action, args])).rows[0].result;
+}
+/** A payer with a Circle, plus adults who joined by their own consent, one per listed household. */
+async function circle(households: number[] = [2]) {
+  const payer = await adult(true);
+  expect(await call(payer.id, "create")).toMatchObject({ status: "member", role: "payer", seat: 1, household: 1, adults: 1 });
+  const members = [];
+  for (const household of households) {
+    const hash = digest(), who = await adult();
+    const invited = await call(payer.id, "invite", { hash, household: String(household) });
+    expect(invited.invited).toEqual(expect.any(Number));
+    expect(await call(who.id, "accept", { hash })).toMatchObject({ status: "member", role: "adult", household });
+    members.push({ ...who, seat: invited.invited as number });
+  }
+  return { payer, members };
+}
+const rowsFor = async (user: string) => (await stack.sql(`select
+  (select count(*) from kw_circle2_members where member=$1)::int as members,
+  (select count(*) from kw_circle2_drills where member=$1)::int as drills,
+  (select count(*) from kw_circle2_checkins where member=$1)::int as checkins`, [user])).rows[0];
+
+describe("Circle phase 2 database", () => {
+  it("applies the migration twice without change (idempotent)", async () => {
+    const before = (await stack.sql("select count(*)::int as n from pg_tables where tablename like 'kw_circle%'")).rows[0].n;
+    await stack.sql(await readFile(path.join(process.cwd(), "supabase/migrations/kw_circle.sql"), "utf8"));
+    expect((await stack.sql("select count(*)::int as n from pg_tables where tablename like 'kw_circle%'")).rows[0].n).toBe(before);
+    expect(before).toBe(6);
+  });
+
+  it("lets only the server call the Circle functions and nobody read the tables directly", async () => {
+    for (const role of ["anon", "authenticated", "service_role"]) {
+      for (const fn of ["kw_circle2(uuid,text,jsonb)", "kw_circle2_due_reminders()", "kw_circle2_reminder_done(uuid,boolean)"]) {
+        expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`)
+          .toBe(role === "service_role");
+      }
+      for (const fn of ["kw_circle2_purge()", "kw_circle2_view(uuid)", "kw_circle2_keys(jsonb,text[])"]) {
+        expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`).toBe(false);
+      }
+      for (const table of ["kw_circle2_groups", "kw_circle2_members", "kw_circle2_invites", "kw_circle2_drills", "kw_circle2_checkins"]) {
+        expect((await stack.sql("select has_table_privilege($1,$2,'select,insert,update,delete') as ok", [role, table])).rows[0].ok,
+          `${role} ${table}`).toBe(false);
+      }
+    }
+  });
+
+  it("only a current payer starts a Circle, once, and only an invited adult joins", async () => {
+    const free = await adult(), payer = await adult(true);
+    expect((await call(free.id, "create")).status).toBe("denied");
+    expect((await call(payer.id, "create")).status).toBe("member");
+    expect((await call(payer.id, "create")).status).toBe("denied");
+    expect((await call(free.id, "invite", { hash: digest(), household: "2" })).status).toBe("denied");
+    const hash = digest();
+    await call(payer.id, "invite", { hash, household: "2" });
+    expect((await call(payer.id, "accept", { hash })).status).toBe("denied");
+    expect((await call(free.id, "accept", { hash: digest() })).status).toBe("denied");
+    expect((await call(free.id, "accept", { hash })).status).toBe("member");
+    expect((await call((await adult()).id, "accept", { hash })).status).toBe("denied");
+  });
+
+  it("enforces 4 households and 8 adults in the database, counting pending invitations", async () => {
+    const { payer } = await circle([2, 3, 4, 1]);
+    expect((await call(payer.id, "invite", { hash: digest(), household: "1" })).status).toBe("member");
+    // A fifth household is refused even with seats free.
+    expect((await call(payer.id, "invite", { hash: digest(), household: "5" })).status).toBe("denied");
+    const view = await call(payer.id, "state");
+    expect(view).toMatchObject({ adults: 5, households: 4 });
+    expect((await call(payer.id, "invite", { hash: digest(), household: "2" })).status).toBe("member");
+    expect((await call(payer.id, "state")).seats).toHaveLength(6);
+    expect((await call(payer.id, "invite", { hash: digest(), household: "4" })).status).toBe("member");
+    expect((await call(payer.id, "invite", { hash: digest(), household: "4" })).status).toBe("denied");
+    // The trigger is a backstop even for a direct write that skips the function.
+    const { rows: [g] } = await stack.sql("select id from kw_circle2_groups where payer=$1", [payer.id]);
+    await expect(stack.sql("insert into kw_circle2_invites(hash,circle,seat,household,until) values ($1,$2,8,4,now()+interval '1 hour')",
+      [digest(), g.id])).rejects.toThrow(/circle_(cap|seat)/);
+    const other = await adult();
+    await expect(stack.sql("update kw_circle2_members set seat=2 where member=$1", [payer.id])).rejects.toThrow();
+    await expect(stack.sql("insert into kw_circle2_members(member,circle,seat,household) values ($1,$2,3,2)", [other.id, g.id]))
+      .rejects.toThrow();
+  });
+
+  it("serialises two adults racing for one link", async () => {
+    const payer = await adult(true), b = await adult(), c = await adult(), hash = digest();
+    await call(payer.id, "create");
+    await call(payer.id, "invite", { hash, household: "2" });
+    const extra = await stack.connect();
+    try {
+      const both = await Promise.all([call(b.id, "accept", { hash }),
+        extra.query("select kw_circle2($1,'accept',$2) as result", [c.id, { hash }])
+          .then((r: { rows: { result: View }[] }) => r.rows[0].result)]);
+      expect(both.map((r: View) => r.status).sort()).toEqual(["denied", "member"]);
+      expect((await call(payer.id, "state")).adults).toBe(2);
+    } finally { await extra.end(); }
+  });
+
+  it("shows each adult the shared plan, their own tasks, drills and check-ins, and only counts of others", async () => {
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    expect((await call(payer.id, "plan", { shared: ["phrase", "callback"] })).shared).toEqual(["phrase", "callback"]);
+    await call(payer.id, "tasks", { seat: String(a.seat), tasks: ["contacts"] });
+    await call(payer.id, "tasks", { seat: String(b.seat), tasks: ["updates"] });
+    await call(payer.id, "drill", { seat: String(a.seat), kind: "code-word", due: ukDay(3) });
+    await call(a.id, "checkin", { name: "phone-updates" });
+    await call(b.id, "checkin", { name: "bank-alerts" });
+    await call(payer.id, "checkin", { name: "code-word" });
+
+    const seenByA = await call(a.id, "state");
+    expect(seenByA).toEqual({ status: "member", role: "adult", phase: "active", seat: a.seat, household: 2, adults: 3, households: 3,
+      shared: ["phrase", "callback"], tasks: ["contacts"], reminders: false,
+      drills: [{ kind: "code-word", due: ukDay(3) }], checkins: [{ name: "phone-updates", on: ukToday() }] });
+    const textA = JSON.stringify(seenByA);
+    for (const secret of [b.id, b.email, payer.id, payer.email, "bank-alerts", '"updates"']) expect(textA).not.toContain(secret);
+
+    const seenByPayer = await call(payer.id, "state");
+    expect(seenByPayer.checkins).toEqual([{ name: "code-word", on: ukToday() }]);
+    expect(seenByPayer.seats).toEqual([
+      { seat: a.seat, household: 2, state: "joined", tasks: ["contacts"] },
+      { seat: b.seat, household: 3, state: "joined", tasks: ["updates"] }]);
+    expect(seenByPayer.scheduled).toEqual([{ id: expect.any(String), seat: a.seat, kind: "code-word", due: ukDay(3) }]);
+    const textPayer = JSON.stringify(seenByPayer);
+    for (const secret of [a.id, a.email, b.id, b.email, "phone-updates", "bank-alerts"]) expect(textPayer).not.toContain(secret);
+  });
+
+  it("accepts only fixed keys and dates inside the paid period, never free text", async () => {
+    const { payer, members: [a] } = await circle([2]);
+    const seat = String(a.seat);
+    for (const [action, args] of [
+      ["plan", { shared: ["callback", "Call Gran on Sunday"] }], ["plan", { shared: ["callback", "callback"] }], ["plan", { shared: "callback" }],
+      ["tasks", { seat, tasks: [{ text: "x" }] }], ["tasks", { tasks: ["callback"] }], ["tasks", { seat: "1", tasks: ["callback"] }],
+      ["drill", { seat, kind: "visit", due: ukDay(2) }], ["drill", { seat, kind: "pause", due: ukDay(-1) }],
+      ["drill", { seat, kind: "pause", due: ukDay(400) }], ["drill", { seat, kind: "pause", due: "2027-02-30" }],
+      ["checkin", { name: "child-phone" }], ["invite", { hash: "short", household: "2" }], ["invite", { hash: digest(), household: "0" }],
+      ["remove", { seat: "1" }], ["remove", { seat: "9" }], ["reminders", { on: "yes" }], ["unknown", {}],
+    ] as const) {
+      expect((await call(action === "checkin" || action === "reminders" ? a.id : payer.id, action, args)).status, `${action} ${JSON.stringify(args)}`)
+        .toBe("denied");
+    }
+    expect((await call(a.id, "plan", { shared: ["callback"] })).status).toBe("denied");
+    expect((await call(a.id, "drill", { self: "true", kind: "pause", due: ukDay(1) })).status).toBe("denied");
+    expect((await call(payer.id, "drill", { self: "true", kind: "pause", due: ukDay(1) })).drills).toEqual([{ kind: "pause", due: ukDay(1) }]);
+  });
+
+  it("lets the payer remove an adult, deleting their tasks, drills and check-ins", async () => {
+    const { payer, members: [a, b] } = await circle([2, 2]);
+    await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukDay(1) });
+    await call(a.id, "checkin", { name: "code-word" });
+    expect((await call(a.id, "remove", { seat: String(b.seat) })).status).toBe("denied");
+    expect((await call(payer.id, "remove", { seat: String(a.seat) })).adults).toBe(2);
+    expect(await call(a.id, "state")).toEqual({ status: "none" });
+    expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    expect((await stack.sql("select id from users where id=$1", [a.id])).rows).toHaveLength(1);
+    expect((await call(b.id, "state")).adults).toBe(2);
+  });
+
+  it("lets any adult leave at once with nothing recorded about who left or why (safeguarding exit)", async () => {
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    await call(a.id, "checkin", { name: "code-word" });
+    await call(a.id, "reminders", { on: true });
+    expect(await call(a.id, "leave")).toEqual({ status: "none" });
+    expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    const counts = { adults: 2, households: 2 };
+    expect(await call(b.id, "state")).toMatchObject(counts);
+    const seen = await call(payer.id, "state");
+    expect(seen).toMatchObject(counts);
+    expect(JSON.stringify(seen)).not.toMatch(/left|reason|removed/);
+    // No table keeps a trace of the adult who left.
+    const { rows } = await stack.sql(`select table_name, column_name from information_schema.columns
+      where table_schema='public' and table_name like 'kw_circle2_%'`);
+    for (const { table_name, column_name } of rows) {
+      if (!/member|payer/.test(column_name)) continue;
+      expect((await stack.sql(`select count(*)::int as n from ${table_name} where ${column_name}=$1`, [a.id])).rows[0].n).toBe(0);
+    }
+    expect((await call(a.id, "accept", { hash: digest() })).status).toBe("denied");
+  });
+
+  it("ends everything when the payer leaves, keeping every account", async () => {
+    const { payer, members } = await circle([2, 3]);
+    expect(await call(payer.id, "leave")).toEqual({ status: "none" });
+    for (const who of members) expect(await call(who.id, "state")).toEqual({ status: "none" });
+    for (const who of [payer, ...members]) expect((await stack.sql("select id from users where id=$1", [who.id])).rows).toHaveLength(1);
+  });
+
+  it("re-invites a lost phone or new login into the same seat and household, even at the cap", async () => {
+    const { payer, members } = await circle([2, 2, 3, 3, 4, 4, 1]);
+    const lost = members[2];
+    expect((await call(payer.id, "invite", { hash: digest(), household: "1" })).status).toBe("denied");
+    const hash = digest();
+    const again = await call(payer.id, "reinvite", { seat: String(lost.seat), hash });
+    expect(again.invited).toBe(lost.seat);
+    expect(await call(lost.id, "state")).toEqual({ status: "none" });
+    const fresh = await adult();
+    expect(await call(fresh.id, "accept", { hash })).toMatchObject({ seat: lost.seat, household: 3, adults: 8 });
+    expect((await call(payer.id, "reinvite", { seat: "8", hash: digest() })).invited).toBe(8);
+    expect((await call(payer.id, "reinvite", { seat: "1", hash: digest() })).status).toBe("denied");
+  });
+
+  it("gives 14 days of read-only grace after the paid period ends, then deletes the Circle", async () => {
+    const { payer, members: [a] } = await circle([2]);
+    await call(a.id, "checkin", { name: "code-word" });
+    await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour',status='canceled' where user_id=$1", [payer.id]);
+    const grace = await call(a.id, "state");
+    expect(grace).toMatchObject({ phase: "grace", closes: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), checkins: [{ name: "code-word" }] });
+    expect((await call(a.id, "checkin", { name: "bank-alerts" })).status).toBe("denied");
+    expect((await call(payer.id, "invite", { hash: digest(), household: "2" })).status).toBe("denied");
+    expect((await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukDay(1) })).status).toBe("denied");
+    expect((await call(a.id, "reminders", { on: false })).phase).toBe("grace");
+    await stack.sql("update billing_subscriptions set ended_at=now()-interval '15 days' where user_id=$1", [payer.id]);
+    expect(await call(a.id, "state")).toEqual({ status: "none" });
+    expect(await call(payer.id, "state")).toEqual({ status: "none" });
+    expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+  });
+
+  it("ends at once on a refund", async () => {
+    const { payer, members: [a] } = await circle([2]);
+    await stack.sql(`update billing_payments set refunded=true,refunded_at=now()
+      where subscription_id in (select id from billing_subscriptions where user_id=$1)`, [payer.id]);
+    expect(await call(a.id, "state")).toEqual({ status: "none" });
+    expect((await stack.sql("select count(*)::int as n from kw_circle2_groups where payer=$1", [payer.id])).rows[0].n).toBe(0);
+  });
+
+  it.each(["payer", "adult"] as const)("cascades %s account erasure and keeps the other accounts", async role => {
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    await call(a.id, "checkin", { name: "code-word" });
+    await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukDay(1) });
+    const erased = role === "payer" ? payer : a;
+    // Erasure waits for a live subscription to end; non-renewing cover still counts as current.
+    if (role === "payer") {
+      await stack.sql("update billing_subscriptions set status='canceled',ended_at=current_period_end where user_id=$1", [payer.id]);
+      expect((await call(payer.id, "state")).phase).toBe("active");
+    }
+    await stack.sql("select kwe_erase_account($1,$2)", [erased.subject, digest()]);
+    expect(await rowsFor(erased.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    if (role === "payer") {
+      for (const who of [a, b]) expect(await call(who.id, "state")).toEqual({ status: "none" });
+      expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    } else {
+      expect(await call(b.id, "state")).toMatchObject({ adults: 2 });
+    }
+    for (const who of role === "payer" ? [a, b] : [payer, b]) {
+      expect((await stack.sql("select id from users where id=$1", [who.id])).rows).toHaveLength(1);
+    }
+  });
+
+  it("keeps phase 1 pairs and phase 2 Circles apart", async () => {
+    const owner = await adult(true), guest = await adult(), hash = digest();
+    const sealed = (await preparePlan(["callback"])).sealed;
+    await stack.sql("select kw_circle($1,'invite',$2,$3)", [owner.id, hash, sealed]);
+    await stack.sql("select kw_circle($1,'accept',$2)", [guest.id, hash]);
+    expect((await call(owner.id, "create")).status).toBe("denied");
+    const { payer } = await circle([]);
+    const invite = digest();
+    await call(payer.id, "invite", { hash: invite, household: "2" });
+    expect((await call(guest.id, "accept", { hash: invite })).status).toBe("denied");
+  });
+
+  it("sends drill reminders only to adults who opted in, once, and never during grace", async () => {
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    for (const who of [a, b]) {
+      await call(payer.id, "drill", { seat: String(who.seat), kind: "pause", due: ukToday() });
+      await call(payer.id, "drill", { seat: String(who.seat), kind: "callback", due: ukDay(1) });
+      await call(payer.id, "drill", { seat: String(who.seat), kind: "code-word", due: ukDay(5) });
+    }
+    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders()")).rows as { drill: string; email: string; due: string }[];
+    expect(await due()).toEqual([]);
+    await call(a.id, "reminders", { on: true });
+    const first = await due();
+    expect(first.map(r => r.email)).toEqual([a.email, a.email]);
+    expect(await due()).toEqual([]);
+    await stack.sql("select kw_circle2_reminder_done($1,true)", [first[0].drill]);
+    await stack.sql("select kw_circle2_reminder_done($1,false)", [first[1].drill]);
+    expect((await due()).map(r => r.drill)).toEqual([first[1].drill]);
+    await call(a.id, "reminders", { on: false });
+    await stack.sql("update kw_circle2_drills set reminder='none'");
+    expect(await due()).toEqual([]);
+    await call(b.id, "reminders", { on: true });
+    await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour' where user_id=$1", [payer.id]);
+    expect(await due()).toEqual([]);
+  });
+});

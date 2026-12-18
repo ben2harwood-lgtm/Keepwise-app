@@ -13,6 +13,13 @@ export function circleEnabled() {
     Math.min(circleLimits.households, circleLimits.adults, circleLimits.phaseHouseholds) >= 2;
 }
 
+// KW-CIRCLE2 switch. Default off: CIRCLE_PHASE2 must be exactly "1", on top of every phase 1 gate above
+// (development or tests only, named testers, never the free site or a preview). Listed in .env.example and docs/CIRCLE.md.
+export const CIRCLE_PHASE2_FLAG = "CIRCLE_PHASE2";
+export function circle2Enabled() {
+  return process.env[CIRCLE_PHASE2_FLAG] === "1" && circleEnabled();
+}
+
 export function circleTester(email: string) {
   return circleEnabled() && testers().includes(email.toLowerCase());
 }
