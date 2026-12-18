@@ -5,8 +5,9 @@ import { join } from "node:path";
 import { lintCopy } from "../../scripts/gate/claims-lint.mjs";
 import { check, inventory } from "../../scripts/gate/privacy-guard.mjs";
 import { analytics } from "../../scripts/gate/privacy-allow.json";
-import { affectedRoutes, globToRe, routeFromPageFile } from "../../scripts/gate/routes.mjs";
+import { affectedRoutes, CONFIG, darkRouteErrors, globToRe, routeFromPageFile } from "../../scripts/gate/routes.mjs";
 import { copyBlocks } from "../../scripts/gate/copy-text.mjs";
+import { isLaunchPath } from "../../lib/launch";
 
 type Problem = { rule: string; label: string; match: string };
 
@@ -256,10 +257,65 @@ describe("gate: member pages", () => {
     const result = affectedRoutes("all");
     expect(result.missingSamples).toEqual([]);
     expect(result.notYetGated.map((n) => n.route).filter((r) => r !== null && isMemberRoute(r))).toEqual([]);
+    // A member route may skip the full bar only as a dark route (must answer 404), and never once it is launched.
+    expect(result.dark.filter((d: { route: string }) => isLaunchPath(d.route))).toEqual([]);
     expect(result.routes).toContain("/account");
     expect(result.routes).toContain("/library/tools/household-plan");
     const self = affectedRoutes(["scripts/gate/member.mjs"]);
     expect(self.routes).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
     expect(self.indirect).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
+  });
+});
+
+describe("gate: dark routes (built behind a default-off flag, 404 until released)", async () => {
+  // @ts-ignore plain .mjs gate script
+  const { isMemberRoute, statusProblems } = await import("../../scripts/gate/browser.mjs");
+  const reason = "Built dark behind a default-off flag until Ben releases it.";
+  const withDark = (darkRoutes: Record<string, string>) => ({ ...CONFIG, darkRoutes });
+  const views = (...statuses: number[]) => statuses.map((status, i) => ({ view: `v${i}`, status, landed: "/" }));
+  const off = () => false;
+
+  it("lets a listed dark route that answers 404 everywhere through, with its reason as a note", () => {
+    const config = withDark({ "/library/app-cards": reason, "/library/advanced/": reason });
+    for (const route of ["/library/app-cards", "/library/app-cards/x", "/library/advanced/one"]) {
+      const result = statusProblems(route, views(404, 404, 404), config, off);
+      expect(result.problems).toEqual([]);
+      expect(result.dark).toBe(true);
+      expect(result.warnings.join(" ")).toContain(reason);
+    }
+    expect(darkRouteErrors(config, off)).toEqual([]);
+    // It is still crawled (so the 404 is checked), never moved to notYetGated.
+    const all = affectedRoutes("all", undefined, withDark({ "/library/academy/": reason }));
+    expect(all.routes).toContain("/library/academy/8-10");
+    expect(all.dark.map((d: { route: string }) => d.route)).toContain("/library/academy/8-10");
+    expect(all.notYetGated.map((n) => n.route).filter((r) => r !== null && isMemberRoute(r))).toEqual([]);
+  });
+
+  it("still fails a released route that answers 404, including near-miss names", () => {
+    const config = withDark({ "/library/app-cards": reason, "/library/advanced/": reason });
+    for (const route of ["/library/courses/their-first-phone", "/library/app-cardsx", "/library/advanced"]) {
+      const result = statusProblems(route, views(404, 200), config, off);
+      expect(result.dark).toBe(false);
+      expect(result.problems).toEqual(["v0: HTTP 404"]);
+    }
+  });
+
+  it("fails a route listed as dark once it is released (on the launch list, or serving a page)", () => {
+    const launched = withDark({ "/library/courses/": reason });
+    expect(darkRouteErrors(launched)).toEqual([expect.stringContaining("launch list")]);
+    expect(statusProblems("/library/courses/their-first-phone", views(404), launched).problems)
+      .toEqual(expect.arrayContaining([expect.stringContaining("launch list")]));
+    const serving = statusProblems("/library/app-cards", views(200, 404), withDark({ "/library/app-cards": reason }), off);
+    expect(serving.problems).toEqual([expect.stringContaining("answered HTTP 200")]);
+  });
+
+  it("needs a reason for every dark route", () => {
+    const config = withDark({ "/library/app-cards": "  " });
+    expect(darkRouteErrors(config, off)).toEqual([expect.stringContaining("reason")]);
+    expect(statusProblems("/library/app-cards", views(404), config, off).problems).toEqual([expect.stringContaining("reason")]);
+  });
+
+  it("has a valid darkRoutes list in config.json", () => {
+    expect(darkRouteErrors()).toEqual([]);
   });
 });

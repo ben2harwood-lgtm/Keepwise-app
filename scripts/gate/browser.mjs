@@ -19,7 +19,8 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
-import { CONFIG, ROOT } from "./routes.mjs";
+import { CONFIG, ROOT, darkRouteErrors, darkRouteFor } from "./routes.mjs";
+import { isLaunchPath } from "../../lib/launch.ts";
 import { memberCookie, SESSION_COOKIE } from "./member.mjs";
 import { skipAuditsFor } from "./crawl.mjs";
 
@@ -211,6 +212,25 @@ async function checkBase(browser, baseUrl, route, outDir, axeSource, cookie) {
   return { problems };
 }
 
+/**
+ * HTTP status problems for one route. An error status fails, except on a route listed in config.json `darkRoutes`
+ * (built dark behind a default-off flag): that must answer exactly 404 in every view, have a reason and be off the
+ * launch list. A dark route that serves a page has been released, so it fails until it is taken off `darkRoutes`.
+ */
+export function statusProblems(route, views, config = CONFIG, launched = isLaunchPath) {
+  const key = darkRouteFor(route, config);
+  if (!key) {
+    const problems = views.flatMap((v) => v.status === 401 ? [`${v.view}: the member session was refused (landed on ${v.landed})`]
+      : v.status >= 400 ? [`${v.view}: HTTP ${v.status}`] : []);
+    return { dark: false, problems, warnings: [] };
+  }
+  const problems = darkRouteErrors({ darkRoutes: { [key]: config.darkRoutes[key] } }, launched);
+  if (launched(route) && !problems.some((p) => p.includes("launch list"))) problems.push(`${route}: listed in darkRoutes (${key}) but on the launch list (lib/launch.ts); remove it from darkRoutes`);
+  const other = [...new Set(views.map((v) => v.status).filter((s) => s !== 404))];
+  if (other.length) problems.push(`${route}: listed in darkRoutes (${key}) as 404 until released, but answered HTTP ${other.join(", ")}; if it is released, remove it from darkRoutes so the gate checks it in full`);
+  return { dark: true, problems, warnings: problems.length ? [] : [`dark until released, answered 404 as expected: ${config.darkRoutes[key]}`] };
+}
+
 /** Lab noise allowed before a metric counts as worse than the base branch. */
 const NOISE = { performance: 3, accessibility: 0, "best-practices": 0, seo: 0, LCP: 150, CLS: 0.01, TBT: 60 };
 const metricOf = (p) => {
@@ -280,9 +300,15 @@ async function main() {
     if (!flag("--js-only")) {
       entry.views = await viewChecks(browser, base, route, outDir, axeSource, cookie);
       entry.mode = indirect.has(route) && baseUrl ? "no-worse" : "full";
+      const status = statusProblems(route, entry.views);
+      if (status.dark) {
+        // A dark route is only checked for its 404 (or, once it serves a page, failed until taken off darkRoutes).
+        entry.dark = true; entry.mode = "dark";
+        entry.problems.push(...status.problems); entry.warnings.push(...status.warnings);
+        entry.pass = entry.problems.length === 0; report.routes.push(entry); continue;
+      }
+      entry.problems.push(...status.problems);
       for (const v of entry.views) {
-        if (v.status === 401) entry.problems.push(`${v.view}: the member session was refused (landed on ${v.landed})`);
-        else if (v.status >= 400) entry.problems.push(`${v.view}: HTTP ${v.status}`);
         for (const l of v.layout) entry.problems.push(`${v.view}: ${l}`);
         for (const a of v.axe ?? []) {
           const line = `${v.view}: axe ${a.impact} ${a.id} (${a.nodes}x) ${a.help}${a.target ? ` at ${a.target}` : ""}`;
@@ -324,7 +350,7 @@ function toMarkdown(report) {
   for (const r of report.routes) {
     const lh = r.lighthouse;
     const js = r.baseJsKb != null ? `${r.jsKb} (base ${r.baseJsKb})` : r.baseRef ? `${r.jsKb} (new route)` : `${r.jsKb}`;
-    lines.push(`| \`${r.route}\`${r.mode === "no-worse" ? " (shared change: no worse than base)" : ""} | ${r.pass ? "pass" : `**fail (${r.problems.length})**`} | ${lh?.scores.performance ?? "-"} | ${lh?.scores.accessibility ?? "-"} | ${lh?.scores["best-practices"] ?? "-"} | ${lh?.scores.seo ?? "-"} | ${lh ? `${lh.lcpMs} ms` : "-"} | ${lh?.cls ?? "-"} | ${lh ? `${lh.tbtMs} ms` : "-"} | ${js} |`);
+    lines.push(`| \`${r.route}\`${r.mode === "no-worse" ? " (shared change: no worse than base)" : r.mode === "dark" ? " (dark until released: must be 404)" : ""} | ${r.pass ? "pass" : `**fail (${r.problems.length})**`} | ${lh?.scores.performance ?? "-"} | ${lh?.scores.accessibility ?? "-"} | ${lh?.scores["best-practices"] ?? "-"} | ${lh?.scores.seo ?? "-"} | ${lh ? `${lh.lcpMs} ms` : "-"} | ${lh?.cls ?? "-"} | ${lh ? `${lh.tbtMs} ms` : "-"} | ${js} |`);
   }
   for (const r of report.routes) {
     if (!r.problems.length && !r.warnings.length) continue;
