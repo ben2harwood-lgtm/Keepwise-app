@@ -546,13 +546,13 @@ const AGES_17_18: Activity[] = [{
       "The check: see it or meet them, check the name matches, then pay. A hurry is a reason to slow down.",
     ] },
     { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
-      no("Ring the number the landlord texted from, and ask if the name is right", "Calling is never wrong. That number came from the same person, so a scammer could be the one who answers. Find the agent’s number on their own website and ring that."),
+      hmm("Ring the number the landlord texted from, and ask if the name is right", "Asking someone is never wrong. This number came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
       no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Let the warning decide."),
       ok("Pause, and check the name with the agent’s own website or a number you found", "Yes. The warning is there for a reason. Wait for a name that matches."),
       no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Check the name first."),
     ] },
     { kind: "choice", title: "A bank you know, and a deadline", lead: "You get a text while you’re at work. It uses your bank’s name and a clock is ticking. What do you do?", cards: [{ from: "Northbank (made up)", text: "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example" }], options: [
-      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. Banks don’t normally ask you to move money to another account. Open your bank app yourself."),
+      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. Be wary of any message that asks you to move money to another account. Open your bank app yourself."),
       ok("Ignore the text and open your bank app yourself", "Yes. A deadline plus a name you trust is the pattern. Go to the bank the way you always do."),
       hmm("Check your bank app for the £850 payment, and leave the text alone", "Good first move. Add one thing: if the payment is there or you tapped the link, ring the number on your card straight away."),
       no("Reply STOP to cancel the payment", "A reply tells them the number works. Leave the text, and look in your bank app yourself."),
@@ -569,11 +569,11 @@ const AGES_17_18: Activity[] = [{
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save 159 in your contacts. It connects you to many UK banks if you think a call or message is a scam.",
+    "Save the number on your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
     "Tell one person you trust, such as a parent, carer or flatmate, by the weekend what you changed.",
     "Agree one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["What would you do if you paid a scammer?", "Who would you call first?"],
+  talk: ["Which message has used a bank’s name to hurry you, and what did you do?", "Who would you ring first if money went to the wrong account?", "Adult: if your young person got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
   id: "tickets", title: "Tickets and festivals", pillar: "spot", minutes: 12,
   summary: "Fake resale tickets are common. After this, you can name two things that make a ticket offer risky, and where you’d buy instead.",
@@ -582,11 +582,11 @@ const AGES_17_18: Activity[] = [{
       no("DM fast, before someone else gets there first and the tickets are gone", "First to DM and bank transfer only push you to hurry and leave you no way back. Look for another way to buy."),
       hmm("Ask for a screenshot of the tickets first", "Asking is fine. A screenshot can be copied or sold to several people. Look for the official route as well."),
       hmm("Check whether the seller’s account is new, or has other posts", "That’s a good clue to look at. A real-looking account can still be hacked or bought, so it can’t be the only check."),
-      ok("Skip it, and use the event’s official resale instead", "Yes. Official resale can cancel the old ticket and issue a valid one to you, even if there’s a small fee."),
+      ok("Skip it, and use the event’s official resale instead", "Yes. Official resale is the route the event itself runs, so start there, even if there’s a small fee."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "When a gig sells out, fake resale posts appear fast.",
-      "Official resale, and paying by card, can give you ways to ask for your money back that a bank transfer to a stranger doesn’t. Check your card provider’s terms for the detail.",
+      "Paying by card can sometimes give you a way to ask for your money back that a bank transfer to a stranger doesn’t. Check your card provider’s terms for the detail.",
     ] },
     { kind: "choice", title: "Search for the gig", lead: "You search for the event. The top result looks like the official page. What do you do?", cards: [{ from: "Search result, marked “Ad” (made up)", text: "Official Tickets: Sold Out? Get Yours Today. Only 4 left." }], options: [
       hmm("Check for the padlock in the address bar", "A padlock shows the connection is private, not who runs the site. Read the address carefully too."),
@@ -609,7 +609,7 @@ const AGES_17_18: Activity[] = [{
     "Show the page to one friend by Friday, so you both know where to go.",
     "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Have friends lost money on tickets?", "What’s your rule for buying from strangers?"],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, what would help now?” and don’t ask for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 15,
   summary: "New accounts, shared houses and shared streaming logins. After this, you can name two accounts to move to your own details, and the first thing to change in a shared house.",
@@ -643,7 +643,7 @@ const AGES_17_18: Activity[] = [{
     "Update one today, and one more by the weekend.",
     "Agree one if-then: “If I change number or move, then I update my recovery details that week.”",
   ], link: { href: "/library/platforms/broadband-router", label: "Open the router guide" } },
-  talk: ["Which family accounts do you share?", "What should change when you move out?"],
+  talk: ["Which accounts still recover to someone else’s phone or email?", "Who needs a say before you change a shared login?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
   id: "be-the-helper", title: "Being the family’s helper", pillar: "grow", minutes: 15,
   summary: "You may become the person relatives ask for help. After this, you can help without taking over, and say the one thing you never keep.",
@@ -665,7 +665,7 @@ const AGES_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you from her landline. A caller says he is from her bank and wants a code from her phone. You are at work. What do you tell her?", options: [
       no("Hang up, then ring the bank back from the same phone straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first."),
-      no("Read the code to him so he can check it’s her", "A bank doesn’t normally need a code read out. She shouldn’t read it to anyone."),
+      no("Read the code to him so he can check it’s her", "She shouldn’t read a code out to someone who rang her. Hang up, and call the bank yourself."),
       no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. Hang up, and call the bank yourself."),
       ok("Hang up, then use another phone or wait, and ring the number on her card", "Yes. The rule alone, “call back”, isn’t enough if the line is still open."),
     ] },
@@ -678,7 +678,7 @@ const AGES_17_18: Activity[] = [{
     "Show them one thing, and let them do it, this week.",
     "Agree one if-then: “If a relative asks me to take over, then I show them and they tap.”",
   ], link: { href: "/code-word", label: "Make a callback card for them" } },
-  talk: ["Who in the family asks you for tech help?", "What do they find hardest?"],
+  talk: ["Who in the family asks you for tech help, and what do they find hardest?", "How do you help without holding their passwords?", "Adult: if your young person feels stuck helping, say “you can always say not today” and agree one small task. Stop if it turns into a row."],
 }];
 
 /* ---------- Adults ---------- */
