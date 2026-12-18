@@ -2667,249 +2667,6 @@
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
-      "id": "CLM-1000",
-      "wording": "After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1001",
-      "wording": "When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1002",
-      "wording": "Any running membership must end first. You can schedule deletion here when you sign in.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1003",
-      "wording": "You keep access for the rest of your paid period. You can cancel scheduled deletion in Account until it runs.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1004",
-      "wording": "Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1005",
-      "wording": "You have a payment within the 14-day refund window or an extension.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1006",
-      "wording": "to review and confirm deletion within ten minutes.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1007",
-      "wording": "Account deletion is scheduled for the first deletion run after your membership ends on",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1008",
-      "wording": "We will wait for billing to finish. We do not send a deletion email.",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1009",
-      "wording": "You can cancel deletion until it runs. This does not restart renewal.",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1010",
-      "wording": "Any running membership must end first. You can cancel your renewal and schedule deletion, or ask for a refund if eligible.",
-      "sources": [
-        "mobile/www/account-deletion.html"
-      ],
-      "surfaces": [
-        "mobile/www/account-deletion.html"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1011",
-      "wording": "Sign-in is paused. To request account deletion, email",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1012",
-      "wording": "We are finishing your cancellation. Try again in a few minutes.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1013",
-      "wording": "Delete my account when my membership ends on",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1014",
-      "wording": "End my membership now and continue",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
       "id": "CLM-273",
       "wording": "tell us to stop and we will",
       "sources": ["app/for-schools/kit/kit.tsx"],
@@ -3831,6 +3588,198 @@
       "withdrawWhen": "Card fields are saved or shared."
     },
     {
+      "id": "CLM-960",
+      "wording": "12 monthly reminders scheduled. Timing can vary.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/logic.js generates one-off dates. mobile/www/app.js compares pending IDs before reporting success. See mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-961",
+      "wording": "8 quarterly reminders scheduled. Timing can vary.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/logic.js generates one-off dates. mobile/www/app.js compares pending IDs before reporting success. See mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-962",
+      "wording": "Could not update reminders. Please try again.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-963",
+      "wording": "Could not confirm reminders. They may still arrive. Please try again.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-964",
+      "wording": "Updating reminders…",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-965",
+      "wording": "Take ten minutes together and ask each other these questions.",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-966",
+      "wording": "What have you enjoyed online lately?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-967",
+      "wording": "Has anything on a phone, in a game or in a message worried you?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-968",
+      "wording": "What’s one thing we could do together this week to help?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-969",
+      "wording": "Members · Open your household plan",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-970",
+      "wording": "Start a family check-in",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The link opens mobile/www/check-in.html from the app bundle.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-971",
+      "wording": "If a child is in immediate danger, call 999 now. Emergency services",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "mobile/www/emergency.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing banner instruction in app/emergency/page.tsx with the service named for screen readers. See mobile/tests/accessibility.test.mjs.",
+      "scope": "Accessible name on the bundled emergency banner. Independent human emergency sign-off required.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
       "id": "CLM-211",
       "wording": "Can we agree a family code word face to face? Keep the word out of messages. Here’s our callback rule and a card to print:",
       "sources": [
@@ -4412,6 +4361,249 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
+    },
+    {
+      "id": "CLM-1000",
+      "wording": "After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1001",
+      "wording": "When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1002",
+      "wording": "Any running membership must end first. You can schedule deletion here when you sign in.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1003",
+      "wording": "You keep access for the rest of your paid period. You can cancel scheduled deletion in Account until it runs.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1004",
+      "wording": "Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1005",
+      "wording": "You have a payment within the 14-day refund window or an extension.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1006",
+      "wording": "to review and confirm deletion within ten minutes.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1007",
+      "wording": "Account deletion is scheduled for the first deletion run after your membership ends on",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1008",
+      "wording": "We will wait for billing to finish. We do not send a deletion email.",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1009",
+      "wording": "You can cancel deletion until it runs. This does not restart renewal.",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1010",
+      "wording": "Any running membership must end first. You can cancel your renewal and schedule deletion, or ask for a refund if eligible.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "mobile/www/account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1011",
+      "wording": "Sign-in is paused. To request account deletion, email",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1012",
+      "wording": "We are finishing your cancellation. Try again in a few minutes.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1013",
+      "wording": "Delete my account when my membership ends on",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1014",
+      "wording": "End my membership now and continue",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
       "id": "CLM-205",
@@ -5784,7 +5976,7 @@
     },
     {
       "id": "CLM-900",
-      "wording": "<h2>Sextortion or blackmail in progress</h2>\n      <p>Someone threatening to share a nude or intimate image unless paid.</p>\n      <p><strong>If anyone is in immediate danger, call <a href=\"tel:999\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\">999</a> now.</strong> If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\">101</a> now. You can report the threat even if you have never seen the image.</p>\n      <p><strong>Stop all contact. Don't pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18. Tell a trusted adult and use the routes below.</p>\n      <p>For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. Paying tends to invite more demands. It is not the child's fault.</p>",
+      "wording": "<h2>Sextortion or blackmail in progress</h2>\n      <p>Someone threatening to share a nude or intimate image unless paid.</p>\n      <p><strong>If anyone is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now. If someone is threatening violence, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> If there is no immediate danger, report the blackmail to police on <a href=\"tel:101\" aria-label=\"101 police\">101</a> now. You can report the threat even if you have never seen the image.</p>\n      <p><strong>Stop all contact. Don't pay.</strong> Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18. Tell a trusted adult and use the routes below.</p>\n      <p>For suspected online child sexual abuse or grooming, you can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. Paying tends to invite more demands. It is not the child's fault.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -5816,7 +6008,7 @@
     },
     {
       "id": "CLM-902",
-      "wording": "<h2>Suspected grooming</h2>\n      <p>An adult contacting a child sexually, or pressuring them to move to a private or secret app.</p>\n      <p><strong>If a child is in immediate danger, call <a href=\"tel:999\">999</a> now.</strong> To report suspected abuse to the police when there is no immediate danger, call <a href=\"tel:101\">101</a>.</p>\n      <p>You can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. CEOP is for online child sexual abuse and grooming — for bullying, fake accounts or hacking, use the platform and Report Harmful Content (below).</p>",
+      "wording": "<h2>Suspected grooming</h2>\n      <p>An adult contacting a child sexually, or pressuring them to move to a private or secret app.</p>\n      <p><strong>If a child is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> now.</strong> To report suspected abuse to the police when there is no immediate danger, call <a href=\"tel:101\" aria-label=\"101 police\">101</a>.</p>\n      <p>You can also report to <a href=\"https://www.ceop.police.uk/ceop-reporting/\">CEOP</a>. CEOP is for online child sexual abuse and grooming — for bullying, fake accounts or hacking, use the platform and Report Harmful Content (below).</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -5832,7 +6024,7 @@
     },
     {
       "id": "CLM-903",
-      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>If money moved through a bank account, contact the bank immediately.</p>\n      <p><a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\">101</a>.</p>",
+      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>If money moved through a bank account, contact the bank immediately.</p>\n      <p><a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\" aria-label=\"0300 123 2040 Report Fraud\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\" aria-label=\"101 Police Scotland\">101</a>.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -5864,7 +6056,7 @@
     },
     {
       "id": "CLM-905",
-      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\">999</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258?body=SHOUT\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\">116 123</a></p>",
+      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258?body=SHOUT\" aria-label=\"85258 Shout\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a></p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -5880,7 +6072,7 @@
     },
     {
       "id": "CLM-906",
-      "wording": "<h2>A concern connected to school</h2>\n      <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>\n      <p>If a child is in immediate danger, call <a href=\"tel:999\">999</a>. Report blackmail, sexual pressure or suspected abuse to the police (<a href=\"tel:101\">101</a> when there's no immediate danger) without waiting for school.</p>\n      <p>If pupils are involved, tell the school's safeguarding or child-protection lead today. If you need to report a child-protection concern, contact local children's social services. In Northern Ireland, contact the Gateway team at your local Health and Social Care Trust. Use CEOP for online sexual abuse or grooming.</p>",
+      "wording": "<h2>A concern connected to school</h2>\n      <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>\n      <p>If a child is in immediate danger, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>. Report blackmail, sexual pressure or suspected abuse to the police (<a href=\"tel:101\" aria-label=\"101 police\">101</a> when there's no immediate danger) without waiting for school.</p>\n      <p>If pupils are involved, tell the school's safeguarding or child-protection lead today. If you need to report a child-protection concern, contact local children's social services. In Northern Ireland, contact the Gateway team at your local Health and Social Care Trust. Use CEOP for online sexual abuse or grooming.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -5896,7 +6088,7 @@
     },
     {
       "id": "CLM-907",
-      "wording": "<h2>Worried about a child in general</h2>\n      <p><a href=\"https://www.nspcc.org.uk/\">NSPCC Helpline</a>: <a href=\"tel:08088005000\">0808 800 5000</a> (phone Mon–Fri 10am–4pm).</p>\n      <p>The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received. If a child may be at risk and help can't wait, contact the police or local children's social services (in Northern Ireland, the Gateway team at your Health and Social Care Trust).</p>",
+      "wording": "<h2>Worried about a child in general</h2>\n      <p><a href=\"https://www.nspcc.org.uk/\">NSPCC Helpline</a>: <a href=\"tel:08088005000\" aria-label=\"0808 800 5000 NSPCC Helpline\">0808 800 5000</a> (phone Mon–Fri 10am–4pm).</p>\n      <p>The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received. If a child may be at risk and help can't wait, contact the police or local children's social services (in Northern Ireland, the Gateway team at your Health and Social Care Trust).</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],

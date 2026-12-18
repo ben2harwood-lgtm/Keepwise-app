@@ -16,6 +16,11 @@ const text = (node: { text: string }) => node.text.replace(/\s+/g, " ").trim();
 const guide = (slug: string) => getGuide(slug)!.body.replace(/\*\*/g, "");
 const urgent = /\b(?:999|101|NSPCC)\b/;
 
+function dialsDisplayedNumber(link: typeof offline) {
+  const numbers = text(link).match(/\d+(?: \d+)*/g) ?? [];
+  return numbers.length === 1 && link.getAttribute("href") === "tel:" + numbers[0].replace(/ /g, "");
+}
+
 // Compare complete instructions within the same incident, including the order of actions.
 function instructions(page: typeof web, heading: string): string[] {
   const card = page.querySelectorAll("article, section.card").find(
@@ -126,8 +131,17 @@ describe("emergency signpost and offline help", () => {
     expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop all contact."));
     expect(card).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
     for (const link of offline.querySelectorAll('a[href^="tel:"]')) {
-      expect(link.getAttribute("href")).toBe("tel:" + text(link).replace(/ /g, ""));
+      expect(dialsDisplayedNumber(link), link.toString()).toBe(true);
     }
+  });
+
+  it.each([
+    '<a href="tel:101">Call 999 now.</a>',
+    '<a href="tel:999">Call now.</a>',
+    '<a href="tel:999">Call 999 or 101.</a>',
+  ])("rejects a mismatched, missing or ambiguous number in %s", (html) => {
+    const link = parsePage(html).querySelector("a");
+    expect(dialsDisplayedNumber(link)).toBe(false);
   });
 });
 

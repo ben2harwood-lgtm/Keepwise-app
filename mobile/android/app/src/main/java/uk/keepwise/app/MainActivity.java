@@ -62,6 +62,7 @@ public class MainActivity extends BridgeActivity {
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         String guard = readAsset("public/store-guard.js");
         storeGuard = guard != null ? guard : STORE_GUARD_FALLBACK;
+        String reminderTap = readAsset("public/reminder-tap.js");
         handOverTemplate = readAsset("public/share-handover.js");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Set<String> origins = new HashSet<>();
@@ -73,6 +74,7 @@ public class MainActivity extends BridgeActivity {
             @Override
             public void onPageLoaded(WebView view) {
                 view.evaluateJavascript(storeGuard, null);
+                if (reminderTap != null) view.evaluateJavascript(reminderTap, null);
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
                 // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
                 // different page or a late load drops it.

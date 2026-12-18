@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |
 | `astra/kw-store-t2d` (PR 302) | Team 2 / Gate and release | Codex | 2 | Keep account and email referrers on-site while preserving form POST origins |
 | `astra/kw-store-t2a` | Team 2 Money, account and legal | Codex | 2 | PR 305 keeps scheduled erasure independent of the member receipt signing key |
