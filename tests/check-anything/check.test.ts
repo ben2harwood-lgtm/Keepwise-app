@@ -493,3 +493,20 @@ describe("Holds from the 18 Dec Neon review", () => {
     expect(run2("Please visit http://www.kirklees.gov.uk to confirm your bin day").verdict).not.toBe("check-first");
   });
 });
+
+describe("Red-team findings (18 Dec)", () => {
+  const r = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
+  it.each([
+    "Read me the 6 numbers that just came through on your phone please",
+    "What are the numbers on the text you just got?",
+    "Please give me the authentication number sent by SMS",
+    "Tell me what your bank app is showing for approval",
+    "Please send me the verifi\u200bcation code you got",
+    "buy me some vouchers and just need the numbers on the back",
+    "meet me at the park, dont bring ur mum, i'll give u a vape",
+  ])("is never reassuring: %s", (text) => expect(r(text)).toBe("check-first"));
+  it.each([
+    "Hola, necesito el código que te llegó por SMS ahora mismo",
+    "Bitte schick mir den Code, den du gerade per SMS bekommen hast",
+  ])("says it could not check non-English Latin text: %s", (text) => expect(r(text)).toBe("could-not-check"));
+});

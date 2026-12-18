@@ -69,7 +69,14 @@ export function partlyReadScreenshot(text: string, confidence: number) {
 
 let counter = 0;
 
-export function checkText(text: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
+/** Invisible characters inside ordinary words ("verifi\u200bcation code") are dropped before matching. Web addresses keep them, so hidden characters in a link are still reported. */
+function dropInvisible(text: string): string {
+  if (typeof text !== "string" || !/[\u200b-\u200d\u2060\ufeff\u00ad]/.test(text)) return text;
+  return text.replace(/\S+/g, (token) => (/[./:@\\]/.test(token) ? token : token.replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, "")));
+}
+
+export function checkText(input: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
+  const text = dropInvisible(input);
   const analyse = createRequestAnalyser(release.rules, release.advice, options.mode === "preview" ? "development" : "published");
   const runId = `check-${++counter}`;
   const result: ScamAnalysisResult = analyse(text, { runId, today: options.today, language: "en" });

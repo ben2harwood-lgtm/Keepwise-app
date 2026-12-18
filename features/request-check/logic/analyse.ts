@@ -22,6 +22,15 @@ export interface RequestAnalysisOptions {
   now?: () => number;
 }
 
+const OTHER_LATIN = /\b(?:el|la|los|las|que|por|para|con|una|necesito|ahora|mismo|der|die|das|und|ich|nicht|bitte|den|du|mir|schick|gerade|ist|ein|il|che|per|non|sono|della|ciao|puoi|mi|nie|jest|się|proszę|czy|dla|na|je|pas|vous|nous|les|des|merci|est|une|por favor|obrigado|você)\b/giu;
+const ENGLISH = /\b(?:the|and|you|your|to|is|are|of|for|it|in|on|please|with|this|that|me|my|have|can|will|send|just|not)\b/giu;
+/** Latin-script text that is plainly not English: the checker's rules only read English, so it never says "nothing matched". */
+export function looksNotEnglish(input: string): boolean {
+  const other = input.match(OTHER_LATIN)?.length ?? 0;
+  const english = input.match(ENGLISH)?.length ?? 0;
+  return other >= 3 && other >= english * 2;
+}
+
 function inputIssue(input: unknown, language = "en"): string | null {
   if (typeof input !== "string" || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff]/u.test(input)) {
     return "unsupported-format";
@@ -29,6 +38,7 @@ function inputIssue(input: unknown, language = "en"): string | null {
   if (!input.trim()) return "empty-input";
   if (!/^en(?:-[a-z0-9]{2,8})*$/i.test(language)) return "unsupported-language";
   if (/\p{L}/u.test(input) && !/\p{Script=Latin}/u.test(input)) return "unsupported-language";
+  if (looksNotEnglish(input)) return "unsupported-language";
   return null;
 }
 
