@@ -1,3 +1,4 @@
+import { checkLink, findLinks } from "../../features/check-anything/logic/links";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { callVerdict } from "../../features/check-anything/logic/call";
@@ -468,5 +469,27 @@ describe("Neon review of the link fixes (18 Dec)", () => {
   it("does not lift a calm bank callback or a gov.uk link", () => {
     expect(run("Barclays: Did you spend £45.00 at Argos? If this wasn't you, call the number on the back of your card.", true).verdict).not.toBe("check-first");
     expect(run("Renew your vehicle tax online at https://www.gov.uk/vehicle-tax", true).verdict).not.toBe("check-first");
+  });
+});
+
+describe("Holds from the 18 Dec Neon review", () => {
+  const run2 = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
+  it("joins a dotted host after a line break onto a host-only link", () => {
+    expect(findLinks("https://paypal.com\nevil.example/login").map((l) => l.text)).toEqual(["https://paypal.com\nevil.example/login"]);
+    expect(findLinks("Link:\nhttps://x.com\nThanks").map((l) => l.text)).toEqual(["https://x.com"]);
+  });
+  it("flags an organisation's name plus a log-in word in the path of an ordinary site", () => {
+    expect(checkLink("https://shop.example.co.uk/paypal-login")?.level).toBe("warning");
+    expect(checkLink("https://example.org/hmrc/verify-your-account")?.level).toBe("warning");
+    expect(checkLink("https://www.paypal.com/signin")?.level).toBe("official");
+    expect(checkLink("https://www.bbc.co.uk/news/paypal-password-reset-scam-warning")?.level).not.toBe("warning");
+    expect(checkLink("https://www.which.co.uk/reviews/barclays-login")?.level).not.toBe("warning");
+  });
+  it("keeps a bare shortened link a second look", () => {
+    expect(run2("https://bit.ly/3xYz").verdict).toBe("second-look");
+  });
+  it("treats an official link with a log-in ask as a second look, not a warning", () => {
+    expect(run2("Confirm your GP appointment at https://login.patientaccess.com").verdict).toBe("second-look");
+    expect(run2("Please visit http://www.kirklees.gov.uk to confirm your bin day").verdict).not.toBe("check-first");
   });
 });

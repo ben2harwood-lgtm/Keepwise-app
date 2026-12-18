@@ -28,6 +28,7 @@ export const BRANDS: readonly Brand[] = [
   { name: "HMRC", tokens: ["hmrc"], mentions: ["hmrc"], domains: ["gov.uk"] },
   { name: "DVLA", tokens: ["dvla"], mentions: ["dvla"], domains: ["gov.uk"] },
   { name: "the NHS", tokens: ["nhs"], mentions: ["nhs"], domains: ["nhs.uk", "nhs.net"] },
+  { name: "Patient Access", tokens: ["patient access", "patientaccess"], mentions: ["patient access", "patientaccess"], domains: ["patientaccess.com"] },
   { name: "TV Licensing", tokens: ["tvlicensing", "tv-licensing", "tvlicence", "tv-licence"], mentions: ["tv licensing", "tv licence"], domains: ["tvlicensing.co.uk"] },
   { name: "Amazon", tokens: ["amazon", "amzn"], mentions: ["amazon"], domains: ["amazon.co.uk", "amazon.com", "amzn.to", "amzn.eu", "amazon.de", "amazon.fr", "amazon.es", "amazon.it"] },
   { name: "PayPal", tokens: ["paypal"], mentions: ["paypal"], domains: ["paypal.com", "paypal.me"] },

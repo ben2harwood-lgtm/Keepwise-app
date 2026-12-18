@@ -196,7 +196,10 @@ export function findLinks(text: string): { start: number; end: number; text: str
     // begins with ".label" or "@host" continues the address. A plain line break before ordinary words still ends the link.
     for (;;) {
       const rest = text.slice(start + value.length);
-      const breaks = /^[\t\r\n]+(?=[.-][\p{L}\p{N}]|@[\p{L}\p{N}]|:[^\s<>"'()/?#@]*@)/u.exec(rest)?.[0];
+      // A dotted word ("evil.example") after a break also continues an address that has no path yet.
+      const hostOnly = !/[/?#]/.test(value.replace(/^https?:\/\//i, ""));
+      const dotted = hostOnly ? "|[\\p{L}\\p{N}][\\p{L}\\p{N}-]*\\.[\\p{L}\\p{N}]" : "";
+      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.-][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${dotted})`, "u").exec(rest)?.[0];
       const seg = breaks ? /^[^\s<>"'()]+/u.exec(rest.slice(breaks.length))?.[0] : undefined;
       if (!breaks || !seg) break;
       value += breaks + seg;
@@ -248,12 +251,17 @@ function readPath(value: string): string {
 const PATH_RISK = /(?:^|-)(?:verify|verification|secure|security|log-?in|sign-?in|update|account|accounts|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|payment|billing|unlock|suspend(?:ed)?|confirm|password|reset|portal|bank|tax|support|helpdesk|recover(?:y)?|pass|id)(?=$|-)/;
 
 /** An organisation's name used in the path of a page anyone can publish, with an account or payment word beside it. */
-function brandInPath(path: string): Brand | null {
+const STRONG_PATH_RISK = /(?:^|-)(?:log-?in|sign-?in|verify|verification|password|reset|unlock|suspended)(?=$|-)/;
+const NEWSY_PATH = /(?:^|-)(?:scam|scams|fraud|warning|warns|news|guide|how|tips|advice|report|review|reviews|phishing|beware|spot)(?=$|-)/;
+
+function brandInPath(path: string, strong = false): Brand | null {
   const text = readPath(path);
   const spaced = ` ${text.replace(/[^\p{L}\p{N}]+/gu, " ")} `;
   const squashed = text.replace(/[^\p{L}\p{N}]+/gu, "");
   const slug = text.replace(/[^\p{L}\p{N}]+/gu, "-");
-  if (!PATH_RISK.test(slug)) return null;
+  if (!(strong ? STRONG_PATH_RISK : PATH_RISK).test(slug)) return null;
+  // On an ordinary site, a long or news-style slug is an article about the brand, not a page pretending to be it.
+  if (strong && (slug.length > 48 || NEWSY_PATH.test(slug))) return null;
   return BRANDS.find((brand) => brand.tokens.some((token) => {
     const bare = token.replace(/[^a-z0-9]/g, "");
     return bare.length >= 5 ? squashed.includes(bare) : new RegExp(`(?<![\\p{L}\\p{N}])${bare}(?![\\p{L}\\p{N}])`, "u").test(spaced);
@@ -290,6 +298,14 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (!inHost && (isUserHosted(host) || CHEAP_ENDING.test(host))) {
     const named = brandInPath(parsed.path);
     if (named) {
+      findings.push("brand-name-elsewhere");
+      brand = named.name;
+    }
+  }
+  // The same on an ordinary site: "somesite.co.uk/paypal-login" is not PayPal's page.
+  if (!inHost && !findings.includes("brand-name-elsewhere") && !isUserHosted(host) && !CHEAP_ENDING.test(host) && !PUBLIC_HOST.test(host)) {
+    const named = brandInPath(parsed.path, true);
+    if (named && !isOfficialFor(host, named) && !mentionedBrands(messageText).some((m) => m.name === named.name && isOfficialFor(host, m))) {
       findings.push("brand-name-elsewhere");
       brand = named.name;
     }

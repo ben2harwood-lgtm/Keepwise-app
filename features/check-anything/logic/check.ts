@@ -141,6 +141,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // name and a chat link alone are everyday and don't count.
   const baitLink = links.some((link) => link.level === "check" && !isFirstPartyShortener(link.host)
     && link.findings.some((finding) => finding === "shortener" || finding === "cheap-domain-ending"));
+  // A bare link (shortened or throwaway ending) with no ask stays a second look: school, clinic and church texts send them.
   const linkAsk = baitLink && (requests.length > 0 || baitAsked(text));
   const warning = warningFound || combined || linkAsk;
   if (warning) verdict = "check-first";
@@ -243,7 +244,7 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
  */
 const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
 function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
-  if (!links.length || !links.every((link) => link.host && PUBLIC_SUFFIX.test(link.host) && link.level !== "warning")) return signals;
+  if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official") && link.level !== "warning")) return signals;
   return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
 }
 
