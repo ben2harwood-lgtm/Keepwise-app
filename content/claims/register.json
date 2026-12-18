@@ -164,7 +164,7 @@
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
     },
     {
-      "id": "CLM-012",
+      "id": "CLM-2012",
       "wording": "What I looked at",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -174,7 +174,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-013",
+      "id": "CLM-2013",
       "wording": "What I could not check",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -184,7 +184,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-014",
+      "id": "CLM-2014",
       "wording": "Do this now",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -194,7 +194,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-015",
+      "id": "CLM-2015",
       "wording": "Check incomplete",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -204,7 +204,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-016",
+      "id": "CLM-2016",
       "wording": "No message text was entered.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -214,7 +214,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-017",
+      "id": "CLM-2017",
       "wording": "The web addresses I found and any words I could read.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -224,7 +224,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-018",
+      "id": "CLM-2018",
       "wording": "I tried to read the message but the check did not finish.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -234,7 +234,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-019",
+      "id": "CLM-2019",
       "wording": "Only the part of the message I could read.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -244,7 +244,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-020",
+      "id": "CLM-2020",
       "wording": "The words in the message.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -254,7 +254,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-021",
+      "id": "CLM-2021",
       "wording": "Who sent the message or who runs the site.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -264,7 +264,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-022",
+      "id": "CLM-2022",
       "wording": "Who sent the message.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -274,7 +274,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-023",
+      "id": "CLM-2023",
       "wording": "Do not reply. Tell someone you trust.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -284,7 +284,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-024",
+      "id": "CLM-2024",
       "wording": "Call them on the number you've always had.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -304,7 +304,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-026",
+      "id": "CLM-2026",
       "wording": "Open the app yourself or type the web address you already know.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -314,7 +314,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-027",
+      "id": "CLM-2027",
       "wording": "Contact the person or organisation using a number you already know, or their app or a website you type yourself.",
       "sources": ["features/check-anything/ui/next-step.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
@@ -324,7 +324,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-028",
+      "id": "CLM-2028",
       "wording": "Your answers about the call or voice note.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -334,7 +334,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-029",
+      "id": "CLM-2029",
       "wording": "Who called or whose voice you heard.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -344,7 +344,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-030",
+      "id": "CLM-2030",
       "wording": "Hang up, or don't reply to the voice note.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -354,7 +354,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-031",
+      "id": "CLM-2031",
       "wording": "I could not read this. Try another screenshot or type the message below.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
@@ -364,7 +364,7 @@
       "withdrawWhen": "The screenshot reader or review steps change."
     },
     {
-      "id": "CLM-032",
+      "id": "CLM-2032",
       "wording": "Rotate the picture so the words are upright. Crop out other chats, but keep the whole message and any links.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
@@ -374,7 +374,7 @@
       "withdrawWhen": "The screenshot reader or review steps change."
     },
     {
-      "id": "CLM-033",
+      "id": "CLM-2033",
       "wording": "Compare the text below with the screenshot. Correct any mistakes, then choose Check it.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
@@ -384,7 +384,7 @@
       "withdrawWhen": "The screenshot reader or review steps change."
     },
     {
-      "id": "CLM-034",
+      "id": "CLM-2034",
       "wording": "Check names, amounts and links carefully.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
@@ -394,7 +394,7 @@
       "withdrawWhen": "The screenshot reader or review steps change."
     },
     {
-      "id": "CLM-035",
+      "id": "CLM-2035",
       "wording": "Type or paste the message here, then choose Check it.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
@@ -404,7 +404,7 @@
       "withdrawWhen": "The screenshot reader or review steps change."
     },
     {
-      "id": "CLM-036",
+      "id": "CLM-2036",
       "wording": "Did they ask you to send or move money, share a code or give card or bank details?",
       "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -424,7 +424,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-038",
+      "id": "CLM-2038",
       "wording": "Did they ask you to stay on the line, install an app or share your screen?",
       "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -434,7 +434,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-039",
+      "id": "CLM-2039",
       "wording": "Is it someone you know, or someone saying they are, on a new number, a withheld number or only by voice note?",
       "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -444,7 +444,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-040",
+      "id": "CLM-2040",
       "wording": "Did they claim to be from a bank, the police, a delivery firm or another official body?",
       "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -454,7 +454,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-041",
+      "id": "CLM-2041",
       "wording": "Do not move money or share a code while you check.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -464,7 +464,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-042",
+      "id": "CLM-2042",
       "wording": "Read the callback rule",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -474,7 +474,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-043",
+      "id": "CLM-2043",
       "wording": "Choose a family code word",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -484,7 +484,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-044",
+      "id": "CLM-2044",
       "wording": "Something here is worth checking. Before you do what it asks, check another way.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
@@ -494,7 +494,7 @@
       "withdrawWhen": "The call questions, verdicts or callback guidance change."
     },
     {
-      "id": "CLM-045",
+      "id": "CLM-2045",
       "wording": "That doesn't mean it's genuine. Our checks can miss things. If it asks for money, codes or details, check another way first.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
