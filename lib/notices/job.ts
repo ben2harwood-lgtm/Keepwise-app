@@ -15,14 +15,16 @@ import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
-import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
+import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
+import { yearlyRecheckOn } from "../recheck/flag";
+import { RECHECK_WINDOW_DAYS } from "../recheck/schedule";
 import type { RadarIssue } from "./templates";
 
-export type NoticeKind = "purchase_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
+export type NoticeKind = "purchase_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar" | "recheck";
 
 export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
@@ -73,7 +75,7 @@ function noticeTiming(row: NoticeDates, basis: Date) {
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
-  ({ purchase_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
+  ({ purchase_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0, recheck: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
@@ -182,6 +184,17 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     }
   }
 
+  // 5. Opt-in, dark: the yearly re-check reminder (KW-RECHECK, lib/recheck). Not even asked for while the flag is off.
+  if (yearlyRecheckOn(env)) {
+    const yearly = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_recheck", { at, window_days: RECHECK_WINDOW_DAYS });
+    for (const r of yearly) {
+      due.push({ kind: "recheck", optIn: "recheck", userId: r.user_id, email: r.email, key: r.key, render: () => {
+        const q = unsubscribeQuery(r.user_id, "recheck", env);
+        return q ? yearlyRecheckReminder({ origin, unsubscribe: `${origin}/emails/unsubscribe?${q}` }) : null;
+      } });
+    }
+  }
+
   const done = await send(db, sender, due, report, options);
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
   done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
@@ -213,7 +226,7 @@ export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now
 // Confirmations are due immediately. For equal UK deadlines, send renewal-day notices and
 // final reminders before early ones. Stable ties keep the database's oldest-first order.
 const priority: Record<NoticeKind, number> = {
-  purchase_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5,
+  purchase_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, checkin: 4, radar: 5, recheck: 6,
 };
 function byDeadline(a: Due, b: Due) {
   const tie = priority[a.kind] - priority[b.kind];
