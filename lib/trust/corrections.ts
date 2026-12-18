@@ -18,9 +18,6 @@ export interface Correction {
   fixedOn: string;
 }
 
-/** Promise shown on /trust: hours from confirming a wrong set-up step to fixing or withdrawing it. */
-export const CORRECTION_PROMISE_HOURS = 48;
-
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Problems with the log's shape; the tests fail on any. */

@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -10,6 +11,7 @@ import styles from "../../../components/trust/Trust.module.css";
 const LEDE = "Every free guide, the date it was last checked against its official sources, and when it is next due.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust/freshness"),
   title: "When each guide was checked",
   description: LEDE,
 };

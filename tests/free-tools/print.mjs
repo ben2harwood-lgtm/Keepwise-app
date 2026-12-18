@@ -31,14 +31,20 @@ try {
     const firstHour = route === "/first-hour";
     // Seven steps plus the other incidents, or eight emergency contacts.
     const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
+    const urgentText = await banner.innerText();
     const screenText = await sections.allInnerTexts();
     assert.equal(screenText.length, 8, route);
 
     await page.emulateMedia({ media: "print" });
     const text = await page.locator("body").innerText();
+    assert.ok(text.startsWith(urgentText), route);
     assert.match(text, /^If [^\n]+call 999/, route);
     assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail.*101 now/s);
     assert.match(text, /Last checked/);
+    if (firstHour) {
+      assert.match(text, /Never screenshot, save or forward a nude or sexual image of anyone under 18.*Screenshot the messages/s);
+    }
     assert.doesNotMatch(text, /nothing to (buy|sell)|everything here is free/i);
     const chrome = page.locator("header, nav, button, footer a, [data-kw-buy]");
     assert.equal(await chrome.filter({ visible: true }).count(), 0, route);

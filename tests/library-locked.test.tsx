@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("../lib/access", () => ({ getCurrentUser: vi.fn(async () => null) }));
 import { LibraryLockedView } from "../components/LibraryLocked";
-import { checkoutConfig } from "../lib/checkout";
 import { offer } from "../lib/offer";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
@@ -34,7 +33,7 @@ describe("KW-A8 locked library view", () => {
   it("uses the membership wording, keeps the boundary line, and shows no member content", () => {
     for (const html of [signedOut, signedIn]) {
       const t = text(html);
-      expect(t).toContain(`This is part of the ${checkoutConfig("system").label}.`);
+      expect(t).toContain("This is part of the household membership.");
       expect(t).toContain(offer.whatItIs);
       expect(t).toContain(offer.boundary);
       expect(t).not.toMatch(/Household System|Keepwise|playbook|age-band|sample/i);

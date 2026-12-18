@@ -1,14 +1,19 @@
 # Corrections: how a wrong step is fixed or withdrawn
 
-Owner: Team 10 Trust and sources (docs/LANES.md). Plan of record: KW166 (correction log and promise), correction
-drill (Phase 2, then quarterly). The public promise on `/trust` and `/trust/corrections` is claim CLM-010 in
-`content/claims/register.json`.
+Owner: Team 10 Trust and sources (docs/LANES.md). The 48-hour deadline from confirmation (KW166, CLM-010)
+is withdrawn from `/trust` and `/trust/corrections`. See [the drill](DRILL.md) before considering reinstatement.
 
-## The promise
+## Source watcher
 
-A wrong set-up step in published advice is **fixed or withdrawn within 48 hours of confirmation**. The clock starts
-when KeepWise confirms the step is wrong (it has been compared with the official source), not at the first report.
-If confirmation takes longer than a day, the page gets the "being rechecked" note while we look.
+Use the Source watcher workflow with network access. Review the results PR before merging. The first fetch of
+each URL establishes its baseline. Only subsequent fetches can show a change. Check the listed failures and
+dependent pages by hand, then retry. An empty queue alone gives no evidence of coverage.
+
+`content/watch/state.json` records the latest run even on quiet weeks. Last full fetch means every URL in
+that run's non-empty inventory returned usable content. It says nothing about whether anyone checked the advice.
+The public report uses the merged snapshot. Compare its date with the scheduled run and investigate gaps.
+After checking all pages for a changed URL, use `node scripts/sources/watch.mjs --clear URL` and review the
+state and queue changes together. Clearing a recheck does not count as a fetch.
 
 ## Steps
 
@@ -28,5 +33,5 @@ Changes made before a page was first published are drafts and are not logged.
 
 ## Out of hours
 
-Ben is the named contact. If he is away with no cover, the promise can't be kept: withdraw CLM-010 (its
-`withdrawWhen` says so) rather than leave it showing.
+Ben still needs to name the operator and deputy. Record handover and acknowledgement times. Keep CLM-010
+withdrawn whenever cover is unavailable.

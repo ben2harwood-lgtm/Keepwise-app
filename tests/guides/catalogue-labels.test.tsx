@@ -6,6 +6,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import * as mdx from "../../components/Mdx";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import GuidesIndex from "../../app/guides/page";
 import PlatformPage from "../../app/library/platforms/[slug]/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { GuideLabels } from "../../components/guides/GuideLabels";
@@ -13,6 +14,7 @@ import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
 import { getGuide, getGuides, type Guide } from "../../lib/guides";
 import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
 import { apps } from "../../lib/first-phone/facts";
+import * as release from "../../lib/release";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 
@@ -40,10 +42,52 @@ describe("catalogue evidence labels", () => {
       const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
       expect(checkRenderedClaims(route, copy, claims), route).toEqual([]);
     }
+    check("/guides", renderToStaticMarkup(<GuidesIndex />));
     for (const entry of getPlatformEntries()) {
       check(`/apps/${entry.slug}`, renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
     }
     for (const guide of getGuides()) check(`/guides/${guide.slug}`, await renderGuide(guide));
+  });
+
+  it("shows evidence only for guides the catalogue can open", () => {
+    const { servedPath } = release;
+    vi.spyOn(release, "servedPath").mockImplementation((path) =>
+      path === "/guides/whatsapp-settings" ? undefined : servedPath(path));
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    expect(index.includes('href="/guides/whatsapp-settings"')).toBe(false);
+    expect(index).toContain('href="/guides/roblox-chat-and-spending"');
+    expect(index.match(/>Full guide</g)).toHaveLength(getGuides().length - 1);
+    expect(index).not.toContain("Device-tested");
+  });
+
+  it("pairs WhatsApp reader ages with the UK rule for independent use and a conditional fallback", async () => {
+    const guide = getGuide("whatsapp-settings")!;
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    const card = index.split('href="/guides/whatsapp-settings"')[1].split("</details>")[0];
+    const app = renderToStaticMarkup(<PlatformEntryPage entry={getPlatformEntry("whatsapp")!} />);
+    for (const html of [card, app, await renderGuide(guide)]) {
+      expect(html).toContain("Reader ages 11 to 12, 13 to 14");
+      expect(html).toContain('href="https://www.whatsapp.com/legal/terms-of-service-uk"');
+      expect(html).toContain("UK terms say 13 or over to use it on your own");
+      expect(html).toMatch(/Check whether a parent-managed account is available in the UK.*wait until 13/);
+      expect(html).toContain("Pointer to the maker’s help");
+      expect(html).toContain('Source consulted <time dateTime="2026-12-12">');
+      expect(html).not.toContain("Device-tested");
+    }
+  });
+
+  it("keeps undated and future sources out of Checked against", async () => {
+    const help = { title: "Help page", url: "https://example.org/help", makerHelp: true };
+    const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
+    const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
+    const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
+    const checked = html.split("Checked against</h2>")[1].split("</ul>")[0];
+    expect(checked).toContain(dated.url);
+    expect(checked).not.toContain(help.url);
+    expect(checked).not.toContain(later.url);
+    const undated = await renderGuide({ ...roblox, sourceLinks: [help, later] });
+    expect(undated).toContain(later.url);
+    expect(undated).not.toMatch(/Checked against|Source consulted|Device-tested/);
   });
 
   it("ties each dated source to the recorded audit and makes no current device claim", () => {
@@ -55,6 +99,50 @@ describe("catalogue evidence labels", () => {
       expect(guide.deviceTest, guide.slug).toBeUndefined();
       expect(labels(guide), guide.slug).not.toContain("Device-tested");
     }
+  });
+
+  it("uses the final consultation for every guide affected by the 13 unverified URLs", () => {
+    const audit = readFileSync("docs/content/guides-qa-2026-12.md", "utf8");
+    const original = audit.split("## 2.")[0].split("\n").filter(line => line.includes("| Unverified."));
+    const repairs = audit.split("## 4.")[1].split("## 5.")[0].split("\n");
+    expect(original).toHaveLength(13);
+    for (const row of original) {
+      const [, number, cited, guides] = row.split("|").map(cell => cell.trim());
+      const repair = repairs.find(line => line.startsWith(`| ${number} | `))!;
+      const oldUrl = cited.match(/\((https:[^)]+)\)/)![1];
+      const finalUrl = repair.match(/\((https:[^)]+)\)/)![1];
+      for (const slug of guides.replace(/`/g, "").split(", ")) {
+        const links = getGuide(slug)!.sourceLinks;
+        expect(links.find(s => s.url === finalUrl)?.consultedOn, `${slug} ${finalUrl}`).toBe("2026-12-12");
+        if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);
+      }
+    }
+  });
+
+  it("keeps the UK Xbox link undated when only the US page opened", async () => {
+    const guide = getGuide("game-consoles")!;
+    const [checked, further] = (await renderGuide(guide)).split("Further reading</h2>");
+    expect(checked).not.toContain("www.xbox.com/en-GB/family-hub");
+    expect(further).toContain("www.xbox.com/en-GB/family-hub");
+    expect(guide.summary + guide.body).not.toMatch(/console has a free family app/i);
+  });
+
+  it("keeps Twitch's label announcement separate from current settings help", () => {
+    const guide = getGuide("twitch-settings")!;
+    expect(guide.body).not.toMatch(/current help linked|filters are on automatically/i);
+    expect(guide.body).toContain("check which filters are on");
+  });
+
+  it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
+    const guide = getGuide("steam-families")!;
+    const [intro, sources] = (await renderGuide(guide)).split("Checked against</h2>");
+    const [checked, further] = sources.split("Further reading</h2>");
+    expect(intro).toContain("Pointer to the maker’s help");
+    expect(intro).toContain("help.steampowered.com");
+    expect(checked).toContain("www.pcworld.com/article/2270024/");
+    expect(checked).not.toContain("help.steampowered.com");
+    expect(further).toContain("help.steampowered.com");
+    expect(guide.summary + guide.body).not.toMatch(/six people|Account Details/i);
   });
 
   it("shows the same guide evidence on the app and guide, with separate provider rules", async () => {

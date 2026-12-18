@@ -1,13 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { FirstPhoneQuestions } from "../components/FirstPhoneQuestions";
 import { FirstPhonePlan, FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
 import { STORAGE_KEY, type FirstPhoneChoices } from "../lib/first-phone/choices";
 import { publicFacts } from "../lib/first-phone/plan";
+import * as progress from "../lib/first-phone/progress";
 import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
-import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, restoreTemporaryAnswers, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { RecheckReminder } from "../components/notices/RecheckReminder";
 import { claims } from "../content/claims/register.json";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
@@ -19,7 +20,7 @@ vi.mock("react", async original => ({
   useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
   useRef: (current: unknown) => ({ current }),
-  useEffect: () => {},
+  useEffect: vi.fn(),
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
 const choices: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
@@ -85,6 +86,38 @@ it("does not show legacy auto-saved answers or infer consent from them", async (
   expect(reopened.readAnswers()).toBeNull();
   expect(reopened.answersKept()).toBe(false);
   expect(data.has(STORAGE_KEY)).toBe(false);
+});
+
+it.each([
+  // UTC instants either side of the clock changes and the adjacent BST midnights.
+  ["2026-03-29T00:59:59Z", "2026-03-29", "2026-03-29T01:00:00Z", "2026-03-29"],
+  ["2026-03-29T22:59:59Z", "2026-03-29", "2026-03-29T23:00:00Z", "2026-03-30"],
+  ["2026-10-24T22:59:59Z", "2026-10-24", "2026-10-24T23:00:00Z", "2026-10-25"],
+  ["2026-10-25T00:59:59Z", "2026-10-25", "2026-10-25T01:00:00Z", "2026-10-25"],
+])("uses the shared local day for saved answers at %s and a subsequent file import", async (before, savedDay, after, fileDay) => {
+  vi.stubEnv("TZ", "Europe/London");
+  const today = vi.spyOn(progress, "todayLocal");
+  onTestFinished(() => {
+    today.mockRestore();
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    restoreTemporaryAnswers(null);
+  });
+  browser();
+  setAnswers(choices, true);
+  const setPlan = vi.fn();
+  vi.mocked(useState).mockReturnValueOnce([assemblePlan(publicFacts, choices), setPlan]);
+  vi.mocked(useEffect).mockImplementationOnce(effect => { effect(); });
+  vi.setSystemTime(new Date(before));
+  const [, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  expect(setPlan).toHaveBeenCalledWith(assemblePlan(publicFacts, choices, savedDay));
+
+  vi.setSystemTime(new Date(after));
+  const file = new File([JSON.stringify(choices)], "answers.json");
+  input.props.onChange({ target: { files: [file] } });
+  await vi.waitFor(() => expect(setPlan).toHaveBeenCalledTimes(2));
+  expect(setPlan).toHaveBeenLastCalledWith(assemblePlan(publicFacts, choices, fileDay));
+  expect(today).toHaveBeenCalledTimes(2);
 });
 
 it("resets persistence when loading a file and clears temporary answers from the account", async () => {

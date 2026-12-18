@@ -16,9 +16,38 @@ decides.
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 8A.1, 8B.1 and 8C.1.
+
+**A · Adult, read this example**
+
+> A text asks for a sign-in code to renew my puzzle pass. I keep the code private and open my usual puzzle app with my grown-up. It says my pass isn’t due for renewal. We leave the text alone.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A message says our choir recording is locked. I’ve kept the code private. How should we check with the studio?
+
+- Call the studio using our original booking card
+- Call the help number in the message
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “Call the studio using our original booking card” The card came with our booking. We can ask about the recording without giving out the code.
+- A · Try again — “Call the help number in the message” That number came with the request. What did we get when we booked?
+- B · Adult, ask once. How could the club test a microphone without your sign-in code?
+- C · Adult, ask once. What evidence would you want before handing over the keyboard?
+
+On A, hand over to the child for “The pottery booking”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

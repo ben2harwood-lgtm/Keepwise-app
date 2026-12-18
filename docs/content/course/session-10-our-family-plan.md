@@ -8,13 +8,42 @@ co-signed"); certificate wording from Own Mind COURSE_SYLLABUS.md ("records comp
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 10A.1, 10B.1 and 10C.1.
+
+**A · Adult, read this example**
+
+> My grown-up is about to forward a request for our club photo. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A new chat asks for our concert passes. I’ve asked my grown-up to wait. How could they check who needs the passes?
+
+- Ring the organiser on the number we saved when we booked
+- Reply in the new chat and ask for proof
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the first mixed case before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “Ring the organiser on the number we saved when we booked” Our grown-up can ask the organiser directly. We leave the new chat unanswered.
+- A · Try again — “Reply in the new chat and ask for proof” That keeps us in the same chat. Which contact did we have before it started?
+- B · Adult, ask once. Who could help you check even though the voice asked you to keep quiet?
+- C · Adult, ask once. How would you get back in touch with the network after hanging up?
+
+On A, hand over to the child for “Case 1: A text on your grown-up's phone”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## All routes (8 to 18; adult and child together, 20 to 30 minutes)
 
 **1. Nine mixed cases, decide first, no hints.** One per earlier session, at the route's level. Some are genuine.
 Letting genuine ones through counts as much as stopping the others. The family's view shows which they chose; nothing is
 scored.
 
-### Route A, case 1 — start here
+### Route A, case 1 — child leads
 
 Read just this scene and the choices. On paper, cover the rest until the child has chosen. All calls and messages are pretend.
 
