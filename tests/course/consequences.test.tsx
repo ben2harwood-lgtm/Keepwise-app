@@ -70,6 +70,6 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
       }
     }
   }
-  expect(scenes).toHaveLength(565);
+  expect(scenes).toHaveLength(581);
   expect(claims.find(c => c.wording === heading)).toMatchObject({ status: "pending-ben", scenes });
 });
