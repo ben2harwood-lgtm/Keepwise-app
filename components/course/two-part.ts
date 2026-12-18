@@ -47,7 +47,7 @@ function split(steps: Step[]): number {
 export function twoPartRoutes(routes: readonly Route[], routine: string): readonly Route[] {
   if (!twoPartEnabled()) return routes;
   return routes.map((route) => {
-    if (route.id !== "together") return route;
+    if (route.id !== "together" || route.steps.some((s) => s.title === PAUSE_TITLE)) return route;
     const at = split(route.steps);
     return {
       ...route,

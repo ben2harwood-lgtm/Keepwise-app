@@ -33,6 +33,10 @@ function stepHtml(step: Step): string {
   let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} Then read the example in the answers.`);
+  if (step.kind === "plan") {
+    out += p(`${step.prompt} Say each one aloud, then write it if you like. Write only what you are happy to keep on paper.`);
+    out += `<ol>${step.routines.map(r => `<li>${esc(r.when)}, then I ______________________________</li>`).join("")}</ol>`;
+  }
   if ("lead" in step && step.lead) out += p(step.lead);
   if (step.kind === "contacts" && step.known) out += `<p class="${styles.known}">${esc(step.known)}</p>`;
   if (step.kind === "phrase") out += p("Point to the words or circle them.");
@@ -86,6 +90,7 @@ function answerHtml(step: Step, showScenes: boolean): string {
     return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(options))}${reason}${after}${followUp}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
+  if (step.kind === "plan") return `<li><strong>${esc(step.title)}</strong><ol>${step.routines.map(r => `<li>${esc(r.when)}, then I ${esc(r.example)}</li>`).join("")}</ol></li>`;
   return "";
 }
 
