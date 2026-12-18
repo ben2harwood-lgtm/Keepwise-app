@@ -1,3 +1,4 @@
+import { claims } from "../../content/claims/register.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
@@ -6,6 +7,9 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { PRIVACY_VERIFICATION } from "../../lib/privacy-verification";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
+
+// Publish each new notice line only after its own wording has been approved.
+const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
@@ -160,7 +164,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>
       <section>
         <h2>Cookies.</h2>
-        <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.</p>
+        <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."} No advertising or tracking cookies.</p>
       </section>
       <section>
         <h2>Why we hold it and the legal basis.</h2>
@@ -174,6 +178,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>
       <section>
         <h2>How long we keep it.</h2>
+        {approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
         <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}{membership && (checked ? " Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account." : " We are checking how long payment records are kept.")}</p>
       </section>
     </>

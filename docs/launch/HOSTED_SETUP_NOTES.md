@@ -36,6 +36,12 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 29. `supabase/migrations/kws_gift_confirmation.sql` (apply before the gift page and POST, with charging closed)
 30. `supabase/migrations/kw_funnel.sql` (aggregate counters only, [privacy review and release holds](../funnel-counts.md))
 31. `supabase/migrations/kw_plus_interest.sql` (independent adult notification requests. Leave `PLUS_IN_DEVELOPMENT` and `PLUS_ON_SALE` unset.)
+32. `supabase/migrations/kwe_deletion_queue.sql` (after file 31, before deploying account deletion or running retention with the new code).
+
+- Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
+- Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
+- Obtain Ben’s approval of CLM-1000 and CLM-1001 before release. The public privacy notice includes each disclosure once its register entry is approved.
+- Build the site and run `mobile/scripts/configure.mjs` with the same `KEEPWISE_RELEASE`. Unset and R0 hide account links. For a rollback after accounts have opened, rebuild R0 with `KEEPWISE_DELETION_ROLLBACK=1` to retain the public support request at `/account/delete`. Verify the support mailbox before rollback. Sign-in, creation and self-service POST remain closed.
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

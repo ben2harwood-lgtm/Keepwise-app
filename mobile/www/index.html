@@ -52,7 +52,7 @@
     </template>
 
     <nav class="tiles" aria-label="KeepWise">
-      <a class="tile" data-site="/library/household">
+      <a class="tile" data-account hidden data-site="/library/household">
         <strong>Your household plan</strong><span>This week's actions and check-ins</span>
       </a>
       <a class="tile" data-site="/code-word">
@@ -68,9 +68,9 @@
   </main>
 
   <footer class="foot">
-    <a data-site="/sign-in">Sign in</a>
+    <a data-account hidden data-site="/sign-in">Sign in</a>
     <a data-site="/privacy">Privacy</a>
-    <a href="account-deletion.html">Delete my account</a>
+    <span data-account hidden><a href="account-deletion.html">Delete my account</a></span>
   </footer>
 
   <script src="site.js"></script>

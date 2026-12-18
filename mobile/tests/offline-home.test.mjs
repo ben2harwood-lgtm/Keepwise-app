@@ -100,6 +100,26 @@ test("web links disappear offline or when connectivity is unknown and recover on
   for (const link of links) assert.equal(link.href, "https://keepwise.uk" + link.path);
 });
 
+test("the account build flag controls sign-in, household, reminder and both deletion links", () => {
+  assert.match(home, /data-account hidden data-site="\/sign-in"/);
+  assert.match(home, /data-account hidden data-site="\/library\/household"/);
+  assert.match(home, /data-account hidden><a href="account-deletion.html"/);
+  assert.match(read("account-deletion.html"), /data-account hidden data-site="\/account\/delete"/);
+  assert.match(read("app.css"), /\[data-account\]\[hidden\] \{ display: none/);
+  for (const enabled of [false, true, undefined]) {
+    const item = {};
+    const context = vm.createContext({
+      KW_ACCOUNTS: enabled, addEventListener() {}, navigator: { onLine: true },
+      document: { getElementById: id => id === "offline-note" || id === "remind-status" ? {} : null,
+        querySelectorAll: selector => selector === "[data-account]" ? [item] : [] },
+    });
+    context.window = context;
+    vm.runInContext(read("logic.js"), context);
+    vm.runInContext(read("app.js"), context);
+    assert.equal(item.hidden, enabled !== true);
+  }
+});
+
 test("offline contacts and reminders lead the home, with no visible checker prompt in OFF", () => {
   const visible = home.replace(/<section [^>]* hidden>[\s\S]*?<\/section>/g, "");
   assert.doesNotMatch(visible, /check-title|check-form|check-intro|checker-off-note|Not sure about a message/);

@@ -1,3 +1,4 @@
+import { accountPathAllowed } from "./account-release.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
 export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
 export const CODE_WORD_JOIN = "/code-word/join";
@@ -51,7 +52,7 @@ export const RENEWAL_PATH = "/checkout/stay-current";
 export function shouldServe(pathname: string, launchAll: string | undefined, renewals = false, study = false): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const studyPath = study && /^\/[a-z0-9/-]*$/.test(path) && (path === STUDY_PATH || path.startsWith(`${STUDY_PATH}/`));
-  // Account deletion is an explicit R1 page. Its POST already falls under /auth.
-  const deletion = path === "/account/delete" && process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1";
+  if (!accountPathAllowed(path, launchAll)) return false;
+  const deletion = path === "/account/delete";
   return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath || deletion;
 }

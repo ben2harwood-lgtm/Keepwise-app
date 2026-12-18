@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -15,7 +15,10 @@ async function isolatedConfig(t) {
   const fixture = mkdtempSync(join(root, ".configure-"));
   t.after(() => rmSync(fixture, { recursive: true }));
   for (const f of [...files, "scripts"]) cpSync(join(root, f), join(fixture, f), { recursive: true });
-  const { configure } = await import(pathToFileURL(join(fixture, "scripts/configure.mjs")));
+  // The copy sits in a temporary folder, so point its one shared import at the real file.
+  const copy = join(fixture, "scripts/configure.mjs");
+  writeFileSync(copy, readFileSync(copy, "utf8").replace('"../../lib/account-release.mjs"', JSON.stringify(new URL("../../lib/account-release.mjs", import.meta.url).href)));
+  const { configure } = await import(pathToFileURL(copy));
   const read = (f) => readFileSync(join(fixture, f), "utf8");
   const saved = Object.fromEntries(files.map((f) => [f, read(f)]));
   return { configure, read, saved };

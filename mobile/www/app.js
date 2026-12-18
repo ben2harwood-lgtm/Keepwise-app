@@ -6,6 +6,8 @@
 
   function online() { return navigator.onLine === true; }
 
+  var accounts = window.KW_ACCOUNTS === true;
+  document.querySelectorAll("[data-account]").forEach(function (item) { item.hidden = !accounts; });
   var siteLinks = document.querySelectorAll("[data-site]");
   function updateConnection() {
     var connected = online();

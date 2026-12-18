@@ -5,7 +5,10 @@ import { servedPath } from "../../lib/release";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("../../lib/db", () => ({ getDb: () => null }));
+vi.mock("../../lib/db", () => ({ getDb: () => ({
+  from: () => ({ select: () => ({ eq: async () => ({ data: [], error: null }) }) }),
+  rpc: async () => ({ data: { pending: false, due: null }, error: null }),
+}) }));
 vi.mock("next/headers", () => ({ cookies: () => ({ get: () => undefined }) }));
 
 afterEach(() => {
@@ -37,7 +40,7 @@ it.each([undefined, "", "help@fixture.example"])("offers sign-in and email when 
 it("links from Account only when deletion is served and explains how to end a running membership", async () => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("LAUNCH_ALL", undefined);
-  session.mockResolvedValue({ status: "authenticated", user: { id: "fixture" } });
+  session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user: { id: "fixture" } });
   const { default: Page } = await import("../../app/account/delete/page");
   const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "membership" }) }));
   expect(html).toContain('href="/account"');

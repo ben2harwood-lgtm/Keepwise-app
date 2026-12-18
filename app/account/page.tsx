@@ -20,6 +20,8 @@ import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { ScheduledDeletion } from "./ScheduledDeletion";
+import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
@@ -45,8 +47,8 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   </form>;
 }
 
-function Membership({ sub, state, progress, canUpgrade, storeApp }: {
-  sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
+function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
+  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
 }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
@@ -62,7 +64,7 @@ function Membership({ sub, state, progress, canUpgrade, storeApp }: {
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
-    {state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -105,6 +107,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  const deletion = servedPath("/account/delete");
+  const accountDb = deletion && getDb();
+  const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
   let progress: EndProgress = null;
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
@@ -164,7 +169,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p><Link href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
-      canUpgrade={!unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
+      queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {session.user.viaGift && session.user.accessEndsAt &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
@@ -222,7 +227,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
-      {servedPath("/account/delete") && <p><Link href="/account/delete">Delete my account</Link></p>}
+      {queue?.due && <ScheduledDeletion due={queue.due} />}
+      {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
+      {deletion && <p><Link href="/account/delete">Delete my account</Link></p>}
       <p>{legal.supportEmail === "to be confirmed"
         ? "The support address for account requests is still to be confirmed."
         : <>Contact <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a> to correct or delete your account.</>} No deletion request has been submitted by viewing this page.</p>
