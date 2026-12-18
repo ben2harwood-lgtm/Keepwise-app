@@ -30,7 +30,7 @@ never written in the repo or chat) and `REVIEWER_UNTIL` (an ISO date at most 45 
 No email is sent for it, it holds no membership, and if a reviewer deletes it (the deletion test) it is created
 again on the next sign-in. Put the address and code in App Review Information (Apple) and App access (Play), with
 this line: "Sign in with this address; type the 10-digit code shown here instead of an emailed code."
-""
+
 ## Retake and check the screenshots
 
 1. Use the final signed iPhone, iPad and Android builds. Record each build and tester in the device
