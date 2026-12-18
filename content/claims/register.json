@@ -8383,7 +8383,7 @@
     },
     {
       "id": "CLM-2801",
-      "wording": "A voice can be copied",
+      "wording": "A voice can be copied too, and you'd still be in this chat.",
       "sources": [
         "components/course/sessions/session-10.ts"
       ],
