@@ -7818,6 +7818,150 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-2950",
+      "wording": "A phone camera can save where a photo was taken along with the photo.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Google Photos Help, “Understand, find & edit your photos’ locations” (https://support.google.com/photos/answer/6153599?hl=en): “Your photo may have a location if your device’s camera saves your location with the photo, or if you manually add a location to a photo.” Source record content/sources/08/src-08-photos-location.json (consulted 2026-11-27). Wording says “can”, not “does”.",
+      "scope": "Ages 13 to 14, “What your photo carries”. Hedged: whether a phone saves a place depends on its settings.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2951",
+      "wording": "If someone already downloaded or copied a photo you shared, turning off sharing does not delete their copy.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Google Photos Help, “Share photos and videos” and “Stop sharing” (https://support.google.com/photos/answer/6280921?hl=en): “If someone already downloaded or copied photos or videos you shared, turning off sharing will not delete those downloads or copies.” Source record content/sources/08/src-08-photos-stop.json (consulted 2026-11-27). One provider’s page; the principle is general but the wording is that provider’s.",
+      "scope": "Ages 15 to 16, “Put a sharing mistake right”. Written about sharing by album or link; not a legal statement.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2952",
+      "wording": "On an iPhone, you can cancel an Apple subscription in Settings: tap your name, then Subscriptions.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Apple Support, “Cancel a subscription from Apple” (https://support.apple.com/en-gb/118428): iPhone steps are Settings, tap your name, Subscriptions, tap the subscription, Cancel Subscription. Source record content/sources/17/src-apple-billing-subscription-route.json (consulted 2026-11-27). Menus move; the activity says to search for “Subscriptions”.",
+      "scope": "Ages 17 to 18, “Cancel it properly”. Apple-billed subscriptions only.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2953",
+      "wording": "On Android, uninstalling an app does not cancel a Google Play subscription.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Google Play Help, “Cancel, pause or change a subscription on Google Play” (https://support.google.com/googleplay/answer/7018481?hl=en-GB): “When you uninstall the app, your subscription won’t cancel.” Source record content/sources/17/src-google-play-subscription-route.json (consulted 2026-11-27).",
+      "scope": "Ages 17 to 18, “Cancel it properly”. Subscriptions billed by Google Play only.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2954",
+      "wording": "The NCSC warns that an AI tool that reads outside content can be tricked by instructions hidden in that content. This is called prompt injection.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. NCSC, “Understanding adversarial attacks against machine learning and AI” (https://www.ncsc.gov.uk/paper/understanding-adversarial-attacks-against-machine-learning-and-ai): describes indirect prompt injection, where malicious content supplied to a model through content it retrieves can steer it. Also NCSC, “Thinking carefully before adopting agentic AI” PDF (https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf): agentic systems inherit susceptibility to prompt injection. Source record content/sources/14/SRC-14-NCSC-UNTRUSTED.json (consulted 2026-11-27). Plain-language summary of a technical paper.",
+      "scope": "Adults, “What an AI helper may do”. Concept only; the example page and helper are made up.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2955",
+      "wording": "The NCSC advises never to give an AI agent unrestricted access to sensitive data or critical systems.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. NCSC, “Thinking carefully before adopting agentic AI” (https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf), 4-page PDF: “never grant an agent unrestricted access to sensitive data or critical systems”. Source record content/sources/household-skills-actions/household-agent-permissions-ncsc.json (consulted 2026-11-27). The advice is written for organisations; the activity applies the idea to a household and says so only through the example.",
+      "scope": "Adults, “What an AI helper may do”. Organisation guidance adapted to a household.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2956",
+      "wording": "In ChatGPT on a personal account, you can turn off “Improve the model for everyone” and keep your chat history.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. OpenAI Help, “Data controls in ChatGPT” (https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt): on personal ChatGPT Free, Plus or Pro workspaces you can turn off Improve the model for everyone and keep your chat history. Source record content/sources/14/SRC-14-OPENAI-DATA.json (consulted 2026-11-27, review by 2026-12-27). Settings and names change often; recheck before each release.",
+      "scope": "Adults, “Where your AI chat goes”. Personal ChatGPT accounts only; other tools differ.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2957",
+      "wording": "In ChatGPT, turning Memory off does not delete your past chats.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. OpenAI Help, “Memory in ChatGPT” (https://help.openai.com/en/articles/8590148-memory-in-chatgpt): “Turning off Memory does not delete your past chats.” Source record content/sources/14/SRC-14-OPENAI-MEMORY.json (consulted 2026-11-27). Settings and names change often.",
+      "scope": "Adults, “Where your AI chat goes”. ChatGPT only; feature availability varies.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2958",
+      "wording": "Deleting an AI app may not end its access to the accounts you connected to it.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Hedged wording (“may”). I read the repo source record content/sources/14/SRC-14-OPENAI-APPS.json (consulted 2026-11-27: disconnecting apps closes future access and past chats and files are managed separately) but did NOT open its page (https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) on 2026-12-18. The same pattern for billing is confirmed on a different page (CLM-2953). Ben or a reviewer should open the page before approval.",
+      "scope": "Adults, “What an AI helper may do”. General caution, not a statement about any one provider.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
     }
   ]
 }
