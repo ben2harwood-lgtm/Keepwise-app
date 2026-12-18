@@ -62,6 +62,7 @@ const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   "lookalike-characters": () => "Uses letters from other alphabets, which can make a fake address look real.",
   "ip-address": () => "Goes to a number, not a named website. Organisations rarely send links like this.",
   shortener: () => "Is a shortened link, so you can't see where it really goes.",
+  "chat-redirect": () => "Opens a private chat with a number or account the message gives you.",
   "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.`,
   "not-encrypted": () => "Isn't a secure (https) address.",
   "unusual-port": () => "Uses an unusual technical setting (a port number).",

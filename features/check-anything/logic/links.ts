@@ -17,6 +17,7 @@ export type LinkFinding =
   | "lookalike-characters" // mixed writing systems or international encoding
   | "ip-address"
   | "shortener"
+  | "chat-redirect"
   | "user-hosted" // anyone can publish a page on this site
   | "hidden-characters" // invisible characters or backslashes inside the address
   | "unreadable-address" // an explicit web address that cannot be read as written
@@ -232,6 +233,7 @@ export function findLinks(text: string): { start: number; end: number; text: str
 
 const RISKY_HOST_WORDS = /(?:^|[.-])(?:verify|verification|secure|security|login|signin|update|account|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|track(?:ing)?|payment|billing|unlock|suspend(?:ed)?|confirm|wallet|reward|prize|bonus|giveaway|free|gift|support|helpdesk|recover(?:y)?|fine|penalty|toll)(?=$|[.-]|\d)/i;
 const CHEAP_ENDING = /\.(?:top|xyz|icu|live|shop|click|online|site|info|cyou|buzz|rest|sbs|cfd|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|support|help|life|work|link|club|fun|space|store)$/i;
+const CHAT_REDIRECT = /^(?:wa\.me|t\.me|api\.whatsapp\.com\/send|signal\.me|m\.me)(?:[/?#]|$)/i;
 const PUBLIC_HOST = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk|ac\.uk)$/i;
 
 export function checkLink(address: string, messageText = ""): LinkResult | null {
@@ -263,6 +265,8 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
   if (parsed.notes.includes("ip")) findings.push("ip-address");
   if (isShortener(host)) findings.push("shortener");
+  // A link that only moves the chat to another app or number is how many scams take a conversation private.
+  if (CHAT_REDIRECT.test(host + parsed.path)) findings.push("chat-redirect");
   const userHosted = isUserHosted(host);
   if (userHosted) findings.push("user-hosted");
   const official = userHosted ? null : officialBrand(host);

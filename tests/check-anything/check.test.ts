@@ -381,3 +381,25 @@ describe("Astra review 11 Dec", () => {
     expect(outcome.textIssue).toBe("shared-text-cut");
   });
 });
+
+describe("A link with a cheap-to-hide cue plus an ask to act on it", () => {
+  const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader });
+  it.each([true, false])("is check-first (reader %s)", (reader) => {
+    for (const text of [
+      "Click to see who viewed your profile cutt.ly/profile-peek",
+      "Your parcel is held. Pay the 99p fee at bit.ly/3kQpLw2",
+      "Rebook delivery here tinyurl.com/evri-redeliver",
+      "Chat to me about the offer, tap wa.me/447700900123",
+    ]) expect(run(text, reader).verdict, text).toBe("check-first");
+  });
+  it.each([true, false])("leaves everyday shares alone (reader %s)", (reader) => {
+    for (const text of [
+      "Quick read https://bit.ly/3abcXY from our book club, no rush",
+      "Photos from Saturday https://www.dropbox.com/sh/abc123/xyz you can download if you want",
+      "Here's the rota https://docs.google.com/spreadsheets/d/1abcDEF/edit",
+    ]) expect(run(text, reader).verdict, text).not.toBe("check-first");
+  });
+  it("names a chat-redirect link in its findings", () => {
+    expect(run("Message me at wa.me/447700900123", false).links[0].findings).toContain("chat-redirect");
+  });
+});
