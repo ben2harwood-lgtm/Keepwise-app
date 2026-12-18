@@ -25,6 +25,8 @@ import { scoreFeatures, type ScamModel } from "../../../features/check-anything/
 
 const WARN_FALSE_ALARM = 0.02;
 const SOFT_FALSE_ALARM = 0.10;
+/** A second-look message with an independent cue is lifted to check-first at this score (between soft and warn). */
+const LIFT_FALSE_ALARM = Number(process.env.LIFT_FA ?? 0.035);
 /** Messages where the rules found nothing but a bare ask need a stronger score to warn. */
 const STRICT_FALSE_ALARM = 0.01;
 /** Messages where the rules found nothing at all need the highest bar. */
@@ -63,7 +65,7 @@ const rows = items.map((i) => ({
 
 function train(set: typeof rows, lambda: number): Record<string, number> {
   const w: Record<string, number> = {};
-  const model: ScamModel = { version: "", trainedOn: "", weights: w, thresholds: { none: 1, strict: 1, warn: 1, soft: 1 } };
+  const model: ScamModel = { version: "", trainedOn: "", weights: w, thresholds: { none: 1, strict: 1, warn: 1, soft: 1, lift: 1 } };
   for (let epoch = 0; epoch < EPOCHS; epoch++) {
     const grad: Record<string, number> = {};
     for (const { x, y } of set) {
@@ -88,12 +90,13 @@ const lambda = Number(process.argv[process.argv.indexOf("--l2") + 1]) || 0.003;
 const held: { label: Label; p: number }[] = [];
 for (let k = 0; k < 5; k++) {
   const w = train(rows.filter((r) => fold(r.item.id) !== k), lambda);
-  const m: ScamModel = { version: "", trainedOn: "", weights: w, thresholds: { none: 1, strict: 1, warn: 1, soft: 1 } };
+  const m: ScamModel = { version: "", trainedOn: "", weights: w, thresholds: { none: 1, strict: 1, warn: 1, soft: 1, lift: 1 } };
   for (const r of rows.filter((r) => fold(r.item.id) === k)) held.push({ label: r.item.label, p: scoreFeatures(m, r.x) });
 }
 const ok = held.filter((h) => h.label === "looks-ok").map((h) => h.p);
 const warn = thresholdFor(ok, WARN_FALSE_ALARM);
 const soft = Math.min(warn, thresholdFor(ok, SOFT_FALSE_ALARM));
+const lift = Math.max(soft, Math.min(warn, thresholdFor(ok, LIFT_FALSE_ALARM)));
 const strict = Math.max(warn, thresholdFor(ok, STRICT_FALSE_ALARM));
 const none = Math.max(strict, thresholdFor(ok, NONE_FALSE_ALARM));
 const pct = (n: number, d: number) => `${((n / Math.max(d, 1)) * 100).toFixed(1)}%`;
@@ -114,7 +117,7 @@ const model: ScamModel = {
   version: new Date().toISOString().slice(0, 10),
   trainedOn: `${items.length} training-only items, structured reader ${READER ? "on" : "off"}: ${files.join(", ")}`,
   weights,
-  thresholds: { none: Math.round(none * 1000) / 1000, strict: Math.round(strict * 1000) / 1000, warn: Math.round(warn * 1000) / 1000, soft: Math.round(soft * 1000) / 1000 },
+  thresholds: { none: Math.round(none * 1000) / 1000, strict: Math.round(strict * 1000) / 1000, warn: Math.round(warn * 1000) / 1000, soft: Math.round(soft * 1000) / 1000, lift: Math.round(lift * 1000) / 1000 },
 };
 const outAt = process.argv.indexOf("--out");
 if (outAt > 0) {

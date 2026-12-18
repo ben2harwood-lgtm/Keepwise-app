@@ -16,7 +16,7 @@ describe("scoring model scaffold", () => {
     expect([...a.keys()].sort()).toEqual([...b.keys()].sort());
   });
   it("scores with a logistic over the weights", () => {
-    const model: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 0, "cue:asks-for-code:warning": 3 }, thresholds: { none: 0.95, strict: 0.9, warn: 0.5, soft: 0.25 } };
+    const model: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 0, "cue:asks-for-code:warning": 3 }, thresholds: { none: 0.95, strict: 0.9, warn: 0.5, soft: 0.25, lift: 0.25 } };
     expect(scoreFeatures(model, new Map([["bias", 1]]))).toBeCloseTo(0.5);
     expect(scoreFeatures(model, new Map([["bias", 1], ["cue:asks-for-code:warning", 1]]))).toBeGreaterThan(0.9);
   });
@@ -51,8 +51,8 @@ describe("the shipped scoring model", () => {
     }
   });
 
-  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
-  const never: ScamModel = { version: "t", trainedOn: "t", weights: { bias: -50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5, lift: 0.5 } };
+  const never: ScamModel = { version: "t", trainedOn: "t", weights: { bias: -50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5, lift: 0.5 } };
 
   it("only ever raises a verdict", () => {
     const scam = "Hi Mum, I've lost my phone. Can you send £300 to this new account today? Don't call, I can't talk.";
@@ -79,7 +79,7 @@ describe("the shipped scoring model", () => {
 });
 
 describe("the scoring model: Codex review of 5ac8b95", () => {
-  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5, lift: 0.5 } };
   it("never scores text the engine couldn't read, even next to a link", () => {
     const outcome = run("[redacted: bank login verify payment] https://example.com", always);
     expect(outcome.signals.map((s) => s.id)).not.toContain("reads-like-scam");
@@ -93,7 +93,7 @@ describe("the scoring model: Codex review of 5ac8b95", () => {
 });
 
 describe("the scoring model: Codex review of 1959d85", () => {
-  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5, lift: 0.5 } };
   it("a set-aside request can't shelter a different ask", () => {
     const ask = "heating allowance accepted\nAmount: £205\nSecurity step: type the login you normally use for your bank\nContinue";
     expect(run(`${ask}\nI'll transfer £500 tonight`, always).verdict).toBe("check-first");

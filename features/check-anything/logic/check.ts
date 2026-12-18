@@ -164,7 +164,15 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     const nothingFound = !links.length && !requests.length && !signals.length;
     const bar = nothingFound ? options.model.thresholds.none : bareAsk ? options.model.thresholds.strict : options.model.thresholds.warn;
     const raise = score >= bar && !calmRule() ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
-    if (raise) {
+    // Two independent leads: a second look that also has a cue of its own (not just a bare ask) and a score between the
+    // second-look and warning bars reads like a scam, not like a stray ask.
+    const independentCue = signals.some((signal) => signal.id !== "asks-to-act" && !(bareMoneyOnly && signal.id === "asks-for-money")) || links.some((link) => link.level === "check");
+    const lifted = verdict === "second-look" && independentCue && options.model.thresholds.lift !== undefined
+      && score >= options.model.thresholds.lift && !calmRule();
+    if (lifted) {
+      signals = [...signals, { id: "reads-like-scam", level: "warning", start: 0, end: 0 }];
+      verdict = "check-first";
+    } else if (raise) {
       signals = [...signals, { id: "reads-like-scam", level: raise, start: 0, end: 0 }];
       if (raise === "warning") verdict = "check-first";
       else if (verdict === "nothing-matched") verdict = "second-look";
