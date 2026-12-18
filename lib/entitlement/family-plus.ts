@@ -5,6 +5,11 @@
  * repeated here: the membership's state comes from lib/billing/membership-state.ts, and this only adds
  * that the adult's own subscription is on the Plus plan with a paid, unrefunded Plus invoice.
  * Anything unclear fails closed. Plus is not on sale yet, so today nobody can hold it.
+ *
+ * Holds: own Plus subscription active, or cancelling within its paid period (with or without gift cover).
+ * Refused: signed out; household cover; no subscription (including gift only); Family or unknown plan;
+ * no matching checkout record; refunded; past due; ended; expired; waiting; no paid, unrefunded Plus invoice.
+ * The server wrapper also refuses on any read error or missing database.
  */
 import type { AccessUser } from "../access";
 import type { AccountPurchase } from "../billing/account";
@@ -13,7 +18,7 @@ import { membershipState, type MembershipState } from "../billing/membership-sta
 import { isPlan, plans } from "../pricing";
 
 export type FamilyPlusDenied =
-  | "signed_out" | "gift_or_household" | "no_subscription" | "not_plus" | "no_purchase" | "no_plus_payment"
+  | "signed_out" | "household" | "no_subscription" | "not_plus" | "no_purchase" | "no_plus_payment"
   | Exclude<MembershipState["kind"], "active" | "cancelling">;
 export type FamilyPlusEntitlement = { holds: true } | { holds: false; reason: FamilyPlusDenied };
 
@@ -29,8 +34,9 @@ export function familyPlusEntitlement(
   adult: AccessUser | null | undefined, sub: MemberSubscription | null | undefined, facts: FamilyPlusFacts = {},
 ): FamilyPlusEntitlement {
   if (!adult) return deny("signed_out");
-  // Gift and household cover give library access only. Plus comes from the adult's own payment.
-  if (adult.viaGift || adult.viaHousehold) return deny("gift_or_household");
+  // Household cover is another adult's membership, never this adult's Plus. Gift cover grants nothing either,
+  // but an adult who also pays for Plus keeps it: membershipState reads their own paid window, not the gift's.
+  if (adult.viaHousehold) return deny("household");
   if (!sub) return deny("no_subscription");
   if (!isPlan(sub.plan) || plans[sub.plan].tier !== "plus") return deny("not_plus");
   const purchase = facts.purchase?.id === sub.intentId ? facts.purchase : undefined;

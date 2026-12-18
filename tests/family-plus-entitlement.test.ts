@@ -36,6 +36,8 @@ const adult: AccessUser = {
   id: "adult", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false,
   accessStartsAt: starts, accessEndsAt: ends,
 };
+/** A redeemed gift covers library access; the adult's own paid window is kept separately. */
+const gifted: AccessUser = { ...adult, viaGift: true, accessEndsAt: "2028-03-01T12:00:00Z", ownAccessEndsAt: ends };
 const purchase: AccountPurchase = {
   id: "intent", tier: "system", amount_pence: 19900, currency: "GBP", paid_at: starts, period_end: ends,
   refunded: false, session_id: null,
@@ -53,6 +55,11 @@ describe("Family Plus entitlement (pure)", () => {
     expect(check(adult, plus({ cancelAtPeriodEnd: true }))).toEqual({ holds: true });
   });
 
+  it("grants an adult who pays for active Plus even while a gift also covers them", () => {
+    expect(check(gifted, plus())).toEqual({ holds: true });
+    expect(check({ ...gifted, accessEndsAt: "2029-06-01T12:00:00Z" }, plus({ cancelAtPeriodEnd: true }))).toEqual({ holds: true });
+  });
+
   it("keeps Plus after a paid upgrade from Family", () => {
     const first = payment({ invoice: "in_family", plan: "family-year", amountPence: 9900 });
     const upgrade = payment({ invoice: "in_up", renewal: true, amountPence: 15000, paidAt: "2027-03-01T12:00:00Z" });
@@ -65,9 +72,14 @@ describe("Family Plus entitlement (pure)", () => {
     ["no subscription (one-off Family or nothing)", adult, null, { purchase }, "no_subscription"],
     ["annual Family", adult, plus({ plan: "family-year", checkoutPlan: "family-year", payments: [payment({ plan: "family-year", amountPence: 9900 })] }), { purchase }, "not_plus"],
     ["monthly Family", adult, plus({ plan: "family-month", checkoutPlan: "family-month", payments: [payment({ plan: "family-month", amountPence: 1100 })] }), { purchase }, "not_plus"],
-    ["gift cover", { ...adult, viaGift: true }, plus(), { purchase }, "gift_or_household"],
-    ["gift only, no payment of their own", { ...adult, viaGift: true, hasPaidPurchase: false }, null, {}, "gift_or_household"],
-    ["household cover from another adult's Plus", { ...adult, viaHousehold: true }, plus(), { purchase }, "gift_or_household"],
+    ["gift only, no payment of their own", { ...adult, viaGift: true, hasPaidPurchase: false }, null, {}, "no_subscription"],
+    ["gift cover with a paid Family subscription", gifted, plus({ plan: "family-year", checkoutPlan: "family-year", payments: [payment({ plan: "family-year", amountPence: 9900 })] }), { purchase }, "not_plus"],
+    ["gift cover with an expired own Plus", { ...gifted, ownAccessEndsAt: "2027-05-01T12:00:00Z" }, plus({ currentPeriodEnd: "2027-05-01T12:00:00Z", payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "expired"],
+    ["gift cover with a refunded own Plus", gifted, plus({ payments: [payment({ refunded: true })] }), { purchase }, "refunded"],
+    ["gift cover with a past due own Plus", gifted, plus({ status: "past_due" }), { purchase }, "past_due"],
+    ["gift cover with an unpaid own Plus checkout", { ...gifted, hasPaidPurchase: false }, plus({ status: "incomplete", payments: [] }), { purchase: { ...purchase, paid_at: null } }, "waiting"],
+    ["gift cover with no checkout record for the Plus subscription", gifted, plus(), {}, "no_purchase"],
+    ["household cover from another adult's Plus", { ...adult, viaHousehold: true }, plus(), { purchase }, "household"],
     ["missing checkout record", adult, plus(), {}, "no_purchase"],
     ["another subscription's checkout record", adult, plus(), { purchase: { ...purchase, id: "other" } }, "no_purchase"],
     ["refunded checkout", adult, plus(), { purchase: { ...purchase, refunded: true } }, "refunded"],
