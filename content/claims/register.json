@@ -7818,6 +7818,182 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3151",
+      "wording": "In the Family Link app, choose your child, then Screen time, then Time limits to set a daily limit, a weekly schedule and app limits.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Google Families Help answer 7101025 (support.google.com/families/answer/7101025). The page shows no date except a 2026 footer. It names Screen time, Time limits, Daily limit, Weekly schedule and App limits. Read through a page-summary tool.",
+      "scope": "Masterclass scripts. App layout can change.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3152",
+      "wording": "Snapchat's Family Centre shows your teen's friends, who they chat with and their time on the app, and it does not show what their private chats say.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Snapchat UK parents page (parents.snapchat.com/en-GB/parental-controls). No date shown on the page. It lists friends, who they chat with, time on Snapchat by feature and location if the teen shares it, and says Family Centre does not show private conversation content. Read through a page-summary tool.",
+      "scope": "Masterclass ages 13 to 14.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3153",
+      "wording": "Most of these apps set a minimum age of 13 in their own terms.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "NOT re-read this round. Carried from KeepWise platform pages (content/platforms/*.mdx, June 2026) and the earlier masterclass draft. Ben to approve or soften before any recording.",
+      "scope": "Masterclass scripts; a general statement, hedged with 'most'.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3154",
+      "wording": "Research on parents and teenagers suggests that what you know about your child's life depends more on what they choose to tell you than on how closely you watch.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "The earlier draft cited Kerr and Stattin (2000, Developmental Psychology). The builder tried to open the PubMed record on 2026-12-18 and could not (cookie wall), so the paper was NOT read. The wording is hedged ('suggests'). Needs an opened source before approval.",
+      "scope": "Masterclass scripts, all bands.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3155",
+      "wording": "A helper can sound very sure and still be wrong.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "General statement about AI chatbots and voice helpers. No single source opened; Ben to decide whether to approve it as common knowledge or attach a source.",
+      "scope": "Masterclass ages 5 to 10.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3156",
+      "wording": "Teenagers tend to care a great deal what friends think, so a rule they helped write is easier to keep than one handed down.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "General statement from adolescent-development reading cited in the earlier draft. No source opened on 2026-12-18. Hedged with 'tend to'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 13 to 14.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3157",
+      "wording": "It can be a crime, and the account is in your name.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Legal statement about letting someone move money through your bank account for a fee (money muling). Not opened against UK police, Cifas or gov.uk text. Hedged with 'can'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 15 to 18.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3158",
+      "wording": "Banks can often act faster when told quickly.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Carried from the earlier draft. No source opened. Hedged with 'often'. Needs an opened source before approval.",
+      "scope": "Masterclass ages 17 to 18.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3159",
+      "wording": "Apple's current help page starts here: Settings, then Family, then your child's name.",
+      "sources": [
+        "28_Platform_Video_Scripts.md"
+      ],
+      "surfaces": [
+        "Platform video scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. support.apple.com/en-gb/108806, page published 28 October 2026: 'Open the Settings app, tap Family, then tap your child's name, then Screen Time.' Read through a page-summary tool.",
+      "scope": "Apple Screen Time video script. iOS version differences apply.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3160",
+      "wording": "To set it up, you and your teen need to be friends on Snapchat first.",
+      "sources": [
+        "28_Platform_Video_Scripts.md"
+      ],
+      "surfaces": [
+        "Platform video scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. parents.snapchat.com/en-GB/parental-controls: the teen must be a Snapchat friend first, then accepts an invitation from Family Centre. No date on the page.",
+      "scope": "Snapchat video script.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
+    },
+    {
+      "id": "CLM-3161",
+      "wording": "Roblox now uses an age check to unlock some chat features, and it may look different on your screen.",
+      "sources": [
+        "28_Platform_Video_Scripts.md"
+      ],
+      "surfaces": [
+        "Platform video scripts (recorded, not yet published)"
+      ],
+      "kind": "sources",
+      "evidence": "NOT re-read this round. Carried from the June 2026 draft, which said a video-selfie age check applied from January 2026. Reworded to a hedged general line. Re-read about.roblox.com/age-estimation before recording.",
+      "scope": "Roblox video script.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes, or a re-read finds it no longer matches."
     }
   ]
 }
