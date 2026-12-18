@@ -74,7 +74,7 @@ function renewalAmount(sub: MemberSubscription): string | null {
       upgrade.amountPence <= 0 || upgrade.amountPence > full || full - upgrade.amountPence > first.amountPence) return null;
 
   const consistent = sub.payments.every(p => {
-    if (p.invoice === sub.upgradeInvoice) return p === upgrade;
+    if (p.invoice === sub.upgradeInvoice) return p.renewal === upgrade.renewal && p.plan === upgrade.plan && p.amountPence === upgrade.amountPence;
     if (p.plan === first.plan) return p.amountPence === first.amountPence;
     return p.plan === sub.plan && p.renewal && p.amountPence === full;
   });
@@ -113,9 +113,14 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const intent = purchase?.id === sub.intentId ? purchase : null;
   // The Plus refund can leave a paid Family period with no further Stripe renewals.
   if (!intent?.refunded && !facts.endedNow && sub.upgradeInvoice && sub.status === "canceled" &&
-      sub.plan !== "plus-year" && sub.endedAt && accessOpen(sub.endedAt, now)) {
-    return { kind: "active", source: "manual", control: null, canRenew: false,
-      message: `Your Family membership runs until ${ukDay(sub.endedAt)}. It will not renew.` };
+      sub.plan !== "plus-year" && !sub.payments.some(p => p.invoice !== sub.upgradeInvoice && p.refunded)) {
+    // The remaining cover is the paid Family invoice's own period, not the subscription's end date.
+    const familyEnd = sub.payments.filter(p => p.invoice !== sub.upgradeInvoice && isPaidInvoice(p))
+      .reduce((latest, p) => Math.max(latest, Date.parse(p.periodEnd)), 0);
+    if (familyEnd > 0 && accessOpen(new Date(familyEnd).toISOString(), now)) {
+      return { kind: "active", source: "manual", control: null, canRenew: false,
+        message: `Your Family membership runs until ${ukDay(new Date(familyEnd).toISOString())}. It will not renew.` };
+    }
   }
   // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
@@ -124,19 +129,16 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
-  // The adult's own window and the invoice list both come from paid invoices. Until
-  // this subscription has an invoice, an older window may belong to a previous purchase.
-  // Gift cover never advances billing.
-  let periodEnd = sub.payments.length && !adult.viaGift ? end : null;
-  for (const payment of sub.payments) {
-    if (!periodEnd || Date.parse(payment.periodEnd) > Date.parse(periodEnd)) periodEnd = payment.periodEnd;
-  }
+  // Only verified paid invoices set the renewal window. The adult's own window can come from an
+  // earlier purchase or a gift, and the subscription's own window can advance before an invoice is paid.
+  const paid = sub.payments.filter(isPaidInvoice);
+  const latestEndMs = paid.reduce((latest, p) => Math.max(latest, Date.parse(p.periodEnd)), 0);
+  const periodEnd = latestEndMs > 0 ? paid.find(p => Date.parse(p.periodEnd) === latestEndMs)!.periodEnd : null;
   if (sub.status === "past_due") {
-    // Only an extension beyond the first period that covers this renewal supersedes a failure.
-    const first = sub.payments.find(p => !p.renewal);
-    const paidThrough = periodEnd ? Date.parse(periodEnd) : 0;
-    const paidRenewal = paidThrough > now && paidThrough >= Date.parse(sub.currentPeriodEnd) &&
-      (!first || paidThrough > Date.parse(first.periodEnd));
+    // Only a paid renewal beyond the first period that covers this renewal supersedes a failure.
+    const first = earliestFirstInvoice(paid);
+    const paidRenewal = !!first && latestEndMs > now && latestEndMs >= Date.parse(sub.currentPeriodEnd) &&
+      latestEndMs > Date.parse(first.periodEnd) && paid.some(p => p.renewal && Date.parse(p.periodEnd) === latestEndMs);
     if (!paidRenewal) return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
   }
   // Only a verified paid checkout binds a subscription. The first invoice fills in paid_at later.
@@ -177,11 +179,23 @@ export function renewalMarker(state: MembershipState) {
   return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : "covered";
 }
 
+/** A paid invoice has a positive amount, a payment date and a real period end, and is not refunded. */
+function isPaidInvoice(payment: MemberPayment): boolean {
+  return !payment.refunded && Number.isSafeInteger(payment.amountPence) && payment.amountPence > 0 &&
+    Date.parse(payment.paidAt) > 0 && Date.parse(payment.periodEnd) > 0;
+}
+
+/** The first (non-renewal) invoice is the one with the earliest period, whatever the list order. */
+function earliestFirstInvoice(payments: MemberPayment[]): MemberPayment | null {
+  return payments.filter(p => !p.renewal).reduce<MemberPayment | null>((earliest, p) =>
+    !earliest || Date.parse(p.periodEnd) < Date.parse(earliest.periodEnd) ? p : earliest, null);
+}
+
 /** A receipt records one payment. Only its own subscription may supply renewal terms, and only
  * the first invoice supplies the verified first period (the intent's calendar year is an estimate). */
 export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, sub: MemberSubscription | null | undefined) {
   const mine = sub?.intentId === purchase.id ? sub : null;
-  const first = mine?.payments.find(p => !p.renewal);
+  const first = mine ? earliestFirstInvoice(mine.payments) ?? undefined : undefined;
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
   const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });
@@ -192,7 +206,7 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     plan: mine?.checkoutPlan ?? mine?.plan,
     amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
-    paidThrough: first?.periodEnd ?? (mine || sub === undefined ? null : purchase.period_end),
+    paidThrough: first?.periodEnd ?? (mine || sub === undefined || !purchase.paid_at ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,
     refund: purchase.refunded ? null : first ? refundMessage(first)
       : sub === null && purchase.paid_at ? refundMessage(purchase.paid_at) : null,

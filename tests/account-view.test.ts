@@ -306,8 +306,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toMatch(/has ended|ended on 2 June 2027|when it renews/);
     }
     expect(await receiptForPurchase()).toContain("Paid until: 2 June 2027");
-    // Either the invoice or the verified access window can be the first to advance.
-    expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "active", date: end });
+    // Only a paid invoice advances the renewal date. An access window cannot do it alone.
+    expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "expired" });
     expect(membershipState({ ...adult, accessEndsAt: oldEnd }, annual)).toMatchObject({ kind: "active", date: end });
     expect(membershipState({ ...adult, accessEndsAt: oldEnd }, { ...annual, payments: [first], currentPeriodEnd: end }))
       .toMatchObject({ kind: "expired", control: { value: "cancel" } });
@@ -346,8 +346,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).not.toMatch(/renewal payment failed|End now/);
     }
     expect(membershipState(adult, { ...annual, cancelAtPeriodEnd: true })).toMatchObject({ kind: "cancelling" });
-    // The session window comes from paid invoices too, even if the separate payments read lags.
-    expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "active", date: renewal.periodEnd });
+    // Without the paid renewal invoice, the failure stands, whatever the session window says.
+    expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "past_due" });
     expect(membershipState(adult, { ...annual, currentPeriodEnd: "2029-06-02T12:00:00Z" })).toMatchObject({ kind: "past_due" });
     vi.setSystemTime(new Date(renewal.periodEnd));
     expect(membershipState(adult, annual)).toMatchObject({ kind: "past_due" });
