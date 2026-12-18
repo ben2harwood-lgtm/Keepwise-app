@@ -1,5 +1,6 @@
 "use client";
 
+import { Disclosure } from "./Disclosure";
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
@@ -67,7 +68,7 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
     parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
   if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
-  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
+  if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (step.kind === "order" || step.kind === "sort") {
     parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
@@ -393,9 +394,7 @@ export function SessionPlayer({
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
           <p>
-            If something real comes up, stop and talk. Children can call Childline free on{" "}
-            <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
-            <a href="/emergency">see what to do now</a>.
+            <Disclosure numberClass={styles.nowrap} />
           </p>
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
@@ -675,6 +674,7 @@ function StepBody({
   return (
     <>
       {step.lead && <p className={styles.text}>{step.lead}</p>}
+      {step.kind === "contacts" && step.known && <p className={styles.known}>{step.known}</p>}
       {phone ? (
         <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder} onStop={phone.onStop}>
           {choices}

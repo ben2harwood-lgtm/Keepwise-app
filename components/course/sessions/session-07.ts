@@ -21,13 +21,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Hall committee.",
     ...help.record,
     title: "Where did the appeal start?",
     lead: "Who should your grown-up ask for the first notice?",
     contacts: [
       hmm("The last person to forward it", "They may only know when they got their copy.",
         ["Another copy arrives without a date.", "Try the people who look after the hall."]),
-      ok("Hall committee (already saved)", "The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.",
+      ok("Hall committee", "The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.",
         ["The committee looks through its notices.", "You can ask what happened to the banner."]),
     ],
   },
@@ -51,11 +52,12 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Pine Path Walks.",
     ...help.record,
     title: "Who knows where it was filmed?",
     lead: "Where should your grown-up ask for the first post?",
     contacts: [
-      ok("Pine Path Walks (already saved)", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
+      ok("Pine Path Walks", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
         ["The walkers pull up their first post.", "You can read the place name together."]),
       hmm("Comments under the shared clip", "The comments are about this copy. Who filmed it?",
         ["People guess different places.", "Look for the walkers who made the clip."]),
@@ -151,13 +153,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Lantern Players director.",
         ...help.record,
         title: "When did it first go up?",
         lead: "Who can find the original notice?",
         contacts: [
           hmm("Last person to share the screenshot", "They can tell you when they received it. Who posted it first?",
             ["Another screenshot lands without a date.", "Ask the person running rehearsals."]),
-          ok("Lantern Players director (already saved)", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.",
+          ok("Lantern Players director", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.",
             ["The director checks the rehearsal list.", "You can compare the two dates."]),
         ],
       },
@@ -244,11 +247,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Pebble Branch librarian.",
         ...help.record,
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
         contacts: [
-          ok("Pebble Branch librarian (already saved)", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.",
+          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.",
             ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
           hmm("Reader who added the music", "They made a version of the clip. Who announced the event?",
             ["The reader remembers the music alone.", "Ask the branch about the event."]),
@@ -285,11 +289,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Mallow Stage staffing office.",
         ...help.record,
         title: "Which Saturday?",
         lead: "Who can find the first advert with its full date?",
         contacts: [
-          ok("Mallow Stage staffing office (already saved)", "The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.",
+          ok("Mallow Stage staffing office", "The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.",
             ["The office searches its vacancy records.", "You can check whether applications are open."]),
           hmm("Vacancies feed tip line", "They can date the repost. You need the employer’s original date.",
             ["The feed repeats the advert without a closing date.", "Try the theatre directly."]),
@@ -352,13 +357,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Record fair office.",
         ...help.record,
         title: "What did the organisers post?",
         lead: "Which contact can trace the map to its first publication?",
         contacts: [
           hmm("Driver who shared the crop", "The driver has the same partial map.",
             ["You get another copy with the heading missing.", "Ask the fair office for the full map."]),
-          ok("Record fair office (already saved)", "The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.",
+          ok("Record fair office", "The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.",
             ["The office opens today’s plan.", "You can check which entrance traders should use."]),
         ],
       },

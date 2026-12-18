@@ -29,13 +29,14 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Swap organiser.",
     ...help.record,
     title: "Where will you ask?",
     lead: "Your grown-up wants to hear the stall list. Pick a contact.",
     contacts: [
       hmm("The person who posted in the chat", "They’ve told you what they think it means. Who wrote the list?",
         ["The same words come back in the chat.", "Try the person running the table."]),
-      ok("Swap organiser (already saved)", "The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.",
+      ok("Swap organiser", "The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.",
         ["The organiser unfolds the list.", "You can hear which toys are on it."]),
     ],
   },
@@ -59,11 +60,12 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    known: "Already in the phone before today: Club gardener.",
     ...help.record,
     title: "Who will you ask about the seeds?",
     lead: "Where should your grown-up ask to hear the notebook entry?",
     contacts: [
-      ok("Club gardener (already saved)", "The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.",
+      ok("Club gardener", "The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.",
         ["The gardener opens the notebook.", "You can check which pot they watched."]),
       hmm("Replies under the garden post", "More people repeating a headline won’t tell you what the notebook says.",
         ["People talk about different pots.", "Find the person who kept the notes."]),
@@ -158,13 +160,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Showcase organiser.",
         ...help.record,
         title: "What does the sheet say?",
         lead: "Where do you ask for the full line about guests?",
         contacts: [
           hmm("Friend who quoted the two words", "They’ve only passed on part of the line. Who issued it?",
             ["You hear the same two words again.", "Ask whoever arranged the seats."]),
-          ok("Showcase organiser (already saved)", "The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.",
+          ok("Showcase organiser", "The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.",
             ["The organiser finds the guest list.", "You can check how the places are shared."]),
         ],
       },
@@ -242,11 +245,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Exhibition team.",
         ...help.record,
         title: "Which entries count?",
         lead: "Choose who to ask for the exact wording.",
         contacts: [
-          ok("Exhibition team (already saved)", "They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.",
+          ok("Exhibition team", "They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.",
             ["The team finds the entry form.", "You can ask about black and white pages."]),
           hmm("Another account sharing the drawing club post", "A second share gives you the same claim again.",
             ["Another copy shows just the heading.", "Go back to the exhibition team."]),
@@ -283,11 +287,12 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Apprenticeship office.",
         ...help.record,
         title: "Whose terms apply?",
         lead: "Who can read you the rule for your intake?",
         contacts: [
-          ok("Apprenticeship office (already saved)", "The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.",
+          ok("Apprenticeship office", "The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.",
             ["The office finds the approved list.", "You can ask who places the order."]),
           hmm("Kit shop recommended in the thread", "The seller can price the tools. Your training provider sets the terms.",
             ["The shop can sell you a kit but can’t confirm your allowance.", "Check with the scheme instead."]),
@@ -367,13 +372,14 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        known: "Already in the phone before today: Night market bookings.",
         ...help.record,
         title: "What comes with the pitch?",
         lead: "Where can you get the exact terms for your booking?",
         contacts: [
           hmm("Seller who went to last year’s event", "Their booking may have had different terms.",
             ["Last year’s deal might have changed.", "Check this year’s confirmation with the organiser."]),
-          ok("Night market bookings (already saved)", "They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.",
+          ok("Night market bookings", "They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.",
             ["The team finds your pitch details.", "You can ask which terms apply indoors."]),
         ],
       },

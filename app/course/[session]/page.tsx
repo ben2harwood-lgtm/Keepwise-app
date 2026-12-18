@@ -1,11 +1,13 @@
 import React from "react";
 import { courseRoutes } from "../../../components/course/worked-examples";
+import { twoPartRoutes } from "../../../components/course/two-part";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import { Disclosure } from "../../../components/course/Disclosure";
 import { returnCardsFor } from "../../../components/course/return-cards";
 import player from "../../../components/course/SessionPlayer.module.css";
 import { mixedReview } from "../../../components/course/mixed-review";
@@ -40,7 +42,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
   const found = find((await params).session);
   if (!found) notFound();
   const { meta, content } = found;
-  const routes = courseRoutes(meta.number, content.routes);
+  const routes = twoPartRoutes(courseRoutes(meta.number, content.routes), content.routine);
   return (
     <>
       <SiteHeader />
@@ -68,7 +70,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
             <div className={styles.panelBody}>
               <p>Every case here is made up. Any of you can skip a step or stop at any time.</p>
               <p>
-                If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can also talk to Childline on <span className={styles.number}>0800 1111</span>. If someone is in danger now, see <a href="/emergency">what to do now</a>.
+                <Disclosure numberClass={styles.number} />
               </p>
             </div>
           </section>

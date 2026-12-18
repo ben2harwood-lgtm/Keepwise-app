@@ -29,9 +29,11 @@ export type Step =
   | { kind: "phrase"; title: string; lead: string; options: Option[] }
   | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
   | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
-  | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
+  | { kind: "read"; title: string; /** Shown instead of the title on paper. */ paperTitle?: string; body: string[]; tells?: boolean; cards?: Message[] }
   | (StepHelp & { kind: "choice"; printRepairs?: boolean; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
-  | (StepHelp & { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean })
+  | (StepHelp & { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean;
+    /** Scene card: which contact the family had before today. The labels stay neutral so they never give the answer. */
+    known?: string })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
@@ -47,7 +49,7 @@ export interface Route {
 }
 
 /** Shorthands for writing session data: the right move, a rewind, and "think again". */
-export const RETRY = "That's what the trick wanted. Let's rewind and try the check.";
+export const RETRY = "That's what the message wanted. Let's rewind and try the check.";
 export const ok = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
   ({ label, outcome: "next", feedback, consequence });
 export const no = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>

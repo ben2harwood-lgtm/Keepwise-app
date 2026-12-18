@@ -5,13 +5,11 @@
  */
 
 import { courseHints, help } from "./hints";
-import { hmm, no, ok, type Route, type Step } from "./types";
+import { RETRY, hmm, no, ok, type Route, type Step } from "./types";
 
 export type { Option, Outcome, Message, Route, Step } from "./types";
 
 export { TELLS } from "./tells";
-
-const RETRY = "That's what the message wanted. Let's rewind and try the check.";
 
 const MAKE_CARD: Step = {
   kind: "end",
@@ -48,10 +46,11 @@ const WEEK_LATER: Step[] = [
     ...help.contact,
     title: "Who could you ring?",
     lead: "Which number should your grown-up use to ask Kit about the voucher?",
+    known: "Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.",
     contacts: [
-      no("Kit (number on the voice note)", "That goes back to whoever left the note. How else could you reach Kit?",
+      no("Kit · 07700 900412", "That goes back to whoever left the note. How else could you reach Kit?",
         ["The caller asks for the picture again.", "Hang up and find Kit in the contacts."]),
-      ok("Kit (already saved)", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
+      ok("Kit · 07700 900411", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
         ["Kit picks up at the other end.", "You ask about the fabric."]),
     ],
   },
@@ -93,27 +92,28 @@ export const ROUTES: readonly Route[] = [
         ...help.contact,
         title: "How will you reach Grandma?",
         lead: "Pick a number on this pretend phone.",
+        known: "Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.",
         contacts: [
           {
-            label: "Grandma (already saved)",
-            playerLabel: "Call Grandma (saved before today)",
+            label: "Grandma · 07700 900301",
+            playerLabel: "Call Grandma on 07700 900301",
             outcome: "next",
             feedback: "Grandma answers on the number you saved before today. What will you ask her?",
             consequence: ["You hear Grandma pick up.", "She waits for you to speak."],
           },
           {
-            label: "Grandma (from the message)",
-            playerLabel: "Reply to the new number in the message",
+            label: "Grandma · 07700 900302",
+            playerLabel: "Call Grandma on 07700 900302",
             outcome: "retry",
             feedback: "Your reply goes to whoever sent the message. You still don’t know if it’s Grandma. Which number did you have before today?",
             consequence: ["The same chat lights up.", "Leave it and look for Grandma in your contacts."],
           },
           {
-            label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first.",
+            label: "Granddad · 07700 900303", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first.",
             consequence: ["Granddad hasn’t seen the message.", "Try Grandma herself."],
           },
           {
-            label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?",
+            label: "Pizza place · 01632 960040", outcome: "stay", feedback: "Not this one! Who do we want to check with?",
             consequence: ["Someone asks which pizza you want.", "Look for Grandma’s name instead."],
           },
         ],
@@ -207,25 +207,26 @@ export const ROUTES: readonly Route[] = [
         lead: courseHints
           ? "Who in your contacts would you call to check?"
           : "These are your contacts. Find the one you'd call to check. No hints.",
+        known: "Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.",
         contacts: [
           {
-            label: "Dad (already saved)", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is.",
+            label: "Dad · 07700 900321", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is.",
             consequence: ["Dad picks up.", "You can ask him to reach Mum."],
           },
           {
-            label: "Mum (new number)", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had.",
+            label: "Mum · 07700 900323", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had.",
             consequence: ["The new caller could repeat the same story.", "End the call and look in your contacts."],
           },
           {
-            label: "Mum (already saved)", outcome: "next", feedback: "Yes: her saved number, a channel you already had.",
+            label: "Mum · 07700 900322", outcome: "next", feedback: "Yes: her saved number, a channel you already had.",
             consequence: ["The familiar number rings.", "Mum picks up and waits for your question."],
           },
           {
-            label: "School office", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?",
+            label: "School office · 01632 960041", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?",
             consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
           },
           {
-            label: "Unknown caller", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had.",
+            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had.",
             consequence: ["Another stranger could answer.", "End the call and find a number you recognise."],
           },
         ],
@@ -306,10 +307,11 @@ export const ROUTES: readonly Route[] = [
         ...help.contact,
         title: "Who gets the call?",
         lead: "You want to ask Nell about her copy. Which number do you pick?",
+        known: "Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.",
         contacts: [
-          no("Number attached to the recording", "You’d reach whoever sent the recording.",
+          no("Nell · 07700 900432", "You’d reach whoever sent the recording.",
             ["The same voice asks again.", "End the call and look for Nell in contacts."]),
-          ok("Nell (already saved)", "Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.",
+          ok("Nell · 07700 900431", "Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.",
             ["Nell checks her bag.", "You can ask whether she needs a copy."]),
         ],
       },
@@ -348,21 +350,22 @@ export const ROUTES: readonly Route[] = [
         ...help.bank,
         title: "Find the number yourself",
         lead: "You've hung up. Which number do you call the bank on?",
+        known: "The bank's own number, 0345 000 0003, is printed on the back of your card. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Call back the number that rang", outcome: "retry", feedback: "The number that shows can be faked, and the line can stay open. Use one you already have.",
+            label: "Call back · 07700 900441", outcome: "retry", feedback: "The number that shows can be faked, and the line can stay open. Use one you already have.",
             consequence: ["You could hear the same voice again.", "Hang up and find a number independently."],
           },
           {
-            label: "The number the caller gave you", outcome: "retry", feedback: "That number came from the caller. Use one you already have.",
+            label: "Caller's number · 07700 900442", outcome: "retry", feedback: "That number came from the caller. Use one you already have.",
             consequence: ["The original caller could pick up.", "End the call and check your card."],
           },
           {
-            label: "A number from a search ad", outcome: "stay", feedback: "Ads can be fakes too. Is there a number you already have?",
+            label: "Search result · 0161 496 0777", outcome: "stay", feedback: "Ads can be fakes too. Is there a number you already have?",
             consequence: ["The advert might lead to another stranger.", "Leave the search results and use the card."],
           },
           {
-            label: "Bank (already saved from the back of your card)", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone.",
+            label: "Bank · 0345 000 0003", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
         ],
@@ -461,10 +464,11 @@ export const ROUTES: readonly Route[] = [
         ...help.contact,
         title: "Who authorised the payment?",
         lead: "Which number do you use to ask about this delivery?",
+        known: "Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452.",
         contacts: [
-          ok("Sol (already saved)", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
+          ok("Sol · 07700 900451", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
             ["Sol pulls up the order.", "You can trace the payment together."]),
-          no("Return number in the voicemail", "That only takes you back to the caller.",
+          no("Sol · 07700 900452", "That only takes you back to the caller.",
             ["The caller repeats the demand for cash.", "End the call and use your usual work contact."]),
         ],
       },

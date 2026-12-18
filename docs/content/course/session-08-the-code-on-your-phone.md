@@ -31,6 +31,7 @@ A message says our choir recording is locked. I’ve kept the code private. How 
 
 - Call the studio using our original booking card
 - Call the help number in the message
+- Ask a friend in the choir whether their recording is locked too
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
@@ -39,6 +40,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Continue — “Call the studio using our original booking card” The card came with our booking. We can ask about the recording without giving out the code.
 - A · Try again — “Call the help number in the message” That number came with the request. What did we get when we booked?
+- A · Think again — “Ask a friend in the choir whether their recording is locked too” A friend can tell us what happened to theirs, but not what the studio has for us. What did we get when we booked?
 - B · Adult, ask once. How could the club test a microphone without your sign-in code?
 - C · Adult, ask once. What evidence would you want before handing over the keyboard?
 
@@ -67,8 +69,8 @@ Your grown-up is about to text back. What do you say?
 
 **Which number will you choose?** Where should your grown-up ask about the pottery class?
 
-- Clay Shed desk (already saved)
-- Clay Shed bookings (number on the text)
+- Clay Shed desk
+- Clay Shed bookings
 
 **After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
 
@@ -105,8 +107,8 @@ You’re due to commentate on a school match. A sign-in code arrives while you�
 
 **Who runs the broadcast?** Which number do you use to ask about the test?
 
-- School media club (already saved)
-- Setup number in the message
+- School media club
+- Setup line
 
 **After the check.** The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
 
@@ -151,8 +153,8 @@ You’ve sold a keyboard for £140. A text arrives as you’re packing it, follo
 
 **Has the payment arrived?** Which number do you use to check the order?
 
-- Payout number supplied in the text
-- Marketplace support (already saved)
+- Payout line
+- Marketplace support
 
 **After the check.** Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.
 
@@ -193,8 +195,8 @@ Your grown-up has a finger over the link. What do you say?
 
 **How will you ask about the crown?** Choose who your grown-up rings about the hire fee.
 
-- Hire fees (number in the notice)
-- Wardrobe hire shop (already saved)
+- Hire fees
+- Wardrobe hire shop
 
 **After the check.** The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
 
@@ -214,8 +216,8 @@ You’ve been collecting points in the library reading challenge. You’re one b
 
 **What happens to the points?** Where do you ask about the change of card?
 
-- Card transfer line in the alert
-- Reading challenge desk (already saved)
+- Card transfer line
+- Reading challenge desk
 
 **After the check.** The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
 
@@ -235,8 +237,8 @@ Your first wages from a new café job are due tomorrow. You get a message that k
 
 **What’s happening with payroll?** Which contact do you choose?
 
-- Café payroll office (already saved)
-- New payroll line at the foot of the message
+- Café payroll office
+- New payroll line
 
 **After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.
 

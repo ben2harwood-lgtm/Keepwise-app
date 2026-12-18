@@ -1,0 +1,58 @@
+import type { Route, Step } from "./types";
+
+/**
+ * Two-sitting split for the Together route (ages 8 to 11). Off unless COURSE_TWO_PART=1, so nothing changes by default.
+ * One pause step in the middle, and a one-question recap when the family comes back. The recap reads from the page only:
+ * nothing is stored, not even a note that the first half was done. If the family comes back later the same day or a few
+ * days on, they simply start the second half with the recap.
+ */
+export const PAUSE_TITLE = "Good place to stop for today";
+export const PAUSE_PAPER_TITLE = "Break here";
+export const RECAP_TITLE = "Welcome back";
+
+export const FIRST_ROUTINE = "Pause, and call back on a number you already have.";
+
+export function twoPartEnabled() {
+  return process.env.COURSE_TWO_PART === "1";
+}
+
+function pause(): Step {
+  return {
+    kind: "read",
+    title: PAUSE_TITLE,
+    paperTitle: PAUSE_PAPER_TITLE,
+    body: [
+      "You can stop here and finish later today or another day. Nothing is saved, so there is nothing to lose.",
+      "When you come back, the second half starts with one question about the first half.",
+    ],
+  };
+}
+
+function recap(routine: string): Step {
+  return {
+    kind: "say",
+    title: RECAP_TITLE,
+    prompt: "One question before we carry on. Say out loud the rule from the first half, in your own words. One go is enough.",
+    example: [`Example: “${routine}”`],
+  };
+}
+
+/** Splits the middle of the Together route at a point that never separates a decision from its contact check. */
+function split(steps: Step[]): number {
+  let at = Math.ceil(steps.length / 2);
+  while (at < steps.length - 1 && (steps[at].kind === "contacts" || steps[at].kind === "end")) at++;
+  return Math.min(at, steps.length - 1);
+}
+
+export function twoPartRoutes(routes: readonly Route[], routine: string): readonly Route[] {
+  if (!twoPartEnabled()) return routes;
+  return routes.map((route) => {
+    if (route.id !== "together") return route;
+    const at = split(route.steps);
+    return {
+      ...route,
+      how: "Adult reads aloud · two sittings of about 8 minutes",
+      steps: [...route.steps.slice(0, at), pause(), recap(routine), ...route.steps.slice(at)],
+    };
+  });
+}

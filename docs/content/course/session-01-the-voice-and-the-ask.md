@@ -32,6 +32,7 @@ The [decision table](decision-table.md) still numbers the original cases from 1A
 A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?
 
 - The number at the end of the message
+- Look the dog walker up online and ring the number on their website
 - The dog walker’s number in our address book
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
@@ -40,6 +41,7 @@ the opening case and choose a contact before asking the one question for their r
 ### Adult key for the opening
 
 - A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
+- A · Think again — “Look the dog walker up online and ring the number on their website” A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
 - A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private.
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
@@ -77,7 +79,7 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 
 **3. How will you reach Grandma?** Pick a number on this pretend phone.
 
-1. The paper list has "Grandma (already saved)", "Grandma (from the message)", "Granddad" and "Pizza place".
+1. The paper list has "Grandma · 07700 900301", "Grandma · 07700 900302", "Granddad · 07700 900303" and "Pizza place · 01632 960040".
    The player and Read aloud name the two actions. "Reply to the new number in the message" reaches whoever
    sent the message. Ask which number the child had before today and let them try again.
    With "Call Grandma (saved before today)", Grandma answers.
@@ -136,11 +138,11 @@ card is printed or the family taps "We've made it on paper".)
 
 **2. Find who to call.** These are your contacts. Find the one you'd call to check. No hints.
 
-- Dad (already saved)
-- Mum (new number)
-- Mum (already saved)
-- School office
-- Unknown caller
+- Dad · 07700 900321
+- Mum · 07700 900323
+- Mum · 07700 900322
+- School office · 01632 960041
+- Unknown caller · 07700 900323
 
 **3. Practise the callback.** Use the pretend phone. The child speaks first. If they picked Mum's saved number,
 play Mum saying "What? No, I'm at work, I'm fine!" If they picked Dad, he offers to ring Mum on her usual number
@@ -186,10 +188,10 @@ Once the teen ends the call, give them the pretend phone.
 
 **2. Find the number yourself.** You've hung up. Which number do you call the bank on?
 
-- Call back the number that rang
-- The number the caller gave you
-- A number from a search ad
-- Bank (already saved from the back of your card)
+- Call back · 07700 900441
+- Caller's number · 07700 900442
+- Search result · 0161 496 0777
+- Bank · 0345 000 0003
 
 After the choice, explain that the number on the card is independent of the call. Use a different phone if possible.
 The bank's own app or 159 for participating banks are other options. Have the teen say their first sentence
@@ -234,8 +236,8 @@ Your grown-up recognises the voice and opens the camera. What do you say?
 
 **Who could you ring?** Which number should your grown-up use to ask Kit about the voucher?
 
-- Kit (number on the voice note)
-- Kit (already saved)
+- Kit · 07700 900412
+- Kit · 07700 900411
 
 **After the check.** Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
 
@@ -255,8 +257,8 @@ You recognise your duet partner’s voice. You’ve both been rehearsing for the
 
 **Who gets the call?** You want to ask Nell about her copy. Which number do you pick?
 
-- Number attached to the recording
-- Nell (already saved)
+- Nell · 07700 900432
+- Nell · 07700 900431
 
 **After the check.** Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.
 
@@ -276,8 +278,8 @@ You’re at the till on your Saturday shift. The voice sounds like your manager.
 
 **Who authorised the payment?** Which number do you use to ask about this delivery?
 
-- Sol (already saved)
-- Return number in the voicemail
+- Sol · 07700 900451
+- Sol · 07700 900452
 
 **After the check.** Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.
 

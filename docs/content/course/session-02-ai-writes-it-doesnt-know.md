@@ -31,6 +31,7 @@ The chatbot also names the puppet maker. I’ve left a gap on the poster. Where 
 
 - Look at the maker’s name on the puppet’s tag
 - Ask the same chatbot to repeat the name
+- Search for the maker’s name online and use the first match
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
 the opening case and choose a contact before asking the one question for their route.
@@ -39,6 +40,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Continue — “Look at the maker’s name on the puppet’s tag” The tag names the maker. We can use that name and say where we found it.
 - A · Try again — “Ask the same chatbot to repeat the name” It might repeat the same guess. What came with the puppet itself?
+- A · Think again — “Search for the maker’s name online and use the first match” A search can help, but the first match might be about another maker. What came with the puppet itself?
 - B · Adult, ask once. Which record could settle the score after the match?
 - C · Adult, ask once. What would you need in writing before relying on that price?
 
@@ -67,8 +69,8 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 
 **Who has the logbook?** Your grown-up wants to hear what page 8 says. Who should they ring?
 
-- Reed Yard archive (already saved)
-- Quiz help (number suggested by the chatbot)
+- Reed Yard archive
+- Quiz help
 
 **After the check.** The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.
 
@@ -122,7 +124,7 @@ You’re writing a caption for the school sports page. What goes under your phot
 
 **Where’s the match record?** Who can read you the result from the night?
 
-- Brindle club secretary (already saved)
+- Brindle club secretary
 - Stadium facts line suggested by the tool
 
 **After the check.** The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.
@@ -181,7 +183,7 @@ You’ve taken your first paid order for gig posters. You need to quote a price 
 **What’s included?** Who can give you the wording of the current price list?
 
 - Discounts desk listed in the AI reply
-- Ink Orchard orders (already saved)
+- Ink Orchard orders
 
 **After the check.** The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.
 
@@ -227,8 +229,8 @@ You’re helping make a radio show. Your grown-up is about to read this out. Wha
 
 **Who can read you the guide?** Choose a call for your grown-up to make.
 
-- Guide orders (number suggested by the AI)
-- Moss Hall desk (already saved)
+- Guide orders
+- Moss Hall desk
 
 **After the check.** The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.
 
@@ -249,7 +251,7 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 **Who has the leaflet?** Which contact do you choose for the summer timetable?
 
 - Day trips line in the AI answer
-- Ripple Mill desk (already saved)
+- Ripple Mill desk
 
 **After the check.** The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.
 
@@ -269,7 +271,7 @@ You’ve been offered a weekend shift across town. This answer would make the jo
 
 **Which fare applies?** Who can check your pass against the current guide?
 
-- Copper Loop pass office (already saved)
+- Copper Loop pass office
 - Fares helpline supplied by the chatbot
 
 **After the check.** The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.
