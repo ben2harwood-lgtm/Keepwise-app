@@ -1,14 +1,15 @@
 import { help } from "../hints";
+import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 3: A source can exist and still not back the claim. Script: docs/content/course/session-03-a-source-can-exist.md */
 const SRC_A = { from: "Source A (made-up study summary)", text: "The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more." };
 const SRC_B = { from: "Source B (made-up article)", text: "The article discusses screens and sleep but does not report on grades." };
-const REF_1 = { from: "[1] Study summary", text: "Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured." };
-const REF_2 = { from: "[2] Survey page", text: "Of 1,200 parents asked, 732 said they preferred their child's school to have a uniform." };
+const REF_1 = { from: "[1] Study summary (made up)", text: "Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured." };
+const REF_2 = { from: "[2] Survey page (made up)", text: "A made-up school asked 40 of its parents. 28 said they preferred a uniform. The page gives no year." };
 const REF_3 = {
-  from: "[3] News article",
-  text: "An article about a school's Ofsted report. It mentions the school's uniform and, separately, its anti-bullying work, without linking them.",
+  from: "[3] News article (made up)",
+  text: "An article about a school's Standards Board report. The Standards Board is a made-up regulator. The article mentions the school's uniform and, separately, its anti-bullying work, without linking them.",
 };
 
 const OPENING: Step[] = [
@@ -36,6 +37,8 @@ const OPENING: Step[] = [
     contacts: [
       hmm("The person who posted in the chat", "They’ve told you what they think it means. Who wrote the list?",
         ["The same words come back in the chat.", "Try the person running the table."]),
+      hmm("A parent who went last year", "Asking is never wrong, and they may remember. This year's list may differ. Who wrote it?",
+        ["They remember a different list.", "Try the person running the table."]),
       ok("Swap organiser", "The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.",
         ["The organiser unfolds the list.", "You can hear which toys are on it."]),
     ],
@@ -69,6 +72,8 @@ const WEEK_LATER: Step[] = [
         ["The gardener opens the notebook.", "You can check which pot they watched."]),
       hmm("Replies under the garden post", "More people repeating a headline won’t tell you what the notebook says.",
         ["People talk about different pots.", "Find the person who kept the notes."]),
+      hmm("Another club member", "A club member may have seen the garden, but not the notebook entry. Who wrote it?",
+        ["They remember a few full pots.", "Find the person who kept the notes."]),
     ],
   },
 ];
@@ -76,8 +81,14 @@ const WEEK_LATER: Step[] = [
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Sit side by side. The adult reads aloud. About 18 minutes, or two sittings.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it out loud. The grown-up listens.",
+        example: ["Example: \"We found it before we used it. We looked for the book.\"", "Grown-up: if they can't remember, say \"Here's a clue: we didn't use it until we'd found it.\""],
+      },
       ...OPENING,
       {
         kind: "read",
@@ -129,12 +140,18 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       ...WEEK_LATER,
+      teachBack("Teach it back", "Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. No peeking.", [
+        "Example: \"We open the link and find the part that says it. The snail page said months, not years.\"",
+        "Grown-up, ask one question: \"What did the page really say?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If a post says 'a study shows' and has a link, then I ...\"",
+        "Example: \"If a post has a link, then I open it and find the sentence that says it before I share.\""),
       {
         kind: "end",
         title: "Check the source says what the answer says",
         body: [
           "When something has a link, I open it and find the part that says it.",
-          "Tonight, off-screen: open one link someone shared with you this week and find the sentence that backs it, or doesn't.",
+          "Mission this week: say the name of one person you will do this with, and the day. Open one link that person shared with you and find the sentence that backs it, or doesn't.",
         ],
       },
     ],
@@ -144,13 +161,19 @@ export const ROUTES: readonly Route[] = [
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
       {
+        kind: "say",
+        title: "Before we start",
+        prompt: "From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.",
+        example: ["Example: \"Backed by the source, contradicted by the source, or not checked yet.\""],
+      },
+      {
         kind: "choice",
         ...help.source,
         title: "The band list",
         lead: "You’re organising a band for the school showcase. A friend sends this. What do you tell the others?",
         message: { from: "Band chat", text: "We can all bring an extra guest. It says “guest places” on the performers’ sheet." },
         options: [
-          ok("Wait before promising anyone a seat", "You need to know how many places the sheet allows.",
+          ok("Wait before I promise seats", "You need to know how many places the sheet allows.",
             ["The band waits before inviting anyone.", "There’s time to count the places together."]),
           hmm("Invite one guest each", "“Guest places” doesn’t say how the seats are shared out.",
             ["Extra guests could arrive without seats.", "Pause the invitations and check the limit."]),
@@ -167,6 +190,8 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Friend who quoted the two words", "They’ve only passed on part of the line. Who issued it?",
             ["You hear the same two words again.", "Ask whoever arranged the seats."]),
+          hmm("Another band", "Another band may have had a different rule. Who issued your sheet?",
+            ["They were given three places.", "Ask whoever arranged the seats."]),
           ok("Showcase organiser", "The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.",
             ["The organiser finds the guest list.", "You can check how the places are shared."]),
         ],
@@ -185,11 +210,11 @@ export const ROUTES: readonly Route[] = [
         title: "Source A and \"a whole grade\"",
         cards: [SRC_A],
         options: [
-          hmm("Use it as written", "Find the words about exam results in Source A.",
+          hmm("Use it as written, since it's a real study", "Find the words about exam results in Source A.",
             ["Your homework could report grades nobody measured.", "Go back to what pupils said."]),
-          ok("Narrow it: the trial found pupils enjoyed reading more", "Yes. Source A backs an eight-week trial with 120 pupils who enjoyed reading more. Not \"a whole grade\".",
+          ok("Narrow it to pupils enjoying reading more", "Yes. Source A backs an eight-week trial with 120 pupils who enjoyed reading more. Not \"a whole grade\".",
             ["The sentence now matches the question pupils answered.", "A reader can trace it to the trial."]),
-          hmm("Drop it completely", "Source A does back part of it. Keep what it carries.",
+          hmm("Drop it completely, because the grade claim is wrong", "Source A does back part of it. Keep what it carries.",
             ["A useful finding might disappear.", "Keep the part about enjoying reading."]),
         ],
       },
@@ -220,11 +245,11 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Video caption", text: "Study proves dogs understand 1,000 words (link)" },
         cards: [{ from: "Linked summary", text: "One trained dog learned the names of over 1,000 toys." }],
         options: [
-          no("Share it as it is", "Read the summary: who, and what kind of words?",
+          no("Share it as it is, because it has a link", "Read the summary: who, and what kind of words?",
             ["Readers might expect every dog to do it.", "Check which dog and which words."]),
-          ok("Narrow it: one trained dog learned over 1,000 toy names", "Yes. One dog, toy names. Not dogs in general.",
+          ok("Narrow it: one trained dog, over 1,000 toy names", "Yes. One dog, toy names. Not dogs in general.",
             ["The caption follows one dog’s training.", "Readers know what the names were for."]),
-          hmm("It's fake", "The study is real. The caption just says more than it does.",
+          hmm("It's fake, so I'll tell my friends not to share it", "The study is real. The caption just says more than it does.",
             ["A real finding might be lost.", "Restore the details about the trained dog."]),
         ],
       },
@@ -235,7 +260,7 @@ export const ROUTES: readonly Route[] = [
         lead: "You want to enter your comic in a local exhibition. What do you do with this advice?",
         message: { from: "Drawing club post", text: "They take black and white comics too. Look at the entry form under “Colour”." },
         options: [
-          hmm("Start colouring it in just in case", "That could take hours. Does the form require colour?",
+          hmm("Start colouring all the pages in, just in case they need it", "That could take hours. Does the form require colour?",
             ["Hours of drawing might need doing twice.", "Keep your pages and check the full rule."]),
           ok("Hold off changing the pages until I know the rule", "The heading tells you where to look. You still need the line beneath it.",
             ["Your pages stay as you drew them.", "You can read the entry rules first."]),
@@ -254,14 +279,22 @@ export const ROUTES: readonly Route[] = [
             ["The team finds the entry form.", "You can ask about black and white pages."]),
           hmm("Another account sharing the drawing club post", "A second share gives you the same claim again.",
             ["Another copy shows just the heading.", "Go back to the exhibition team."]),
+          hmm("A friend who entered last year", "A friend can say what happened last year. Rules can change. Who has this year's form?",
+            ["Your friend remembers a colour rule.", "Go back to the exhibition team."]),
         ],
       },
+      teachBack("Teach it back", "Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B. No notes.", [
+        "Example: \"Source A backs part of it, so I narrow the claim. Source B is about something else, so I drop it.\"",
+        "Adult, ask one question: \"How do you know when nothing is left?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If a source is on the same topic but doesn't say what the claim says, then I ...\"",
+        "Example: \"If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it.\""),
       {
         kind: "end",
         title: "A source can exist and still not back the claim",
         body: [
           "Narrow the claim to what the source says. If nothing's left, drop it.",
-          "Tonight, off-screen: open one link someone shared with you this week and find the sentence that backs it, or doesn't.",
+          "Mission this week: choose one friend or family member and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.",
         ],
       },
     ],
@@ -270,6 +303,12 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then explains it to the adult. About 20 to 25 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it out loud. The adult listens.",
+        example: ["Example: \"I find it and read it. If I can't find it, I leave it out.\""],
+      },
       {
         kind: "choice",
         ...help.source,
@@ -296,14 +335,16 @@ export const ROUTES: readonly Route[] = [
             ["The office finds the approved list.", "You can ask who places the order."]),
           hmm("Kit shop recommended in the thread", "The seller can price the tools. Your training provider sets the terms.",
             ["The shop can sell you a kit but can’t confirm your allowance.", "Check with the scheme instead."]),
+          hmm("Another apprentice", "Another apprentice can tell you what happened to them. Intakes can differ. Who sets the rule for yours?",
+            ["They paid for their own kit in a different year.", "Check with the scheme instead."]),
         ],
       },
       {
         kind: "read",
         title: "A coursework paragraph with three references",
         body: [
-          "\"School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to Ofsted [3].\"",
-          "All three references are made up for practice. Rule on each before any hint.",
+          "\"School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to the Standards Board [3].\"",
+          "All three references are made up for practice, and so is the Standards Board. Rule on each before any hint.",
         ],
         cards: [REF_1, REF_2, REF_3],
       },
@@ -327,18 +368,18 @@ export const ROUTES: readonly Route[] = [
         title: "\"A 2019 survey found most parents support uniform\" [2]",
         cards: [REF_2],
         options: [
-          hmm("Backs it", "Look for the year.",
+          hmm("Backs it", "Look for the year, and for how many parents were asked. What does [2] give?",
             ["The survey might appear to speak for every parent.", "Limit the sentence to those who replied."]),
-          ok("Backs a narrower claim", "Yes: \"In one survey, 732 of 1,200 parents preferred uniform.\" The year isn't given, so drop \"2019\".",
+          hmm("Doesn't back it at all", "It backs part of it: 28 of the 40 parents asked preferred uniform. Keep what the page says.",
+            ["A genuine finding might disappear from the essay.", "Keep what the respondents said."]),
+          ok("Backs a narrower claim", "Yes: \"In one survey of 40 parents at one school, 28 preferred uniform.\" The page gives no year, so drop \"2019\", and it doesn't speak for \"most parents\" everywhere.",
             ["Your sentence sticks to the respondents.", "The missing year stays out."]),
-          hmm("Doesn't back it", "732 of 1,200 is most. It backs the claim without the year.",
-            ["A genuine preference might disappear from the essay.", "Keep what the respondents said."]),
         ],
       },
       {
         kind: "choice",
         ...help.evidence,
-        title: "\"Uniform reduces bullying, according to Ofsted\" [3]",
+        title: "\"Uniform reduces bullying, according to the Standards Board\" [3]",
         cards: [REF_3],
         options: [
           hmm("Backs part of it, so keep the sentence", "Both topics are in the article, but nothing joins them. Each part needs its own sentence.",
@@ -379,16 +420,24 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Seller who went to last year’s event", "Their booking may have had different terms.",
             ["Last year’s deal might have changed.", "Check this year’s confirmation with the organiser."]),
+          hmm("Stall next door", "Asking is never wrong. A neighbour has their own pitch terms. Who holds yours?",
+            ["The neighbour has a different pitch.", "Check this year’s confirmation with the organiser."]),
           ok("Night market bookings", "They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.",
             ["The team finds your pitch details.", "You can ask which terms apply indoors."]),
         ],
       },
+      teachBack("Teach it back", "Explain to the adult why [3] doesn't count even though both topics are in the article. No notes.", [
+        "Example: \"Being in the same article isn't the same as one thing causing the other. The article never links them.\"",
+        "Adult, ask one question: \"What would the article need to say?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If a reference mentions two things but never links them, then I ...\"",
+        "Example: \"If a reference mentions two things but never links them, then I write each on its own, and I don't join them.\""),
       {
         kind: "end",
         title: "Your check before a reference goes in",
         body: [
           "I read the part of the source that matters, and write only what it carries.",
-          "Tonight, off-screen: open one link someone shared with you this week and find the sentence that backs it, or doesn't.",
+          "Mission this week: choose one person you work or study with, and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.",
         ],
       },
     ],

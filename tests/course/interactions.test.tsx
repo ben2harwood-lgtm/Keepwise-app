@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { middleware } from "../../middleware";
 import { PRACTICE } from "../../components/course/sample";
 import { ArrangeStep } from "../../components/course/ArrangeStep";
-import type { Option } from "../../components/course/types";
+import type { Option, Step } from "../../components/course/types";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { SESSION_ROUTES } from "../../components/course/sessions";
@@ -15,6 +15,11 @@ import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { isLaunchPath } from "../../lib/launch";
 
+// The three practice steps sit just before "A week later", whatever follows it (contacts, teach-back, if-then plan, ending).
+const extras = (steps: readonly Step[]) => {
+  const at = steps.findIndex(step => step.title === "A week later");
+  return steps.slice(at - 3, at);
+};
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'").replace(/\s+/g, " ");
 
 for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includes(s.number))) {
@@ -34,7 +39,7 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includ
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
       expect(checkRenderedClaims(path, text(draft), claims)).toEqual(checkRenderedClaims(path, PRACTICE, claims));
-      for (const step of withInteractions(number, routes, true)[0].steps.slice(-6, -3)) {
+      for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);
         expect(draft).not.toContain(step.title);
         expect(html).not.toContain(step.title);
@@ -45,16 +50,16 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includ
     it("keeps each route's ending, offers a real reply and hides the key from the learner and voice", () => {
       const html = paper(true);
       const problems = checkRenderedClaims(`/course/${id}/paper`, text(html), claims);
-      for (const step of withInteractions(number, routes, true)[0].steps.slice(-6, -3)) {
+      for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         if (!("lead" in step)) throw Error("Missing exercise prompt");
         const entry = claims.find(c => c.wording === step.lead);
         expect(entry?.status).toBe("pending-ben");
         expect(problems.join()).toContain(entry!.id);
       }
       withInteractions(number, routes, true).forEach(({ steps, name, id }, index) => {
-        expect(steps.slice(-3)).toEqual(routes[index].steps.slice(-3));
-        expect(steps.at(-3)?.title).toBe("A week later");
-        const [phrase, order, sort] = steps.slice(-6, -3);
+        const later = steps.findIndex(step => step.title === "A week later");
+        expect(steps.slice(later)).toEqual(routes[index].steps.slice(later - 3));
+        const [phrase, order, sort] = extras(steps);
         if (phrase.kind !== "phrase" || order.kind !== "order" || sort.kind !== "sort") throw Error("Missing practice");
         const section = html.split(`id="route-${id}"`)[1].split("</details>")[0];
         const [questions, key] = text(section).split(`Answers for the adult: ${name}`);
@@ -94,7 +99,7 @@ function buttons(node: ReactNode): ReactElement[] {
 
 it("checks only complete attempts, reads changes in order and allows repairs without advancing", () => {
   const routes = SESSION_ROUTES["a-source-can-exist"].routes;
-  const [, order, sort] = withInteractions(3, routes, true)[0].steps.slice(-6, -3);
+  const [, order, sort] = extras(withInteractions(3, routes, true)[0].steps);
   if (order.kind !== "order" || sort.kind !== "sort") throw Error("Missing steps");
   let draft: string[] = [];
   let feedback: Option | undefined;
