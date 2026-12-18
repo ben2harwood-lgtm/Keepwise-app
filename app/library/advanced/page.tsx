@@ -3,7 +3,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../lib/guard";
 import { MemberFrame } from "../../../lib/member/ui";
-import { advancedCopy, advancedLibraryEnabled, advancedTracks } from "../../../lib/academy/advanced";
+import { advancedCopy, tapTarget, advancedLibraryEnabled, advancedTracks } from "../../../lib/academy/advanced";
 import styles from "../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export default async function AdvancedLibraryPage() {
       <p className={styles.lede}>{advancedCopy.intro}</p>
       <ul className={styles.grid}>{advancedTracks().map((track) => <li key={track.id}>
         <article className={`${styles.glass} ${styles.card}`}>
-          <h2 className={styles.h3}><Link className={styles.cardLink} href={`/library/advanced/${track.id}`}>{track.name}</Link></h2>
+          <h2 className={styles.h3}><Link className={styles.cardLink} style={tapTarget} href={`/library/advanced/${track.id}`}>{track.name}</Link></h2>
           <p className={styles.small} style={{ margin: 0 }}>{track.who}</p>
           <p style={{ margin: 0 }}>{track.how}</p>
         </article>

@@ -3,7 +3,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
-import { advancedCopy, advancedLibraryEnabled, findAdvancedTrack } from "../../../../lib/academy/advanced";
+import { advancedCopy, tapTarget, advancedLibraryEnabled, findAdvancedTrack } from "../../../../lib/academy/advanced";
 import styles from "../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -22,11 +22,11 @@ export default async function AdvancedTrackPage({ params }: { params: Promise<{ 
       <ol className={styles.list}>{track.sessions.map((s) => <li key={s.id}>
         <article className={`${styles.glass} ${styles.card}`}>
           <span className={styles.tag}>About {s.minutes} minutes</span>
-          <h2 className={styles.h3}><Link className={styles.cardLink} href={`/library/advanced/${track.id}/${s.id}`}>{s.title}</Link></h2>
+          <h2 className={styles.h3}><Link className={styles.cardLink} style={tapTarget} href={`/library/advanced/${track.id}/${s.id}`}>{s.title}</Link></h2>
           <p className={styles.muted} style={{ margin: 0 }}>{s.summary}</p>
         </article>
       </li>)}</ol>
-      <p className={styles.small}><Link href="/library/advanced">Choose another track</Link></p>
+      <p className={styles.small}><Link style={tapTarget} href="/library/advanced">Choose another track</Link></p>
     </div>
   </MemberFrame>;
 }

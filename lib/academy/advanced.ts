@@ -68,6 +68,9 @@ export function findAdvancedSession(track: string, session: string, env: Env = p
   return t && s ? { track: t, session: s } : null;
 }
 
+/** Links on the dark pages stand alone (not inside a sentence), so each gets a 44px tap target (browser walk, 18 Dec). */
+export const tapTarget = { display: "inline-flex", alignItems: "center", minHeight: 44 } as const;
+
 export const advancedCopy = {
   intro: "Three longer tracks for after the basics: a parent and a teenager together, grown-ups using AI at work, and grandparents helping with a first phone.",
   draft: "Draft for testing. The wording here may change.",

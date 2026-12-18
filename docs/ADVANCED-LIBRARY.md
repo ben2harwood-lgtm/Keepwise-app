@@ -32,6 +32,8 @@ Paste this row into `docs/launch/FLAG-REGISTRY.md` once PR 248 (flag registry) m
 
 - With the flag off every page calls `notFound()` before anything else. In production the route is also absent from
   the launch list (`lib/launch.ts`), so middleware returns 404 even before the page runs.
+- To see the pages on a development server, also set `LAUNCH_ALL=1` (as `docs/launch/LOCAL_RUN.md` does for
+  unlaunched pages): middleware applies the launch list in development too, so the flag alone still gives 404.
 - With the flag on, the existing `requireLibraryAccess()` guard (`lib/guard.ts`) applies. There is no Family Plus
   entitlement helper in the code yet and nothing sells Plus, so the pages use the existing library guard. When a
   Plus helper exists, swap it in on the three pages.
