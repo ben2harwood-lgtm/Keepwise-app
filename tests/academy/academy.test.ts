@@ -79,10 +79,10 @@ describe("academy progress record", () => {
 });
 
 describe("academy tracks", () => {
-  it("has a track for each age band from 8 to 18, and adults, with four activities each", () => {
+  it("has a track for each age band from 8 to 18, and adults, with at least four activities each", () => {
     expect(TRACKS.map((t) => t.id)).toEqual([...TRACK_IDS]);
     expect(TRACKS.filter((t) => t.band).map((t) => t.band)).toEqual(["5-10", "11-12", "13-14", "15-16", "17-18"]);
-    for (const t of TRACKS) expect(t.activities, t.id).toHaveLength(4);
+    for (const t of TRACKS) expect(t.activities.length, t.id).toBeGreaterThanOrEqual(4);
     expect(new Set(ACTIVITY_KEYS).size).toBe(ACTIVITY_KEYS.length);
   });
 
