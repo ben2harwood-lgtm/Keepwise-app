@@ -50,8 +50,7 @@ test("release instructions distinguish environment secrets from the approved rep
 });
 
 // Only invoke a fixture gh. No real credentials, keys, API calls or repository writes.
-function setup(t) {
-  const dir = mkdtempSync(join(tmpdir(), "kw-release-"));
+function setup(t, dir = mkdtempSync(join(tmpdir(), "kw-release-"))) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, "key.json"), '{"private_key":"fixture"}');
   writeFileSync(join(dir, "gh"), `#!/bin/bash
@@ -59,11 +58,14 @@ echo "$*" >&2
 case "$*" in
   "api user --jq .id") echo "\${ACTOR:-42}" ;;
   *" -X PUT "*) exit 0 ;;
+  *" -X DELETE "*) [[ "$FAIL" != delete ]] || { echo "delete failed" >&2; exit 1; } ;;
   *" -X POST "*) exit "\${CREATE_STATUS:-0}" ;;
   *deployment-branch-policies*)
-    if [[ "$CREATE" && ! -f "$HOME/queried" ]]; then
+    if [[ "$INITIAL" && ! -f "$HOME/queried" ]]; then
       touch "$HOME/queried"
-      echo '{"total_count":0,"branch_policies":[]}'
+      echo "$INITIAL"
+      if [[ "$FAIL" == list ]]; then echo "list failed" >&2; exit 1; fi
+    elif [[ "$FAIL" == readback ]]; then echo "readback failed" >&2; exit 1
     else echo "$POLICIES"; fi ;;
   *environments/store-release*) echo "$ENVIRONMENT_JSON" ;;
   *actions/workflows/mobile.yml/runs*) echo "$RUNS" ;;
@@ -96,16 +98,21 @@ test("native CI needs both green jobs on this ultimate revision from the same re
   assert.notEqual(check({}, [jobs[0], { ...jobs[1], conclusion: "skipped" }]).status, 0);
 });
 
-test("setup checks Ben and the complete ultimate-only branch policy before writing any secrets", t => {
+const reviewer = { type: "User", reviewer: { id: 42 } };
+const policy = { type: "branch", name: "ultimate" };
+function checkSetup(t, { reviewers = [reviewer], policies = [policy], total_count = policies.length,
+  custom = true, CREATE, ...env } = {}) {
   const run = setup(t);
-  const reviewer = { type: "User", reviewer: { id: 42 } };
-  const policy = { type: "branch", name: "ultimate" };
-  const check = ({ reviewers = [reviewer], policies = [policy], total_count = policies.length, custom = true, ...env } = {}) =>
-    run(["-c", 'bash scripts/setup-store-release.sh play --json-file "$KEY_FILE"'], {
-      ENVIRONMENT_JSON: JSON.stringify({ protection_rules: [{ type: "required_reviewers", reviewers }],
-        deployment_branch_policy: { protected_branches: false, custom_branch_policies: custom } }),
-      POLICIES: JSON.stringify({ total_count, branch_policies: policies }), ...env,
-    });
+  return run(["-c", 'bash scripts/setup-store-release.sh play --json-file "$KEY_FILE"'], {
+    ENVIRONMENT_JSON: JSON.stringify({ protection_rules: [{ type: "required_reviewers", reviewers }],
+      deployment_branch_policy: { protected_branches: false, custom_branch_policies: custom } }),
+    INITIAL: CREATE ? '{"total_count":0,"branch_policies":[]}' : "",
+    POLICIES: JSON.stringify({ total_count, branch_policies: policies }), ...env,
+  });
+}
+
+test("setup checks Ben and the complete ultimate-only branch policy before writing any secrets", t => {
+  const check = options => checkSetup(t, options);
   const good = check();
   assert.equal(good.status, 0, good.stderr);
   assert.match(good.stderr, /api .*deployment-branch-policies[\s\S]*secret set PLAY_SERVICE_ACCOUNT_JSON --env store-release/);
@@ -121,4 +128,77 @@ test("setup checks Ben and the complete ultimate-only branch policy before writi
     assert.notEqual(bad.status, 0, JSON.stringify(invalid));
     assert.doesNotMatch(bad.stderr, /secret set/);
   }
+});
+
+const stale = [
+  { id: 11, type: "branch", name: "*" },
+  { id: 12, type: "tag", name: "ultimate" },
+];
+const pages = stale.map(rule => JSON.stringify({ total_count: 2, branch_policies: [rule] })).join("\n");
+
+test("setup clears all pages of stale branches and tags, then verifies both restrictions", t => {
+  const result = checkSetup(t, { INITIAL: pages });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /api .*--paginate.*deployment-branch-policies/);
+  assert.match(result.stderr, /-X DELETE .*deployment-branch-policies\/11\n.*-X DELETE .*deployment-branch-policies\/12\n.*-X POST .*name=ultimate .*type=branch/);
+  assert.match(result.stderr, /-X POST .*\napi .*deployment-branch-policies\napi .*environments\/store-release\nsecret set/);
+});
+
+test("policy errors and mismatched read-backs block secret writes", t => {
+  for (const FAIL of ["list", "delete", "readback"]) {
+    const result = checkSetup(t, { INITIAL: pages, FAIL });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(FAIL + " failed"));
+    assert.doesNotMatch(result.stderr, /secret set/);
+    if (FAIL === "list") assert.doesNotMatch(result.stderr, /-X DELETE/);
+    if (FAIL !== "readback") assert.doesNotMatch(result.stderr, /-X POST/);
+  }
+  for (const mismatch of [{ reviewers: [] }, { policies: [policy, stale[1]] }, { policies: [] }]) {
+    const result = checkSetup(t, { INITIAL: pages, ...mismatch });
+    assert.match(result.stderr, /-X POST/);
+    assert.notEqual(result.status, 0);
+    assert.doesNotMatch(result.stderr, /secret set/);
+  }
+});
+
+test("setup rejects incomplete lists and invalid policy IDs before any deletion", t => {
+  for (const branch_policies of [[stale[0]], [stale[0], { ...stale[1], id: "../other" }]]) {
+    const result = checkSetup(t, { INITIAL: JSON.stringify({ total_count: 2, branch_policies }) });
+    assert.notEqual(result.status, 0);
+    assert.doesNotMatch(result.stderr, /-X DELETE|-X POST|secret set/);
+  }
+});
+
+test("Android passes the generated password only through the keytool environment", t => {
+  const dir = mkdtempSync(join(tmpdir(), "kw-keytool-"));
+  const run = setup(t, dir);
+  const password = "fixture".repeat(4) + "1234";
+  writeFileSync(join(dir, "openssl"), `#!/bin/bash
+echo ${password}
+`, { mode: 0o700 });
+  writeFileSync(join(dir, "keytool"), `#!/bin/bash
+set -eu
+[[ "$*" != *"${password}"* ]]
+while (( $# )); do
+  case "$1" in
+    -keystore) file=$2 ;;
+    -storepass:env) store=$2 ;;
+    -keypass:env) key=$2 ;;
+  esac
+  shift
+done
+[[ "\${!store}" == "${password}" && "\${!key}" == "${password}" ]]
+if [[ "$FAIL" == keytool ]]; then exit 23; fi
+echo fixture > "$file"
+`, { mode: 0o700 });
+  const android = FAIL => run(["scripts/setup-store-release.sh", "android"], {
+    KEYS_DIR: dir, DRY_RUN: "1", FAIL,
+  });
+  const failed = android("keytool");
+  assert.equal(failed.status, 23);
+  assert.doesNotMatch(failed.stderr, /secret set/);
+  const result = android("");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readFileSync(join(dir, "keepwise-upload.password"), "utf8"), password);
+  assert.ok(!(result.stderr + result.stdout).includes(password));
 });

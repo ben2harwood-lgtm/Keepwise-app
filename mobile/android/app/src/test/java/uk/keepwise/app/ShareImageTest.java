@@ -70,6 +70,10 @@ public class ShareImageTest {
         assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.example", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "10@media", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "media;uk.keepwise.app.example", "uk.keepwise.app"));
+        // Older installations used this authority. It must still be rejected.
+        assertFalse(ShareImage.isReadableUri("content", "uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "media;uk.keepwise.app.fileprovider", "uk.keepwise.app"));
     }
 
     @Test

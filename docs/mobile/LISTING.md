@@ -65,8 +65,8 @@ on the release site before submission.
 
 ## Screenshots
 
-Made by `mobile/store/shots.cjs` from the app's own screens and saved in `mobile/store/screenshots/` (copies are in
-the project files under `store-apps/screenshots/`).
+Hold the old screenshots and project copies. Follow the [signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots)
+before using `mobile/store/shots.cjs` to frame the new captures.
 
 | File | Store | Size |
 | --- | --- | --- |

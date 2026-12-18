@@ -99,6 +99,24 @@ it("does not describe a live self-service refund window or access period on a re
   expect(await account()).toContain("self-service refund window has ended");
 });
 
+it("hides the unconfirmed amount but keeps the payment status available", async () => {
+  vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: null }]);
+  const html = await account();
+  expect(html).toContain('<p data-kw-buy="true">£99 GBP</p>');
+  expect(html).toContain("Payment has not been confirmed.");
+});
+
+it("keeps paid gift receipts outside store buy markers and unpaid amounts inside them", async () => {
+  vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" },
+    { ...purchase, id: "pending", tier: "gift", paid_at: null }]);
+  const gifts = (await account()).match(/<article[^>]*><h2>Gift membership<\/h2>.*?<\/article>/g)!;
+  expect(gifts).toHaveLength(2);
+  expect(gifts[0].split("View and print receipt")[0]).not.toContain("data-kw-buy");
+  expect(gifts[0]).toContain('href="/account/receipt?purchase=intent"');
+  expect(gifts[1]).toMatch(/^<article[^>]*data-kw-buy/);
+  expect(gifts[1]).not.toContain("View and print receipt");
+});
+
 it("keeps a prepaid gift separate from the buyer’s membership and renewal dates", async () => {
   vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" }]);
   const html = await account();
@@ -142,6 +160,14 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     accessStarts: "2027-01-18T00:00:00Z", currentPeriodEnd: "2028-01-18T00:00:00Z", endedAt: null,
     payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 9900, renewal: false, paidAt: "2027-05-25T12:00:00Z",
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
+  it("marks only the existing renewal sentence as a commitment", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    const html = await account();
+    expect(html).toMatch(/<p data-kw-commitment="true">It renews on 18 January 2028 at £99 a year unless you cancel\./);
+    expect(html.match(/data-kw-commitment/g)).toHaveLength(1);
+    expect(await receiptForPurchase()).toContain('<p data-kw-commitment="true">Your next payment is £99.');
+    expect(html).toContain(">Cancel renewal</button>");
+  });
   const expiresNow = new Date(now).toISOString();
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();

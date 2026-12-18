@@ -25,6 +25,12 @@ enum ShareStore {
 /// excluded from backups, readable only while the phone is unlocked, read once, and dropped after
 /// 10 minutes (also on every app launch), so shared text never sits around.
 enum SharedInbox {
+    static let wakeURL = URL(string: "keepwise://check")!
+
+    static func isWakeURL(_ url: URL) -> Bool {
+        url.absoluteString == wakeURL.absoluteString
+    }
+
     static let group = "group.uk.keepwise.app"
     static let maxShare = 4000
     static let maxAge: TimeInterval = 10 * 60

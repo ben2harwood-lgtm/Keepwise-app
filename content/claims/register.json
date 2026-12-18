@@ -528,6 +528,22 @@
       "approvedOn": "2026-12-13"
     },
     {
+      "id": "CLM-920",
+      "wording": "Tap Done, then open KeepWise.",
+      "sources": [
+        "mobile/ios/App/CheckThis/ShareViewController.swift"
+      ],
+      "surfaces": [
+        "iOS share extension"
+      ],
+      "kind": "boundary",
+      "evidence": "ShareViewController.finish shows Done when the system declines to open the app. App.swift checks the shared inbox on activation. Device verification outstanding.",
+      "scope": "Manual handoff after a saved share in a future checker-enabled build only. The extension is absent from the OFF archive.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The handoff, button or activation behaviour changes, or device testing contradicts this instruction."
+    },
+    {
       "id": "CLM-031",
       "wording": "Keep my answers on this device",
       "sources": [
@@ -1098,10 +1114,13 @@
       "id": "CLM-167",
       "wording": "Family check-in reminders",
       "sources": [
-        "docs/mobile/STORE-HANDOFF.md"
+        "docs/mobile/STORE-HANDOFF.md",
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
       ],
       "surfaces": [
-        "Apple subtitle"
+        "Apple subtitle",
+        "Store reminder screenshot, Play feature graphic and Apple reviewer note"
       ],
       "kind": "access",
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
@@ -1112,7 +1131,7 @@
     },
     {
       "id": "CLM-168",
-      "wording": "Set a family reminder and read UK contact details offline.",
+      "wording": "Read UK contact numbers offline. Calls, texts and websites need service.",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md"
       ],
@@ -1128,7 +1147,7 @@
     },
     {
       "id": "CLM-169",
-      "wording": "Choose a reminder for a family check-in every month or every three months. Open Who to contact to read UK service numbers even when your phone is offline.",
+      "wording": "Choose a reminder for a family check-in every month or every three months. Read UK contact numbers offline. Calls, texts and websites need service.",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md"
       ],
@@ -1141,6 +1160,74 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-980",
+      "wording": "Read UK contact numbers offline",
+      "sources": [
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots",
+        "Apple reviewer note"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-981",
+      "wording": "Calls, texts and websites need service.",
+      "sources": [
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots",
+        "Apple reviewer note"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/emergency.html bundles the numbers. The tel, sms and web links rely on external services.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-982",
+      "wording": "Choose a reminder for a family check-in every month or every three months.",
+      "sources": [
+        "mobile/store/shots.cjs"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-983",
+      "wording": "The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.",
+      "sources": [
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "Apple reviewer note"
+      ],
+      "kind": "boundary",
+      "evidence": "Store buy markers, mobile/www/store-guard.js and middleware.ts hide offers and block buying routes. Account and receipt rendering retain existing commitments. Signed-device walks outstanding.",
+      "scope": "Draft reviewer instructions for the store builds only.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Purchase controls, renewal terms or receipt visibility change, or a device walk contradicts the note."
     },
     {
       "id": "CLM-063",
@@ -2578,6 +2665,249 @@
       "owner": "Go-to-market B4",
       "status": "pending-ben",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
+    },
+    {
+      "id": "CLM-1000",
+      "wording": "After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1001",
+      "wording": "When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1002",
+      "wording": "Any running membership must end first. You can schedule deletion here when you sign in.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1003",
+      "wording": "You keep access for the rest of your paid period. You can cancel scheduled deletion in Account until it runs.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1004",
+      "wording": "Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1005",
+      "wording": "You have a payment within the 14-day refund window or an extension.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1006",
+      "wording": "to review and confirm deletion within ten minutes.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1007",
+      "wording": "Account deletion is scheduled for the first deletion run after your membership ends on",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1008",
+      "wording": "We will wait for billing to finish. We do not send a deletion email.",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1009",
+      "wording": "You can cancel deletion until it runs. This does not restart renewal.",
+      "sources": [
+        "app/account/ScheduledDeletion.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1010",
+      "wording": "Any running membership must end first. You can cancel your renewal and schedule deletion, or ask for a refund if eligible.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "mobile/www/account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1011",
+      "wording": "Sign-in is paused. To request account deletion, email",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1012",
+      "wording": "We are finishing your cancellation. Try again in a few minutes.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1013",
+      "wording": "Delete my account when my membership ends on",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1014",
+      "wording": "End my membership now and continue",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
+      "scope": "Adult account deletion on the website and in store apps.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
       "id": "CLM-273",
@@ -5690,249 +6020,6 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The practice script or teaching sequence changes."
-    },
-    {
-      "id": "CLM-1000",
-      "wording": "After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1001",
-      "wording": "When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1002",
-      "wording": "Any running membership must end first. You can schedule deletion here when you sign in.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1003",
-      "wording": "You keep access for the rest of your paid period. You can cancel scheduled deletion in Account until it runs.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1004",
-      "wording": "Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1005",
-      "wording": "You have a payment within the 14-day refund window or an extension.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1006",
-      "wording": "to review and confirm deletion within ten minutes.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1007",
-      "wording": "Account deletion is scheduled for the first deletion run after your membership ends on",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1008",
-      "wording": "We will wait for billing to finish. We do not send a deletion email.",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1009",
-      "wording": "You can cancel deletion until it runs. This does not restart renewal.",
-      "sources": [
-        "app/account/ScheduledDeletion.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1010",
-      "wording": "Any running membership must end first. You can cancel your renewal and schedule deletion, or ask for a refund if eligible.",
-      "sources": [
-        "mobile/www/account-deletion.html"
-      ],
-      "surfaces": [
-        "mobile/www/account-deletion.html"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1011",
-      "wording": "Sign-in is paused. To request account deletion, email",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1012",
-      "wording": "We are finishing your cancellation. Try again in a few minutes.",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1013",
-      "wording": "Delete my account when my membership ends on",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
-    },
-    {
-      "id": "CLM-1014",
-      "wording": "End my membership now and continue",
-      "sources": [
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete"
-      ],
-      "kind": "access",
-      "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
-      "scope": "Adult account deletion on the website and in store apps.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
       "id": "CLM-735",

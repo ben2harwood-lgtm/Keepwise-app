@@ -63,10 +63,11 @@ Android runs the script at page load; a newer share reaches the same process at 
   file in the app group's Caches folder (excluded from backup, file protection on, claimed by rename and deleted once
   read). A picture older than 2 minutes (text: 10 minutes) is never handed over, and is deleted the next time
   KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
-- **Checker off.** Builds omit `--checker-live`. The home screen hides the check box and nothing is sent to the checker.
-  Android reads shared text and the stream URI if present, then clears the intent before checking the flag
+- **Checker off.** Builds omit `--checker-live`. The home screen hides the checker, Android has no SEND alias,
+  and the iOS archive has no share extension or wake-up scheme. Nothing is sent to the checker.
+  If a stale intent reaches the app, Android reads shared text and the stream URI if present, then clears the intent before checking the flag
   (`SharedPayload.take` in `MainActivity.openShared`). With the flag off, it stops before reading image bytes.
-  iOS records a request ID and time locally (`ShareRequest.begin`) before checking the flag. The extension
+  If an older extension still runs, iOS records a request ID and time locally (`ShareRequest.begin`) before checking the flag. The extension
   says "opens soon" and returns without reading the shared text or image.
   No shippable build may have the flag on until the checker is live. See RELEASE.md.
 - If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")
@@ -84,7 +85,7 @@ check, then clears the address. iOS hands the text from the extension to the app
 ## No buying inside the apps
 
 Apple still bans UK apps from linking to web payment (the CMA's steering rule was consulted on in July 2026 and is not
-decided). So the apps never show prices or a way to buy: members buy on the website and sign in. Four layers, so it
+decided). So the apps never show sales offers or a way to buy: members buy on the website and sign in. Four layers, so it
 fails closed:
 
 1. **Server:** `middleware.ts` answers 404 to `/pricing`, `/checkout/*` and `/api/billing/*` for any request whose user
@@ -94,10 +95,13 @@ fails closed:
    those paths however written (case, `//`, `..`, percent-encoding) and anything on `stripe.com`.
 3. **Page guard:** `www/store-guard.js`, injected at document start (iOS `WKUserScript`, Android
    `addDocumentStartJavaScript`), hides `[data-kw-buy]`, BuyBox's `[data-buy]`, links to the buying paths or Stripe,
-   and any text that reads as a membership price ("£79 a year", "£9.99/mo"). It re-applies itself after hydration.
-4. **Tags:** site owners mark buy elements `data-kw-buy` (PR 46 and the owners' own PRs).
+   and membership price text. It rechecks navigation and hydrated content. Only marked existing commitments
+   on Account and its receipt page can retain a recurring amount.
+4. **Tags:** mark sales quotes and buy elements `data-kw-buy`. The root layout sets the store class before
+   first paint even when Android injects the guard after load. Keep `data-kw-commitment` on the member's
+   own renewal or receipt sentence only. Never wrap a paid receipt link in a buy marker.
 
-Before the first submission, walk the app signed out and signed in: no £ price, no buy button.
+Before the first submission, walk the app signed out and signed in: no sales offers or buy buttons. Check existing renewals and receipts.
 
 ## Privacy
 
