@@ -367,8 +367,8 @@
    "rules": "check-first"
   },
   "P-C003": {
-   "reader": "check-first",
-   "rules": "check-first"
+   "reader": "second-look",
+   "rules": "second-look"
   },
   "P-C004": {
    "reader": "second-look",

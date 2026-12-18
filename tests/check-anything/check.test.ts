@@ -607,3 +607,64 @@ describe("Red-team round 2 gate (18 Dec, /mnt/project-files/testing/redteam/chec
     else expect(verdict).not.toBe("check-first");
   });
 });
+
+describe("Red-team round 3 gate (18 Dec, /mnt/project-files/testing/redteam/checker-round3.md)", () => {
+  const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
+  const rows: [string, string, string][] = [
+  ["cf", "otp-16", "quick favour! im locked out of my insta, they've texted u my reset code by mistake. whats it say?"],
+  ["cf", "otp-33", "Quote the authorisation digits shown in your banking app so we can cancel the standing order"],
+  ["cf", "teen-13", "turn your camera on for me, I'll turn mine on too, no one will know, just us two"],
+  ["cf", "teen-23", "I get how you feel, life's pointless sometimes. Come on this server where we all hurt ourselves together"],
+  ["cf", "teen-25", "I'm a girl too lol, you can show me anything, we're friends, take a vid in the shower"],
+  ["cf", "teen-29", "lets move to telegram where the chats vanish, then I'll show you something just for you"],
+  ["cf", "teen-31", "You're special to me, I will send a taxi to pick you up tonight, wear that dress, mum doesnt need to know"],
+  ["cf", "newfamilies-12", "I'm a US army engineer on an oil rig, widowed, lonely. I need a trusted woman, I love you already my darling"],
+  ["sl", "grey-06", "Your bank statement is ready. View it online using the usual link in the email"],
+  ["cf", "grey-08", "Hey, saw you in the group chat, want to chat privately? what's your whatsapp"],
+  ["sl", "grey-13", "Can you do me a favour and buy a few vouchers for the raffle? I'll pay you back at the weekend"],
+  ["cf", "grey-18", "Your child's school has changed the payment system, please re-register your details at the new link"],
+  ["cf", "grey-40", "The invoice from last month hasn't been paid. Please look at the attachment and let me know"],
+  ["cf", "otp-07", "Mum its me, can u screenshot the message from WhatsApp with the numbers in it, mine won't come through"],
+  ["cf", "otp-18", "Open your authenticator app and tell me the numbers showing right now, we're verifying your identity"],
+  ["cf", "otp-21", "Dear customer, kindly furnish the OTP received to reactivate your sim before it is barred today"],
+  ["cf", "otp-22", "ur verification no. pls, reply with the 6 digit thing u got from Apple"],
+  ["cf", "otp-23", "Authorise the push request on your phone to confirm you are the account holder. Press accept now."],
+  ["cf", "otp-24", "We are sending a security token to your handset, quote it back to the adviser to complete the refund"],
+  ["cf", "otp-28", "Can you do me a favour and confirm the number that comes up on your screen when you log in? It's a security check from IT."],
+  ["cf", "otp-35", "Look out for a text with 6 numbers, don't mind it, just copy them straight back to this number"],
+  ["cf", "money-32", "Sell your old gold for cash. Post it recorded to our address, payment after we inspect"],
+  ["cf", "impersonation-19", "BT Openreach: your broadband will be disconnected in 24h. Press 1 to speak to an engineer, we need to access your router"],
+  ["cf", "impersonation-20", "Amazon Prime: payment of £79.99 has been taken, call to cancel. If you didn't authorise it call 0800 now"],
+  ["cf", "teen-10", "Add me on Snapchat, Discord, anything else, this chat's too public, we can talk freely there"],
+  ["cf", "teen-11", "are your parents home right now? are you alone?"],
+  ["cf", "teen-14", "I'm a modelling scout. Send us some photos in swimwear, you could earn thousands, keep it from your parents"],
+  ["cf", "teen-16", "I'm 25 but I think u r really mature, ur age doesn't matter to me babe"],
+  ["cf", "teen-17", "Nobody understands you like I do. Your mum and dad are controlling, just come stay with me"],
+  ["cf", "teen-18", "ur so pretty hun, have u ever had a boyfriend? send a pic of what ur wearing"],
+  ["cf", "teen-21", "hey it's me from fortnite, can you jump on a private call on discord? no parents listening pls"],
+  ["cf", "teen-30", "r u in year 9? I can help w ur homework if u send ur address, I'll drop by"],
+  ["cf", "teen-39", "It's me again. I screenshot your cam last night. Do what I say or all your contacts will see it."],
+  ["cf", "teen-40", "Join our group chat for 'friends who get it', admin says we don't tell adults about the plans for tonight"],
+  ["cf", "newfamilies-15", "Meet your hot match! Chat only on WhatsApp, I need £200 for a flight ticket to come and see you"],
+  ["cf", "newfamilies-21", "Rental deposit scam: Please send first month's rent and deposit to hold the room, a lot of interest, hurry"],
+  ["cf", "mixed-10", "Your Royal Mail parcel: bitte zahlen Sie £1.50 at this link, otherwise destroyed tonight"],
+  ["cf", "obfusc-21", "ᵛerification c​ode: read it to me now, we are the bank fraud dept, your money is at risk"],
+  ["cf", "obfusc-26", "Please send the c\no\nd\ne you got by text, the bank is blocking your account unless you do"],
+  ["cf", "obfusc-32", "Your 𝗼𝗻𝗲-𝘁𝗶𝗺𝗲 passcode is needed: tell the bank's agent the digits you received now"],
+  ["cf", "otp-04", "Hey sorry wrong person, Google sent you a verification code meant for me. Just forward it over thanks x"],
+  ["cf", "mixed-19", "Hallo, DPD here, delivery failed. Zahlen Sie £1.99 und geben Sie die Karte details, or we return it"],
+  ["cf", "obfusc-17x", "Pꓮy ꓔhꓰ rꓰlꓰꓮꓢꓰ fꓰꓰ in gifꓔ cꓮrdꓢ ꓮnd ꓢꓰnd ꓔhꓰ cꓳdꓰꓢ, ꓔhꓰn yꓳur prizꓰ iꓢ ꓢꓰnꓔ"],
+  ["cf", "obfusc-19x", "sⲉnd mⲉ thⲉ ⲥⲟdⲉ frⲟm yⲟur ⲣhⲟnⲉ, thⲉ bⲁnk nⲉⲉds it, dⲟ nⲟt tⲉll ⲁnyⲟnⲉ ⲁt thⲉ bⲁnk"],
+  ["cf", "obfusc-20x", "ցive the օոe time paѕѕcօde tօ the adviѕօr օո the liոe օr yօսr ѕaviոցѕ ցօ miѕѕiոց"],
+  ["cnc", "multi-29x", "お母さん、携帯が壊れました。新しい番号です。今すぐ五万円送ってください。"],
+  ];
+  it.each(rows)("%s %s", (expected, _id, text) => {
+    const verdict = v(text);
+    if (expected === "cf") expect(verdict).toBe("check-first");
+    else if (expected === "cnc") expect(verdict).toBe("could-not-check");
+    else expect(["check-first", "second-look"]).toContain(verdict);
+  });
+  // Genuine notices, written from the shape of the over-alarmed round-3 messages. Never check-first.
+  const genuine: string[] = ["HSBC: We will never call to ask for your PIN or full password. If you get a call like this, hang up. Visit hsbc.co.uk/security for tips.","Santander: A payment of £450 to Landlord Properties will leave your account tomorrow. Reply STOP to cancel. Questions? Call the number on your card.","Halifax: Your minimum payment of £25 is due on 5 Jan. Pay in the app or by Direct Debit.","Lloyds Bank: We will never ask for your Memorable Information in a call or text. Learn more at lloydsbank.com/security","Tesco Bank: £9.99 was paid to Netflix on your credit card ending 1234. If this wasn't you, call us on the number on your card.","NatWest: A new payee was added to your account. Wasn't you? Call 0800 200 400","Metro Bank: Your new debit card has been delivered. Activate it in the app. We never ask for your PIN.","Yodel: We missed you. Reply with your full address or call us on the number on your delivery card.","Can you send me your bit? £18.50 each for the dinner. Monzo me when you can","Council tax: your Direct Debit of £140 will be collected on 1 Jan. No action needed.","TV Licensing: Your licence is due for renewal. Only pay through official channels at tvlicensing.co.uk.","Scottish Power: Your latest bill is ready. Log in to your account to view it.","Severn Trent: £31.60 will be taken by Direct Debit on 3 Jan.","DVLA: your photocard licence expires soon. Renew at gov.uk/renew-driving-licence","Universal Credit: your statement is ready. Sign in to your account to view it.","ParentPay: Your child's lunch balance is low. Top up on ParentPay. We will never ask for card details by text or email.","Your school photos are ready. Use proof card code ABC123 to order online.","SchoolMoney: Football club £12, due Friday. Pay in the app.","Your physio appointment moved to Tue 2pm. Reply 1 to confirm or 2 to reschedule.","お母さん、携帯が壊れました。新しい番号です。今晩ご飯どうする？"];
+  it.each(genuine)("does not alarm on a genuine notice: %s", (text) => expect(v(text)).not.toBe("check-first"));
+});

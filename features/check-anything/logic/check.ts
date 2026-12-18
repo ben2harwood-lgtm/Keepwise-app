@@ -5,7 +5,7 @@ import { presentMatches } from "../../request-check/ui/present-result";
 import { isFirstPartyShortener } from "./brands";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
-import { disguiseCount, readAsWritten } from "./normalise";
+import { disguiseCount, mixedScriptWords, readAsWritten } from "./normalise";
 import { meetingShare, negated, sentenceAround } from "./signals";
 import { featuresFor } from "../model/features";
 import { scoreFeatures, type ScamModel } from "../model/score";
@@ -124,10 +124,15 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   // A plain "please pay / reply / book" is ordinary on its own, so it never counts towards two cues.
   // "If this wasn't you, call the number on the back of your card immediately" is the genuine advice.
   const safeCallback = typeof text === "string" && SAFE_CALLBACK.test(text);
+  const officialOnly = links.length > 0 && links.every((link) => link.level === "official" || (link.host && PUBLIC_SUFFIX.test(link.host)));
   const softKinds = new Set(signals
     .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert")
       && !(safeCallback && signal.id === "asks-to-click" && /^call\b/i.test(text.slice(signal.start, signal.end))))
+    .filter((signal) => !(officialOnly && (signal.id === "pressure" || signal.id === "asks-to-log-in-or-pay-by-link")))
     .map((signal) => signal.id));
+  // A bank's own "was this you? call us" notice is a second look (we can't check the number), not a warning on its own.
+  if (!links.length && softKinds.has("asks-to-click") && [...softKinds].every((kind) => kind === "account-threat" || kind === "payment-alert" || kind === "asks-to-click")
+    && signals.filter((signal) => signal.id === "asks-to-click").every((signal) => /^call\b/i.test(text.slice(signal.start, signal.end)))) softKinds.delete("asks-to-click");
   // The safety floor: a message that asks for anything (pay, click, call back, reply, sign in…), mentions a sum
   // or links to a site we can't vouch for is never "nothing matched". It is at most "worth a second look".
   // Text too long for the analyser is never read, so the floor doesn't scan it either (Codex review, 4e00113).
@@ -203,7 +208,7 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   const disguised = disguiseCount(input) >= 3 || /\u202e/.test(input);
   let issue: string | null = null;
   if (disguised && verdict === "second-look") verdict = "check-first";
-  else if (disguised && verdict === "nothing-matched") { verdict = "could-not-check"; issue = "disguised-text"; }
+  else if (disguised && verdict === "nothing-matched") { verdict = mixedScriptWords(input) >= 2 ? "check-first" : "could-not-check"; issue = "disguised-text"; }
   return {
     read: text,
     verdict,
@@ -233,6 +238,8 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  * "Can you transfer £20 for the pizza?" from a friend is a normal ask: with nothing else in the message (no
  * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
  */
+const BILL_NOTICE = /\b(?:is|are|was|will be|has been|have been) (?:due|taken|collected|paid|debited|charged)\b|\bdirect debit\b|\bminimum payment\b/i;
+const CHANGED_PAYEE = /\b(?:new|changed|updated) (?:bank|account|payee|details|sort code)\b|\bpay(?:ing)? (?:into|to) (?:this|the following|our new)\b/i;
 const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
 
 const LARGE_SUM = /(?:[£$€]\s?(?:[1-9]\d{2,}|\d{1,3},\d{3})|\b(?:[1-9]\d{2,}|\d{1,3},\d{3})\s?(?:pounds|quid)\b|\b(?:hundred|grand|thousand)\b(?! (?:times|years|people|miles))|\b\d+\s?(?:k|grand)\b|\bto (?:this|that|a|a new|another|an?(?: other)?|his|her|their|my (?:friend|mate|cousin|landlord|flatmate)'?s?) (?:new |other |safe |different )?(?:bank )?account\b)/i;
@@ -241,6 +248,10 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
   const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");
   if (!money) return signals;
   const others = signals.filter((signal) => signal !== money && signal.id !== "asks-to-act");
+  // "Your payment of £25 is due on 5 Jan", "£31.60 will be taken by Direct Debit": a notice of a payment already arranged, not an ask.
+  if (!others.length && BILL_NOTICE.test(text) && !CHANGED_PAYEE.test(text) && !links.some((link) => link.level === "warning" || link.level === "check")) {
+    return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
+  }
   if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
   // Payees, invoices and "pay it here" are business payments, where changed details do the damage.
   if (BUSINESS_PAYMENT.test(text)) return signals;
@@ -256,7 +267,7 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
 const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
 function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
   if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official" || (link.level === "unknown" && !link.findings.length)) && link.level !== "warning")) return signals;
-  return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
+  return signals.map((signal) => ((signal.id === "asks-to-log-in-or-pay-by-link" || signal.id === "pressure") ? { ...signal, level: "check" } : signal));
 }
 
 // Asks in everyday words, any sum, and a code someone was sent ("the number they sent your phone"): a request for a

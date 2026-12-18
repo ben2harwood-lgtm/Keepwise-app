@@ -223,6 +223,8 @@ export function findLinks(text: string): { start: number; end: number; text: str
     // The dotted-host and file-name heuristics apply only to scheme-free text; explicit web addresses are
     // parsed as written, so dotless IP hosts such as https://[2001:db8::1]/ or https://2130706433/ are kept.
     if (!explicit) {
+      // Full stops in Japanese or Chinese text are not dots in a web address: a bare address needs some plain letters or digits.
+      if (!/[A-Za-z0-9]/.test(value)) continue;
       if (!/[.\u3002\uff0e\uff61]/u.test(value) || (FILE_LIKE.test(value) && !/^www\./i.test(value))) continue;
       if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
     }

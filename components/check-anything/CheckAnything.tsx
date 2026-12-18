@@ -101,6 +101,7 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
   "asks-for-images": "Asks for private pictures or videos. Never send them, and tell an adult you trust. You won't be in trouble.",
   "adult-approach": "This looks like the way adults who want to harm young people start: secrecy, pictures, meeting up or gifts. You have done nothing wrong.",
+  romance: "Sounds like a romance scam: someone you haven't met says they love you or need your trust, then asks for money, often for travel or a fee.",
   "image-threat": "Threatens to share pictures or videos. Don't pay or reply. Tell an adult you trust and report it: you won't be in trouble.",
   "reads-like-scam": "The way this message is written is very like scam messages we've learned from, even though no single phrase gave it away. Check it with the person or organisation, using a number or app you already know.",
   "game-freebie": "Offers free game money, skins or Nitro. These offers are a common way to steal accounts.",

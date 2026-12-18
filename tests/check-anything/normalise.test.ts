@@ -39,6 +39,11 @@ const TECHNIQUES: Record<string, (text: string) => string> = {
   "variation selectors": wordsWith((word) => [...word].join("\ufe0f")),
   "left-to-right marks": wordsWith((word) => [...word].join("\u200e")),
   "zero-width spaces": wordsWith((word) => [...word].join("\u200b")),
+  "mathematical bold letters": (text) => [...text].map((c) => (/[a-z]/.test(c) ? String.fromCodePoint(0x1d5ee + c.charCodeAt(0) - 97) : /[A-Z]/.test(c) ? String.fromCodePoint(0x1d5d4 + c.charCodeAt(0) - 65) : c)).join(""),
+  "Lisu look-alikes": swap({ a: "ꓮ", e: "ꓰ", o: "ꓳ", s: "ꓢ", t: "ꓔ", r: "ꓣ", u: "ꓴ" }),
+  "Coptic look-alikes": swap({ a: "ⲁ", e: "ⲉ", o: "ⲟ", p: "ⲣ", c: "ⲥ", i: "ⲓ", n: "ⲛ", m: "ⲙ" }),
+  "Armenian look-alikes": swap({ o: "օ", u: "ս", n: "ո", g: "ց", h: "հ" }),
+  "letters split across lines (one key word)": (text) => text.replace(/[A-Za-z]{4,}/, (word) => [...word].join("\n")),
   "soft hyphens": wordsWith((word) => [...word].join("\u00ad")),
 };
 
