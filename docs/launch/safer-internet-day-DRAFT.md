@@ -28,7 +28,7 @@ All decisions are pending. Work back from the February date Ben confirms.
 | When | Decision for Ben |
 | --- | --- |
 | Four weeks before | Confirm the date, audience, home activity and proposed way to get the sheet to adults. Keep child recruitment on hold. |
-| Two weeks before | Review the role play against the three sources. Confirm safeguarding and age suitability checks for child-facing use. Approve or return the exact wording in `content/claims/register.json` (CLM-181 to CLM-184). |
+| Two weeks before | Review the role play against the three sources. Confirm safeguarding and age suitability checks for child-facing use. Approve or return the exact wording in `content/claims/register.json` (CLM-3217 to CLM-3220). |
 | One week before | Check a black-and-white A4 proof for legibility, page fit and whether both roles work without a device. Approve the final sheet and proposed distribution channel together. |
 | Before any use | Give a separate, recorded go for that version, channel and date. If a check or decision is missing, keep the pack closed. Changes go back for approval. |
 

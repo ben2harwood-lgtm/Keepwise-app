@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -5,6 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { FirstPhoneQuestions } from "../../components/FirstPhoneQuestions";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/start"),
   title: "Four questions, then your first-phone plan",
   description:
     "Answer four questions about age band, phones and apps and see your first-phone plan at once. Free to see. Your answers stay on your own device.",

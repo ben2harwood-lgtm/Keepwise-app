@@ -1,3 +1,5 @@
+import { SearchArticle, TOPICS_MODIFIED } from "@/components/SearchArticle";
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,6 +14,7 @@ const LEAD = "Browse guides and tools for nine areas of family online life.";
 const RANGE = "Scams and AI fakes are the sharpest new worry. Apps, games, devices, screen time and privacy matter just as much, so they are all here too.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/topics"),
   title: `Everything ${brand.name} covers`,
   description: LEAD,
 };
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
 export default function TopicsPage() {
   return (
     <>
+      <SearchArticle path="/topics" headline={`Everything ${brand.name} covers`} dateModified={TOPICS_MODIFIED} />
       <SiteHeader descriptor="Everything we cover" />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
