@@ -2147,6 +2147,69 @@
       "doi": "10.1016/j.chb.2020.106645"
     },
     {
+      "id": "cunningham-2021-social-media-depression-meta",
+      "title": "Social Media and Depression Symptoms: a Meta-Analysis",
+      "publisher": "Research on Child and Adolescent Psychopathology",
+      "published": "2021-02",
+      "url": "https://doi.org/10.1007/s10802-020-00715-7",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies separately for time spent, intensity of use, and problematic use of social media.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Time on social media is only weakly linked with depression symptoms, but problematic, addiction-like use is moderately linked.",
+      "authors": "Cunningham S, Hudson CC, Harkness K",
+      "venue": "Research on Child and Adolescent Psychopathology",
+      "caveats": [
+        "Mostly snapshot studies, so cause is not shown.",
+        "Includes adults as well as young people."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "cunningham-2021-social-media-depression-meta-1",
+          "statement": "Depression symptoms were weakly linked with time spent on social media, but moderately linked with problematic use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Participants in 62 studies of social media and depression",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Research on Child and Adolescent Psychopathology, 2021-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large meta-analysis of mostly snapshot studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 451229,
+        "unit": "participants in 62 studies"
+      },
+      "doi": "10.1007/s10802-020-00715-7",
+      "pmid": "33404948"
+    },
+    {
       "id": "vuorre-2021-associations-not-increasing",
       "title": "There Is No Evidence That Associations Between Adolescents’ Digital Technology Engagement and Mental Health Problems Have Increased",
       "publisher": "Clinical Psychological Science",
@@ -2782,6 +2845,67 @@
       },
       "doi": "10.1016/S2352-4642(19)30186-5",
       "pmid": "31420213"
+    },
+    {
+      "id": "booker-2018-social-media-wellbeing-age-trends-uk",
+      "title": "Gender differences in the associations between age trends of social media interaction and well-being among 10-15 year olds in the UK",
+      "publisher": "BMC Public Health",
+      "published": "2018-12",
+      "url": "https://doi.org/10.1186/s12889-018-5220-4",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Followed young people's daily social media chatting and wellbeing across ages 10 to 15.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "longitudinal",
+      "country": "United Kingdom",
+      "headline": "For UK girls, more social media chatting at age ten went with steeper falls in wellbeing through the early teens; this was not seen in boys.",
+      "authors": "Booker CL, Kelly YJ, Sacker A",
+      "venue": "BMC Public Health",
+      "caveats": [
+        "Measured chatting frequency only.",
+        "Data from before current platforms."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "booker-2018-social-media-wellbeing-age-trends-uk-1",
+          "statement": "Higher social media interaction at age 10 was linked with declines in wellbeing over the following years for girls but not boys.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Young people aged 10 to 15 in the UK Household Longitudinal Study",
+          "geography": "United Kingdom",
+          "period": "Five yearly waves, published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Public Health, 2018-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large national panel, though social media was measured as chatting frequency."
+        }
+      ],
+      "sample": {
+        "n": 9859,
+        "unit": "young people aged 10 to 15"
+      },
+      "doi": "10.1186/s12889-018-5220-4"
     },
     {
       "id": "hunt-2018-no-more-fomo",

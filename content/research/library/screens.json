@@ -1283,6 +1283,94 @@
       "doi": "10.1073/pnas.1611617114"
     },
     {
+      "id": "przybylski-2017-gaming-disorder-clinical-relevance",
+      "title": "Internet Gaming Disorder: Investigating the Clinical Relevance of a New Phenomenon",
+      "publisher": "American Journal of Psychiatry",
+      "published": "2017-03-01",
+      "url": "https://doi.org/10.1176/appi.ajp.2016.16020224",
+      "kind": "survey",
+      "where": "International",
+      "method": "Four pre-registered surveys estimating how many people meet criteria for internet gaming disorder and how it affects health.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "survey",
+      "country": "International",
+      "headline": "Most gamers show no signs of gaming disorder, and only a very small share of people may qualify for a diagnosis.",
+      "authors": "Przybylski AK, Weinstein N, Murayama K",
+      "venue": "American Journal of Psychiatry",
+      "caveats": [
+        "Survey-based estimates.",
+        "Links to health outcomes were mixed."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "przybylski-2017-gaming-disorder-clinical-relevance-1",
+          "statement": "More than two out of three people who played games reported no symptoms of internet gaming disorder.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Large international samples in four pre-registered surveys",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Journal of Psychiatry, 2017-03-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Large pre-registered surveys."
+        },
+        {
+          "id": "przybylski-2017-gaming-disorder-clinical-relevance-2",
+          "statement": "Between 0.3% and 1.0% of the general population might qualify for a diagnosis of internet gaming disorder.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Large international samples in four pre-registered surveys",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Journal of Psychiatry, 2017-03-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "General population across four surveys",
+          "figure": {
+            "value": 1.0,
+            "unit": "%",
+            "of": "might qualify for gaming disorder at most"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "Estimates depend on how the criteria are applied."
+        }
+      ],
+      "sample": {
+        "n": 18932,
+        "unit": "participants in four surveys"
+      },
+      "doi": "10.1176/appi.ajp.2016.16020224",
+      "keyClaim": "przybylski-2017-gaming-disorder-clinical-relevance-2"
+    },
+    {
       "id": "granic-2014-benefits-of-games",
       "title": "The benefits of playing video games.",
       "publisher": "American Psychologist",
@@ -1757,6 +1845,85 @@
         "unit": "children aged 9 to 10"
       },
       "doi": "10.1371/journal.pone.0256591"
+    },
+    {
+      "id": "dempsey-2020-early-phone-ownership-ireland",
+      "title": "Early mobile phone ownership: influencing the wellbeing of girls and boys in Ireland?",
+      "publisher": "Journal of Children and Media",
+      "published": "2020-10-01",
+      "url": "https://doi.org/10.1080/17482798.2020.1725902",
+      "kind": "study",
+      "where": "Ireland",
+      "method": "Compared children who got a mobile phone earlier with those who got one later, on wellbeing and behaviour at 13.",
+      "topics": [
+        "screen-time-5-12",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "parents"
+      ],
+      "year": 2020,
+      "design": "longitudinal",
+      "country": "Ireland",
+      "headline": "Getting a phone earlier made no overall difference to Irish children's wellbeing at thirteen, but girls who got one earlier did slightly less well.",
+      "authors": "Dempsey S, Lyons S, McCoy S",
+      "venue": "Journal of Children and Media",
+      "caveats": [
+        "Observational, so cause is not shown.",
+        "Phones then were less capable than today's smartphones."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "dempsey-2020-early-phone-ownership-ireland-1",
+          "statement": "There were no general links between early phone ownership and wellbeing at 13, and none for boys.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "A national sample of one in eight Irish children, followed from age 9 to 13",
+          "geography": "Ireland",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Children and Media, 2020-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One national cohort; children who get phones early may differ in other ways."
+        },
+        {
+          "id": "dempsey-2020-early-phone-ownership-ireland-2",
+          "statement": "Girls who received phones earlier had poorer behavioural adjustment and academic self-concept at 13.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "A national sample of one in eight Irish children, followed from age 9 to 13",
+          "geography": "Ireland",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Children and Media, 2020-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Observational, and only in some measures."
+        }
+      ],
+      "doi": "10.1080/17482798.2020.1725902"
     },
     {
       "id": "eu-kids-online-2020-survey",
@@ -3809,6 +3976,65 @@
       "keyClaim": "martin-2021-screen-sleep-interventions-1"
     },
     {
+      "id": "das-friebel-2020-bedtime-social-media-young-adults",
+      "title": "Bedtime social media use, sleep, and affective wellbeing in young adults: an experience sampling study",
+      "publisher": "Journal of Child Psychology and Psychiatry",
+      "published": "2020-10",
+      "url": "https://doi.org/10.1111/jcpp.13326",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Daily phone questionnaires and wrist-worn sleep trackers for two weeks, linking bedtime social media to that night's sleep and next-day mood.",
+      "topics": [
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "In healthy young adults tracked for two weeks, more bedtime social media did not mean worse sleep that night.",
+      "authors": "Das‐Friebel A, Lenneis A, Realo A, Sanborn A, Tang NKY, Wolke D et al.",
+      "venue": "Journal of Child Psychology and Psychiatry",
+      "caveats": [
+        "Young adults, not children.",
+        "The authors note vulnerable people may still be affected."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "das-friebel-2020-bedtime-social-media-young-adults-1",
+          "statement": "More bedtime social media use was not linked with poorer sleep the same night, measured by questionnaire or by wrist tracker.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "University students, average age about 20, tracked for 14 days",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Child Psychology and Psychiatry, 2020-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small sample of healthy university students over two weeks."
+        }
+      ],
+      "sample": {
+        "n": 101,
+        "unit": "university students"
+      },
+      "doi": "10.1111/jcpp.13326"
+    },
+    {
       "id": "perrault-2019-screens-off-9pm",
       "title": "Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents",
       "publisher": "Sleep",
@@ -4006,6 +4232,122 @@
       "doi": "10.1001/jamapediatrics.2016.2341"
     },
     {
+      "id": "woods-2016-sleepyteens-social-media",
+      "title": "#Sleepyteens: Social media use in adolescence is associated with poor sleep quality, anxiety, depression and low self‐esteem",
+      "publisher": "Journal of Adolescence",
+      "published": "2016-08",
+      "url": "https://doi.org/10.1016/j.adolescence.2016.05.008",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Survey of overall and night-time social media use, emotional investment in social media, sleep and mood.",
+      "topics": [
+        "sleep-and-screens",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2016,
+      "design": "cross-sectional",
+      "country": "United Kingdom",
+      "headline": "Scottish teenagers who used social media at night, or felt emotionally invested in it, slept worse and had lower mood and self-esteem.",
+      "authors": "Woods HC, Scott H",
+      "venue": "Journal of Adolescence",
+      "caveats": [
+        "A snapshot survey.",
+        "Moderate sample from one country."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "woods-2016-sleepyteens-social-media-1",
+          "statement": "Night-time social media use predicted poorer sleep quality even after allowing for anxiety, depression and self-esteem.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "Secondary school pupils in Scotland",
+          "geography": "United Kingdom",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescence, 2016-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One snapshot survey of a few hundred pupils."
+        }
+      ],
+      "sample": {
+        "n": 467,
+        "unit": "Scottish adolescents"
+      },
+      "doi": "10.1016/j.adolescence.2016.05.008"
+    },
+    {
+      "id": "chang-2015-ereaders-sleep-lab",
+      "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2015-01-27",
+      "url": "https://doi.org/10.1073/pnas.1418490112",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared reading on a light-emitting e-reader with reading a printed book before bed, in a sleep lab.",
+      "topics": [
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2015,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Reading on a light-emitting device before bed delayed sleep and the body clock, and left people less alert next morning, compared with a printed book.",
+      "authors": "Chang AM, Aeschbach D, Duffy JF, Czeisler CA",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Adults in a lab, not children at home.",
+        "Long reading sessions under controlled light."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "chang-2015-ereaders-sleep-lab-1",
+          "statement": "Using a light-emitting e-reader before bed made people take longer to fall asleep, delayed their body clock, suppressed melatonin and reduced next-morning alertness.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "Adults in a controlled sleep laboratory",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2015-01-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small, tightly controlled lab study in adults."
+        }
+      ],
+      "doi": "10.1073/pnas.1418490112"
+    },
+    {
       "id": "hale-2015-screen-sleep-review",
       "title": "Screen time and sleep among school-aged children and adolescents: A systematic literature review",
       "publisher": "Sleep Medicine Reviews",
@@ -4075,6 +4417,66 @@
       "doi": "10.1016/j.smrv.2014.07.007",
       "pmid": "25193149",
       "keyClaim": "hale-2015-screen-sleep-review-1"
+    },
+    {
+      "id": "hysing-2015-devices-sleep-norway",
+      "title": "Sleep and use of electronic devices in adolescence: results from a large population-based study",
+      "publisher": "BMJ Open",
+      "published": "2015-01",
+      "url": "https://doi.org/10.1136/bmjopen-2014-006748",
+      "kind": "study",
+      "where": "Norway",
+      "method": "Large population survey linking daytime screen time and bedtime device use with sleep.",
+      "topics": [
+        "sleep-and-screens",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "cross-sectional",
+      "country": "Norway",
+      "headline": "Teenagers who used more devices in the day and at bedtime slept less and took longer to fall asleep, with more use going with less sleep.",
+      "authors": "Hysing M, Pallesen S, Stormark KM, Jakobsen R, Lundervold AJ, Sivertsen B",
+      "venue": "BMJ Open",
+      "caveats": [
+        "A snapshot survey.",
+        "Data from 2012."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hysing-2015-devices-sleep-norway-1",
+          "statement": "Both daytime and bedtime device use were linked with shorter sleep and taking longer to fall asleep, in a dose-response pattern.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "Adolescents aged 16 to 19 in Hordaland, Norway",
+          "geography": "Norway",
+          "period": "Survey 2012",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMJ Open, 2015-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A very large population sample, but a single survey."
+        }
+      ],
+      "sample": {
+        "n": 9846,
+        "unit": "adolescents aged 16 to 19"
+      },
+      "doi": "10.1136/bmjopen-2014-006748"
     }
   ]
 }

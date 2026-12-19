@@ -322,6 +322,66 @@
       "doi": "10.1016/j.chb.2014.05.036"
     },
     {
+      "id": "champion-2023-health4life-trial",
+      "title": "Health4Life eHealth intervention to modify multiple lifestyle risk behaviours among adolescent students in Australia: a cluster-randomised controlled trial",
+      "publisher": "The Lancet Digital Health",
+      "published": "2023-05",
+      "url": "https://doi.org/10.1016/s2589-7500(23)00028-6",
+      "kind": "study",
+      "where": "Australia",
+      "method": "Cluster-randomised trial of a web and app programme targeting six lifestyle habits, including screen time and sleep.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "Australia",
+      "headline": "A digital school programme targeting screen time, sleep, activity and diet did not change teenagers' habits over two years.",
+      "authors": "Champion KE, Newton NC, Gardner LA, Chapman C, Thornton L, Slade T et al.",
+      "venue": "The Lancet Digital Health",
+      "caveats": [
+        "Outcomes were self-reported.",
+        "Some schools withdrew."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "champion-2023-health4life-trial-1",
+          "statement": "The programme made no significant difference to recreational screen time, physical activity, sugary drinks or sleep after 24 months.",
+          "question": "When does heavy use become a problem?",
+          "population": "Year 7 students aged 11 to 13 in three Australian states",
+          "geography": "Australia",
+          "period": "Recruited 2019, followed 24 months",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Digital Health, 2023-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large, well-run cluster-randomised trial."
+        }
+      ],
+      "sample": {
+        "n": 6640,
+        "unit": "students at 71 schools"
+      },
+      "doi": "10.1016/s2589-7500(23)00028-6"
+    },
+    {
       "id": "dibben-2023-device-use-sleep-mental-health",
       "title": "Adolescents’ interactive electronic device use, sleep and mental health: a systematic review of prospective studies",
       "publisher": "Journal of Sleep Research",

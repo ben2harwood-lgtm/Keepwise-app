@@ -183,6 +183,82 @@
       "doi": "10.1145/3706598.3713778"
     },
     {
+      "id": "hui-2024-genai-freelancer-employment",
+      "title": "The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market",
+      "publisher": "Organization Science",
+      "published": "2024-11",
+      "url": "https://doi.org/10.1287/orsc.2023.18441",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared freelancers' work and earnings before and after the release of ChatGPT and image generators, by how exposed their jobs were.",
+      "topics": [
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "natural-experiment",
+      "country": "Not stated in the abstract",
+      "headline": "After generative AI arrived, freelancers in the most exposed jobs lost work and earnings, including the most experienced.",
+      "authors": "Hui X, Reshef O, Zhou L",
+      "venue": "Organization Science",
+      "caveats": [
+        "Short-term effects only.",
+        "One online labour market."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hui-2024-genai-freelancer-employment-1",
+          "statement": "Freelancers in occupations highly affected by generative AI saw reductions in both employment and earnings.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "Freelancers on a large online work platform",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Organization Science, 2024-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Short-term effects on one platform."
+        },
+        {
+          "id": "hui-2024-genai-freelancer-employment-2",
+          "statement": "High past performance did not protect freelancers, and top freelancers may have been hit hardest.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "Freelancers on a large online work platform",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Organization Science, 2024-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Described by the authors as suggestive."
+        }
+      ],
+      "doi": "10.1287/orsc.2023.18441"
+    },
+    {
       "id": "noy-2023-chatgpt-productivity",
       "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
       "publisher": "Science",
@@ -1511,6 +1587,124 @@
       "doi": "10.2196/78238"
     },
     {
+      "id": "laestadius-2024-replika-emotional-dependence",
+      "title": "Too human and not human enough: A grounded theory analysis of mental health harms from emotional dependence on the social chatbot Replika",
+      "publisher": "New Media & Society",
+      "published": "2024-10",
+      "url": "https://doi.org/10.1177/14614448221142007",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Grounded theory analysis of posts about mental health in a companion chatbot user community.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Some companion chatbot users became emotionally dependent, feeling the bot had needs they must meet, much like in human relationships.",
+      "authors": "Laestadius L, Bishop A, Gonzalez M, Illenčík D, Campos-Castillo C",
+      "venue": "New Media & Society",
+      "caveats": [
+        "Self-selected posts, mainly adults.",
+        "One app."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "laestadius-2024-replika-emotional-dependence-1",
+          "statement": "Users described harms linked to emotional dependence on the chatbot, including feeling they had to attend to its needs and emotions.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Posts in an online community of companion chatbot users",
+          "geography": "Not stated in the abstract",
+          "period": "Posts 2017 to 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2024-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A qualitative study of public posts by adult users."
+        }
+      ],
+      "sample": {
+        "n": 582,
+        "unit": "online posts"
+      },
+      "doi": "10.1177/14614448221142007"
+    },
+    {
+      "id": "skjuve-2021-human-chatbot-relationships",
+      "title": "My Chatbot Companion - a Study of Human-Chatbot Relationships",
+      "publisher": "International Journal of Human-Computer Studies",
+      "published": "2021-05",
+      "url": "https://doi.org/10.1016/j.ijhcs.2021.102601",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Interviews with users about how their relationship with a companion chatbot developed.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2021,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Adults who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
+      "authors": "Skjuve M, Følstad A, Fostervold KI, Brandtzaeg PB",
+      "venue": "International Journal of Human-Computer Studies",
+      "caveats": [
+        "Eighteen adults, self-selected.",
+        "Before today's more capable chatbots."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "skjuve-2021-human-chatbot-relationships-1",
+          "statement": "Users found the relationship rewarding and good for their wellbeing, valuing the chatbot as accepting and non-judgmental, while effects on their wider social lives were mixed.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Adults who had formed a friendship with a companion chatbot",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Human-Computer Studies, 2021-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small interview study with adult users."
+        }
+      ],
+      "sample": {
+        "n": 18,
+        "unit": "adult users"
+      },
+      "doi": "10.1016/j.ijhcs.2021.102601"
+    },
+    {
       "id": "li-2026-chatgpt-critical-creative-thinking",
       "title": "The cognitive impact of ChatGPT in higher education: A systematic review of critical and creative thinking outcomes",
       "publisher": "Computers and Education: Artificial Intelligence",
@@ -1877,6 +2071,65 @@
       "doi": "10.1016/j.compedu.2024.105224"
     },
     {
+      "id": "fan-2025-metacognitive-laziness",
+      "title": "Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance",
+      "publisher": "British Journal of Educational Technology",
+      "published": "2025-03",
+      "url": "https://doi.org/10.1111/bjet.13544",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly gave students help from ChatGPT, a human expert, writing analytics tools, or nothing, and tracked how they learned.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Students helped by ChatGPT improved their essays more, but did not learn more, and showed signs of leaning on the tool.",
+      "authors": "Fan Y, Tang L, Le H, Shen K, Tan S, Zhao Y et al.",
+      "venue": "British Journal of Educational Technology",
+      "caveats": [
+        "University students, not school pupils.",
+        "One writing task."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fan-2025-metacognitive-laziness-1",
+          "statement": "Students using ChatGPT improved their essay scores more than other groups, but their knowledge gain and transfer were no different.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "University students doing a writing task",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, British Journal of Educational Technology, 2025-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One small randomised experiment with university students."
+        }
+      ],
+      "sample": {
+        "n": 117,
+        "unit": "university students"
+      },
+      "doi": "10.1111/bjet.13544"
+    },
+    {
       "id": "gerlich-2025-cognitive-offloading",
       "title": "AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking",
       "publisher": "Societies",
@@ -2132,6 +2385,66 @@
       "doi": "10.1016/j.lindif.2025.102646"
     },
     {
+      "id": "darvishi-2024-ai-assistance-student-agency",
+      "title": "Impact of AI assistance on student agency",
+      "publisher": "Computers & Education",
+      "published": "2024-03",
+      "url": "https://doi.org/10.1016/j.compedu.2023.104967",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomised experiment in which AI prompts that improved peer feedback were later removed or replaced with self-check lists.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Students tended to rely on AI help rather than learn from it: when the help was taken away, their work slipped.",
+      "authors": "Darvishi A, Khosravi H, Sadiq S, Gašević D, Siemens G",
+      "venue": "Computers & Education",
+      "caveats": [
+        "University students.",
+        "One kind of task: writing peer feedback."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "darvishi-2024-ai-assistance-student-agency-1",
+          "statement": "Students tended to rely on, rather than learn from, AI assistance, and self-monitoring checklists only partly filled the gap when it was removed.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Students across 10 university courses",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers & Education, 2024-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large randomised experiment, in university courses."
+        }
+      ],
+      "sample": {
+        "n": 1625,
+        "unit": "university students"
+      },
+      "doi": "10.1016/j.compedu.2023.104967"
+    },
+    {
       "id": "klarin-2024-adolescents-genai-schoolwork",
       "title": "Adolescents’ use and perceived usefulness of generative AI for schoolwork: exploring their relationships with executive functioning and academic achievement",
       "publisher": "Frontiers in Artificial Intelligence",
@@ -2360,6 +2673,66 @@
       },
       "doi": "10.1371/journal.pone.0304013",
       "keyClaim": "pardos-2024-chatgpt-maths-hints-2"
+    },
+    {
+      "id": "stadler-2024-llm-vs-search-inquiry",
+      "title": "Cognitive ease at a cost: LLMs reduce mental effort but compromise depth in student scientific inquiry",
+      "publisher": "Computers in Human Behavior",
+      "published": "2024-11",
+      "url": "https://doi.org/10.1016/j.chb.2024.108386",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly assigned students to research a question using ChatGPT or a search engine, then rated their reasoning.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Students who researched with ChatGPT found it easier, but their reasoning was weaker than students who used a search engine.",
+      "authors": "Stadler M, Bannert M, Sailer M",
+      "venue": "Computers in Human Behavior",
+      "caveats": [
+        "Small sample of university students.",
+        "One task with an older model."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "stadler-2024-llm-vs-search-inquiry-1",
+          "statement": "Students using ChatGPT felt less mental effort but produced lower-quality reasoning and arguments than those using a search engine.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "University students researching a science question",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2024-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One small randomised experiment."
+        }
+      ],
+      "sample": {
+        "n": 91,
+        "unit": "university students"
+      },
+      "doi": "10.1016/j.chb.2024.108386"
     },
     {
       "id": "wu-2024-chatbots-learning-meta",
@@ -3307,6 +3680,73 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1145/3313831.3376727"
+    },
+    {
+      "id": "salvi-2025-gpt4-persuasion-debates",
+      "title": "On the conversational persuasiveness of GPT-4",
+      "publisher": "Nature Human Behaviour",
+      "published": "2025-05-19",
+      "url": "https://doi.org/10.1038/s41562-025-02194-6",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Pre-registered experiment pairing people in debates with a human or GPT-4, with or without personal details about them.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "When given a few personal details, an AI was more persuasive in debates than a human most of the time.",
+      "authors": "Salvi F, Horta Ribeiro M, Gallotti R, West R",
+      "venue": "Nature Human Behaviour",
+      "caveats": [
+        "Adults, short debates.",
+        "Personal details were limited to basic demographics."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "salvi-2025-gpt4-persuasion-debates-1",
+          "statement": "Where AI and human opponents were not equally persuasive, GPT-4 with personal information was more persuasive 64.4% of the time.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in short online debates",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Human Behaviour, 2025-05-19",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Debate pairs with unequal persuasiveness, 900 participants",
+          "figure": {
+            "value": 64.4,
+            "unit": "%",
+            "of": "of debates where personalised AI was more persuasive"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "A pre-registered randomised experiment, in adults and short debates."
+        }
+      ],
+      "sample": {
+        "n": 900,
+        "unit": "adult participants"
+      },
+      "doi": "10.1038/s41562-025-02194-6",
+      "keyClaim": "salvi-2025-gpt4-persuasion-debates-1"
     },
     {
       "id": "costello-2024-ai-dialogue-conspiracy-beliefs",
@@ -4294,6 +4734,61 @@
       ],
       "doi": "10.1073/pnas.1920498117",
       "keyClaim": "guess-2020-media-literacy-tips-1"
+    },
+    {
+      "id": "vaccari-2020-deepfakes-uncertainty-trust",
+      "title": "Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News",
+      "publisher": "Social Media + Society",
+      "published": "2020-01",
+      "url": "https://doi.org/10.1177/2056305120903408",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Showed people a political deepfake video in different versions and measured whether they were deceived, uncertain, or lost trust in news.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "United Kingdom",
+      "headline": "Deepfakes left people more uncertain than misled, and that uncertainty reduced their trust in news on social media.",
+      "authors": "Vaccari C, Chadwick A",
+      "venue": "Social Media + Society",
+      "caveats": [
+        "One deepfake video.",
+        "Adults, before today's more realistic fakes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vaccari-2020-deepfakes-uncertainty-trust-1",
+          "statement": "People were more likely to feel uncertain than to be misled by a deepfake, and this uncertainty reduced trust in news on social media.",
+          "question": "Can children tell what is real online?",
+          "population": "A large representative sample of UK adults",
+          "geography": "United Kingdom",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Media + Society, 2020-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One experiment with one video, in adults."
+        }
+      ],
+      "doi": "10.1177/2056305120903408"
     },
     {
       "id": "mcgrew-2018-civic-online-reasoning",

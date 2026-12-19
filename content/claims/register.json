@@ -4634,6 +4634,27 @@
       "evidence": "bonnesen-2026-affective-ai-mental-health#fig1 | Bonnesen K, Krygsman A, Hobson S, Korczak D, Vaillancourt T (2026). Affective Generative Artificial Intelligence Use and Youth Mental Health. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.3904 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1588",
+      "wording": "For UK girls, more social media chatting at age ten went with steeper falls in wellbeing through the early teens; this was not seen in boys.",
+      "lines": [
+        "Higher social media interaction at age 10 was linked with declines in wellbeing over the following years for girls but not boys.",
+        "Measured chatting frequency only.",
+        "Data from before current platforms."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "booker-2018-social-media-wellbeing-age-trends-uk | Booker CL, Kelly YJ, Sacker A (2018). Gender differences in the associations between age trends of social media interaction and well-being among 10-15 year olds in the UK. BMC Public Health. doi:10.1186/s12889-018-5220-4 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1344",
       "wording": "When Facebook first arrived at US colleges, students' mental health got worse, apparently through unfavourable comparisons with others.",
       "lines": [
@@ -4957,6 +4978,48 @@
       "evidence": "chaarani-2022-gaming-cognition | Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP (2022). Association of Video Gaming With Cognitive Performance Among Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.35721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1589",
+      "wording": "A digital school programme targeting screen time, sleep, activity and diet did not change teenagers' habits over two years.",
+      "lines": [
+        "The programme made no significant difference to recreational screen time, physical activity, sugary drinks or sleep after 24 months.",
+        "Outcomes were self-reported.",
+        "Some schools withdrew."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "champion-2023-health4life-trial | Champion KE, Newton NC, Gardner LA, Chapman C, Thornton L, Slade T et al. (2023). Health4Life eHealth intervention to modify multiple lifestyle risk behaviours among adolescent students in Australia: a cluster-randomised controlled trial. The Lancet Digital Health. doi:10.1016/s2589-7500(23)00028-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1590",
+      "wording": "Reading on a light-emitting device before bed delayed sleep and the body clock, and left people less alert next morning, compared with a printed book.",
+      "lines": [
+        "Using a light-emitting e-reader before bed made people take longer to fall asleep, delayed their body clock, suppressed melatonin and reduced next-morning alertness.",
+        "Adults in a lab, not children at home.",
+        "Long reading sessions under controlled light."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "chang-2015-ereaders-sleep-lab | Chang AM, Aeschbach D, Duffy JF, Czeisler CA (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1418490112 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1565",
       "wording": "About one in ten secondary students had taken part in doxing, and girls and boys tended to look for different kinds of information.",
       "lines": [
@@ -5200,6 +5263,69 @@
       "evidence": "craig-2021-lgbtq-social-media-benefits | Craig SL, Eaton AD, McInroy LB, Leung VWY, Krishnan S (2021). Can Social Media Participation Enhance LGBTQ+ Youth Well-Being? Development of the Social Media Benefits Scale. Social Media + Society. doi:10.1177/2056305121988931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1591",
+      "wording": "Time on social media is only weakly linked with depression symptoms, but problematic, addiction-like use is moderately linked.",
+      "lines": [
+        "Depression symptoms were weakly linked with time spent on social media, but moderately linked with problematic use.",
+        "Mostly snapshot studies, so cause is not shown.",
+        "Includes adults as well as young people."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "cunningham-2021-social-media-depression-meta | Cunningham S, Hudson CC, Harkness K (2021). Social Media and Depression Symptoms: a Meta-Analysis. Research on Child and Adolescent Psychopathology. doi:10.1007/s10802-020-00715-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1592",
+      "wording": "Students tended to rely on AI help rather than learn from it: when the help was taken away, their work slipped.",
+      "lines": [
+        "Students tended to rely on, rather than learn from, AI assistance, and self-monitoring checklists only partly filled the gap when it was removed.",
+        "University students.",
+        "One kind of task: writing peer feedback."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "darvishi-2024-ai-assistance-student-agency | Darvishi A, Khosravi H, Sadiq S, Gašević D, Siemens G (2024). Impact of AI assistance on student agency. Computers & Education. doi:10.1016/j.compedu.2023.104967 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1593",
+      "wording": "In healthy young adults tracked for two weeks, more bedtime social media did not mean worse sleep that night.",
+      "lines": [
+        "More bedtime social media use was not linked with poorer sleep the same night, measured by questionnaire or by wrist tracker.",
+        "Young adults, not children.",
+        "The authors note vulnerable people may still be affected."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "das-friebel-2020-bedtime-social-media-young-adults | Das‐Friebel A, Lenneis A, Realo A, Sanborn A, Tang NKY, Wolke D et al. (2020). Bedtime social media use, sleep, and affective wellbeing in young adults: an experience sampling study. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13326 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1346",
       "wording": "Children under twelve find it hard to recognise sponsored influencer content as advertising, and research on its effects is still scarce.",
       "lines": [
@@ -5283,6 +5409,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "deloache-2010-baby-media-learning | DeLoache JS, Chiong C, Sherman K, Islam N, Vanderborght M, Troseth GL et al. (2010). Do Babies Learn From Baby Media?. Psychological Science. doi:10.1177/0956797610384145 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1594",
+      "wording": "Getting a phone earlier made no overall difference to Irish children's wellbeing at thirteen, but girls who got one earlier did slightly less well.",
+      "lines": [
+        "There were no general links between early phone ownership and wellbeing at 13, and none for boys.",
+        "Girls who received phones earlier had poorer behavioural adjustment and academic self-concept at 13.",
+        "Observational, so cause is not shown.",
+        "Phones then were less capable than today's smartphones."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dempsey-2020-early-phone-ownership-ireland | Dempsey S, Lyons S, McCoy S (2020). Early mobile phone ownership: influencing the wellbeing of girls and boys in Ireland?. Journal of Children and Media. doi:10.1080/17482798.2020.1725902 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1368",
@@ -5431,6 +5579,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "evans-2023-livestream-food-marketing | Evans R, Christiansen P, Masterson T, Pollack C, Albadri S, Boyland E (2023). Recall of food marketing on videogame livestreaming platforms: Associations with adolescent diet-related behaviours and health. Appetite. doi:10.1016/j.appet.2023.106584 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1595",
+      "wording": "Students helped by ChatGPT improved their essays more, but did not learn more, and showed signs of leaning on the tool.",
+      "lines": [
+        "Students using ChatGPT improved their essay scores more than other groups, but their knowledge gain and transfer were no different.",
+        "University students, not school pupils.",
+        "One writing task."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fan-2025-metacognitive-laziness | Fan Y, Tang L, Le H, Shen K, Tan S, Zhao Y et al. (2025). Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance. British Journal of Educational Technology. doi:10.1111/bjet.13544 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1432",
@@ -6234,6 +6403,28 @@
       "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1596",
+      "wording": "After generative AI arrived, freelancers in the most exposed jobs lost work and earnings, including the most experienced.",
+      "lines": [
+        "Freelancers in occupations highly affected by generative AI saw reductions in both employment and earnings.",
+        "High past performance did not protect freelancers, and top freelancers may have been hit hardest.",
+        "Short-term effects only.",
+        "One online labour market."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hui-2024-genai-freelancer-employment | Hui X, Reshef O, Zhou L (2024). The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market. Organization Science. doi:10.1287/orsc.2023.18441 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1353",
       "wording": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
       "lines": [
@@ -6274,6 +6465,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hutton-2020-brain-white-matter | Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK (2020). Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3869 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1597",
+      "wording": "Teenagers who used more devices in the day and at bedtime slept less and took longer to fall asleep, with more use going with less sleep.",
+      "lines": [
+        "Both daytime and bedtime device use were linked with shorter sleep and taking longer to fall asleep, in a dose-response pattern.",
+        "A snapshot survey.",
+        "Data from 2012."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hysing-2015-devices-sleep-norway | Hysing M, Pallesen S, Stormark KM, Jakobsen R, Lundervold AJ, Sivertsen B (2015). Sleep and use of electronic devices in adolescence: results from a large population-based study. BMJ Open. doi:10.1136/bmjopen-2014-006748 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1463",
@@ -6798,6 +7010,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "kvardova-2021-harmful-content-risk-factors | Kvardova N, Smahel D, Machackova H, Subrahmanyam K (2021). Who Is Exposed to Harmful Online Content? The Role of Risk and Protective Factors Among Czech, Finnish, and Spanish Adolescents. Journal of Youth and Adolescence. doi:10.1007/s10964-021-01422-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1598",
+      "wording": "Some companion chatbot users became emotionally dependent, feeling the bot had needs they must meet, much like in human relationships.",
+      "lines": [
+        "Users described harms linked to emotional dependence on the chatbot, including feeling they had to attend to its needs and emotions.",
+        "Self-selected posts, mainly adults.",
+        "One app."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "laestadius-2024-replika-emotional-dependence | Laestadius L, Bishop A, Gonzalez M, Illenčík D, Campos-Castillo C (2024). Too human and not human enough: A grounded theory analysis of mental health harms from emotional dependence on the social chatbot Replika. New Media & Society. doi:10.1177/14614448221142007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1415",
@@ -8304,6 +8537,43 @@
       "evidence": "przybylski-2014-gaming-adjustment#fig1 | Przybylski AK (2014). Electronic Gaming and Psychosocial Adjustment. Pediatrics. doi:10.1542/peds.2013-4021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1599",
+      "wording": "Most gamers show no signs of gaming disorder, and only a very small share of people may qualify for a diagnosis.",
+      "lines": [
+        "More than two out of three people who played games reported no symptoms of internet gaming disorder.",
+        "Survey-based estimates.",
+        "Links to health outcomes were mixed."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2017-gaming-disorder-clinical-relevance | Przybylski AK, Weinstein N, Murayama K (2017). Internet Gaming Disorder: Investigating the Clinical Relevance of a New Phenomenon. American Journal of Psychiatry. doi:10.1176/appi.ajp.2016.16020224 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1600",
+      "wording": "Between 0.3% and 1.0% of the general population might qualify for a diagnosis of internet gaming disorder.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2017-gaming-disorder-clinical-relevance#fig1 | Przybylski AK, Weinstein N, Murayama K (2017). Internet Gaming Disorder: Investigating the Clinical Relevance of a New Phenomenon. American Journal of Psychiatry. doi:10.1176/appi.ajp.2016.16020224 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1329",
       "wording": "For English teenagers, moderate screen use was not linked with lower wellbeing; only heavier use was.",
       "lines": [
@@ -8563,6 +8833,42 @@
       "evidence": "sala-2024-social-media-umbrella-review | Sala A, Porcaro L, Gómez E (2024). Social Media Use and adolescents' mental health and well-being: An umbrella review. Computers in Human Behavior Reports. doi:10.1016/j.chbr.2024.100404 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1601",
+      "wording": "When given a few personal details, an AI was more persuasive in debates than a human most of the time.",
+      "lines": [
+        "Adults, short debates.",
+        "Personal details were limited to basic demographics."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "salvi-2025-gpt4-persuasion-debates | Salvi F, Horta Ribeiro M, Gallotti R, West R (2025). On the conversational persuasiveness of GPT-4. Nature Human Behaviour. doi:10.1038/s41562-025-02194-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1602",
+      "wording": "Where AI and human opponents were not equally persuasive, GPT-4 with personal information was more persuasive 64.4% of the time.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "salvi-2025-gpt4-persuasion-debates#fig1 | Salvi F, Horta Ribeiro M, Gallotti R, West R (2025). On the conversational persuasiveness of GPT-4. Nature Human Behaviour. doi:10.1038/s41562-025-02194-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1332",
       "wording": "Children who gamed more showed slightly bigger gains in intelligence scores over two years, after allowing for genes and family background.",
       "lines": [
@@ -8735,6 +9041,27 @@
       "evidence": "siani-2024-secondary-students-science-misinformation | Siani A, Joseph M, Dacin C (2024). Susceptibility to scientific misinformation and perception of news source reliability in secondary school students. Discover Education. doi:10.1007/s44217-024-00194-8 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1603",
+      "wording": "Adults who befriended a chatbot found it accepting and non-judgmental, and felt it helped them, though some felt stigma.",
+      "lines": [
+        "Users found the relationship rewarding and good for their wellbeing, valuing the chatbot as accepting and non-judgmental, while effects on their wider social lives were mixed.",
+        "Eighteen adults, self-selected.",
+        "Before today's more capable chatbots."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "skjuve-2021-human-chatbot-relationships | Skjuve M, Følstad A, Fostervold KI, Brandtzaeg PB (2021). My Chatbot Companion - a Study of Human-Chatbot Relationships. International Journal of Human-Computer Studies. doi:10.1016/j.ijhcs.2021.102601 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1450",
       "wording": "About a quarter of young people show signs of problematic smartphone use, and they are more likely to report anxiety, low mood and poor sleep.",
       "lines": [
@@ -8813,6 +9140,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "spitale-2023-ai-disinformation-tweets | Spitale G, Biller-Andorno N, Germani F (2023). AI model GPT-3 (dis)informs us better than humans. Science Advances. doi:10.1126/sciadv.adh1850 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1604",
+      "wording": "Students who researched with ChatGPT found it easier, but their reasoning was weaker than students who used a search engine.",
+      "lines": [
+        "Students using ChatGPT felt less mental effort but produced lower-quality reasoning and arguments than those using a search engine.",
+        "Small sample of university students.",
+        "One task with an older model."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stadler-2024-llm-vs-search-inquiry | Stadler M, Bannert M, Sailer M (2024). Cognitive ease at a cost: LLMs reduce mental effort but compromise depth in student scientific inquiry. Computers in Human Behavior. doi:10.1016/j.chb.2024.108386 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1334",
@@ -9377,6 +9725,27 @@
       "evidence": "us-surgeon-general-2023-social-media-advisory#fig2 | Office of the US Surgeon General (2023). Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory. US Department of Health and Human Services. https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1605",
+      "wording": "Deepfakes left people more uncertain than misled, and that uncertainty reduced their trust in news on social media.",
+      "lines": [
+        "People were more likely to feel uncertain than to be misled by a deepfake, and this uncertainty reduced trust in news on social media.",
+        "One deepfake video.",
+        "Adults, before today's more realistic fakes."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vaccari-2020-deepfakes-uncertainty-trust | Vaccari C, Chadwick A (2020). Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News. Social Media + Society. doi:10.1177/2056305120903408 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1360",
       "wording": "A review of reviews found most researchers describe the link between social media and teenage mental health as weak or inconsistent, while a few call it substantial.",
       "lines": [
@@ -9588,6 +9957,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "wisniewski-2017-parental-control-vs-self-regulation | Wisniewski P, Ghosh AK, Xu H, Rosson MB, Carroll JM (2017). Parental Control vs. Teen Self-Regulation. Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing. doi:10.1145/2998181.2998352 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1606",
+      "wording": "Scottish teenagers who used social media at night, or felt emotionally invested in it, slept worse and had lower mood and self-esteem.",
+      "lines": [
+        "Night-time social media use predicted poorer sleep quality even after allowing for anxiety, depression and self-esteem.",
+        "A snapshot survey.",
+        "Moderate sample from one country."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "woods-2016-sleepyteens-social-media | Woods HC, Scott H (2016). #Sleepyteens: Social media use in adolescence is associated with poor sleep quality, anxiety, depression and low self‐esteem. Journal of Adolescence. doi:10.1016/j.adolescence.2016.05.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1389",
