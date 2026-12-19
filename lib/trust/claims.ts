@@ -19,6 +19,12 @@ export function trustPageClaim(id: string, wording: string) {
     claim.wording === wording;
 }
 
+// One register entry, signed off by Ben and in date. For lines whose claim lives outside the trust page source.
+export function claimSignedOff(id: string) {
+  const matches = claims.filter(c => c.id === id);
+  return matches.length === 1 && signedOff(matches[0]);
+}
+
 // /trust is already live. Its additions follow the narrower /about release gate.
 export function trustClaim(wording: string, surface: string) {
   if (!servedPath("/about")) return false;

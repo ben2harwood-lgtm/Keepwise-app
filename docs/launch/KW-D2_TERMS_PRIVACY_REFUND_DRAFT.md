@@ -192,7 +192,9 @@ Stripe (payments). [DATABASE AND SIGN-IN PROVIDER] (holds your account and sends
 
 **How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
 accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
-is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account.
+is.
+
+**Payment records:** Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.
 
 **If you contact us** We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.
 
