@@ -1,6 +1,6 @@
 // Build-time switch shared by the session data, the sample and the adult keys.
 // Leave draft wording out of the embedded steps until it is cleared.
-export const courseHints = process.env.NEXT_PUBLIC_COURSE_HINTS === "1";
+export const courseHints = process.env.NEXT_PUBLIC_COURSE_HINTS === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
 
 function prompt(question: string, answerReason: string) {
   return courseHints ? { hints: [question], answerReason } : {};

@@ -1,9 +1,10 @@
 import { hmm, ok, type Route, type Step } from "../types";
 
 // Server-side only. Keep the practice out of both session JSON and paper until wording approval.
-const COURSE_INTERACTIONS = false;
+// On with KEEPWISE_COURSE_INTERACTIONS=1, or with the whole course bundle (NEXT_PUBLIC_COURSE_FULL=1, see components/course/features.md).
+const interactionsEnabled = () => process.env.KEEPWISE_COURSE_INTERACTIONS === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
 
-export function withInteractions(number: number, routes: readonly Route[], enabled = COURSE_INTERACTIONS): readonly Route[] {
+export function withInteractions(number: number, routes: readonly Route[], enabled = interactionsEnabled()): readonly Route[] {
   const extra = practice[number];
   if (!enabled || !extra) return routes;
   return routes.map(route => ({
@@ -14,10 +15,41 @@ export function withInteractions(number: number, routes: readonly Route[], enabl
 
 const source = ["Pause the poster.", "Find the club’s own list.", "Match the poster to the line about paint."];
 const image = ["Hold the photo back.", "Ask the photographer for the original.", "Compare the two pictures before choosing a label."];
+const chatbot = ["Leave the fact off for now.", "Find the book the chatbot named.", "Use the fact only if the book says it."];
+const photo = ["Stop before you upload anything.", "Ask your grown-up what the app really needs.", "Use a drawing or a made-up character instead."];
+const rules = ["Read the task sheet.", "Ask the teacher if the sheet doesn’t say.", "Use only the help that is allowed."];
+const trail = ["Keep the video to yourself.", "Find where it was first posted.", "Check the date and place before you share."];
+const ask = ["Don’t reply.", "Pick someone you trust.", "Ask them in person or on a number you already have."];
 const code = ["Leave the message.", "Find the number you already had for the desk.", "Call that number with an adult to check the booking."];
 
-// Short family rounds shared across ages. Based on the decisions in 3A.1/7, 6A.1/6 and 8A.1/5.
+// Short family rounds shared across ages. Sessions 3, 6 and 8 are based on the decisions in 3A.1/7, 6A.1/6 and 8A.1/5.
+// Sessions 2, 4, 5, 7 and 9 were added on 19 Dec after the exemplar benchmark (docs/content/course/exemplar-benchmark.md).
 const practice: Partial<Record<number, Step[]>> = {
+  2: [
+    {
+      kind: "phrase", title: "The tallest tree", lead: "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
+      options: [
+        hmm("The tallest tree in the park", "That’s what the answer is about. Which words make it sound like someone looked it up?"),
+        ok("is in the park’s own guide, page 3.", "A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact."),
+        hmm("is an oak by the pond.", "That’s the claim to check. Which words point to a source?"),
+      ],
+    },
+    {
+      kind: "order", title: "A fact for the poster",
+      lead: "A chatbot gives you a fact and names a book. How would you put it on your poster?",
+      items: [chatbot[2], chatbot[0], chatbot[1]], answer: chatbot,
+      hint: "What can wait while you look? You need the book before you can compare.",
+      feedback: "The book says the same thing. Now the fact can go up, with the book’s name under it.",
+    },
+    {
+      kind: "sort", title: "Homework helpers", lead: "Three messages arrive while you do your homework. What would you do with each one?",
+      messages: [
+        { text: "A chatbot says your school was built in 1902, “from the school history book”.", action: "Check first", why: "Find the history book, or ask the school office, before you use the date." },
+        { text: "Your friend at the table asks which colour pen you want for the title.", action: "Reply", why: "An ordinary question from someone beside you. Pick a colour." },
+        { text: "An unknown account says: copy this essay and don’t tell your teacher.", action: "Leave alone", why: "Don’t copy it. Show the message to an adult." },
+      ],
+    },
+  ],
   3: [
     {
       kind: "phrase", title: "The banner team", lead: "A friend wants you to share this. Which words set a deadline for posting it?",
@@ -40,6 +72,56 @@ const practice: Partial<Record<number, Step[]>> = {
         { text: "A friend says the hall plan gives every stall a sink. Can you put that on the sign?", action: "Check first", why: "Read the hall plan with an adult. Which stalls have sinks?" },
         { text: "Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?", action: "Reply", why: "You planned this together. You can pick a shape." },
         { text: "An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.", action: "Leave alone", why: "Leave the claim off the signs and show the request to an adult." },
+      ],
+    },
+  ],
+  4: [
+    {
+      kind: "phrase", title: "The quiz app", lead: "A new quiz app wants you to start. Which words ask for something that never goes in?",
+      options: [
+        hmm("Make your own quiz!", "That tells you what the app does. Which words ask for something about you?"),
+        hmm("Choose a colour for your quiz.", "A colour says nothing about you. Which words do?"),
+        ok("Type your home address to start.", "Your address is on the never-goes-in list. Close the box and show your grown-up."),
+      ],
+    },
+    {
+      kind: "order", title: "A story app wants your photo",
+      lead: "A story app asks for a photo of your face to make a character. What do you do?",
+      items: [photo[1], photo[2], photo[0]], answer: photo,
+      hint: "Before anything else, stop. Then think about what the app really needs.",
+      feedback: "A drawing makes a great character, and your face stays off the app.",
+    },
+    {
+      kind: "sort", title: "Before you type", lead: "Three things pop up while you use a chatbot for fun. What would you do with each one?",
+      messages: [
+        { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Keep going without them, or close it and tell an adult." },
+        { text: "Your cousin beside you asks which animal should star in your story.", action: "Reply", why: "That’s a fun question with nothing private in it. Pick an animal." },
+        { text: "An avatar app asks to use your camera.", action: "Check first", why: "Ask your grown-up first. A drawing or a made-up face may do the job." },
+      ],
+    },
+  ],
+  5: [
+    {
+      kind: "phrase", title: "The homework sheet", lead: "Which words on the sheet tell you what help is allowed?",
+      options: [
+        hmm("Write a story about winter.", "That’s the task. Which words say what help you can use?"),
+        ok("Use the class app to practise.", "Those words name the help. Use that app, and do the thinking yourself."),
+        hmm("Hand it in on Friday.", "That’s the deadline. Which words are about help?"),
+      ],
+    },
+    {
+      kind: "order", title: "Can I use AI for this?",
+      lead: "You want help with a school task. How do you find out what is allowed?",
+      items: [rules[2], rules[0], rules[1]], answer: rules,
+      hint: "Start with what you already have in front of you: the task.",
+      feedback: "The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.",
+    },
+    {
+      kind: "sort", title: "Group project chat", lead: "Your group is making a poster about rivers. What would you do with each message?",
+      messages: [
+        { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Reply", why: "The teacher picked the app. Go ahead and practise." },
+        { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply. Show the message to an adult." },
       ],
     },
   ],
@@ -68,6 +150,31 @@ const practice: Partial<Record<number, Step[]>> = {
       ],
     },
   ],
+  7: [
+    {
+      kind: "phrase", title: "The forwarded post", lead: "Which words show this message has been passed along before it reached you?",
+      options: [
+        hmm("School is shut tomorrow!", "That’s the claim. Which words show it has travelled?"),
+        hmm("Tell everyone!", "That asks you to pass it on. Which words show it has already been passed around?"),
+        ok("Forwarded many times", "Lots of forwards means you can’t see who wrote it. Find the first post, like the school’s own page."),
+      ],
+    },
+    {
+      kind: "order", title: "An old video?",
+      lead: "A video says it shows snow in your town today. How would you check before you share it?",
+      items: [trail[1], trail[2], trail[0]], answer: trail,
+      hint: "First, keep it to yourself. Then think about where it started.",
+      feedback: "The first post was two winters ago. You can leave it unshared and tell your friend.",
+    },
+    {
+      kind: "sort", title: "The class chat", lead: "Three posts appear in the class chat. What would you do with each one?",
+      messages: [
+        { text: "The school’s own app says: swimming tomorrow, bring a towel.", action: "Reply", why: "That’s the first post, from the school itself. Pack your towel." },
+        { text: "A screenshot with no name on it says the park is closed for good.", action: "Check first", why: "Find who posted it first, like the council or the park’s own page." },
+        { text: "An unknown account asks you to repost a clip and cut off the date.", action: "Leave alone", why: "Cutting the date hides where it came from. Leave it and tell an adult." },
+      ],
+    },
+  ],
   8: [
     {
       kind: "phrase", title: "The rehearsal room", lead: "A message about a room booking arrives. Which words try to rush you?",
@@ -90,6 +197,31 @@ const practice: Partial<Record<number, Step[]>> = {
         { text: "Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?", action: "Reply", why: "This is the question you expected. You can choose a song." },
         { text: "A stranger wants the sign-in code from your phone to unlock a bonus track.", action: "Leave alone", why: "Keep the code private. Show the message to a trusted adult." },
         { text: "A new number says the band has moved to a different hall. Can you tell everyone?", action: "Check first", why: "Ask the band leader using their saved number before passing on the change." },
+      ],
+    },
+  ],
+  9: [
+    {
+      kind: "phrase", title: "A worrying message", lead: "Which words try to stop you asking anyone for help?",
+      options: [
+        hmm("Your game account will close", "That’s the worry it wants you to feel. Which words keep you from asking?"),
+        ok("and don’t tell anyone.", "A secret is a tell. That’s the moment to ask someone you trust."),
+        hmm("unless you sign in here,", "That’s the ask. Which words try to keep it secret?"),
+      ],
+    },
+    {
+      kind: "order", title: "When you can’t tell",
+      lead: "A message worries you and you can’t tell if it’s real. What do you do?",
+      items: [ask[2], ask[0], ask[1]], answer: ask,
+      hint: "First, don’t answer. Then think about who you would ask.",
+      feedback: "Your grown-up opens the game app the usual way. The account is fine.",
+    },
+    {
+      kind: "sort", title: "Three messages", lead: "What would you do with each of these?",
+      messages: [
+        { text: "Grandma, from her usual number: “See you at Sunday lunch!”", action: "Reply", why: "Usual number, no tells, nothing asked. Say you’re looking forward to it." },
+        { text: "A new number: “It’s Dad, new phone. Send me the code that just came.”", action: "Check first", why: "Call Dad on the number you already have, with your grown-up." },
+        { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Leave alone", why: "Don’t reply. Show a trusted adult. You won’t be in trouble." },
       ],
     },
   ],

@@ -13,7 +13,7 @@ export const RECAP_TITLE = "Welcome back";
 export const FIRST_ROUTINE = "Pause, and call back on a number you already have.";
 
 export function twoPartEnabled() {
-  return process.env.COURSE_TWO_PART === "1";
+  return process.env.COURSE_TWO_PART === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
 }
 
 function pause(): Step {
@@ -47,7 +47,7 @@ function split(steps: Step[]): number {
 export function twoPartRoutes(routes: readonly Route[], routine: string): readonly Route[] {
   if (!twoPartEnabled()) return routes;
   return routes.map((route) => {
-    if (route.id !== "together") return route;
+    if (route.id !== "together" || route.steps.some((s) => s.title === PAUSE_TITLE)) return route;
     const at = split(route.steps);
     return {
       ...route,

@@ -1,9 +1,10 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 6: Real, changed or can't tell yet. Script: docs/content/course/session-06-real-changed-or-cant-tell-yet.md */
 const WALL = "Put it on the wall";
-const STICKER = "On the wall with a \"made picture\" sticker";
+const STICKER = "Wall plus a made sticker";
 const TRAY = "Leave it in the tray";
 
 const OPENING: Step[] = [
@@ -73,6 +74,12 @@ export const ROUTES: readonly Route[] = [
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time we found out the school's rule for AI help. Say the question we ask before we use AI on homework.",
+        example: ["Example: \"For this task, may I use AI to do this one thing?\""],
+      },
       ...OPENING,
       {
         kind: "read",
@@ -101,57 +108,72 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.image,
         title: "2. A sunset on three sites",
-        cards: [{ from: "Clue card", text: "It appears on three sites, but no one knows who took it." }],
+        cards: [{ from: "Clue card", text: "It is on three sites. None of them names who took it." }],
         options: [
-          hmm(WALL, "Three sites is where it was copied to, not where it came from.",
-            ["A visitor asks who took the sunset.", "Put it aside and look for a name."]),
           ok(TRAY, "Yes. Three sites is where it was copied to, not where it came from.",
             ["The sunset waits beside the other pictures.", "You can keep looking for the photographer."]),
+          hmm(WALL, "Three sites is where it was copied to, not where it came from.",
+            ["A visitor asks who took the sunset.", "Put it aside and look for a name."]),
+          hmm(STICKER, "We don't know it's made. We just can't tell yet.",
+            ["The sticker might be a guess too.", "Keep it aside and look for who took it."]),
         ],
       },
       {
         kind: "choice",
         ...help.image,
         title: "3. A mountain so perfect it looks made",
-        cards: [{ from: "Clue card", text: "Credited to a named photographer on a national park's own site." }],
+        cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
-          ok(WALL, "Yes. It looked too perfect, but it's real, and the park's site says who took it.",
+          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Write that name on the frame.",
             ["The mountain goes up with a name beside it.", "Visitors can follow the park’s credit."]),
           hmm(TRAY, "Saying \"fake\" would leave a real photographer's picture off the wall. What does the clue say?",
-            ["The wall could miss a real view.", "Look for a name on the park page."]),
+            ["The wall could miss a real view.", "Look for the name on the park page."]),
+          hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
+            ["The sticker would tell visitors something we don't know.", "Read the park page again."]),
         ],
       },
       {
         kind: "choice",
         ...help.image,
         title: "4. A robin",
-        cards: [{ from: "Clue card", text: "Taken by the class teacher, in the school's own newsletter." }],
+        cards: [{ from: "Clue card", text: "The class teacher says she took it. It is also in the school's newsletter." }],
         options: [
-          ok(WALL, "Yes. We know who took it.",
+          hmm(STICKER, "Nothing says this one was made. Check who took it.",
+            ["The sticker would say something we don't know.", "Ask who took the picture."]),
+          hmm(TRAY, "We know who took this one, so it doesn't need to wait.",
+            ["The robin might stay hidden.", "Look at the newsletter again."]),
+          ok(WALL, "Yes. We know who took it. Write her name on the frame.",
             ["The robin goes up beside its credit.", "Your class can find it in the newsletter."]),
-          hmm(TRAY, "We know exactly who took this one.",
-            ["The robin might stay hidden.", "Check who took the newsletter photo."]),
         ],
       },
       {
         kind: "choice",
         ...help.image,
         title: "5. A dragon the class made",
-        cards: [{ from: "Clue card", text: "Made by the class with an AI tool, and labelled by the teacher." }],
+        cards: [{ from: "Clue card", text: "The class made it with an AI tool. It would hang next to the real photos." }],
         options: [
-          hmm(WALL, "It's a made picture. How do people looking at the wall know?",
-            ["Someone might think the class met a dragon.", "Add a label about how you made it."]),
-          ok(STICKER, "Yes. It's made, and we say so.",
+          hmm("Put it up with the other photos", "People looking at the wall wouldn't know it's a made picture. How could they find out?",
+            ["Someone might think the class met a dragon.", "Add a note about how you made it."]),
+          ok(STICKER, "Yes. It's made, and we say so. Write on the sticker how the class made it.",
             ["Visitors notice the sticker.", "You can tell them how the class made the dragon."]),
+          hmm("Keep it off the wall for good", "Made pictures can be fun and honest if we say what they are.",
+            ["The class's work stays hidden.", "Try it again with a sticker."]),
         ],
       },
+      {
+        kind: "say",
+        title: "Our hold rule",
+        prompt: "Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it.",
+        example: ["Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\""],
+      },
+      ...exemplarSteps(6, "together"),
       ...WEEK_LATER,
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
-          "If I can't tell if a picture is real, I hold it and ask who shared it first.",
-          "Tonight, off-screen: next time a surprising picture arrives, say \"can't tell yet\" out loud and hold it.",
+          "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
+          "Mission: at tea this week, teach your hold rule to someone who wasn't here, such as Gran or a brother or sister. Say now: \"I will teach ____ on ____.\"",
         ],
       },
     ],
@@ -160,6 +182,12 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time you worked out where AI help is allowed. Say the question you ask the person in charge before you use it.",
+        example: ["Example: \"For this task, may I use AI to do this one thing?\""],
+      },
       {
         kind: "choice",
         ...help.image,
@@ -193,7 +221,7 @@ export const ROUTES: readonly Route[] = [
         title: "The four checks",
         body: [
           "Who posted it first. Does a second, independent place carry it. With an adult, a reverse image search. If still unsure, hold it.",
-          "Four posts arrive in a group chat. Decide each one: forward · wait · check somewhere else.",
+          "Four posts arrive in a group chat. Decide each one: forward · hold it · hold it and check somewhere else.",
         ],
       },
       {
@@ -204,10 +232,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Forward", "No trustworthy first source yet.",
             ["A rumour could reach the whole team.", "Pause and look for the original announcement."]),
-          ok("Hold it", "Yes. Nobody you can trust carries it.",
+          ok("Hold it and check somewhere else", "Yes. That is the routine. Nobody you can trust carries it yet, so keep it out of the chat and look for a separate report.",
             ["The rumour stops with you.", "You can wait for a separate report."]),
-          hmm("Check somewhere else", "Good instinct, and nowhere else has it yet. So hold it.",
-            ["The search turns up no other report.", "Keep the rumour out of the chat for now."]),
+          hmm("Tell the chat it's probably fake", "You can't tell yet either way. Hold it and look for who posted it first.",
+            ["The chat splits into believers and doubters.", "Say \"can't tell yet\" and look for the original."]),
         ],
       },
       {
@@ -232,7 +260,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Forward", "Thousands of reposts isn't a source.",
             ["The shark gains another audience.", "Hold the picture and trace the first post."]),
-          ok("Hold it", "Yes.",
+          ok("Hold it", "Yes. Reposts are copies, not witnesses. Look for who posted it first.",
             ["The ferry picture stays put.", "You can look beyond the reposts."]),
           hmm("Zoom in to check if the shark is a model", "Looking at the picture alone can't settle it. Who posted it first?",
             ["You zoom in and argue about the fins.", "Look for the first post instead."]),
@@ -258,8 +286,8 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Defend your call",
-        prompt: "Pick one post and say: \"It looked ____, but the trail showed ____, so I decided ____.\"",
-        example: ["Example: \"It looked strange, but the trail showed it came from a news outlet's own account, so I decided it was genuine.\""],
+        prompt: "Pick one post and say it to the adult: \"It looked ____, but the trail showed ____, so I decided ____.\" Then finish: \"If a surprising post arrives, then I ____.\"",
+        example: ["Example: \"It looked strange, but the trail showed it came from a news outlet's own account, so I decided it was genuine.\"", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
       {
         kind: "choice",
@@ -269,12 +297,13 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Forward", "Who posted it first?",
             ["A rumour about the supermarket could spread.", "Look for the first witness before sharing."]),
-          ok("Hold it", "Yes. Provenance, not pixels.",
+          ok("Hold it", "Yes. Provenance, not pixels. Look for who was there first.",
             ["The sighting stays unconfirmed.", "Nobody needs to act on it yet."]),
           hmm("Reply \"lol is that real?\"", "Replying spreads it to more people. Hold it and look for who posted it first.",
             ["Others join in with guesses.", "The sighting is still unconfirmed."]),
         ],
       },
+      ...exemplarSteps(6, "alongside"),
       {
         kind: "choice",
         ...help.image,
@@ -308,7 +337,8 @@ export const ROUTES: readonly Route[] = [
         title: "Provenance, not pixels",
         body: [
           "How it looks doesn't settle it. Where it came from does.",
-          "Tonight, off-screen: next time a surprising picture arrives, say \"can't tell yet\" out loud and hold it.",
+          "Mission: before the weekend, show a friend in your group chat how you'd trace one surprising post. Say now: \"I will show ____ on ____.\"",
+          "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
       },
     ],
@@ -317,6 +347,12 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then walks the adult through a trail. About 20 to 25 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Last time",
+        prompt: "Last time you learned that for coursework you ask first and keep a log. Say what the log holds and who you ask.",
+        example: ["Example: \"The tool, the date, my prompt and its answer. I ask the teacher who set the task.\""],
+      },
       {
         kind: "choice",
         ...help.image,
@@ -387,7 +423,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Share", "No trustworthy first source.",
             ["A friend could set off without money for a fare.", "Check the operator’s terms before sharing."]),
-          ok("Hold", "Yes. No trustworthy first source.",
+          ok("Hold", "Yes. No trustworthy first source. Check the operator's own site before anyone plans a trip.",
             ["Your travel budget still includes the fare.", "You can check the offer first."]),
           hmm("Share it with \"is this real??\"", "Sharing with a question still spreads it. Hold it and check the operator's site.",
             ["Friends pass it on without the question.", "The operator's site says nothing."]),
@@ -396,9 +432,10 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Walk the adult through a trail",
-        prompt: "The adult can pick one surprising post from their own feed, if they want to. Walk them through the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\"",
-        example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it."],
+        prompt: "The adult can pick one surprising post from their own feed, if they want to. Teach them the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\" Then say your plan: \"If a surprising post arrives, then I ____.\"",
+        example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
+      ...exemplarSteps(6, "hard-cases"),
       {
         kind: "choice",
         ...help.image,
@@ -430,7 +467,10 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
-        body: ["Tonight, off-screen: next time a surprising picture arrives, say \"can't tell yet\" out loud and hold it."],
+        body: [
+          "Mission: this week, when someone in your group chat shares a surprising clip, ask who posted it first before you react. Say now which chat and which day: \"I will do this in ____ on ____.\"",
+          "If a surprising post arrives, then I hold it and check somewhere else.",
+        ],
       },
     ],
   },

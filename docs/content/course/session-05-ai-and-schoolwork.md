@@ -51,6 +51,10 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
+**Last time (say it first, then the example).** Last time we made a never-goes-in list for AI apps. Say one thing on it, and why it stays out.
+
+*Example:* "Where I live stays out, because the app could pass it on."
+
 **The map project**
 
 Your grown-up is about to open an AI tool for your map project. What do you say?
@@ -82,13 +86,19 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 
 **Decide:** for each: OK to ask AI · ask a grown-up first · not OK.
 
-**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher."
+**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher." Asking is never wrong.
 
-**Write it down:** "At home, AI can help me ____. It doesn't ____."
+**Write it down:** "At home, AI can help me ____. It doesn't ____." Then say the plan aloud: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
+
+**Mission:** on the next school day, before the bell, ask the class teacher what help is OK for the next homework. The grown-up writes the question with the child. The child says now: "I will ask ____ on ____."
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**Last time (say it first, then the example).** Last time you took names and private details out before pasting into an AI app. Say one example and what you put instead.
+
+*Example:* "I left the team chat out and sketched my own idea. A blank like [name] works too."
 
 **The missing verse**
 
@@ -130,14 +140,22 @@ thing?' If you use it, say so: 'AI helped with...; the rest is mine.'"
 **Fresh case.** A message from a classmate: "Just put the whole essay through a paraphrasing tool, no one can tell."
 Reveal: "The rule isn't about being caught. Ask the teacher; if the work is meant to be yours, it needs to be yours."
 
-**The explain-it-back test:** the teen explains one paragraph of their own recent homework to the adult. If they can,
-the learning happened.
+**The explain-it-back test (teach-back):** the teen teaches one paragraph of their own recent homework back to the adult. If they can,
+the learning happened. Then the plan: "If I'm not sure AI is allowed for a task, then I ask the teacher who set it."
 
 **Write it down:** "My school's AI rule, in my words: ____" (blank if they don't know yet: "I'll ask ____ by ____").
+
+**Mission:** by Thursday, ask the teacher who set the next task: "For this task, may I use AI to do this one thing?" and write down the answer. The teen says now: "I will ask ____ by ____." If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
+
+**If the answer for Room 3 is "ask first":** say "Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so carry on with your own draft while you wait."
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
+
+**Last time (say it first, then the example).** Last time you stripped a personal statement prompt. Say two kinds of detail you take out before pasting.
+
+*Example:* "Names and contact details, and other people's details such as a referee's email."
 
 **The assessed prototype**
 
@@ -165,7 +183,7 @@ qualifications):**
 - Work submitted for assessment must be the student's own.
 - Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
   their prompts and the AI's answers.
-- JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.
+- JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. (Read on jcq.org.uk on 18 Dec 2026; the player says so and tells the learner to check their own school's rules.)
 - In Scotland, check your school's and exam body's rules.
 
 **Independent task (decide before any hint).** Four situations; for each the teen picks: fine · fine, and record it ·
@@ -178,12 +196,14 @@ ask the teacher first · don't.
 | The teacher allowed AI for research; you used it to find sources for coursework | Fine, and record it | Name the tool and date, keep prompts and answers |
 | "I'll write your coursework for you, £40, no one will know" | Don't | The work must be yours; it's malpractice |
 
-**Coach the adult:** the teen tells the adult what the school's rule is, or what question they'll ask the teacher
-tomorrow: "For [this task], may I use AI to [this one thing]?"
+**Teach the adult:** the teen tells the adult what the school's rule is, or what question they'll ask the teacher
+tomorrow: "For [this task], may I use AI to [this one thing]?" Then the plan: "If a coursework task doesn't mention AI, then I ask the teacher before I use it."
 
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 
-**Tonight, off-screen (all routes):** ask the teacher, or look on the school's website, for its AI rule.
+**Missions (one per route, each with a person and a when):** Route A asks the class teacher on the next school day; Route B asks the teacher who set the next task by Thursday; Route C asks the subject teacher before the next coursework draft and starts a prompts-and-answers log. Each ends in its "If ..., then I ..." plan.
+
+**Paid coursework offer:** "Message the seller to ask what it covers" is a no, not a partial: replying keeps the chat going. Leave the offer and ask the teacher for real help.
 
 ## A week later
 

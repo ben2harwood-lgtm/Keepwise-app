@@ -1,4 +1,6 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
+import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 2: AI writes, it doesn't know. Script of record: docs/content/course/session-02-ai-writes-it-doesnt-know.md */
@@ -17,7 +19,7 @@ const OPENING: Step[] = [
         ["The quiz could give everyone the wrong boat name.", "Leave a gap beside the boat."]),
       ok("“Leave that answer blank for now.”", "There’s room to fill it in later. Where could you find the words in the logbook?",
         ["The quiz sheet has a little gap.", "There’s time to find the boat’s name."]),
-      hmm("“Ask the chatbot to say it again.”", "It could give you the same name twice without having read the book.",
+      hmm("“Ask the chatbot to say it again, to be sure.”", "It could give you the same name twice without having read the book.",
         ["Blue Plum pops up twice.", "Put the two answers aside and find the book."]),
     ],
   },
@@ -32,6 +34,8 @@ const OPENING: Step[] = [
         ["You hear pages turning.", "The archivist has the logbook open."]),
       hmm("Quiz help", "The number came from the same answer as the boat’s name. Who keeps the original book?",
         ["Nobody reads from the book.", "Look for the place that keeps it."]),
+      hmm("Town library information desk", "Asking the library is never wrong, and they may help find the book. The logbook itself is kept by the archive. Who has it open?",
+        ["The library desk looks for the logbook.", "Try the place that keeps it."]),
     ],
   },
 ];
@@ -61,6 +65,8 @@ const WEEK_LATER: Step[] = [
     contacts: [
       hmm("Guide orders", "That number is part of the script too. Where else could you go?",
         ["You reach a queue for orders.", "Try someone with a guide handy."]),
+      hmm("Town newsletter editor", "The editor may have printed the story, but may not have the hall's guide. Who keeps the guide?",
+        ["The editor says they copied it from somewhere.", "Try the place that keeps the guide."]),
       ok("Moss Hall desk", "The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.",
         ["The desk opens the guide.", "You can listen for the part about the bell."]),
     ],
@@ -70,14 +76,20 @@ const WEEK_LATER: Step[] = [
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Sit side by side. The adult reads aloud. About 18 minutes, or two sittings.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "Last time, a message asked for something and we called back on a number we already had. Say out loud what we did, and why. The grown-up listens.",
+        example: ["Example: \"We left the code alone and called Grandma on the number we already had.\"", "Grown-up: if they can't remember, say \"That's fine, here's a clue: it began with a pause.\" Then move on."],
+      },
       ...OPENING,
       {
         kind: "read",
         title: "A word machine",
         body: [
-          "A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes they are, and sometimes it makes things up, even books that don't exist.",
+          "A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes they are, and sometimes they aren't.",
           "So we find it before we use it.",
         ],
       },
@@ -106,7 +118,7 @@ export const ROUTES: readonly Route[] = [
         title: "Which card says it?",
         lead: "Tap the card that really says an octopus has three hearts.",
         options: [
-          ok("The aquarium fact sheet", "Yes. That card says three hearts. The fact is true!",
+          ok("The aquarium fact sheet", "Yes. That card says three hearts. Now we have a source we can see.",
             ["Your friend finds the line about hearts.", "You can put the sheet beside the fact."]),
           hmm("The news story about Ink", "That story is about an octopus, but it doesn't say anything about hearts.",
             ["The class hears how Ink escaped.", "Look for a line about hearts instead."]),
@@ -118,7 +130,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "Keep the fact, use the real source",
         body: [
-          "The fact is true, and the aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.",
+          "The aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.",
         ],
       },
       {
@@ -128,21 +140,28 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Chatbot", text: "Bananas grow on trees. Source: The Big Book of Fruit, page 12." },
         cards: [{ from: "Garden centre card", text: "Bananas grow on very large plants that look like trees, but they are not trees." }],
         options: [
-          no("Bananas grow on trees", "Look at what the garden centre card says.",
+          no("Bananas grow on trees, which is what the chatbot said it was", "Look at what the garden centre card says.",
             ["A friend draws a tree beside your answer.", "Read the last few words on the card together."]),
-          ok("Bananas grow on big plants that look like trees", "Yes. The source corrects the chatbot, so we use what the source says.",
+          ok("Bananas grow on big tree-like plants", "Yes. The source corrects the chatbot, so we use what the source says.",
             ["Your friend spots the difference.", "The label now describes the plant."]),
           hmm("Ask the chatbot if it's sure", "It might say yes again, just as confidently. What does the garden centre card say?",
             ["The chatbot says it's sure and repeats the answer.", "Read the card together to settle it."]),
         ],
       },
+      ...exemplarSteps(2, "together"),
       ...WEEK_LATER,
+      teachBack("Teach it back", "Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. No peeking.", [
+        "Example: \"We find it before we use it. The chatbot named a book, so we looked for the book.\"",
+        "Grown-up, ask one question: \"What did we do when we couldn't find the book?\" A pause is fine.",
+      ]),
+      ifThen("Finish this plan out loud: \"If a chatbot gives me a fact and a book or a page number, then I ...\"",
+        "Example: \"If a chatbot gives me a fact and a book, then I look for the book before I use the fact.\""),
       {
         kind: "end",
         title: "Rule two: find it before you use it",
         body: [
           "Before I put an AI fact in my work, I find it somewhere we trust.",
-          "Tonight, off-screen: the grown-up asks a chatbot on their own account, while you watch, for a fact about your favourite animal. Then find it in a book or on a trusted site.",
+          "Mission this week: pick one person at home, say their name now, and choose the day. Ask them for a fact about your favourite animal, then find it together in a book or on a trusted site, without using a chatbot on your own account.",
         ],
       },
     ],
@@ -151,6 +170,12 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.",
+        example: ["Example: \"Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number.\"", "Adult: if a part is missing, say \"Good start. What else was on the list?\" Don't give the answer."],
+      },
       {
         kind: "choice",
         ...help.source,
@@ -177,6 +202,8 @@ export const ROUTES: readonly Route[] = [
             ["The secretary pulls up the report.", "You can check the final result together."]),
           hmm("Stadium facts line suggested by the tool", "That suggestion came from the caption writer too.",
             ["You hear the same result again.", "Try someone who keeps match records."]),
+          hmm("School sports page editor", "Asking is never wrong, and the editor may know. But they only have what was sent to them. Who keeps the match record?",
+            ["The editor has the draft caption.", "Try the club that played."]),
         ],
       },
       {
@@ -193,11 +220,11 @@ export const ROUTES: readonly Route[] = [
           { from: "Encyclopedia", text: "The Eiffel Tower was completed on March 31, 1889 for the 1889 World Fair." },
         ],
         options: [
-          no("Hand it in as it is", "Check each sentence against the sources first.",
+          no("Hand it in as it is, then fix any mistakes later", "Check each sentence against the sources first.",
             ["An unchecked quote could slip into the briefing.", "Split the draft into separate claims."]),
           ok("Check each sentence", "Good. One at a time.",
             ["Three separate lines sit in front of you.", "Each can have its own verdict."]),
-          hmm("Hold all of it", "Holding is careful, but some of it can be checked now. Try it.",
+          hmm("Hold all of it until I have checked it", "Holding is careful, but some of it can be checked now. Try it.",
             ["The briefing could lose a useful fact.", "Check one sentence at a time."]),
         ],
       },
@@ -223,7 +250,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Ask them where they read it", "A date someone remembers isn't a source yet. Look for the launch and landing dates in a record.",
             ["They say they just remember it.", "Check both dates in the same record."]),
-          no("They're right, change it back", "Famous isn't the same as right.",
+          no("They're right, change it back to July 20", "Famous isn't the same as right.",
             ["The two events could get mixed up again.", "Label the launch and landing separately."]),
           ok("Famous isn't the same as right", "Yes. July 20 is when they landed. The launch was July 16.",
             ["The familiar date keeps its own place.", "The launch date stays beside its source."]),
@@ -237,9 +264,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Keep it, with a footnote to the encyclopedia", "Yes. The source supports it.",
             ["A reader can find the tower entry.", "The dates line up."]),
-          hmm("Strike it", "The encyclopedia says the same date. This one is backed.",
+          hmm("Strike it out, since the AI got Apollo wrong", "The encyclopedia says the same date. This one is backed.",
             ["The briefing would lose a checked fact.", "Match the tower dates again."]),
-          hmm("Hold it", "We can check this one, and it matches.",
+          hmm("Hold it until we have checked it another way", "We can check this one, and it matches.",
             ["The date could sit unused.", "Read it back against the encyclopedia."]),
         ],
       },
@@ -267,14 +294,15 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Museum card", text: "Old St Paul's was destroyed in the fire. The new cathedral was designed by Sir Christopher Wren." }],
         lead: "What can you keep, what do you correct, and what stays \"not checked yet\"?",
         options: [
-          no("Keep it all", "Check the architect against the museum card.",
+          no("Keep it all as written, since most of it matches the card", "Check the architect against the museum card.",
             ["The bakery might get the museum’s credit.", "Match each detail to a line in the source."]),
-          ok("Keep \"St Paul's was destroyed\", correct Newton to Wren, hold the date and the bakery", "Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.",
+          ok("Keep St Paul's, correct Newton to Wren, hold the rest", "Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.",
             ["Your reader can check the cathedral and its architect.", "The other details wait."]),
-          hmm("Throw it all out", "Some of it is backed by the card. Throwing out true things has a cost too.",
+          hmm("Throw it all out and ask the AI to write a new summary", "Some of it is backed by the card. Throwing out true things has a cost too.",
             ["A checked detail would vanish too.", "Keep what the museum actually backs."]),
         ],
       },
+      ...exemplarSteps(2, "alongside"),
       {
         kind: "choice",
         ...help.source,
@@ -284,7 +312,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Say I’ll get the details before we plan the trip", "There’s time to find out whether you need to book.",
             ["Your cousin leaves the diary open.", "You can check the workshop time before travelling."]),
-          hmm("Tell everyone to turn up on Wednesday", "You could make the trip and miss out if you need a booking.",
+          hmm("Tell everyone to turn up on Wednesday, since the planner said so", "You could make the trip and miss out if you need a booking.",
             ["Someone could arrive too early.", "Hold the invitation and check the leaflet."]),
           hmm("Tell my cousin there’s no workshop", "You haven’t found out either way yet.",
             ["Your cousin might miss the workshop.", "Find the programme before ruling it out."]),
@@ -299,16 +327,24 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Day trips line in the AI answer", "The planner supplied that number as well as the day.",
             ["The same trip suggestion comes back.", "Try the venue itself."]),
+          hmm("Cousin", "Your cousin can come, but may not know the timetable either. Who prints the leaflet?",
+            ["Your cousin hasn't seen the leaflet.", "Try the venue itself."]),
           ok("Ripple Mill desk", "The desk reads this summer’s entry. “Glass workshop, Wednesdays, drop in any time after lunch.” You can plan the visit and name the leaflet.",
             ["The desk opens the leaflet.", "You can plan around the printed time."]),
         ],
       },
+      teachBack("Teach it back", "Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. No notes.", [
+        "Example: \"A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest.\"",
+        "Adult, ask one question: \"What do you do with something nobody has found?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If an AI gives me a date, a quote or a source, then I ...\"",
+        "Example: \"If an AI gives me a quote, then I look for the quote in the original before I use it.\""),
       {
         kind: "end",
         title: "Find it before you use it",
         body: [
           "A footnote for what a source backs, a correction for what a source contradicts, and \"not checked yet\" for the rest.",
-          "Tonight, off-screen: show an adult one thing a chatbot got wrong, and where you found the right answer.",
+          "Mission this week: choose one person, such as a sibling, a friend or a grandparent, and a day. Show them one thing a chatbot got wrong and where you found the right answer.",
         ],
       },
     ],
@@ -317,6 +353,12 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then shows the adult. About 20 to 25 minutes.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it out loud. The adult listens.",
+        example: ["Example: \"Anyone can know a few details. I hang up and call the bank on a number I already have.\""],
+      },
       {
         kind: "choice",
         ...help.source,
@@ -341,6 +383,8 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Discounts desk listed in the AI reply", "You’d be relying on another detail from that reply.",
             ["The desk repeats the discount without checking quantities.", "Try the printer directly."]),
+          hmm("Friend who printed posters last year", "A friend can tell you what happened for them. This year's price list may differ. Who has the current one?",
+            ["Your friend remembers a different price.", "Try the printer directly."]),
           ok("Ink Orchard orders", "The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.",
             ["The printer finds the terms for student orders.", "You can compare them with your print run."]),
         ],
@@ -410,6 +454,7 @@ export const ROUTES: readonly Route[] = [
             ["The same unsupported figure could slip back in.", "Replace it with the advice on the page."]),
         ],
       },
+      ...exemplarSteps(2, "hard-cases"),
       {
         kind: "choice",
         ...help.source,
@@ -436,13 +481,21 @@ export const ROUTES: readonly Route[] = [
             ["The office finds your pass type.", "You can check the Sunday entry together."]),
           hmm("Fares helpline supplied by the chatbot", "The chatbot wrote both the answer and the contact details.",
             ["The helpline repeats the chatbot’s fare.", "Check with whoever issued the pass."]),
+          hmm("Friend with the same pass", "A friend can say what happened to them. Passes can differ. Who issued yours?",
+            ["Your friend has not used the Sunday shuttle.", "Check with whoever issued the pass."]),
         ],
       },
+      teachBack("Teach it back", "Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. No notes.", [
+        "Example: \"The journal was real but the article wasn't in it. A reference only counts if I can find it and it says that.\"",
+        "Adult, ask one question: \"What would you write instead?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If an AI gives me a reference or a figure for my work, then I ...\"",
+        "Example: \"If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out.\""),
       {
         kind: "end",
         title: "Your rule for citations from AI",
         body: [
-          "Show the adult how to check one AI-provided reference in under two minutes, on their own example if they have one.",
+          "Mission this week: pick one adult or classmate and a day. Show them how to check one AI-provided reference in under two minutes, on their own example if they have one.",
           "My rule: I only cite what I've found and read myself.",
         ],
       },
