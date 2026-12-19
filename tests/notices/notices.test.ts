@@ -611,7 +611,10 @@ describe("notices job", () => {
         expect(body).toContain("5 to 10 working days");
         expect(body).toContain("You have asked for a full refund");
       }
-      if (action === "end-now") expect(body).toContain("we will refund it to your card");
+      if (action === "end-now") {
+        expect(body).toContain("you are entitled to a full refund to your original payment method");
+        expect(body).toContain("This email does not confirm that a refund has been issued");
+      }
       expect(body).not.toMatch(/we have requested/i);
       if (past_due) expect(body).not.toMatch(/no further payment/i);
       expect(body).not.toMatch(/opaque|unsubscribe|<img/i);
