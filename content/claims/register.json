@@ -4363,7 +4363,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4379,7 +4381,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4395,7 +4399,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4411,7 +4417,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4427,7 +4435,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4443,7 +4453,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4459,7 +4471,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4476,7 +4490,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4493,7 +4509,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4510,7 +4528,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4526,7 +4546,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4542,7 +4564,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4558,7 +4582,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4574,7 +4600,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -4590,7 +4618,9 @@
       "evidence": "app/auth/delete-account/route.ts, supabase/migrations/kwe_deletion_queue.sql and tests/deletion-loop.test.tsx. Hosted and device verification pending.",
       "scope": "Adult account deletion on the website and in store apps.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
     },
     {
@@ -6111,7 +6141,9 @@
       "evidence": "app/privacy/page.tsx FreePrivacy and AccountPrivacy describe request details. Ben to verify against hosting arrangements.",
       "scope": "Page requests on the free and account sites.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Hosting or request processing changes."
     },
     {
@@ -6127,7 +6159,9 @@
       "evidence": "app/privacy/page.tsx AccountPrivacy describes the email address, account creation and last sign-in time.",
       "scope": "Adult accounts when sign-in is available.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Account records or sign-in change."
     },
     {
@@ -6143,7 +6177,9 @@
       "evidence": "app/privacy/page.tsx AccountPrivacy lists payment amounts, dates, refunds and provider references.",
       "scope": "When the notice covers memberships or past purchases.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Payment record handling changes."
     },
     {
@@ -6159,7 +6195,9 @@
       "evidence": "CLM-001, lib/first-phone/browser.ts and tests/first-phone-consent.test.tsx. Saving is optional.",
       "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "CLM-001 is withdrawn or first-phone data leaves the browser."
     },
     {
@@ -6303,7 +6341,9 @@
       "evidence": "CLM-002 and tests/questionnaire-pii.test.ts cover the first-phone inputs.",
       "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
     },
     {
@@ -6319,7 +6359,9 @@
       "evidence": "Ben to confirm across the site. CLM-021 covers advertising and tracking cookies only.",
       "scope": "KeepWise site.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Advertising is introduced."
     },
     {
@@ -6335,7 +6377,9 @@
       "evidence": "Ben to confirm all data-sharing arrangements. The existing privacy notice alone does not establish this promise.",
       "scope": "KeepWise site and account data.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Data-sharing arrangements change."
     },
     {
@@ -6347,7 +6391,9 @@
       "evidence": "lib/first-phone/choices.ts accepts only age band, phone choices and app IDs. parseChoices rejects extra fields, names and uploads. See tests/first-phone-plan.test.tsx.",
       "scope": "Only after CLM-877, referring to child names and screenshots in the first-phone plan. Requires CLM-002.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
     },
     {
