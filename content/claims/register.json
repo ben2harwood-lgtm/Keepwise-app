@@ -4247,6 +4247,27 @@
       "evidence": "bhatt-2026-conversational-ai-development | Bhatt AH, Nimbalkar SM, Nimbalkar AS (2026). Conversational artificial intelligence and children’s social-emotional development: a scoping review. European Journal of Pediatrics. doi:10.1007/s00431-026-07487-0 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1409",
+      "wording": "Parents who share about their children online wrestle with whose story it is to tell, and what it may mean for the child later.",
+      "lines": [
+        "Parent bloggers grappled with ethical dilemmas, because sharing their own parenting inevitably made aspects of their children's lives public.",
+        "A small group of parent bloggers, not typical parents.",
+        "Describes dilemmas, not their effects on children."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "blum-ross-2017-sharenting | Blum-Ross A, Livingstone S (2017). “Sharenting,” parent blogging, and the boundaries of the digital self. Popular Communication. doi:10.1080/15405702.2016.1223300 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1343",
       "wording": "In the years a teenager's social media use went up, their depressive symptoms tended to rise too.",
       "lines": [
@@ -4388,6 +4409,27 @@
       "evidence": "bustamante-2023-executive-function | Bustamante JC, Fernández-Castilla B, Alcaraz-Iborra M (2023). Relation between executive functions and screen time exposure in under 6 year-olds: A meta-analysis. Computers in Human Behavior. doi:10.1016/j.chb.2023.107739 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1410",
+      "wording": "Most young people use game-streaming platforms casually or socially, but a smaller group shows signs of problematic use.",
+      "lines": [
+        "The survey identified four groups of gamers and viewers: casual, social, hobby and problematic, with heavier users more often in the hobby and problematic groups.",
+        "A single survey sample.",
+        "Covers watching game streams, not young people streaming themselves."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "cabeza-ram-rez-2021-game-streaming-youth | Cabeza-Ramírez LJ, Muñoz-Fernández GA, Santos-Roldán L (2021). Video Game Streaming in Young People and Teenagers: Uptake, User Groups, Dangers, and Opportunities. Healthcare. doi:10.3390/healthcare9020192 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1305",
       "wording": "Children who use, or even just have, a phone or tablet in the bedroom at night are more likely to sleep too little and too poorly.",
       "lines": [
@@ -4472,6 +4514,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "coates-2019-influencer-snacks | Coates AE, Hardman CA, Halford JCG, Christiansen P, Boyland EJ (2019). Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial. Pediatrics. doi:10.1542/peds.2018-2554 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1411",
+      "wording": "People find two-step login a little annoying but easy, and once they have used it they are more likely to switch it on elsewhere.",
+      "lines": [
+        "Two-factor authentication users found it annoying but fairly easy to use, believed it made accounts more secure, and positive experience sometimes led them to turn it on for other accounts.",
+        "One university setting.",
+        "Self-reported opinions."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "colnago-2018-two-factor-adoption | Colnago J, Devlin S, Oates M, Swoopes C, Bauer L, Cranor L et al. (2018). “It's not actually that horrible”. Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3173574.3174030 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1346",
@@ -4698,6 +4761,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "fortunato-2026-body-image-meta | Fortunato L, Gullo S, Muscolino A, La Tona A, Rodgers RF, Lo Coco G (2026). Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis. Adolescent Research Review. doi:10.1007/s40894-026-00285-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1412",
+      "wording": "School anti-bullying programmes reduce bullying and improve mental health, by a small amount per child that adds up across a whole school.",
+      "lines": [
+        "Anti-bullying interventions reduced bullying and improved mental health problems, with small effects that did not fade during follow-up.",
+        "Effects per child were small.",
+        "Covers all bullying, not online bullying specifically."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fraguas-2021-anti-bullying-rcts | Fraguas D, Díaz-Caneja CM, Ayora M, Durán-Cutilla M, Abregú-Crespo R, Ezquiaga-Bravo I et al. (2021). Assessment of School Anti-Bullying Interventions. JAMA Pediatrics. doi:10.1001/jamapediatrics.2020.3541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1351",
@@ -5157,6 +5241,27 @@
       "evidence": "kosmyna-2025-your-brain-on-chatgpt | Kosmyna N, Hauptmann E, Yuan Y, Situ J, Liao X, Beresnitzky AV et al. (2025). Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task. arXiv. doi:10.48550/arxiv.2506.08872 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1413",
+      "wording": "Young people who cyberbully others tend to see aggression as normal, while those targeted report more stress and distress.",
+      "lines": [
+        "Among the strongest links with cyberbullying others were beliefs that aggression is normal and moral disengagement; being cyberbullied was strongly linked with stress.",
+        "The direction of the links is unclear.",
+        "Some estimates rest on few studies."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kowalski-2014-cyberbullying-meta | Kowalski RM, Giumetti GW, Schroeder AN, Lattanner MR (2014). Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.. Psychological Bulletin. doi:10.1037/a0035618 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1378",
       "wording": "AI chatbots have an empathy gap: they can respond badly when children share personal things, so they need child-centred design.",
       "lines": [
@@ -5178,6 +5283,49 @@
       "evidence": "kurian-2025-empathy-gap | Kurian N (2025). ‘No, Alexa, no!’: designing child-safe AI and protecting children from the risks of the ‘empathy gap’ in large language models. Learning, Media and Technology. doi:10.1080/17439884.2024.2367052 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1414",
+      "wording": "Young people with emotional problems or a taste for risk see more harmful content online, and good family relationships seem to protect them.",
+      "lines": [
+        "In all three countries, emotional problems and sensation seeking were risk factors for seeing harmful online content, while good family relationships were protective.",
+        "A snapshot survey.",
+        "Self-reported exposure."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kvardova-2021-harmful-content-risk-factors | Kvardova N, Smahel D, Machackova H, Subrahmanyam K (2021). Who Is Exposed to Harmful Online Content? The Role of Risk and Protective Factors Among Czech, Finnish, and Spanish Adolescents. Journal of Youth and Adolescence. doi:10.1007/s10964-021-01422-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1415",
+      "wording": "Misinformation is the threat young people meet most often on social media, and frequent exposure to threats goes with poorer health and mood.",
+      "lines": [
+        "The most common social media threat, met daily or weekly, was misinformation.",
+        "Daily and weekly exposure to social media threats was linked with poorer self-rated health, frequent low mood and anxiety, while family support was linked with meeting threats less often.",
+        "One country, one survey wave.",
+        "Cannot show whether threats cause poorer health."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lahti-2024-social-media-threats-finland | Lahti H, Kokkonen M, Hietajärvi L, Lyyra N, Paakkari L (2024). Social media threats and health among adolescents: evidence from the health behaviour in school-aged children study. Child and Adolescent Psychiatry and Mental Health. doi:10.1186/s13034-024-00754-8 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1379",
       "wording": "The more people trust AI, the less critical thinking they apply; the more they trust themselves, the more they apply.",
       "lines": [
@@ -5197,6 +5345,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "lee-2025-genai-critical-thinking | Lee HP(, Sarkar A, Tankelevitch L, Drosos I, Rintel S, Banks R et al. (2025). The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers. Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3706598.3713778 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1416",
+      "wording": "About one in ten young people are cyberbullied, most of them are also bullied in person, and being bullied both ways is linked with the most distress.",
+      "lines": [
+        "Only about a third of cyberbullying victims were not also bullied in person, and young people bullied both ways had the highest odds of depression.",
+        "Studies defined and measured bullying in different ways.",
+        "Observational studies, so links are not proof of cause."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "li-2024-bullying-cyberbullying-meta | Li C, Wang P, Martin-Moratinos M, Bella-Fernández M, Blasco-Fontecilla H (2024). Traditional bullying and cyberbullying in the digital age and its associated mental health problems in children and adolescents: a meta-analysis. European Child & Adolescent Psychiatry. doi:10.1007/s00787-022-02128-x Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1417",
+      "wording": "The average victimisation rate was 24.32% for traditional bullying and 11.10% for cyberbullying.",
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "li-2024-bullying-cyberbullying-meta#fig1 | Li C, Wang P, Martin-Moratinos M, Bella-Fernández M, Blasco-Fontecilla H (2024). Traditional bullying and cyberbullying in the digital age and its associated mental health problems in children and adolescents: a meta-analysis. European Child & Adolescent Psychiatry. doi:10.1007/s00787-022-02128-x Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1315",
@@ -5497,6 +5682,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "miller-2023-ai-hyperrealism | Miller EJ, Steward BA, Witkower Z, Sutherland CAM, Krumhuber EG, Dawel A (2023). AI Hyperrealism: Why AI Faces Are Perceived as More Real Than Human Ones. Psychological Science. doi:10.1177/09567976231207095 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1418",
+      "wording": "In-person bullying is about twice as common as cyberbullying, and the two usually go together.",
+      "lines": [
+        "Traditional bullying was about twice as common as cyberbullying, and the two were highly correlated.",
+        "Published in 2014; online life has changed since.",
+        "Prevalence depended a lot on how bullying was measured."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "modecki-2014-bullying-prevalence-contexts | Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC (2014). Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2014.06.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1384",
@@ -5875,6 +6081,43 @@
       "evidence": "radesky-2014-caregiver-phones-meals | Radesky JS, Kistin CJ, Zuckerman B, Nitzberg K, Gross J, Kaplan-Sanoff M et al. (2014). Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants. Pediatrics. doi:10.1542/peds.2013-3703 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1419",
+      "wording": "Most popular free children's apps tested appeared to break US children's privacy law, mainly through the tracking tools built into them.",
+      "lines": [
+        "A majority of 5,855 popular free children's apps were potentially in violation of US children's privacy law, mainly through third-party tracking tools.",
+        "Android apps tested around 2017; practices may have changed.",
+        "A potential violation was not a legal finding."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "reyes-2018-childrens-apps-tracking | Reyes I, Wijesekera P, Reardon J, On AEB, Razaghpanah A, Vallina-Rodriguez N et al. (2018). “Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale. Proceedings on Privacy Enhancing Technologies. doi:10.1515/popets-2018-0021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1420",
+      "wording": "19% of children's apps collected identifiers or other personal information through tools whose own terms banned use in children's apps.",
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "reyes-2018-childrens-apps-tracking#fig1 | Reyes I, Wijesekera P, Reardon J, On AEB, Razaghpanah A, Vallina-Rodriguez N et al. (2018). “Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale. Proceedings on Privacy Enhancing Technologies. doi:10.1515/popets-2018-0021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1358",
       "wording": "US teenagers who spent more than three hours a day on social media were more likely to develop anxiety or low mood later.",
       "lines": [
@@ -6016,6 +6259,48 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "stiglic-2019-review-of-reviews | Stiglic N, Viner RM (2019). Effects of screentime on the health and well-being of children and adolescents: a systematic review of reviews. BMJ Open. doi:10.1136/bmjopen-2018-023191 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1421",
+      "wording": "Children think of privacy as choosing what to tell friends, and often misunderstand how schools and companies collect and use their data.",
+      "lines": [
+        "Children mainly thought about privacy in terms of friends and family, which led to misunderstandings about how organisations collect, infer and use their data.",
+        "Qualitative; describes understanding, not how common it is.",
+        "A small group of children, not a representative sample."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stoilova-2020-digital-by-default | Stoilova M, Livingstone S, Nandagiri R (2020). Digital by Default: Children’s Capacity to Understand and Manage Online Data and Privacy. Media and Communication. doi:10.17645/mac.v8i4.3407 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1422",
+      "wording": "Little research looks at young children's privacy, or at how companies rather than friends use children's data.",
+      "lines": [
+        "Very few studies included younger children, and most research looked at privacy between people rather than with companies or institutions.",
+        "Maps research, not children directly.",
+        "Published in 2019."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stoilova-2021-privacy-evidence-map | Stoilova M, Nandagiri R, Livingstone S (2021). Children’s understanding of personal data and privacy online – a systematic evidence mapping. Information, Communication & Society. doi:10.1080/1369118x.2019.1657164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1336",
