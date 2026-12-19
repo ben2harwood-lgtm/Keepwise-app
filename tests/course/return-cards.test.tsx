@@ -1,0 +1,88 @@
+import React from "react";
+import { NextRequest } from "next/server";
+import { middleware } from "../../middleware";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import SessionPage from "../../app/course/[session]/page";
+import PaperPage from "../../app/course/[session]/paper/page";
+import { returnCardsFor } from "../../components/course/return-cards";
+import { PRACTICE } from "../../components/course/sample";
+import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { claims } from "../../content/claims/register.json";
+
+afterEach(() => vi.unstubAllEnvs());
+
+function playerIn(node: React.ReactNode): React.ReactElement | undefined {
+  for (const child of React.Children.toArray(node)) {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) continue;
+    if (child.type === SessionPlayer) return child;
+    const match = playerIn(child.props.children);
+    if (match) return match;
+  }
+}
+
+it("ships no return messages or paper extras by default", async () => {
+  vi.stubEnv("KEEPWISE_COURSE_TRY_ANOTHER", undefined);
+  for (const { id } of COURSE_SESSIONS.slice(1)) {
+    const params = Promise.resolve({ session: id });
+    expect(returnCardsFor(id)).toBeUndefined();
+    const page = await SessionPage({ params });
+    expect(playerIn(page)?.props.returnCards).toBeUndefined();
+    for (const [path, html] of [
+      ["/course/" + id, renderToStaticMarkup(page)],
+      ["/course/" + id + "/paper", renderToStaticMarkup(await PaperPage({ params }))],
+    ]) {
+      expect(html).not.toMatch(/Try another message|return-cards/);
+      // Direct component rendering bypasses middleware and includes the held practice disclosure.
+      const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
+      expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
+      expect(checkRenderedClaims(path, held, claims)).toEqual(checkRenderedClaims(path, PRACTICE, claims));
+      const response = middleware(new NextRequest("https://example.test" + path));
+      expect(response.status).toBe(404);
+      const visible = await response.text();
+      expect(checkRenderedClaims(path, visible, claims)).toEqual([]);
+    }
+  }
+});
+
+it("serves three distinct choices per habit, with the same cards and separate feedback on paper and aloud", async () => {
+  vi.stubEnv("KEEPWISE_COURSE_TRY_ANOTHER", "1");
+  const senders = new Set<string>();
+  const requests = new Set<string>();
+  for (const { id, number } of COURSE_SESSIONS) {
+    const cards = returnCardsFor(id);
+    if (number === 1 || number === 10) {
+      expect(cards).toBeUndefined();
+      continue;
+    }
+    const params = Promise.resolve({ session: id });
+    expect(cards).toHaveLength(3);
+    expect(playerIn(await SessionPage({ params }))?.props.returnCards).toEqual(cards);
+    const paper = renderToStaticMarkup(await PaperPage({ params })).split('id="return-cards"')[1];
+    expect(checkRenderedClaims("/course/" + id + "/paper", paper.replace(/<[^>]*>/g, " "), claims))
+      .toEqual([expect.stringContaining("CLM-175 is pending-ben")]);
+    const [questions, answers] = paper.split("Answers for the adult · Another message");
+    expect(questions).toMatch(/<details[^>]*><summary/);
+    for (const card of cards!) {
+      senders.add(card.message.from);
+      requests.add(card.message.text);
+      const spoken = stepSpeech(card, false);
+      expect(card.options.filter(o => o.outcome === "next")).toHaveLength(1);
+      expect(card.options.some(o => o.outcome === "retry")).toBe(true);
+      for (const line of [card.message.from, card.message.text, ...card.options.map(o => o.label)]) {
+        expect(questions).toContain(line);
+        expect(spoken).toContain(line);
+      }
+      for (const { feedback } of card.options) {
+        expect(questions).not.toContain(feedback);
+        expect(spoken).not.toContain(feedback);
+        expect(answers).toContain(feedback);
+        expect(stepSpeech(card, false, feedback)).toContain(feedback);
+      }
+    }
+  }
+  expect(senders.size).toBe(24);
+  expect(requests.size).toBe(24);
+});

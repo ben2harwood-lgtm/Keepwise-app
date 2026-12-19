@@ -30,8 +30,18 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups after 24 months)
 24. `supabase/migrations/kwn_cancellation.sql` (after file 20, before deploying the membership and notices routes). Rehearse the [cancellation job and support procedure](../notices/NOTICES.md#cancellations) before live charging.
 25. `supabase/migrations/kwn_cancellation_dates.sql` (apply before the G3 checkout webhook, account and notices code. Include `email.sent` in the signed webhook events.)
-26. `supabase/migrations/kws_family_plans.sql` (plan binding, entitlement tiers, paid periods and reminder schedule)
-27. `supabase/migrations/kws_plus_upgrade.sql` (apply after file 26 for Family upgrades and refund reinstatement)
+26. `supabase/migrations/kws_gift.sql` (after the retention and cancellation changes, before the final plan binding. Gift checkout stays closed.)
+27. `supabase/migrations/kws_family_plans.sql` (plan binding, entitlement tiers, paid periods and reminder schedule)
+28. `supabase/migrations/kws_plus_upgrade.sql` (apply after file 27 for Family upgrades and refund reinstatement)
+29. `supabase/migrations/kws_gift_confirmation.sql` (apply before the gift page and POST, with charging closed)
+30. `supabase/migrations/kw_funnel.sql` (aggregate counters only, [privacy review and release holds](../funnel-counts.md))
+31. `supabase/migrations/kw_plus_interest.sql` (independent adult notification requests. Leave `PLUS_IN_DEVELOPMENT` and `PLUS_ON_SALE` unset.)
+32. `supabase/migrations/kwe_deletion_queue.sql` (after file 31, before deploying account deletion or running retention with the new code).
+
+- Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
+- Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
+- Obtain Ben’s approval of CLM-1000 and CLM-1001 before release. The public privacy notice includes each disclosure once its register entry is approved.
+- Build the site and run `mobile/scripts/configure.mjs` with the same `KEEPWISE_RELEASE`. Unset and R0 hide account links. For a rollback after accounts have opened, rebuild R0 with `KEEPWISE_DELETION_ROLLBACK=1` to retain the public support request at `/account/delete`. Verify the support mailbox before rollback. Sign-in, creation and self-service POST remain closed.
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.
@@ -85,7 +95,7 @@ The email must link to that address with two things added, exactly:
 | `SUPABASE_SERVICE_ROLE_KEY` | Project secret key (`sb_secret_…`), or legacy `service_role` key. Use the server-only setting for database access and sign-out. |
 | `APP_URL` (or `NEXT_PUBLIC_APP_URL`) | The app's own address: origin only, https in production. Used to build links and to check form posts. |
 | `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_DESCRIPTOR`, `NEXT_PUBLIC_CURRENCY_STAMP` | Name, strapline and date stamp shown on pages. |
-| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. `lib/brand.ts` reads it as `brand.supportEmail`. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. The public R1 deletion page uses `brand.supportEmail`, which falls back to this inbox. Seller readiness checks the explicit setting separately. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Full registered name of the limited company. Missing required seller settings keep the legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_COMPANY_NUMBER` | Required company registration number, including any leading zeros. |
 | `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
@@ -172,7 +182,7 @@ Hosted TEST rehearsal (after Ben's switch-on steps; environment settings only, n
 - `REHEARSAL_APP_URL`: HTTPS test origin only, without path, query or hash.
 - `REHEARSAL_EMAIL`: an adult mailbox Ben can open; `REHEARSAL_STRIPE_TEST_KEY`: a secret test key beginning `sk_test_`.
 - Optional `REHEARSAL_CHROME`: Chrome executable path; otherwise Playwright's installed Chromium headless shell is used. Never run a browser install.
-- Run `npm run rehearse:hosted`; paste the email sign-in link at the terminal prompt. Test card payment and a full test refund follow.
+- Follow the [subscription rehearsal](SUBSCRIPTIONS.md#hosted-subscription-rehearsal-b3-tier-2) for the isolated ledger settings and start-request checks. Run `npm run rehearse:hosted` with a disposable account. The runner performs a test payment, refund and account deletion.
 - The runner checks that the return URL alone leaves access closed. After payment it checks the signed-in adult's receipt and access to First Phone. After refund it checks Stripe's confirmation, the updated receipt and that First Phone requires membership again. The membership end display is reported separately.
 - For an access-protected sandbox, set `REHEARSAL_CHROME` to an installed Chrome executable unless headed Playwright Chromium is available, then run `REHEARSAL_ACCESS_SIGN_IN=1 npm run rehearse:hosted`. Complete the hosting access prompt in the browser the runner opens. It waits for the sandbox app’s own sign-in page before entering the test email. The later terminal prompt is for the app sign-in link from the test inbox.
 - For a payment rehearsal, use a sandbox account with no recorded purchase or refund and a test inbox approved for

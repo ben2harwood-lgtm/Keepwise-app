@@ -113,6 +113,9 @@ begin
   select * into strict p from billing_payments where subscription_id = sub order by paid_at desc limit 1;
   if s.user_id is null or s.plan not in ('family-year','family-month') or s.upgrade_invoice is not null
     or s.status not in ('active','trialing') or s.ended_at is not null or s.cancel_at_period_end or s.current_period_end <= now()
+    -- An accepted cancellation can precede Stripe's cancel_at_period_end flag.
+    or exists(select 1 from notice_acknowledgements a where a.subscription_id = sub
+      and a.action = 'cancel' and a.resumed_at is null and a.completed_at is null)
     or p.invoice_id is distinct from family or p.paid_at > now() or p.period_end <= now()
     or exists(select 1 from billing_payments where subscription_id = sub and refunded)
     or quoted_day is distinct from (now() at time zone 'Europe/London')::date
@@ -285,11 +288,12 @@ $$;
 
 -- A fresh Plus term gets its own confirmation for the net payment. The first receipt keeps
 -- the original plan even after the subscription has changed. Delivery is keyed by invoice.
-create or replace function kwn_due_confirmations(at timestamptz)
+drop function kwn_due_confirmations(timestamptz);
+create function kwn_due_confirmations(at timestamptz)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, invoice_id text, amount_pence integer,
   paid_at timestamptz, renews_at timestamptz, key text, refunded boolean, start_wording text, start_requested_at timestamptz,
   cancel_info_at timestamptz, membership text, membership_until timestamptz,
-  contract_made timestamptz, dispatched_at timestamptz, info_duty_met boolean)
+  contract_made timestamptz, dispatched_at timestamptz, info_duty_met boolean, upgrade_family_end timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, p.payment_plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at, p.cancel_info_at,
@@ -299,8 +303,10 @@ language sql stable set search_path = public, pg_temp as $$
          when p.refunded and p.invoice_id = s.upgrade_invoice then 'ended'
          else kwn_membership_state(s.id) end,
     case when s.ended_at > now() then s.ended_at else s.current_period_end end,
-    case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end, p.dispatched_at, p.info_duty_met
+    p.contract_made, p.dispatched_at, p.info_duty_met, family.period_end
   from kwn_payment_dates p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
+    left join billing_payments family on p.invoice_id = s.upgrade_invoice
+      and family.subscription_id = s.id and family.invoice_id = s.family_invoice
     left join lateral (
       select a.wording, a.requested_at from kws_start_requests a
         where p.invoice_id = s.upgrade_invoice and a.id = s.upgrade_request_id and a.intent_id = s.intent_id
@@ -312,6 +318,8 @@ language sql stable set search_path = public, pg_temp as $$
     and not kwn_notice_done('purchase_confirmation', p.invoice_id, at)
   order by p.paid_at;
 $$;
+revoke all on function kwn_due_confirmations(timestamptz) from public, anon, authenticated;
+grant execute on function kwn_due_confirmations(timestamptz) to service_role;
 
 create or replace function kwn_purchase_copy(adult uuid, invoice text)
 returns table (invoice_id text, plan text, amount_pence integer, paid_at timestamptz, renews_at timestamptz,

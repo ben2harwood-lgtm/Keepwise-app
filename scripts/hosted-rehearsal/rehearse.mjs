@@ -134,18 +134,34 @@ async function accountExport(request, settings) {
 }
 
 // An independent read of the sandbox ledger. Never send database credentials to the app or browser.
-async function ledgerPayment(settings, invoice) {
-  requireTest(/^in_[A-Za-z0-9]+$/.test(invoice), "invalid invoice");
-  const query = new URLSearchParams({
-    invoice_id: `eq.${invoice}`,
-    select: "subscription_id,invoice_id,payment_id,amount_pence,currency,renewal,paid_at,period_end,refunded,refunded_at,cancel_info_at,billing_subscriptions!inner(intent_id,provider_subscription,status,ended_at,user_id,auth_subject)",
-  });
-  const response = await fetch(`${settings.dbUrl}/rest/v1/billing_payments?${query}`, {
+async function ledgerRows(settings, table, query) {
+  const response = await fetch(`${settings.dbUrl}/rest/v1/${table}?${new URLSearchParams(query)}`, {
     headers: { apikey: settings.dbKey, ...(settings.dbKey.startsWith("sb_secret_") ? {} : { Authorization: `Bearer ${settings.dbKey}` }) },
     redirect: "error", signal: AbortSignal.timeout(15000),
   });
-  check(response.ok, "billing_payments read failed");
-  const rows = await response.json();
+  check(response.ok, `${table} read failed`);
+  return response.json();
+}
+
+// This rehearsal starts with an empty account and submits the form exactly once.
+async function recordedStart(settings, intent, wording) {
+  requireTest(typeof intent === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(intent),
+    "invalid checkout reference");
+  const rows = await ledgerRows(settings, "kws_start_requests", {
+    intent_id: `eq.${intent}`, select: "intent_id,requested_at,wording", limit: "2",
+  });
+  check(Array.isArray(rows) && rows.length === 1 && rows[0]?.intent_id === intent &&
+    wording && rows[0].wording === wording && Number.isFinite(Date.parse(rows[0].requested_at)),
+    "start request does not match checkout");
+  return Date.parse(rows[0].requested_at);
+}
+
+async function ledgerPayment(settings, invoice) {
+  requireTest(/^in_[A-Za-z0-9]+$/.test(invoice), "invalid invoice");
+  const rows = await ledgerRows(settings, "billing_payments", {
+    invoice_id: `eq.${invoice}`,
+    select: "subscription_id,invoice_id,payment_id,amount_pence,currency,renewal,paid_at,period_end,refunded,refunded_at,cancel_info_at,billing_subscriptions!inner(intent_id,contract_made,provider_subscription,status,ended_at,user_id,auth_subject)",
+  });
   check(Array.isArray(rows) && rows.length === 1 && rows[0].invoice_id === invoice, "missing or ambiguous invoice ledger");
   return rows[0];
 }
@@ -161,6 +177,9 @@ async function checkAccount(page, request, settings, paid, refunded) {
       isRunningSubscriptionStatus(sub.status) && sub.ended_at === null);
   }, "billing_payments and subscription did not settle");
   const bound = row.billing_subscriptions;
+  const contract = Date.parse(bound.contract_made);
+  check(paid.startRequestedAt <= contract && contract <= Date.parse(row.paid_at) &&
+    Date.parse(row.cancel_info_at) >= Date.parse(row.paid_at), "missing or inconsistent start or confirmation evidence");
   check(bound.intent_id === paid.client_reference_id && bound.provider_subscription === paid.subscription &&
     row.payment_id === paid.payment_intent && row.amount_pence === paid.amount_total && row.currency === offer.currency &&
     row.renewal === false && Date.parse(row.period_end) === firstRenewal(new Date(row.paid_at)).getTime() &&
@@ -431,7 +450,9 @@ async function run(settings, authOnly, cohort, steps) {
     await page.goto(`${settings.appUrl}/checkout/system`);
     requireTest(isTestCheckoutPage(await page.locator("body").innerText()), "checkout lacks the test-mode line");
     // The buyer's express request to start straight away: required before checkout continues (CCR 2013 reg 36).
-    await page.locator("[data-start-now]").check();
+    const start = page.locator("[data-start-now]");
+    const wording = await start.inputValue();
+    await start.check();
     await Promise.all([
       page.waitForURL(url => url.origin !== settings.appUrl),
       page.getByRole("button", { name: "Continue to test checkout", exact: true }).click(),
@@ -443,6 +464,7 @@ async function run(settings, authOnly, cohort, steps) {
     requireTest(open.status === "open", "Stripe session is not open");
     // An annual Family subscription: Stripe's own page must show the renewal summary before anything is paid.
     requireTest(open.amount_total === offer.systemPence && open.currency === "gbp", "unexpected checkout price");
+    const startRequestedAt = await recordedStart(settings, open.client_reference_id, wording);
     check((await page.locator("body").innerText()).includes(`It renews automatically at ${gbpPence(offer.systemPence)} a year, 365 days after the day you pay`),
       "Stripe's page did not show the renewal summary");
     const form = await stripePaymentForm(page);
@@ -467,10 +489,9 @@ async function run(settings, authOnly, cohort, steps) {
     await pollMemberHome(page, settings.appUrl, true);
     const completed = await stripeSession(sessionId, settings.key);
     requireTest(completed.status === "complete" && completed.payment_status === "paid", "Stripe did not confirm payment");
-    const paid = { ...completed, payment_intent: await sessionPayment(completed, settings.key) };
+    const paid = { ...completed, startRequestedAt, payment_intent: await sessionPayment(completed, settings.key) };
     requireTest(
       typeof paid.payment_intent === "string" && /^pi_[A-Za-z0-9]+$/.test(paid.payment_intent) &&
-      typeof paid.client_reference_id === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(paid.client_reference_id) &&
       paid.amount_total === open.amount_total && paid.client_reference_id === open.client_reference_id && paid.currency === "gbp",
       "Stripe did not confirm a completed GBP payment with a matching account reference");
     const end = await page.locator("[data-membership-end]").isVisible();
