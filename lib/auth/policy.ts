@@ -25,13 +25,14 @@ export function appOrigin(): string | null {
   } catch { return null; }
 }
 
-/** Known application destinations only; query/hash data never rides a login. */
+/** Only known destinations, including the two fixed alternatives to annual Family. */
 export function safeReturnPath(value: unknown): string {
   if (typeof value !== "string" || value.length > 512 || !value.startsWith("/") ||
       value.startsWith("//") || /[\\\u0000-\u001f\u007f]/.test(value)) return "/library";
   try {
     const url = new URL(value, "https://keepwise.invalid");
     const path = url.pathname;
+    if (value === "/account/delete" || value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
       path === "/plan" || path === "/gift" || path === "/checkout/system" ? path : "/library";
@@ -75,14 +76,17 @@ export function validEmail(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-/** Read only expiry to reject stale tokens early. Identity always needs getUser. */
+/** Only use issuance time after getUser has verified this exact token. */
 export function tokenExpiry(token: string): number | null {
+  return tokenTime(token, "exp");
+}
+export function tokenTime(token: string, field: "iat" | "exp"): number | null {
   if (token.length > 8192) return null;
   const parts = token.split(".");
   if (parts.length !== 3 || !parts.every(Boolean)) return null;
   try {
-    const { exp } = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
-    return typeof exp === "number" && Number.isSafeInteger(exp) && exp > 0 ? exp : null;
+    const value = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))[field];
+    return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
   } catch { return null; }
 }
 

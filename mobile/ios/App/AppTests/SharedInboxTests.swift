@@ -28,6 +28,15 @@ final class SharedInboxTests: XCTestCase {
                                               ofItemAtPath: dir.appendingPathComponent(name).path)
     }
 
+    func testOnlyExactWakeURL() throws {
+        XCTAssertTrue(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: "keepwise://check"))))
+        for value in ["keepwise://check/", "keepwise://check/path", "keepwise://check?text=x",
+                      "keepwise://check#x", "keepwise://check:123", "keepwise://user@check",
+                      "keepwise://other", "https://check", "keepwise://check?", "keepwise://check#"] {
+            XCTAssertFalse(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: value))), value)
+        }
+    }
+
     func testRequests() {
         XCTAssertNil(ShareRequest.current())
         let first = ShareRequest.begin()
@@ -37,6 +46,38 @@ final class SharedInboxTests: XCTestCase {
         XCTAssertFalse(ShareRequest.isCurrent(first))
         XCTAssertEqual(ShareRequest.current()?.id, second)
         XCTAssertLessThan(abs(ShareRequest.startedAt()!.timeIntervalSinceNow), 5)
+    }
+
+    func testForegroundFailureWithSurvivingMarkerDropsWaitingPicture() throws {
+        let a = ShareRequest.begin()
+        let marker = dir.appendingPathComponent("share-request")
+        let original = try Data(contentsOf: marker)
+        let site = "https://keepwise.uk"
+        let page = URL(string: site + "/library/check")
+        let now = Date()
+        var delivery = ShareDelivery()
+        delivery.wait(jpeg: Data([1]), expires: now.addingTimeInterval(30), request: a)
+        XCTAssertEqual(delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: now), .poll)
+
+        // Split View: no background transition, resume, or successful extension wake-up.
+        // Forbid both replacement and unlink, while keeping A's marker readable.
+        let fm = FileManager.default
+        try fm.setAttributes([.posixPermissions: 0o444], ofItemAtPath: marker.path)
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: dir.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: dir.path) }
+        let b = ShareRequest.begin()
+        XCTAssertEqual(try Data(contentsOf: marker), original)
+        XCTAssertFalse(ShareRequest.isCurrent(b))
+        XCTAssertEqual(delivery.tick(pageReady: true, url: page, site: site,
+                                     newestRequest: ShareRequest.current()?.id, now: now), .dropped)
+        XCTAssertFalse(delivery.isWaiting)
+        XCTAssertFalse(ShareRequest.isCurrent(a))
+        XCTAssertEqual(delivery.tick(pageReady: true, url: page, site: site,
+                                     newestRequest: ShareRequest.current()?.id, now: now), .nothing)
+
+        try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: dir.path)
+        let c = ShareRequest.begin()
+        XCTAssertTrue(ShareRequest.isCurrent(c))
     }
 
     func testTextIsTakenOnceWithItsRequestAndCutFlag() throws {
@@ -155,5 +196,30 @@ extension SharedInboxTests {
         guard case .unusable? = SharedImageInbox.take() else { return XCTFail("an 11-minute-old picture must be reported") }
         SharedImageInbox.dropIfStale()
         XCTAssertEqual(files(), [])
+    }
+}
+
+/// Both targets compile SharedInbox. Check every shipped bundle for ITMS-91053.
+final class PrivacyManifestTests: XCTestCase {
+    func testBothBundlesShipPrivacyManifests() throws {
+        let app = Bundle.main
+        let live = try XCTUnwrap(app.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool)
+        let extensionURL = app.bundleURL.appendingPathComponent("PlugIns/CheckThis.appex")
+        XCTAssertEqual(FileManager.default.fileExists(atPath: extensionURL.path), live)
+        var bundles = [app]
+        if live {
+            let checkThis = try XCTUnwrap(Bundle(url: extensionURL))
+            XCTAssertEqual(checkThis.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool, true)
+            bundles.append(checkThis)
+        }
+        for bundle in bundles {
+            let url = try XCTUnwrap(bundle.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
+            let data = try Data(contentsOf: url)
+            let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
+            let manifest = try XCTUnwrap(plist as? [String: Any])
+            XCTAssertEqual(manifest["NSPrivacyTracking"] as? Bool, false)
+            let apis = try XCTUnwrap(manifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+            XCTAssertTrue(apis.contains { $0["NSPrivacyAccessedAPIType"] as? String == "NSPrivacyAccessedAPICategoryFileTimestamp" })
+        }
     }
 }

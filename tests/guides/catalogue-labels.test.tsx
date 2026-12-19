@@ -101,6 +101,50 @@ describe("catalogue evidence labels", () => {
     }
   });
 
+  it("uses the final consultation for every guide affected by the 13 unverified URLs", () => {
+    const audit = readFileSync("docs/content/guides-qa-2026-12.md", "utf8");
+    const original = audit.split("## 2.")[0].split("\n").filter(line => line.includes("| Unverified."));
+    const repairs = audit.split("## 4.")[1].split("## 5.")[0].split("\n");
+    expect(original).toHaveLength(13);
+    for (const row of original) {
+      const [, number, cited, guides] = row.split("|").map(cell => cell.trim());
+      const repair = repairs.find(line => line.startsWith(`| ${number} | `))!;
+      const oldUrl = cited.match(/\((https:[^)]+)\)/)![1];
+      const finalUrl = repair.match(/\((https:[^)]+)\)/)![1];
+      for (const slug of guides.replace(/`/g, "").split(", ")) {
+        const links = getGuide(slug)!.sourceLinks;
+        expect(links.find(s => s.url === finalUrl)?.consultedOn, `${slug} ${finalUrl}`).toBe("2026-12-12");
+        if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);
+      }
+    }
+  });
+
+  it("keeps the UK Xbox link undated when only the US page opened", async () => {
+    const guide = getGuide("game-consoles")!;
+    const [checked, further] = (await renderGuide(guide)).split("Further reading</h2>");
+    expect(checked).not.toContain("www.xbox.com/en-GB/family-hub");
+    expect(further).toContain("www.xbox.com/en-GB/family-hub");
+    expect(guide.summary + guide.body).not.toMatch(/console has a free family app/i);
+  });
+
+  it("keeps Twitch's label announcement separate from current settings help", () => {
+    const guide = getGuide("twitch-settings")!;
+    expect(guide.body).not.toMatch(/current help linked|filters are on automatically/i);
+    expect(guide.body).toContain("check which filters are on");
+  });
+
+  it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
+    const guide = getGuide("steam-families")!;
+    const [intro, sources] = (await renderGuide(guide)).split("Checked against</h2>");
+    const [checked, further] = sources.split("Further reading</h2>");
+    expect(intro).toContain("Pointer to the maker’s help");
+    expect(intro).toContain("help.steampowered.com");
+    expect(checked).toContain("www.pcworld.com/article/2270024/");
+    expect(checked).not.toContain("help.steampowered.com");
+    expect(further).toContain("help.steampowered.com");
+    expect(guide.summary + guide.body).not.toMatch(/six people|Account Details/i);
+  });
+
   it("shows the same guide evidence on the app and guide, with separate provider rules", async () => {
     const app = apps.find((a) => a.id === "roblox")!;
     const entry = getPlatformEntry("roblox")!;

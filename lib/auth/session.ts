@@ -6,7 +6,7 @@ import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { appOrigin, SESSION_COOKIE, tokenExpiry, tokenTime } from "./policy";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -18,7 +18,7 @@ interface MembershipWindow {
   access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
 }
 export type AdultSession =
-  | { status: "authenticated"; user: AccessUser; expiresAt: number }
+  | { status: "authenticated"; user: AccessUser; expiresAt: number; issuedAt?: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
 export interface SessionIo {
   verify(token: string): Promise<VerifiedIdentity | null>;
@@ -124,6 +124,8 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
   try {
     const verified = await io.verify(token);
     if (!verified) return { status: "invalid", user: null };
+    const issuedAt = tokenTime(token, "iat");
+    const timing = issuedAt ? { issuedAt } : {};
     const adult = await io.findAdult(verified.id);
     if (!adult) return { status: "unlinked", user: null };
     if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
@@ -140,8 +142,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     const isCurrent = hasPaidPurchase && accessOpen(accessEndsAt, now) && (purchases.some((p) => currentDay(p.updates_until, today)) ||
       rows.subscriptions.some((s) => s.user_id === adult.id && s.status === "active" &&
         s.current_period_end !== null && Date.parse(s.current_period_end) > now));
-    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (the payment time for founding since 11 Dec 2026; formerly 18 Jan 2027
-    // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
+    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (the payment time) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
     const valid = (w: { access_starts: string; access_ends: string } | null | undefined) =>
       !!w && Number.isFinite(Date.parse(w.access_starts)) && Number.isFinite(Date.parse(w.access_ends));
     const isOpen = (w: { access_starts: string; access_ends: string }) => Date.parse(w.access_starts) <= now && Date.parse(w.access_ends) > now;
@@ -163,7 +164,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
       const viaGift = !shared && own?.via_gift === true;
       const subscriptionEnd = own?.via_gift ? own.subscription_ends : own?.access_ends;
       const paid = hasPaidPurchase || Boolean(subscriptionEnd);
-      return { status: "authenticated", expiresAt: expiry, user: {
+      return { status: "authenticated", ...timing, expiresAt: expiry, user: {
         id: adult.id, email: verified.email, isAdmin: adult.is_admin === true,
         hasPaidPurchase: paid, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
@@ -172,7 +173,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         ...(paid && (shared || viaGift) ? { ownAccessEndsAt: subscriptionEnd ? new Date(subscriptionEnd).toISOString() : accessEndsAt } : {}),
       } };
     }
-    return { status: "authenticated", expiresAt: expiry, user: {
+    return { status: "authenticated", ...timing, expiresAt: expiry, user: {
       id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase, isCurrent,
       ...(days !== null ? { accessEndsAt } : {}),
     } };

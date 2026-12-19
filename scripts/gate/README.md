@@ -22,6 +22,26 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 
 Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding a route to `notYetGated`, needs Ben.
 
+## Exact free and paid builds
+
+The [CI workflow](../../.github/workflows/ci.yml) also builds `KEEPWISE_RELEASE=r0` and `r1` in separate
+jobs with billing off. Both must pass. The [release walk](../../tests/gate/exact-release.ts) checks the compiled
+flags, signed-out pages, generated slugs, sample plan, internal link destinations and exclusions.
+It runs axe and checks reflow at 320 CSS pixels with reduced motion. R1 uses the local synthetic member
+for the library, account, receipt and export. It also verifies that checkout stays closed.
+
+[`critical.mjs`](critical.mjs) checks the Vitest JSON reports from the full unit run, the database run and
+each release walk. It requires every assertion in the listed files to pass, including all top-level unit files
+and the gate, R0, claims, free tools, notices, household, sync, trust and guides suites. Missing files,
+empty results, skips and todos fail the check. The full unit suite still runs outside that selection.
+
+Record the commit and both Next build IDs from the job logs. Before sign-off, a named independent reviewer
+must match the actual candidates, walk links (including fragments and external destinations), labels, dates,
+exports, notices and exclusions, and resolve serious accessibility or data discrepancies. Record real
+iPhone/VoiceOver, Android/TalkBack, desktop keyboard and screen reader, 400% zoom, large text, reduced motion,
+slow connection and monochrome print results separately. Repeat on a changed candidate. Release and live
+charging still need separate approval.
+
 ## Release authority
 
 Keep history here, outside release records. These replacements cover renewal, access and release permission only.
@@ -74,6 +94,29 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   `kws_apply_event`), so `/account` shows the membership card. Each member route gets a fresh session. A member
   page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, nothing
   calls `/api/account/membership` (it talks to the payment provider), and the gate never presses a button.
+
+## Dark routes (404 until released)
+
+The browser job builds with `LAUNCH_ALL=1`, but a page built dark behind a default-off flag still answers 404 there.
+Such a page goes in `darkRoutes` in `config.json`, with a reason naming the flag that keeps it dark. A key ending in
+`/` covers only the pages below it. This is Tier 1, because the gate still checks the route:
+
+- It must answer exactly 404 in every view. Nothing else is scored, and the report marks it "dark until released".
+- A listed route that serves a page (it was released, or its flag now defaults on) fails until it is taken off the list.
+- A listed route, or key, that is on the launch list (`lib/launch.ts`) fails, in the unit tests and in the browser job.
+- A key without a reason fails.
+- Every route not listed still fails on any 404, member routes included. Member routes never go in `notYetGated`.
+
+A PR that builds a page dark adds one line, for example:
+
+```json
+"darkRoutes": {
+  "$comment": "...",
+  "/library/app-cards": "App cards (KW-APPCARDS): 404 unless APP_CARDS_PREVIEW=1 on a test server (lib/appcards/flag.ts), until Ben releases it."
+}
+```
+
+When the page is released, the same PR that adds it to the launch list or turns its flag on removes its line.
 
 ## Exceptions
 

@@ -1,11 +1,10 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
-import { gbpPence } from "../pricing";
+import { expectedPence, gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
 import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
 import { cancelEnds, commercialRefundEnds } from "./subscription";
-import { expectedPence } from "./subscription-events";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
 const resume = { value: "resume", label: "Keep my membership" } as const;
@@ -14,7 +13,7 @@ type Control = typeof cancel | typeof resume;
 export type MembershipState = { message: string } & (
   | { kind: "unpaid"; source: "none"; control: null }
   | { kind: "waiting"; source: "automatic" | "manual" | "covered"; control: Control | null }
-  | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string; date: string }
+  | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string | null; date: string }
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
@@ -57,6 +56,31 @@ export function refundMessage(payment: MemberPayment | string) {
   return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
 }
 
+function renewalAmount(sub: MemberSubscription): string | null {
+  const first = sub.payments.find(p => !p.renewal);
+  if (!first || !Number.isSafeInteger(first.amountPence) || first.amountPence <= 0) return null;
+  if (!sub.upgradeInvoice) {
+    return sub.payments.every(p => p.amountPence === first.amountPence && (!p.plan || p.plan === sub.plan))
+      ? gbpPence(first.amountPence) : null;
+  }
+
+  // The webhook verifies the full Plus price before applying the Family credit.
+  // Only the named upgrade invoice records the net amount.
+  const upgrade = sub.payments.find(p => p.invoice === sub.upgradeInvoice);
+  const full = expectedPence("plus-year");
+  if (sub.plan !== "plus-year" || !first.plan || first.plan === "plus-year" ||
+      (sub.checkoutPlan && sub.checkoutPlan !== first.plan) ||
+      !upgrade?.renewal || upgrade.plan !== sub.plan || !Number.isSafeInteger(upgrade.amountPence) ||
+      upgrade.amountPence <= 0 || upgrade.amountPence > full || full - upgrade.amountPence > first.amountPence) return null;
+
+  const consistent = sub.payments.every(p => {
+    if (p.invoice === sub.upgradeInvoice) return p === upgrade;
+    if (p.plan === first.plan) return p.amountPence === first.amountPence;
+    return p.plan === sub.plan && p.renewal && p.amountPence === full;
+  });
+  return consistent ? gbpPence(full) : null;
+}
+
 /** The session window opens only after confirmation (email or saved copy) and the required start request.
  * A paid invoice without that window must never be treated as either unpaid or already open. */
 export function membershipState(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MembershipState {
@@ -86,8 +110,14 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     return { kind: open ? "active" : "expired", source: "manual", control: null, message, canRenew: renewalOpen(end, now) };
   }
 
-  // A refund of any invoice ends the subscription, even before the cancellation webhook arrives.
   const intent = purchase?.id === sub.intentId ? purchase : null;
+  // The Plus refund can leave a paid Family period with no further Stripe renewals.
+  if (!intent?.refunded && !facts.endedNow && sub.upgradeInvoice && sub.status === "canceled" &&
+      sub.plan !== "plus-year" && sub.endedAt && accessOpen(sub.endedAt, now)) {
+    return { kind: "active", source: "manual", control: null, canRenew: false,
+      message: `Your Family membership runs until ${ukDay(sub.endedAt)}. It will not renew.` };
+  }
+  // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
@@ -124,10 +154,12 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
-  const interval = sub.plan === "standard-month" ? "month" : "year";
-  const amount = gbpPence(expectedPence(sub.plan, true));
+  // Same-price renewal follows the paid offer. A missing or conflicting invoice
+  // cannot establish the amount, but must never remove the cancellation control.
+  const amount = renewalAmount(sub);
+  const price = amount ? ` at ${amount} a ${plans[sub.plan].interval}` : "";
   return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
-    message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
+    message: `It renews on ${date}${price} unless you cancel.` };
 }
 
 /** Keep the hosted rehearsal's existing renewal selectors stable. */
@@ -146,10 +178,12 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
   const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });
-  const renews = state?.kind === "active" && state.source === "automatic" && !!first &&
+  const renews = state?.kind === "active" && state.source === "automatic" && !!state.amount && !!first &&
     Date.parse(first.periodEnd) === Date.parse(state.date);
   return {
     state,
+    plan: mine?.checkoutPlan ?? mine?.plan,
+    amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
     paidThrough: first?.periodEnd ?? (mine || sub === undefined ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,

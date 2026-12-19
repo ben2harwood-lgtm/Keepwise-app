@@ -1,11 +1,13 @@
 /**
+ * Process explicit period-end requests (kwe_deletion_queue.sql) alongside inactive accounts.
  * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says,
  * and accounts with no membership of their own 24 months after they were last used (kws_inactive_retention.sql).
  * The rule and its re-check live in SQL (kws_retention.sql). Payment records are kept, as for self-service
  * deletion. Sends no email.
  */
+import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { deleteProviderUser, erasureReceipt, finishErasure, receiptHash, terminalProofs, type TerminalProof } from "../account-erasure";
+import { deleteProviderUser, finishErasure, receiptHash, terminalProofs, type TerminalProof } from "../account-erasure";
 import { membershipAccessDays } from "../membership";
 
 const PAGE = 100;
@@ -51,7 +53,8 @@ async function finishStoredJob(db: SupabaseClient, job: { receipt_hash: string; 
  */
 export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   options: { dryRun: boolean; maxAccounts?: number } & Steps): Promise<RetentionResult> {
-  const { dryRun, maxAccounts = 1000, finish = (d, r) => finishErasure(d, r), receipt = erasureReceipt,
+  // Scheduled jobs never issue a browser receipt. Retries use the stored hash, so each job can use a fresh key.
+  const { dryRun, maxAccounts = 1000, finish = (d, r) => finishErasure(d, r), receipt = () => randomBytes(32).toString("hex"),
     removeProvider = deleteProviderUser, proofs = (d, u) => terminalProofs(d, u), accessDays = membershipAccessDays() } = options;
   // The database applies the app's own access period to legacy one-off cover (kws_retention_followup.sql), so it is
   // written before anything is listed: a household member is never deleted on a different rule. A dry run changes
@@ -83,7 +86,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
         const key = receipt(row.auth_subject);
         const terminal_proofs = await proofs(db, row.user_id);
         const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs });
-        if (erased.error) throw new Error(/not_lapsed|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
+        if (erased.error) throw new Error(/not_lapsed|cancellation_pending|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
         await finish(db, key);
         result.erased += 1;
       } catch (error) {

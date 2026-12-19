@@ -2,9 +2,10 @@ import React, { type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { getAdultSession } from "../lib/auth/session";
 import { middleware } from "../middleware";
-import { isLaunchPath } from "../lib/launch";
-import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath } from "../lib/release";
+import { isLaunchPath, LAUNCH_PATHS } from "../lib/launch";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -14,12 +15,13 @@ import { getEvidenceCards } from "../lib/trust/evidence";
 import { MemberFrame } from "../lib/member/ui";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
-import { sitemapPaths } from "../app/sitemap";
+import sitemap, { sitemapPaths } from "../app/sitemap";
 import { FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
 import { publicFacts } from "../lib/first-phone/plan";
 import { claims } from "../content/claims/register.json";
-import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
+import { checkRegister } from "../scripts/claims-check.mjs";
+import { checkRenderedClaims, publicRoutes } from "../scripts/gate/rendered-claims.mjs";
 import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 
 // Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
@@ -27,9 +29,11 @@ vi.mock("next/navigation", async original => ({
   ...await original<typeof import("next/navigation")>(),
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
+// Static R1 rendering includes the deletion page. This adult has no erasure receipt.
+vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
-  getAdultSession: async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } }),
+  getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
 }));
 vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
 vi.mock("../lib/billing/account", () => ({
@@ -163,6 +167,90 @@ const slugs: Record<string, string[]> = {
   "/library/tools": getTools().map((t) => t.id),
 };
 
+async function renderScreen(screen: string, release: string, guest = false) {
+  const { pathname: path, searchParams } = new URL(screen, origin);
+  const base = path.slice(0, path.lastIndexOf("/"));
+  const slug = path.slice(base.length + 1);
+  const route = path === "/checkout/system" ? "/checkout/[tier]" : path;
+  const file = `../app${route === "/" ? "" : route}/page.tsx`;
+  const { default: Page } = await (pages[file] ?? pages[`../app${base}/[slug]/page.tsx`])();
+  if (path === "/account/receipt") searchParams.set("purchase", "test");
+  let page = await Page({ params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) });
+  if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
+  let html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
+  // The server sends the waiting state. Also check the plan assembled in the browser after /start.
+  if (path === "/plan" && (release === "r0" || guest)) {
+    const plan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
+    html += renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} sales={release !== "r0"} onKeep={guest ? vi.fn() : undefined} />);
+  }
+  return parsePage(html);
+}
+
+// Family guides cover school devices and schoolwork. Guard the institutional offer.
+const schoolRoute = /[/-](?:school(?!-devices$)|schools|ptas?)\b/i;
+const schoolOffer = [
+  /\b(?:for schools and ptas|parent readiness offer|community briefing|school-wide access)\b/i,
+  /\b(?:schools?|ptas?)[ -](?:offers?|services?|packs?|plans?|memberships?|subscriptions?|licences?|briefings?|workshops?|partnerships?|programmes?|pricing|enquir(?:y|ies))\b/i,
+  /\b(?:keepwise|offers?|services?|support|training|workshops?|talks?|briefings?|packs?|memberships?) (?:for|to) (?:your )?(?:schools?|ptas?)\b/i,
+  /\b(?:we|keepwise) (?:offer|provide|deliver|support|serve|work with|partner with)\b[^.!?]{0,80}\b(?:schools?|ptas?)\b/i,
+  /\b(?:schools?|ptas?) can (?:book|join|subscribe|sign up|request)\b/i,
+];
+
+function promisesSchoolService(text: string) {
+  const copy = text.replace(/\s+/g, " ");
+  return schoolOffer.some(pattern => pattern.test(copy));
+}
+
+describe("school services stay on hold", () => {
+  it.each(["/schools", "/for-schools/enquire", "/api/schools", "/school-offer", "/pricing/for-schools"])(
+    "recognises a school destination at %s", path => expect(path).toMatch(schoolRoute),
+  );
+
+  it.each(["Request the school pack", "KeepWise for schools", "We offer workshops to schools", "See what we offer schools",
+    "For schools and PTAs", "Schools can book a session"])(
+    "recognises school service copy: %s", text => expect(promisesSchoolService(text)).toBe(true),
+  );
+
+  it.each(["r0", "r1"])("%s excludes school routes from both lists, middleware and search", release => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const paths = [
+      ...FREE_SITE_PATHS, ...FREE_SITE_PREFIXES, ...LAUNCH_PATHS,
+      ...sitemapPaths(release === "r1"), ...sitemap().map(entry => new URL(entry.url).pathname),
+    ];
+    expect(paths.filter(path => schoolRoute.test(path))).toEqual([]);
+    for (const path of ["/schools", "/schools/offer", "/school-offer", "/for-schools", "/for-schools/enquire",
+      "/for-schools/family-challenge", "/api/schools", "/skins/schools"]) {
+      expect(isFreeSitePath(path), path).toBe(false);
+      expect(isLaunchPath(path), path).toBe(false);
+      expect(servedPath(path), path).toBeUndefined();
+      const method = path === "/api/schools" ? "POST" : "GET";
+      expect(middleware(new NextRequest(new URL(path, origin), { method })).status, path).toBe(404);
+    }
+  });
+
+  it("renders the held free challenge with five labelled days and a printable checklist", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
+      const page = await renderScreen("/for-schools/family-challenge", "r0", true);
+      expect(page.querySelector("main h1")?.text).toBe("The family week");
+      expect(page.structuredText).toMatch(/free for any school.*no sign-up/i);
+      expect(page.querySelector("form, input, textarea, select")).toBeNull();
+      const days = page.querySelectorAll('nav[aria-label="The five days"] a');
+      expect(days).toHaveLength(5);
+      for (const [index, link] of days.entries()) {
+        expect(link.getAttribute("href")).toMatch(/^#[a-z-]+$/);
+        const section = page.querySelector(link.getAttribute("href"));
+        const heading = section.querySelector("h2");
+        expect(heading.id).toBeTruthy();
+        expect(section.getAttribute("aria-labelledby")).toBe(heading.id);
+        expect(heading.text).toMatch(new RegExp(`^Day ${index + 1}: .+`));
+        expect(page.structuredText).toContain("☐ " + heading.text);
+      }
+      expect(page.querySelector('button[type="button"]:not([disabled])')?.text).toBe("Print the family week");
+    });
+  });
+});
+
 it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
@@ -175,6 +263,7 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release === "r1");
   expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
@@ -187,27 +276,77 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   const screens = [...paths];
   if (release === "r1") screens.push("/library?agreement=shorts", "/library?agreement=bedtime");
   for (const screen of screens) {
-    const { pathname: path, searchParams } = new URL(screen, origin);
-    const base = path.slice(0, path.lastIndexOf("/"));
-    const slug = path.slice(base.length + 1);
-    const route = path === "/checkout/system" ? "/checkout/[tier]" : path;
-    const file = `../app${route === "/" ? "" : route}/page.tsx`;
-    const { default: Page } = await (pages[file] ?? pages[`../app${base}/[slug]/page.tsx`])();
-    if (path === "/account/receipt") searchParams.set("purchase", "test");
-    let page = await Page({ params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) });
-    if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
-    let html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
-    // The server sends the waiting state. Also check the plan assembled in the browser after /start.
-    if (release === "r0" && path === "/plan") {
-      const plan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
-      html += renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} sales={false} />);
-    }
+    const document = await renderScreen(screen, release);
     const served = (target: string) => paths.has(target) || (target.startsWith("/api/") && status(target) === 200);
-    const document = parsePage(html);
     failures.push(...auditPage(screen, document, origin, served, release === "r0"));
     // The browser gate runs the ordinary launch build. Check R0-specific copy here too.
     if (release === "r0") failures.push(...checkRenderedClaims(screen, document.structuredText, claims));
   }
   expect(failures).toEqual([]);
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
+});
+
+// The link audit uses a paid adult. Check the signed-out branches separately, including
+// public pages with no incoming link and generated slugs beyond the gate's samples.
+it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async release => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  vi.stubEnv("BILLING_MODE", "off");
+  expect(checkRegister({ claims })).toEqual([]);
+  const generated = Object.entries(slugs).flatMap(([base, ids]) => ids.map(id => [base + "/" + id, {}]));
+  const routes = publicRoutes(Object.fromEntries(generated)).filter(path => release === "r1" || isFreeSitePath(path));
+  expect(routes).toEqual(expect.arrayContaining([...sitemapPaths(), "/plan", ...(release === "r1" ? ["/gift", "/checkout/system"] : [])]));
+
+  const copy = new Map<string, string>();
+  await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
+    for (const route of routes) {
+      expect(status(route), route).toBe(200);
+      const page = await renderScreen(route, release, true);
+      const labels = [];
+      for (const el of page.querySelectorAll("[aria-label], [alt], [title]")) {
+        labels.push(el.getAttribute("aria-label"), el.getAttribute("alt"), el.getAttribute("title"));
+      }
+      const text = [page.structuredText, ...labels].filter(Boolean).join("\n");
+      expect(route).not.toMatch(schoolRoute);
+      expect(promisesSchoolService(text), route).toBe(false);
+      for (const el of page.querySelectorAll("a[href], form[action]")) {
+        const target = new URL(el.getAttribute("href") ?? el.getAttribute("action"), origin + route);
+        if (target.origin === origin) expect(target.pathname, route).not.toMatch(schoolRoute);
+      }
+      expect(checkRenderedClaims(route, text, claims), route).toEqual([]);
+      copy.set(route, page.structuredText.replace(/\s+/g, " ").trim());
+      // CLM-009: check the actual outgoing links, including links from MDX.
+      if (route.startsWith("/guides/")) {
+        for (const link of page.querySelectorAll("a[href]")) {
+          expect(link.getAttribute("href"), route).not.toMatch(/[?&](?:aff(?:iliate)?_?id|ref|tag|utm_\w+)=/i);
+        }
+      }
+    }
+  });
+
+  // A negative scan alone passes even if an entire claim or its page disappears.
+  // CLM-010 was withdrawn. CLM-004 belongs to the membership section, absent on R0.
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]) {
+    const id = `CLM-${String(n).padStart(3, "0")}`;
+    const claim = claims.find(c => c.id === id)!;
+    expect(claim, id).toMatchObject({ status: "approved", approvedBy: "Ben" });
+    expect(claim.surfaces.length, id).toBeGreaterThan(0);
+    const wording = parsePage(claim.wording).text;
+    if (n === 8) {
+      expect(claim.surfaces).toEqual(expect.arrayContaining(["/first-hour", "/", "/what-you-get"]));
+      expect(claim.evidence).toContain("£576.4 million in 2025");
+      expect(claim.evidence).toContain("https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release");
+    }
+    for (const route of claim.surfaces) {
+      const text = copy.get(route);
+      expect(text, route).toBeDefined();
+      if (n === 4 && release === "r0") expect(text, route).not.toContain(wording);
+      else expect(text, `${route} ${id}`).toContain(wording);
+      if (n === 7) expect(text, route).toContain(`${wording} or intervene.`);
+      if (n === 8) {
+        expect(text, route).toContain(`2025, ${wording}`);
+        expect(text, route).toMatch(/UK Finance,? Annual Fraud Report 2026/);
+      }
+    }
+  }
+  console.log(`${release} claims checked on ${routes.length} signed-out pages.`);
 });

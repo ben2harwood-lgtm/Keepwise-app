@@ -50,4 +50,10 @@ export const SQL_FILES = [
   "supabase/migrations/kws_retention_followup.sql",
   "supabase/migrations/kwn_cancellation_dates.sql",
   "supabase/migrations/kws_gift.sql",
+  "supabase/migrations/kws_family_plans.sql",
+  "supabase/migrations/kws_plus_upgrade.sql",
+  "supabase/migrations/kws_gift_confirmation.sql",
+  "supabase/migrations/kw_funnel.sql",
+  "supabase/migrations/kw_plus_interest.sql",
+  "supabase/migrations/kwe_deletion_queue.sql",
 ];

@@ -1,0 +1,92 @@
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import SessionPage from "../../app/course/[session]/page";
+import PaperPage from "../../app/course/[session]/paper/page";
+import FirstPage from "../../app/course/the-voice-and-the-ask/page";
+import FirstPaper from "../../app/course/the-voice-and-the-ask/paper/page";
+import { stepSpeech } from "../../components/course/SessionPlayer";
+import type { Route } from "../../components/course/types";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { isLaunchPath } from "../../lib/launch";
+import { claims } from "../../content/claims/register.json";
+
+afterEach(() => vi.unstubAllEnvs());
+
+for (const { id, number } of COURSE_SESSIONS) {
+  describe(`session ${number} worked example`, () => {
+    async function pages(flag?: string) {
+      vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", flag);
+      const params = Promise.resolve({ session: id });
+      const html = renderToStaticMarkup(number === 1 ? FirstPage() : await SessionPage({ params }));
+      const paper = renderToStaticMarkup(number === 1 ? FirstPaper() : await PaperPage({ params }));
+      const routes: Route[] = JSON.parse(html.split('id="session-data" type="application/json">')[1].split("</script>")[0]);
+      return { routes, paper, html };
+    }
+
+    it("keeps both surfaces closed and the draft out of the default page data", async () => {
+      const { routes, html, paper } = await pages();
+      expect(routes[0].steps[0].kind).toBe("choice");
+      expect(html + paper).not.toMatch(/Adult, read this example|Finish the check|Adult, ask once/);
+      expect(isLaunchPath(`/course/${id}`)).toBe(false);
+      expect(isLaunchPath(`/course/${id}/paper`)).toBe(false);
+      expect((await pages("true")).routes).toEqual(routes);
+    });
+
+    it("models, hands over a partial check, then returns the whole original case to the child", async () => {
+      const original = await pages();
+      const { routes, paper } = await pages("1");
+      const [model, finish, ...rest] = routes[0].steps;
+      expect(model.kind).toBe("read");
+      if (model.kind !== "read" || finish.kind !== "choice") throw new Error("Missing handover");
+      expect(model.title).toContain("Adult, read this example");
+      expect(finish.title).toBe("Finish the check");
+      expect(rest).toEqual(original.routes[0].steps);
+      expect(finish.options.filter(o => o.outcome === "next")).toHaveLength(1);
+      expect(finish.options.some(o => o.outcome === "retry")).toBe(true);
+      const [sheet, key] = paper.split('id="route-together"')[1].split("Answers for the adult: Together");
+      expect(sheet).toMatch(/<details class="[^"]+"><summary/);
+      expect(sheet).toContain(model.body[0]);
+      expect(stepSpeech(model, false)).toContain(model.body[0]);
+      expect(sheet).toContain(finish.lead);
+      for (const { label, feedback } of finish.options) {
+        expect(stepSpeech(finish, false)).toContain(label);
+        expect(sheet).toContain(label);
+        expect(sheet).not.toContain(feedback);
+        expect(stepSpeech(finish, false)).not.toContain(feedback);
+        expect(stepSpeech(finish, false, feedback)).toContain(feedback);
+        expect(key).toContain(feedback);
+      }
+    });
+
+    it("lets older players finish the first case before a single adult question, including mixed practice", async () => {
+      const original = await pages();
+      const { routes, paper } = await pages("1");
+      for (const [i, route] of routes.entries()) {
+        if (!i) continue;
+        const questionStep = route.steps[1];
+        expect(questionStep.kind).toBe(number === 10 ? "choice" : "contacts");
+        expect(route.steps[0]).toEqual(original.routes[i].steps[0]);
+        expect(route.steps.slice(2)).toEqual(original.routes[i].steps.slice(2));
+        const section = paper.split(`id="route-${route.id}"`)[1].split('id="route-')[0];
+        const [sheet, key] = section.split("Answers for the adult:");
+        expect(sheet).not.toContain("Adult, ask once");
+        expect(key.match(/Adult, ask once/g)).toHaveLength(1);
+        expect(stepSpeech(questionStep, false)).not.toContain("Adult, ask once");
+        expect(JSON.stringify(route.steps).match(/Adult, ask once/g)).toHaveLength(1);
+      }
+    });
+
+    it("keeps the script and pending wording aligned with both routes and the adult key", async () => {
+      const { routes } = await pages("1");
+      const script = readFileSync(`docs/content/course/session-${String(number).padStart(2, "0")}-${id}.md`, "utf8");
+      const [model, finish] = routes[0].steps;
+      if (model.kind !== "read" || finish.kind !== "choice") throw new Error("Missing example");
+      for (const line of [model.body[0], finish.lead, ...finish.options.flatMap(o => [o.label, o.feedback]),
+        ...routes.slice(1).map(r => r.steps[1]).map(s => "followUp" in s ? s.followUp : undefined)]) {
+        expect(script).toContain(line);
+        expect(claims.some(c => c.wording === line && c.status === "pending-ben")).toBe(true);
+      }
+    });
+  });
+}

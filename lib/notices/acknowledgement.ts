@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { appOrigin } from "../auth/policy";
 import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
-import { endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
+import { canEndNow, endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
 import { runNotices } from "./job";
 import { senderFromEnv } from "./provider";
@@ -69,13 +69,14 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
   action: Cancellation["action"], invoice: string | null, notifiedAt: Date) {
   const payment = sub.payments.find(p => p.invoice === invoice);
   if (action === "refund" && !payment) throw new Error("payment_unknown");
-  if (action === "end-now" && !["past_due", "canceled"].includes(sub.status)) throw new Error("membership_not_past_due");
+  if (action === "end-now" && !canEndNow(sub.status) && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const { data, error } = await db.rpc("kwn_request_cancellation", {
     adult, sub: sub.id, kind: action, channel: "account", sent_at: notifiedAt.toISOString(), invoice, evidence: null,
     allow_new: !payment || !!paymentRefund(payment, notifiedAt).right,
   });
-  const row = data?.[0];
-  if (error || !row?.key || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
+  const row = Array.isArray(data) && data.length === 1 ? data[0] : null;
+  if (error || typeof row?.key !== "string" || !row.key.trim() ||
+      typeof row.notified_at !== "string" || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
 
   // Register the quick send before Stripe. Even a crash here leaves the scheduled job both tasks.
   const sender = senderFromEnv(); const origin = appOrigin();
@@ -85,5 +86,5 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
       catch { console.error("cancellation_send_unavailable"); }
     });
   }
-  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
+  return processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
 }

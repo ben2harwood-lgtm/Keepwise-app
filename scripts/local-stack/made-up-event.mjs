@@ -5,7 +5,7 @@
  */
 import "./config.mjs";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { expectedPence } from "../../lib/pricing.ts";
 
 export const MADE_UP_PRICE_ID = "price_localstack";
 const KEYS = ["version", "id", "intentId", "sessionId", "paymentId", "tier", "amountPence", "currency", "kind", "occurredAt", "capturedAt"];
@@ -28,13 +28,6 @@ export function eventDigest(event) {
   return createHash("sha256").update(JSON.stringify(Object.fromEntries(KEYS.map((key) => [key, event[key]])))).digest("hex");
 }
 
-/**
- * The membership price in pence. The price lives only in lib/pricing.ts; plain Node cannot load the
- * app's TypeScript, so this reads the one number from that file. tests/local-stack-events.test.ts
- * holds it to the real setting.
- */
 export function membershipPence() {
-  const found = readFileSync(new URL("../../lib/pricing.ts", import.meta.url), "utf8").match(/systemPence:\s*(\d+)/);
-  if (!found) throw new Error("Could not read systemPence from lib/pricing.ts");
-  return Number(found[1]);
+  return expectedPence("family-year");
 }

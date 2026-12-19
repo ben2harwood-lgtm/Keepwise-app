@@ -4,14 +4,16 @@ import { dirname, join, resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import TermsPage from "../app/terms/page";
 import PrivacyPage from "../app/privacy/page";
-import PricingPage from "../app/pricing/page";
+import PricingPage, { generateMetadata as pricingMetadata } from "../app/pricing/page";
 import HomePage from "../app/page";
+import WhatYouGetPage from "../app/what-you-get/page";
 import EmergencyPage from "../app/emergency/page";
-import CheckoutPage from "../app/checkout/[tier]/page";
+import CheckoutPage, { generateMetadata as checkoutMetadata } from "../app/checkout/[tier]/page";
 import { offer } from "../lib/offer";
+import { claims } from "../content/claims/register.json";
 import { brand } from "../lib/brand";
 import { gbp, pricing } from "../lib/pricing";
-import { checkoutConfig } from "../lib/checkout";
+import { checkoutConfig, startNowWording } from "../lib/checkout";
 import { LAUNCH_PATHS, isLaunchPath, shouldServe } from "../lib/launch";
 
 // Seller details (KW-D2P canSell) are a separate gate, covered in tests/launch-legal.test.tsx; these checkout tests
@@ -28,36 +30,162 @@ const emergencyHtml = renderToStaticMarkup(EmergencyPage());
 const text = (html: string) =>
   html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
+describe("B8 free and paid first-phone comparison", () => {
+  const freePlan = "Answer four questions without signing in to build your first-phone plan on this device.";
+  const steps = "See the steps in order and what each one is for.";
+  const guided = "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.";
+  const rights = "Our refund promise is in addition to your statutory rights.";
+  const access = "Library access starts as soon as you pay.";
+  const yearly = "Yearly total due today";
+  const monthly = "Monthly total due today";
+  const yearLength = "The first year lasts 365 days.";
+  const monthLength = "The first month lasts one calendar month.";
+  const drafts = [freePlan, steps, guided, rights, access, yearly, monthly, yearLength, monthLength];
+
+  it("keeps the draft out of the default release and requires an explicit switch", async () => {
+    for (const flag of [undefined, "0", "true"]) {
+      vi.stubEnv("PRICING_COMPARISON", flag);
+      const copy = text(renderToStaticMarkup(await PricingPage()));
+      expect(copy).toContain("A first-phone plan made from your answers, on screen at once.");
+      for (const line of drafts) expect(copy).not.toContain(line);
+    }
+  });
+
+  it("separates the free plan from the guided set-up and registers every draft line", async () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    const html = renderToStaticMarkup(await PricingPage());
+    const [free, family] = html.split("<article").slice(1).map(card => text(card.split("</article>")[0]));
+    expect(free).toContain(freePlan);
+    expect(free).toContain(steps);
+    expect(free).not.toMatch(/72-hour|3-day check-in|printable pack|£/);
+    expect(family).toContain(guided);
+    expect(family).toContain("A printable pack: your dated checklist, a family agreement");
+    expect(family).not.toContain("on screen at once");
+    expect(offer.youGet).toContain(guided);
+    expect(html).not.toMatch(/Family Plus|plus-year/);
+    for (const wording of drafts) {
+      expect(claims).toContainEqual(expect.objectContaining({
+        wording, status: expect.stringMatching(/^(pending-ben|approved)$/), surfaces: expect.arrayContaining(["/pricing"]),
+      }));
+    }
+  });
+
+  it("keeps the shared member benefit off the free-only site", () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    for (const page of [HomePage, WhatYouGetPage]) {
+      vi.stubEnv("KEEPWISE_RELEASE", "r1");
+      expect(text(renderToStaticMarkup(page()))).toContain(guided);
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect(text(renderToStaticMarkup(page()))).not.toContain(guided);
+    }
+  });
+
+  it("shows totals and UK renewals with the household terms before choosing either interval", async () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    vi.useFakeTimers({ now: new Date("2027-01-31T15:00:00Z"), toFake: ["Date"] });
+    try {
+      const html = renderToStaticMarkup(await PricingPage());
+      const [family, plus] = html.split("<article").slice(2).map(card => text(card.split("data-buy-box")[0]));
+      expect(family).toContain("Monthly total due today £11");
+      expect(family).toContain(monthLength);
+      expect(family).toContain("renews automatically on 28 February 2027 at £11 a month unless you cancel");
+      expect(plus).not.toMatch(/Monthly total|£11|a month/);
+      for (const [card, price] of [[family, "£99"], [plus, "£199"]]) {
+        expect(card).toContain("Online only, for one household. The buyer must be a parent or carer aged 18 or over.");
+        expect(card).toContain(access);
+        expect(card).toContain(`Yearly total due today ${price}`);
+        expect(card).toContain(yearLength);
+        expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
+        expect(card).toContain("Cancel any time in one step from your account.");
+        expect(card).toContain("Get a full refund within 14 days of every payment, including renewals.");
+        expect(card).toContain(rights);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+});
+
 describe("KW-A1 membership offer", () => {
-  it("the price is one setting: 7900 pence, the same on renewal, shown as the setting says", () => {
-    expect(pricing.system).toBe(79);
-    expect(pricing.stayCurrentYear).toBe(79);
-    expect(checkoutConfig("system").amountPence).toBe(7900);
-    expect(checkoutConfig("stay-current").amountPence).toBe(7900);
+  it("the price is one setting: 9900 pence, the same on renewal, shown as the setting says", () => {
+    expect(pricing.system).toBe(99);
+    expect(pricing.stayCurrentYear).toBe(99);
+    expect(checkoutConfig("system").amountPence).toBe(9900);
+    expect(checkoutConfig("stay-current").amountPence).toBe(9900);
     expect(offer.price).toBe(gbp(pricing.system));
   });
 
-  it("pricing shows exactly one offer and one buy button, to /checkout/system", () => {
+  it("offers Free and both Family payment intervals by default, without a Plus teaser", async () => {
     expect(pricingHtml.match(/data-offer/g)).toHaveLength(1);
-    expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(1);
-    expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(1);
+    expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(2);
+    expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(2);
     expect(pricingHtml).toContain('href="/checkout/system"');
-    expect(pricingHtml).not.toContain("stay-current");
+    expect(pricingHtml).toContain('href="/checkout/system?plan=family-month"');
+    expect(pricingHtml).toContain('href="/start"');
+    expect(pricingHtml).toContain("<h2>Free</h2>");
+    expect(pricingHtml).not.toMatch(/stay-current|coming soon/i);
     const t = text(pricingHtml);
-    expect(t).toContain(`Get the membership, ${gbp(pricing.system)}`);
-    expect(t).toContain(offer.priceLine);
+    expect(t).toContain(`Choose Family at ${gbp(pricing.system)} a year`);
+    expect(t).toContain("Choose Family at £11 a month");
+    expect(pricingHtml).toContain("<strong>£99 a year, equivalent to £8.25 a month</strong>");
+    expect(t).toContain("Save £33 a year when you pay annually, equivalent to three months free.");
     expect(t).toContain(offer.startLine);
-    expect(t).toContain(offer.refund);
+    expect(t).toContain("Get a full refund within 14 days of every payment, including renewals.");
+    expect(pricingMetadata().description).toBe(offer.priceLine);
     for (const line of offer.youGet) expect(t).toContain(line);
+    for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(await TermsPage())]) {
+      expect(html).not.toMatch(/Family Plus|£199|plus-year/);
+    }
   });
 
-  it("home and pricing carry the headline, the price from the setting, the boundary line and both links", () => {
+  it("shows dates, automatic charges, reminders, cancellation and refunds before the first decision", async () => {
+    vi.useFakeTimers({ now: new Date("2027-01-31T15:00:00Z"), toFake: ["Date"] });
+    try {
+      vi.stubEnv("PLUS_ON_SALE", "1");
+      const html = renderToStaticMarkup(await PricingPage());
+      expect(html).toContain("card-grid");
+      expect(html.match(/data-offer/g)).toHaveLength(2);
+      expect(html.match(/data-buy(?![-\w])/g)).toHaveLength(3);
+      expect(html.match(/data-boundary/g)).toHaveLength(2);
+      expect(html).toContain('href="/checkout/system?plan=plus-year"');
+      expect(html).not.toContain("plus-month");
+      const cards = html.split("<article").slice(1).map(card => text(card.split("data-buy-box")[0]));
+      expect(cards).toHaveLength(3);
+      expect(cards[0]).toContain("Free");
+      expect(cards[1]).toContain("renews automatically on 28 February 2027 at £11 a month");
+      expect(cards[1]).toContain("at least once every six months");
+      expect(cards[2]).toContain("KeepWise Family Plus");
+      expect(cards[2]).not.toContain("£11");
+      for (const [card, price] of [[cards[1], "£99"], [cards[2], "£199"]]) {
+        expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
+        expect(card).toContain("about 30 days and again about 7 days before each yearly renewal");
+        expect(card).toContain("Cancel any time in one step from your account.");
+        expect(card).toContain("full refund within 14 days of every payment, including renewals.");
+      }
+      expect(pricingMetadata().description).toContain("KeepWise Family Plus costs £199 a year.");
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each([["0", "two-tier"], ["1", "family-only"], ["1", "unknown"]])("keeps hidden plans out of direct links and metadata (%s, %s)", async (flag, variant) => {
+    vi.stubEnv("PLUS_ON_SALE", flag);
+    vi.stubEnv("PRICING_VARIANT", variant);
+    const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan: "plus-year" }) };
+    expect(renderToStaticMarkup(await PricingPage())).not.toMatch(/Family Plus|£199|plus-year/);
+    expect(renderToStaticMarkup(await CheckoutPage({ params: props.params }))).not.toMatch(/Family Plus|£199|plus-year/);
+    expect(pricingMetadata().description).not.toMatch(/Family Plus|£199/);
+    expect(await checkoutMetadata(props)).toEqual({ title: "Checkout" });
+    await expect(CheckoutPage(props)).rejects.toMatchObject({ digest: expect.stringContaining("404") });
+  });
+
+  it("home and pricing carry the offer, the boundary line and both links", () => {
+    expect(text(homeHtml)).toContain(offer.headline);
+    expect(text(homeHtml)).toContain(offer.priceLine);
+    expect(text(homeHtml)).toContain(offer.refund);
+    expect(text(homeHtml)).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month.`);
+    expect(text(homeHtml)).toContain("renews automatically at the same price unless you cancel");
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    expect(text(renderToStaticMarkup(HomePage()))).toContain("KeepWise Family Plus costs £199 a year.");
     for (const html of [homeHtml, pricingHtml]) {
       const t = text(html);
-      expect(t).toContain(offer.headline);
-      expect(t).toContain(`${gbp(pricing.system)} for your first year`);
-      // Auto-renewal (Ben, 6 Dec): the renewal price is stated before payment, never as a crossed-out anchor.
-      expect(t).toContain(`renews at ${gbp(pricing.foundingRenewal)} a year unless you cancel`);
       expect(t).toContain("Prevention planning, not emergency help");
       expect(html).toContain("https://www.nspcc.org.uk/");
       expect(html).toContain("https://www.ceop.police.uk/ceop-reporting/");
@@ -90,8 +218,7 @@ describe("KW-A1 membership offer", () => {
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
       for (const re of res) expect(t, String(re)).not.toMatch(re);
-      // £99 appears only as the stated renewal price, never as a "was" price or anchor.
-      expect(t.split(`renews at ${gbp(pricing.foundingRenewal)} a year`).join("").split(`renews automatically at ${gbp(pricing.foundingRenewal)} a year`).join("").split(`then ${gbp(pricing.foundingRenewal)} a year`).join(""), "£99 only as renewal").not.toMatch(/£99/);
+      expect(t).not.toMatch(/£79|£9\.99|founding|most popular|worth £|KeepWise Pro|was £|instead of £/i);
       // "guarantee" may only appear in the "isn't ... a guarantee" line
       const stripped = t.split(offer.isnt).join("")
         .replace(`${brand.name} is planning help for parents. It is not monitoring software, emergency help or a guarantee, and it is not a substitute for the police, social services, a school's safeguarding lead, or legal or medical advice.`, "")
@@ -102,7 +229,7 @@ describe("KW-A1 membership offer", () => {
 
   it("checkout hand-off is the Household membership, with the price from the setting and an honest unavailable state", () => {
     const t = text(checkoutHtml);
-    expect(t).toContain("Household membership");
+    expect(t).toContain("KeepWise Family");
     expect(t).toContain(`${gbp(pricing.system)} for a year`);
     expect(t).toContain("This preview does not take payment");
     expect(checkoutConfig("system").available).toBe(false);
@@ -121,6 +248,7 @@ describe("KW-A1 membership offer", () => {
 
 describe("KW-A1 launch list", () => {
   it("serves listed paths and what sits under prefixes", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
     for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
       "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
       "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",
@@ -213,6 +341,42 @@ describe("KW-A8B checkout page", () => {
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
     vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
+  it.each([
+    ["family-year", "KeepWise Family", "£99", "year", " (about £8.25 a month)"],
+    ["family-month", "KeepWise Family", "£11", "month", ""],
+    ["plus-year", "KeepWise Family Plus", "£199", "year", " (about £16.58 a month)"],
+  ] as const)("shows the %s terms and refuses live payment", async (plan, name, amount, interval, equivalent) => {
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan }) };
+    for (const mode of ["test", "live"] as const) {
+      configure(mode);
+      vi.stubEnv("STRIPE_PRICE_MONTH", "price_month"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+      const html = renderToStaticMarkup(await CheckoutPage(props));
+      expect(text(html)).toContain(`${name} checkout`);
+      expect(text(html)).toContain(`renews automatically at ${amount} a ${interval}`);
+      if (mode === "live") {
+        expect(html).not.toContain("<form");
+        expect(html).toContain("This preview does not take payment");
+      } else {
+        expect(html).toContain(`name="plan" value="${plan}"`);
+        const tick = startNowWording(new Date(), plan);
+        const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
+        expect(form).toContain(`value="${tick.version}"`);
+        expect(form).not.toContain("checked");
+        expect(text(form)).toContain(tick.label);
+        expect(text(html)).toContain(`Today: you pay ${amount} for your first ${interval}`);
+        const key = text(html.match(/<section[^>]*data-key-info[^>]*>.*?<\/section>/s)?.[0] ?? "");
+        expect(key).toContain(`Today: you pay ${amount} for your first ${interval}${equivalent}.`);
+        expect(key).toContain("Minimum commitment is the first paid period, subject to your cancellation and refund rights.");
+        expect(key).toContain("Household: one membership covers your household. Each adult keeps their own sign-in private");
+        if (interval === "month") {
+          expect(text(html)).toContain("at least once every six months");
+          expect(text(html)).not.toContain("after each yearly renewal");
+        }
+      }
+    }
+  });
+
   it("live checkout stays closed until subscription billing lands, because the offer promises renewal and cancel", async () => {
     configure("live");
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
@@ -226,7 +390,7 @@ describe("KW-A8B checkout page", () => {
     configure(mode);
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     const t = text(html);
-    expect(t).toContain(offer.refund); expect(t).toContain(`renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel`);
+    expect(t).toContain(offer.refund); expect(t).toContain(`renews automatically at ${gbp(pricing.system)} a year unless you cancel`);
     expect(t).toContain("cancel any time from your account in one step"); expect(t).not.toMatch(/does not renew/i);
     expect(t).toContain(checkoutConfig("system").price);
     expect(t).toContain("By continuing you agree to the terms");
@@ -237,7 +401,7 @@ describe("KW-A8B checkout page", () => {
     expect(t).toContain("Test mode. No real money is taken.");
     // DMCC key information, together and before payment (s256, Sch 23).
     expect(html).toContain("data-key-info");
-    for (const line of (await import("../lib/checkout")).foundingKeyInfo()) expect(t).toContain(line);
+    for (const line of (await import("../lib/checkout")).keyInfo()) expect(t).toContain(line);
     // The express request to start straight away (CCR 2013 reg 36): a required, unticked box inside the form.
     const { startNowWording, START_NOW_DECEMBER, START_NOW_JANUARY } = await import("../lib/checkout");
     const shown = startNowWording();
@@ -264,11 +428,11 @@ describe("KW-A8B checkout page", () => {
   });
 });
 
-describe("founding key information (Ben, 11 Dec: charge on the day access starts)", () => {
+describe("membership key information (Ben, 11 Dec: charge on the day access starts)", () => {
   it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
-    const { foundingKeyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
-    const december = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
-    expect(december).toContain("you pay £79 for your first year (about £6.58 a month)");
+    const { keyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
+    const december = keyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
+    expect(december).toContain("you pay £99 for your first year (about £8.25 a month)");
     expect(december).toContain("Starts: today.");
     expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
@@ -285,14 +449,14 @@ describe("founding key information (Ben, 11 Dec: charge on the day access starts
     expect(december).toContain("Each adult keeps their own sign-in private");
     expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
     // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
-    const february = foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
+    const february = keyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
     expect(february).toContain("First renewal: 1 February 2028 if you pay before midnight tonight");
     expect(february).toContain("Starts: today.");
     // A contract from 1 January 2027 has the statutory renewal right: stated (DMCC Sch 23), with our promise kept.
     const { RENEWAL_COOLING_OFF_LINE } = await import("../lib/checkout");
     expect(february).toContain(RENEWAL_COOLING_OFF_LINE);
-    expect(foundingKeyInfo(new Date("2027-01-01T00:30:00Z")).join(" ")).toContain(RENEWAL_COOLING_OFF_LINE);
-    expect(foundingKeyInfo(new Date("2026-12-31T23:30:00Z")).join(" ")).not.toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(keyInfo(new Date("2027-01-01T00:30:00Z")).join(" ")).toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(keyInfo(new Date("2026-12-31T23:30:00Z")).join(" ")).not.toContain(RENEWAL_COOLING_OFF_LINE);
     expect(RENEWAL_COOLING_OFF_LINE).toContain("our promise above means you get the whole renewal payment back");
   });
   it("no page or term promises a later start than the payment day", async () => {

@@ -7,6 +7,7 @@
  * Stripe. Billing state still follows through the verified webhooks, never from here.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isPlan } from "../pricing";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
@@ -24,6 +25,7 @@ export interface MemberPayment {
 }
 export interface MemberSubscription {
   id: string; intentId: string; providerSubscription: string; plan: Plan; status: string; cancelAtPeriodEnd: boolean;
+  checkoutPlan?: Plan; upgradeInvoice?: string | null;
   accessStarts: string; currentPeriodEnd: string; endedAt: string | null; payments: MemberPayment[];
 }
 
@@ -34,15 +36,17 @@ type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 /** The adult's latest subscription. */
 async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
-    .select("id,user_id,intent_id,provider_subscription,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
+    .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
   if (subs.error || !Array.isArray(subs.data)) throw new Error("membership_unavailable");
   const rows = subs.data.filter((row) => row.user_id === adult.id && (!subscriptionId || row.id === subscriptionId))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   const row = rows[0];
   if (!row) return null;
+  if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
+    checkoutPlan: row.checkout_plan ?? row.plan, upgradeInvoice: row.upgrade_invoice ?? null,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
     endedAt: row.ended_at ?? null,
   };
@@ -53,13 +57,13 @@ export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessU
   const sub = await subscriptionDetails(db, adult, subscriptionId);
   if (!sub) return null;
   const pays = await db.from("kwn_payment_dates")
-    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
+    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,payment_plan,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
   if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
   return {
     ...sub,
     payments: pays.data.filter((p) => p.subscription_id === sub.id).map((p) => ({
       invoice: p.invoice_id, paymentId: p.payment_id, amountPence: p.amount_pence, renewal: p.renewal === true,
-      contractMade: p.contract_made, plan: sub.plan, renewedAt: p.renewed_at,
+      contractMade: p.contract_made, plan: p.payment_plan ?? sub.plan, renewedAt: p.renewed_at,
       dispatchedAt: p.dispatched_at, infoDutyMet: p.info_duty_met,
       paidAt: p.paid_at, periodEnd: p.period_end, refunded: p.refunded === true, cancelInfoAt: p.cancel_info_at ?? null,
     })).sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt)),
@@ -127,11 +131,15 @@ async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fe
   });
 }
 
+export function canEndNow(status: string) {
+  return ["past_due", "paused", "unpaid", "incomplete"].includes(status);
+}
+
 /** Only the scheduler can retry a queued end-now after the failed renewal has been collected. */
 export async function endNow(config: StripeConfig, sub: MemberSubscription, notifiedAt: Date,
   fetcher: typeof fetch = fetch, attempt: "initial" | "recovery" = "initial"): Promise<string> {
-  const pastDue = sub.status === "past_due" && !sub.endedAt;
-  if (attempt !== "recovery" && !pastDue && sub.status !== "canceled") throw new Error("membership_not_past_due");
+  const eligible = canEndNow(sub.status) && !sub.endedAt;
+  if (attempt !== "recovery" && !eligible && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const startedAt = new Date(notifiedAt);
   startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
   let provider = await liveSubscription(config, sub, fetcher);
@@ -139,7 +147,7 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, noti
   if (attempt !== "recovery") {
     const accepted = endNowCutoff(provider);
     if (accepted) startedAt.setTime(accepted.getTime());
-    else if (!pastDue || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
+    else if (!eligible || provider.status !== sub.status || provider.ended_at !== null) throw new Error("membership_not_past_due");
   }
   if (provider.status !== "canceled" && provider.status !== "incomplete_expired") {
     provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);

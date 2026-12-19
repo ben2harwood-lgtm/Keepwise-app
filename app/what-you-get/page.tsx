@@ -1,4 +1,6 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -12,6 +14,7 @@ import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/what-you-get"),
   title: "Everything you get",
   description:
     salesShown()
@@ -38,15 +41,14 @@ export default function WhatYouGetPage() {
               to do when something goes wrong. {brand.name} brings it together for the whole household, sourced,
               dated and kept current.
             </p>
-            <BuyBox sales={sales} />
+            <BuyBox sales={sales}><PurchaseNotes surface="/what-you-get" /></BuyBox>
           </div>
         </section>
 
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
             {sales && showStatus() && <p className="kw-home-note kw-mk-legend">
-              <span className="kw-mk-now">Available now</span> you can use today.{" "}
-              <span className="kw-home-tag">Planned</span> is being built and is not available yet.
+              Items marked <span className="kw-home-tag">Planned</span> are being built and are not available yet.
             </p>}
             <FullOffer />
           </div>
@@ -58,16 +60,16 @@ export default function WhatYouGetPage() {
         {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-wyg-today">
           <div className="container narrow">
             <div className="kw-glass kw-home-card">
-              <h2 id="kw-wyg-today" className="kw-home-card__title">What membership gives you today</h2>
+              <h2 id="kw-wyg-today" className="kw-home-card__title">{sales ? "What membership gives you today" : "What you get today"}</h2>
               <ol className="kw-home-checks">
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
-              <p className="kw-home-fine">{offer.alsoIncluded}</p>
+              {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
               {sales && <div data-kw-buy>
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
               </div>}
-              <BuyBox sales={sales} />
+              <BuyBox sales={sales}><PurchaseNotes surface="/what-you-get" /></BuyBox>
               {servedPath("/how-it-works") && (
                 <p className="kw-home-more"><Link href="/how-it-works" prefetch={false}>How it works <span aria-hidden="true">→</span></Link></p>
               )}

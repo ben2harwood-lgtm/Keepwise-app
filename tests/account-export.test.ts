@@ -8,6 +8,7 @@ import { GET } from "../app/api/account/export/route";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 
@@ -16,14 +17,14 @@ const owner = { user_id: adult.id, auth_subject: "private-subject" };
 const first = { subscription_id: "sub1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: offer.systemPence,
   renewal: false, paid_at: "2027-03-01T10:00:00Z", period_end: "2028-02-29T10:00:00Z",
   refunded: false, refunded_at: null, cancel_info_at: "2027-03-01T10:01:00Z" };
-const renewal = { ...first, invoice_id: "in_next", payment_id: "pi_next", amount_pence: offer.foundingRenewalPence,
+const renewal = { ...first, invoice_id: "in_next", payment_id: "pi_next", amount_pence: offer.systemPence,
   renewal: true, paid_at: first.period_end, period_end: "2029-02-28T10:00:00Z", cancel_info_at: null };
 const refunded = { ...renewal, invoice_id: "in_last", payment_id: "pi_last", paid_at: renewal.period_end,
   period_end: "2030-02-28T10:00:00Z", refunded: true, refunded_at: "2029-03-01T10:00:00Z" };
 const intent = { ...owner, id: "checkout", tier: "system", amount_pence: first.amount_pence, currency: offer.currency,
   paid_at: first.paid_at, period_end: "2028-03-01T10:00:00Z", refunded: false, retired_at: null, session_id: "cs_first" };
 const sub = { ...owner, id: first.subscription_id, intent_id: intent.id, provider_subscription: "sub_provider",
-  plan: "founding", status: "canceled", cancel_at_period_end: false, access_starts: first.paid_at,
+  plan: "family-year", status: "canceled", cancel_at_period_end: false, access_starts: first.paid_at,
   current_period_end: refunded.period_end, ended_at: refunded.refunded_at, created_at: first.paid_at };
 
 function database(fail?: string) {
@@ -79,7 +80,7 @@ it("exports each paid invoice once, with the account amounts, first receipt peri
   }
   expect(net - data.refunds[0].amount_pence).toBe(first.amount_pence + renewal.amount_pence);
   const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: intent.id }) }));
-  expect(receipt).toContain(`Household membership · ${gbpPence(first.amount_pence)} GBP`);
+  expect(receipt).toContain(`KeepWise Family · ${gbpPence(first.amount_pence)} GBP`);
   expect(receipt).toContain("Paid until: 29 February 2028");
 });
 
