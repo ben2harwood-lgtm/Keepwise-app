@@ -7818,6 +7818,62 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3050",
+      "wording": "We store nothing and send no reminder. If you want one, set it on your own phone or calendar.",
+      "sources": [
+        "components/free-tools/LearningExtras.tsx"
+      ],
+      "surfaces": [
+        "/first-hour",
+        "/code-word",
+        "/family-pact"
+      ],
+      "kind": "privacy",
+      "evidence": "Return hook is static text. tests/free-tools/free-tools.test.tsx asserts no storage, network or analytics calls in the page files; LearningExtras.tsx has none either (no hooks, no state).",
+      "scope": "The return-hook panel only. Does not cover what a visitor's own browser or calendar keeps.",
+      "owner": "F1 education-rigour builder",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3051",
+      "wording": "England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Easy-read repeat of the reporting routes already on the full /first-hour page (checked 6 Dec 2026 against Report Fraud and Police Scotland per that page's own source line). Not re-opened in this build; reviewer to re-check https://www.reportfraud.police.uk/ and https://www.scotland.police.uk/ before approval. The 159 line in easy-read is the same fact as CLM-2451 (K2 range); reuse that entry's approval rather than a second one.",
+      "scope": "Easy-read section of /first-hour. Phone numbers only, no outcome promised.",
+      "owner": "F1 education-rigour builder",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3052",
+      "wording": "We can't say if you will get money back.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Easy-read version of the page's existing line \"We can't tell you whether you'll get money back. Your bank decides\". No new fact; no source consulted beyond the page's own 6 Dec 2026 check.",
+      "scope": "Easy-read section of /first-hour. Never a promise of a refund.",
+      "owner": "F1 education-rigour builder",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     }
   ]
 }
