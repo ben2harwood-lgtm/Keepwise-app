@@ -1,0 +1,80 @@
+// KW-APPCARDS source watcher, offline only. The fixtures under tests/appcards/fixtures are synthetic pages written
+// for these tests, not copies of any app maker's page. --live is never run here or in CI.
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { confirmSource, fixtureFetcher, loadCards, recordFetch, runWatch, sourceUrls, textHash } from "../../scripts/appcards-watch.mjs";
+import { appCards } from "../../lib/appcards/cards";
+import { cardStatus, type WatchState } from "../../lib/appcards/trust";
+
+const ROOT = join(__dirname, "..", "..");
+const FIX = join(__dirname, "fixtures");
+const page = (name: string) => readFileSync(join(FIX, name), "utf8");
+
+function fixtureDir(files: Record<string, string>) {
+  const dir = mkdtempSync(join(tmpdir(), "appcards-"));
+  const manifest: Record<string, string> = {};
+  Object.entries(files).forEach(([url, name], i) => { writeFileSync(join(dir, `${i}.html`), page(name)); manifest[url] = `${i}.html`; });
+  writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest));
+  return dir;
+}
+
+describe("app cards watcher", () => {
+  it("ignores scripts, digits and dates but not wording", () => {
+    expect(textHash(page("a.html"))).toBe(textHash(page("a-redated.html")));
+    expect(textHash(page("a.html"))).not.toBe(textHash(page("a-changed.html")));
+  });
+
+  it("records a baseline, flags a change, and clears it only on confirm", () => {
+    const url = "https://example.org/a";
+    let state = recordFetch({ sources: {} }, url, page("a.html"), "2026-12-18").state;
+    expect(state.sources[url].baseline).toBe(state.sources[url].current);
+    const changed = recordFetch(state, url, page("a-changed.html"), "2026-12-25");
+    expect(changed.changed).toBe(true);
+    expect(changed.state.sources[url].baseline).toBe(state.sources[url].baseline);
+    state = confirmSource(changed.state, url, "2026-12-26");
+    expect(state.sources[url]).toMatchObject({ baseline: changed.state.sources[url].current, confirmedOn: "2026-12-26" });
+    expect(recordFetch(state, url, page("a-changed.html"), "2026-12-27").changed).toBe(false);
+  });
+
+  it("withdraws every card that uses a changed source, and only those", async () => {
+    const cards = loadCards(ROOT);
+    const urls = [...sourceUrls(cards).keys()] as string[];
+    const target = appCards[0].sources[0].url;
+    const first = await runWatch({ cards, state: { sources: {} }, today: "2026-12-18",
+      fetchPage: fixtureFetcher(fixtureDir(Object.fromEntries(urls.map((u) => [u, "a.html"])))) });
+    expect(first.report.changed).toEqual([]);
+    expect(first.report.unchanged).toHaveLength(urls.length);
+    const second = await runWatch({ cards, state: first.state, today: "2026-12-19",
+      fetchPage: fixtureFetcher(fixtureDir(Object.fromEntries(urls.map((u) => [u, u === target ? "a-changed.html" : "a-redated.html"])))) });
+    expect(second.report.changed.map((c: { url: string }) => c.url)).toEqual([target]);
+    const watch = second.state as WatchState;
+    const withdrawn = appCards.filter((c) => cardStatus(c, watch, "2026-12-19").state === "withdrawn").map((c) => c.slug);
+    expect(withdrawn).toEqual(appCards.filter((c) => c.sources.some((s) => s.url === target)).map((c) => c.slug));
+  });
+
+  it("reports a failed fetch and changes nothing", async () => {
+    const cards = loadCards(ROOT);
+    const out = await runWatch({ cards, state: { sources: {} }, today: "2026-12-18", fetchPage: async () => { throw new Error("offline"); } });
+    expect(out.state).toEqual({ sources: {} });
+    expect(out.report.failed.length).toBe(sourceUrls(cards).size);
+  });
+
+  it("runs offline from the command line with --fixtures --dry and writes nothing", () => {
+    const urls = [...sourceUrls(loadCards(ROOT)).keys()] as string[];
+    const dir = fixtureDir(Object.fromEntries(urls.map((u) => [u, "a.html"])));
+    const before = readFileSync(join(ROOT, "content/appcards/watch-state.json"), "utf8");
+    const out = execFileSync(process.execPath, [join(ROOT, "scripts/appcards-watch.mjs"), "--fixtures", dir, "--dry"], { encoding: "utf8" });
+    expect(out).toContain(`${urls.length} unchanged, 0 changed, 0 failed.`);
+    expect(readFileSync(join(ROOT, "content/appcards/watch-state.json"), "utf8")).toBe(before);
+  });
+
+  it("is never run live by CI", () => {
+    const dir = join(ROOT, ".github/workflows");
+    for (const file of readdirSync(dir)) expect(readFileSync(join(dir, file), "utf8")).not.toMatch(/appcards-watch[^\n]*--live/);
+    const pkg = readFileSync(join(ROOT, "package.json"), "utf8");
+    expect(pkg).not.toMatch(/appcards-watch[^\n]*--live/);
+  });
+});
