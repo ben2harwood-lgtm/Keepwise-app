@@ -32,6 +32,18 @@
   gap: var(--kw-space-5);
 }
 
+.bandSplit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--kw-space-6) var(--kw-space-8);
+  align-items: end;
+}
+
+.bandText {
+  display: grid;
+  gap: var(--kw-space-5);
+}
+
 .eyebrow {
   margin: 0;
   color: var(--kw-band-label);
@@ -922,4 +934,28 @@
 .results small {
   color: var(--kw-color-text-muted);
   font-size: var(--kw-text-caption);
+}
+
+/* ---------- Related topics ---------- */
+
+.related a {
+  display: grid;
+  gap: var(--kw-space-2);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--kw-space-5);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-glass-bg-strong);
+  color: var(--kw-color-text);
+  text-decoration: none;
+}
+
+.related a:hover .tileTitle {
+  text-decoration: underline;
+}
+
+.numberTile {
+  flex-direction: column;
+  align-items: flex-start;
 }

@@ -238,3 +238,14 @@ describe("pages", () => {
     for (const s of samples) expect(topicParams().some((p) => `/research/topics/${p.topic}` === s), s).toBe(true);
   });
 });
+
+describe("hub figures", () => {
+  it("draws a share of a group to scale, but never a change or a ratio", async () => {
+    const { figureScale } = await import("../../lib/research/hub");
+    expect(figureScale({ value: 42, unit: "%", of: "use chatbots for schoolwork" })).toBe(42);
+    expect(figureScale({ value: 40, unit: "%", of: "less time taken" })).toBeNull();
+    expect(figureScale({ value: 10, unit: "%", of: "higher odds per extra high-frequency activity" })).toBeNull();
+    expect(figureScale({ value: 50, unit: "%", of: "higher depressive symptom scores" })).toBeNull();
+    expect(figureScale({ value: 3, unit: "hours" })).toBeNull();
+  });
+});

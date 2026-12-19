@@ -44,6 +44,7 @@ export default async function TopicRoute({ params }: Props) {
     ...(digest ? [["for-you", "What it means for you"]] : []),
     ...(studies.length ? [["studies", "The studies"]] : []),
   ];
+  const related = publicTopics().filter((t) => t.theme === topic.theme && t.id !== topic.id && topicHasPage(t.id));
   const lead = studies.filter((s) => mainClaim(s)?.certainty).slice(0, 3);
   return (
     <>
@@ -84,7 +85,7 @@ export default async function TopicRoute({ params }: Props) {
                   <h2 id="numbers-h" className={styles.h2}>In numbers</h2>
                   <div className={styles.grid}>
                     {figures.map(({ c, s }) => (
-                      <div key={c.id} className={styles.keyNumber}>
+                      <div key={c.id} className={`${styles.keyNumber} ${styles.numberTile}`}>
                         <p className={styles.keyValue}>{figureLabel(c.figure!)}</p>
                         <div className={styles.keyText}><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{s.venue ?? s.publisher}, {s.year}</a></p></div>
                       </div>
@@ -120,6 +121,22 @@ export default async function TopicRoute({ params }: Props) {
                   <h2 id="studies-h" className={styles.h2}>The studies</h2>
                   <p className={styles.note}>Strongest kinds of study first, then newest. Each one is an AI-drafted summary that hasn&rsquo;t yet been approved by a person.</p>
                   <div className={styles.cards}>{studies.map((s) => <StudyCard key={s.id} source={s} />)}</div>
+                </section>
+              )}
+              {related.length > 0 && (
+                <section className={styles.section} aria-labelledby="related-h">
+                  <h2 id="related-h" className={styles.h2}>More on {themeName(topic.theme).toLowerCase()}</h2>
+                  <ul className={`${styles.grid} ${styles.related}`}>
+                    {related.map((t) => (
+                      <li key={t.id}>
+                        <Link href={`/research/topics/${t.id}`}>
+                          <span className={styles.kicker}>{t.name}</span>
+                          <span className={styles.tileTitle}>{t.question}</span>
+                          <span className={styles.note}>{topicStudies(t.id).length} {topicStudies(t.id).length === 1 ? "study" : "studies"}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
             </div>

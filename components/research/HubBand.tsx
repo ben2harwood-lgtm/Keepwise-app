@@ -1,14 +1,25 @@
 import React from "react";
 import styles from "./Hub.module.css";
 
-/** The research hub's deep-forest band: eyebrow, serif title, lede and anything below (stats, chips). */
-export function HubBand({ eyebrow, title, lede, children }: { eyebrow: React.ReactNode; title: string; lede: string; children?: React.ReactNode }) {
+/** The research hub's deep-forest band: eyebrow, serif title, lede, an optional panel beside them, then anything below. */
+export function HubBand({ eyebrow, title, lede, aside, children }: {
+  eyebrow: React.ReactNode;
+  title: string;
+  lede: string;
+  aside?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
   return (
     <section className={styles.band}>
       <div className={`container ${styles.bandInner}`}>
-        <p className={styles.eyebrow}>{eyebrow}</p>
-        <h1 className={styles.bandTitle}>{title}</h1>
-        <p className={styles.bandLede}>{lede}</p>
+        <div className={aside ? styles.bandSplit : undefined}>
+          <div className={styles.bandText}>
+            <p className={styles.eyebrow}>{eyebrow}</p>
+            <h1 className={styles.bandTitle}>{title}</h1>
+            <p className={styles.bandLede}>{lede}</p>
+          </div>
+          {aside}
+        </div>
         {children}
       </div>
     </section>

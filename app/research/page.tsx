@@ -50,8 +50,7 @@ export default function ResearchLibrary() {
     <>
       <SiteHeader descriptor="Research" />
       <main>
-        <HubBand eyebrow="Research hub" title="What the research says about children growing up online" lede={LEDE}>
-          <HubSearch items={search} />
+        <HubBand eyebrow="Research hub" title="What the research says about children growing up online" lede={LEDE} aside={<HubSearch items={search} />}>
           {quick.length > 0 && (
             <ul className={styles.chips} aria-label="Popular topics">
               {quick.map((t) => <li key={t.id}><Link href={`/research/topics/${t.id}`}>{t.name}</Link></li>)}

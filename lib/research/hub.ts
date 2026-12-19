@@ -119,7 +119,15 @@ export function figureLabel(f: NonNullable<Claim["figure"]>): string {
   }
 }
 
-/** Where a figure can be drawn to scale (a share of 100), the bar's width in per cent. */
+/** A percentage that is a change or a ratio ("40% less time", "10% higher odds"), not a share of a group. */
+const RELATIVE = /\b(higher|lower|increase|increased|reduction|reduced|better|worse scores|less|more|productivity|odds|discernment|cut|gain|drop|fall|rise|faster|slower)\b/i;
+
+/**
+ * Where a figure can be drawn to scale as a share of a whole, the bar's width in per cent. Changes and ratios are
+ * never drawn as a share: a bar would mislead.
+ */
 export function figureScale(f: NonNullable<Claim["figure"]>): number | null {
-  return f.unit === "%" && f.value >= 0 && f.value <= 100 ? f.value : null;
+  if (f.unit !== "%" || f.value < 0 || f.value > 100) return null;
+  if (!f.of || RELATIVE.test(f.of)) return null;
+  return f.value;
 }
