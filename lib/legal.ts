@@ -1,4 +1,3 @@
-import { brand } from "./brand";
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
 import { validEmail } from "./auth/policy";
@@ -24,7 +23,7 @@ export const legal = {
   // The ICO registration must be in the selling company's name.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
-  supportEmail: detail(supportAddress(brand.supportEmail)),
+  supportEmail: detail(supportAddress(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)),
   // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
   hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || VERIFIED_HOST,
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",

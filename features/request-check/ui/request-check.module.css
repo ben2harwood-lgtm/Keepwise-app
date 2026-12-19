@@ -1,140 +1,120 @@
 .checker {
-  box-sizing: border-box;
   max-width: 46rem;
   min-width: 0;
-  margin-inline: auto;
-  padding: clamp(1rem, 4vw, 2rem);
+  margin: var(--kw-space-5) auto;
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
   color: var(--kw-color-text);
-  font: 1rem/1.55 var(--font-sans, system-ui, sans-serif);
+  font: var(--kw-text-body)/var(--kw-leading-body) var(--kw-font-text);
   overflow-wrap: anywhere;
 }
 
 .checker h1 {
   margin: 0;
   color: var(--kw-color-text-strong);
-  font: 700 clamp(1.75rem, 6vw, 2.5rem)/1.15 var(--font-display, system-ui, sans-serif);
+  font: 700 var(--kw-text-title-1)/var(--kw-leading-title) var(--kw-font-display);
+  letter-spacing: var(--kw-tracking-title);
 }
 
 .note {
   color: var(--kw-color-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--kw-text-small);
 }
 
 .editor {
-  margin-block: 1.5rem;
+  margin-block: var(--kw-space-5);
 }
 
 .editor label {
+  display: block;
+  margin-top: var(--kw-space-5);
+  color: var(--kw-color-text-strong);
   font-weight: 700;
 }
 
 .editor p {
-  margin-block: 0.35rem;
+  margin-block: var(--kw-space-2);
+}
+
+.editor :is(textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: var(--kw-space-7);
+  padding: var(--kw-space-3);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: inherit;
+  font: inherit;
 }
 
 .editor textarea {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
   min-height: 9rem;
-  margin-top: 0.75rem;
-  padding: 0.75rem;
-  border: 1px solid var(--kw-color-text-muted);
-  border-radius: var(--radius-control, 0.5rem);
-  background: var(--kw-color-surface);
-  color: inherit;
-  font: inherit;
   overflow-wrap: anywhere;
   resize: vertical;
-}
-
-.editor select {
-  box-sizing: border-box;
-  max-width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--kw-color-text-muted);
-  border-radius: var(--radius-control, 0.5rem);
-  background: var(--kw-color-surface);
-  color: inherit;
-  font: inherit;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.checker button,
-.family summary {
-  min-height: 44px;
+  gap: var(--kw-space-2);
+  margin-top: var(--kw-space-4);
 }
 
 .checker button {
   max-width: 100%;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-control, 0.5rem);
-  background: var(--kw-color-surface);
-  color: var(--kw-color-link);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.checker button.primary {
-  border-color: transparent;
-  background: var(--kw-color-accent);
-  color: var(--kw-color-text-on-accent);
+  padding: var(--kw-space-3) var(--kw-space-4);
+  line-height: var(--kw-leading-title);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .checker button:disabled {
-  background: var(--kw-color-surface);
+  box-shadow: none;
   color: var(--kw-color-text-muted);
-  cursor: default;
+  background: var(--kw-color-surface-2);
 }
 
 .checker :focus-visible {
-  outline: 2px solid var(--kw-color-text-strong);
+  outline: 2px solid var(--kw-color-focus);
   outline-offset: 3px;
 }
 
 .steps,
 .requests {
-  margin-block: 0.5rem;
-  padding-inline-start: 1.4rem;
+  margin-block: var(--kw-space-2);
+  padding-inline-start: var(--kw-space-5);
 }
 
 .requests li + li {
-  margin-top: 1rem;
+  margin-top: var(--kw-space-5);
 }
 
-.requests p {
-  margin-block: 0.3rem;
+.requests p,
+.family p {
+  margin-block: var(--kw-space-2);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+}
+
+.requests p:first-child {
+  padding: var(--kw-space-3);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
 }
 
 .requests mark {
-  background: var(--kw-color-mark);
-  color: var(--kw-color-text-strong);
-  font-weight: 650;
   white-space: pre-wrap;
   unicode-bidi: isolate;
 }
 
-.matches,
-.family {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--kw-color-border);
-  border-radius: var(--radius-card, 0.75rem);
-}
-
-.matches h3 {
-  margin: 0;
+.checker .matches,
+.checker .family {
+  margin-top: var(--kw-space-4);
+  padding: clamp(var(--kw-space-3), 4vw, var(--kw-space-5));
 }
 
 .family summary {
+  min-height: var(--kw-tap);
   align-content: center;
   font-weight: 650;
   cursor: pointer;

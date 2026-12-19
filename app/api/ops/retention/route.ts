@@ -17,7 +17,7 @@ function authorised(request: Request): boolean {
   return timingSafeEqual(digest(header.slice(7)), digest(secret));
 }
 
-/** POST {"mode":"dry-run"} counts; POST {"mode":"erase"} erases (only with RETENTION_ERASE=1). Monthly is enough. */
+/** POST {"mode":"dry-run"} counts; POST {"mode":"erase"} erases (only with RETENTION_ERASE=1). This also consumes due period-end deletion requests. */
 export async function POST(request: Request) {
   if (!authorised(request)) return Response.json({ error: "not_allowed" }, { status: 404, headers: AUTH_HEADERS });
   let mode: unknown;

@@ -1,10 +1,13 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/emergency"),
   title: "Emergency signpost — who to contact right now",
   description:
     "A calm list of the right place to go for each online-safety situation. Free, ungated routing to the UK services set up to help.",
@@ -236,6 +239,7 @@ export default function EmergencyPage() {
               <Link href="/guides/nudify-apps">“nudify” apps</Link> or{" "}
               <Link href="/guides/ai-companions">AI companions</Link>.
             </p>
+            <WhatNext page="/emergency" />
           </div>
         </section>
       </main>

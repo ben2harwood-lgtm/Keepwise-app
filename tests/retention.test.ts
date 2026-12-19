@@ -51,6 +51,26 @@ describe("retention run time", () => {
 });
 
 describe("eraseLapsedMembers", () => {
+  it("uses independent job receipts without the member signing key and reports only the pending cancellation", async () => {
+    vi.stubEnv("ERASURE_RECEIPT_SECRET", undefined);
+    try {
+      const { db, calls } = fakeDb([row(1), row(2), row(3)], { refuse: { s2: "cancellation_pending" } });
+      const finish = vi.fn(async (_db: SupabaseClient, _receipt: string) => {});
+      const now = new Date();
+      const dry = await eraseLapsedMembers(db, now, { dryRun: true });
+      const run = await eraseLapsedMembers(db, now, { dryRun: false, finish });
+      expect(dry.found).toBe(3);
+      expect(run).toMatchObject({ found: dry.found, erased: 2, held: [{ user: "u0002", reason: "cancellation_pending" }] });
+      const attempts = calls.filter(c => c.fn === "kws_erase_lapsed").map(c => c.args);
+      expect(new Set(attempts.map(a => a.receipt_hash)).size).toBe(3);
+      expect(finish).toHaveBeenCalledTimes(2);
+      for (const [index, subject] of ["s1", "s3"].entries()) {
+        const key = finish.mock.calls[index][1];
+        expect(attempts).toContainEqual(expect.objectContaining({ subject, receipt_hash: receiptHash(key) }));
+      }
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it("a dry run counts pending jobs and lapsed members and changes nothing", async () => {
     const { db, calls } = fakeDb([row(1), row(2), row(3)], { pending: ["p1"] }); const finish = vi.fn();
     const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, finish, receipt });

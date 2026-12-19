@@ -1,4 +1,5 @@
 import React from "react";
+import { courseRoutes } from "../../../components/course/worked-examples";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../../components/SiteHeader";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
  * Script of record: docs/content/course/session-01-the-voice-and-the-ask.md. Nothing is stored or sent.
  */
 export default function VoiceAndAskPage() {
+  const routes = courseRoutes(1, ROUTES);
   return (
     <>
       <SiteHeader />
@@ -31,8 +33,8 @@ export default function VoiceAndAskPage() {
         </header>
 
         <div className={`narrow ${styles.stack}`}>
-          <SessionData id="session-data" routes={ROUTES} />
-          <SessionPlayer sessionId="the-voice-and-the-ask" routes={summaries(ROUTES)} paperHref="/course/the-voice-and-the-ask/paper" dataId="session-data" />
+          <SessionData id="session-data" routes={routes} />
+          <SessionPlayer sessionId="the-voice-and-the-ask" routes={summaries(routes)} paperHref="/course/the-voice-and-the-ask/paper" dataId="session-data" />
 
           <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>

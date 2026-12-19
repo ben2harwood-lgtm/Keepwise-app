@@ -102,7 +102,11 @@ Read this once before session 1. It's shown again, briefly, at the start of ever
 ## Progress and privacy (requirements for the course player, Tier 2)
 
 The progress path and certificate are built (Tier 2, Codex-reviewed 7 Dec 2026); the KW152 children's privacy
-assessment is still to do. The requirements it was built to:
+assessment is still to do.
+
+For the proposed **Try another message** option, see the [KW152 study notes](../../study/STUDY-DEPLOY.md#kw152-notes-for-optional-return-practice).
+Only a family that has marked a session finished and then chooses another message keeps a case number
+for that session in this browser. No answers are stored. Leave this option off pending assessment.
 
 1. **Progress shows only which sessions are done.** Ten steps, ticked when the family finishes. No scores, first
    choices, times, streaks or rankings in the shared view.
