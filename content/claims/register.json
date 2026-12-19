@@ -4082,11 +4082,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "adelantado-renau-2019-academic-performance | Adelantado-Renau M, Moliner-Urdiales D, Cavero-Redondo I, Beltran-Valls MR, Martínez-Vizcaíno V, Álvarez-Bueno C (2019). Association Between Screen Media Use and Academic Performance Among Children and Adolescents. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3176 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "adelantado-renau-2019-academic-performance | Adelantado-Renau M, Moliner-Urdiales D, Cavero-Redondo I, Beltran-Valls MR, Martínez-Vizcaíno V, Álvarez-Bueno C (2019). Association Between Screen Media Use and Academic Performance Among Children and Adolescents. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3176 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1341",
@@ -4103,11 +4103,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1342",
@@ -4124,19 +4124,76 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "allcott-2020-facebook-deactivation | Allcott H, Braghieri L, Eichmeyer S, Gentzkow M (2020). The Welfare Effects of Social Media. American Economic Review. doi:10.1257/aer.20190658 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "allcott-2020-facebook-deactivation | Allcott H, Braghieri L, Eichmeyer S, Gentzkow M (2020). The Welfare Effects of Social Media. American Economic Review. doi:10.1257/aer.20190658 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1362",
+      "wording": "Most primary-age children overestimated how intelligent voice assistants are and did not understand what happens to their data.",
+      "lines": [
+        "Most children overestimated the assistants' intelligence, were unsure whether they had feelings, and lacked an accurate understanding of data privacy.",
+        "Children in one part of the UK.",
+        "About voice assistants, before widespread chatbot use."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "andries-2023-children-understanding-ai | Andries V, Robertson J (2023). Alexa doesn't have that many feelings: Children's understanding of AI through interactions with smart speakers in their homes. Computers and Education: Artificial Intelligence. doi:10.1016/j.caeai.2023.100176 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1363",
+      "wording": "Students who practised maths with an unrestricted AI did better while they had it, then worse than students who never had it once it was taken away.",
+      "lines": [
+        "A tutor designed with learning safeguards largely avoided the drop.",
+        "One subject, maths, in one school system.",
+        "Short-term exam results."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bastani-2025-ai-without-guardrails | Bastani H, Bastani O, Sungu A, Ge H, Kabakcı Ö, Mariman R (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2422633122 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1392",
+      "wording": "Access to a standard GPT-4 interface improved practice grades by 48%, but when access was removed students scored 17% lower than those who never had it.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bastani-2025-ai-without-guardrails#fig1 | Bastani H, Bastani O, Sungu A, Ge H, Kabakcı Ö, Mariman R (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2422633122 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1301",
       "wording": "Playing action video games improves some attention and spatial skills, though published studies probably overstate the effect.",
       "lines": [
         "Action video game training improved thinking skills by about a third of a standard deviation compared with other games, mainly attention and spatial skills.",
-        "Mostly young adults, not children.",
-        "The authors estimate published effects are about 30% larger than the full literature."
+        "Mostly young adults, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -4145,11 +4202,49 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "bediou-2018-action-games | Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D (2018). Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.. Psychological Bulletin. doi:10.1037/bul0000130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bediou-2018-action-games | Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D (2018). Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.. Psychological Bulletin. doi:10.1037/bul0000130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1393",
+      "wording": "The authors estimate published effects are about 30% larger than the full literature.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bediou-2018-action-games#fig1 | Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D (2018). Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.. Psychological Bulletin. doi:10.1037/bul0000130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1364",
+      "wording": "Making AI seem more human increases children's trust and closeness, but no study has shown a lasting developmental benefit or that AI can stand in for human relationships.",
+      "lines": [
+        "Relational design increased children's sense that AI is human-like, along with their trust and emotional closeness.",
+        "No study established a lasting developmental benefit, or that AI can safely substitute for human relationships.",
+        "A scoping review maps evidence; it does not pool results.",
+        "Most studies were short-term."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bhatt-2026-conversational-ai-development | Bhatt AH, Nimbalkar SM, Nimbalkar AS (2026). Conversational artificial intelligence and children’s social-emotional development: a scoping review. European Journal of Pediatrics. doi:10.1007/s00431-026-07487-0 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1343",
@@ -4166,11 +4261,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "boers-2019-screen-time-depression | Boers E, Afzali MH, Newton N, Conrod P (2019). Association of Screen Time and Depression in Adolescence. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.1759 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "boers-2019-screen-time-depression | Boers E, Afzali MH, Newton N, Conrod P (2019). Association of Screen Time and Depression in Adolescence. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.1759 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1344",
@@ -4187,11 +4282,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "braghieri-2022-facebook-rollout | Braghieri L, Levy R, Makarin A (2022). Social Media and Mental Health. American Economic Review. doi:10.1257/aer.20211218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "braghieri-2022-facebook-rollout | Braghieri L, Levy R, Makarin A (2022). Social Media and Mental Health. American Economic Review. doi:10.1257/aer.20211218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1302",
@@ -4208,11 +4303,47 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "brushe-2024-parent-child-talk | Brushe ME, Haag DG, Melhuish EC, Reilly S, Gregory T (2024). Screen Time and Parent-Child Talk When Children Are Aged 12 to 36 Months. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.6790 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "brushe-2024-parent-child-talk | Brushe ME, Haag DG, Melhuish EC, Reilly S, Gregory T (2024). Screen Time and Parent-Child Talk When Children Are Aged 12 to 36 Months. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.6790 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1365",
+      "wording": "An AI assistant made customer-support staff more productive, with the biggest gains for the least experienced.",
+      "lines": [
+        "One company and one kind of work.",
+        "The most skilled workers saw small declines in quality."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "brynjolfsson-2025-genai-at-work | Brynjolfsson E, Li D, Raymond L (2025). Generative AI at Work. The Quarterly Journal of Economics. doi:10.1093/qje/qjae044 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1394",
+      "wording": "Access to AI assistance increased productivity by 15% on average, with the biggest gains for less experienced and lower-skilled workers.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "brynjolfsson-2025-genai-at-work#fig1 | Brynjolfsson E, Li D, Raymond L (2025). Generative AI at Work. The Quarterly Journal of Economics. doi:10.1093/qje/qjae044 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1303",
@@ -4229,11 +4360,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "burkhardt-2022-violent-games-age | Burkhardt J, Lenhard W (2022). A Meta-Analysis on the Longitudinal, Age-Dependent Effects of Violent Video Games on Aggression. Media Psychology. doi:10.1080/15213269.2021.1980729 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "burkhardt-2022-violent-games-age | Burkhardt J, Lenhard W (2022). A Meta-Analysis on the Longitudinal, Age-Dependent Effects of Violent Video Games on Aggression. Media Psychology. doi:10.1080/15213269.2021.1980729 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1304",
@@ -4250,11 +4381,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "bustamante-2023-executive-function | Bustamante JC, Fernández-Castilla B, Alcaraz-Iborra M (2023). Relation between executive functions and screen time exposure in under 6 year-olds: A meta-analysis. Computers in Human Behavior. doi:10.1016/j.chb.2023.107739 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "bustamante-2023-executive-function | Bustamante JC, Fernández-Castilla B, Alcaraz-Iborra M (2023). Relation between executive functions and screen time exposure in under 6 year-olds: A meta-analysis. Computers in Human Behavior. doi:10.1016/j.chb.2023.107739 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1305",
@@ -4272,11 +4403,32 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "carter-2016-bedtime-devices | Carter B, Rees P, Hale L, Bhattacharjee D, Paradkar MS (2016). Association Between Portable Screen-Based Media Device Access or Use and Sleep Outcomes. JAMA Pediatrics. doi:10.1001/jamapediatrics.2016.2341 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "carter-2016-bedtime-devices | Carter B, Rees P, Hale L, Bhattacharjee D, Paradkar MS (2016). Association Between Portable Screen-Based Media Device Access or Use and Sleep Outcomes. JAMA Pediatrics. doi:10.1001/jamapediatrics.2016.2341 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1366",
+      "wording": "Schools are starting to teach AI, but hardly any programmes check whether pupils actually understood it.",
+      "lines": [
+        "There were hardly any experiences that assessed whether students understood AI concepts after learning, and little attention to the downsides of using AI.",
+        "Maps what exists; does not show which approaches work.",
+        "Search via one database."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "casal-otero-2023-ai-literacy-k12 | Casal-Otero L, Catala A, Fernández-Morante C, Taboada M, Cebreiro B, Barro S (2023). AI literacy in K-12: a systematic literature review. International Journal of STEM Education. doi:10.1186/s40594-023-00418-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1306",
@@ -4294,11 +4446,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "chaarani-2022-gaming-cognition | Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP (2022). Association of Video Gaming With Cognitive Performance Among Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.35721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "chaarani-2022-gaming-cognition | Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP (2022). Association of Video Gaming With Cognitive Performance Among Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.35721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1345",
@@ -4315,11 +4467,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "coates-2019-influencer-snacks | Coates AE, Hardman CA, Halford JCG, Christiansen P, Boyland EJ (2019). Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial. Pediatrics. doi:10.1542/peds.2018-2554 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "coates-2019-influencer-snacks | Coates AE, Hardman CA, Halford JCG, Christiansen P, Boyland EJ (2019). Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial. Pediatrics. doi:10.1542/peds.2018-2554 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1346",
@@ -4336,11 +4488,53 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "de-2019-influencer-marketing-children | De Veirman M, Hudders L, Nelson MR (2019). What Is Influencer Marketing and How Does It Target Children? A Review and Direction for Future Research. Frontiers in Psychology. doi:10.3389/fpsyg.2019.02685 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "de-2019-influencer-marketing-children | De Veirman M, Hudders L, Nelson MR (2019). What Is Influencer Marketing and How Does It Target Children? A Review and Direction for Future Research. Frontiers in Psychology. doi:10.3389/fpsyg.2019.02685 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1367",
+      "wording": "In adults, short chats with an AI companion relieved loneliness about as much as talking to a person, mainly when it made them feel heard.",
+      "lines": [
+        "AI companions reduced loneliness in the short term on a par with interacting with another person, and more than activities such as watching videos.",
+        "Adults only, not children or teenagers.",
+        "Measured momentary loneliness over days, not long-term wellbeing or dependence."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "de-2026-ai-companions-loneliness | De Freitas J, Oğuz-Uğuralp Z, Uğuralp AK, Puntoni S (2026). AI Companions Reduce Loneliness. Journal of Consumer Research. doi:10.1093/jcr/ucaf040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1368",
+      "wording": "Early experiments suggest ChatGPT improves students' marks and motivation, but the studies have weaknesses and may measure the AI's work, not the student's.",
+      "lines": [
+        "ChatGPT interventions improved academic performance and motivation and reduced mental effort, with no effect on self-efficacy.",
+        "Mostly university students.",
+        "Many assessments may have measured ChatGPT's output, not students' own skills."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "deng-2025-chatgpt-learning-review | Deng R, Jiang M, Yu X, Lu Y, Liu S (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. Computers & Education. doi:10.1016/j.compedu.2024.105224 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1307",
@@ -4357,11 +4551,32 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "eirich-2022-behaviour-problems | Eirich R, McArthur BA, Anhorn C, McGuinness C, Christakis DA, Madigan S (2022). Association of Screen Time With Internalizing and Externalizing Behavior Problems in Children 12 Years or Younger. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2022.0155 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "eirich-2022-behaviour-problems | Eirich R, McArthur BA, Anhorn C, McGuinness C, Christakis DA, Madigan S (2022). Association of Screen Time With Internalizing and Externalizing Behavior Problems in Children 12 Years or Younger. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2022.0155 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1369",
+      "wording": "In a four-week experiment, people who chose to use a chatbot more ended up lonelier and more emotionally dependent on it, whatever version they used.",
+      "lines": [
+        "The text or voice condition made no significant difference, but participants who voluntarily used the chatbot more showed consistently worse outcomes for loneliness, emotional dependence and problematic use.",
+        "A preprint, not yet peer reviewed in a journal when we checked.",
+        "Adults, not children."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fang-2026-chatbot-psychosocial-rct | Fang CM, Liu AR, Danry V, Lee E, Chan SWT, Pataranutaporn P et al. (2026). How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study. Research Square. doi:10.48550/arxiv.2503.17473 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1347",
@@ -4378,17 +4593,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "fardouly-2015-facebook-body-image | Fardouly J, Diedrichs PC, Vartanian LR, Halliwell E (2015). Social comparisons on social media: The impact of Facebook on young women's body image concerns and mood. Body Image. doi:10.1016/j.bodyim.2014.12.002 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fardouly-2015-facebook-body-image | Fardouly J, Diedrichs PC, Vartanian LR, Halliwell E (2015). Social comparisons on social media: The impact of Facebook on young women's body image concerns and mood. Body Image. doi:10.1016/j.bodyim.2014.12.002 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1348",
       "wording": "Few studies look at teenagers already struggling with their mental health, and those that do find similar small links to everyone else.",
       "lines": [
-        "Only 11% of effect sizes came from clinical samples, where social media use had a small positive link with anxiety and low mood, similar to community samples.",
         "Very few studies of teenagers already in care.",
         "Correlational studies."
       ],
@@ -4399,11 +4613,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "fassi-2024-clinical-samples | Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A (2024). Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2078 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fassi-2024-clinical-samples | Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A (2024). Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2078 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1395",
+      "wording": "Only 11% of effect sizes came from clinical samples, where social media use had a small positive link with anxiety and low mood, similar to community samples.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fassi-2024-clinical-samples#fig1 | Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A (2024). Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2078 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1308",
@@ -4420,11 +4650,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "ferguson-2020-apa-reanalysis | Ferguson CJ, Copenhaver A, Markey P (2020). Reexamining the Findings of the American Psychological Association’s 2015 Task Force on Violent Media: A Meta-Analysis. Perspectives on Psychological Science. doi:10.1177/1745691620927666 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ferguson-2020-apa-reanalysis | Ferguson CJ, Copenhaver A, Markey P (2020). Reexamining the Findings of the American Psychological Association’s 2015 Task Force on Violent Media: A Meta-Analysis. Perspectives on Psychological Science. doi:10.1177/1745691620927666 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1349",
@@ -4441,11 +4671,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review.. Psychology of Popular Media. doi:10.1037/ppm0000541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review.. Psychology of Popular Media. doi:10.1037/ppm0000541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1350",
@@ -4463,11 +4693,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "fortunato-2026-body-image-meta | Fortunato L, Gullo S, Muscolino A, La Tona A, Rodgers RF, Lo Coco G (2026). Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis. Adolescent Research Review. doi:10.1007/s40894-026-00285-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fortunato-2026-body-image-meta | Fortunato L, Gullo S, Muscolino A, La Tona A, Rodgers RF, Lo Coco G (2026). Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis. Adolescent Research Review. doi:10.1007/s40894-026-00285-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1351",
@@ -4484,11 +4714,53 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "frischlich-2019-narrative-persuasion | Frischlich L, Rieger D, Morten A, Bente G (2019). The Power of a Good Story: Narrative Persuasion in Extremist Propaganda and Videos against Violent Extremism. International Journal of Conflict and Violence. doi:10.4119/ijcv-3106 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "frischlich-2019-narrative-persuasion | Frischlich L, Rieger D, Morten A, Bente G (2019). The Power of a Good Story: Narrative Persuasion in Extremist Propaganda and Videos against Violent Extremism. International Journal of Conflict and Violence. doi:10.4119/ijcv-3106 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1370",
+      "wording": "People who lean on AI tools more often score lower on critical thinking, and younger people lean on them most.",
+      "lines": [
+        "Frequent AI tool use was linked with lower critical thinking, through more cognitive offloading, and younger participants showed higher dependence and lower scores.",
+        "A snapshot, so cause is not shown.",
+        "Self-reported AI use."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "gerlich-2025-cognitive-offloading | Gerlich M (2025). AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking. Societies. doi:10.3390/soc15010006 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1371",
+      "wording": "As children get older they trust voice assistants more for facts but still prefer people for personal things.",
+      "lines": [
+        "With age, children increasingly trusted and chose the voice assistant for factual information and the human for personal information.",
+        "Mostly White, upper-middle-class families.",
+        "Lab tasks with a novel assistant."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "girouard-hallam-2022-voice-assistant-trust | Girouard-Hallam LN, Danovitch JH (2022). Children’s trust in and learning from voice assistants.. Developmental Psychology. doi:10.1037/dev0001318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1309",
@@ -4505,17 +4777,52 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "granic-2014-benefits-of-games | Granic I, Lobel A, Engels RCME (2014). The benefits of playing video games.. American Psychologist. doi:10.1037/a0034857 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "granic-2014-benefits-of-games | Granic I, Lobel A, Engels RCME (2014). The benefits of playing video games.. American Psychologist. doi:10.1037/a0034857 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1372",
+      "wording": "A short set of tips for spotting false news improved people's ability to tell real from false headlines, sometimes for weeks.",
+      "lines": [
+        "No effect in a largely rural sample in northern India.",
+        "Adults; text headlines, not AI-generated media."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "guess-2020-media-literacy-tips | Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al. (2020). A digital media literacy intervention increases discernment between mainstream and false news in the United States and India. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1920498117 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1396",
+      "wording": "The tips improved discernment between mainstream and false headlines by 26.5% in a US national sample, and the effect was still measurable weeks later.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "guess-2020-media-literacy-tips#fig1 | Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al. (2020). A digital media literacy intervention increases discernment between mainstream and false news in the United States and India. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1920498117 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1310",
       "wording": "Nine in ten studies found that more screen time goes with shorter or later sleep in school-age children and teenagers.",
       "lines": [
-        "Screen time was linked with worse sleep, mainly shorter and later sleep, in 90% of the studies reviewed.",
         "Most studies were observational.",
         "It predates widespread smartphone and social media use."
       ],
@@ -4526,11 +4833,80 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "hale-2015-screen-sleep-review | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hale-2015-screen-sleep-review | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1397",
+      "wording": "Screen time was linked with worse sleep, mainly shorter and later sleep, in 90% of the studies reviewed.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hale-2015-screen-sleep-review#fig1 | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1373",
+      "wording": "Most US teenagers have used an AI chatbot, many for friendship or advice, and almost half reported at least one harmful experience.",
+      "lines": [
+        "Younger teenagers, aged 13, reported higher rates of most negative experiences.",
+        "Self-reported experiences in an online survey.",
+        "US young people; chatbot designs change quickly."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hinduja-2026-chatbot-risks-us-youth | Hinduja S, Patchin JW (2026). Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth. Journal of Adolescence. doi:10.1002/jad.70164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1398",
+      "wording": "Over 60% of US 13 to 17 year olds reported using an AI chatbot, and 11.4% did so every day or nearly every day.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hinduja-2026-chatbot-risks-us-youth#fig1 | Hinduja S, Patchin JW (2026). Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth. Journal of Adolescence. doi:10.1002/jad.70164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1399",
+      "wording": "47.1% reported at least one specific risk or harm, such as being asked for uncomfortable personal information (32.3%) or feeling manipulated or pressured (23.1%).",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hinduja-2026-chatbot-risks-us-youth#fig2 | Hinduja S, Patchin JW (2026). Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth. Journal of Adolescence. doi:10.1002/jad.70164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1352",
@@ -4547,11 +4923,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1353",
@@ -4568,11 +4944,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "hunt-2018-no-more-fomo | Hunt MG, Marx R, Lipson C, Young J (2018). No More FOMO: Limiting Social Media Decreases Loneliness and Depression. Journal of Social and Clinical Psychology. doi:10.1521/jscp.2018.37.10.751 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hunt-2018-no-more-fomo | Hunt MG, Marx R, Lipson C, Young J (2018). No More FOMO: Limiting Social Media Decreases Loneliness and Depression. Journal of Social and Clinical Psychology. doi:10.1521/jscp.2018.37.10.751 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1311",
@@ -4589,11 +4965,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "hutton-2020-brain-white-matter | Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK (2020). Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3869 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hutton-2020-brain-white-matter | Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK (2020). Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3869 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1354",
@@ -4610,11 +4986,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "ivie-2020-depressive-symptoms-meta | Ivie EJ, Pettitt A, Moses LJ, Allen NB (2020). A meta-analysis of the association between adolescent social media use and depressive symptoms. Journal of Affective Disorders. doi:10.1016/j.jad.2020.06.014 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ivie-2020-depressive-symptoms-meta | Ivie EJ, Pettitt A, Moses LJ, Allen NB (2020). A meta-analysis of the association between adolescent social media use and depressive symptoms. Journal of Affective Disorders. doi:10.1016/j.jad.2020.06.014 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1312",
@@ -4632,11 +5008,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "janssen-2020-under-5-sleep | Janssen X, Martin A, Hughes AR, Hill CM, Kotronoulas G, Hesketh KR (2020). Associations of screen time, sedentary time and physical activity with sleep in under 5s: A systematic review and meta-analysis. Sleep Medicine Reviews. doi:10.1016/j.smrv.2019.101226 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "janssen-2020-under-5-sleep | Janssen X, Martin A, Hughes AR, Hill CM, Kotronoulas G, Hesketh KR (2020). Associations of screen time, sedentary time and physical activity with sleep in under 5s: A systematic review and meta-analysis. Sleep Medicine Reviews. doi:10.1016/j.smrv.2019.101226 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1313",
@@ -4653,11 +5029,32 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "johannes-2021-gaming-wellbeing | Johannes N, Vuorre M, Przybylski AK (2021). Video game play is positively correlated with well-being. Royal Society Open Science. doi:10.1098/rsos.202049 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "johannes-2021-gaming-wellbeing | Johannes N, Vuorre M, Przybylski AK (2021). Video game play is positively correlated with well-being. Royal Society Open Science. doi:10.1098/rsos.202049 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1374",
+      "wording": "People cannot reliably spot deepfake videos, warnings and rewards do not help, and they think they are better at it than they are.",
+      "lines": [
+        "Participants could not reliably tell deepfakes from real videos; neither raising awareness nor financial incentives improved accuracy, and people overestimated their own ability.",
+        "Deepfakes have improved since 2021.",
+        "Adults in an online experiment."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "k-bis-2021-fooled-twice | Köbis NC, Doležalová B, Soraperra I (2021). Fooled twice: People cannot detect deepfakes but think they can. iScience. doi:10.1016/j.isci.2021.103364 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1314",
@@ -4674,11 +5071,132 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "kearney-2019-sesame-street | Kearney MS, Levine PB (2019). Early Childhood Education by Television: Lessons from Sesame Street. American Economic Journal: Applied Economics. doi:10.1257/app.20170300 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kearney-2019-sesame-street | Kearney MS, Levine PB (2019). Early Childhood Education by Television: Lessons from Sesame Street. American Economic Journal: Applied Economics. doi:10.1257/app.20170300 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1375",
+      "wording": "A carefully designed AI tutor helped university students learn more in less time than a good in-person lesson.",
+      "lines": [
+        "Students learned significantly more in less time with the custom AI tutor than in an in-class active learning session, and felt more engaged.",
+        "University students, one course.",
+        "The tutor was purpose-built around teaching principles, unlike general chatbots."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kestin-2025-ai-tutor-rct | Kestin G, Miller K, Klales A, Milbourne T, Ponti G (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. Scientific Reports. doi:10.1038/s41598-025-97652-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1376",
+      "wording": "Teenagers who find planning and focusing harder see AI chatbots as more useful for schoolwork.",
+      "lines": [
+        "Adolescents with more executive function difficulties rated generative AI as more useful for schoolwork, especially for completing assignments.",
+        "Surveys from early in the generative AI era; use has grown since.",
+        "Self-reported use and usefulness."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "klarin-2024-adolescents-genai-schoolwork | Klarin J, Hoff E, Larsson A, Daukantaitė D (2024). Adolescents’ use and perceived usefulness of generative AI for schoolwork: exploring their relationships with executive functioning and academic achievement. Frontiers in Artificial Intelligence. doi:10.3389/frai.2024.1415782 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1400",
+      "wording": "Use rose with age: 14.8% of younger adolescents and 52.6% of older adolescents reported using generative AI.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "klarin-2024-adolescents-genai-schoolwork#fig1 | Klarin J, Hoff E, Larsson A, Daukantaitė D (2024). Adolescents’ use and perceived usefulness of generative AI for schoolwork: exploring their relationships with executive functioning and academic achievement. Frontiers in Artificial Intelligence. doi:10.3389/frai.2024.1415782 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1377",
+      "wording": "People who wrote essays with an AI assistant showed less brain engagement and remembered less of their own work than those who wrote unaided.",
+      "lines": [
+        "Essay writers using an AI assistant showed the weakest brain connectivity, felt the least ownership of their essays and struggled to quote their own work.",
+        "A preprint, not peer reviewed in a journal when we checked.",
+        "Small adult sample; brain measures are hard to interpret."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kosmyna-2025-your-brain-on-chatgpt | Kosmyna N, Hauptmann E, Yuan Y, Situ J, Liao X, Beresnitzky AV et al. (2025). Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task. arXiv. doi:10.48550/arxiv.2506.08872 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1378",
+      "wording": "AI chatbots have an empathy gap: they can respond badly when children share personal things, so they need child-centred design.",
+      "lines": [
+        "The article sets out recommendations for child-centred AI across eight areas, including human intervention, transparency, regulation and school and family engagement.",
+        "A conceptual article; cases were selected, not sampled.",
+        "Recommendations, not tested interventions."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kurian-2025-empathy-gap | Kurian N (2025). ‘No, Alexa, no!’: designing child-safe AI and protecting children from the risks of the ‘empathy gap’ in large language models. Learning, Media and Technology. doi:10.1080/17439884.2024.2367052 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1379",
+      "wording": "The more people trust AI, the less critical thinking they apply; the more they trust themselves, the more they apply.",
+      "lines": [
+        "Higher confidence in generative AI was associated with less critical thinking, while higher self-confidence was associated with more.",
+        "Adults at work, self-reported.",
+        "Based on workers' own reports of when they think critically."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lee-2025-genai-critical-thinking | Lee HP(, Sarkar A, Tankelevitch L, Drosos I, Rintel S, Banks R et al. (2025). The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers. Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3706598.3713778 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1315",
@@ -4695,11 +5213,32 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "lillard-2011-fast-paced-tv | Lillard AS, Peterson J (2011). The Immediate Impact of Different Types of Television on Young Children's Executive Function. Pediatrics. doi:10.1542/peds.2010-1919 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lillard-2011-fast-paced-tv | Lillard AS, Peterson J (2011). The Immediate Impact of Different Types of Television on Young Children's Executive Function. Pediatrics. doi:10.1542/peds.2010-1919 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1380",
+      "wording": "A widely used framework sets out what people need to understand about AI: what it is, what it can do, how it works, and how to use it critically.",
+      "lines": [
+        "The paper defines AI literacy as a set of core competencies for understanding, using and critically evaluating AI, with design considerations for educators.",
+        "Published before generative AI chatbots became widespread.",
+        "A framework, not evidence that teaching it works."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "long-2020-what-is-ai-literacy | Long D, Magerko B (2020). What is AI Literacy? Competencies and Design Considerations. Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3313831.3376727 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1316",
@@ -4716,11 +5255,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "lund-2021-media-sleep-western | Lund L, Sølvhøj IN, Danielsen D, Andersen S (2021). Electronic media use and sleep in children and adolescents in western countries: a systematic review. BMC Public Health. doi:10.1186/s12889-021-11640-9 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lund-2021-media-sleep-western | Lund L, Sølvhøj IN, Danielsen D, Andersen S (2021). Electronic media use and sleep in children and adolescents in western countries: a systematic review. BMC Public Health. doi:10.1186/s12889-021-11640-9 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1317",
@@ -4737,11 +5276,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "madigan-2019-screen-time-development | Madigan S, Browne D, Racine N, Mori C, Tough S (2019). Association Between Screen Time and Children’s Performance on a Developmental Screening Test. JAMA Pediatrics. doi:10.1001/jamapediatrics.2018.5056 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "madigan-2019-screen-time-development | Madigan S, Browne D, Racine N, Mori C, Tough S (2019). Association Between Screen Time and Children’s Performance on a Developmental Screening Test. JAMA Pediatrics. doi:10.1001/jamapediatrics.2018.5056 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1318",
@@ -4759,17 +5298,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "madigan-2020-screen-use-language | Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA (2020). Associations Between Screen Use and Child Language Skills. JAMA Pediatrics. doi:10.1001/jamapediatrics.2020.0327 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "madigan-2020-screen-use-language | Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA (2020). Associations Between Screen Use and Child Language Skills. JAMA Pediatrics. doi:10.1001/jamapediatrics.2020.0327 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1319",
       "wording": "Children's daily screen time rose by about half during the pandemic, with the biggest jump among teenagers.",
       "lines": [
-        "Daily screen time rose by about 84 minutes during the pandemic, a 52% increase on the pre-pandemic average.",
         "Many studies asked families to remember earlier screen time.",
         "It shows the size of the rise, not its effects."
       ],
@@ -4780,11 +5318,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "madigan-2022-pandemic-screen-time | Madigan S, Eirich R, Pador P, McArthur BA, Neville RD (2022). Assessment of Changes in Child and Adolescent Screen Time During the COVID-19 Pandemic. JAMA Pediatrics. doi:10.1001/jamapediatrics.2022.4116 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "madigan-2022-pandemic-screen-time | Madigan S, Eirich R, Pador P, McArthur BA, Neville RD (2022). Assessment of Changes in Child and Adolescent Screen Time During the COVID-19 Pandemic. JAMA Pediatrics. doi:10.1001/jamapediatrics.2022.4116 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1401",
+      "wording": "Daily screen time rose by about 84 minutes during the pandemic, a 52% increase on the pre-pandemic average.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "madigan-2022-pandemic-screen-time#fig1 | Madigan S, Eirich R, Pador P, McArthur BA, Neville RD (2022). Assessment of Changes in Child and Adolescent Screen Time During the COVID-19 Pandemic. JAMA Pediatrics. doi:10.1001/jamapediatrics.2022.4116 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1355",
@@ -4801,11 +5355,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "maes-2025-body-positive-views | Maes C, Fardouly J, Vandenbosch L (2025). A qualitative exploration of Belgian adolescents’ and young adults’ views on idealized and body positive content on social media. Body Image. doi:10.1016/j.bodyim.2025.101938 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "maes-2025-body-positive-views | Maes C, Fardouly J, Vandenbosch L (2025). A qualitative exploration of Belgian adolescents’ and young adults’ views on idealized and body positive content on social media. Body Image. doi:10.1016/j.bodyim.2025.101938 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1320",
@@ -4823,11 +5377,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "mallawaarachchi-2024-screen-use-contexts | Mallawaarachchi S, Burley J, Mavilidi M, Howard SJ, Straker L, Kervin L et al. (2024). Early Childhood Screen Use Contexts and Cognitive and Psychosocial Outcomes. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2620 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mallawaarachchi-2024-screen-use-contexts | Mallawaarachchi S, Burley J, Mavilidi M, Howard SJ, Straker L, Kervin L et al. (2024). Early Childhood Screen Use Contexts and Cognitive and Psychosocial Outcomes. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2620 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1321",
@@ -4844,11 +5398,147 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "martin-2021-screen-sleep-interventions | Martin KB, Bednarz JM, Aromataris EC (2021). Interventions to control children's screen use and their effect on sleep: A systematic review and meta‐analysis. Journal of Sleep Research. doi:10.1111/jsr.13130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "martin-2021-screen-sleep-interventions | Martin KB, Bednarz JM, Aromataris EC (2021). Interventions to control children's screen use and their effect on sleep: A systematic review and meta‐analysis. Journal of Sleep Research. doi:10.1111/jsr.13130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1381",
+      "wording": "About one in five US adolescents and young adults have asked an AI chatbot for mental health advice, and most have told no one.",
+      "lines": [
+        "Self-reported, in one survey.",
+        "Most users rated the advice helpful, but the survey did not check its quality."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mcbain-2026-chatbot-advice | McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al. (2026). AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.2015 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1402",
+      "wording": "19.2% of US 12 to 21 year olds reported having used AI chatbots for mental health advice.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mcbain-2026-chatbot-advice#fig1 | McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al. (2026). AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.2015 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1403",
+      "wording": "63.3% of those who had done so had not told anyone.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mcbain-2026-chatbot-advice#fig2 | McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al. (2026). AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.2015 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1382",
+      "wording": "Across age groups, students struggled to judge whether online claims, sources and evidence were credible.",
+      "lines": [
+        "Across tasks and grade levels, students struggled to evaluate online claims, sources and evidence effectively.",
+        "Not a representative sample.",
+        "Before generative AI."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mcgrew-2018-civic-online-reasoning | McGrew S, Breakstone J, Ortega T, Smith M, Wineburg S (2018). Can Students Evaluate Online Sources? Learning From Assessments of Civic Online Reasoning. Theory & Research in Social Education. doi:10.1080/00933104.2017.1416320 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1383",
+      "wording": "AI faces can look more human than real faces, and the people who get it most wrong are often the most confident.",
+      "lines": [
+        "White AI-generated faces were judged human more often than real human faces, and the people who made the most errors were the most confident.",
+        "Mainly White faces.",
+        "Adults judging still images."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "miller-2023-ai-hyperrealism | Miller EJ, Steward BA, Witkower Z, Sutherland CAM, Krumhuber EG, Dawel A (2023). AI Hyperrealism: Why AI Faces Are Perceived as More Real Than Human Ones. Psychological Science. doi:10.1177/09567976231207095 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1384",
+      "wording": "AI literacy has four parts: knowing and understanding AI, using it, evaluating and creating with it, and its ethics.",
+      "lines": [
+        "The review proposes four aspects of AI literacy: know and understand, use and apply, evaluate and create, and ethical issues.",
+        "Conceptual, not a test of teaching.",
+        "Before generative AI chatbots."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ng-2021-conceptualizing-ai-literacy | Ng DTK, Leung JKL, Chu SKW, Qiao MS (2021). Conceptualizing AI literacy: An exploratory review. Computers and Education: Artificial Intelligence. doi:10.1016/j.caeai.2021.100041 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1385",
+      "wording": "AI-generated faces are now indistinguishable from real ones, and people rate them as more trustworthy.",
+      "lines": [
+        "AI-synthesised faces were indistinguishable from real faces and were rated as more trustworthy.",
+        "Still images of faces only.",
+        "Adults, not children."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nightingale-2022-ai-faces | Nightingale SJ, Farid H (2022). AI-synthesized faces are indistinguishable from real faces and more trustworthy. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2120481119 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1322",
@@ -4865,11 +5555,47 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "nikkelen-2014-media-adhd | Nikkelen SWC, Valkenburg PM, Huizinga M, Bushman BJ (2014). Media use and ADHD-related behaviors in children and adolescents: A meta-analysis.. Developmental Psychology. doi:10.1037/a0037318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nikkelen-2014-media-adhd | Nikkelen SWC, Valkenburg PM, Huizinga M, Bushman BJ (2014). Media use and ADHD-related behaviors in children and adolescents: A meta-analysis.. Developmental Psychology. doi:10.1037/a0037318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1386",
+      "wording": "Professionals given ChatGPT finished writing tasks much faster with better quality, and the gap between weaker and stronger writers narrowed.",
+      "lines": [
+        "Short, mid-level writing tasks online.",
+        "Does not show long-term effects on jobs or skills."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "noy-2023-chatgpt-productivity | Noy S, Zhang W (2023). Experimental evidence on the productivity effects of generative artificial intelligence. Science. doi:10.1126/science.adh2586 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1404",
+      "wording": "ChatGPT cut the average time taken by 40% and raised output quality by 18%.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "noy-2023-chatgpt-productivity#fig1 | Noy S, Zhang W (2023). Experimental evidence on the productivity effects of generative artificial intelligence. Science. doi:10.1126/science.adh2586 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1356",
@@ -4886,17 +5612,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "odgers-2020-annual-research-review | Odgers CL, Jensen MR (2020). Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13190 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "odgers-2020-annual-research-review | Odgers CL, Jensen MR (2020). Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13190 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
       "lines": [
-        "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing.",
         "Measures total technology use, not what teenagers do online.",
         "Average effects can hide larger effects for some young people."
       ],
@@ -4907,11 +5632,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "orben-2019-specification-curve | Orben A, Przybylski AK (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour. doi:10.1038/s41562-018-0506-1 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2019-specification-curve | Orben A, Przybylski AK (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour. doi:10.1038/s41562-018-0506-1 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1405",
+      "wording": "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2019-specification-curve#fig1 | Orben A, Przybylski AK (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour. doi:10.1038/s41562-018-0506-1 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1324",
@@ -4928,11 +5669,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "orben-2019-time-use-diaries | Orben A, Przybylski AK (2019). Screens, Teens, and Psychological Well-Being: Evidence From Three Time-Use-Diary Studies. Psychological Science. doi:10.1177/0956797619830329 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2019-time-use-diaries | Orben A, Przybylski AK (2019). Screens, Teens, and Psychological Well-Being: Evidence From Three Time-Use-Diary Studies. Psychological Science. doi:10.1177/0956797619830329 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1357",
@@ -4950,11 +5691,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "orben-2022-windows-of-sensitivity | Orben A, Przybylski AK, Blakemore SJ, Kievit RA (2022). Windows of developmental sensitivity to social media. Nature Communications. doi:10.1038/s41467-022-29296-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2022-windows-of-sensitivity | Orben A, Przybylski AK, Blakemore SJ, Kievit RA (2022). Windows of developmental sensitivity to social media. Nature Communications. doi:10.1038/s41467-022-29296-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1325",
@@ -4971,11 +5712,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "paulich-2021-abcd-screen-time | Paulich KN, Ross JM, Lessem JM, Hewitt JK (2021). Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study. PLOS ONE. doi:10.1371/journal.pone.0256591 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "paulich-2021-abcd-screen-time | Paulich KN, Ross JM, Lessem JM, Hewitt JK (2021). Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study. PLOS ONE. doi:10.1371/journal.pone.0256591 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1326",
@@ -4992,11 +5733,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1327",
@@ -5013,17 +5754,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "prescott-2018-violent-games-aggression | Prescott AT, Sargent JD, Hull JG (2018). Metaanalysis of the relationship between violent video game play and physical aggression over time. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1611617114 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "prescott-2018-violent-games-aggression | Prescott AT, Sargent JD, Hull JG (2018). Metaanalysis of the relationship between violent video game play and physical aggression over time. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1611617114 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1328",
       "wording": "Young people who gamed for under an hour a day were slightly better adjusted than non-gamers; those gaming for over three hours were slightly worse.",
       "lines": [
-        "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children.",
         "Self-reported gaming time.",
         "A snapshot; it cannot show cause."
       ],
@@ -5034,11 +5774,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "przybylski-2014-gaming-adjustment | Przybylski AK (2014). Electronic Gaming and Psychosocial Adjustment. Pediatrics. doi:10.1542/peds.2013-4021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2014-gaming-adjustment | Przybylski AK (2014). Electronic Gaming and Psychosocial Adjustment. Pediatrics. doi:10.1542/peds.2013-4021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1406",
+      "wording": "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2014-gaming-adjustment#fig1 | Przybylski AK (2014). Electronic Gaming and Psychosocial Adjustment. Pediatrics. doi:10.1542/peds.2013-4021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1329",
@@ -5055,17 +5811,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "przybylski-2017-goldilocks | Przybylski AK, Weinstein N (2017). A Large-Scale Test of the Goldilocks Hypothesis. Psychological Science. doi:10.1177/0956797616678438 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2017-goldilocks | Przybylski AK, Weinstein N (2017). A Large-Scale Test of the Goldilocks Hypothesis. Psychological Science. doi:10.1177/0956797616678438 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1330",
       "wording": "Teenagers who used many digital media activities very often were a little more likely to develop ADHD symptoms over two years.",
       "lines": [
-        "Each additional high-frequency digital media activity was linked with about 10% higher odds of later ADHD symptoms.",
         "Symptoms were self-reported, not diagnosed.",
         "The association was modest and may not be causal."
       ],
@@ -5076,11 +5831,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "ra-2018-digital-media-adhd | Ra CK, Cho J, Stone MD, De La Cerda J, Goldenson NI, Moroney E et al. (2018). Association of Digital Media Use With Subsequent Symptoms of Attention-Deficit/Hyperactivity Disorder Among Adolescents. JAMA. doi:10.1001/jama.2018.8931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ra-2018-digital-media-adhd | Ra CK, Cho J, Stone MD, De La Cerda J, Goldenson NI, Moroney E et al. (2018). Association of Digital Media Use With Subsequent Symptoms of Attention-Deficit/Hyperactivity Disorder Among Adolescents. JAMA. doi:10.1001/jama.2018.8931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1407",
+      "wording": "Each additional high-frequency digital media activity was linked with about 10% higher odds of later ADHD symptoms.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ra-2018-digital-media-adhd#fig1 | Ra CK, Cho J, Stone MD, De La Cerda J, Goldenson NI, Moroney E et al. (2018). Association of Digital Media Use With Subsequent Symptoms of Attention-Deficit/Hyperactivity Disorder Among Adolescents. JAMA. doi:10.1001/jama.2018.8931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1331",
@@ -5097,11 +5868,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "radesky-2014-caregiver-phones-meals | Radesky JS, Kistin CJ, Zuckerman B, Nitzberg K, Gross J, Kaplan-Sanoff M et al. (2014). Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants. Pediatrics. doi:10.1542/peds.2013-3703 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "radesky-2014-caregiver-phones-meals | Radesky JS, Kistin CJ, Zuckerman B, Nitzberg K, Gross J, Kaplan-Sanoff M et al. (2014). Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants. Pediatrics. doi:10.1542/peds.2013-3703 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1358",
@@ -5118,11 +5889,32 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "riehm-2019-internalizing-problems | Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al. (2019). Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2019.2325 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "riehm-2019-internalizing-problems | Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al. (2019). Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2019.2325 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1387",
+      "wording": "Short videos that explain common manipulation tricks helped people spot misinformation, including when shown as real YouTube adverts.",
+      "lines": [
+        "The videos improved recognition of manipulation techniques, the ability to tell trustworthy from untrustworthy content, and sharing decisions.",
+        "Adults; effects on children are less studied.",
+        "Effects were measured soon after watching."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "roozenbeek-2022-prebunking-videos | Roozenbeek J, van der Linden S, Goldberg B, Rathje S, Lewandowsky S (2022). Psychological inoculation improves resilience against misinformation on social media. Science Advances. doi:10.1126/sciadv.abo6254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1332",
@@ -5139,11 +5931,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "sauce-2022-digital-media-intelligence | Sauce B, Liebherr M, Judd N, Klingberg T (2022). The impact of digital media on children’s intelligence while controlling for genetic differences in cognition and socioeconomic background. Scientific Reports. doi:10.1038/s41598-022-11341-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "sauce-2022-digital-media-intelligence | Sauce B, Liebherr M, Judd N, Klingberg T (2022). The impact of digital media on children’s intelligence while controlling for genetic differences in cognition and socioeconomic background. Scientific Reports. doi:10.1038/s41598-022-11341-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1333",
@@ -5160,17 +5952,16 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "scott-2019-social-media-sleep-mcs | Scott H, Biello SM, Woods HC (2019). Social media use and adolescent sleep patterns: cross-sectional findings from the UK millennium cohort study. BMJ Open. doi:10.1136/bmjopen-2019-031161 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "scott-2019-social-media-sleep-mcs | Scott H, Biello SM, Woods HC (2019). Social media use and adolescent sleep patterns: cross-sectional findings from the UK millennium cohort study. BMJ Open. doi:10.1136/bmjopen-2019-031161 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1334",
       "wording": "A small minority of people meet criteria for gaming disorder, and estimates vary a lot depending on the questionnaire used.",
       "lines": [
-        "Worldwide, about 3.05% of people met criteria for gaming disorder, or 1.96% in the best-sampled studies.",
         "Gaming disorder was about two and a half times as common in males as in females.",
         "The questionnaire used explained most of the difference between studies.",
         "Teenage samples and lower cut-offs gave higher estimates."
@@ -5182,11 +5973,27 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "stevens-2021-gaming-disorder-prevalence | Stevens MW, Dorstyn D, Delfabbro PH, King DL (2021). Global prevalence of gaming disorder: A systematic review and meta-analysis. Australian & New Zealand Journal of Psychiatry. doi:10.1177/0004867420962851 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stevens-2021-gaming-disorder-prevalence | Stevens MW, Dorstyn D, Delfabbro PH, King DL (2021). Global prevalence of gaming disorder: A systematic review and meta-analysis. Australian & New Zealand Journal of Psychiatry. doi:10.1177/0004867420962851 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1408",
+      "wording": "Worldwide, about 3.05% of people met criteria for gaming disorder, or 1.96% in the best-sampled studies.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stevens-2021-gaming-disorder-prevalence#fig1 | Stevens MW, Dorstyn D, Delfabbro PH, King DL (2021). Global prevalence of gaming disorder: A systematic review and meta-analysis. Australian & New Zealand Journal of Psychiatry. doi:10.1177/0004867420962851 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1335",
@@ -5204,11 +6011,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "stiglic-2019-review-of-reviews | Stiglic N, Viner RM (2019). Effects of screentime on the health and well-being of children and adolescents: a systematic review of reviews. BMJ Open. doi:10.1136/bmjopen-2018-023191 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "stiglic-2019-review-of-reviews | Stiglic N, Viner RM (2019). Effects of screentime on the health and well-being of children and adolescents: a systematic review of reviews. BMJ Open. doi:10.1136/bmjopen-2018-023191 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1336",
@@ -5225,11 +6032,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "strouse-2021-video-deficit | Strouse GA, Samson JE (2021). Learning From Video: A Meta-Analysis of the Video Deficit in Children Ages 0 to 6 Years. Child Development. doi:10.1111/cdev.13429 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "strouse-2021-video-deficit | Strouse GA, Samson JE (2021). Learning From Video: A Meta-Analysis of the Video Deficit in Children Ages 0 to 6 Years. Child Development. doi:10.1111/cdev.13429 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1337",
@@ -5246,11 +6053,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "takahashi-2023-screen-time-age-one | Takahashi I, Obara T, Ishikuro M, Murakami K, Ueno F, Noda A et al. (2023). Screen Time at Age 1 Year and Communication and Problem-Solving Developmental Delay at 2 and 4 Years. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.3057 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "takahashi-2023-screen-time-age-one | Takahashi I, Obara T, Ishikuro M, Murakami K, Ueno F, Noda A et al. (2023). Screen Time at Age 1 Year and Communication and Problem-Solving Developmental Delay at 2 and 4 Years. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.3057 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1359",
@@ -5267,11 +6074,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "thai-2024-reducing-use-body-esteem | Thai H, Davis CG, Mahboob W, Perry S, Adams A, Goldfield GS (2024). Reducing social media use improves appearance and weight esteem in youth with emotional distress.. Psychology of Popular Media. doi:10.1037/ppm0000460 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "thai-2024-reducing-use-body-esteem | Thai H, Davis CG, Mahboob W, Perry S, Adams A, Goldfield GS (2024). Reducing social media use improves appearance and weight esteem in youth with emotional distress.. Psychology of Popular Media. doi:10.1037/ppm0000460 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1338",
@@ -5288,11 +6095,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "thorell-2024-adhd-longitudinal-review | Thorell LB, Burén J, Ström Wiman J, Sandberg D, Nutley SB (2024). Longitudinal associations between digital media use and ADHD symptoms in children and adolescents: a systematic literature review. European Child & Adolescent Psychiatry. doi:10.1007/s00787-022-02130-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "thorell-2024-adhd-longitudinal-review | Thorell LB, Burén J, Ström Wiman J, Sandberg D, Nutley SB (2024). Longitudinal associations between digital media use and ADHD symptoms in children and adolescents: a systematic literature review. European Child & Adolescent Psychiatry. doi:10.1007/s00787-022-02130-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1339",
@@ -5309,11 +6116,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "twenge-2018-screen-time-wellbeing | Twenge JM, Campbell WK (2018). Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study. Preventive Medicine Reports. doi:10.1016/j.pmedr.2018.10.003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "twenge-2018-screen-time-wellbeing | Twenge JM, Campbell WK (2018). Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study. Preventive Medicine Reports. doi:10.1016/j.pmedr.2018.10.003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1360",
@@ -5330,11 +6137,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "valkenburg-2022-umbrella-review | Valkenburg PM, Meier A, Beyens I (2022). Social media use and its impact on adolescent mental health: An umbrella review of the evidence. Current Opinion in Psychology. doi:10.1016/j.copsyc.2021.08.017 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "valkenburg-2022-umbrella-review | Valkenburg PM, Meier A, Beyens I (2022). Social media use and its impact on adolescent mental health: An umbrella review of the evidence. Current Opinion in Psychology. doi:10.1016/j.copsyc.2021.08.017 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1361",
@@ -5351,11 +6158,11 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "vuorre-2021-associations-not-increasing | Vuorre M, Orben A, Przybylski AK (2021). There Is No Evidence That Associations Between Adolescents’ Digital Technology Engagement and Mental Health Problems Have Increased. Clinical Psychological Science. doi:10.1177/2167702621994549 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vuorre-2021-associations-not-increasing | Vuorre M, Orben A, Przybylski AK (2021). There Is No Evidence That Associations Between Adolescents’ Digital Technology Engagement and Mental Health Problems Have Increased. Clinical Psychological Science. doi:10.1177/2167702621994549 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1340",
@@ -5372,11 +6179,95 @@
         "/research"
       ],
       "kind": "sources",
-      "evidence": "vuorre-2022-gaming-telemetry | Vuorre M, Johannes N, Magnusson K, Przybylski AK (2022). Time spent playing video games is unlikely to impact well-being. Royal Society Open Science. doi:10.1098/rsos.220411 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
-      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
-      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vuorre-2022-gaming-telemetry | Vuorre M, Johannes N, Magnusson K, Przybylski AK (2022). Time spent playing video games is unlikely to impact well-being. Royal Society Open Science. doi:10.1098/rsos.220411 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1388",
+      "wording": "Six lessons teaching teenagers to check sources the way professional fact-checkers do made them better at judging online content.",
+      "lines": [
+        "Students in classrooms taught fact-checkers' strategies improved significantly in judging the credibility of digital content compared with students in regular classes.",
+        "One urban district.",
+        "Measured soon after the lessons."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "wineburg-2022-lateral-reading | Wineburg S, Breakstone J, McGrew S, Smith MD, Ortega T (2022). Lateral reading on the open Internet: A district-wide field study in high school government classes.. Journal of Educational Psychology. doi:10.1037/edu0000740 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1389",
+      "wording": "AI chatbots had a large positive effect on learning in randomised studies, larger in higher education than in primary school.",
+      "lines": [
+        "AI chatbots had a large effect on students' learning outcomes, with larger effects in higher education than in primary education.",
+        "Effects may differ for today's general-purpose chatbots.",
+        "Short interventions; long-term learning unknown."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "wu-2024-chatbots-learning-meta | Wu R, Yu Z (2024). Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis. British Journal of Educational Technology. doi:10.1111/bjet.13334 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1390",
+      "wording": "A talking AI reading partner that asked questions during a story helped young children understand it as well as a human partner did.",
+      "lines": [
+        "A conversational agent that asked questions during reading replicated the benefits of a human reading partner for story comprehension.",
+        "One short session.",
+        "A research agent designed for reading, not a general chatbot."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "xu-2022-dialogic-reading-agent | Xu Y, Aubele J, Vigil V, Bustamante AS, Kim YS, Warschauer M (2022). Dialogue with a conversational agent promotes children’s story comprehension via enhancing engagement. Child Development. doi:10.1111/cdev.13708 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1391",
+      "wording": "Parents often do not know how teenagers really use AI chatbots, and parents and teenagers worry about different things.",
+      "lines": [
+        "Parents were often unaware of uses such as character chatbots for emotional support or virtual relationships, and they worried about data, misinformation and inappropriate content, while teenagers worried more about getting hooked on AI relationships.",
+        "Only 20 people were interviewed.",
+        "Online posts may not represent typical families."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "yu-2025-parent-teen-genai-safety | Yu Y, Sharma T, Hu M, Wang J, Wang Y (2025). Exploring Parent-Child Perceptions on Safety in Generative AI: Concerns, Mitigation Strategies, and Design Implications. 2025 IEEE Symposium on Security and Privacy (SP). doi:10.1109/sp61157.2025.00090 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-269",
