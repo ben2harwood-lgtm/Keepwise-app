@@ -1,0 +1,128 @@
+{
+  "$comment": "Research hub records, theme 'safety'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "thomas-2026-online-misogyny-review",
+      "title": "Is exposure to online misogyny associated with mental health outcomes in girls and young women? A systematic review of longitudinal studies",
+      "publisher": "Women's Health",
+      "published": "2026-09",
+      "url": "https://doi.org/10.1177/17455057261485065",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies that followed girls and young women over time after exposure to online misogyny.",
+      "topics": [
+        "pornography",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2026,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Only a handful of studies have followed girls and young women after exposure to online misogyny, and they point to later mental health harm.",
+      "authors": "Thomas C, Tinner LE, Bennett J, Anderson LG, Winstone L",
+      "venue": "Women's Health",
+      "caveats": [
+        "Only six studies, using different methods.",
+        "No studies covered gender-diverse young people."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thomas-2026-online-misogyny-review-1",
+          "statement": "Six longitudinal studies gave preliminary support for links between online pornography exposure or online sexual harassment and later mental health problems in adolescent girls and young women.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "Adolescent and young adult women in six longitudinal studies",
+          "geography": "International",
+          "period": "Pre-registered review published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Women's Health, 2026-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only six varied studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 7379,
+        "unit": "participants in six studies"
+      },
+      "doi": "10.1177/17455057261485065"
+    },
+    {
+      "id": "twenge-2018-depressive-symptoms-trends",
+      "title": "Increases in Depressive Symptoms, Suicide-Related Outcomes, and Suicide Rates Among U.S. Adolescents After 2010 and Links to Increased New Media Screen Time",
+      "publisher": "Clinical Psychological Science",
+      "published": "2018-01",
+      "url": "https://doi.org/10.1177/2167702617723376",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared national trends in teenage mental health with trends in time spent on new media and on non-screen activities.",
+      "topics": [
+        "self-harm-and-eating-disorder-content",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "As US teenagers' time on phones and social media rose after the early twenty-tens, reported depressive symptoms rose too, especially among girls.",
+      "authors": "Twenge JM, Joiner TE, Rogers ML, Martin GN",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Two trends rising together cannot show that one caused the other.",
+        "Other analyses of similar data find much smaller links."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "twenge-2018-depressive-symptoms-trends-1",
+          "statement": "Depressive symptoms, suicide-related outcomes and suicide rates among US adolescents rose between 2010 and 2015, especially among girls, and teenagers who spent more time on new media were more likely to report mental health issues.",
+          "question": "What happens when children see self-harm or eating-disorder content?",
+          "population": "US adolescents in grades 8 to 12, plus national statistics for ages 13 to 18",
+          "geography": "United States",
+          "period": "2010 to 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2018-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Trends moving together do not show cause; other researchers dispute how much of the rise screens explain."
+        }
+      ],
+      "sample": {
+        "n": 506820,
+        "unit": "adolescents in two national surveys"
+      },
+      "doi": "10.1177/2167702617723376"
+    }
+  ]
+}

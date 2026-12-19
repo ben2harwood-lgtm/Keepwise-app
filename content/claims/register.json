@@ -4089,6 +4089,48 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1341",
+      "wording": "Recommendation systems tend to narrow what young people see, and while many teenagers partly understand this, their control over their feeds is limited.",
+      "lines": [
+        "The reviewed studies consistently found that algorithms amplify sameness of viewpoint, and that young people are partly aware of this but constrained by opaque recommender systems.",
+        "Most studies were from Western countries.",
+        "Few longitudinal studies, and definitions varied."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1342",
+      "wording": "Adults paid to come off Facebook for a month were a little happier, spent more time with family and friends, and used it less afterwards.",
+      "lines": [
+        "Deactivating Facebook for four weeks increased subjective wellbeing and time spent socialising offline, and reduced later Facebook use.",
+        "Adults, not children.",
+        "One platform for four weeks; effects were modest."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "allcott-2020-facebook-deactivation | Allcott H, Braghieri L, Eichmeyer S, Gentzkow M (2020). The Welfare Effects of Social Media. American Economic Review. doi:10.1257/aer.20190658 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1301",
       "wording": "Playing action video games improves some attention and spatial skills, though published studies probably overstate the effect.",
       "lines": [
@@ -4104,6 +4146,48 @@
       ],
       "kind": "sources",
       "evidence": "bediou-2018-action-games | Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D (2018). Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.. Psychological Bulletin. doi:10.1037/bul0000130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1343",
+      "wording": "In the years a teenager's social media use went up, their depressive symptoms tended to rise too.",
+      "lines": [
+        "A 1-hour increase in a teenager's social media use in a given year was linked with a further increase in depressive symptoms that same year.",
+        "Screen time and symptoms were self-reported.",
+        "Same-year changes cannot show which came first."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "boers-2019-screen-time-depression | Boers E, Afzali MH, Newton N, Conrod P (2019). Association of Screen Time and Depression in Adolescence. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.1759 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1344",
+      "wording": "When Facebook first arrived at US colleges, students' mental health got worse, apparently through unfavourable comparisons with others.",
+      "lines": [
+        "The arrival of Facebook at a college had a negative effect on student mental health and increased reports of poor mental health affecting studies.",
+        "Early Facebook was very different from today's platforms.",
+        "College students, not school-age children."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "braghieri-2022-facebook-rollout | Braghieri L, Levy R, Makarin A (2022). Social Media and Mental Health. American Economic Review. doi:10.1257/aer.20211218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
       "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
@@ -4217,6 +4301,48 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1345",
+      "wording": "Children who saw influencers with unhealthy snacks ate more of them straight afterwards, while healthy-snack posts made no difference.",
+      "lines": [
+        "Children who viewed influencers with unhealthy snacks ate significantly more calories overall than children who viewed influencers with non-food products.",
+        "Measured immediate snacking, not long-term diet.",
+        "One trial with 176 children."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "coates-2019-influencer-snacks | Coates AE, Hardman CA, Halford JCG, Christiansen P, Boyland EJ (2019). Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial. Pediatrics. doi:10.1542/peds.2018-2554 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1346",
+      "wording": "Children under twelve find it hard to recognise sponsored influencer content as advertising, and research on its effects is still scarce.",
+      "lines": [
+        "Children under 12 have limited advertising literacy, which makes them a vulnerable audience for sponsored influencer content, but research on its effects in this age group is scarce.",
+        "Few studies were available on under-12s.",
+        "Mostly conceptual."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "de-2019-influencer-marketing-children | De Veirman M, Hudders L, Nelson MR (2019). What Is Influencer Marketing and How Does It Target Children? A Review and Direction for Future Research. Frontiers in Psychology. doi:10.3389/fpsyg.2019.02685 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1307",
       "wording": "More screen time in children up to twelve goes with slightly more behaviour and emotional problems, but the link is small.",
       "lines": [
@@ -4238,6 +4364,48 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1347",
+      "wording": "Ten minutes on Facebook left young women in a worse mood than a neutral website, and those prone to comparing looks felt worse about their appearance.",
+      "lines": [
+        "Women who browsed Facebook for 10 minutes reported a more negative mood than those who browsed a neutral website.",
+        "Young adult women, not teenagers.",
+        "A short lab session, not everyday use."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "fardouly-2015-facebook-body-image | Fardouly J, Diedrichs PC, Vartanian LR, Halliwell E (2015). Social comparisons on social media: The impact of Facebook on young women's body image concerns and mood. Body Image. doi:10.1016/j.bodyim.2014.12.002 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1348",
+      "wording": "Few studies look at teenagers already struggling with their mental health, and those that do find similar small links to everyone else.",
+      "lines": [
+        "Only 11% of effect sizes came from clinical samples, where social media use had a small positive link with anxiety and low mood, similar to community samples.",
+        "Very few studies of teenagers already in care.",
+        "Correlational studies."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "fassi-2024-clinical-samples | Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A (2024). Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2078 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1308",
       "wording": "A re-analysis found the links between violent games and aggressive behaviour were negligible, and warned the earlier statement overstated them.",
       "lines": [
@@ -4253,6 +4421,70 @@
       ],
       "kind": "sources",
       "evidence": "ferguson-2020-apa-reanalysis | Ferguson CJ, Copenhaver A, Markey P (2020). Reexamining the Findings of the American Psychological Association’s 2015 Task Force on Violent Media: A Meta-Analysis. Perspectives on Psychological Science. doi:10.1177/1745691620927666 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1349",
+      "wording": "Pooling experiments where people gave up social media found no clear overall effect on mental health, with very different results between studies.",
+      "lines": [
+        "Across abstinence experiments, the pooled effect of cutting social media on wellbeing was statistically no different from zero, with large differences between studies.",
+        "The journal published a correction to some sample and effect sizes; we read the corrected record.",
+        "Participants usually know they are cutting back, which can colour their answers."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review.. Psychology of Popular Media. doi:10.1037/ppm0000541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1350",
+      "wording": "More social media use goes with more body image worries in teenagers, especially on image-heavy platforms and among girls.",
+      "lines": [
+        "Higher social media engagement was linked with greater body image concerns in both snapshot and longitudinal studies.",
+        "Links were stronger in studies of Instagram use and in samples with more girls.",
+        "Mostly observational studies.",
+        "Comparisons between platforms come from different studies, not head-to-head tests."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "fortunato-2026-body-image-meta | Fortunato L, Gullo S, Muscolino A, La Tona A, Rodgers RF, Lo Coco G (2026). Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis. Adolescent Research Review. doi:10.1007/s40894-026-00285-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1351",
+      "wording": "Story-driven videos are more persuasive, whether they promote extremism or counter it, which is why counter-messages need good stories too.",
+      "lines": [
+        "Stronger narrative made both extremist propaganda and counter-extremism videos more persuasive and more likely to be shared.",
+        "Measured short-term reactions in experiments.",
+        "Participants were not specifically children."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "frischlich-2019-narrative-persuasion | Frischlich L, Rieger D, Morten A, Bente G (2019). The Power of a Good Story: Narrative Persuasion in Extremist Propaganda and Videos against Violent Extremism. International Journal of Conflict and Violence. doi:10.4119/ijcv-3106 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
       "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
@@ -4301,6 +4533,48 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1352",
+      "wording": "Photo-based activities, like viewing and posting pictures, are the parts of social media most linked with body worries, through comparing looks.",
+      "lines": [
+        "Viewing and uploading photos were identified as particularly linked with body image concerns, and appearance comparison appeared to explain much of the link.",
+        "Mostly correlational studies.",
+        "Published in 2016, before short-video platforms."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1353",
+      "wording": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
+      "lines": [
+        "Students who limited each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
+        "143 university students at one university.",
+        "Participants knew they were limiting use, which can shape how they answer."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "hunt-2018-no-more-fomo | Hunt MG, Marx R, Lipson C, Young J (2018). No More FOMO: Limiting Social Media Decreases Loneliness and Depression. Journal of Social and Clinical Psychology. doi:10.1521/jscp.2018.37.10.751 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1311",
       "wording": "A small brain-scan study found preschoolers with more screen use had less developed brain pathways for language and early reading.",
       "lines": [
@@ -4316,6 +4590,27 @@
       ],
       "kind": "sources",
       "evidence": "hutton-2020-brain-white-matter | Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK (2020). Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3869 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1354",
+      "wording": "Teenagers who use more social media report slightly more depressive symptoms, but studies vary widely.",
+      "lines": [
+        "Social media use had a small but significant positive correlation with depressive symptoms across 12 studies.",
+        "Very high variation between studies suggests other factors matter a lot.",
+        "Overall time online may hide which kinds of use help or harm."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "ivie-2020-depressive-symptoms-meta | Ivie EJ, Pettitt A, Moses LJ, Allen NB (2020). A meta-analysis of the association between adolescent social media use and depressive symptoms. Journal of Affective Disorders. doi:10.1016/j.jad.2020.06.014 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
       "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
@@ -4492,6 +4787,27 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1355",
+      "wording": "Young people say idealised images trigger unhealthy comparisons, and many want filters removed and feeds that show more body-positive content.",
+      "lines": [
+        "Participants said idealised content often triggers unhealthy body comparisons, though many played down its effect on themselves, especially boys and young men.",
+        "Qualitative interviews in one country.",
+        "It describes views, not effects."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "maes-2025-body-positive-views | Maes C, Fardouly J, Vandenbosch L (2025). A qualitative exploration of Belgian adolescents’ and young adults’ views on idealized and body positive content on social media. Body Image. doi:10.1016/j.bodyim.2025.101938 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1320",
       "wording": "For young children, how screens are used matters as well as how long: watching with an adult helps, while background TV and parents' phones during routines go with poorer outcomes.",
       "lines": [
@@ -4556,6 +4872,27 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1356",
+      "wording": "The most rigorous studies find only small links between daily technology use and teenagers' wellbeing, and cannot tell cause from effect.",
+      "lines": [
+        "The most rigorous pre-registered studies report small links between daily digital technology use and adolescent wellbeing that are unlikely to matter clinically.",
+        "Most research is correlational.",
+        "Much early research studied adults rather than adolescents."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "odgers-2020-annual-research-review | Odgers CL, Jensen MR (2020). Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13190 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
       "lines": [
@@ -4592,6 +4929,28 @@
       ],
       "kind": "sources",
       "evidence": "orben-2019-time-use-diaries | Orben A, Przybylski AK (2019). Screens, Teens, and Psychological Well-Being: Evidence From Three Time-Use-Diary Studies. Psychological Science. doi:10.1177/0956797619830329 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1357",
+      "wording": "Social media seems to hit hardest at particular ages: around eleven to thirteen for girls and fourteen to fifteen for boys.",
+      "lines": [
+        "Higher social media use predicted lower life satisfaction a year later during particular windows: ages 11 to 13 for girls and 14 to 15 for boys, and again at 19 for both.",
+        "Lower life satisfaction also predicted more social media use later, so the link runs both ways.",
+        "Social media use was estimated by participants, not measured.",
+        "The effects found were small on average."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "orben-2022-windows-of-sensitivity | Orben A, Przybylski AK, Blakemore SJ, Kievit RA (2022). Windows of developmental sensitivity to social media. Nature Communications. doi:10.1038/s41467-022-29296-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
       "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
@@ -4745,6 +5104,27 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1358",
+      "wording": "US teenagers who spent more than three hours a day on social media were more likely to develop anxiety or low mood later.",
+      "lines": [
+        "After adjusting for other factors, more than 3 hours a day on social media was linked with a higher risk of later internalising problems such as anxiety and low mood, compared with no use.",
+        "Self-reported time on social media.",
+        "Associations with behaviour problems alone were not found."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "riehm-2019-internalizing-problems | Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al. (2019). Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2019.2325 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1332",
       "wording": "Children who gamed more showed slightly bigger gains in intelligence scores over two years, after allowing for genes and family background.",
       "lines": [
@@ -4873,6 +5253,27 @@
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
     },
     {
+      "id": "CLM-1359",
+      "wording": "Young people who cut back their social media for four weeks felt better about their appearance and weight than those who did not.",
+      "lines": [
+        "Limiting social media to about an hour a day improved appearance and weight esteem compared with unrestricted use.",
+        "A specific group: distressed young people who used social media heavily.",
+        "Three weeks of reduced use is short, and participants knew their group."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "thai-2024-reducing-use-body-esteem | Thai H, Davis CG, Mahboob W, Perry S, Adams A, Goldfield GS (2024). Reducing social media use improves appearance and weight esteem in youth with emotional distress.. Psychology of Popular Media. doi:10.1037/ppm0000460 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
       "id": "CLM-1338",
       "wording": "Digital media and attention problems seem to feed each other: children with ADHD symptoms are drawn to heavy use, and heavy use may worsen symptoms.",
       "lines": [
@@ -4909,6 +5310,48 @@
       ],
       "kind": "sources",
       "evidence": "twenge-2018-screen-time-wellbeing | Twenge JM, Campbell WK (2018). Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study. Preventive Medicine Reports. doi:10.1016/j.pmedr.2018.10.003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1360",
+      "wording": "A review of reviews found most researchers describe the link between social media and teenage mental health as weak or inconsistent, while a few call it substantial.",
+      "lines": [
+        "Most of the 25 reviews interpreted the links between social media use and mental health as weak or inconsistent; a few described them as substantial and harmful.",
+        "Reviews overlap and draw on many of the same studies.",
+        "It describes how researchers interpret the evidence, not new data."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "valkenburg-2022-umbrella-review | Valkenburg PM, Meier A, Beyens I (2022). Social media use and its impact on adolescent mental health: An umbrella review of the evidence. Current Opinion in Psychology. doi:10.1016/j.copsyc.2021.08.017 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
+      "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original."
+    },
+    {
+      "id": "CLM-1361",
+      "wording": "Over three decades, there was little sign that technology use has become more strongly linked with teenage mental health problems.",
+      "lines": [
+        "Links between technology use and depression became weaker over the last decade, while links between social media use and emotional problems became stronger; five other links did not change.",
+        "Data on newer apps cover only a short period.",
+        "Repeated snapshots, not the same young people followed over time."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "evidence": "vuorre-2021-associations-not-increasing | Vuorre M, Orben A, Przybylski AK (2021). There Is No Evidence That Associations Between Adolescents’ Digital Technology Engagement and Mental Health Problems Have Increased. Clinical Psychological Science. doi:10.1177/2167702621994549 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet.",
       "scope": "Research hub summary of one source: the headline, its findings and caveats as listed here, as shown on /research. Not medical, legal or financial advice.",
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
