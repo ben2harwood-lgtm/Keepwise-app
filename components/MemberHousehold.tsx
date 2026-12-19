@@ -11,7 +11,7 @@ import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { MAX_MEMBER_FILE_CHARS, emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
-import { CONVERSATION_STAGES, isTicked, keysFor, tickLine } from "./FirstPhoneWalkthrough";
+import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
 type ClearScope = "all" | "map";
 
@@ -58,6 +58,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const phone = backup.choices?.childPhone;
   const plans = backup.progress.version === 3 ? backup.progress : phone && migrateProgress(backup.progress, phone);
   const progress = plans && phone ? progressFor(plans, phone) : EMPTY_PROGRESS;
+  const review = plan ? recheckFor(plan, progress) : null;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
     const { sharingState } = await import("../lib/sync/client");
@@ -138,7 +139,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     <section><h2>First phone</h2>
       {!plan ? <p>Start with the <a href="/start">four first-phone questions</a>. No saved plan is available here yet.</p> : <>
         <p>{plan.summary}</p><PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />
-        <p>Sources last checked {plan.lastChecked}. Re-check date in a pack made today: {plan.laterStages[1].date}.</p>
+        <p>Sources last checked {plan.lastChecked}. {review?.finishedOn ? `30-day re-check on ${review.recheck}.` : `30-day re-check — ${review?.recheck}${review?.recheck.endsWith(".") ? "" : "."}`}</p>
         <h3>Your set-up and conversation steps for Child {plans?.child}</h3><ul>
           {keysFor(plan).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
         </ul>
