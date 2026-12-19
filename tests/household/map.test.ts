@@ -3,6 +3,7 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
+import { mergeHousehold } from "../../lib/sync/merge";
 import {
   MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
   nextPersonId, personPhrase, readHouseholdMap, OUTSIDE_VIEWER, viewerStands, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
@@ -170,6 +171,64 @@ describe("household plan", () => {
     expect(buildPlan(map, today, newer).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
   });
 
+  it("reopens only the second person's AI check, including after a sync merge", () => {
+    let map = startMap({ adults: [], children: ["11-12"], older: [] }, today);
+    for (const p of map.people) map = updatePerson(map, p.id, { ai: ["chatgpt", "claude"], apps: ["roblox"], devices: ["iphone"] });
+    for (const a of allActions(map)) if (!a.answer) map = markDone(map, a.key, a.v, today);
+    map = setOwner(map, "ai:p2", "p1", today);
+    const changed = updatePerson(map, "p2", { ai: ["chatgpt", "claude", "gemini"] });
+    const tomorrow = "2026-12-08";
+    const before = buildPlan(map, tomorrow);
+    const pack = (home: HouseholdMap) => {
+      const [map, marks] = splitHousehold(home);
+      return { map, marks };
+    };
+    const other: HouseholdMap = { ...map, shared: ["smart-tv"] };
+    for (const [local, remote] of [[changed, other], [other, changed]]) {
+      const { value, notices } = mergeHousehold(pack(map), pack(local), pack(remote));
+      expect(notices).toEqual([]);
+      const merged = joinHousehold(value.map, value.marks);
+      expect(merged.shared).toEqual(["smart-tv"]);
+      const plan = buildPlan(merged, tomorrow);
+      expect(plan.done).toBe(before.done - 1);
+      expect(rechecks(plan)).toMatchObject([{ key: "ai:p2", status: "recheck", doneOn: today, owner: "p1" }]);
+      for (const a of before.actions.filter((a) => a.status === "done" && a.key !== "ai:p2")) {
+        expect(merged.marks[a.key]).toBe(map.marks[a.key]);
+        expect(plan.actions.find((next) => next.key === a.key)).toEqual(a);
+      }
+      expect(logEntries(merged)).toContainEqual({ day: today, what: "done", key: "ai:p2" });
+    }
+    const deferred = roundTrip(setLater(changed, "ai:p2", "2026-12-15", tomorrow))!;
+    expect(buildPlan(deferred, tomorrow).actions.find((a) => a.key === "ai:p2")).toMatchObject({
+      status: "later", doneOn: today, owner: "p1", laterUntil: "2026-12-15",
+    });
+    expect(rechecks(buildPlan(deferred, "2026-12-15"))).toMatchObject([{ key: "ai:p2" }]);
+    const again = markDone(changed, "ai:p2", 1, tomorrow);
+    expect(buildPlan(again, tomorrow).done).toBe(before.done);
+    expect(again.marks["ai:p2"]).toBe(tomorrow + "/1@p1");
+  });
+
+  it("keeps additions local to the check that covers them, even on the same day", () => {
+    let map = updatePerson(family(), "p1", { ai: ["gemini"] });
+    for (const a of allActions(map)) if (!a.answer) map = markDone(map, a.key, a.v, today);
+    const reopened = (next: HouseholdMap) => rechecks(buildPlan(roundTrip(next)!, today)).map((a) => a.key);
+    expect(reopened(addPerson(map, "child", today))).toEqual(["codeword"]);
+    expect(reopened(updatePerson(map, "p1", { ai: ["gemini", "claude"] }))).toEqual(["aiadult:p1"]);
+    expect(reopened(updatePerson(map, "p3", { devices: ["iphone", "switch", "android-phone"] }))).toEqual(["phone:p3"]);
+    expect(reopened(updatePerson(map, "p3", { devices: ["iphone", "switch", "xbox"] }))).toEqual(["console:p3"]);
+    expect(reopened(updatePerson(map, "p5", { devices: ["landline", "basic-phone"] }))).toEqual(["calls:p5"]);
+    expect(reopened(updatePerson(map, "p3", { devices: ["switch", "iphone"] }))).toEqual([]);
+    const apps = updatePerson(map, "p3", { apps: ["roblox", "youtube", "discord"] });
+    expect(buildPlan(apps, today).actions.find((a) => a.key === "app:p3:discord")?.status).toBe("open");
+    expect(buildPlan(apps, today).done).toBe(buildPlan(map, today).done);
+    const removed = updatePerson(map, "p3", { apps: ["youtube"] });
+    expect(reopened(updatePerson(removed, "p3", { apps: ["youtube", "roblox"] }))).toEqual(["app:p3:roblox"]);
+    const tablet = markDone(updatePerson(map, "p4", { devices: ["ipad"] }), "tablet:p4", 1, today);
+    expect(reopened(updatePerson(tablet, "p4", { devices: ["ipad", "android-tablet"] }))).toEqual(["tablet:p4"]);
+    const phone = updatePerson(tablet, "p4", { devices: ["ipad", "iphone"] });
+    expect(buildPlan(phone, today).actions.find((a) => a.key === "tablet:p4")?.status).toBe("done");
+  });
+
   it("keeps every done mark for the largest household, within the record's size", () => {
     let map = startMap({ adults: [], children: ["13-14", "13-14", "13-14", "13-14", "13-14", "13-14", "13-14"], older: [] }, today);
     const apps = ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "banking"] as const;
@@ -204,6 +263,13 @@ describe("household plan", () => {
     const [stored, marks] = splitHousehold(map);
     expect(JSON.stringify(stored).length).toBeLessThan(7800);
     expect(JSON.stringify(marks).length).toBeLessThan(7800);
+    // Re-add tools with all three parts of each mark present.
+    for (const p of map.people) {
+      map = updatePerson(map, p.id, { ai: ["chatgpt"] });
+      map = updatePerson(map, p.id, { ai: p.ai });
+    }
+    expect(JSON.stringify(splitHousehold(map)[1]).length).toBeLessThan(7800);
+    expect(roundTrip(map)).toEqual(map);
   });
 
   it("prunes marks for actions that no longer exist", () => {

@@ -124,7 +124,13 @@ try {
     await chip("AI tools", "ChatGPT").click();
     await button("Done editing").click();
     await button("Add a child").click();
-    await page.getByRole("group", { name: "Start a separate plan for this child" }).getByRole("button", { name: "Cancel" }).click();
+    await form.getByLabel("Age band").selectOption("11-12");
+    await form.getByRole("button", { name: "Fortnite", exact: true }).click();
+    await form.getByText("Add this child").click();
+    await button("Edit Child 3").click();
+    await button("Remove from the map").click();
+    await button("Add a child").click();
+    await form.getByRole("button", { name: "Cancel" }).click();
     const children = (await mapSlice()).people.filter((p) => p.role === "child");
     assert.deepEqual(children.map((p) => [p.devices, p.apps, p.ai]), [[["ipad"], [], []], [["iphone"], ["roblox"], ["chatgpt"]]]);
     await button("Add an older relative").click();
@@ -181,6 +187,22 @@ try {
     await page.getByText("Still to do").click();
     await page.getByRole("link", { name: "Look at Child 1’s AI tools together" }).waitFor();
 
+    // Finish Child 2’s check, then add a second tool the following day.
+    const whole = page.getByRole("region", { name: "Your whole plan" });
+    const aiCheck = whole.getByRole("listitem").filter({ hasText: "Look at Child 2’s AI tools together" });
+    await aiCheck.getByRole("button", { name: "Mark done" }).click();
+    const lastDay = await page.evaluate(() => new Date().toLocaleDateString("en-GB", { dateStyle: "long" }));
+    await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+    await page.reload();
+    await page.getByRole("button", { name: "Edit Child 2" }).click();
+    await page.getByRole("group", { name: "AI tools" }).getByRole("button", { name: "Copilot" }).click();
+    await page.getByRole("button", { name: "Done editing" }).click();
+    await page.reload();
+    await whole.getByText("Still to do").click();
+    await aiCheck.getByText("Why we're asking again", { exact: true }).waitFor();
+    await aiCheck.getByText(`Last marked complete by you on ${lastDay}`, { exact: true }).waitFor();
+    assert.equal(await whole.getByText("Why we're asking again").count(), 1);
+
     // axe on the first-run map state and the edited map: no serious or critical issues (the gate's bar).
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
     await page.addScriptTag({ content: axeSource });
@@ -194,7 +216,6 @@ try {
 
     // Both entry points ask only about the new child, without changing the first two children's marks.
     const readSlices = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2")));
-    const whole = page.getByRole("region", { name: "Your whole plan" });
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check with Child 2" }).getByText("Mark done").click();
     const beforeAdding = await readSlices();
     const mapRegion = page.getByRole("region", { name: "The map", exact: true });
@@ -215,7 +236,14 @@ try {
     }
     const added = await readSlices();
     assert.deepEqual(added["household-map"].people.slice(0, 5), beforeAdding["household-map"].people);
-    assert.equal(JSON.stringify(added["household-marks"]), JSON.stringify(beforeAdding["household-marks"]));
+    // Only the household code word needs repeating with the new children.
+    const previous = beforeAdding["household-marks"];
+    assert.deepEqual(added["household-marks"], {
+      ...previous, marks: { ...previous.marks, codeword: saved["household-map"].madeOn + "/99@p3" },
+    });
+    await codeword.getByText(/Someone joined the map/).waitFor();
+    await codeword.getByRole("button", { name: "Mark done" }).click();
+    const beforePractice = await readSlices();
     for (const child of added["household-map"].people.slice(5)) {
       assert.deepEqual(child.devices, ["android-phone"]);
       assert.deepEqual(child.apps, ["minecraft"]);
@@ -236,10 +264,11 @@ try {
     await relativeView.getByText("I check with").waitFor();
     await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
     await relativeView.getByText("Call back using a number you already know.", { exact: true }).waitFor();
+    const practiceDay = await page.evaluate(() => new Date().toLocaleDateString("en-CA"));
     await relativeView.getByRole("button", { name: "We practised together" }).click();
     const practised = await readSlices();
-    assert.deepEqual(practised["household-map"], added["household-map"]);
-    assert.equal(practised["household-marks"].marks["practised:p5"], added["household-map"].madeOn + "/1");
+    assert.deepEqual(practised["household-map"], beforePractice["household-map"]);
+    assert.equal(practised["household-marks"].marks["practised:p5"], practiceDay + "/1");
     await relativeView.getByText("Practised together on").waitFor();
     await shot("4b-relative");
     await page.addScriptTag({ content: axeSource });

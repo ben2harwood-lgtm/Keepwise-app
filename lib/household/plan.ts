@@ -2,14 +2,14 @@
  * The personalised household plan: every action the map calls for, and the three for this week.
  *
  * Actions are worked out from the map each time, never stored. Only their compact marks
- * are stored (lib/household/state.ts). An action comes back as a recheck when its review interval passes, or when
- * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
+ * are stored (lib/household/state.ts). A completed action comes back when the map adds something it covers,
+ * its review interval passes or its guidance changes. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
-import { addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { MAP_RECHECK, addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -37,6 +37,8 @@ export interface Action {
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
 export interface PlannedAction extends Action {
   status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** What changed on the map since this was last marked done. */
+  mapChange?: string;
   /** Only present when a replacement phone invalidates this check. */
   swapped?: string;
   /** The adult who took it on, if anyone has. */
@@ -207,8 +209,8 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
         ? { href: "/library/platforms/apple-screen-time", label: "Check Downtime in Screen Time" }
         : { href: "/library/platforms/google-family-link", label: "Check Downtime in Family Link" },
     });
-    const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
-    // A phone must not hide a tablet check or prune its mark on the next save.
+    // Keep the tablet check when a phone is added. The latest tablet determines which guide to open.
+    const tablet = person.devices.filter((d) => d === "ipad" || d === "android-tablet").at(-1);
     if (tablet) actions.push({
       key: `tablet:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
       title: `Check the ${DEVICES[tablet]} settings with ${label}`,
@@ -336,7 +338,17 @@ export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[
   return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person, viewer))];
 }
 
-/** `actions` is for tests that need a newer guidance version than the live one. */
+function mapChangeReason(key: string): string {
+  switch (key.split(":")[0]) {
+    case "codeword": return "Someone joined the map. Go through the code word and callback rule with them.";
+    case "ai":
+    case "aiadult": return "An AI tool was added. Check that your rules cover the new tool.";
+    case "app":
+    case "bank": return "An app was added. Check it together.";
+    default: return "A device was added. Repeat this check for the new device.";
+  }
+}
+
 /** The page a link points at, without any #section or ?query. */
 const pageOf = (href: string) => href.split(/[?#]/)[0];
 
@@ -371,8 +383,13 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
       const newPhone = swapped && done.day < swapped ? swapped : undefined;
-      const status: Status = done.v < action.v || fix || newPhone ? "updated" : reviewOn <= today ? "recheck" : "done";
-      const why = { ...(note(fix) ?? withdrawn), ...(newPhone && { swapped: newPhone }) };
+      const changed = done.v === MAP_RECHECK;
+      const status: Status = done.v < action.v || fix || newPhone ? "updated" : changed || reviewOn <= today ? "recheck" : "done";
+      const why = {
+        ...(note(fix) ?? withdrawn),
+        ...(newPhone && { swapped: newPhone }),
+        ...(changed && { mapChange: mapChangeReason(action.key) }),
+      };
       // "Not this week" on a recheck sets it aside without losing when it was last done.
       if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
       return { ...action, status, doneOn: done.day, reviewOn, ...why };

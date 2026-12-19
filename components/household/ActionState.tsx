@@ -17,7 +17,7 @@ export function ActionState({ map, action, today }: Props) {
   const owner = map.people.find(p => p.id === action.owner);
   const local = !shared && !pausedHere && !unknownHere && !clearedHere;
   const by = owner ? (me(owner) ? "you" : label(owner)) : local ? "you" : null;
-  const again = action.status === "recheck" || action.status === "updated";
+  const again = action.status === "recheck" || action.status === "updated" || !!action.mapChange;
   const c = action.correction;
   const since = c && action.doneOn && action.doneOn < c.fixedOn;
   const practice = action.key.startsWith("practised:");
@@ -28,7 +28,11 @@ export function ActionState({ map, action, today }: Props) {
     {again && <span style={{ display: "block" }}>
       <strong>Why we&apos;re asking again</strong>{" "}
       {action.swapped && `You changed this phone on ${formatDay(action.swapped)}. Check it again on the new one.`}
-      {action.status === "recheck" && `It has been ${Math.floor((Date.parse(today) - Date.parse(action.doneOn!)) / (30 * 86400000))} months since the last check.`}
+      {action.mapChange && action.doneOn && <>
+        {action.swapped && " "}{action.mapChange}
+        <span className={styles.small} style={{ display: "block" }}>Last marked complete{local ? " by you" : ""} on {formatDay(action.doneOn)}</span>
+      </>}
+      {action.status === "recheck" && !action.mapChange && `It has been ${Math.floor((Date.parse(today) - Date.parse(action.doneOn!)) / (30 * 86400000))} months since the last check.`}
       {action.status === "updated" && !action.swapped && !c && "The guidance has changed since the last check."}
     </span>}
     {c && <span style={{ display: "block" }}>
