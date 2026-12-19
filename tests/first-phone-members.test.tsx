@@ -217,7 +217,7 @@ describe("KW-A4 printable pack", () => {
     "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
     "My phone charges outside my bedroom overnight.",
     "WhatsApp: minimum age 13. We’ll wait before deciding.",
-    "Roblox: we set it up together and look at its privacy settings together.",
+    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together.",
   ];
   const ADULTS = [
     "You will not be in trouble for telling us about a problem, even if a rule was broken.",
@@ -268,8 +268,17 @@ describe("KW-A4 printable pack", () => {
     expect(text(html)).toMatch(/Signed \(child\).*Signed \(adult\)/);
   });
 
+  it("keeps the KW-A4 brief aligned with opt-in, age-aware app lines", () => {
+    const brief = read("docs/launch/briefs/KW-A3-A4.md");
+    expect(brief).not.toContain('"{App}: we set it up together and look at its privacy settings together."');
+    expect(brief).toContain('"{App}: minimum age {minAge}. We’ll wait before deciding."');
+    expect(brief).toContain('"{App}: if we agree to use it, we set it up together and look at its privacy settings together."');
+    expect(brief).toMatch(/unticked/i);
+    expect(AGE_BANDS.length * apps.length).toBe(65);
+  });
+
   it.each(AGE_BANDS.flatMap((ageBand) => apps.map((app) => ({ ageBand, app }))))(
-    "leaves $app.name unticked and respects its minimum age for $ageBand",
+    "leaves $app.name unticked and avoids assumed permission for $ageBand",
     ({ ageBand, app }) => {
       const p = buildFirstPhonePlan({ ...family, ageBand, apps: [app.id] }, "2026-12-11");
       const html = printPack(p, EMPTY_PROGRESS);
@@ -278,12 +287,15 @@ describe("KW-A4 printable pack", () => {
       expect(row).toBeDefined();
       expect(row![1]).toContain('type="checkbox"');
       expect(row![1]).not.toContain("checked");
-      if (app.minAge === 13 && (ageBand === "5-10" || ageBand === "11-12")) {
-        expect(row![2]).toBe(`${app.name}: minimum age 13. We’ll wait before deciding.`);
+      const youngest = Number(ageBand.split("-")[0]);
+      if (app.minAge !== null && youngest < app.minAge) {
+        expect(row![2]).toBe(`${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`);
         expect(html).not.toMatch(/we set it up/i);
       } else {
-        expect(row![2]).toBe(`${app.name}: we set it up together and look at its privacy settings together.`);
+        expect(row![2]).toBe(`${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`);
+        expect(row![2]).not.toMatch(/^[^:]+: we set it up together/i);
       }
+      expect(lintText(row![2])).toEqual([]);
     },
   );
 
