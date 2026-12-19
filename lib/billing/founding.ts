@@ -36,6 +36,7 @@ export async function foundingEnds(db: SupabaseClient, adult: string, now = new 
 /** Plain-language terms shown beside the code box. Free, invited, ends by itself, never a charge. */
 export const FOUNDING_TERMS = [
   "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
+  "It covers your household: adults you link to your KeepWise household get the same free year while they stay linked.",
   "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
   "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
   "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
