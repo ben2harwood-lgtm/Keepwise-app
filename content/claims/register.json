@@ -540,7 +540,9 @@
       "evidence": "ShareViewController.finish shows Done when the system declines to open the app. App.swift checks the shared inbox on activation. Device verification outstanding.",
       "scope": "Manual handoff after a saved share in a future checker-enabled build only. The extension is absent from the OFF archive.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The handoff, button or activation behaviour changes, or device testing contradicts this instruction."
     },
     {
@@ -1126,7 +1128,9 @@
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1142,7 +1146,9 @@
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1158,7 +1164,9 @@
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1176,7 +1184,9 @@
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1194,7 +1204,9 @@
       "evidence": "mobile/www/emergency.html bundles the numbers. The tel, sms and web links rely on external services.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1210,7 +1222,9 @@
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
       "scope": "Draft only for the iOS and Android store listings with the checker off.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     },
     {
@@ -1226,7 +1240,9 @@
       "evidence": "Store buy markers, mobile/www/store-guard.js and middleware.ts hide offers and block buying routes. Account and receipt rendering retain existing commitments. Signed-device walks outstanding.",
       "scope": "Draft reviewer instructions for the store builds only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Purchase controls, renewal terms or receipt visibility change, or a device walk contradicts the note."
     },
     {
@@ -2557,7 +2573,9 @@
       "evidence": "The route renders the player without membership, sign-in or payment checks.",
       "scope": "Spot it. Play on paper. Back to play. Next message. Finish together. Play again.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Access to either version changes."
     },
     {
@@ -2573,7 +2591,9 @@
       "evidence": "The player holds only the current turn in React state. The paper sheet uses fixed messages and no selected answers. See tests/free-tools/spot-it.test.tsx.",
       "scope": "Phrase and action choices in Spot it, including “You marked” and “You chose” in the reveal.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "A choice is logged, saved, sent or added to a URL."
     },
     {
@@ -2589,7 +2609,9 @@
       "evidence": "app/practice/rounds.ts defines five fictional rounds. The player and paper sheet use the same cases and finish with a discussion prompt.",
       "scope": "Spot it on paper. Print this page or copy the messages. Teen, underline the words that make you feel rushed and circle an action. Adult, keep the reveals separate until you’ve both had a turn. Reveals for the adult. What next? Take turns finishing this sentence out loud. “If a message makes me feel rushed, I can…”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The audience, number of rounds or practice format changes."
     },
     {
@@ -2605,7 +2627,9 @@
       "evidence": "The five cases in app/practice/rounds.ts each pair a phrase with an action and a reveal.",
       "scope": "Spot it. Which words made you feel rushed? Tap a phrase or use Tab and Enter to choose one. What would you do? What put the pressure on?",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The round count, content or format changes."
     },
     {
@@ -2635,7 +2659,9 @@
       "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
       "scope": "In a game. “You won a new outfit! Grab it before the match starts. Sign in through this link.” The start of the match puts a time limit on the prize. Choices “Use the link to see the outfit.” and “Look in the game’s own rewards menu.” Other feedback “The link takes you where the sender wants you to go.”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The scenario, choices or advice change."
     },
     {
@@ -2651,7 +2677,9 @@
       "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
       "scope": "A text from a new number. “Hi, it’s Dad. Can you send money for a ticket? My train is about to leave!” Thinking about a missed train can make it hard to pause. Choices “Call Dad on his saved number.” and “Ask the new number how much to send.” Other feedback “That leaves the same person in charge of the answers.”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The scenario, choices or advice change."
     },
     {
@@ -2663,7 +2691,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2675,7 +2705,9 @@
       "evidence": "The read-only box contains the plain bulletin text.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2687,7 +2719,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2699,7 +2733,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2711,7 +2747,9 @@
       "evidence": "Adapted from content/guides/screen-time-agreement.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2723,7 +2761,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2735,7 +2775,9 @@
       "evidence": "Adapted from content/guides/school-devices.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2747,7 +2789,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2759,7 +2803,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2771,7 +2817,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2783,7 +2831,9 @@
       "evidence": "Adapted from content/guides/screen-time-agreement.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2795,7 +2845,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2807,7 +2859,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2819,7 +2873,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2831,7 +2887,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2843,7 +2901,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2855,7 +2915,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2867,7 +2929,9 @@
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2879,7 +2943,9 @@
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2891,7 +2957,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2903,7 +2971,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2915,7 +2985,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2927,7 +2999,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2939,7 +3013,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2951,7 +3027,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2963,7 +3041,9 @@
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2975,7 +3055,9 @@
       "evidence": "Existing components/free-tools/PrintButton.tsx and kit print styles.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {
@@ -2991,7 +3073,9 @@
       "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
       "scope": "In a group chat. “Everyone’s waiting for you! We’re making a team poster. Send a photo of Sam.” It sounds as if you are holding up the whole group. Choices “Send a photo from the team chat.” and “Wait and ask Sam about the poster.” Other feedback “Being in a photo is different from agreeing to share it on a poster.”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The scenario, choices or advice change."
     },
     {
@@ -3007,7 +3091,9 @@
       "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
       "scope": "A message about a parcel. “We have your parcel. Fill in your address here. The van is leaving any moment.” The van makes it sound as though there is no time to check. Choices “Fill in the form in the message.” and “Check the order with the adult who placed it.” Other feedback “The form would give your address to whoever set it up.”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The scenario, choices or advice change."
     },
     {
@@ -3023,7 +3109,9 @@
       "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
       "scope": "A chat with a friend. “I’m locked out. Quick, before the code runs out! Send me the code on your phone.” The expiring code gives you a reason to rush. Choices “Keep the code private and call your friend.” and “Read the code out in a voice note.” Other feedback “A voice note gives away the code just as a text would.”",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The scenario, choices or advice change."
     },
     {
@@ -3668,7 +3756,9 @@
       "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
       "scope": "Family conversation in the bundled check-in. No answers collected.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -3684,7 +3774,9 @@
       "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
       "scope": "Family conversation in the bundled check-in. No answers collected.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -3700,7 +3792,9 @@
       "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
       "scope": "Family conversation in the bundled check-in. No answers collected.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -3716,7 +3810,9 @@
       "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
       "scope": "Family conversation in the bundled check-in. No answers collected.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -3732,7 +3828,9 @@
       "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
       "scope": "Family conversation in the bundled check-in. No answers collected.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -6045,7 +6143,9 @@
       "evidence": "Ben must check the incorporation certificate against lib/company.ts before publication. No Companies House check made.",
       "scope": "Draft for the companion About page only. Not displayed here.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The certificate does not match or the company changes."
     },
     {
@@ -6083,7 +6183,9 @@
       "evidence": "Hosted checkout in lib/billing/fulfilment.ts and app/api/billing/checkout. Ben to confirm card handling across the payment flow.",
       "scope": "Stripe membership payments only. Excludes local billing and preview.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Provider, card handling, logging or storage changes."
     },
     {
@@ -6104,7 +6206,9 @@
       "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
       "scope": "Auto-renewing household plans only. Excludes gifts.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Renewal or account cancellation changes."
     },
     {
@@ -6125,7 +6229,9 @@
       "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
       "scope": "Membership payments including renewals. Full terms cover extensions and statutory rights.",
       "owner": "KW-TRUST-B",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The refund window or amount changes."
     },
     {
@@ -7860,7 +7966,7 @@
       "evidence": "Unverified. Ben must check the certificate and Companies House before choosing the jurisdiction wording.",
       "scope": "Trading identity only. Do not publish both versions.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7879,7 +7985,9 @@
       "evidence": "Unverified. Ben must check the certificate and Companies House before choosing the jurisdiction wording.",
       "scope": "Trading identity only. Do not publish both versions.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7897,7 +8005,9 @@
       "evidence": "Company details supplied in the 17 December brief. Ben to confirm before publication.",
       "scope": "Registered office or contact for the company block.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7916,7 +8026,9 @@
       "evidence": "Company details supplied in the 17 December brief. Ben to confirm before publication.",
       "scope": "Registered office or contact for the company block.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {

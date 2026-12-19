@@ -41,7 +41,7 @@ export function PurchaseNotes({ surface }: { surface: BuySurface }) {
   </>;
 }
 
-// Register-only draft for the companion About page, pending Ben's certificate check.
+// Register-only line for the companion About page (CLM-868, Ben said yes on 19 Dec 2026).
 // FRM SYSTEMS LTD is registered in England and Wales.
 const ico = "Registered with the ICO, reference";
 export function icoRegistration(existing: string) {

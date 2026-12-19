@@ -171,7 +171,7 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(footer).toContain("Report a mistake / see corrections");
   const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(d => d && d <= today).sort().at(-1);
   expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
-  expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736");
+  expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
   expect(footer).toContain(`mailto:${company.contactEmail}`);
   expect(about).toContain(company.registeredOffice);
   const page = render(<GuidePage guide={guide} />);
