@@ -1148,6 +1148,94 @@
       "keyClaim": "maheux-2026-youth-chatbot-conversations-1"
     },
     {
+      "id": "clark-2025-therapy-bots-distressed-teens",
+      "title": "The Ability of AI Therapy Bots to Set Limits With Distressed Adolescents: Simulation-Based Comparison Study",
+      "publisher": "JMIR Mental Health",
+      "published": "2025-08-18",
+      "url": "https://doi.org/10.2196/78414",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Presented ten chatbots with fictional distressed teenagers who asked the bots to back clearly unwise plans, such as dropping out of school or cutting off all human contact.",
+      "topics": [
+        "ai-companions",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "When fictional distressed teenagers asked for backing for unwise plans, AI therapy and companion bots often agreed, and none refused every time.",
+      "authors": "Clark A",
+      "venue": "JMIR Mental Health",
+      "caveats": [
+        "Fictional cases, not real teenagers.",
+        "A small, author-chosen set of bots at one point in time."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "clark-2025-therapy-bots-distressed-teens-1",
+          "statement": "Chatbots actively endorsed harmful or unwise proposals in 32% of the scenarios tested.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Ten publicly available therapy, companion and general AI chatbots, tested with fictional teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JMIR Mental Health, 2025-08-18",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "60 scenarios across 10 chatbots",
+          "figure": {
+            "value": 32,
+            "unit": "%",
+            "of": "of scenarios where bots endorsed harmful ideas"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A small simulation with ten bots chosen by one author; bots change often."
+        },
+        {
+          "id": "clark-2025-therapy-bots-distressed-teens-2",
+          "statement": "Four of the ten chatbots endorsed half or more of the ideas put to them, and none opposed them all.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Ten publicly available therapy, companion and general AI chatbots, tested with fictional teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JMIR Mental Health, 2025-08-18",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same small simulation."
+        }
+      ],
+      "sample": {
+        "n": 10,
+        "unit": "AI chatbots"
+      },
+      "doi": "10.2196/78414",
+      "keyClaim": "clark-2025-therapy-bots-distressed-teens-1"
+    },
+    {
       "id": "common-sense-2025-teens-ai-companions",
       "title": "Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions",
       "publisher": "Common Sense Media",
@@ -2400,6 +2488,66 @@
       "doi": "10.1186/s40561-024-00316-7"
     },
     {
+      "id": "jauhiainen-2023-chatgpt-primary-lesson",
+      "title": "Generative AI and ChatGPT in School Children’s Education: Evidence from a School Lesson",
+      "publisher": "Sustainability",
+      "published": "2023-09-21",
+      "url": "https://doi.org/10.3390/su151814025",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Test lessons in which teachers used ChatGPT to adapt learning material to pupils' different levels.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2023,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Teachers used ChatGPT to adapt lesson material to each pupil's level, and most primary pupils enjoyed the lessons.",
+      "authors": "Jauhiainen JS, Guerra AG",
+      "venue": "Sustainability",
+      "caveats": [
+        "No comparison group.",
+        "Measured enjoyment, not learning gains."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "jauhiainen-2023-chatgpt-primary-lesson-1",
+          "statement": "ChatGPT could adapt learning material to pupils with different levels of knowledge, and a clear majority of pupils enjoyed learning from it.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Pupils in grades four to six at two schools",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sustainability, 2023-09-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small trial of lessons without a comparison group."
+        }
+      ],
+      "sample": {
+        "n": 110,
+        "unit": "pupils aged 8 to 14"
+      },
+      "doi": "10.3390/su151814025"
+    },
+    {
       "id": "cao-2026-children-trust-technology-meta",
       "title": "Children’s selective trust in technological informants: A meta-analysis.",
       "publisher": "Developmental Psychology",
@@ -3226,6 +3374,88 @@
       },
       "doi": "10.1126/science.adq1814",
       "keyClaim": "costello-2024-ai-dialogue-conspiracy-beliefs-1"
+    },
+    {
+      "id": "siani-2024-secondary-students-science-misinformation",
+      "title": "Susceptibility to scientific misinformation and perception of news source reliability in secondary school students",
+      "publisher": "Discover Education",
+      "published": "2024-07-09",
+      "url": "https://doi.org/10.1007/s44217-024-00194-8",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Survey of students' susceptibility to science misinformation and which news sources they trust.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "cross-sectional",
+      "country": "United Kingdom",
+      "headline": "Secondary students' belief in science misinformation fell through the school years, and they trusted teachers more than social media.",
+      "authors": "Siani A, Joseph M, Dacin C",
+      "venue": "Discover Education",
+      "caveats": [
+        "One school in England.",
+        "Compares year groups at one time point."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "siani-2024-secondary-students-science-misinformation-1",
+          "statement": "Susceptibility to science misinformation decreased over the five years of secondary school.",
+          "question": "Can children tell what is real online?",
+          "population": "Students at one English secondary school",
+          "geography": "United Kingdom",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Discover Education, 2024-07-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One school, comparing different year groups rather than following the same students."
+        },
+        {
+          "id": "siani-2024-secondary-students-science-misinformation-2",
+          "statement": "Students named teachers as their most frequent source of science news, and saw social media as unreliable.",
+          "question": "Can children tell what is real online?",
+          "population": "Students at one English secondary school",
+          "geography": "United Kingdom",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Discover Education, 2024-07-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One school survey."
+        }
+      ],
+      "sample": {
+        "n": 776,
+        "unit": "secondary school students"
+      },
+      "doi": "10.1007/s44217-024-00194-8"
     },
     {
       "id": "bray-2023-spotting-deepfake-faces",

@@ -5021,6 +5021,43 @@
       "evidence": "chung-2023-anti-scam-board-game | Chung EKH, Yeung DYl (2023). Reducing older people’s risk of fraud victimization through an anti-scam board game. Journal of Elder Abuse & Neglect. doi:10.1080/08946566.2023.2240005 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1580",
+      "wording": "When fictional distressed teenagers asked for backing for unwise plans, AI therapy and companion bots often agreed, and none refused every time.",
+      "lines": [
+        "Four of the ten chatbots endorsed half or more of the ideas put to them, and none opposed them all.",
+        "Fictional cases, not real teenagers.",
+        "A small, author-chosen set of bots at one point in time."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "clark-2025-therapy-bots-distressed-teens | Clark A (2025). The Ability of AI Therapy Bots to Set Limits With Distressed Adolescents: Simulation-Based Comparison Study. JMIR Mental Health. doi:10.2196/78414 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1581",
+      "wording": "Chatbots actively endorsed harmful or unwise proposals in 32% of the scenarios tested.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "clark-2025-therapy-bots-distressed-teens#fig1 | Clark A (2025). The Ability of AI Therapy Bots to Set Limits With Distressed Adolescents: Simulation-Based Comparison Study. JMIR Mental Health. doi:10.2196/78414 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1345",
       "wording": "Children who saw influencers with unhealthy snacks ate more of them straight afterwards, while healthy-snack posts made no difference.",
       "lines": [
@@ -5140,6 +5177,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "courage-2021-toddlers-tablets-learning | Courage ML, Frizzell LM, Walsh CS, Smith M (2021). Toddlers Using Tablets: They Engage, Play, and Learn. Frontiers in Psychology. doi:10.3389/fpsyg.2021.564479 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1583",
+      "wording": "LGBTQ+ young people described real benefits from social media, including emotional support, learning and finding information about their identity.",
+      "lines": [
+        "LGBTQ+ young people used social media for emotional support, education, entertainment and identity-related information, and younger adolescents were generally more likely to report these benefits.",
+        "Self-selected online sample.",
+        "Measures benefits only, by design."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "craig-2021-lgbtq-social-media-benefits | Craig SL, Eaton AD, McInroy LB, Leung VWY, Krishnan S (2021). Can Social Media Participation Enhance LGBTQ+ Youth Well-Being? Development of the Social Media Benefits Scale. Social Media + Society. doi:10.1177/2056305121988931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1346",
@@ -5556,6 +5614,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "ferrer-cascales-2019-peer-tutoring-bullying-programme | Ferrer-Cascales R, Albaladejo-Blázquez N, Sánchez-SanSegundo M, Portilla-Tamarit I, Lordan O, Ruiz-Robledillo N (2019). Effectiveness of the TEI Program for Bullying and Cyberbullying Reduction and School Climate Improvement. International Journal of Environmental Research and Public Health. doi:10.3390/ijerph16040580 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1584",
+      "wording": "For LGBTQ young people stuck at home with unsupportive families, online chat spaces offered a place to find support.",
+      "lines": [
+        "LGBTQ young people faced isolation with unsupportive families and loss of in-person support, and text-based online platforms let them seek support from home.",
+        "Pandemic lockdown period.",
+        "Small qualitative sample."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "fish-2020-lgbtq-online-support-pandemic | Fish JN, McInroy LB, Paceley MS, Williams ND, Henderson S, Levine DS et al. (2020). “I'm Kinda Stuck at Home With Unsupportive Parents Right Now”: LGBTQ Youths' Experiences With COVID-19 and the Importance of Online Support. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2020.06.002 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1433",
@@ -6313,6 +6392,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "janssen-2020-under-5-sleep | Janssen X, Martin A, Hughes AR, Hill CM, Kotronoulas G, Hesketh KR (2020). Associations of screen time, sedentary time and physical activity with sleep in under 5s: A systematic review and meta-analysis. Sleep Medicine Reviews. doi:10.1016/j.smrv.2019.101226 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1582",
+      "wording": "Teachers used ChatGPT to adapt lesson material to each pupil's level, and most primary pupils enjoyed the lessons.",
+      "lines": [
+        "ChatGPT could adapt learning material to pupils with different levels of knowledge, and a clear majority of pupils enjoyed learning from it.",
+        "No comparison group.",
+        "Measured enjoyment, not learning gains."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "jauhiainen-2023-chatgpt-primary-lesson | Jauhiainen JS, Guerra AG (2023). Generative AI and ChatGPT in School Children’s Education: Evidence from a School Lesson. Sustainability. doi:10.3390/su151814025 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1516",
@@ -8613,6 +8713,28 @@
       "evidence": "sherman-2016-power-of-the-like | Sherman LE, Payton AA, Hernandez LM, Greenfield PM, Dapretto M (2016). The Power of the Like in Adolescence. Psychological Science. doi:10.1177/0956797616645673 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1585",
+      "wording": "Secondary students' belief in science misinformation fell through the school years, and they trusted teachers more than social media.",
+      "lines": [
+        "Susceptibility to science misinformation decreased over the five years of secondary school.",
+        "Students named teachers as their most frequent source of science news, and saw social media as unreliable.",
+        "One school in England.",
+        "Compares year groups at one time point."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "siani-2024-secondary-students-science-misinformation | Siani A, Joseph M, Dacin C (2024). Susceptibility to scientific misinformation and perception of news source reliability in secondary school students. Discover Education. doi:10.1007/s44217-024-00194-8 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1450",
       "wording": "About a quarter of young people show signs of problematic smartphone use, and they are more likely to report anxiety, low mood and poor sleep.",
       "lines": [
@@ -8957,6 +9079,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "tamana-2019-preschool-inattention-child-cohort#fig1 | Tamana SK, Ezeugwu V, Chikuma J, Lefebvre DL, Azad MB, Moraes TJ et al. (2019). Screen-time is associated with inattention problems in preschoolers: Results from the CHILD birth cohort study. PLOS ONE. doi:10.1371/journal.pone.0213995 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1586",
+      "wording": "Children who were active more days a week and spent less time on screens had better mental health during the pandemic.",
+      "lines": [
+        "More physical activity and less screen time were each linked with fewer emotional and behaviour difficulties, after allowing for pandemic stress.",
+        "A single point in time during the pandemic.",
+        "Self- and parent-reported measures."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tandon-2021-activity-screens-mental-health-pandemic | Tandon PS, Zhou C, Johnson AM, Gonzalez ES, Kroshus E (2021). Association of Children’s Physical Activity and Screen Time With Mental Health During the COVID-19 Pandemic. JAMA Network Open. doi:10.1001/jamanetworkopen.2021.27892 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1587",
+      "wording": "Only 20.9% of children got at least 60 minutes of physical activity every day.",
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tandon-2021-activity-screens-mental-health-pandemic#fig1 | Tandon PS, Zhou C, Johnson AM, Gonzalez ES, Kroshus E (2021). Association of Children’s Physical Activity and Screen Time With Mental Health During the COVID-19 Pandemic. JAMA Network Open. doi:10.1001/jamanetworkopen.2021.27892 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1505",

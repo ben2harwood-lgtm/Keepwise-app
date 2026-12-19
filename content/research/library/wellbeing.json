@@ -63,6 +63,123 @@
       "doi": "10.1002/jad.12031"
     },
     {
+      "id": "craig-2021-lgbtq-social-media-benefits",
+      "title": "Can Social Media Participation Enhance LGBTQ+ Youth Well-Being? Development of the Social Media Benefits Scale",
+      "publisher": "Social Media + Society",
+      "published": "2021-01",
+      "url": "https://doi.org/10.1177/2056305121988931",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Online survey developing a measure of the benefits LGBTQ+ young people get from social media.",
+      "topics": [
+        "friendship-and-belonging",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "LGBTQ+ young people described real benefits from social media, including emotional support, learning and finding information about their identity.",
+      "authors": "Craig SL, Eaton AD, McInroy LB, Leung VWY, Krishnan S",
+      "venue": "Social Media + Society",
+      "caveats": [
+        "Self-selected online sample.",
+        "Measures benefits only, by design."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "craig-2021-lgbtq-social-media-benefits-1",
+          "statement": "LGBTQ+ young people used social media for emotional support, education, entertainment and identity-related information, and younger adolescents were generally more likely to report these benefits.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "LGBTQ+ young people aged 14 to 29",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Media + Society, 2021-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A large but self-selected online survey."
+        }
+      ],
+      "sample": {
+        "n": 6178,
+        "unit": "LGBTQ+ young people aged 14 to 29"
+      },
+      "doi": "10.1177/2056305121988931"
+    },
+    {
+      "id": "fish-2020-lgbtq-online-support-pandemic",
+      "title": "“I'm Kinda Stuck at Home With Unsupportive Parents Right Now”: LGBTQ Youths' Experiences With COVID-19 and the Importance of Online Support",
+      "publisher": "Journal of Adolescent Health",
+      "published": "2020-09",
+      "url": "https://doi.org/10.1016/j.jadohealth.2020.06.002",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed 31 text-based group chats from an online support service during the first pandemic lockdowns.",
+      "topics": [
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "For LGBTQ young people stuck at home with unsupportive families, online chat spaces offered a place to find support.",
+      "authors": "Fish JN, McInroy LB, Paceley MS, Williams ND, Henderson S, Levine DS et al.",
+      "venue": "Journal of Adolescent Health",
+      "caveats": [
+        "Pandemic lockdown period.",
+        "Small qualitative sample."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fish-2020-lgbtq-online-support-pandemic-1",
+          "statement": "LGBTQ young people faced isolation with unsupportive families and loss of in-person support, and text-based online platforms let them seek support from home.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "LGBTQ young people using a national online chat support programme",
+          "geography": "Not stated in the abstract",
+          "period": "Spring 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescent Health, 2020-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small qualitative study during an unusual period."
+        }
+      ],
+      "doi": "10.1016/j.jadohealth.2020.06.002",
+      "pmid": "32591304"
+    },
+    {
       "id": "lee-2020-fewer-likes",
       "title": "Getting Fewer “Likes” Than Others on Social Media Elicits Emotional Distress Among Victimized Adolescents",
       "publisher": "Child Development",
@@ -921,6 +1038,96 @@
         "unit": "studies"
       },
       "doi": "10.1016/s2589-7500(21)00135-7"
+    },
+    {
+      "id": "tandon-2021-activity-screens-mental-health-pandemic",
+      "title": "Association of Children’s Physical Activity and Screen Time With Mental Health During the COVID-19 Pandemic",
+      "publisher": "JAMA Network Open",
+      "published": "2021-10-01",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2021.27892",
+      "kind": "study",
+      "where": "United States",
+      "method": "National survey of children's physical activity, screen time and mental health during the pandemic.",
+      "topics": [
+        "physical-health",
+        "screen-time-5-12",
+        "healthy-habits"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Children who were active more days a week and spent less time on screens had better mental health during the pandemic.",
+      "authors": "Tandon PS, Zhou C, Johnson AM, Gonzalez ES, Kroshus E",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "A single point in time during the pandemic.",
+        "Self- and parent-reported measures."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tandon-2021-activity-screens-mental-health-pandemic-1",
+          "statement": "Only 20.9% of children got at least 60 minutes of physical activity every day.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "A weighted national sample of US children aged 6 to 17",
+          "geography": "United States",
+          "period": "October to November 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2021-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "1,000 US children aged 6 to 17",
+          "figure": {
+            "value": 20.9,
+            "unit": "%",
+            "of": "were active an hour every day"
+          }
+        },
+        {
+          "id": "tandon-2021-activity-screens-mental-health-pandemic-2",
+          "statement": "More physical activity and less screen time were each linked with fewer emotional and behaviour difficulties, after allowing for pandemic stress.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "A weighted national sample of US children aged 6 to 17",
+          "geography": "United States",
+          "period": "October to November 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2021-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey during the pandemic."
+        }
+      ],
+      "sample": {
+        "n": 1000,
+        "unit": "children aged 6 to 17"
+      },
+      "doi": "10.1001/jamanetworkopen.2021.27892",
+      "keyClaim": "tandon-2021-activity-screens-mental-health-pandemic-1"
     },
     {
       "id": "fang-2019-screen-time-obesity",
