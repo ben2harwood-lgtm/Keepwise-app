@@ -7,8 +7,6 @@
 export const STORE_APP_MARKER = "KeepWiseApp/";
 export const STORE_APP_BLOCKED = [
   "/pricing", "/gift", "/checkout", "/api/billing",
-  // The app has local information only. The site's /auth prefix otherwise admits the deletion POST.
-  "/account/delete", "/auth/delete-account",
 ] as const;
 
 export function isStoreApp(userAgent: string | null | undefined): boolean {
@@ -30,5 +28,7 @@ export function isStoreAppBlockedPath(pathname: string): boolean {
     else segments.push(segment);
   }
   const path = `/${segments.join("/")}`;
+  // Only the deletion page and its POST are open, never child routes.
+  if (path.startsWith("/account/delete/") || path.startsWith("/auth/delete-account/")) return true;
   return STORE_APP_BLOCKED.some((blocked) => path === blocked || path.startsWith(`${blocked}/`));
 }

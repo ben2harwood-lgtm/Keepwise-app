@@ -1,4 +1,5 @@
 import React from "react";
+import { TrustFooter, type CompanySurface } from "./trust/TrustFooter";
 import Link from "next/link";
 import { brand } from "../lib/brand";
 
@@ -7,7 +8,10 @@ import { brand } from "../lib/brand";
  * here on every page, alongside privacy + terms. `note` lets a page override the
  * left-hand line; the default carries the "not a substitute for…" disclaimer.
  */
-export function SiteFooter({ note }: { note?: React.ReactNode }) {
+export function SiteFooter({ note, companySurface }: {
+  note?: React.ReactNode;
+  companySurface?: CompanySurface;
+}) {
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -33,6 +37,7 @@ export function SiteFooter({ note }: { note?: React.ReactNode }) {
           <Link href="/terms">Terms</Link>
         </p>
       </div>
+      <TrustFooter surface={companySurface} />
     </footer>
   );
 }

@@ -21,7 +21,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
   if (!Array.isArray(register?.claims)) return ["register.claims must be an array"];
   for (const c of register.claims) {
     const at = c?.id ?? "(no id)";
-    if (!/^CLM-\d{3}$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001`);
+    if (!/^CLM-(?:\d{3}|[1-9]\d{3})$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001 or CLM-1000`);
     if (ids.has(c.id)) problems.push(`${at}: duplicate id`);
     ids.add(c.id);
     for (const field of ["wording", "evidence", "scope", "owner", "withdrawWhen"]) {

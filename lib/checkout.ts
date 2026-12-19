@@ -150,6 +150,10 @@ export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "yea
   return firstRenewal(paidAt, interval).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 }
 
+export const CANCEL_NOTICE = "No minimum notice is needed. Cancel before the renewal date to avoid the next payment.";
+export const PRICE_CHANGES = "Price changes apply only at renewal. We email you the new price in time to cancel.";
+export const MINIMUM_COMMITMENT = "Minimum commitment is the first paid period, subject to your cancellation and refund rights.";
+
 /**
  * The key information shown together before payment, separate from the full terms
  * (DMCC Act 2024 s256, Schedule 23). Monthly equivalents are rounded to the penny.
@@ -162,10 +166,11 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
   const timing = yearly ? ", and a day later if you pay after it: always 365 days after the day you pay" : ", one calendar month after payment";
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
-    `Starts: today. Your membership opens as soon as the payment goes through, and your first ${interval} runs for ${yearly ? "365 days" : "one calendar month"} from then.`,
-    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    `Starts: today. Your membership opens as soon as the payment goes through. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month"}. ${MINIMUM_COMMITMENT}`,
+    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel.`,
+    `If we ever change the renewal price, we tell you before your next renewal. ${PRICE_CHANGES}`,
     yearly ? RENEWAL_REMINDER_LINE : MONTHLY_REMINDERS,
-    `Cancel: any time, in one step, from your account page. Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
+    `Cancel: any time, in one step, from your account page. ${CANCEL_NOTICE} Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.

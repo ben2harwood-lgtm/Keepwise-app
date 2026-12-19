@@ -1,11 +1,14 @@
 /** KW-S2 step 4: one-step cancel, undo and refund-and-end through the real route (mocked Stripe, session and database). */
 import * as legalChecks from "../lib/legal";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { senderFromEnv } from "../lib/notices/provider";
 import { coolingOffNotice } from "../lib/notices/templates";
+const requestHeaders = vi.hoisted(() => new Headers());
+vi.mock("next/headers", () => ({ headers: async () => requestHeaders }));
 vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("../lib/notices/provider", async (original) => ({
   ...await original<typeof import("../lib/notices/provider")>(), senderFromEnv: vi.fn(),
@@ -23,6 +26,7 @@ import { paymentRefund, type MemberSubscription } from "../lib/billing/membershi
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
+const STORE_UA = "Mozilla/5.0 (Android) KeepWiseApp/1 (android)";
 
 type RenewalCapture = { at: number | null; refunded?: number; outstanding?: boolean };
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
@@ -129,7 +133,7 @@ function pastDue(capture?: RenewalCapture) {
   return f;
 }
 const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/account/membership`, { method: "POST", body,
-  headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
+  headers: { origin, "content-type": "application/x-www-form-urlencoded", "user-agent": requestHeaders.get("user-agent")! } }));
 async function follow(response: Response) {
   const result = new URL(response.headers.get("location")!, APP).searchParams.get("result")!;
   return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
@@ -157,6 +161,7 @@ async function renewalInstructions(paidAt: Date | null) {
 }
 
 beforeEach(() => {
+  requestHeaders.set("user-agent", "Mozilla/5.0 Safari/604.1");
   vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test"); vi.stubEnv("APP_URL", APP);
   vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_year");
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
@@ -164,6 +169,45 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 account membership actions", () => {
+  it("omits the resume form and undo prompt in the store app after cancellation", async () => {
+    const f = fixture();
+    f.subRow.cancel_at_period_end = true;
+    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
+    expect(await render()).toContain("Keep my membership");
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = await render();
+    expect(html).not.toMatch(/Keep my membership|value="resume"|you can undo this/);
+    expect(html).toContain("Your membership will not renew");
+    expect(html).toContain('value="refund"');
+  });
+
+  it("refuses a direct store app resume before any renewal claim or provider call", async () => {
+    const f = fixture();
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    requestHeaders.set("user-agent", STORE_UA);
+    const response = await post("action=resume");
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain("KeepWise website");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["cancel", "", "cancelled"],
+    ["end-now", "", "ended"],
+    ["refund", "&invoice=in_first", "refunded"],
+  ])("keeps %s available in the store app", async (action, fields, result) => {
+    const f = action === "end-now" ? pastDue() : fixture();
+    if (action === "end-now") f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain(`name="action" value="${action}"`);
+    expect(html).not.toContain('value="resume"');
+    const response = await post(`action=${action}${fields}`);
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(`/account?result=${result}`);
+  });
+
   it("does not act on ambiguous acknowledgement records", async () => {
     const f = fixture();
     f.rpc.mockResolvedValueOnce({ data: ["first", "second"].map(key => ({ key, notified_at: new Date(now).toISOString() })) });
@@ -424,6 +468,16 @@ describe("KW-S2 account membership actions", () => {
     f.subRow.status = "past_due";
     expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.map((c) => c.method)).toEqual(["GET"]);
+  });
+  it.each(["unpaid", "paused", "incomplete"])("ends %s with the same cutoff and invoice reconciliation", async status => {
+    const f = fixture();
+    f.provider.status = f.subRow.status = status;
+    const result = await post("action=end-now");
+    expect(result.headers.get("location")).toBe("/account?result=ended");
+    expect(f.provider.cancellation_details.comment).toBe("kws-end-now:" + now / 1000);
+    expect(f.invoices.map(i => i.status)).toEqual(["void", "void"]);
+    expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+    expect(f.subRow.ended_at).toBeNull();
   });
   it("ends immediately even with cancellation scheduled, voids every open invoice and leaves local changes to webhooks", async () => {
     const f = pastDue();
@@ -876,6 +930,25 @@ describe("Family to Family Plus", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
+  it("omits the upgrade form, quote and prices from store app HTML even when web upgrades are available", async () => {
+    monthly();
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain('value="upgrade"');
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).not.toMatch(/<form data-kw-buy|Upgrade to KeepWise Family Plus|value="upgrade"|name="quote"|in_first\.2027-02-15\.19350|£199|£5\.50|£193\.50/);
+    expect(html).toContain('value="cancel"');
+  });
+
+  it("refuses a valid store app upgrade before preparing or charging it", async () => {
+    const f = monthly();
+    requestHeaders.set("user-agent", STORE_UA);
+    const response = await post(form);
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain("KeepWise website");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
   it("quotes the net amount and replaces the existing item in one idempotent write without automatic proration", async () => {
     const f = monthly();
     const html = renderToStaticMarkup(await AccountPage({}));
@@ -961,6 +1034,20 @@ describe("Family to Family Plus", () => {
     expect(f.rpc).not.toHaveBeenCalled();
     f.charge.amount_refunded = 0; f.rpc.mockResolvedValue({ data: false }); await post(form);
     expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it("checks pending renewal cancellations under the subscription lock before creating or reusing an attempt", () => {
+    const sql = readFileSync("supabase/migrations/kws_plus_upgrade.sql", "utf8")
+      .split("create function kws_prepare_upgrade(")[1].split("end $$;")[0].replace(/\s+/g, " ");
+    expect(sql).toMatch(/from billing_subscriptions where id = sub for update;.*exists\s*\(select .*from notice_acknowledgements a where a.subscription_id = sub and a.action = 'cancel' and a.resumed_at is null and a.completed_at is null\).*raise exception 'upgrade_unavailable'.*if s.upgrade_request_id is not null/);
+  });
+
+  it("makes no Stripe write when the locked preparation rejects the upgrade", async () => {
+    const f = monthly();
+    f.rpc.mockResolvedValueOnce({ data: null, error: { message: "upgrade_unavailable" } });
+    expect((await post(form)).headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", expect.objectContaining({ sub: "row1" }));
     expect(f.write).not.toHaveBeenCalled();
   });
 

@@ -1,3 +1,8 @@
+import { accountPathAllowed } from "./account-release.mjs";
+// One build-time opt-in for the invitation and its exact destination in both releases.
+export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
+export const CODE_WORD_JOIN = "/code-word/join";
+
 /**
  * The launch list (rule 6): the pages that are part of the skeleton. Anything else is switched off
  * (404 from middleware.ts), not removed. Set LAUNCH_ALL=1 to see everything. A piece that adds a page
@@ -5,6 +10,7 @@
  * stay off both ordinary lists pending child-facing review. Only the course has a study exception.
  */
 export const LAUNCH_PATHS = [
+  ...(CODE_WORD_SHARE ? [CODE_WORD_JOIN] as const : []),
   "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/whats-changing",
@@ -13,7 +19,7 @@ export const LAUNCH_PATHS = [
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", CODE_WORD_JOIN, "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
 
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {
@@ -46,5 +52,7 @@ export const RENEWAL_PATH = "/checkout/stay-current";
 export function shouldServe(pathname: string, launchAll: string | undefined, renewals = false, study = false): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const studyPath = study && /^\/[a-z0-9/-]*$/.test(path) && (path === STUDY_PATH || path.startsWith(`${STUDY_PATH}/`));
-  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath;
+  if (!accountPathAllowed(path, launchAll)) return false;
+  const deletion = path === "/account/delete";
+  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath || deletion;
 }

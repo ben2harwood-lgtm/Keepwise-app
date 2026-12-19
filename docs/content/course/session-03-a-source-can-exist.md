@@ -12,9 +12,38 @@ everything out.
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 3A.1, 3B.1 and 3C.1.
+
+**A · Adult, read this example**
+
+> My draft says every kite gets a ribbon. I read the rules again. They say every handmade kite. I put the word handmade back in.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+I’ve found the fair notice. It says each stall gets a chair. Two friends share one stall. What can I promise them?
+
+- A chair each
+- One chair for the stall
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “A chair each” That counts people. Find the word after “each” on the notice and try again.
+- A · Continue — “One chair for the stall” The notice counts stalls. We can ask the organiser if there’s a spare chair.
+- B · Adult, ask once. How would you explain the guest limit to the rest of the band?
+- C · Adult, ask once. Which part of the terms changes who can pay for the tools?
+
+On A, hand over to the child for “A notice for the swap table”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 
