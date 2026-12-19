@@ -2,6 +2,251 @@
   "$comment": "Research hub records, theme 'parenting'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
   "sources": [
     {
+      "id": "thiagarajan-2025-first-smartphone-age",
+      "title": "Protecting the Developing Mind in a Digital Age: A Global Policy Imperative",
+      "publisher": "Journal of Human Development and Capabilities",
+      "published": "2025-07-03",
+      "url": "https://doi.org/10.1080/19452829.2025.2518313",
+      "kind": "study",
+      "where": "International",
+      "method": "Compared young adults' mental wellbeing by the age they recalled getting their first smartphone.",
+      "topics": [
+        "family-media-plans"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "cross-sectional",
+      "country": "International",
+      "headline": "Young adults who got a smartphone before thirteen report poorer mental wellbeing, especially women, in data from around the world.",
+      "authors": "Thiagarajan TC, Newson JJ, Swaminathan S",
+      "venue": "Journal of Human Development and Capabilities",
+      "caveats": [
+        "Relies on recall of when people got their first phone.",
+        "Families who give phones earlier may differ in other ways."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thiagarajan-2025-first-smartphone-age-1",
+          "statement": "Receiving a smartphone before age 13 was associated with poorer mind health outcomes in young adulthood, particularly among females.",
+          "question": "Do family rules and later first phones help?",
+          "population": "Young adults worldwide in the Global Mind Project",
+          "geography": "International",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Human Development and Capabilities, 2025-07-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Recalled age of first phone and a single survey; it cannot show cause."
+        }
+      ],
+      "doi": "10.1080/19452829.2025.2518313"
+    },
+    {
+      "id": "ghosh-2018-children-views-parental-control-apps",
+      "title": "Safety vs. Surveillance",
+      "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "published": "2018-04-19",
+      "url": "https://doi.org/10.1145/3173574.3173698",
+      "kind": "study",
+      "where": "International",
+      "method": "Analysed children's public reviews of 37 online safety apps.",
+      "topics": [
+        "parental-controls"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "qualitative",
+      "country": "International",
+      "headline": "Children rate parental control apps far lower than parents do, describing them as too restrictive and as harming trust with their parents.",
+      "authors": "Ghosh AK, Badillo-Urquiola K, Guha S, LaViola Jr JJ, Wisniewski PJ",
+      "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "App reviews are written by self-selected, often unhappy, users.",
+        "Children's ages were self-reported in reviews."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ghosh-2018-children-views-parental-control-apps-1",
+          "statement": "76% of children's reviews gave parental control apps a single star, and children felt the apps were overly restrictive, invasive of privacy and harmful to their relationship with parents.",
+          "question": "Do parental controls work?",
+          "population": "Children aged 8 to 19 reviewing parental control apps on Google Play",
+          "geography": "International",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-19",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "736 children's reviews of 37 apps",
+          "figure": {
+            "value": 76,
+            "unit": "%",
+            "of": "of children's reviews gave one star"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Public reviews are self-selected and may over-represent unhappy users."
+        }
+      ],
+      "sample": {
+        "n": 736,
+        "unit": "app reviews by children"
+      },
+      "doi": "10.1145/3173574.3173698",
+      "keyClaim": "ghosh-2018-children-views-parental-control-apps-1"
+    },
+    {
+      "id": "wisniewski-2017-parental-control-vs-self-regulation",
+      "title": "Parental Control vs. Teen Self-Regulation",
+      "publisher": "Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing",
+      "published": "2017-02-25",
+      "url": "https://doi.org/10.1145/2998181.2998352",
+      "kind": "study",
+      "where": "International",
+      "method": "Analysed the features of 75 teen online safety apps against a framework of parental control and teen self-regulation.",
+      "topics": [
+        "parental-controls"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "qualitative",
+      "country": "International",
+      "headline": "Most teen online safety apps focus on monitoring and restricting, with few features that help teenagers learn to manage risks themselves.",
+      "authors": "Wisniewski P, Ghosh AK, Xu H, Rosson MB, Carroll JM",
+      "venue": "Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing",
+      "caveats": [
+        "Apps from one period on one platform.",
+        "Describes app features, not outcomes for families."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "wisniewski-2017-parental-control-vs-self-regulation-1",
+          "statement": "The apps strongly favoured parental monitoring and restriction over teen self-regulation or collaboration between parents and teenagers.",
+          "question": "Do parental controls work?",
+          "population": "Android apps designed for teen online safety",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing, 2017-02-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A feature analysis of apps in one period."
+        }
+      ],
+      "sample": {
+        "n": 75,
+        "unit": "apps"
+      },
+      "doi": "10.1145/2998181.2998352"
+    },
+    {
+      "id": "mcdaniel-2018-technoference-behaviour",
+      "title": "Technoference: Parent Distraction With Technology and Associations With Child Behavior Problems",
+      "publisher": "Child Development",
+      "published": "2018-01-01",
+      "url": "https://doi.org/10.1111/cdev.12822",
+      "kind": "study",
+      "where": "United States",
+      "method": "Parents reported their own problematic technology use, interruptions to time with their child, and their child's behaviour.",
+      "topics": [
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Parents whose phones often interrupted time with their child reported more behaviour problems in that child.",
+      "authors": "McDaniel BT, Radesky JS",
+      "venue": "Child Development",
+      "caveats": [
+        "Parent reports only.",
+        "Children's behaviour might also lead parents to retreat to their phones."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mcdaniel-2018-technoference-behaviour-1",
+          "statement": "Parents' problematic technology use predicted more technology interruptions with their child, and mothers' interruptions predicted more reported child behaviour problems.",
+          "question": "Does our own phone use affect our children?",
+          "population": "US families with a child of about 3",
+          "geography": "United States",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2018-01-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Parent reports at one time; direction unknown."
+        }
+      ],
+      "sample": {
+        "n": 170,
+        "unit": "families"
+      },
+      "doi": "10.1111/cdev.12822"
+    },
+    {
       "id": "radesky-2014-caregiver-phones-meals",
       "title": "Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants",
       "publisher": "Pediatrics",
