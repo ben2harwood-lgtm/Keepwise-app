@@ -8020,6 +8020,38 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-2451",
+      "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording.",
+      "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
+      "owner": "KW-EDU-K2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2501",
+      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Not read by this builder: takefive-stopfraud.org.uk/advice/ was opened on 2026-12-18 and does not mention an open line, and actionfraud.police.uk returned 403. No read date is claimed. Same advice as approved CLM-209 (use another phone for the next call; dial the number on your bank card), whose own evidence cites Stop Scams UK and Take Five impersonation guidance. Reviewer to read and date a source.",
+      "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
+      "owner": "KW-EDU-K3",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes."
     }
   ]
 }
