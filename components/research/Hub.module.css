@@ -167,9 +167,6 @@
 /* ---------- Age filter ---------- */
 
 .filterBar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   border-bottom: 1px solid var(--kw-color-border);
   background: var(--kw-glass-bg-strong);
   -webkit-backdrop-filter: var(--kw-glass-blur);
@@ -644,7 +641,7 @@
 
 .toc {
   position: sticky;
-  top: var(--kw-space-5);
+  top: 88px;
   display: grid;
   flex: 1 1 12rem;
   max-width: 15rem;
@@ -787,10 +784,15 @@
 .dot[data-level="none"] { border-radius: 50%; box-sizing: border-box; border: 2px solid var(--kw-color-text-muted); }
 
 .axis {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 1.25rem;
   color: var(--kw-color-text-muted);
   font-size: var(--kw-text-caption);
+}
+
+.axis span {
+  position: absolute;
+  transform: translateX(-50%);
 }
 
 .legend {

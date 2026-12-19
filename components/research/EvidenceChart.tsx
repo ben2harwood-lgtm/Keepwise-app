@@ -15,7 +15,7 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
   const to = Math.max(...years, from + 1);
   const x = (y: number) => 2 + ((y - from) / (to - from)) * 96;
   const lanes = LANES.map((l) => ({ ...l, studies: dated.filter((s) => s.design && l.designs.includes(s.design)) })).filter((l) => l.studies.length);
-  const ticks = [...new Set([from, Math.round(from + (to - from) / 3), Math.round(from + (2 * (to - from)) / 3), to])];
+  const ticks = [...new Set([from, Math.round(from + (to - from) / 3), Math.round(from + (2 * (to - from)) / 3), to])].filter((t, i, a) => i === 0 || t - a[i - 1] >= 1);
   const level = (s: Source) => mainClaim(s)?.certainty ?? "none";
   return (
     <figure className={styles.chart}>
@@ -32,7 +32,7 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
             </span>
           </div>
         ))}
-        <div className={styles.lane}><span /><span className={styles.axis}>{ticks.map((t) => <span key={t}>{t}</span>)}</span></div>
+        <div className={styles.lane}><span /><span className={styles.axis}>{ticks.map((t) => <span key={t} style={{ left: `${x(t).toFixed(1)}%` }}>{t}</span>)}</span></div>
       </div>
       <ul className={styles.legend} aria-hidden="true">
         {(["strong", "mixed", "limited"] as const).map((k) => <li key={k}><span className={styles.dot} data-level={k} />{CERTAINTY[k].name}</li>)}
