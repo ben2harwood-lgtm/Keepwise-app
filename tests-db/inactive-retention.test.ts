@@ -41,14 +41,14 @@ async function adult(madeDaysAgo: number, signedInDaysAgo: number | null) {
   return { id: u.id, subject };
 }
 async function member(user: string, starts: string, ends: string) {
-  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
-    period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, $2::timestamptz,
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence,
+    period_start, period_end, session_id) select id, auth_subject, 'system', 'family-year', 'price_madeup', 9900, $2::timestamptz,
     $2::timestamptz + interval '1 year', $3 from users where id = $1 returning id`, [user, starts, id("cs_test")]);
   const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
-    access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'active', $4, $5, now()) returning id`,
+    access_starts, current_period_end, status_at) values ($1, $2, $3, 'family-year', 'active', $4, $5, now()) returning id`,
     [user, intent.id, id("sub"), starts, ends]);
   await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
-    values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
+    values ($1, $2, $3, 9900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
   // Team 12: the purchase confirmation was given, which opens access (kwn_confirmation.sql).
   await rows(`insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
   select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'test'
@@ -112,13 +112,13 @@ describe("retention for accounts with no membership of their own", () => {
   it("leaves adults with any membership or payment of their own to the membership rule", async () => {
     const paidOneOff = await adult(900, 800);
     await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
-      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '800 days', now() - interval '435 days', $2,
+      select id, auth_subject, 'system', 'price_madeup', 9900, now() - interval '800 days', now() - interval '435 days', $2,
         now() - interval '800 days', $3 from users where id = $1`, [paidOneOff.id, id("cs_test"), id("pi")]);
     const withPurchase = await adult(900, 800);
     await rows("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', now() - interval '800 days')", [withPurchase.id]);
     const abandoned = await adult(900, 800); // an unpaid checkout is not a membership
     await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
-      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '800 days', now() - interval '435 days', $2
+      select id, auth_subject, 'system', 'price_madeup', 9900, now() - interval '800 days', now() - interval '435 days', $2
       from users where id = $1`, [abandoned.id, id("cs_test")]);
     const list = await listed();
     expect(list).not.toContain(paidOneOff.id); expect(list).not.toContain(withPurchase.id); expect(list).toContain(abandoned.id);

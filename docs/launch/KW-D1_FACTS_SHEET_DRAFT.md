@@ -13,8 +13,8 @@ Keepwise. The name is Keepwise (Ben, 14 Nov).
   to set up, what to check and what to agree, in order, before handing the phone over.
 - **What a member gets today:** the plan; step-by-step set-up for iPhone and Android, each step linked to Apple's or
   Google's own instructions and ending with a check the parent runs; a printable pack with a dated checklist, a family
-  agreement, conversation openers and a 30-day re-check date. Anything added during the year is included.
-- **Price:** £79 for a year, for the whole household. It does not renew by itself. 14-day refund.
+  agreement, conversation openers and a 30-day re-check date. Updates to your plan are included while you are a member.
+- **Price:** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. Your plan renews automatically at the same price unless you cancel. 14-day refund.
 - **Delivery:** straight away, on screen. No person at Keepwise reads or checks a family's plan.
 - **Data:** asks for age band, devices and apps only. No child names, no school, no screenshots. The answers and the plan
   stay on the parent's own device.
@@ -38,9 +38,9 @@ evening" (no event exists).
 - "your answers stay on your own device"
 - "each step links to Apple's or Google's own instructions"
 - "dated and sourced"
-- "it does not renew by itself"
+- "Your plan renews automatically at the same price unless you cancel."
 
-**Buttons:** "Get the membership, £79" and "Answer the questions first, free".
+**Buttons:** "Get the membership, £99 a year" and "Answer the questions first, free".
 
 **For anyone with a worry right now:** "If something is happening right now, the NSPCC helpline (0808 800 5000) and CEOP
 can help today."
@@ -55,5 +55,5 @@ media ban. Do not list a course, an app guide or any feature until it works on t
 ## For Ben to settle
 
 1. The name (three options come separately by Fri 13 Nov).
-2. The price: £79 is a starting guess from the 10 Nov plan, not a tested price.
-3. The 14-day refund and "does not renew by itself" (they must match the terms in KW-D2).
+2. Public wording for the prices approved on 13 December. Checkout stays closed pending the 8 January review.
+3. The 14-day refund and renewal wording must match the terms in KW-D2.

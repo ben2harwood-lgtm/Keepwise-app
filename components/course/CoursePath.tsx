@@ -35,7 +35,7 @@ function suggestedSession(progress: CourseProgress | null, situation?: (typeof s
  * The progress path: which sessions are finished on this device. Shows completion only, never a score.
  * Reads storage after the page loads, so the first paint is the same for everyone.
  */
-export function CoursePath() {
+export function CoursePath({ returnPractice = false }: { returnPractice?: boolean } = {}) {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
   const [situationId, setSituationId] = useState("");
   const [ageRoute, setAgeRoute] = useState("");
@@ -71,6 +71,11 @@ export function CoursePath() {
   return (
     <>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="start-title">
+        <nav className={styles.invitations} aria-label="Ways to start">
+          <a href="#suggestion">Play a round together</a>
+          <a href="#prediction">Parents, make a prediction</a>
+          <a href="#rehearsal">Rehearse a reply</a>
+        </nav>
         <h2 id="start-title" className={styles.title}>
           <label htmlFor="situation">What happened?</label>
         </h2>
@@ -98,13 +103,27 @@ export function CoursePath() {
           )}
           {suggested?.href && (
             <>
-              <h3 className={styles.label}>Suggested practice round{route && ` · ${route.name}`}</h3>
-              <a className="button button-primary" href={suggested.href + fragment}>
+              <h3 id="suggestion" tabIndex={-1} className={styles.label}>Suggested practice round{route && ` · ${route.name}`}</h3>
+              <a className={`button button-primary ${styles.suggestion}`} href={suggested.href + fragment}>
                 {progress?.done[suggested.id] ? "Play again" : "Play"} · {suggested.title}
               </a>
             </>
           )}
         </div>
+      </section>
+      <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="parent-title">
+        <h2 id="parent-title" className={styles.title}>For parents and carers</h2>
+        <h3 id="prediction" tabIndex={-1} className={styles.label}>Before the first choice</h3>
+        <p className={styles.summary}>
+          What do you think your child will choose in this round? Keep your guess to yourself.
+          Let them decide first, then ask what made them choose.
+        </p>
+        <h3 id="rehearsal" tabIndex={-1} className={styles.label}>Swap roles after the round</h3>
+        <p className={styles.summary}>
+          Ask your child to read you one of the made-up messages. Say what you would do out loud.
+          Let them ask you why, then try it the other way round.
+        </p>
+        <a href="#suggestion">Back to your suggested round</a>
       </section>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="path-title">
         <h2 id="path-title" className={styles.title}>
@@ -129,7 +148,7 @@ export function CoursePath() {
                     {session.title}
                   </span>
                   <span className={styles.status}>
-                    {done ? `Finished ${dayLabel(done)}` : session.number === 1 ? "Free sample" : session.href ? "Ready to play" : "Planned for February"}
+                    {done ? `Finished ${dayLabel(done)}` : session.href ? "Not marked finished" : "Unavailable"}
                   </span>
                 </span>
                 {session.href && (
@@ -144,7 +163,9 @@ export function CoursePath() {
         </ol>
         {finished > 0 && (
           <p className={styles.forget}>
-            Kept in this browser only: which sessions are finished, and the day.{" "}
+            {returnPractice && progress?.cases
+              ? "This browser keeps each session marked finished and the day it was first marked. If you use “Try another message”, it can also keep the last case number saved for that session."
+              : "Kept in this browser only: which sessions are finished, and the day."}{" "}
             <button type="button" className={styles.textButton} onClick={forget}>
               Forget progress on this device
             </button>

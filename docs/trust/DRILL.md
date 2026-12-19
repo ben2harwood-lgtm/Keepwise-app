@@ -1,31 +1,41 @@
 # Correction drill
 
-Owner: Team 10 Trust and sources. Plan of record: first drill in Phase 2, then quarterly. Pass mark (roundtable
-7 Dec): the wrong step is **withdrawn within 4 hours** of the drill starting, and the fix shows offline (in a saved
-or printed copy's "check for updates" route and in the PWA's cached guide once that exists). The public promise is
-48 hours (CLM-010); the drill holds us to a much tighter bar so the promise has room.
+Team 10 Trust and sources. **CLM-010 is withdrawn.** Keep the deadline off both trust pages until Ben names
+the operator and deputy, a timed drill passes with both, and Ben approves reinstatement. Repeat quarterly.
+Record missing evidence and missed targets as findings. Leave the deadline off while any remain unresolved.
 
-## Automated part (every PR)
+## Offline tests
 
-`tests/trust/source-watch.test.ts` plants a material change in a source page and checks that the watcher raises a
-recheck naming the guide, keeps the old baseline until a person clears it, ignores date-only noise, reports an
-unreachable source without a recheck, and never edits the guide file.
+`tests/trust/source-watch.test.ts` uses local fixtures to exercise baseline creation, changes, failures, recovery
+and manual clearance. `tests/trust/correction-report.test.tsx` checks the public wording and coverage display.
+Neither test establishes a live baseline or a service time.
 
-## Live drill (a person, quarterly)
+## Timed drill
 
-1. **Start the clock.** Ben (or the drill runner) picks a published guide and a step, and writes down the time.
-2. **Plant.** Add an entry for that guide's source to `content/watch/rechecks.json` with reason "Correction drill"
-   (or run the watcher against a changed copy). Merge: the guide shows "being rechecked" on `/trust/freshness`.
-3. **Confirm** the step is "wrong" (by agreement for the drill) following `docs/trust/CORRECTIONS.md`.
-4. **Withdraw** the step through a normal PR and add a `COR-nnn` entry to `content/corrections/log.json` with
-   `why` starting "Correction drill:". Stop the clock when the withdrawal is live on the site.
-5. **Check offline**: open a saved copy of the guide and confirm the update route points to the withdrawn version.
-6. **Restore** the step through a second PR with its own log entry, then record the drill below.
+Use an authorised release and a harmless example. Never put deliberately wrong advice on the public site.
+Keep a timestamped record in UTC for each stage with the build, guide URL, step, people involved and evidence.
+Before starting, retain an earlier saved copy and a **previously printed copy** of that version.
 
-A missed 4-hour mark is a finding, not a failure to hide: record it and fix the slow step before the next drill.
+1. **Discovery.** Start the clock at the start of the drill. Record the report, source, affected pages and
+   operator acknowledgement. Simulate a source change with a fixture or a labelled drill recheck. Confirm
+   that the right guide appears on `/trust/freshness`. Hand over to the deputy and record their acknowledgement.
+2. **Withdrawal.** Have the deputy follow [the correction process](CORRECTIONS.md). Withdraw the step via
+   the normal reviewed release and log the withdrawal as a drill. Check the served page in a fresh browser.
+   **Withdrawal must be visible within 4 hours of the start.** Record elapsed time to visibility, including
+   handover and deployment. A merge time alone cannot establish this.
+3. **Independent verification.** Someone other than the editor checks the withdrawal, compares the proposed
+   replacement with the official source and tries the steps on the relevant device. Record who checked,
+   what they saw and when. Keep the step withdrawn if verification fails.
+4. **Replacement and restoration.** Publish the verified replacement through review with its own correction
+   entry. Check the restored guide and affected pages on the served build. Record both release and verification
+   times, log references and builds. Clear the recheck only after checking all dependent pages.
+5. **Offline verification.** Find the update instructions on the saved and previously printed copies while
+   offline. Follow each copy's own route when connected and verify that it shows the withdrawal and then
+   the replacement at the respective stages. Check the refreshed saved guide offline and any supported PWA
+   cache. Paper cannot update itself. A missing route, stale result or untested copy leaves the drill incomplete.
 
 ## Drill record
 
-| Date | Guide and step | Runner | Time to withdrawal | Offline check | Findings |
-| --- | --- | --- | --- | --- | --- |
-| Not yet run | | | | | |
+| Date and guide | Operator and deputy | Discovery and handover | Withdrawal and elapsed time | Independent verifier and result | Replacement and restoration | Saved, printed and cache checks | Evidence and findings |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Not yet run | | | | | | | |

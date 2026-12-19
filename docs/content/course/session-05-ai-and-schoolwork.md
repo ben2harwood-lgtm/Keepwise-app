@@ -14,9 +14,38 @@ assessed work with it can break the rules. When unsure, ask the person in charge
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 5A.1, 5B.1 and 5C.1.
+
+**A · Adult, read this example**
+
+> Our teacher allows AI to suggest story settings. It suggests a cave. I close the tool and write my own opening about a tiny sound in the dark.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?
+
+- Get the tool to fill the bubbles too
+- Write our own words and ask the teacher about any extra help
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
+- A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
+- B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
+- C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
+
+On A, hand over to the child for “The map project”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

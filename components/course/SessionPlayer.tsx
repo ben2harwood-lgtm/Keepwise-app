@@ -1,22 +1,62 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { TELLS } from "./session-01";
-import type { Message, Option, Route, Step } from "./types";
+import { TELLS } from "./tells";
+import { PRACTICE, SAMPLE } from "./sample";
+import type { MixedReview } from "./mixed-review";
+import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, type Step } from "./types";
+import { PhoneSurface } from "./PhoneSurface";
+import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
+import { readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
 /**
- * Plays session 1 of the family course (Team 8). Choices live in this component's memory only: nothing about the
- * family's answers is stored or sent. The one optional save is TrackSession (session finished + day, on the device).
+ * Plays the family course (Team 8). Choices live in this component's memory only: nothing about the
+ * family's answers is stored or sent. Optional progress keeps completion days and the last return card number.
  * Read aloud uses only a voice the browser says runs on this device (localService), so the words aren't sent to a
  * speech service. If there is no on-device voice, the button isn't shown.
  */
 
 type Picked = { label: string; option: Option } | null;
 
+const playerLabel = (option: Option) => option.playerLabel ?? option.label;
+
+function stepFeedback(step: Step, picked: Picked, misses: number) {
+  const feedback = picked?.option.feedback;
+  if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
+  const hint = step.hints?.[0];
+  if (!hint || misses < 2 || picked?.option.outcome === "next") return feedback;
+  if (misses === 2) return `A clue to try. ${hint}`;
+  const options = step.kind === "choice" ? step.options : step.contacts;
+  const answer = options.find(option => option.outcome === "next");
+  if (!answer) return feedback;
+  const label = playerLabel(answer);
+  const action = label.startsWith("“") ? label : `“${label}”`;
+  return `One way to do it. ${action} ${step.answerReason ?? answer.feedback}`;
+}
+
+function localVoice(synth: SpeechSynthesis) {
+  try {
+    const local = synth.getVoices().filter((voice) => voice.localService === true);
+    return local.find((voice) => voice.lang === "en-GB") ?? local.find((voice) => /^en(-|$)/i.test(voice.lang)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function roles(route: Route | typeof SAMPLE, step: Step) {
+  if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
+  if (step.kind === "read" || step.kind === "end") return "Read together or silently.";
+  if (step.kind === "say") return "Young player, try your line aloud or in your head. Adult, give them time.";
+  if (route.decisionCue) return route.decisionCue;
+  if (route.id === "together") return "Adult, read without hints. Child, choose first.";
+  if (route.id === "alongside") return "Young player, choose first. Adult, listen before you share your idea.";
+  return "Teen, lead this round. Adult, wait for their choice before asking why.";
+}
+
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[]): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -24,12 +64,118 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
   if (step.kind === "choice") {
     if (step.lead) parts.push(step.lead);
     if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
-    parts.push("What do you do?", ...step.options.map((o) => `${o.label}.`));
+    parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
-  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
+  if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
+  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (step.kind === "order" || step.kind === "sort") {
+    parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
+  } else if (feedback && consequenceOrDraft) {
+    parts.push(CONSEQUENCE_HEADING, ...consequenceOrDraft);
+  }
   if (feedback) parts.push(feedback);
   return parts.join(" ");
+}
+
+/** Check availability without creating speech. Only a button press may start a reading. */
+function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean, draft: string[]) {
+  const [available, setAvailable] = useState(false);
+  const [state, setState] = useState<"idle" | "playing" | "paused" | "failed">("idle");
+  const reading = useRef<SpeechSynthesisUtterance | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+    if (![synth.speak, synth.cancel, synth.pause, synth.resume].every((method) => typeof method === "function")) return;
+    const check = () => {
+      const found = localVoice(synth) !== null;
+      setAvailable(found);
+      if (!found && reading.current) {
+        cancel();
+        setState("failed");
+      }
+    };
+    check();
+    synth.addEventListener?.("voiceschanged", check);
+    return () => synth.removeEventListener?.("voiceschanged", check);
+  }, []);
+
+  // The speech queue belongs to the whole page. Leave it alone unless we started a reading.
+  function cancel() {
+    if (!reading.current) return;
+    reading.current = null;
+    const synth = window.speechSynthesis;
+    try {
+      synth.cancel();
+      if (synth.paused) synth.resume();
+    } catch {
+      // An unavailable speech engine must not block a choice or navigation.
+    }
+  }
+
+  useEffect(() => {
+    setState("idle");
+    return cancel;
+  }, [step, picked, revealed, draft]);
+
+  function play(text: string) {
+    if (!step) return;
+    cancel();
+    const synth = window.speechSynthesis;
+    const voice = localVoice(synth);
+    if (!voice) {
+      setAvailable(false);
+      setState("failed");
+      return;
+    }
+    try {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = 0.95;
+      // A cancelled reading can report its end after Replay has started another.
+      function finish(result: "idle" | "failed") {
+        if (reading.current !== utterance) return;
+        reading.current = null;
+        if (button.current?.parentElement?.contains(document.activeElement)) button.current.focus();
+        setState(result);
+      }
+      utterance.onend = () => finish("idle");
+      utterance.onerror = () => finish("failed");
+      reading.current = utterance;
+      setState("playing");
+      synth.speak(utterance);
+    } catch {
+      cancel();
+      setState("failed");
+    }
+  }
+
+  function togglePause() {
+    if (!reading.current) return;
+    try {
+      if (state === "paused") window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+      setState(state === "paused" ? "playing" : "paused");
+    } catch {
+      cancel();
+      setState("failed");
+      button.current?.focus();
+    }
+  }
+
+  function stop() {
+    cancel();
+    setState("idle");
+    button.current?.focus();
+  }
+
+  return {
+    available, button, play, togglePause, stop,
+    active: state === "playing" || state === "paused", paused: state === "paused", failed: state === "failed",
+  };
 }
 
 export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
@@ -52,22 +198,46 @@ export function SessionPlayer({
   routes,
   paperHref,
   dataId,
+  returnCards,
+  phoneSurface = false,
+  review,
 }: {
   sessionId: string;
   routes: readonly RouteSummary[];
   paperHref: string;
   dataId: string;
+  returnCards?: readonly Extract<Step, { kind: "choice" }>[];
+  phoneSurface?: boolean;
+  review?: MixedReview;
 }) {
-  const [route, setRoute] = useState<Route | null>(null);
+  const [route, setRoute] = useState<(Route & { practice?: boolean }) | typeof SAMPLE | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [lastCard, setLastCard] = useState<number>();
+  const [saveFailed, setSaveFailed] = useState(false);
+  const course = routes.length > 1;
+  const offersSample = course && sessionId === "the-voice-and-the-ask";
   const [preferred, setPreferred] = useState<RouteSummary>();
   const [changing, setChanging] = useState(false);
   const [index, setIndex] = useState(0);
+  const [reviewing, setReviewing] = useState(false);
+  const round = reviewing ? review : undefined;
+  const steps = round?.cases ?? route?.steps;
   const [picked, setPicked] = useState<Picked>(null);
+  const [misses, setMisses] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const canSpeak = voice !== null;
+  const [draft, setDraft] = useState<string[]>([]);
+  const step = changing ? undefined : steps?.[index];
+  const reading = useReadAloud(step, picked, revealed, draft);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
+
+  useEffect(() => {
+    if (!returnCards) return;
+    const sync = () => setFinished(Boolean(readCourseProgress()?.done[sessionId]));
+    sync();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [sessionId, returnCards]);
 
   // Keep the introduction and adult guidance before the first decision, even for a preselected route.
   useEffect(() => {
@@ -80,56 +250,106 @@ export function SessionPlayer({
   }, [routes]);
 
   useEffect(() => {
-    if (!("speechSynthesis" in window)) return;
-    const synth = window.speechSynthesis;
-    const pick = () => {
-      const local = synth.getVoices().filter((v) => v.localService);
-      setVoice(local.find((v) => v.lang === "en-GB") ?? local.find((v) => v.lang.startsWith("en")) ?? null);
-    };
-    pick();
-    synth.addEventListener("voiceschanged", pick);
-    return () => synth.removeEventListener("voiceschanged", pick);
-  }, []);
-
-  useEffect(() => {
-    if (canSpeak) window.speechSynthesis.cancel();
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
     heading.current?.focus();
-  }, [route, index, canSpeak, changing]);
+  }, [route, index, changing, reviewing]);
 
-  function chooseRoute(next: RouteSummary | null) {
+  function chooseRoute(next: typeof route) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
-    setRoute(next ? loadRoute(dataId, next.id) : null);
+    setRoute(next);
+    setReviewing(false);
     setIndex(0);
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
+    setDraft([]);
   }
 
   function advance() {
-    setIndex((value) => value + 1);
+    if (round && route && index === round.cases.length - 1) {
+      setReviewing(false);
+      setIndex(route.steps.length - 1);
+    } else {
+      if (returnCards && steps?.[index + 1]?.kind === "end") setFinished(true);
+      setIndex((value) => value + 1);
+    }
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
+    setDraft([]);
   }
 
-  function speak(text: string) {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    if (!voice) return;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = 0.95;
-    synth.speak(utterance);
+  function tryAnother() {
+    if (!returnCards?.length) return;
+    // Re-read on the click so a forgotten record cannot be recreated from the page's state.
+    const progress = readCourseProgress();
+    const previous = (saveFailed ? lastCard : progress?.cases?.[sessionId]) ?? lastCard ?? 0;
+    const number = previous % returnCards.length + 1;
+    setLastCard(number);
+    if (progress?.done[sessionId]) {
+      const cases = { ...progress.cases, [sessionId]: number };
+      setSaveFailed(!writeCourseProgress({ version: 2, done: progress.done, cases }));
+    } else {
+      setSaveFailed(false);
+    }
+    chooseRoute({
+      ...TOGETHER, name: "Another message", how: "", practice: true,
+      steps: [returnCards[number - 1], {
+        kind: "end", title: "Time to pause", body: ["Choose “Try another message” for a different case while this page is open, or pick another card on paper."],
+      }],
+    });
   }
 
-  if (!route || changing) {
+  const practiceOffer = returnCards && finished && !changing && (
+    <div className={styles.track}>
+      <p id="practice-note" className={styles.text}>
+        If this session is marked finished in this browser, we’ll try to save the new case number here when you choose another message. Someone else using this browser could tell which case you tried. We don’t save your answers.
+      </p>
+      <button type="button" className="button button-secondary" aria-describedby="practice-note" onClick={tryAnother}>
+        Try another message
+      </button>
+    </div>
+  );
+
+  const inPhone = course && phoneSurface &&
+    (step?.kind === "contacts" || (step?.kind === "choice" && !!step.message));
+  const paperSection = round ? "#mixed-review" : route === SAMPLE ? "#sample" : "";
+  const controls = course && (
+    <div className={styles.controls}>
+      {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
+      <a href="#for-adults">Adult notes</a>
+      <a href={paperHref + paperSection}>Paper</a>
+    </div>
+  );
+
+  if (!route || !steps || !step) {
+    const question = offersSample ? "Youngest player’s age?" : "Who’s doing this together?";
+    const showAgesFirst = offersSample && !changing && !preferred;
+    const guidance = (
+      <>
+        {course && (
+          <p className={styles.text}>
+            {PRACTICE} Read together or silently. You can point instead of speaking and stop without saying why.
+          </p>
+        )}
+        {offersSample && !changing && (
+          <div className={styles.sample}>
+            <button type="button" className="button button-primary" onClick={() => chooseRoute(SAMPLE)}>
+              {SAMPLE.name}
+            </button>
+            <a href={`${paperHref}#sample`}>Sample on paper</a>
+          </div>
+        )}
+      </>
+    );
     return (
-      <section className={`kw-glass ${styles.panel}`} aria-labelledby="choose-route">
+      <section className={styles.panel} aria-labelledby="choose-route">
+        {controls}
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : "Who’s doing this together?"}
+          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -148,13 +368,15 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : (
+        ) : !offersSample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         )}
+        {!showAgesFirst && guidance}
+        {practiceOffer}
         <ul className={styles.routes}>
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
-              <button type="button" className={styles.routeButton} onClick={() => chooseRoute(option)}>
+              <button type="button" className={styles.routeButton} onClick={() => chooseRoute(loadRoute(dataId, option.id))}>
                 <span className={styles.routeName}>{changing ? "Restart on " : preferred ? "Start " : ""}{option.name}</span>
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
@@ -162,7 +384,11 @@ export function SessionPlayer({
             </li>
           ))}
         </ul>
+        {showAgesFirst && guidance}
         <div className={styles.before}>
+          {offersSample && (
+            <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
+          )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
@@ -172,28 +398,70 @@ export function SessionPlayer({
             <a href="/emergency">see what to do now</a>.
           </p>
           <p>
-            Prefer paper? <a href={paperHref}>Print the whole session</a>.
+            <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
+              ? "by choosing Read aloud on each step to hear this device read it"
+              : "as you take turns, or ask someone to read to you"}.
+            {" "}<a href={paperHref}>Print the {routes.length === 1 ? "practice round" : "session"} on paper</a>.
           </p>
+          {offersSample && <p>No account needed. This exercise doesn’t save or send your answers.</p>}
         </div>
       </section>
     );
   }
 
-  const step = route.steps[index];
-  const total = route.steps.length;
+  const feedback = stepFeedback(step, picked, misses);
+  const total = steps.length;
+  const sample = route === SAMPLE;
+  const practice = "practice" in route && route.practice;
+  const endReview = step.kind === "end" && !practice ? review : undefined;
+  const cue = course && roles(route, step);
+  const previous = steps[index - 1];
+  const reminders: Message[] = [];
+  if (step.kind === "contacts" && !(inPhone && step.standalone) && previous?.kind === "choice" && previous.message) {
+    reminders.push(previous.message);
+  }
+  if (sample && step.kind === "end") {
+    for (const scene of route.steps) {
+      if (scene.kind === "choice" && scene.message) reminders.push(scene.message);
+    }
+  }
+
+  const readStep = () => {
+    const consequenceOrDraft = step.kind === "order" || step.kind === "sort" ? draft : picked?.option.consequence;
+    reading.play([
+      course && PRACTICE, cue,
+      ...reminders.map((message) => `${message.from}: ${message.text}`),
+      stepSpeech(step, revealed, feedback, consequenceOrDraft),
+      endReview?.title,
+      step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
+      (step.kind === "choice" || step.kind === "contacts") && picked?.option.outcome === "next" && step.followUp,
+    ].filter(Boolean).join(" "));
+  };
 
   return (
-    <section className={`kw-glass ${styles.panel}`} aria-labelledby="session-step">
+    <section className={styles.panel} aria-labelledby="session-step">
+      {controls}
       <div className={styles.topline}>
         <p className={styles.progress}>
-          {route.name} · Step {index + 1} of {total}
+          {round?.title ?? route.name} · Step {index + 1} of {total}
         </p>
         <div className={styles.tools}>
-          {canSpeak && (
-            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed, picked?.option.feedback))}>
-              Read aloud
-            </button>
+          {reading.available && (
+            <div className={styles.tools} role="group" aria-label="Read aloud with this device">
+              <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
+                {reading.active ? "Replay" : "Read aloud"}
+              </button>
+              {reading.active && (
+                <>
+                  <button type="button" className={styles.textButton} onClick={reading.togglePause}>
+                    {reading.paused ? "Resume" : "Pause"}
+                  </button>
+                  <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+                </>
+              )}
+            </div>
           )}
+          {reading.failed && <span role="status">Voice unavailable. You can keep reading on screen.</span>}
           {step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={advance}>
               Skip this step
@@ -203,32 +471,58 @@ export function SessionPlayer({
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
               Change route
             </button>
-          ) : step.kind !== "end" && (
+          ) : !sample && !practice && step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={() => setChanging(true)}>
               Change route or restart
             </button>
           )}
         </div>
       </div>
-      <div className={styles.bar} aria-hidden="true">
-        <span style={{ width: `${((index + 1) / total) * 100}%` }} />
-      </div>
+      {!round && (
+        <div className={styles.bar} aria-hidden="true">
+          <span style={{ width: `${((index + 1) / total) * 100}%` }} />
+        </div>
+      )}
 
       <h2 id="session-step" ref={heading} tabIndex={-1} className={styles.stepTitle}>
         {step.title}
       </h2>
+      {course && <p id={inPhone ? "phone-practice" : undefined} className={styles.context}>{PRACTICE}</p>}
+      {practice && saveFailed && <p role="status">We couldn’t confirm that this browser saved the case number. You can still play.</p>}
+      {cue && <p className={styles.text}>{cue}</p>}
+      {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
         step={step}
+        phone={inPhone ? { reminder: reminders[0], onStop: () => chooseRoute(null) } : undefined}
         picked={picked}
+        feedback={feedback}
         revealed={revealed}
-        onPick={setPicked}
+        draft={draft}
+        onDraft={setDraft}
+        onPick={(value) => {
+          setPicked(value);
+          if (value && value.option.outcome !== "next" && "hints" in step && step.hints?.length) {
+            setMisses(count => Math.min(count + 1, 3));
+          }
+        }}
+        showRewind={misses < 3}
         onReveal={() => setRevealed(true)}
         onNext={advance}
       />
 
       {step.kind === "end" && (
         <>
+          {endReview && (
+            <div className={styles.actions}>
+              <button type="button" className="button button-secondary" onClick={() => {
+                setIndex(0);
+                setReviewing(true);
+              }}>
+                {endReview.title}
+              </button>
+            </div>
+          )}
           {step.links && step.links.length > 0 && (
             <div className={styles.actions}>
               {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
@@ -241,13 +535,14 @@ export function SessionPlayer({
           )}
           <div className={styles.actions}>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
-              Play this route again
+              {sample || practice ? "Play again" : "Play this route again"}
             </button>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-              Try another route
+              {sample || practice ? "Choose a full session route" : "Try another route"}
             </button>
           </div>
-          <TrackSession sessionId={sessionId} />
+          {!sample && !practice && <TrackSession sessionId={sessionId} />}
+          {practiceOffer}
         </>
       )}
     </section>
@@ -256,15 +551,25 @@ export function SessionPlayer({
 
 function StepBody({
   step,
+  phone,
   picked,
+  feedback,
+  showRewind = true,
   revealed,
+  draft,
+  onDraft,
   onPick,
   onReveal,
   onNext,
 }: {
   step: Step;
+  phone?: { reminder?: Message; onStop: () => void };
   picked: Picked;
+  feedback?: string;
+  showRewind?: boolean;
   revealed: boolean;
+  draft: string[];
+  onDraft: (draft: string[]) => void;
   onPick: (value: Picked) => void;
   onReveal: () => void;
   onNext: () => void;
@@ -312,7 +617,7 @@ function StepBody({
             </button>
           ) : (
             <button type="button" className="button button-primary" onClick={onReveal}>
-              We said it. Show an example
+              Show an example
             </button>
           )}
         </div>
@@ -320,7 +625,13 @@ function StepBody({
     );
   }
 
-  const options = step.kind === "choice" ? step.options : step.contacts;
+  if (step.kind === "order" || step.kind === "sort") {
+    return <ArrangeStep step={step} draft={draft} feedback={picked?.option} onNext={onNext}
+      change={next => { onPick(null); onDraft(next); }}
+      check={option => onPick({ label: option.label, option })} />;
+  }
+
+  const options = step.kind === "contacts" ? step.contacts : step.options;
   const resolved = picked?.option.outcome === "next";
   const after = step.kind === "contacts" ? step.after ?? [] : [];
 
@@ -330,25 +641,15 @@ function StepBody({
     requestAnimationFrame(() => group.current?.querySelector("button")?.focus());
   }
 
-  return (
+  const choices = (
     <>
-      {step.lead && <p className={styles.text}>{step.lead}</p>}
-      {step.kind === "choice" && step.message && (
-        <figure className={styles.message}>
-          <figcaption className={styles.messageFrom}>
-            <span className={styles.srOnly}>Made up: </span>
-            {step.message.from}
-          </figcaption>
-          <blockquote className={styles.bubble}>{step.message.text}</blockquote>
-        </figure>
-      )}
       {step.kind === "choice" && step.cards && <Cards cards={step.cards} />}
 
       <div
         ref={group}
         role="group"
-        aria-label={step.kind === "contacts" ? "Contacts" : "What do you do?"}
-        className={step.kind === "contacts" ? styles.contacts : styles.options}
+        aria-label={step.kind === "contacts" ? "Contacts" : step.kind === "phrase" ? step.lead : "What do you do?"}
+        className={step.kind === "contacts" ? styles.contacts : step.kind === "phrase" ? styles.phrases : styles.options}
       >
         {options.map((option) => (
           <button
@@ -364,15 +665,37 @@ function StepBody({
                 {option.label.charAt(0)}
               </span>
             )}
-            <span>{option.label}</span>
+            <span>{playerLabel(option)}</span>
           </button>
         ))}
       </div>
+    </>
+  );
 
-      <div aria-live="polite" className={styles.live}>
-        {picked && (
-          <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
-            <p>{picked.option.feedback}</p>
+  return (
+    <>
+      {step.lead && <p className={styles.text}>{step.lead}</p>}
+      {phone ? (
+        <PhoneSurface message={step.kind === "choice" ? step.message : phone.reminder} onStop={phone.onStop}>
+          {choices}
+        </PhoneSurface>
+      ) : (
+        <>
+          {step.kind === "choice" && step.message && <MessageCard message={step.message} />}
+          {choices}
+        </>
+      )}
+
+      <div aria-live="polite" aria-atomic="true">
+        {feedback !== undefined && (
+          <div className={`${styles.feedback} ${styles[picked?.option.outcome ?? "stay"]}`}>
+            {picked?.option.consequence && (
+              <>
+                <strong>{CONSEQUENCE_HEADING}</strong>
+                {picked.option.consequence.map((line) => <p key={line}>{line}</p>)}
+              </>
+            )}
+            <p>{feedback}</p>
             {resolved && after.length > 0 && (
               <ul className={styles.after}>
                 {after.map((line) => (
@@ -380,12 +703,13 @@ function StepBody({
                 ))}
               </ul>
             )}
+            {resolved && "followUp" in step && step.followUp && <p>{step.followUp}</p>}
           </div>
         )}
       </div>
 
       <div className={styles.actions}>
-        {picked?.option.outcome === "retry" && (
+        {showRewind && picked?.option.outcome === "retry" && (
           <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again
           </button>
@@ -397,6 +721,15 @@ function StepBody({
         )}
       </div>
     </>
+  );
+}
+
+function MessageCard({ message }: { message: Message }) {
+  return (
+    <figure className={styles.message}>
+      <figcaption className={styles.messageFrom}>Made up · {message.from}</figcaption>
+      <blockquote className={styles.bubble}>{message.text}</blockquote>
+    </figure>
   );
 }
 

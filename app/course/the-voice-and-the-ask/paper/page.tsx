@@ -1,4 +1,5 @@
 import React from "react";
+import { courseRoutes } from "../../../../components/course/worked-examples";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
@@ -9,15 +10,16 @@ import styles from "../../../../components/course/PaperSession.module.css";
 export const metadata: Metadata = {
   title: "The voice and the ask: paper version",
   description:
-    "The whole free family session on paper: every case in all three age routes, answers for the adult, and a blank callback card to fill in by hand.",
+    "The whole family session on paper: every case in all three age routes, answers for the adult, and a blank callback card to fill in by hand.",
 };
 
 export default function PaperSessionPage() {
+  const routes = courseRoutes(1, ROUTES);
   return (
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={1} title="The voice and the ask" routes={ROUTES} tells>
+        <PaperSession number={1} title="The voice and the ask" routes={routes} tells>
             <section id="card" className={styles.block} aria-labelledby="card-title">
               <h2 id="card-title" className={styles.h2}>Blank callback card</h2>
               <p className={styles.noPrint}>Cut it out and fill it in by hand. Leave the check word off: say it out loud instead.</p>
