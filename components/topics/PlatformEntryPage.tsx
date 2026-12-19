@@ -1,3 +1,4 @@
+import { SearchArticle } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
@@ -6,6 +7,7 @@ import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { Tag } from "../marketing/Sections";
 import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
 import { guideForPlatform } from "../../lib/guides";
+import { FreshnessMark } from "../guides/FreshnessMark";
 import { GuideLabels, ReaderAges, checkedLabel } from "../guides/GuideLabels";
 import { CatalogueNote } from "./TopicAreaPage";
 import styles from "./PlatformEntryPage.module.css";
@@ -16,7 +18,7 @@ export { ageBandLabel, checkedLabel } from "../guides/GuideLabels";
  * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
  * Shows only the member guide's title and frontmatter summary, plus its area's AI-age line, the free public guide for this platform (content/guides, Team 8) and availability notes. The full member guide stays in the library.
  */
-export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
+export function PlatformEntryPage({ entry, showFreshness }: { entry: PlatformEntry; showFreshness?: boolean }) {
   const area = areaFor(entry);
   const freeOnly = isFreeSiteOnly();
   const isApps = area.slug === "apps-games-and-social";
@@ -24,6 +26,8 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const guideHref = guide && servedPath(`/guides/${guide.slug}`);
   return (
     <>
+      <SearchArticle path={`/apps/${entry.slug}`} headline={entry.title} dateModified={entry.updatedAt}
+        parent={{ path: `/topics/${area.slug}`, name: area.name }} />
       <SiteHeader descriptor={entry.name} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
@@ -35,7 +39,8 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             <p className={styles.lede}>{entry.summary}</p>
             <ul className={styles.meta}>
               <ReaderAges bands={entry.ageBands} platform={entry.slug} />
-              {entry.updatedAt && (
+              {showFreshness && !guideHref && <li><FreshnessMark page={`/apps/${entry.slug}`} /></li>}
+              {!showFreshness && entry.updatedAt && (
                 <li>
                   Entry updated <time dateTime={entry.updatedAt}>{checkedLabel(entry.updatedAt)}</time>
                 </li>
@@ -57,7 +62,9 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
                 <Link href={guideHref}>{guide.title}<Tag f={{ status: "now" }} /></Link>
               </p>
               <p className={styles.panelText}>{guide.summary}</p>
-              <GuideLabels guide={guide} />
+              <GuideLabels guide={guide} freshness={showFreshness && (
+                <FreshnessMark guide={guide} page={`/apps/${entry.slug}`} />
+              )} />
             </section>
           )}
 

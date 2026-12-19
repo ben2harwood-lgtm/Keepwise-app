@@ -1,9 +1,15 @@
 import React from "react";
 import type { Route } from "./types";
 
+/** Server-side switch shared by the player payload and the printable key. */
+export function consequencesEnabled() {
+  return process.env.KEEPWISE_COURSE_CONSEQUENCES === "1";
+}
+
 /** Embeds a session's steps as inert JSON for SessionPlayer to read when a route is chosen. */
 export function SessionData({ id, routes }: { id: string; routes: readonly Route[] }) {
-  const json = JSON.stringify(routes).replace(/</g, "\\u003c");
+  const omitScenes = (key: string, value: unknown) => key === "consequence" ? undefined : value;
+  const json = JSON.stringify(routes, consequencesEnabled() ? undefined : omitScenes).replace(/</g, "\\u003c");
   return <script id={id} type="application/json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
