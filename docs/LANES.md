@@ -77,6 +77,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-programme-console` | Team 11 Programmes and academy | Codex | 1 | Consoles and gaming draft only. Closed and unlinked pending educator, safeguarding and Ben’s wording reviews. |
 | `astra/kw-programme-travel` | Team 11 Programmes and academy | Codex | 1 | Travelling with devices. Closed draft for educator, safeguarding and Ben review. No catalogue or progress changes. |
 | `astra/kw-kw156-spike` | Team 9 Device checks | Codex | 1 | [KW156 on-device language assist spike](device-checks/KW156-ON-DEVICE-ASSIST-SPIKE.md). Risk note only. Checker stays dark. |
+| `astra/kw-kw165-open-licence` | Team 10 Trust and sources | Codex | 1 | [KW165 publication and licence options for Ben](trust/OPEN-CHECKER-OPTIONS-DRAFT.md). Draft only. Checker preview stays closed. |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |
