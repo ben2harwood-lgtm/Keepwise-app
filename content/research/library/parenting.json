@@ -133,6 +133,89 @@
       "doi": "10.1080/19452829.2025.2518313"
     },
     {
+      "id": "nagata-2025-media-parenting-practices",
+      "title": "Associations between media parenting practices and early adolescent screen use",
+      "publisher": "Pediatric Research",
+      "published": "2025-01",
+      "url": "https://doi.org/10.1038/s41390-024-03243-y",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared family screen habits and rules with young people's screen time and problematic use.",
+      "topics": [
+        "parental-controls",
+        "family-media-plans",
+        "parents-own-use"
+      ],
+      "ages": [
+        "11-13",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Parents' own screen use, screens at meals and screens in bedrooms went with more problem use, while monitoring and setting limits went with less.",
+      "authors": "Nagata JM, Paul A, Yen F, Smith-Russack Z, Shao IY, Al-shoaibi AAA et al.",
+      "venue": "Pediatric Research",
+      "caveats": [
+        "A single point in time.",
+        "Parenting practices were self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nagata-2025-media-parenting-practices-1",
+          "statement": "Parents' screen use, screens at mealtimes and screens in the bedroom were linked with more screen time and more problematic use in young teenagers.",
+          "question": "Do parental controls work?",
+          "population": "US young people aged 12 to 13 and their parents",
+          "geography": "United States",
+          "period": "2019 to 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatric Research, 2025-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey, so it cannot show cause."
+        },
+        {
+          "id": "nagata-2025-media-parenting-practices-2",
+          "statement": "Parents monitoring screens and setting limits were linked with less screen time and less problematic use, while using screens as a reward or punishment was linked with more.",
+          "question": "Do parental controls work?",
+          "population": "US young people aged 12 to 13 and their parents",
+          "geography": "United States",
+          "period": "2019 to 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatric Research, 2025-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey; families who set limits may differ in other ways."
+        }
+      ],
+      "sample": {
+        "n": 10048,
+        "unit": "young people aged 12 to 13"
+      },
+      "doi": "10.1038/s41390-024-03243-y"
+    },
+    {
       "id": "ghosh-2018-children-views-parental-control-apps",
       "title": "Safety vs. Surveillance",
       "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",

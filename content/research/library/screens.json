@@ -192,6 +192,62 @@
       "keyClaim": "ra-2018-digital-media-adhd-1"
     },
     {
+      "id": "ward-2017-brain-drain-phone-presence",
+      "title": "Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity",
+      "publisher": "Journal of the Association for Consumer Research",
+      "published": "2017-04-01",
+      "url": "https://doi.org/10.1086/691462",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Asked people to complete thinking tasks with their own phone on the desk, in a bag or pocket, or in another room.",
+      "topics": [
+        "attention-and-learning",
+        "phones-in-schools"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Simply having your own smartphone nearby, even switched off, reduced available thinking capacity in these experiments.",
+      "authors": "Ward AF, Duke K, Gneezy A, Bos MW",
+      "venue": "Journal of the Association for Consumer Research",
+      "caveats": [
+        "Adults, not children.",
+        "Only two experiments, so the size of the effect is uncertain."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ward-2017-brain-drain-phone-presence-1",
+          "statement": "The mere presence of one's own smartphone reduced available cognitive capacity, most for people most dependent on their phones.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Adults in two experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of the Association for Consumer Research, 2017-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two experiments with adults; the effect has not been tested in children here."
+        }
+      ],
+      "doi": "10.1086/691462"
+    },
+    {
       "id": "nikkelen-2014-media-adhd",
       "title": "Media use and ADHD-related behaviors in children and adolescents: A meta-analysis.",
       "publisher": "Developmental Psychology",
@@ -315,6 +371,243 @@
       },
       "doi": "10.1001/jamapediatrics.2023.6790",
       "keyClaim": "brushe-2024-parent-child-talk-1"
+    },
+    {
+      "id": "konrad-2021-mother-child-phone-interruption",
+      "title": "Quality of Mother-Child Interaction Before, During, and After Smartphone Use",
+      "publisher": "Frontiers in Psychology",
+      "published": "2021-03-29",
+      "url": "https://doi.org/10.3389/fpsyg.2021.616656",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly interrupted mothers' play with their toddler by a smartphone task, a paper task, or no interruption.",
+      "topics": [
+        "early-language-and-technoference",
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Any interruption, phone or paper, made mothers less responsive to their toddlers, and toddlers tried harder to get attention.",
+      "authors": "Konrad C, Hillmann M, Rispler J, Niehaus L, Neuhoff L, Barr R",
+      "venue": "Frontiers in Psychology",
+      "caveats": [
+        "Small lab study.",
+        "The phone and paper interruptions had similar effects."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "konrad-2021-mother-child-phone-interruption-1",
+          "statement": "Mothers were less responsive and taught less during both phone and paper interruptions, and toddlers made more bids for attention.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Mothers and their 20 to 22 month old children",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Frontiers in Psychology, 2021-03-29",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One small lab experiment; suggests that distraction itself, not the phone alone, matters."
+        }
+      ],
+      "doi": "10.3389/fpsyg.2021.616656"
+    },
+    {
+      "id": "konrad-2021-texting-imitation-learning",
+      "title": "Does texting interrupt imitation learning in 19-month-old infants?",
+      "publisher": "Infant Behavior and Development",
+      "published": "2021-02",
+      "url": "https://doi.org/10.1016/j.infbeh.2020.101513",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Parents showed toddlers new actions, with or without text-message interruptions, then toddlers were tested on copying them.",
+      "topics": [
+        "early-language-and-technoference",
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Toddlers still learned from parents despite short texting interruptions, but parents who relied heavily on their phones had toddlers who learned less.",
+      "authors": "Konrad C, Berger-Hanke M, Hassel G, Barr R",
+      "venue": "Infant Behavior and Development",
+      "caveats": [
+        "Short lab interruptions.",
+        "Phone reliance was self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "konrad-2021-texting-imitation-learning-1",
+          "statement": "Toddlers learned the actions even with texting interruptions, but heavier maternal reliance on the smartphone was linked with poorer learning overall.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "19-month-old toddlers and their parents",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Infant Behavior and Development, 2021-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One lab experiment; the link with phone reliance is correlational."
+        }
+      ],
+      "doi": "10.1016/j.infbeh.2020.101513",
+      "pmid": "33338985"
+    },
+    {
+      "id": "stockdale-2020-phone-still-face-infants",
+      "title": "Infants’ response to a mobile phone modified still‐face paradigm: Links to maternal behaviors and beliefs regarding technoference",
+      "publisher": "Infancy",
+      "published": "2020-09",
+      "url": "https://doi.org/10.1111/infa.12342",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Parents played with their baby, then looked at their phone with a blank face, then resumed play, while babies' reactions were coded.",
+      "topics": [
+        "early-language-and-technoference",
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "When parents turned to their phones mid-play, babies became distressed and often did not fully settle when play resumed.",
+      "authors": "Stockdale LA, Porter CL, Coyne SM, Essig LW, Booth M, Keenan‐Kroff S et al.",
+      "venue": "Infancy",
+      "caveats": [
+        "A lab task, not everyday family life.",
+        "Does not show long-term effects."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "stockdale-2020-phone-still-face-infants-1",
+          "statement": "Babies showed more distress and less positive emotion while their parent was absorbed in a phone, and often did not return to their earlier mood afterwards.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Babies and their parents in a lab task",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Infancy, 2020-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One lab experiment; a short staged interruption may differ from everyday phone use."
+        }
+      ],
+      "sample": {
+        "n": 227,
+        "unit": "parent and baby pairs"
+      },
+      "doi": "10.1111/infa.12342"
+    },
+    {
+      "id": "sundqvist-2020-family-technoference-behaviour",
+      "title": "Relationship Between Family Technoference and Behavior Problems in Children Aged 4–5 Years",
+      "publisher": "Cyberpsychology, Behavior, and Social Networking",
+      "published": "2020-06-01",
+      "url": "https://doi.org/10.1089/cyber.2019.0512",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Online questionnaire on family device interruptions and children's behaviour.",
+      "topics": [
+        "early-language-and-technoference",
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2020,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Young children whose parents said their own device use often interrupted family time showed more behaviour problems.",
+      "authors": "Sundqvist A, Heimann M, Koch FS",
+      "venue": "Cyberpsychology, Behavior, and Social Networking",
+      "caveats": [
+        "Small sample, all parent-reported.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "sundqvist-2020-family-technoference-behaviour-1",
+          "statement": "More technoference caused by parents' own device use was linked with more behaviour problems in their 4 to 5 year olds.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Parents of 4 to 5 year olds",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cyberpsychology, Behavior, and Social Networking, 2020-06-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small survey in which parents rated both their own use and their child's behaviour."
+        }
+      ],
+      "sample": {
+        "n": 153,
+        "unit": "parents"
+      },
+      "doi": "10.1089/cyber.2019.0512"
     },
     {
       "id": "burkhardt-2022-violent-games-age",
@@ -458,6 +751,155 @@
         "unit": "children aged 9 to 10"
       },
       "doi": "10.1001/jamanetworkopen.2022.35721"
+    },
+    {
+      "id": "gao-2022-gaming-disorder-prevalence",
+      "title": "The prevalence and possible risk factors of internet gaming disorder among adolescents and young adults: Systematic reviews and meta-analyses",
+      "publisher": "Journal of Psychiatric Research",
+      "published": "2022-10",
+      "url": "https://doi.org/10.1016/j.jpsychires.2022.06.049",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies estimating how many young people meet criteria for internet gaming disorder, and what goes with it.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "A minority of teenagers show signs of gaming disorder, and it goes with stress, family problems, bullying and low mood.",
+      "authors": "Gao YX, Wang JY, Dong GH",
+      "venue": "Journal of Psychiatric Research",
+      "caveats": [
+        "Screening questionnaires overestimate compared with clinical diagnosis.",
+        "Results varied a lot between studies and countries."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "gao-2022-gaming-disorder-prevalence-1",
+          "statement": "An estimated 8.8% of adolescents met criteria for internet gaming disorder.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Adolescents and young adults in 33 countries",
+          "geography": "International",
+          "period": "Studies to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Psychiatric Research, 2022-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Adolescents in 155 reports from 33 countries",
+          "figure": {
+            "value": 8.8,
+            "unit": "%",
+            "of": "of adolescents met gaming disorder criteria"
+          }
+        },
+        {
+          "id": "gao-2022-gaming-disorder-prevalence-2",
+          "statement": "Stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression were among the linked risk factors.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Adolescents and young adults in 33 countries",
+          "geography": "International",
+          "period": "Studies to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Psychiatric Research, 2022-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Consistent across many studies, but most were surveys using screening questionnaires."
+        }
+      ],
+      "lastSearch": "Studies to May 2021",
+      "sample": {
+        "n": 407620,
+        "unit": "participants in 155 reports"
+      },
+      "doi": "10.1016/j.jpsychires.2022.06.049",
+      "pmid": "35926424",
+      "keyClaim": "gao-2022-gaming-disorder-prevalence-1"
+    },
+    {
+      "id": "pasqualotto-2022-video-game-reading",
+      "title": "Enhancing reading skills through a video game mixing action mechanics and cognitive training",
+      "publisher": "Nature Human Behaviour",
+      "published": "2022-01-17",
+      "url": "https://doi.org/10.1038/s41562-021-01254-x",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested a purpose-built video game combining action-game mechanics with attention training against a control game.",
+      "topics": [
+        "gaming",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "8-10"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "A specially designed action video game improved children's reading, attention and planning, and the reading gains lasted six months.",
+      "authors": "Pasqualotto A, Altarelli I, De Angeli A, Menestrina Z, Bavelier D, Venuti P",
+      "venue": "Nature Human Behaviour",
+      "caveats": [
+        "A purpose-built training game, not the games most children play.",
+        "One trial in one country."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "pasqualotto-2022-video-game-reading-1",
+          "statement": "Children who played the training game improved in reading, attention and planning, and the reading gains were still there six months later.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Typically reading primary school children",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Human Behaviour, 2022-01-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One trial of a purpose-built game, not ordinary commercial games."
+        }
+      ],
+      "sample": {
+        "n": 151,
+        "unit": "children"
+      },
+      "doi": "10.1038/s41562-021-01254-x",
+      "pmid": "35039655"
     },
     {
       "id": "vuorre-2022-gaming-telemetry",
@@ -961,6 +1403,174 @@
       ],
       "doi": "10.1542/peds.2013-4021",
       "keyClaim": "przybylski-2014-gaming-adjustment-1"
+    },
+    {
+      "id": "mavc-2025-school-programmes-screen-time-meta",
+      "title": "The effectiveness of school-based interventions to reduce problematic digital technology use and screen time: A systematic review and meta-analysis",
+      "publisher": "Journal of Behavioral Addictions",
+      "published": "2025-07-02",
+      "url": "https://doi.org/10.1556/2006.2025.00043",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled school-based programmes aimed at reducing problematic technology use and screen time.",
+      "topics": [
+        "screen-time-5-12",
+        "screen-time-teens",
+        "healthy-habits"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "School programmes helped reduce addiction-like technology use, but they barely changed how much time children spent on screens.",
+      "authors": "Žmavc M, Horvat J, Židan M, Selak Š",
+      "venue": "Journal of Behavioral Addictions",
+      "caveats": [
+        "Some publication bias was detected.",
+        "Study quality varied."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mavc-2025-school-programmes-screen-time-meta-1",
+          "statement": "School programmes greatly reduced problematic technology use but had only a small effect on screen time.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "Children and teenagers aged 6 to 19 in 34 studies",
+          "geography": "International",
+          "period": "Studies published 2013 to 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Behavioral Addictions, 2025-07-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Many studies, but the authors found publication bias, so the effects may be overstated."
+        },
+        {
+          "id": "mavc-2025-school-programmes-screen-time-meta-2",
+          "statement": "Programmes led by outside specialists, that involved parents, or that ran for three months or more tended to work better.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "Children and teenagers aged 6 to 19 in 34 studies",
+          "geography": "International",
+          "period": "Studies published 2013 to 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Behavioral Addictions, 2025-07-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Comparisons between types of programme are less certain."
+        }
+      ],
+      "lastSearch": "Studies published 2013 to 2023",
+      "sample": {
+        "n": 34,
+        "unit": "studies"
+      },
+      "doi": "10.1556/2006.2025.00043"
+    },
+    {
+      "id": "nagata-2024-screen-time-mental-health-abcd",
+      "title": "Screen time and mental health: a prospective analysis of the Adolescent Brain Cognitive Development (ABCD) Study",
+      "publisher": "BMC Public Health",
+      "published": "2024-10-07",
+      "url": "https://doi.org/10.1186/s12889-024-20102-x",
+      "kind": "study",
+      "where": "United States",
+      "method": "Tested whether children's total screen time predicted parent-reported mental health symptoms two years later.",
+      "topics": [
+        "screen-time-5-12",
+        "gaming"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2024,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "Children with more screen time at age nine or ten had slightly more depressive, behaviour and attention symptoms two years later.",
+      "authors": "Nagata JM, Al-Shoaibi AAA, Leong AW, Zamora G, Testa A, Ganson KT et al.",
+      "venue": "BMC Public Health",
+      "caveats": [
+        "The effects were small.",
+        "Screen time was reported by the children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nagata-2024-screen-time-mental-health-abcd-1",
+          "statement": "Higher total screen time was linked with more mental health symptoms two years later, most strongly for depressive, conduct and attention symptoms.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "US children aged 9 to 10 followed for two years",
+          "geography": "United States",
+          "period": "2016 to 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Public Health, 2024-10-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large national cohort, but the effects were small and other family factors may play a part."
+        },
+        {
+          "id": "nagata-2024-screen-time-mental-health-abcd-2",
+          "statement": "Video chat, texting, watching videos and video games had the strongest links with later depressive symptoms.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "US children aged 9 to 10 followed for two years",
+          "geography": "United States",
+          "period": "2016 to 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Public Health, 2024-10-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Comparisons between screen types are less certain than the overall result."
+        }
+      ],
+      "sample": {
+        "n": 9538,
+        "unit": "children aged 9 to 10 at the start"
+      },
+      "doi": "10.1186/s12889-024-20102-x"
     },
     {
       "id": "eirich-2022-behaviour-problems",
@@ -1875,6 +2485,65 @@
       "doi": "10.1001/jamapediatrics.2023.3057"
     },
     {
+      "id": "courage-2021-toddlers-tablets-learning",
+      "title": "Toddlers Using Tablets: They Engage, Play, and Learn",
+      "publisher": "Frontiers in Psychology",
+      "published": "2021-05-31",
+      "url": "https://doi.org/10.3389/fpsyg.2021.564479",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested whether toddlers could operate tablet apps and learn from them, comparing an e-book with a matched paper book.",
+      "topics": [
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2021,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "With light adult support, two and three year olds could use tablet apps on purpose and learn from them.",
+      "authors": "Courage ML, Frizzell LM, Walsh CS, Smith M",
+      "venue": "Frontiers in Psychology",
+      "caveats": [
+        "Small sample with an adult helping.",
+        "Short-term learning only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "courage-2021-toddlers-tablets-learning-1",
+          "statement": "Toddlers got faster and more accurate with practice, and remembered more of a story from an e-book than from a matched paper book.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Two and three year olds using apps with an adult nearby",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Frontiers in Psychology, 2021-05-31",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab study with an adult helping; it does not speak to unsupervised use or time on screens."
+        }
+      ],
+      "sample": {
+        "n": 60,
+        "unit": "two and three year olds"
+      },
+      "doi": "10.3389/fpsyg.2021.564479"
+    },
+    {
       "id": "strouse-2021-video-deficit",
       "title": "Learning From Video: A Meta-Analysis of the Video Deficit in Children Ages 0 to 6 Years",
       "publisher": "Child Development",
@@ -2414,6 +3083,148 @@
         "unit": "four-year-olds"
       },
       "doi": "10.1542/peds.2010-1919"
+    },
+    {
+      "id": "jiang-2024-short-video-sleep",
+      "title": "Adolescents’ short-form video addiction and sleep quality: the mediating role of social anxiety",
+      "publisher": "BMC Psychology",
+      "published": "2024-06-28",
+      "url": "https://doi.org/10.1186/s40359-024-01865-9",
+      "kind": "study",
+      "where": "China",
+      "method": "Survey of short-form video addiction, social anxiety and sleep quality.",
+      "topics": [
+        "sleep-and-screens",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "cross-sectional",
+      "country": "China",
+      "headline": "Teenagers with addiction-like use of short-video apps reported poorer sleep, partly linked to higher social anxiety.",
+      "authors": "Jiang L, Yoo Y",
+      "venue": "BMC Psychology",
+      "caveats": [
+        "A snapshot survey cannot show cause.",
+        "Three schools in one country."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "jiang-2024-short-video-sleep-1",
+          "statement": "Addiction-like short-video use was moderately linked with poorer sleep quality and more social anxiety.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "Students at three Chinese high schools",
+          "geography": "China",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Psychology, 2024-06-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One snapshot survey from three schools."
+        }
+      ],
+      "sample": {
+        "n": 1629,
+        "unit": "high school students"
+      },
+      "doi": "10.1186/s40359-024-01865-9"
+    },
+    {
+      "id": "nagata-2023-bedtime-screens-sleep-abcd",
+      "title": "Bedtime screen use behaviors and sleep outcomes: Findings from the Adolescent Brain Cognitive Development (ABCD) Study",
+      "publisher": "Sleep Health",
+      "published": "2023-08",
+      "url": "https://doi.org/10.1016/j.sleh.2023.02.005",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared bedtime screen habits with sleep problems reported by young people and their parents.",
+      "topics": [
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Having a device in the bedroom and leaving a phone ringer on overnight were both linked with more trouble sleeping.",
+      "authors": "Nagata JM, Singh G, Yang JH, Smith N, Kiss O, Ganson KT et al.",
+      "venue": "Sleep Health",
+      "caveats": [
+        "A single point in time, so it cannot show which came first.",
+        "Part of the data was collected during the pandemic."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nagata-2023-bedtime-screens-sleep-abcd-1",
+          "statement": "Young people with a TV or internet device in the bedroom had a higher risk of trouble falling or staying asleep.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "US young people aged 10 to 14",
+          "geography": "United States",
+          "period": "2018 to 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sleep Health, 2023-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey; poor sleepers may also use devices more."
+        },
+        {
+          "id": "nagata-2023-bedtime-screens-sleep-abcd-2",
+          "statement": "Leaving a phone ringer on overnight was linked with more sleep trouble than switching the phone off at bedtime.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "US young people aged 10 to 14",
+          "geography": "United States",
+          "period": "2018 to 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sleep Health, 2023-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey that cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 10280,
+        "unit": "young people aged 10 to 14"
+      },
+      "doi": "10.1016/j.sleh.2023.02.005"
     },
     {
       "id": "lund-2021-media-sleep-western",
