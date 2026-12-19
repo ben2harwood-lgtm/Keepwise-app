@@ -1905,6 +1905,79 @@
       "doi": "10.1038/s41598-022-11341-2"
     },
     {
+      "id": "trott-2022-pandemic-screen-time-meta",
+      "title": "Changes and correlates of screen time in adults and children during the COVID-19 pandemic: A systematic review and meta-analysis",
+      "publisher": "eClinicalMedicine",
+      "published": "2022-06",
+      "url": "https://doi.org/10.1016/j.eclinm.2022.101452",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies comparing screen time before and during the COVID-19 pandemic.",
+      "topics": [
+        "screen-time-5-12",
+        "screen-time-teens",
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Screen time rose for every age group during the pandemic, and primary-age children saw the biggest jump.",
+      "authors": "Trott M, Driscoll R, Iraldo E, Pardhan S",
+      "venue": "eClinicalMedicine",
+      "caveats": [
+        "Mostly snapshot surveys with self-reported screen time.",
+        "Pandemic conditions were unusual."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "trott-2022-pandemic-screen-time-meta-1",
+          "statement": "Primary-age children aged 6 to 10 reported the largest rise in total screen time, about 1.4 hours a day.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "Children and adults in 89 studies",
+          "geography": "International",
+          "period": "Studies to December 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, eClinicalMedicine, 2022-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Children aged 6 to 10 in pooled studies",
+          "figure": {
+            "value": 1.4,
+            "unit": "hours",
+            "of": "a day more screen time"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "A large meta-analysis, but most studies were snapshot surveys."
+        }
+      ],
+      "lastSearch": "Studies to December 2021",
+      "sample": {
+        "n": 204734,
+        "unit": "participants in 89 studies"
+      },
+      "doi": "10.1016/j.eclinm.2022.101452",
+      "keyClaim": "trott-2022-pandemic-screen-time-meta-1"
+    },
+    {
       "id": "paulich-2021-abcd-screen-time",
       "title": "Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study",
       "publisher": "PLOS ONE",
@@ -3023,6 +3096,66 @@
       "doi": "10.1001/jamapediatrics.2023.3643"
     },
     {
+      "id": "mcarthur-2022-preschool-screen-dose-response",
+      "title": "Screen time and developmental and behavioral outcomes for preschool children",
+      "publisher": "Pediatric Research",
+      "published": "2022-05",
+      "url": "https://doi.org/10.1038/s41390-021-01572-w",
+      "kind": "study",
+      "where": "Canada",
+      "method": "Compared three-year-olds with one hour or less, two hours, or three or more hours of daily screen time on behaviour, milestones and vocabulary.",
+      "topics": [
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2022,
+      "design": "longitudinal",
+      "country": "Canada",
+      "headline": "Three-year-olds with two or more hours of daily screen time were more likely to have behaviour problems, delayed milestones and smaller vocabularies.",
+      "authors": "McArthur BA, Tough S, Madigan S",
+      "venue": "Pediatric Research",
+      "caveats": [
+        "Mothers reported both screen time and outcomes.",
+        "One city in Canada."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mcarthur-2022-preschool-screen-dose-response-1",
+          "statement": "Compared with an hour a day or less, two or more hours of screen time at age three was linked with more behaviour problems, delayed milestones and poorer vocabulary.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in Calgary at age three, with earlier development allowed for",
+          "geography": "Canada",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatric Research, 2022-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One cohort, with mothers reporting both screen time and outcomes."
+        }
+      ],
+      "sample": {
+        "n": 1994,
+        "unit": "mother and child pairs"
+      },
+      "doi": "10.1038/s41390-021-01572-w",
+      "pmid": "34012028"
+    },
+    {
       "id": "courage-2021-toddlers-tablets-learning",
       "title": "Toddlers Using Tablets: They Engage, Play, and Learn",
       "publisher": "Frontiers in Psychology",
@@ -3740,6 +3873,67 @@
         }
       ],
       "keyClaim": "who-2019-under-5-activity-sleep-screens-2"
+    },
+    {
+      "id": "hinkley-2014-idefics-media-wellbeing",
+      "title": "Early Childhood Electronic Media Use as a Predictor of Poorer Well-being",
+      "publisher": "JAMA Pediatrics",
+      "published": "2014-05-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2014.94",
+      "kind": "study",
+      "where": "8 European countries",
+      "method": "Followed young children for two years to see whether TV and game time predicted later wellbeing.",
+      "topics": [
+        "screen-time-under-5",
+        "screen-time-5-12"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2014,
+      "design": "longitudinal",
+      "country": "8 European countries",
+      "headline": "Across eight European countries, young children who watched more TV were more likely to have emotional and family problems two years later.",
+      "authors": "Hinkley T, Verbestel V, Ahrens W, Lissner L, Molnár D, Moreno LA et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Parent-reported media use.",
+        "Data from before tablets and smartphones."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hinkley-2014-idefics-media-wellbeing-1",
+          "statement": "Each extra hour of television or games was linked with a higher chance of emotional problems and poorer family functioning later, with TV more consistently linked than games.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children aged 2 to 6 in eight European countries",
+          "geography": "8 European countries",
+          "period": "2007 to 2010",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2014-05-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A large multi-country cohort, though media use was parent-reported and effects varied by sex."
+        }
+      ],
+      "sample": {
+        "n": 3604,
+        "unit": "children aged 2 to 6"
+      },
+      "doi": "10.1001/jamapediatrics.2014.94"
     },
     {
       "id": "lillard-2011-fast-paced-tv",

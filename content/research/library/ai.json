@@ -3682,6 +3682,62 @@
       "doi": "10.1145/3313831.3376727"
     },
     {
+      "id": "touretzky-2019-ai4k12-big-ideas",
+      "title": "Envisioning AI for K-12: What Should Every Child Know about AI?",
+      "publisher": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "published": "2019-07-17",
+      "url": "https://doi.org/10.1609/aaai.v33i01.33019795",
+      "kind": "official-advice",
+      "where": "United States",
+      "method": "Paper introducing national guidelines, from a joint working group of AI researchers and computer science teachers, on what every child should know about AI.",
+      "topics": [
+        "ai-literacy"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "guidance",
+      "country": "United States",
+      "headline": "AI researchers and computer science teachers have set out what children at each stage of school should know about artificial intelligence.",
+      "authors": "Touretzky D, Gardner-McCune C, Martin F, Seehorn D",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "caveats": [
+        "Describes guidelines being developed, not tested outcomes.",
+        "Written for the US school system."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "touretzky-2019-ai4k12-big-ideas-1",
+          "statement": "The AI for K-12 working group set out to define what students in each grade band should know about AI, machine learning and robotics, with resources for teachers.",
+          "question": "What do children need to understand about AI?",
+          "population": "School pupils from kindergarten to 12th grade",
+          "geography": "United States",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the AAAI Conference on Artificial Intelligence, 2019-07-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.1609/aaai.v33i01.33019795"
+    },
+    {
       "id": "salvi-2025-gpt4-persuasion-debates",
       "title": "On the conversational persuasiveness of GPT-4",
       "publisher": "Nature Human Behaviour",

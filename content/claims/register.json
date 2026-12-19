@@ -5242,6 +5242,27 @@
       "evidence": "courage-2021-toddlers-tablets-learning | Courage ML, Frizzell LM, Walsh CS, Smith M (2021). Toddlers Using Tablets: They Engage, Play, and Learn. Frontiers in Psychology. doi:10.3389/fpsyg.2021.564479 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1622",
+      "wording": "Studies that look at how teenagers use social media, not just how much, find clearer links with wellbeing.",
+      "lines": [
+        "Research distinguishing types of social media use, rather than frequency alone, produced more significant results.",
+        "Few studies.",
+        "Mostly self-reported measures."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "course-choi-2021-social-media-longitudinal-narrative | Course-Choi J, Hammond L (2021). Social Media Use and Adolescent Well-Being: A Narrative Review of Longitudinal Studies. Cyberpsychology, Behavior, and Social Networking. doi:10.1089/cyber.2020.0020 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1583",
       "wording": "LGBTQ+ young people described real benefits from social media, including emotional support, learning and finding information about their identity.",
       "lines": [
@@ -6381,6 +6402,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hiniker-2016-screen-time-tantrums | Hiniker A, Suh H, Cao S, Kientz JA (2016). Screen Time Tantrums. Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems. doi:10.1145/2858036.2858278 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1623",
+      "wording": "Across eight European countries, young children who watched more TV were more likely to have emotional and family problems two years later.",
+      "lines": [
+        "Each extra hour of television or games was linked with a higher chance of emotional problems and poorer family functioning later, with TV more consistently linked than games.",
+        "Parent-reported media use.",
+        "Data from before tablets and smartphones."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hinkley-2014-idefics-media-wellbeing | Hinkley T, Verbestel V, Ahrens W, Lissner L, Molnár D, Moreno LA et al. (2014). Early Childhood Electronic Media Use as a Predictor of Poorer Well-being. JAMA Pediatrics. doi:10.1001/jamapediatrics.2014.94 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1543",
@@ -7726,6 +7768,27 @@
       "evidence": "maza-2023-habitual-checking-brain | Maza MT, Fox KA, Kwon SJ, Flannery JE, Lindquist KA, Prinstein MJ et al. (2023). Association of Habitual Checking Behaviors on Social Media With Longitudinal Functional Brain Development. JAMA Pediatrics. doi:10.1001/jamapediatrics.2022.4924 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1624",
+      "wording": "Three-year-olds with two or more hours of daily screen time were more likely to have behaviour problems, delayed milestones and smaller vocabularies.",
+      "lines": [
+        "Compared with an hour a day or less, two or more hours of screen time at age three was linked with more behaviour problems, delayed milestones and poorer vocabulary.",
+        "Mothers reported both screen time and outcomes.",
+        "One city in Canada."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mcarthur-2022-preschool-screen-dose-response | McArthur BA, Tough S, Madigan S (2022). Screen time and developmental and behavioral outcomes for preschool children. Pediatric Research. doi:10.1038/s41390-021-01572-w Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1381",
       "wording": "About one in five US adolescents and young adults have asked an AI chatbot for mental health advice, and most have told no one.",
       "lines": [
@@ -8395,6 +8458,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "orben-2019-time-use-diaries | Orben A, Przybylski AK (2019). Screens, Teens, and Psychological Well-Being: Evidence From Three Time-Use-Diary Studies. Psychological Science. doi:10.1177/0956797619830329 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1625",
+      "wording": "On average, the link between teenagers' technology use and wellbeing is negative but very small, and the direction is still unclear.",
+      "lines": [
+        "The average association between digital technology or social media use and psychological wellbeing was negative but very small.",
+        "Effects have been found in both directions, and little work has ruled out other explanations.",
+        "A narrative review, not a pooled analysis.",
+        "Underlying studies were mostly cross-sectional."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2020-review-of-reviews-teens-screens | Orben A (2020). Teenagers, screens and social media: a narrative review of reviews and key studies. Social Psychiatry and Psychiatric Epidemiology. doi:10.1007/s00127-019-01825-4 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1357",
@@ -9831,6 +9916,27 @@
       "evidence": "tiggemann-2020-instagram-vs-reality | Tiggemann M, Anderberg I (2020). Social media is not real: The effect of ‘Instagram vs reality’ images on women’s social comparison and body image. New Media & Society. doi:10.1177/1461444819888720 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1626",
+      "wording": "AI researchers and computer science teachers have set out what children at each stage of school should know about artificial intelligence.",
+      "lines": [
+        "The AI for K-12 working group set out to define what students in each grade band should know about AI, machine learning and robotics, with resources for teachers.",
+        "Describes guidelines being developed, not tested outcomes.",
+        "Written for the US school system."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "touretzky-2019-ai4k12-big-ideas | Touretzky D, Gardner-McCune C, Martin F, Seehorn D (2019). Envisioning AI for K-12: What Should Every Child Know about AI?. Proceedings of the AAAI Conference on Artificial Intelligence. doi:10.1609/aaai.v33i01.33019795 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1454",
       "wording": "Long hours of TV go with poorer fitness and health in children, and programmes that cut sitting time reduced body weight.",
       "lines": [
@@ -9850,6 +9956,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "tremblay-2011-sedentary-behaviour-review | Tremblay MS, LeBlanc AG, Kho ME, Saunders TJ, Larouche R, Colley RC et al. (2011). Systematic review of sedentary behaviour and health indicators in school-aged children and youth. International Journal of Behavioral Nutrition and Physical Activity. doi:10.1186/1479-5868-8-98 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1627",
+      "wording": "Screen time rose for every age group during the pandemic, and primary-age children saw the biggest jump.",
+      "lines": [
+        "Primary-age children aged 6 to 10 reported the largest rise in total screen time, about 1.4 hours a day.",
+        "Mostly snapshot surveys with self-reported screen time.",
+        "Pandemic conditions were unusual."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "trott-2022-pandemic-screen-time-meta | Trott M, Driscoll R, Iraldo E, Pardhan S (2022). Changes and correlates of screen time in adults and children during the COVID-19 pandemic: A systematic review and meta-analysis. eClinicalMedicine. doi:10.1016/j.eclinm.2022.101452 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1339",
@@ -9966,6 +10093,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "vaccari-2020-deepfakes-uncertainty-trust | Vaccari C, Chadwick A (2020). Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News. Social Media + Society. doi:10.1177/2056305120903408 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1628",
+      "wording": "For most teenagers social media had little or no effect on self-esteem, but a small minority were helped and a slightly larger minority harmed.",
+      "lines": [
+        "The effect of social media differs from one teenager to another, which may explain weak and mixed average findings.",
+        "Three weeks of data from one sample.",
+        "Momentary self-esteem, not long-term."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "valkenburg-2021-person-specific-self-esteem | Valkenburg P, Beyens I, Pouwels JL, van Driel II, Keijsers L (2021). Social Media Use and Adolescents’ Self-Esteem: Heading for a Person-Specific Media Effects Paradigm. Journal of Communication. doi:10.1093/joc/jqaa039 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1629",
+      "wording": "88% of adolescents experienced no or very small effects of social media use on self-esteem, 4% positive effects and 8% negative effects.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "valkenburg-2021-person-specific-self-esteem#fig1 | Valkenburg P, Beyens I, Pouwels JL, van Driel II, Keijsers L (2021). Social Media Use and Adolescents’ Self-Esteem: Heading for a Person-Specific Media Effects Paradigm. Journal of Communication. doi:10.1093/joc/jqaa039 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1360",

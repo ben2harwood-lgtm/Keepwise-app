@@ -2209,6 +2209,67 @@
       "doi": "10.1016/j.chb.2020.106645"
     },
     {
+      "id": "course-choi-2021-social-media-longitudinal-narrative",
+      "title": "Social Media Use and Adolescent Well-Being: A Narrative Review of Longitudinal Studies",
+      "publisher": "Cyberpsychology, Behavior, and Social Networking",
+      "published": "2021-04",
+      "url": "https://doi.org/10.1089/cyber.2020.0020",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Narrative review of longitudinal studies on social media and adolescent wellbeing.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Studies that look at how teenagers use social media, not just how much, find clearer links with wellbeing.",
+      "authors": "Course-Choi J, Hammond L",
+      "venue": "Cyberpsychology, Behavior, and Social Networking",
+      "caveats": [
+        "Few studies.",
+        "Mostly self-reported measures."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "course-choi-2021-social-media-longitudinal-narrative-1",
+          "statement": "Research distinguishing types of social media use, rather than frequency alone, produced more significant results.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in 14 longitudinal studies",
+          "geography": "International",
+          "period": "Search January 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cyberpsychology, Behavior, and Social Networking, 2021-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only 14 studies, with self-reported, unvalidated measures."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 14,
+        "unit": "longitudinal studies"
+      },
+      "doi": "10.1089/cyber.2020.0020"
+    },
+    {
       "id": "cunningham-2021-social-media-depression-meta",
       "title": "Social Media and Depression Symptoms: a Meta-Analysis",
       "publisher": "Research on Child and Adolescent Psychopathology",
@@ -2270,6 +2331,93 @@
       },
       "doi": "10.1007/s10802-020-00715-7",
       "pmid": "33404948"
+    },
+    {
+      "id": "valkenburg-2021-person-specific-self-esteem",
+      "title": "Social Media Use and Adolescents’ Self-Esteem: Heading for a Person-Specific Media Effects Paradigm",
+      "publisher": "Journal of Communication",
+      "published": "2021-02-11",
+      "url": "https://doi.org/10.1093/joc/jqaa039",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Pre-registered three-week study measuring social media use and self-esteem six times a day, estimating effects for each teenager.",
+      "topics": [
+        "social-media-mental-health",
+        "body-image"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "For most teenagers social media had little or no effect on self-esteem, but a small minority were helped and a slightly larger minority harmed.",
+      "authors": "Valkenburg P, Beyens I, Pouwels JL, van Driel II, Keijsers L",
+      "venue": "Journal of Communication",
+      "caveats": [
+        "Three weeks of data from one sample.",
+        "Momentary self-esteem, not long-term."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "valkenburg-2021-person-specific-self-esteem-1",
+          "statement": "88% of adolescents experienced no or very small effects of social media use on self-esteem, 4% positive effects and 8% negative effects.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents aged 13 to 15, sampled six times a day for three weeks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Communication, 2021-02-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "387 adolescents aged 13 to 15",
+          "figure": {
+            "value": 8,
+            "unit": "%",
+            "of": "experienced negative effects on self-esteem"
+          }
+        },
+        {
+          "id": "valkenburg-2021-person-specific-self-esteem-2",
+          "statement": "The effect of social media differs from one teenager to another, which may explain weak and mixed average findings.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents aged 13 to 15, sampled six times a day for three weeks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Communication, 2021-02-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One intensive study over three weeks."
+        }
+      ],
+      "sample": {
+        "n": 387,
+        "unit": "adolescents aged 13 to 15"
+      },
+      "doi": "10.1093/joc/jqaa039",
+      "keyClaim": "valkenburg-2021-person-specific-self-esteem-1"
     },
     {
       "id": "vuorre-2021-associations-not-increasing",
@@ -2586,6 +2734,85 @@
       ],
       "lastSearch": "Reviews 2014 to 2019",
       "doi": "10.1111/jcpp.13190"
+    },
+    {
+      "id": "orben-2020-review-of-reviews-teens-screens",
+      "title": "Teenagers, screens and social media: a narrative review of reviews and key studies",
+      "publisher": "Social Psychiatry and Psychiatric Epidemiology",
+      "published": "2020-04",
+      "url": "https://doi.org/10.1007/s00127-019-01825-4",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Narrative review of systematic reviews, meta-analyses and key studies on teenagers' technology use and wellbeing.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "umbrella-review",
+      "country": "International",
+      "headline": "On average, the link between teenagers' technology use and wellbeing is negative but very small, and the direction is still unclear.",
+      "authors": "Orben A",
+      "venue": "Social Psychiatry and Psychiatric Epidemiology",
+      "caveats": [
+        "A narrative review, not a pooled analysis.",
+        "Underlying studies were mostly cross-sectional."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "orben-2020-review-of-reviews-teens-screens-1",
+          "statement": "The average association between digital technology or social media use and psychological wellbeing was negative but very small.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in over 80 systematic reviews and meta-analyses",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Psychiatry and Psychiatric Epidemiology, 2020-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Draws on many reviews, though most underlying studies are low-quality snapshots."
+        },
+        {
+          "id": "orben-2020-review-of-reviews-teens-screens-2",
+          "statement": "Effects have been found in both directions, and little work has ruled out other explanations.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in over 80 systematic reviews and meta-analyses",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Psychiatry and Psychiatric Epidemiology, 2020-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A fair summary of a field dominated by observational studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1007/s00127-019-01825-4"
     },
     {
       "id": "boers-2019-screen-time-depression",
