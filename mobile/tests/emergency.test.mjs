@@ -47,6 +47,29 @@ test("on a school concern, the police come before the school", () => {
 });
 
 test("the blackmail card's 999 threshold covers anyone, not only children", () => {
-  const card = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  const raw = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  assert.ok(raw.slice(0, 600).includes('If anyone is in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a> now'));
+  // Check the original instruction independently of the newly required accessible name.
+  const card = raw.replace(' aria-label="999 emergency services"', "");
   assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
+});
+
+test("every bundled contact card has its exact wording in the claims register", () => {
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");
+  const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)];
+  assert.equal(cards.length, 8);
+  for (const [, card] of cards) {
+    assert.ok(entries.some(c => c.wording === card.trim()), card.trim().split("\n")[0]);
+  }
+});
+
+test("the same-day step and renewed emergency call precede the listening services", () => {
+  const raw = offline.split("Your child is distressed, or at risk of self-harm")[1].split("</section>")[0];
+  assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
+  const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
+  assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
+  for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
+    assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
+  }
 });

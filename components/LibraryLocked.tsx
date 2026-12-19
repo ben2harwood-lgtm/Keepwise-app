@@ -1,4 +1,5 @@
 import React from "react";
+import { PurchaseNotes } from "./TrustNotes";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { getCurrentUser } from "../lib/access";
@@ -67,7 +68,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             <p data-kw-store-only><Link className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
-          {shown === "none" && <BuyBox />}
+          {shown === "none" && <BuyBox><PurchaseNotes surface="/library" /></BuyBox>}
           {shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
           {email && shown === "none" && <p><Link href="/account">Purchase details and account controls</Link></p>}
         </div>

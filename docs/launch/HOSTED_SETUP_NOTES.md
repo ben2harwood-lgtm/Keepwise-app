@@ -34,6 +34,14 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 27. `supabase/migrations/kws_family_plans.sql` (plan binding, entitlement tiers, paid periods and reminder schedule)
 28. `supabase/migrations/kws_plus_upgrade.sql` (apply after file 27 for Family upgrades and refund reinstatement)
 29. `supabase/migrations/kws_gift_confirmation.sql` (apply before the gift page and POST, with charging closed)
+30. `supabase/migrations/kw_funnel.sql` (aggregate counters only, [privacy review and release holds](../funnel-counts.md))
+31. `supabase/migrations/kw_plus_interest.sql` (independent adult notification requests. Leave `PLUS_IN_DEVELOPMENT` and `PLUS_ON_SALE` unset.)
+32. `supabase/migrations/kwe_deletion_queue.sql` (after file 31, before deploying account deletion or running retention with the new code).
+
+- Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
+- Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
+- Obtain Ben’s approval of CLM-1000 and CLM-1001 before release. The public privacy notice includes each disclosure once its register entry is approved.
+- Build the site and run `mobile/scripts/configure.mjs` with the same `KEEPWISE_RELEASE`. Unset and R0 hide account links. For a rollback after accounts have opened, rebuild R0 with `KEEPWISE_DELETION_ROLLBACK=1` to retain the public support request at `/account/delete`. Verify the support mailbox before rollback. Sign-in, creation and self-service POST remain closed.
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.
@@ -87,7 +95,7 @@ The email must link to that address with two things added, exactly:
 | `SUPABASE_SERVICE_ROLE_KEY` | Project secret key (`sb_secret_…`), or legacy `service_role` key. Use the server-only setting for database access and sign-out. |
 | `APP_URL` (or `NEXT_PUBLIC_APP_URL`) | The app's own address: origin only, https in production. Used to build links and to check form posts. |
 | `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_DESCRIPTOR`, `NEXT_PUBLIC_CURRENCY_STAMP` | Name, strapline and date stamp shown on pages. |
-| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. `lib/brand.ts` reads it as `brand.supportEmail`. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. The public R1 deletion page uses `brand.supportEmail`, which falls back to this inbox. Seller readiness checks the explicit setting separately. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Full registered name of the limited company. Missing required seller settings keep the legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_COMPANY_NUMBER` | Required company registration number, including any leading zeros. |
 | `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
