@@ -89,7 +89,15 @@ describe("academy tracks", () => {
   it("every practice round can be finished: a right answer at each choice, a say step and an end", () => {
     for (const t of TRACKS) for (const a of t.activities) {
       const steps = a.practice;
-      expect(steps[0].kind, a.id).toBe("read");
+      expect(["read", "choice"], a.id).toContain(steps[0].kind);
+      // Reworked tracks open with a scene and name the rule only after the first choice (decide first).
+      if (t.id === "8-10" || t.id === "11-12") {
+        expect(steps[0].kind, a.id).toBe("choice");
+        expect(steps[1].kind, a.id).toBe("read");
+        const say = steps.find((s) => s.kind === "say");
+        expect(JSON.stringify(say), a.id).toMatch(/If .*then/);
+        expect(a.mission.steps.some((m) => /If .*then/.test(m)), a.id).toBe(true);
+      }
       expect(steps.at(-1)?.kind, a.id).toBe("end");
       expect(steps.some((s) => s.kind === "say"), a.id).toBe(true);
       const choices = steps.filter((s) => s.kind === "choice");
