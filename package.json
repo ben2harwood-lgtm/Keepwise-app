@@ -4,8 +4,9 @@
   "private": true,
   "description": "Keepwise household digital-safety system - app shell, design skins, and top-of-funnel prototype.",
   "scripts": {
+    "predev": "node scripts/check-anything/copy-ocr.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/content-lint.mjs && node scripts/design-lint.mjs --ratchet",
+    "prebuild": "node scripts/check-anything/copy-ocr.mjs && node scripts/content-lint.mjs && node scripts/design-lint.mjs --ratchet",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -17,19 +18,22 @@
     "test": "vitest run",
     "rehearse:hosted": "node scripts/hosted-rehearsal/rehearse.mjs",
     "test:db": "vitest run --config vitest.db.config.ts",
-    "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cloudflare": "node scripts/check-anything/copy-ocr.mjs && opennextjs-cloudflare build",
     "preview:cloudflare": "wrangler dev --local"
   },
   "dependencies": {
     "@contentauth/c2pa-web": "0.17.1",
     "@supabase/supabase-js": "^2.45.4",
+    "@tesseract.js-data/eng": "1.0.0",
     "gray-matter": "^4.0.3",
     "next": "16.4.5",
     "next-mdx-remote": "^5.0.0",
     "qr": "0.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "overrides": {
     "postcss": "$postcss"

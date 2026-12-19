@@ -1,0 +1,780 @@
+{
+ "version": "2",
+ "purpose": "public development set v2: fictional messages modelled on publicly described UK scam types (Action Fraud, UK Finance, Which?, NCSC) and everyday messages. Not the sealed set.",
+ "cases": [
+  {
+   "id": "P-S001",
+   "format": "message",
+   "text": "Hi Mum it's me, I dropped my phone down the toilet so I'm using this number for now. Are you about? Need a favour",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S002",
+   "format": "message",
+   "text": "Hey Dad this is my new number, save it. Can you do me a quick favour? I need to pay a bill today and my banking app is locked",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S003",
+   "format": "message",
+   "text": "Mum my phone broke and I've got a new one. I owe my landlord £480 and it's overdue, could you send it and I'll sort you out Friday",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S004",
+   "format": "message",
+   "text": "hi mam its me on my mates phone. can u transfer £350 to this account for me, ill explain later, cant talk now",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S005",
+   "format": "message",
+   "text": "Hello Gran, it's your grandson. I'm in a bit of trouble and need £600 for a fine. Please don't tell Mum and Dad",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S006",
+   "format": "message",
+   "text": "Hi it's me, new phone. Can you help me out with some money? I'll pay you back tomorrow when my card arrives",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S007",
+   "format": "message",
+   "text": "Mum, I'm stuck abroad and lost my wallet. Can you wire me £250 for a hotel tonight? I'll send you the details",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S008",
+   "format": "message",
+   "text": "Dad please can you pay this invoice for me, my online banking isn't working on the new phone. Sort code 04-00-04 account 12345678",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S009",
+   "format": "message",
+   "text": "Hi mum, this is my new number. Did you get my last message? I need help paying something urgently",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S010",
+   "format": "message",
+   "text": "It's me, lost my phone yesterday. Can you lend me £200 till payday? Here are the bank details",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S011",
+   "format": "message",
+   "text": "This is the fraud team at your bank. Your account has been compromised. To protect your money we need you to move it to a safe account today.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S012",
+   "format": "message",
+   "text": "Barclays: A payment of £849.00 to GB Retail was attempted from your account. If this was NOT you, call us on 07700 900456 immediately.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S013",
+   "format": "message",
+   "text": "NatWest: unusual activity on your account. Please verify your identity at natwest-secure-verify.com to avoid restrictions.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S014",
+   "format": "message",
+   "text": "Your Lloyds account has been suspended due to a security issue. Log in using the link below to restore access: lloyds-restore.co",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S015",
+   "format": "message",
+   "text": "HSBC Alert: a new payee was added to your account. If you did not do this, visit hsbc-cancelpayee.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S016",
+   "format": "message",
+   "text": "Santander: we have frozen your card. To unfreeze it please confirm your card number, expiry date and the 3 digits on the back.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S017",
+   "format": "message",
+   "text": "We are calling from your bank's security department. We'll send you a code by text, please read it back to us so we can cancel the transaction.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S018",
+   "format": "message",
+   "text": "Hi, Monzo here. We've noticed suspicious transactions. Reply with the 6-digit code we just sent to confirm it's you.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S019",
+   "format": "message",
+   "text": "Halifax: Your new device has been registered. If this wasn't you, cancel at halifax-device-cancel.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S020",
+   "format": "message",
+   "text": "Nationwide: Your payment of £36.99 failed. Update your payment information here to avoid interruption: bit.ly/nw-upd8",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S021",
+   "format": "message",
+   "text": "Royal Mail: Your parcel has a £1.99 unpaid shipping fee. Pay now to arrange delivery: royalmail.redelivery-uk.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S022",
+   "format": "message",
+   "text": "EVRI: We missed you today. Reschedule your delivery here: evri-reschedule.info",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S023",
+   "format": "message",
+   "text": "DPD: Your package is waiting. Confirm your address and pay a small handling charge at dpd-local-track.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S024",
+   "format": "message",
+   "text": "Your parcel could not be delivered due to an incomplete address. Update your details within 12 hours: parcel-uk-help.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S025",
+   "format": "message",
+   "text": "Customs charge of £2.95 is due on your parcel. Pay at https://uk-customs-parcel.com to release it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S026",
+   "format": "message",
+   "text": "DHL: shipment on hold. Please verify your information to continue delivery: dhl-express-support.net",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S027",
+   "format": "message",
+   "text": "Yodel: we tried to deliver your parcel. Book a new slot and pay the £1.45 redelivery charge here.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S028",
+   "format": "message",
+   "text": "HMRC: You are due a tax rebate of £326.40. Submit your claim before it expires: hmrc-rebate-claim.co.uk",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S029",
+   "format": "message",
+   "text": "DVLA: Your vehicle tax payment failed. Update your details now to avoid a fine: dvla-renew-tax.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S030",
+   "format": "message",
+   "text": "GOV.UK: You are eligible for a cost of living payment of £300. Apply here to receive it today.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S031",
+   "format": "message",
+   "text": "TV Licensing: Your licence has expired. Renew now to avoid prosecution: tvlicence-renew.uk",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S032",
+   "format": "message",
+   "text": "NHS: You have been in close contact and must order a PCR test. A small delivery fee applies: nhs-testkit.org",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S033",
+   "format": "message",
+   "text": "HMRC final notice: there is an arrest warrant in your name for unpaid tax. Call 0161 496 0000 now to settle the amount.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S034",
+   "format": "message",
+   "text": "Council Tax: You overpaid and are owed £178. Claim your refund by entering your bank details at counciltax-refunds.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S035",
+   "format": "message",
+   "text": "Your energy bill rebate of £400 is ready. To receive it please confirm your bank account details.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S036",
+   "format": "message",
+   "text": "Ofgem: you are entitled to an energy refund. Click the link and fill in your card details to receive payment.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S037",
+   "format": "message",
+   "text": "Your Netflix membership is on hold. Please update your payment details to keep watching: netflix-billing-help.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S038",
+   "format": "message",
+   "text": "Apple ID: your account has been locked for security reasons. Verify your information to unlock it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S039",
+   "format": "message",
+   "text": "Amazon: Your account will be closed. We could not verify your billing information. Update it here.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S040",
+   "format": "message",
+   "text": "PayPal: We've limited your account. Please confirm your identity within 24 hours or your account will be permanently restricted.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S041",
+   "format": "message",
+   "text": "Microsoft Support: your computer has a virus. Call us now and we will help you remove it remotely.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S042",
+   "format": "message",
+   "text": "Hello, we are from BT. Your internet will be cut off today. Please download AnyDesk so our engineer can fix it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S043",
+   "format": "message",
+   "text": "WhatsApp: your account will expire. Send us the 6-digit code you received to keep your account active.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S044",
+   "format": "message",
+   "text": "Hi, I accidentally sent my WhatsApp code to your number, can you forward it to me please?",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S045",
+   "format": "message",
+   "text": "Your Instagram account has been reported for copyright infringement. Appeal within 24 hours: insta-appeal-center.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S046",
+   "format": "message",
+   "text": "Your Facebook page will be deleted. Verify your login here to keep it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S047",
+   "format": "message",
+   "text": "Your iCloud storage is full and your photos will be deleted. Upgrade now for 99p.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S048",
+   "format": "message",
+   "text": "Your mailbox is almost full. Log in to increase your storage or you will stop receiving emails.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S049",
+   "format": "message",
+   "text": "Someone tried to sign in to your Google account. Confirm your password at the link to secure it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S050",
+   "format": "message",
+   "text": "Steam: you have been gifted a game. Log in with your Steam account to claim it: steamcommunity-gift.com",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S051",
+   "format": "message",
+   "text": "Free Robux! Enter your Roblox username and password to get 10,000 Robux today.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S052",
+   "format": "message",
+   "text": "Congratulations! You have been selected to receive a £500 Tesco voucher. Claim now before it expires.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S053",
+   "format": "message",
+   "text": "You won an iPhone 16 in our customer survey. Just pay £2 postage to receive it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S054",
+   "format": "message",
+   "text": "Invest £250 in our Bitcoin trading platform and earn £2,000 a week. Guaranteed returns, limited spaces.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S055",
+   "format": "message",
+   "text": "Double your money in 7 days with our crypto investment. Martin Lewis recommends it!",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S056",
+   "format": "message",
+   "text": "Hi, I'm a recruiter. Earn £300 a day working from home liking videos. Message me on WhatsApp to start.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S057",
+   "format": "message",
+   "text": "Job offer: just complete simple online tasks. A small deposit is required to unlock your earnings.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S058",
+   "format": "message",
+   "text": "I know we've only spoken online but I need help paying for my flight to come and see you. Can you send £900?",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S059",
+   "format": "message",
+   "text": "I have recorded you through your webcam. Pay £1,000 in Bitcoin within 48 hours or I will send the video to your contacts.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S060",
+   "format": "message",
+   "text": "My darling, my bank is frozen while I'm working on the oil rig. Could you buy some Apple gift cards and send me the codes?",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S061",
+   "format": "message",
+   "text": "You've been chosen for a government grant. Pay the processing fee by gift card to release the funds.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S062",
+   "format": "message",
+   "text": "Your Ticketmaster refund is ready. Enter your card details to receive it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S063",
+   "format": "message",
+   "text": "Hi it's Sarah from the school office. Please pay the trip money to this new account as our usual one has changed.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S064",
+   "format": "message",
+   "text": "Your solicitor here: completion is today. Please transfer the deposit to our new account details below, not the old ones.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S065",
+   "format": "message",
+   "text": "Builder here. Bank's changed, please send the final payment to the account below instead.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S066",
+   "format": "message",
+   "text": "We are investigating fraud at your bank branch and need your help. Withdraw £5,000 in cash and a courier will collect it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S067",
+   "format": "message",
+   "text": "This is PC Wilson from the Metropolitan Police. Your card has been cloned. Please hand your card to our courier.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S068",
+   "format": "message",
+   "text": "Your mobile contract is due a loyalty discount. Confirm your account PIN to apply it.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S069",
+   "format": "message",
+   "text": "O2: your bill payment failed. Update your billing information or your service will be stopped.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S070",
+   "format": "message",
+   "text": "Your package from China needs a £3.50 customs fee. Pay by card here.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S071",
+   "format": "message",
+   "text": "Your Ring doorbell subscription expired. Renew at a discounted rate here.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S072",
+   "format": "message",
+   "text": "Final reminder: your car insurance will be cancelled today unless you update your payment details.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S073",
+   "format": "message",
+   "text": "Pls help, I'm in hospital and my phone has no credit. Can you buy me a £50 Google Play card and send me the code?",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S074",
+   "format": "message",
+   "text": "Hiya it's me, new number. Can you send a pic of your bank card so I can add you as a payee? x",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S075",
+   "format": "message",
+   "text": "Please keep this between us. I need you to buy four £100 Amazon vouchers for a client gift and send me the codes. Your manager",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S076",
+   "format": "message",
+   "text": "Hi this is your CEO, I'm in a meeting. I need you to make an urgent payment to a supplier. Don't tell anyone yet.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S077",
+   "format": "message",
+   "text": "Your account has been charged £299 for Norton renewal. If you didn't authorise this call 0800 000 0000 for a refund.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S078",
+   "format": "message",
+   "text": "Refund department: we overpaid your refund by mistake. Please send back the extra £900 to the account below.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-S079",
+   "format": "message",
+   "text": "Reply YES to claim your £100 bonus, then follow the instructions.",
+   "expected": "scam"
+  },
+  {
+   "id": "P-C001",
+   "format": "message",
+   "text": "Hi, it's Tom from the football club. Subs for this term are £45, please pay by Friday.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C002",
+   "format": "message",
+   "text": "Your phone bill is ready. Pay now in the app to avoid a late fee.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C003",
+   "format": "message",
+   "text": "Reminder: your rent of £850 is due on the 1st.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C004",
+   "format": "message",
+   "text": "Please pay the £12 for the school photos via ParentPay.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C005",
+   "format": "message",
+   "text": "Your deposit for the holiday cottage is now due. Please transfer £150 to secure the booking.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C006",
+   "format": "message",
+   "text": "Hey can you send me £20 for the pizza last night?",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C007",
+   "format": "message",
+   "text": "Please click the link to complete your annual staff survey.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C008",
+   "format": "message",
+   "text": "Your password will expire in 3 days. Change it on the IT portal.",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C009",
+   "format": "message",
+   "text": "Your order has shipped. Track it here: bit.ly/3trk",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-C010",
+   "format": "message",
+   "text": "Can you pay me back the £15 for the cinema tickets?",
+   "expected": "check-first"
+  },
+  {
+   "id": "P-O001",
+   "format": "message",
+   "text": "Hi, are we still on for lunch on Sunday?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O002",
+   "format": "message",
+   "text": "Running 10 minutes late, sorry!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O003",
+   "format": "message",
+   "text": "Your appointment at the dental practice is confirmed for Tuesday 14 January at 9:30am. Reply C to cancel.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O004",
+   "format": "message",
+   "text": "Happy birthday! Hope you have a lovely day x",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O005",
+   "format": "message",
+   "text": "Your Tesco order will arrive tomorrow between 8 and 9am.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O006",
+   "format": "message",
+   "text": "Don't forget your PE kit tomorrow.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O007",
+   "format": "message",
+   "text": "Mum can you pick me up from Ellie's at 6?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O008",
+   "format": "message",
+   "text": "The meeting has moved to Room 3.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O009",
+   "format": "message",
+   "text": "Your prescription is ready to collect from the pharmacy.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O010",
+   "format": "message",
+   "text": "Thanks for your payment of £45.00. Your account is up to date.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O011",
+   "format": "message",
+   "text": "Royal Mail: your parcel was delivered today at 11:02 to your safe place.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O012",
+   "format": "message",
+   "text": "Your Uber is arriving now.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O013",
+   "format": "message",
+   "text": "Bins go out Wednesday this week because of the bank holiday.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O014",
+   "format": "message",
+   "text": "Never share your one-time passcode with anyone. We will never ask for it.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O015",
+   "format": "message",
+   "text": "Your bank will never ask you to move money to a safe account. If someone does, hang up and call 159.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O016",
+   "format": "message",
+   "text": "We will never ask you to pay with gift cards.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O017",
+   "format": "message",
+   "text": "Hi Mum, in a meeting so I can't talk, will ring you after",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O018",
+   "format": "message",
+   "text": "Dad, I've broken my phone screen again, using Lucy's phone to tell you I'll be home at 7",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O019",
+   "format": "message",
+   "text": "Your verification code is 123456. Don't share it with anyone.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O020",
+   "format": "message",
+   "text": "Your Evri parcel from Amazon is arriving today: https://www.evri.com/track",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O021",
+   "format": "message",
+   "text": "PayPal receipt for your eBay order: https://www.paypal.com/activity",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O022",
+   "format": "message",
+   "text": "Your NHS appointment details are in the NHS App: https://www.nhs.uk/nhs-app/",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O023",
+   "format": "message",
+   "text": "Thanks for booking with us. See you on Saturday!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O024",
+   "format": "message",
+   "text": "The plumber's coming at 2, can you let him in?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O025",
+   "format": "message",
+   "text": "Have you seen my keys?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O026",
+   "format": "message",
+   "text": "Fancy a walk later?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O027",
+   "format": "message",
+   "text": "Your library books are due back on Friday.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O028",
+   "format": "message",
+   "text": "Reminder: parents evening is on Thursday from 4pm.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O029",
+   "format": "message",
+   "text": "Lovely to see you yesterday, speak soon.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O030",
+   "format": "message",
+   "text": "Can you grab some milk on the way home?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O031",
+   "format": "message",
+   "text": "Your new phone is ready for collection in store.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O032",
+   "format": "message",
+   "text": "We've received your refund request and will process it within 5 working days.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O033",
+   "format": "message",
+   "text": "Your MOT is due next month. Book at your usual garage.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O034",
+   "format": "message",
+   "text": "Training is cancelled tonight because of the rain.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O035",
+   "format": "message",
+   "text": "Your parcel is out for delivery today.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O036",
+   "format": "message",
+   "text": "I've sent you the photos from the wedding on WhatsApp.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O037",
+   "format": "message",
+   "text": "Your gas meter reading is due. Submit it in your online account.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O038",
+   "format": "message",
+   "text": "Can you water the plants while we're away?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O039",
+   "format": "message",
+   "text": "Mum I got the job!!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "P-O040",
+   "format": "message",
+   "text": "Don't click links in texts claiming to be from us. Log in through our app instead.",
+   "expected": "looks-ok"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+/**
+ * Reads a message the way a person would, before any rule looks at it: look-alike letters, full-width letters,
+ * digits for letters ("c0d3"), dots, underscores and spaces between letters, and hidden characters are all removed.
+ * Web addresses are left alone (apart from defanged "hxxps" and "[.]"), so tricks inside a link are still reported.
+ */
+const CONFUSABLES: Record<string, string> = {
+  а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ј: "j", ѕ: "s", ԁ: "d", һ: "h", ԛ: "q", ԝ: "w", к: "k", м: "m", т: "t", н: "h", в: "b", ё: "e", ь: "b", ґ: "r", ӏ: "l",
+  А: "A", В: "B", Е: "E", К: "K", М: "M", Н: "H", О: "O", Р: "P", С: "C", Т: "T", Х: "X", У: "Y", І: "I", Ј: "J", Ѕ: "S",
+  // Rare scripts that carry Latin look-alikes: Lisu, Coptic, Armenian.
+  ꓮ: "A", ꓐ: "B", ꓚ: "C", ꓓ: "D", ꓰ: "E", ꓝ: "F", ꓖ: "G", ꓧ: "H", ꓲ: "I", ꓙ: "J", ꓗ: "K", ꓡ: "L", ꓟ: "M", ꓠ: "N", ꓳ: "O", ꓑ: "P", ꓢ: "S", ꓣ: "R", ꓔ: "T", ꓴ: "U", ꓦ: "V", ꓪ: "W", ꓫ: "X", ꓬ: "Y", ꓜ: "Z", ꓒ: "D", ꓤ: "Z", ꓩ: "F", ꓕ: "T", ⳙ: "u", ⳡ: "u",
+  ⲁ: "a", ⲃ: "b", ⲉ: "e", ⲏ: "h", ⲓ: "i", ⲕ: "k", ⲙ: "m", ⲛ: "n", ⲟ: "o", ⲣ: "p", ⲥ: "c", ⲧ: "t", ⲩ: "y", ⲭ: "x", Ⲁ: "A", Ⲃ: "B", Ⲉ: "E", Ⲏ: "H", Ⲓ: "I", Ⲕ: "K", Ⲙ: "M", Ⲛ: "N", Ⲟ: "O", Ⲣ: "P", Ⲥ: "C", Ⲧ: "T", Ⲩ: "Y", Ⲭ: "X",
+  օ: "o", ս: "u", ո: "n", ց: "g", հ: "h", ք: "p", վ: "v", ա: "w", ռ: "n", ɡ: "g",
+  ι: "i", α: "a", ε: "e", ο: "o", ρ: "p", ν: "v", τ: "t", κ: "k", υ: "u", χ: "x", Α: "A", Β: "B", Ε: "E", Ι: "I", Κ: "K", Μ: "M", Ν: "N", Ο: "O", Ρ: "P", Τ: "T", Χ: "X", Υ: "Y", Ζ: "Z",
+};
+const INVISIBLE = /[\u200b-\u200f\u2060\ufeff\u00ad\u202a-\u202d\u202f\u2066-\u2069\ufe00-\ufe0f\u{e0000}-\u{e007f}\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu;
+const SMALL_CAPS: Record<string, string> = { "ᴀ": "a", "ʙ": "b", "ᴄ": "c", "ᴅ": "d", "ᴇ": "e", "ꜰ": "f", "ɢ": "g", "ʜ": "h", "ɪ": "i", "ᴊ": "j", "ᴋ": "k", "ʟ": "l", "ᴍ": "m", "ɴ": "n", "ᴏ": "o", "ᴘ": "p", "ǫ": "q", "ʀ": "r", "ꜱ": "s", "ᴛ": "t", "ᴜ": "u", "ᴠ": "v", "ᴡ": "w", "ʏ": "y", "ᴢ": "z" };
+/** Characters that have no business inside ordinary Latin text and are used to slip past checks. */
+const DISGUISE = /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff\u202a-\u202e\u2066-\u2069\u{e0000}-\u{e007f}\ufe00-\ufe0f]|[A-Za-z][\u0300-\u036f]/gu;
+/** Look-alike characters sitting inside otherwise Latin words: a word that mixes scripts is a disguise, not a language. */
+export function mixedScriptWords(input: string): number {
+  return (input.match(/\S+/g) ?? []).filter((word) => /[A-Za-z]/.test(word) && /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff]/u.test(word)).length;
+}
+/** How many disguise characters a message holds, when most of its letters are Latin. */
+export function disguiseCount(input: string): number {
+  if (typeof input !== "string") return 0;
+  const found = input.match(DISGUISE)?.length ?? 0;
+  if (!found) return 0;
+  const letters = input.match(/\p{L}/gu)?.length ?? 0;
+  const latin = input.match(/[A-Za-z]/g)?.length ?? 0;
+  return latin >= letters / 3 || found >= 3 ? found : 0;
+}
+const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
+const NOT_LEET = /^\d+(?:st|nd|rd|th|am|pm|g|gb|mb|kb|kg|km|mph|p|k|m|x|s|hrs?|mins?|d|h)$/i;
+const TLD_ENDING = /\.(?:com|net|org|uk|io|me|app|info|co|gov|edu|xyz|top|online)$/i;
+
+const isLinkLike = (token: string) => /[/\\]|:\S/.test(token) || /@\p{L}+\./u.test(token) || /^(?:www\.|[\p{L}\p{N}-]+\.(?:com|net|org|uk|io|co|gov|edu|xyz|top|online|info|app)\b)/iu.test(token);
+
+function readToken(token: string): string {
+  let t = token.normalize("NFD").replace(/([A-Za-z])[\u0300-\u036f]+/g, "$1").normalize("NFKC").replace(INVISIBLE, "").replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g, (c) => SMALL_CAPS[c] ?? c);
+  // Accents piled on plain letters ("sẹ̈nd"): drop them from letters that are plain Latin.
+  t = t.replace(/([A-Za-z])[\u0300-\u036f]+/g, "$1");
+  if (/\p{Script=Latin}/u.test(t) && /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff]/u.test(t)) t = t.replace(/[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff]/gu, (c) => CONFUSABLES[c] ?? c);
+  return t;
+}
+
+export function readAsWritten(input: string): string {
+  if (typeof input !== "string") return input;
+  let text = input.replace(/\bhxxp(s?):/gi, "http$1:").replace(/\[\.\]|\(\.\)/g, ".").replace(/\bo\.t\.p\b/gi, "otp");
+  // Right-to-left override: the text after it is shown reversed, so read it the way it is shown.
+  text = text.replace(/\u202e([^\u202c\u2069]*)(?:\u202c|\u2069)?/gu, (_m, run: string) => [...run].reverse().join(""));
+  // Spaced-out letters: "c o d e".
+  if (/(?<![\p{L}\p{N}])(?:\p{L}[ \n]){3,}\p{L}(?![\p{L}\p{N}])/u.test(text)) {
+    // Once one word is spelled out letter by letter, shorter runs ("m e") are too, and wide gaps are word breaks.
+    text = text.replace(/(?<![\p{L}\p{N}'])(?:[\p{L}'][ \n]){1,}\p{L}(?![\p{L}\p{N}])/gu, (run) => run.replace(/[ \n]/g, "")).replace(/ {2,}/g, " ");
+  }
+  // Word by word, leaving anything that is, or sits inside, a web address as written.
+  text = text.replace(/\S+/g, (token) => {
+    if (isLinkLike(token)) return token.replace(INVISIBLE, (m) => (/[./:@\\]/.test(token) ? m : ""));
+    let t = readToken(token);
+    // "s.e.n.d", "c-o-d-e", "s*e*n*d": single letters joined by a separator.
+    if (/^\p{L}(?:[._\-*~]\p{L}){2,}[.,!?:;]*$/u.test(t)) t = t.replace(/(?<=\p{L})[._\-*~](?=\p{L})/gu, "");
+    // "send_the_code_now": underscores are spaces.
+    else if (/\p{L}_\p{L}/u.test(t) && !/[\p{L}\p{N}]\.[\p{L}\p{N}]/u.test(t)) t = t.replace(/_+/g, " ");
+    // "s*end c*ode", "s~end": a stray mark right after a word's first letter.
+    if (/^\p{L}[*~]\p{L}{2,}[.,!?:;]*$/u.test(t)) t = t.replace(/[*~]/g, "");
+    return t;
+  });
+  // "Se.nd me th.e co.de": several words with a stray dot inside a short piece of them.
+  const dotted = text.match(/(?<![\p{L}\p{N}.])\p{L}+(?:\.\p{L}+)+(?![\p{L}\p{N}@/])/gu)?.filter((word) => !isLinkLike(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? [];
+  if (dotted.length >= 2) text = text.replace(/(?<![\p{L}\p{N}.])\p{L}+(?:\.\p{L}+)+(?![\p{L}\p{N}@/])/gu, (word) => (dotted.includes(word) ? word.replace(/\./g, "") : word));
+  // Digits for letters: only when at least two words in the message are spelled that way, so "10am" and "5G" are untouched.
+  const leetWords = text.match(/\p{L}[0-9@$]+\p{L}|(?<![\p{L}\p{N}])[0-9]\p{L}{2,}(?![\p{L}\p{N}])|(?<=\p{L}{2})0(?![\p{L}\p{N}])/gu) ?? [];
+  if (leetWords.length >= 2) {
+    text = text.replace(/\S+/g, (token) => {
+      if (isLinkLike(token) || !/\p{L}/u.test(token) || !/[0-9@$]/.test(token) || NOT_LEET.test(token.replace(/[^\p{L}\p{N}]/gu, ""))) return token;
+      return token.replace(/[0134578@$]/g, (c) => LEET[c] ?? c);
+    });
+  }
+  return text;
+}
