@@ -5,11 +5,12 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AgeFilter } from "../../components/research/AgeFilter";
 import { HubBand } from "../../components/research/HubBand";
+import { HubSearch, type SearchItem } from "../../components/research/HubSearch";
 import { Strength } from "../../components/research/Strength";
 import { checkedLabel } from "../../components/topics/PlatformEntryPage";
 import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, getChanges, getDigests, getLibrarySources, getSources, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
 import { THEMES } from "../../lib/research/topics";
-import { AGE_NAMES, DIGEST_TOPIC, FILTER_AGES, certaintyMix, evidenceMap, getTopic, publicTopics, studyAges, topicHasPage, topicStudies } from "../../lib/research/hub";
+import { AGE_NAMES, DIGEST_TOPIC, themeName, FILTER_AGES, certaintyMix, evidenceMap, getTopic, publicTopics, studyAges, topicHasPage, topicStudies } from "../../lib/research/hub";
 import { legal } from "../../lib/legal";
 import trust from "../../components/trust/Trust.module.css";
 import styles from "../../components/research/Hub.module.css";
@@ -38,12 +39,19 @@ export default function ResearchLibrary() {
   const live = topics.filter((t) => topicHasPage(t.id, library));
   const map = evidenceMap(library);
   const max = Math.max(...map.flatMap((r) => r.counts));
+  const search: SearchItem[] = [
+    ...live.map((t) => ({ href: `/research/topics/${t.id}`, title: t.question, context: `Topic: ${t.name} · ${themeName(t.theme)}`, text: t.name })),
+    ...live.flatMap((t) => topicStudies(t.id, library).filter((s) => s.topics?.[0] === t.id).map((s) => ({
+      href: `/research/topics/${t.id}#study-${s.id}`, title: s.headline ?? s.title, context: `Study: ${s.venue ?? s.publisher}, ${s.year ?? ""} · ${t.name}`, text: s.title,
+    }))),
+  ];
   const quick = live.filter((t) => topicStudies(t.id, library).length > 0).slice(0, 4);
   return (
     <>
       <SiteHeader descriptor="Research" />
       <main>
         <HubBand eyebrow="Research hub" title="What the research says about children growing up online" lede={LEDE}>
+          <HubSearch items={search} />
           {quick.length > 0 && (
             <ul className={styles.chips} aria-label="Popular topics">
               {quick.map((t) => <li key={t.id}><Link href={`/research/topics/${t.id}`}>{t.name}</Link></li>)}
