@@ -4110,6 +4110,214 @@
       "withdrawWhen": "Epic changes the permissions or the supporting record expires or is withdrawn."
     },
     {
+      "id": "CLM-3200",
+      "wording": "A suspicious call or voice note",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3201",
+      "wording": "It sounds like someone in my family",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3202",
+      "wording": "A cloned voice can sound like a family member. Check with them even if they know your code word.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3203",
+      "wording": "They want money, a code or secrecy",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3204",
+      "wording": "Keep your money and codes to yourself. Talk to someone you trust, even if you were asked to keep it secret.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3205",
+      "wording": "Something else, or I’m unsure",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3206",
+      "wording": "Ignore any number they give you. If you can’t reach the person, try another family member you trust.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3207",
+      "wording": "What worries you?",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3208",
+      "wording": "End the call or leave the voice note unanswered before you start.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3209",
+      "wording": "How did they contact you?",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "boundary",
+      "evidence": "KW158 fixed choices for calls and voice notes. tests/calls.test.tsx checks both questions and all six paths.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3210",
+      "wording": "No audio is recorded, uploaded or analysed.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "privacy",
+      "evidence": "Native disclosures only. tests/calls.test.tsx checks for media, uploads and network use.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "Audio handling, answer collection or data transfer changes."
+    },
+    {
+      "id": "CLM-3211",
+      "wording": "Open your contacts instead of returning the call from your recent calls list.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
+      "id": "CLM-3212",
+      "wording": "Leave the chat and find the person in your own contacts.",
+      "sources": [
+        "app/library/calls/page.tsx"
+      ],
+      "surfaces": [
+        "/library/calls"
+      ],
+      "kind": "sources",
+      "evidence": "Family callback guidance in content/evidence/call-back-on-a-number-you-know.json, content/evidence/code-word-never-replaces-the-callback.json and /code-word. Editorial review pending.",
+      "scope": "Closed member guide for suspicious calls and voice notes.",
+      "owner": "KW158",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, callback routine or supporting guidance change."
+    },
+    {
       "id": "CLM-3215",
       "wording": "Epic payment approval does not cover payments through another platform or purchases made with in-game currency.",
       "sources": [
