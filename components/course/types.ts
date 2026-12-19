@@ -1,6 +1,7 @@
 /** Step data shared by every course session (Team 8). Every case is fictional. */
 
 export type Outcome = "next" | "retry" | "stay";
+export const CONSEQUENCE_HEADING = "What happens next in this story?";
 
 export interface Option {
   label: string;
@@ -8,6 +9,7 @@ export interface Option {
   playerLabel?: string;
   outcome: Outcome;
   feedback: string;
+  consequence?: [string, string] | [string, string, string];
 }
 
 export interface Message {
@@ -15,10 +17,21 @@ export interface Message {
   text: string;
 }
 
+interface StepHelp {
+  hints?: string[];
+  answerReason?: string;
+}
+
+export const SORT_ACTIONS = ["Reply", "Check first", "Leave alone"] as const;
+export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
+
 export type Step =
+  | { kind: "phrase"; title: string; lead: string; options: Option[] }
+  | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
+  | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
   | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
-  | { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
-  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
+  | (StepHelp & { kind: "choice"; printRepairs?: boolean; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
+  | (StepHelp & { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
@@ -28,14 +41,19 @@ export interface Route {
   name: string;
   ages: string;
   how: string;
+  decisionCue?: string;
+  separateKey?: boolean;
   steps: Step[];
 }
 
 /** Shorthands for writing session data: the right move, a rewind, and "think again". */
 export const RETRY = "That's what the trick wanted. Let's rewind and try the check.";
-export const ok = (label: string, feedback: string): Option => ({ label, outcome: "next", feedback });
-export const no = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}` });
-export const hmm = (label: string, feedback: string): Option => ({ label, outcome: "stay", feedback });
+export const ok = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "next", feedback, consequence });
+export const no = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}`, consequence });
+export const hmm = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "stay", feedback, consequence });
 
 export const TOGETHER = { id: "together", name: "Together", ages: "Ages 8 to 11" } as const;
 export const ALONGSIDE = { id: "alongside", name: "Alongside", ages: "Ages 12 to 14" } as const;

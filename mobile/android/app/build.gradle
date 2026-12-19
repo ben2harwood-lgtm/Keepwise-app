@@ -13,8 +13,10 @@ android {
     defaultConfig {
         applicationId "uk.keepwise.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        targetSdk = rootProject.ext.targetSdkVersion
+        // Store builds set these (mobile-release.yml); the version code must rise with every upload.
+        versionCode = Integer.parseInt(System.getenv("KW_VERSION_CODE") ?: "1")
+        versionName = System.getenv("KW_VERSION_NAME") ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -26,8 +28,21 @@ android {
         // Robolectric runs the share reader (Android graphics, EXIF, cancellation) on the JVM.
         unitTests.includeAndroidResources = true
     }
+    signingConfigs {
+        // The upload key for Play App Signing. Only present in the signed release workflow; everywhere else the
+        // release build stays unsigned, exactly as before.
+        if (System.getenv("KW_KEYSTORE_PATH")) {
+            upload {
+                storeFile file(System.getenv("KW_KEYSTORE_PATH"))
+                storePassword System.getenv("KW_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KW_KEY_ALIAS")
+                keyPassword System.getenv("KW_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("KW_KEYSTORE_PATH")) signingConfig signingConfigs.upload
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
