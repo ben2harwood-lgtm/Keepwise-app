@@ -4,12 +4,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
-import { trustPageClaim } from "../../lib/trust/claims";
+import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { legal } from "../../lib/legal";
-import { claims } from "../../content/claims/register.json";
 import styles from "../../components/trust/Trust.module.css";
 
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
@@ -26,12 +25,10 @@ export const metadata: Metadata = {
  * /trust (KW139, Team 10 Trust and sources): the trust strategy's seven questions, answered with today's real
  * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
-// The direct support line shows only once Ben approves its wording (CLM-860, CLM-1043).
-const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
-
 export default function TrustPage() {
   const email = brand.supportEmail;
-  const supportLine = approved("CLM-860") && approved("CLM-1043");
+  // The direct support line waits for Ben's sign-off on CLM-860 and CLM-1043.
+  const supportLine = claimSignedOff("CLM-860") && claimSignedOff("CLM-1043");
   const fallbackEmail = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
   return (
     <TrustShell current="/trust" title="How KeepWise checks its advice" lede={LEDE}>
