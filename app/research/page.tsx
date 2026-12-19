@@ -149,7 +149,7 @@ export default function ResearchLibrary() {
             <p className={styles.kicker}>Evidence map</p>
             <h2 id="map-h" className={styles.h2}>Where the research is deep, and where it&rsquo;s thin</h2>
             <p className={styles.prose}>Each square counts the studies we hold for a theme and an age. Pale squares are gaps: places where we hold little research yet, or where little exists.</p>
-            <div className={styles.mapWrap} role="region" aria-labelledby="map-h" tabIndex={0}>
+            <div className={styles.mapWrap} role="region" aria-label="Evidence map table" tabIndex={0}>
               <table className={styles.map}>
                 <caption>Studies in the hub, by theme and age</caption>
                 <thead><tr><th scope="col">Theme</th>{FILTER_AGES.map((a) => <th key={a} scope="col" data-col={a}>{AGE_NAMES[a]}</th>)}</tr></thead>
