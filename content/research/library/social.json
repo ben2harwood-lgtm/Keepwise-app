@@ -63,6 +63,82 @@
       "doi": "10.3390/soc15110301"
     },
     {
+      "id": "guess-2023-feed-algorithm-experiment",
+      "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
+      "publisher": "Science",
+      "published": "2023-07-28",
+      "url": "https://doi.org/10.1126/science.abp9364",
+      "kind": "study",
+      "where": "United States",
+      "method": "Randomly switched consenting users from the default algorithmic feed to a time-ordered feed.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Switching adults to a time-ordered feed cut time on the apps sharply, but did not change their political attitudes over three months.",
+      "authors": "Guess AM, Malhotra N, Pan J, Barberá P, Allcott H, Brown T et al.",
+      "venue": "Science",
+      "caveats": [
+        "Adults during one US election.",
+        "Run in partnership with the platform's owner."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "guess-2023-feed-algorithm-experiment-1",
+          "statement": "Moving users from the algorithmic feed to a chronological feed substantially reduced the time they spent on the platforms.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Adult US Facebook and Instagram users during the 2020 election",
+          "geography": "United States",
+          "period": "Three months in 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large randomised experiment run with the platform's cooperation."
+        },
+        {
+          "id": "guess-2023-feed-algorithm-experiment-2",
+          "statement": "The chronological feed did not significantly change political attitudes or knowledge during the three-month study.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Adult US Facebook and Instagram users during the 2020 election",
+          "geography": "United States",
+          "period": "Three months in 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Adults, three months, during one election."
+        }
+      ],
+      "doi": "10.1126/science.abp9364"
+    },
+    {
       "id": "sherman-2016-power-of-the-like",
       "title": "The Power of the Like in Adolescence",
       "publisher": "Psychological Science",
@@ -341,6 +417,125 @@
       "doi": "10.1037/ppm0000460"
     },
     {
+      "id": "tiggemann-2020-instagram-vs-reality",
+      "title": "Social media is not real: The effect of ‘Instagram vs reality’ images on women’s social comparison and body image",
+      "publisher": "New Media & Society",
+      "published": "2020-12",
+      "url": "https://doi.org/10.1177/1461444819888720",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly showed women idealised Instagram images, natural images, or side-by-side 'Instagram vs reality' posts.",
+      "topics": [
+        "body-image",
+        "influencers"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Side-by-side 'Instagram versus reality' posts left young women less dissatisfied with their bodies than idealised images.",
+      "authors": "Tiggemann M, Anderberg I",
+      "venue": "New Media & Society",
+      "caveats": [
+        "Young adult women, not teenagers.",
+        "Short-term effect only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tiggemann-2020-instagram-vs-reality-1",
+          "statement": "Viewing 'Instagram vs reality' or natural images led to less body dissatisfaction than viewing idealised images.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Young women aged 18 to 30",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2020-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One short experiment with young adult women."
+        }
+      ],
+      "sample": {
+        "n": 305,
+        "unit": "women aged 18 to 30"
+      },
+      "doi": "10.1177/1461444819888720"
+    },
+    {
+      "id": "hogue-2019-engaging-attractive-peers-body-image",
+      "title": "The effects of active social media engagement with peers on body image in young women",
+      "publisher": "Body Image",
+      "published": "2019-03",
+      "url": "https://doi.org/10.1016/j.bodyim.2018.11.002",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly asked women to browse and comment on an attractive peer's social media profile or a family member's.",
+      "topics": [
+        "body-image"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Young women who engaged with an attractive peer's social media profile felt worse about their bodies afterwards.",
+      "authors": "Hogue JV, Mills JS",
+      "venue": "Body Image",
+      "caveats": [
+        "Small effect.",
+        "Young adult women, not teenagers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hogue-2019-engaging-attractive-peers-body-image-1",
+          "statement": "Engaging with an attractive peer's profile increased negative body image, while engaging with a family member's did not.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Female undergraduate students",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Body Image, 2019-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small experiment with a small effect, in young adult women."
+        }
+      ],
+      "sample": {
+        "n": 118,
+        "unit": "female university students"
+      },
+      "doi": "10.1016/j.bodyim.2018.11.002"
+    },
+    {
       "id": "holland-2016-sns-body-image-review",
       "title": "A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes",
       "publisher": "Body Image",
@@ -462,6 +657,63 @@
       },
       "doi": "10.1016/j.bodyim.2014.12.002",
       "pmid": "25615425"
+    },
+    {
+      "id": "ribeiro-2020-youtube-radicalisation-audit",
+      "title": "Auditing radicalization pathways on YouTube",
+      "publisher": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+      "published": "2020-01-27",
+      "url": "https://doi.org/10.1145/3351095.3372879",
+      "kind": "study",
+      "where": "International",
+      "method": "Audited YouTube channels and comments to trace whether users moved from milder to more extreme political content, and checked recommendations.",
+      "topics": [
+        "extremism-and-misogyny",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2020,
+      "design": "cross-sectional",
+      "country": "International",
+      "headline": "An audit of YouTube found users consistently moving from milder to more extreme far-right channels over time.",
+      "authors": "Ribeiro MH, Ottoni R, West R, Almeida VAF, Meira W",
+      "venue": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+      "caveats": [
+        "Comments are a partial view of what people watch.",
+        "YouTube has changed its recommendations since 2019."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ribeiro-2020-youtube-radicalisation-audit-1",
+          "statement": "Users consistently migrated from milder to more extreme content, and many who commented on far-right videos had earlier commented on milder channels.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "330,925 videos from 349 YouTube channels and over 72 million comments",
+          "geography": "International",
+          "period": "Recommendations sampled May to July 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency, 2020-01-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Based on public comments, which show only part of viewing; recommendations have changed since."
+        }
+      ],
+      "doi": "10.1145/3351095.3372879"
     },
     {
       "id": "frischlich-2019-narrative-persuasion",
@@ -1274,6 +1526,66 @@
       "doi": "10.1257/aer.20211218"
     },
     {
+      "id": "lambert-2022-one-week-social-media-break",
+      "title": "Taking a One-Week Break from Social Media Improves Well-Being, Depression, and Anxiety: A Randomized Controlled Trial",
+      "publisher": "Cyberpsychology, Behavior, and Social Networking",
+      "published": "2022-05-01",
+      "url": "https://doi.org/10.1089/cyber.2021.0324",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly asked adults to stop using four social media platforms for a week or carry on as usual.",
+      "topics": [
+        "social-media-mental-health",
+        "healthy-habits"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Adults who took a one-week break from social media reported better wellbeing and less depression and anxiety than those who carried on.",
+      "authors": "Lambert J, Barnstable G, Minter E, Cooper J, McEwan D",
+      "venue": "Cyberpsychology, Behavior, and Social Networking",
+      "caveats": [
+        "Adults, not teenagers.",
+        "Only one week; participants knew which group they were in."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lambert-2022-one-week-social-media-break-1",
+          "statement": "A one-week break from social media improved wellbeing and reduced depression and anxiety compared with usual use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adults, average age about 30",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cyberpsychology, Behavior, and Social Networking, 2022-05-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small trial with adults, one week long, with self-reported outcomes."
+        }
+      ],
+      "sample": {
+        "n": 154,
+        "unit": "adults"
+      },
+      "doi": "10.1089/cyber.2021.0324"
+    },
+    {
       "id": "orben-2022-windows-of-sensitivity",
       "title": "Windows of developmental sensitivity to social media",
       "publisher": "Nature Communications",
@@ -1973,6 +2285,62 @@
         "unit": "adolescents and university students"
       },
       "doi": "10.1177/2167702618812727"
+    },
+    {
+      "id": "orben-2019-social-media-life-satisfaction-panel",
+      "title": "Social media’s enduring effect on adolescent life satisfaction",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2019-05-21",
+      "url": "https://doi.org/10.1073/pnas.1902058116",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Used yearly panel data to separate differences between teenagers from changes within the same teenager over time.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Across teenagers in a large national panel, social media use was not a strong predictor of life satisfaction; effects were small, two-way and differed by gender.",
+      "authors": "Orben A, Dienlin T, Przybylski AK",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Self-reported social media use.",
+        "Data from the early twenty-tens."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "orben-2019-social-media-life-satisfaction-panel-1",
+          "statement": "Social media effects on life satisfaction were small at best, ran in both directions over time, differed for girls and boys, and depended on how the data were analysed.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in a large representative household panel",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2019-05-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large representative panel with strong methods, but self-reported use."
+        }
+      ],
+      "doi": "10.1073/pnas.1902058116"
     },
     {
       "id": "riehm-2019-internalizing-problems",
