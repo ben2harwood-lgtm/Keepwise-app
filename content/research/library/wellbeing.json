@@ -485,6 +485,146 @@
       "doi": "10.3368/jhr.0224-13403r2"
     },
     {
+      "id": "bonilla-2026-iceland-school-phone-bans",
+      "title": "School Phone Bans and Adolescent Mental Health in Iceland",
+      "publisher": "JAMA Network Open",
+      "published": "2026-10-27",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.40893",
+      "kind": "study",
+      "where": "Iceland",
+      "method": "Compared changes at 22 schools that introduced a phone ban with changes at schools that did not, using national survey data.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "natural-experiment",
+      "country": "Iceland",
+      "headline": "Schoolwide phone bans in Iceland were not followed by meaningful changes in pupils' depression, anxiety or wellbeing.",
+      "authors": "Bonilla Aparicio E, Sigmarsdottir B, Haskell E, Sirotina U, Sveinbjornsdottir B, Asgeirsdottir BB et al.",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "Schools chose whether to introduce a ban.",
+        "Measures came from a school survey with years between waves."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "bonilla-2026-iceland-school-phone-bans-1",
+          "statement": "Schools that introduced phone bans saw no meaningful change in depressive symptoms, anxiety, hostility or wellbeing compared with schools that did not.",
+          "question": "Do school phone bans work?",
+          "population": "Pupils aged 13 to 15 at 70 Icelandic schools",
+          "geography": "Iceland",
+          "period": "2016, 2018 and 2023 survey waves",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2026-10-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A strong national design comparing before and after, though schools chose whether to ban."
+        }
+      ],
+      "sample": {
+        "n": 23938,
+        "unit": "pupil survey responses"
+      },
+      "doi": "10.1001/jamanetworkopen.2026.40893"
+    },
+    {
+      "id": "vanluydt-2026-full-vs-partial-phone-bans",
+      "title": "Disconnect To Reconnect: How Variations between Types of Smartphone Bans Influence Students’ Well-being and Social Connectedness in Dutch Secondary Education",
+      "publisher": "Journal of Youth and Adolescence",
+      "published": "2026-03",
+      "url": "https://doi.org/10.1007/s10964-025-02313-6",
+      "kind": "study",
+      "where": "Netherlands",
+      "method": "Compared students at schools that banned phones only in class with students at schools that banned them across the whole site.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "cross-sectional",
+      "country": "Netherlands",
+      "headline": "Stricter whole-school phone bans did not improve wellbeing or bullying compared with classroom-only bans, and may weaken connection with teachers.",
+      "authors": "Vanluydt E, van den Eijnden R, Vonk L, Putrik P, van Amelsvoort T, Delespaul P et al.",
+      "venue": "Journal of Youth and Adolescence",
+      "caveats": [
+        "Compares types of ban, not a ban with no ban.",
+        "Schools were not randomly assigned to their policy."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vanluydt-2026-full-vs-partial-phone-bans-1",
+          "statement": "Students at full-ban schools did not differ in wellbeing or bullying from students at classroom-only ban schools.",
+          "question": "Do school phone bans work?",
+          "population": "Students at 24 Dutch secondary schools with partial or full phone bans",
+          "geography": "Netherlands",
+          "period": "2024 to 2025 school year",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2026-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One snapshot comparison of 24 schools; schools choosing stricter bans may differ in other ways."
+        },
+        {
+          "id": "vanluydt-2026-full-vs-partial-phone-bans-2",
+          "statement": "Full bans were linked with weaker connection to teachers and, for girls, a weaker sense of belonging at school.",
+          "question": "Do school phone bans work?",
+          "population": "Students at 24 Dutch secondary schools with partial or full phone bans",
+          "geography": "Netherlands",
+          "period": "2024 to 2025 school year",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2026-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A single study that cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 1398,
+        "unit": "secondary school students"
+      },
+      "doi": "10.1007/s10964-025-02313-6"
+    },
+    {
       "id": "goodyear-2025-school-phone-policies",
       "title": "School phone policies and their association with mental wellbeing, phone use, and social media use (SMART Schools): a cross-sectional observational study",
       "publisher": "The Lancet Regional Health - Europe",
@@ -626,6 +766,97 @@
         "unit": "studies"
       },
       "doi": "10.3390/educsci14080906"
+    },
+    {
+      "id": "tapia-serrano-2022-movement-guidelines-adherence",
+      "title": "Prevalence of meeting 24-Hour Movement Guidelines from pre-school to adolescence: A systematic review and meta-analysis including 387,437 participants and 23 countries",
+      "publisher": "Journal of Sport and Health Science",
+      "published": "2022-07",
+      "url": "https://doi.org/10.1016/j.jshs.2022.01.005",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on how many children meet all three daily guidelines for physical activity, screen time and sleep.",
+      "topics": [
+        "physical-health",
+        "healthy-habits"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Very few children worldwide meet the daily guidelines for activity, screen time and sleep all together.",
+      "authors": "Tapia-Serrano MA, Sevil-Serrano J, Sánchez-Miguel PA, López-Gil JF, Tremblay MS, García-Hermoso A",
+      "venue": "Journal of Sport and Health Science",
+      "caveats": [
+        "Most measures were self- or parent-reported.",
+        "Countries measured activity and sleep in different ways."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tapia-serrano-2022-movement-guidelines-adherence-1",
+          "statement": "Only 7.12% of children and teenagers met all three guidelines for physical activity, screen time and sleep.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children aged 3 to 18 in 23 countries",
+          "geography": "International",
+          "period": "Studies January 2016 to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sport and Health Science, 2022-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "387,437 children aged 3 to 18 in 63 studies",
+          "figure": {
+            "value": 7.12,
+            "unit": "%",
+            "of": "met all three guidelines"
+          }
+        },
+        {
+          "id": "tapia-serrano-2022-movement-guidelines-adherence-2",
+          "statement": "Girls were less likely than boys to meet all three guidelines.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children aged 3 to 18 in 23 countries",
+          "geography": "International",
+          "period": "Studies January 2016 to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sport and Health Science, 2022-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large pooled sample, though countries measured these habits differently."
+        }
+      ],
+      "lastSearch": "Studies January 2016 to May 2021",
+      "sample": {
+        "n": 387437,
+        "unit": "children and teenagers in 63 studies"
+      },
+      "doi": "10.1016/j.jshs.2022.01.005",
+      "keyClaim": "tapia-serrano-2022-movement-guidelines-adherence-1"
     },
     {
       "id": "foreman-2021-smart-devices-myopia",

@@ -63,6 +63,83 @@
       "doi": "10.3390/soc15110301"
     },
     {
+      "id": "sherman-2016-power-of-the-like",
+      "title": "The Power of the Like in Adolescence",
+      "publisher": "Psychological Science",
+      "published": "2016-07",
+      "url": "https://doi.org/10.1177/0956797616645673",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Showed adolescents photos with many or few likes while scanning their brains, and recorded which photos they liked.",
+      "topics": [
+        "algorithms-and-feeds",
+        "influencers"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2016,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers were more likely to like photos that already had many likes, including photos of risky behaviour, and their brain's reward areas responded more.",
+      "authors": "Sherman LE, Payton AA, Hernandez LM, Greenfield PM, Dapretto M",
+      "venue": "Psychological Science",
+      "caveats": [
+        "Small lab study.",
+        "A simulated feed, not real social media use."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "sherman-2016-power-of-the-like-1",
+          "statement": "Adolescents were more likely to like photos shown with many likes, whether the photos were neutral or showed risky behaviour such as drinking.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Adolescents viewing a simulated Instagram feed in an MRI scanner",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2016-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab brain-imaging study with a simulated feed."
+        },
+        {
+          "id": "sherman-2016-power-of-the-like-2",
+          "statement": "Seeing photos with many likes was linked with more activity in brain areas involved in reward, social thinking and attention.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Adolescents viewing a simulated Instagram feed in an MRI scanner",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2016-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Brain imaging shows activity, not lasting effects."
+        }
+      ],
+      "doi": "10.1177/0956797616645673"
+    },
+    {
       "id": "fortunato-2026-body-image-meta",
       "title": "Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis",
       "publisher": "Adolescent Research Review",
@@ -561,6 +638,88 @@
       "doi": "10.3389/fpsyg.2019.02685"
     },
     {
+      "id": "t-lb-ll-2026-social-media-umbrella-power",
+      "title": "Review: Social media use and adolescent mental health – an umbrella review and power analysis",
+      "publisher": "Child and Adolescent Mental Health",
+      "published": "2026-11",
+      "url": "https://doi.org/10.1111/camh.70071",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Umbrella review of 72 reviews, checking whether the original studies were large enough to detect real effects.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "umbrella-review",
+      "country": "International",
+      "headline": "General time on social media shows weak, inconsistent links with mental health, but problematic, addiction-like use is consistently linked with poorer mental health.",
+      "authors": "Tølbøll KB",
+      "venue": "Child and Adolescent Mental Health",
+      "caveats": [
+        "Includes young adults up to 24.",
+        "Mostly observational evidence."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "t-lb-ll-2026-social-media-umbrella-power-1",
+          "statement": "Across reviews, general social media use had weak and inconsistent links with wellbeing, while problematic use was consistently linked with poorer mental health.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Young people aged 10 to 24 in 72 reviews",
+          "geography": "International",
+          "period": "Reviews published 2021 to 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child and Adolescent Mental Health, 2026-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large body of reviews, but mostly observational studies."
+        },
+        {
+          "id": "t-lb-ll-2026-social-media-umbrella-power-2",
+          "statement": "Many studies of general social media use were too small to detect small effects, which may explain the mixed findings.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Young people aged 10 to 24 in 72 reviews",
+          "geography": "International",
+          "period": "Reviews published 2021 to 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child and Adolescent Mental Health, 2026-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A statistical argument about study size, not a new measurement of harm."
+        }
+      ],
+      "lastSearch": "Reviews published 2021 to 2025",
+      "sample": {
+        "n": 72,
+        "unit": "reviews"
+      },
+      "doi": "10.1111/camh.70071"
+    },
+    {
       "id": "ferguson-2025-experiments-meta",
       "title": "Do social media experiments prove a link with mental health: A methodological and meta-analytic review.",
       "publisher": "Psychology of Popular Media",
@@ -616,6 +775,67 @@
       ],
       "lastSearch": "Studies to 2024",
       "doi": "10.1037/ppm0000541"
+    },
+    {
+      "id": "nagata-2025-social-media-depression-early-adolescence",
+      "title": "Social Media Use and Depressive Symptoms During Early Adolescence",
+      "publisher": "JAMA Network Open",
+      "published": "2025-05-21",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2025.11704",
+      "kind": "study",
+      "where": "United States",
+      "method": "Followed the same children yearly and tested which came first: more social media time or more depressive symptoms.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-5-12"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2025,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "In children moving into their teens, rises in social media time came before rises in depressive symptoms, not the other way round.",
+      "authors": "Nagata JM, Otmar CD, Shim J, Balasubramanian P, Cheng CM, Li EJ et al.",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "The effects were small.",
+        "Social media time was reported by the children themselves."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nagata-2025-social-media-depression-early-adolescence-1",
+          "statement": "When a child's social media time rose above their own usual level, depressive symptoms tended to rise the following year, while depressive symptoms did not predict later social media use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US children followed from age 9 to 10 for three years",
+          "geography": "United States",
+          "period": "2016 to 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2025-05-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large, well-designed cohort, but the effects were small and screen time was self-reported."
+        }
+      ],
+      "sample": {
+        "n": 11876,
+        "unit": "children aged 9 to 10 at the start"
+      },
+      "doi": "10.1001/jamanetworkopen.2025.11704"
     },
     {
       "id": "fassi-2024-clinical-samples",
@@ -739,6 +959,149 @@
         }
       ],
       "doi": "10.17226/27396"
+    },
+    {
+      "id": "sala-2024-social-media-umbrella-review",
+      "title": "Social Media Use and adolescents' mental health and well-being: An umbrella review",
+      "publisher": "Computers in Human Behavior Reports",
+      "published": "2024-05",
+      "url": "https://doi.org/10.1016/j.chbr.2024.100404",
+      "kind": "research-review",
+      "where": "International",
+      "method": "An umbrella review of systematic reviews and meta-analyses on teenagers' social media use and mental health, by researchers at the European Commission's Joint Research Centre.",
+      "topics": [
+        "social-media-mental-health",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "umbrella-review",
+      "country": "International",
+      "headline": "Whether social media harms a teenager depends on who they are, how they use it, and how the platform is designed.",
+      "authors": "Sala A, Porcaro L, Gómez E",
+      "venue": "Computers in Human Behavior Reports",
+      "caveats": [
+        "Reviews of reviews inherit the limits of the original studies.",
+        "Researchers had little access to platform data."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "sala-2024-social-media-umbrella-review-1",
+          "statement": "The link between social media and teenage mental health depends on the young person's own characteristics, how they use social media, and the content and design of platforms.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents aged 10 to 19 in 24 quality-checked reviews",
+          "geography": "International",
+          "period": "Reviews published January 2015 to April 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior Reports, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Drawn from 24 reviews of mixed quality, most based on observational studies."
+        },
+        {
+          "id": "sala-2024-social-media-umbrella-review-2",
+          "statement": "The reviewers argue that responsible platform design is needed, rather than leaving all responsibility to individual teenagers.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents aged 10 to 19 in 24 quality-checked reviews",
+          "geography": "International",
+          "period": "Reviews published January 2015 to April 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior Reports, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "This is a recommendation drawn from the evidence, not a tested result."
+        }
+      ],
+      "lastSearch": "Reviews published January 2015 to April 2023",
+      "sample": {
+        "n": 24,
+        "unit": "reviews"
+      },
+      "doi": "10.1016/j.chbr.2024.100404"
+    },
+    {
+      "id": "maza-2023-habitual-checking-brain",
+      "title": "Association of Habitual Checking Behaviors on Social Media With Longitudinal Functional Brain Development",
+      "publisher": "JAMA Pediatrics",
+      "published": "2023-02-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2022.4924",
+      "kind": "study",
+      "where": "United States",
+      "method": "Scanned students' brains yearly for three years and compared those who habitually checked social media with those who did not.",
+      "topics": [
+        "social-media-mental-health",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2023,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "Young teenagers who checked social media habitually showed different brain development in areas that respond to social feedback.",
+      "authors": "Maza MT, Fox KA, Kwon SJ, Flannery JE, Lindquist KA, Prinstein MJ et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Small sample from one rural area.",
+        "Brain changes are not the same as behaviour or wellbeing."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "maza-2023-habitual-checking-brain-1",
+          "statement": "Habitual social media checking at age 12 was linked with changes over three years in how brain regions responded to anticipated social feedback.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Sixth and seventh graders from three public middle schools in rural North Carolina",
+          "geography": "United States",
+          "period": "Three yearly brain scans, published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2023-02-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small sample from one area; brain differences do not show harm or benefit."
+        }
+      ],
+      "sample": {
+        "n": 169,
+        "unit": "middle school students"
+      },
+      "doi": "10.1001/jamapediatrics.2022.4924"
     },
     {
       "id": "us-surgeon-general-2023-social-media-advisory",
@@ -992,6 +1355,67 @@
       "doi": "10.1038/s41467-022-29296-3"
     },
     {
+      "id": "shannon-2022-problematic-social-media-meta",
+      "title": "Problematic Social Media Use in Adolescents and Young Adults: Systematic Review and Meta-analysis",
+      "publisher": "JMIR Mental Health",
+      "published": "2022-04-14",
+      "url": "https://doi.org/10.2196/33450",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on problematic, addiction-like social media use and symptoms of depression, anxiety and stress.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Addiction-like social media use is consistently linked with depression, anxiety and stress in young people.",
+      "authors": "Shannon H, Bush K, Villeneuve PJ, Hellemans KG, Guimond S",
+      "venue": "JMIR Mental Health",
+      "caveats": [
+        "Most studies were snapshot surveys.",
+        "Includes young adults as well as teenagers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "shannon-2022-problematic-social-media-meta-1",
+          "statement": "Problematic social media use was moderately linked with depression, anxiety and stress, and the links were similar across ages and genders.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents and young adults in 18 studies",
+          "geography": "International",
+          "period": "Studies to 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JMIR Mental Health, 2022-04-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Consistent across 18 studies, but mostly snapshot surveys that cannot show cause."
+        }
+      ],
+      "lastSearch": "Studies to 2021",
+      "sample": {
+        "n": 9269,
+        "unit": "participants in 18 studies"
+      },
+      "doi": "10.2196/33450"
+    },
+    {
       "id": "valkenburg-2022-umbrella-review",
       "title": "Social media use and its impact on adolescent mental health: An umbrella review of the evidence",
       "publisher": "Current Opinion in Psychology",
@@ -1051,6 +1475,67 @@
         "unit": "reviews"
       },
       "doi": "10.1016/j.copsyc.2021.08.017"
+    },
+    {
+      "id": "boer-2021-social-media-problems-directionality",
+      "title": "Social media use intensity, social media use problems, and mental health among adolescents: Investigating directionality and mediating processes",
+      "publisher": "Computers in Human Behavior",
+      "published": "2021-03",
+      "url": "https://doi.org/10.1016/j.chb.2020.106645",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Followed students over three years, separating how much they used social media from addiction-like problems with it.",
+      "topics": [
+        "social-media-mental-health",
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Addiction-like problems with social media predicted poorer mental health a year later, but simply using it a lot did not.",
+      "authors": "Boer M, Stevens GWJM, Finkenauer C, de Looze ME, van den Eijnden RJJM",
+      "venue": "Computers in Human Behavior",
+      "caveats": [
+        "One country.",
+        "All measures were self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "boer-2021-social-media-problems-directionality-1",
+          "statement": "Addiction-like social media problems were followed by lower mental health a year later, but not the reverse, while the amount of use was not linked with mental health in either direction.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Secondary school students, average age 13",
+          "geography": "Not stated in the abstract",
+          "period": "Three yearly waves, published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2021-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A well-designed three-year study separating within-person change, in one country."
+        }
+      ],
+      "sample": {
+        "n": 2109,
+        "unit": "secondary school students"
+      },
+      "doi": "10.1016/j.chb.2020.106645"
     },
     {
       "id": "vuorre-2021-associations-not-increasing",
@@ -1162,6 +1647,91 @@
         }
       ],
       "doi": "10.1257/aer.20190658"
+    },
+    {
+      "id": "beyens-2020-person-specific-effects",
+      "title": "The effect of social media on well-being differs from adolescent to adolescent",
+      "publisher": "Scientific Reports",
+      "published": "2020-07-01",
+      "url": "https://doi.org/10.1038/s41598-020-67727-7",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Asked adolescents six times a day for a week how they felt and whether they had just used social media, then estimated effects for each person.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Social media affects teenagers differently: in one week of real-time checks, most felt the same or better after scrolling, but a minority felt worse.",
+      "authors": "Beyens I, Pouwels JL, van Driel II, Keijsers L, Valkenburg PM",
+      "venue": "Scientific Reports",
+      "caveats": [
+        "Measures short-term mood, not mental health over time.",
+        "One week, one sample."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "beyens-2020-person-specific-effects-1",
+          "statement": "After passive social media use, 46% of adolescents felt better, 44% felt no different, and 10% felt worse.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents sampled six times a day for a week",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Scientific Reports, 2020-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Adolescents sampled six times a day for a week",
+          "figure": {
+            "value": 10,
+            "unit": "%",
+            "of": "felt worse after passive use"
+          }
+        },
+        {
+          "id": "beyens-2020-person-specific-effects-2",
+          "statement": "The link between social media use and mood differed strongly from one teenager to another.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents sampled six times a day for a week",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Scientific Reports, 2020-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One week of data in one sample; momentary mood is not the same as mental health."
+        }
+      ],
+      "sample": {
+        "n": 2155,
+        "unit": "real-time assessments"
+      },
+      "doi": "10.1038/s41598-020-67727-7",
+      "keyClaim": "beyens-2020-person-specific-effects-1"
     },
     {
       "id": "ivie-2020-depressive-symptoms-meta",
@@ -1345,6 +1915,66 @@
       "doi": "10.1001/jamapediatrics.2019.1759"
     },
     {
+      "id": "heffer-2019-social-media-depression-reply",
+      "title": "The Longitudinal Association Between Social-Media Use and Depressive Symptoms Among Adolescents and Young Adults: An Empirical Reply to Twenge et al. (2018)",
+      "publisher": "Clinical Psychological Science",
+      "published": "2019-05",
+      "url": "https://doi.org/10.1177/2167702618812727",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Followed two groups over time to test whether social media use predicted later depressive symptoms, or the reverse.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "In this study, social media use did not predict later depression, but girls with more depressive symptoms went on to use social media more.",
+      "authors": "Heffer T, Good M, Daly O, MacDonell E, Willoughby T",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Moderate sample sizes, with only two years of follow-up for adolescents.",
+        "Measured how often, not how, young people used social media."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "heffer-2019-social-media-depression-reply-1",
+          "statement": "Social media use did not predict later depressive symptoms in boys or girls, but higher depressive symptoms predicted more social media use among adolescent girls.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "594 adolescents followed for two years and 1,132 university students followed for six years",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two moderate-sized samples; other larger cohorts find small effects in the opposite direction."
+        }
+      ],
+      "sample": {
+        "n": 1726,
+        "unit": "adolescents and university students"
+      },
+      "doi": "10.1177/2167702618812727"
+    },
+    {
       "id": "riehm-2019-internalizing-problems",
       "title": "Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth",
       "publisher": "JAMA Psychiatry",
@@ -1405,6 +2035,90 @@
       "doi": "10.1001/jamapsychiatry.2019.2325"
     },
     {
+      "id": "viner-2019-our-futures-social-media",
+      "title": "Roles of cyberbullying, sleep, and physical activity in mediating the effects of social media use on mental health and wellbeing among young people in England: a secondary analysis of longitudinal data",
+      "publisher": "The Lancet Child & Adolescent Health",
+      "published": "2019-10",
+      "url": "https://doi.org/10.1016/S2352-4642(19)30186-5",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Followed young people in England for three years to see whether very frequent social media use predicted later distress, and why.",
+      "topics": [
+        "social-media-mental-health",
+        "cyberbullying",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "United Kingdom",
+      "headline": "In England, very frequent social media use predicted later distress, and in girls this was largely explained by cyberbullying, lost sleep and less exercise.",
+      "authors": "Viner RM, Gireesh A, Stiglic N, Hudson LD, Goddings AL, Ward JL et al.",
+      "venue": "The Lancet Child & Adolescent Health",
+      "caveats": [
+        "Measured how often, not how long or how, young people used social media.",
+        "Data collected in the early twenty-tens."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "viner-2019-our-futures-social-media-1",
+          "statement": "Very frequent social media use at age 13 to 14 predicted higher psychological distress the following year in both girls and boys.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "A nationally representative sample of young people in England",
+          "geography": "United Kingdom",
+          "period": "Ages 13 to 16, published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2019-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large national cohort, though frequency of use is a rough measure."
+        },
+        {
+          "id": "viner-2019-our-futures-social-media-2",
+          "statement": "For girls, cyberbullying, too little sleep and too little physical activity explained most of the link with later distress.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "A nationally representative sample of young people in England",
+          "geography": "United Kingdom",
+          "period": "Ages 13 to 16, published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2019-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Mediation analyses depend on assumptions about what causes what."
+        }
+      ],
+      "sample": {
+        "n": 12866,
+        "unit": "young people aged 13 to 16"
+      },
+      "doi": "10.1016/S2352-4642(19)30186-5",
+      "pmid": "31420213"
+    },
+    {
       "id": "hunt-2018-no-more-fomo",
       "title": "No More FOMO: Limiting Social Media Decreases Loneliness and Depression",
       "publisher": "Journal of Social and Clinical Psychology",
@@ -1462,6 +2176,93 @@
         "unit": "undergraduates"
       },
       "doi": "10.1521/jscp.2018.37.10.751"
+    },
+    {
+      "id": "kelly-2018-millennium-cohort-social-media",
+      "title": "Social Media Use and Adolescent Mental Health: Findings From the UK Millennium Cohort Study",
+      "publisher": "EClinicalMedicine",
+      "published": "2018-12",
+      "url": "https://doi.org/10.1016/j.eclinm.2018.12.005",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Analysed a national UK cohort at age 14, testing links between hours of social media use and depressive symptoms, and possible pathways.",
+      "topics": [
+        "social-media-mental-health",
+        "body-image",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United Kingdom",
+      "headline": "UK fourteen-year-olds who spent many hours a day on social media had more depressive symptoms, especially girls, through harassment, poor sleep and body image.",
+      "authors": "Kelly Y, Zilanawala A, Booker C, Sacker A",
+      "venue": "EClinicalMedicine",
+      "caveats": [
+        "Measured at one point in time, so cause cannot be shown.",
+        "Social media hours were self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kelly-2018-millennium-cohort-social-media-1",
+          "statement": "Girls who used social media for 5 hours or more a day had depressive symptom scores 50% higher than girls using it for 1 to 3 hours.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "14 year olds in the UK Millennium Cohort Study",
+          "geography": "United Kingdom",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, EClinicalMedicine, 2018-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Girls aged 14 in the UK Millennium Cohort Study",
+          "figure": {
+            "value": 50,
+            "unit": "%",
+            "of": "higher depressive symptom scores"
+          }
+        },
+        {
+          "id": "kelly-2018-millennium-cohort-social-media-2",
+          "statement": "Heavier social media use was linked with online harassment, poor sleep, low self-esteem and poor body image, which in turn were linked with more depressive symptoms.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "14 year olds in the UK Millennium Cohort Study",
+          "geography": "United Kingdom",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, EClinicalMedicine, 2018-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large national sample, but measured at one age, so the order of events is not certain."
+        }
+      ],
+      "sample": {
+        "n": 10904,
+        "unit": "14 year olds"
+      },
+      "doi": "10.1016/j.eclinm.2018.12.005",
+      "keyClaim": "kelly-2018-millennium-cohort-social-media-1"
     }
   ]
 }

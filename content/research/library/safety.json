@@ -150,6 +150,89 @@
       "doi": "10.1001/jamapediatrics.2020.3541"
     },
     {
+      "id": "marciano-2020-cyberbullying-longitudinal-meta",
+      "title": "Cyberbullying Perpetration and Victimization in Youth: A Meta-Analysis of Longitudinal Studies",
+      "publisher": "Journal of Computer-Mediated Communication",
+      "published": "2020-04-29",
+      "url": "https://doi.org/10.1093/jcmc/zmz031",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies that followed young people over time to see what predicts cyberbullying and what follows it.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Being cyberbullied comes before later depression and anxiety, and low mood also makes young people more likely to be targeted.",
+      "authors": "Marciano L, Schulz PJ, Camerini AL",
+      "venue": "Journal of Computer-Mediated Communication",
+      "caveats": [
+        "Studies used different definitions of cyberbullying.",
+        "Observational studies cannot fully rule out other causes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "marciano-2020-cyberbullying-longitudinal-meta-1",
+          "statement": "Being cyberbullied predicted later depression and anxiety, and depression and anxiety also predicted later cyberbullying.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and adolescents in 56 longitudinal studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Computer-Mediated Communication, 2020-04-29",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Many longitudinal studies, but study quality and measures varied."
+        },
+        {
+          "id": "marciano-2020-cyberbullying-longitudinal-meta-2",
+          "statement": "Cyberbullying others was followed by later behaviour problems, and online and offline bullying fed into each other.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and adolescents in 56 longitudinal studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Computer-Mediated Communication, 2020-04-29",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Based on longitudinal but observational studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 56,
+        "unit": "longitudinal studies"
+      },
+      "doi": "10.1093/jcmc/zmz031"
+    },
+    {
       "id": "kowalski-2014-cyberbullying-meta",
       "title": "Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.",
       "publisher": "Psychological Bulletin",
