@@ -303,6 +303,7 @@ export function StartSafetyCheck() {
             <Link
               className="button button-primary"
               href={recommendation.primaryHref}
+              data-kw-buy={recommendation.primaryHref.startsWith("/checkout") ? "" : undefined}
               onClick={() => void track({ type: recommendation.event })}
             >
               {recommendation.primaryLabel}

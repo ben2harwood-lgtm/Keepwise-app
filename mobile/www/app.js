@@ -1,0 +1,205 @@
+// Bundled screens share the same site links and offline handling.
+(function () {
+  "use strict";
+  var site = window.KW_SITE || "https://keepwise.uk";
+  var logic = window.KWLogic;
+
+  function online() { return navigator.onLine === true; }
+
+  var accounts = window.KW_ACCOUNTS === true;
+  document.querySelectorAll("[data-account]").forEach(function (item) { item.hidden = !accounts; });
+  var siteLinks = document.querySelectorAll("[data-site]");
+  function updateConnection() {
+    var connected = online();
+    document.getElementById("offline-note").hidden = connected;
+    siteLinks.forEach(function (a) {
+      var url = connected && logic.siteUrl(site, a.getAttribute("data-site"));
+      if (url) a.setAttribute("href", url);
+      else a.removeAttribute("href");
+    });
+  }
+
+  function go(url) {
+    if (!url) return;
+    if (!online()) { updateConnection(); return; }
+    window.location.href = url;
+  }
+
+  siteLinks.forEach(function (a) {
+    a.addEventListener("click", function (event) {
+      if (!online()) { event.preventDefault(); updateConnection(); window.scrollTo(0, 0); }
+    });
+  });
+
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+  window.addEventListener("pageshow", updateConnection);
+  updateConnection();
+  if (!document.getElementById("checker-soon-note")) return; // Everything below is home-only.
+
+  // Keep the form out of the OFF document, even before scripts run.
+  var template = document.getElementById("checker-template");
+  if (window.KW_CHECKER_LIVE === true && template) template.replaceWith(template.content);
+
+  // The app lands here with #offline-share when something was shared while offline.
+  // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
+  // The app can land here again while this page is open (only the #fragment changes), so listen for that too.
+  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note" };
+  function showShareNote() {
+    var hash = window.location.hash;
+    if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
+    Object.keys(notes).forEach(function (key) {
+      var note = document.getElementById(notes[key]);
+      if (note) note.hidden = key !== hash;
+    });
+    history.replaceState(null, "", window.location.pathname);
+  }
+  window.addEventListener("hashchange", showShareNote);
+  showShareNote();
+
+  if (!document.getElementById("check-form")) return;
+  var checkerLive = window.KW_CHECKER_LIVE === true;
+  if (!checkerLive) {
+    document.getElementById("check-form").hidden = true;
+    document.getElementById("check-intro").hidden = true;
+    document.getElementById("check-card").hidden = true;
+  } else {
+    document.getElementById("check-card").hidden = false;
+    document.getElementById("check-form").hidden = false;
+    document.getElementById("check-intro").hidden = false;
+  }
+
+  document.getElementById("check-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!checkerLive) {
+      document.getElementById("check-text").value = "";
+      window.location.hash = "#checker-soon";
+      return;
+    }
+    go(logic.checkUrl(site, document.getElementById("check-text").value));
+  });
+})();
+
+// Serialise native changes, including refresh on home load and return from Settings.
+(function () {
+  "use strict";
+  const notes = window.Capacitor?.Plugins?.LocalNotifications;
+  const status = document.getElementById("remind-status");
+  const radios = document.querySelectorAll('input[name="remind"]');
+  const key = "kw.reminder";
+  const ids = window.KWLogic.reminderIds();
+  const retry = "Could not update reminders. Please try again.";
+  const unknown = "Could not confirm reminders. They may still arrive. Please try again.";
+  const denied = "Notifications are off for KeepWise. Turn them on in Settings to get the reminder.";
+
+  function show(value, message) {
+    radios.forEach(r => { r.checked = r.value === value; });
+    if (status) status.textContent = message; // pages without the reminder card (deletion, help) have no status line
+  }
+
+  if (!notes) {
+    show(null, "Reminders work in the KeepWise app.");
+    radios.forEach(r => { r.disabled = true; });
+    return;
+  }
+
+  async function pending() {
+    const { notifications } = await notes.getPending();
+    return notifications.map(n => Number(n.id)).filter(id => ids.includes(id));
+  }
+
+  async function clear(existing) {
+    if (!existing.length) return;
+    await notes.cancel({ notifications: existing.map(id => ({ id })) });
+    if ((await pending()).length) throw new Error("Cancellation incomplete");
+  }
+
+  function matches(value, existing) {
+    const count = window.KWLogic.reminderDates(value, new Date()).length;
+    return count === existing.length && ids.slice(0, count).every(id => existing.includes(id));
+  }
+
+  function describe(value) {
+    if (value === "monthly") return "12 monthly reminders scheduled. Timing can vary.";
+    if (value === "quarterly") return "8 quarterly reminders scheduled. Timing can vary.";
+    return "Off.";
+  }
+
+  async function update(request, resume) {
+    const saved = localStorage.getItem(key);
+    const previous = saved === "monthly" || saved === "quarterly" ? saved : "off";
+    let value = request || previous;
+    let message;
+    let scheduling = false;
+    try {
+      if (value !== "off") {
+        const permission = request ? await notes.requestPermissions() : await notes.checkPermissions();
+        if (permission.display !== "granted") {
+          value = "off";
+          message = denied;
+        }
+      }
+      const existing = await pending();
+      // Resume can also follow a permission dialog. Leave a complete batch undisturbed.
+      if (resume && value !== "off" && matches(value, existing)) return [value, describe(value)];
+      await clear(existing);
+      // Once the old dates are gone, never resurrect that choice after a failed replacement.
+      if (value !== "off") {
+        localStorage.removeItem(key);
+        const notifications = window.KWLogic.reminderDates(value, new Date()).map((at, i) => ({
+          id: ids[i],
+          title: "Family check-in",
+          body: "Ten minutes together: anything new on phones, apps or messages this month?",
+          schedule: { at, allowWhileIdle: true },
+        }));
+        scheduling = true;
+        await notes.schedule({ notifications });
+        if (!matches(value, await pending())) throw new Error("Schedule incomplete");
+      }
+      localStorage.setItem(key, value);
+      return [value, message || describe(value)];
+    } catch {
+      // A rejection can happen after a partial native write. Only restore a verified state.
+      if (scheduling) await clear(await pending());
+      const remaining = await pending();
+      if (!remaining.length) {
+        localStorage.setItem(key, "off");
+        return ["off", retry];
+      }
+      if (matches(previous, remaining)) return [previous, retry];
+      localStorage.removeItem(key);
+      return [null, unknown];
+    }
+  }
+
+  let queue = Promise.resolve();
+  let latest = 0;
+  let busy = false;
+  function enqueue(request, resume = false) {
+    const turn = ++latest;
+    busy = true;
+    if (status) status.textContent = "Updating reminders…";
+    queue = queue.then(async () => {
+      if (turn !== latest) return;
+      const result = await update(request, resume).catch(() => [null, unknown]);
+      if (turn === latest) { busy = false; show(...result); }
+    });
+  }
+
+  radios.forEach(r => r.addEventListener("change", () => { if (r.checked) enqueue(r.value); }));
+  function resume() {
+    if (!busy) enqueue(null, true);
+  }
+  function watchVisibility() {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") resume();
+    });
+  }
+  async function watchResume() {
+    const app = window.Capacitor.Plugins.App;
+    if (!app) return watchVisibility();
+    await app.addListener("appStateChange", ({ isActive }) => { if (isActive) resume(); });
+  }
+  watchResume().catch(watchVisibility);
+  enqueue();
+})();

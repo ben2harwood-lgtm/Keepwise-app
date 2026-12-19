@@ -1,21 +1,48 @@
+import { SearchArticle } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
-import { ageBandLabel, checkedLabel } from "../topics/PlatformEntryPage";
+import { FreshnessMark } from "./FreshnessMark";
+import { WhatNext } from "../free-tools/WhatNext";
+import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
+import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
+import { Research } from "../trust/Research";
+import { trustClaim } from "../../lib/trust/claims";
+import { WhyWeAdvise } from "../trust/WhyWeAdvise";
+import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
 
+function SourceList({ heading, links, showDates = true }: { heading: string; links: Guide["sourceLinks"]; showDates?: boolean }) {
+  if (!links.length) return null;
+  return (
+    <>
+      <h2 className={styles.h2}>{heading}</h2>
+      <ul className={styles.sourceList}>
+        {links.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} rel="noopener noreferrer">{s.title}</a>
+            {showDates && recordedDay(s.consultedOn) && <> · <time dateTime={s.consultedOn}>{checkedLabel(s.consultedOn)}</time></>}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /**
- * A public guide, /guides/[slug] (Team 8). Server component, no client JavaScript. Calm product copy: the guide body,
- * the date it was last checked, and the official pages it was checked against.
+ * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
+ * source and device records, and links to the pages consulted.
  */
-export function GuidePage({ guide }: { guide: Guide }) {
+export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshness?: boolean }) {
   const area = guideArea(guide);
   return (
     <>
-      <SiteHeader descriptor={guide.kind} />
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+        parent={{ path: "/guides", name: "Free guides" }} />
+      <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
           <div className="narrow">
@@ -30,15 +57,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
             <p className={styles.lede}>{guide.summary}</p>
-            <ul className={styles.meta}>
-              <li>{guide.kind}</li>
-              {guide.updatedAt && (
-                <li>
-                  Last checked: <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time>
-                </li>
-              )}
-              {guide.ageBands.length > 0 && <li>Ages {guide.ageBands.map(ageBandLabel).join(", ")}</li>}
-            </ul>
+            <GuideDetails guide={guide} freshness={showFreshness && (
+              <FreshnessMark guide={guide} page={`/guides/${guide.slug}`} />
+            )} />
           </div>
         </section>
 
@@ -47,25 +68,43 @@ export function GuidePage({ guide }: { guide: Guide }) {
             <Mdx source={guide.body} />
           </article>
 
+          <TwoPhoneTest slug={guide.slug} />
+
           {guide.sourceLinks.length > 0 && (
-            <section className={`kw-glass ${styles.sources}`} aria-labelledby="sources-title">
-              <h2 id="sources-title" className={styles.h2}>Checked against</h2>
-              <ul className={styles.sourceList}>
-                {guide.sourceLinks.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} rel="noopener noreferrer">{s.title}</a>
-                  </li>
-                ))}
-              </ul>
+            <section id="sources-title" className={`kw-glass ${styles.sources}`} aria-label="Guide sources">
+              {showFreshness ? (
+                <SourceList heading="Further reading" links={guide.sourceLinks} showDates={false} />
+              ) : (
+                <>
+                  <SourceList heading="Checked against" links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
+                  <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
+                </>
+              )}
               <p className={styles.note}>
                 Menus and services change. If what you see differs, the official page is the one to follow.
               </p>
             </section>
           )}
 
+          <div className={`kw-glass ${styles.sources}`}>
+            <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
+          </div>
+
+          <WhyWeAdvise
+            page={`/guides/${guide.slug}`}
+            className={`kw-glass ${styles.sources}`}
+            headingClassName={styles.h2}
+            listClassName={styles.sourceList}
+          />
+
+          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
+            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          <Research surface="/guides/[slug]" />
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>
           </p>
+          <WhatNext page="guide" guide={guide} />
         </div>
       </main>
       <SiteFooter />

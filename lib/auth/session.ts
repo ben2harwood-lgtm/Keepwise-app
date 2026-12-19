@@ -1,11 +1,12 @@
 /** Server-only auth integration. No shared mutable auth client or session cache. */
+import { syncLive } from "../sync/switch";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { appOrigin, SESSION_COOKIE, tokenExpiry, tokenTime } from "./policy";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -13,15 +14,20 @@ export interface PurchaseAccessRow { user_id: string; tier: string; status: stri
 /** KW-A8D: a renewal payment (billing_intents, tier stay-current). Read only while MEMBERSHIP_ACCESS_DAYS is set. */
 export interface RenewalAccessRow { user_id: string; paid_at: string | null; refunded: boolean }
 export interface SubscriptionAccessRow { user_id: string; status: string; current_period_end: string | null }
+interface MembershipWindow {
+  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
+}
 export type AdultSession =
-  | { status: "authenticated"; user: AccessUser; expiresAt: number }
+  | { status: "authenticated"; user: AccessUser; expiresAt: number; issuedAt?: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
 export interface SessionIo {
   verify(token: string): Promise<VerifiedIdentity | null>;
   findAdult(subject: string): Promise<AdultIdentity | null>;
   accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[];
-    /** KW-S2: the auto-renewing membership's access window (kws_access_window), when one exists. */
-    membership?: { access_starts: string; access_ends: string } | null }>;
+    /** The adult's subscription or redeemed gift window (kws_access_window). */
+    membership?: MembershipWindow | null;
+    /** The whole-household window (kws_household_window): another adult's membership, shared through an approved sync household. */
+    household?: { access_starts: string; access_ends: string } | null }>;
 }
 export interface IdentityStore {
   find(subject: string): Promise<AdultIdentity | null>;
@@ -118,6 +124,8 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
   try {
     const verified = await io.verify(token);
     if (!verified) return { status: "invalid", user: null };
+    const issuedAt = tokenTime(token, "iat");
+    const timing = issuedAt ? { issuedAt } : {};
     const adult = await io.findAdult(verified.id);
     if (!adult) return { status: "unlinked", user: null };
     if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
@@ -134,17 +142,38 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     const isCurrent = hasPaidPurchase && accessOpen(accessEndsAt, now) && (purchases.some((p) => currentDay(p.updates_until, today)) ||
       rows.subscriptions.some((s) => s.user_id === adult.id && s.status === "active" &&
         s.current_period_end !== null && Date.parse(s.current_period_end) > now));
-    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (18 Jan 2027
-    // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
-    const window = rows.membership;
-    if (window && Number.isFinite(Date.parse(window.access_starts)) && Number.isFinite(Date.parse(window.access_ends))) {
-      const open = Date.parse(window.access_starts) <= now && Date.parse(window.access_ends) > now;
-      return { status: "authenticated", expiresAt: expiry, user: {
-        id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase: true, isCurrent: open,
+    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (the payment time) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
+    const valid = (w: { access_starts: string; access_ends: string } | null | undefined) =>
+      !!w && Number.isFinite(Date.parse(w.access_starts)) && Number.isFinite(Date.parse(w.access_ends));
+    const isOpen = (w: { access_starts: string; access_ends: string }) => Date.parse(w.access_starts) <= now && Date.parse(w.access_ends) > now;
+    const own = valid(rows.membership) ? rows.membership! : null;
+    const household = valid(rows.household) ? rows.household! : null;
+    // A one-off purchase of their own that is still open (no own window): it keeps its own rules below.
+    const ownPurchaseOpen = !own && hasPaidPurchase && accessOpen(accessEndsAt, now);
+    // The membership covers the whole household. An open own window always wins; otherwise an OPEN household window
+    // (another adult's membership, shared through an approved sync household) is used; otherwise the adult's own
+    // window, even an ended one, so they see their own standing; a household window that has not opened or has
+    // ended is shown only to an adult with nothing of their own.
+    let window: { access_starts: string; access_ends: string } | null = null; let shared = false;
+    if (own && isOpen(own)) window = own;
+    else if (household && isOpen(household) && !ownPurchaseOpen) { window = household; shared = true; }
+    else if (own) window = own;
+    else if (household && !hasPaidPurchase) { window = household; shared = true; }
+    if (window) {
+      // Gift and household cover grant access but never count as the adult's own payment.
+      const viaGift = !shared && own?.via_gift === true;
+      const subscriptionEnd = own?.via_gift ? own.subscription_ends : own?.access_ends;
+      const paid = hasPaidPurchase || Boolean(subscriptionEnd);
+      return { status: "authenticated", ...timing, expiresAt: expiry, user: {
+        id: adult.id, email: verified.email, isAdmin: adult.is_admin === true,
+        hasPaidPurchase: paid, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
+        ...(viaGift ? { viaGift: true } : {}),
+        ...(shared ? { viaHousehold: true } : {}),
+        ...(paid && (shared || viaGift) ? { ownAccessEndsAt: subscriptionEnd ? new Date(subscriptionEnd).toISOString() : accessEndsAt } : {}),
       } };
     }
-    return { status: "authenticated", expiresAt: expiry, user: {
+    return { status: "authenticated", ...timing, expiresAt: expiry, user: {
       id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase, isCurrent,
       ...(days !== null ? { accessEndsAt } : {}),
     } };
@@ -165,16 +194,24 @@ export async function getAdultSession(): Promise<AdultSession> {
       findAdult: store.find,
       async accessRows(userId) {
         const ends = membershipAccessDays() !== null;
-        const [purchases, subscriptions, renewals, membership] = await Promise.all([
+        const [purchases, subscriptions, renewals, membership, household] = await Promise.all([
           db.from("purchases").select(ends ? "user_id,tier,status,updates_until,purchased_at" : "user_id,tier,status,updates_until").eq("user_id", userId).eq("tier", "system").eq("status", "paid"),
           db.from("subscriptions").select("user_id,status,current_period_end").eq("user_id", userId),
           ends ? db.from("billing_intents").select("user_id,paid_at,refunded").eq("user_id", userId).eq("tier", "stay-current") : null,
           db.rpc("kws_access_window", { adult: userId }),
+          // Household access only while sharing is live (lib/sync/switch.ts): paused or off, nothing is inherited.
+          syncLive() ? db.rpc("kws_household_window", { adult: userId }) : Promise.resolve({ data: [], error: null }),
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
-        const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
+        const windowRows = (membership.data ?? []) as MembershipWindow[];
+        // Sync is a separate migration: only a missing household function means "no household window". Any other
+        // failure makes the session unavailable rather than quietly locking a household member out.
+        const missing = household.error && ["PGRST202", "42883"].includes(String(household.error.code ?? ""));
+        if (household.error && !missing) throw new Error("access_unavailable");
+        const householdRows = missing ? [] : (household.data ?? []) as { access_starts: string; access_ends: string }[];
         return { purchases: (purchases.data ?? []) as unknown as PurchaseAccessRow[], subscriptions: subscriptions.data ?? [],
-          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null };
+          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null,
+          household: householdRows[0] ?? null };
       },
     });
   } catch { return { status: "unavailable", user: null }; }

@@ -1,0 +1,91 @@
+name: Source watcher
+
+# KW167 (Team 10 Trust and sources; Ben approved adding this workflow on 7 Dec 2026). Weekly, and by hand: fetch every official
+# page KeepWise advice relies on and compare it with the last recorded fingerprint (scripts/sources/watch.mjs).
+# A material change raises a recheck. Results go to a pull request for a person to merge; nothing edits advice and
+# nothing is pushed to `ultimate` directly. Public repository, so the minutes are free.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Write access for this job only, with the default token: push the watch/source-rechecks branch and open its PR.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ultimate
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Start from the open results branch, if there is one
+        run: |
+          set -euo pipefail
+          if git fetch --depth=1 origin watch/source-rechecks 2>/dev/null; then
+            git checkout FETCH_HEAD -- content/watch/state.json content/watch/rechecks.json
+            git reset -q
+          fi
+
+      - name: Check every source
+        run: |
+          set -o pipefail
+          node scripts/sources/watch.mjs | tee watch-report.md
+
+      - name: Open or update the recheck pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          changed="$(git diff --name-only | sort)"
+          for f in $changed; do
+            case "$f" in content/watch/state.json|content/watch/rechecks.json) ;; *) echo "unexpected change: $f"; exit 1;; esac
+          done
+          branch=watch/source-rechecks
+          case "$branch" in ultimate|main) echo "refusing to push to $branch"; exit 1;; esac
+          git config user.name "keepwise-source-watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null; then
+            # A results branch is already open: add to it and never overwrite commits a person pushed there.
+            git stash
+            git fetch "$remote" "$branch"
+            git checkout -B "$branch" FETCH_HEAD
+            git checkout stash@{0} -- content/watch/state.json content/watch/rechecks.json
+            git stash drop
+          else
+            git checkout -B "$branch"
+          fi
+          git add content/watch/state.json content/watch/rechecks.json
+          staged="$(git diff --cached --name-only | sort)"
+          if [ -z "$staged" ]; then echo "Nothing new for the open results branch."; exit 0; fi
+          for f in $staged; do
+            case "$f" in content/watch/state.json|content/watch/rechecks.json) ;; *) echo "unexpected staged file: $f"; exit 1;; esac
+          done
+          git commit -m "Source watcher: $(date -u +%F) results"
+          git push "$remote" "HEAD:refs/heads/$branch"
+          body="$(printf 'Tier 1, data only. Weekly source watcher run (KW167).\n\n```\n%s\n```\n\nMerging marks the listed pages \"being rechecked\". To clear one after rechecking: `node scripts/sources/watch.mjs --clear URL`. See docs/trust/CORRECTIONS.md.' "$(cat watch-report.md)")"
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${branch}&state=open" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${existing}" -f body="$body" > /dev/null
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Source watcher results" -f head="$branch" -f base=ultimate -f body="$body" > /dev/null
+          fi

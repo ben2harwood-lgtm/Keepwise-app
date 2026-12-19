@@ -1,0 +1,91 @@
+/*
+ * Research library (/research). Builds on the trust centre's styles (components/trust/Trust.module.css) and adds
+ * only what the library needs. Liquid Glass semantic tokens only; reflows to 188 CSS px with no sideways scroll.
+ */
+
+.status {
+  margin: 0;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.answers {
+  display: grid;
+  gap: var(--kw-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claims {
+  display: grid;
+  gap: var(--kw-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claim {
+  display: grid;
+  gap: var(--kw-space-1);
+  min-width: 0;
+}
+
+.claim p {
+  margin: 0;
+}
+
+.cite {
+  color: var(--kw-color-link);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.ours {
+  border-left: 3px solid var(--kw-color-text-strong);
+}
+
+.source summary {
+  min-height: 2.75rem;
+  padding-block: var(--kw-space-2);
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.source dl {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--kw-space-1) var(--kw-space-3);
+  margin: var(--kw-space-2) 0 0;
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.source dt {
+  color: var(--kw-color-text-muted);
+  font-weight: 600;
+}
+
+.source dd {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .source dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shelfList {
+  display: grid;
+  gap: var(--kw-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

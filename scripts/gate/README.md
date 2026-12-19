@@ -9,9 +9,11 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 
 | Check | Pass means | Script |
 | --- | --- | --- |
+| Release authority | Release cards and records cite no superseded order. Sensitive wording has independent, scoped approval before promotion. | [Vitest in CI](../../tests/gate/release-authority.test.ts) |
 | Typecheck, tests, content lint | Green (existing `CI` workflow) | `ci.yml` |
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
+| Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |
 | Lighthouse, mobile | Performance 95+, Accessibility 100, Best Practices 100, SEO 100 | `browser.mjs` |
@@ -19,6 +21,49 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 | Screenshots | 375px and 1280px, light and dark, plus 375px at 200% zoom, attached to the run; no sideways scroll, no clipped text | `browser.mjs` |
 
 Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding a route to `notYetGated`, needs Ben.
+
+## Exact free and paid builds
+
+The [CI workflow](../../.github/workflows/ci.yml) also builds `KEEPWISE_RELEASE=r0` and `r1` in separate
+jobs with billing off. Both must pass. The [release walk](../../tests/gate/exact-release.ts) checks the compiled
+flags, signed-out pages, generated slugs, sample plan, internal link destinations and exclusions.
+It runs axe and checks reflow at 320 CSS pixels with reduced motion. R1 uses the local synthetic member
+for the library, account, receipt and export. It also verifies that checkout stays closed.
+
+[`critical.mjs`](critical.mjs) checks the Vitest JSON reports from the full unit run, the database run and
+each release walk. It requires every assertion in the listed files to pass, including all top-level unit files
+and the gate, R0, claims, free tools, notices, household, sync, trust and guides suites. Missing files,
+empty results, skips and todos fail the check. The full unit suite still runs outside that selection.
+
+Record the commit and both Next build IDs from the job logs. Before sign-off, a named independent reviewer
+must match the actual candidates, walk links (including fragments and external destinations), labels, dates,
+exports, notices and exclusions, and resolve serious accessibility or data discrepancies. Record real
+iPhone/VoiceOver, Android/TalkBack, desktop keyboard and screen reader, 400% zoom, large text, reduced motion,
+slow connection and monochrome print results separately. Repeat on a changed candidate. Release and live
+charging still need separate approval.
+
+## Release authority
+
+Keep history here, outside release records. These replacements cover renewal, access and release permission only.
+Live charging stays closed. Ben must give a separate go for the exact release.
+
+| Superseded instruction | Current decision |
+| --- | --- |
+| 4 Dec 2026 master, manual repurchase. The original order is absent from this checkout. [5 Dec snapshot of the old terms](https://github.com/ben2harwood-lgtm/Keepwise-app/blob/757114f0ee5f6e093ea5ed3d1bcddb116c7d3614/app/terms/page.tsx#L38) | 6 Dec 2026 [automatic renewal](../../docs/launch/SUBSCRIPTIONS.md#what-ben-decided) |
+| Christmas sale with January access. [6 Dec 2026 decision for access on 18 Jan 2027](https://github.com/ben2harwood-lgtm/Keepwise-app/blob/a53c5982a473d9f87d0e194a9a8c58388b7f3761/docs/launch/SUBSCRIPTIONS.md#L11) | 11 Dec 2026 [access starts at payment](https://github.com/ben2harwood-lgtm/Keepwise-app/blob/881afeb14991f50802d1b4f5a0da953a82483507/docs/launch/SUBSCRIPTIONS.md#L37) |
+| [BEN_SWITCH_ON_STEPS](../../docs/launch/BEN_SWITCH_ON_STEPS.md), written 13 Nov 2026, commercial decision 15 Nov | [R0 release-specific permission](../../docs/release/R0-FREE-SITE.md) and [separate live sales checks](../../docs/launch/SUBSCRIPTIONS.md#before-subscription_billing_ready-can-be-switched-on-live-sales) |
+
+Run `npx vitest run --minWorkers=1 --maxWorkers=1 tests/gate/release-authority.test.ts`.
+CI checks all of `docs/release/`, including subfolders. Markdown cards are plans only. Mark sensitive plans
+“This card switches nothing on.” Record evidence as one [ReleaseEvidence](../../contracts/release-evidence.ts)
+object per JSON file. Even a draft fails if it cites an old order, including in a link, finding or approval ID.
+
+For [Tier 2 review](../../docs/LANES.md#review-tiers-keepwise-only), list every affected area in `wordingAreas`.
+The gate also looks for sensitive terms in the record. Beyond draft or withdrawn, record different
+`reviewModels.author` and `reviewModels.independentChecker` (Claude, Codex or Astra). Claude builds require a Codex review.
+The named independent checker must approve each area in the review scope. Use the safeguarding role for emergency and safeguarding,
+and the subject role for legal and payment. Keep unreviewed wording held. The gate checks recorded evidence.
+Reviewers still verify the actual wording, scope, model identities and Ben’s permission.
 
 ## What "touches" means
 
@@ -30,6 +75,12 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   build is checked in the same run. Old problems are listed as notes so the page's owner can see them.
 - The claims lint fails on problems in files the PR changed. Older problems elsewhere are listed, and they block the
   next PR that edits that file. Touch a page, bring it to the bar.
+- When the browser job runs, rendered claims checks every signed-out launch page, including every generated slug
+  in the production build. It uses the ordinary launch list even when CI serves drafts. It checks visible body
+  text after loading, without clicking. For `/plan` it supplies fictional answers in a fresh browser context and
+  waits for the plan. Pending and withdrawn wording fails anywhere, including shared components.
+  Each numeric match from the claims lint must occur inside an approved claim on one of its `surfaces`. The
+  script also checks common forbidden product promises. Reviewers still need to judge new wording and paraphrases.
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.
@@ -43,6 +94,29 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   `kws_apply_event`), so `/account` shows the membership card. Each member route gets a fresh session. A member
   page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, nothing
   calls `/api/account/membership` (it talks to the payment provider), and the gate never presses a button.
+
+## Dark routes (404 until released)
+
+The browser job builds with `LAUNCH_ALL=1`, but a page built dark behind a default-off flag still answers 404 there.
+Such a page goes in `darkRoutes` in `config.json`, with a reason naming the flag that keeps it dark. A key ending in
+`/` covers only the pages below it. This is Tier 1, because the gate still checks the route:
+
+- It must answer exactly 404 in every view. Nothing else is scored, and the report marks it "dark until released".
+- A listed route that serves a page (it was released, or its flag now defaults on) fails until it is taken off the list.
+- A listed route, or key, that is on the launch list (`lib/launch.ts`) fails, in the unit tests and in the browser job.
+- A key without a reason fails.
+- Every route not listed still fails on any 404, member routes included. Member routes never go in `notYetGated`.
+
+A PR that builds a page dark adds one line, for example:
+
+```json
+"darkRoutes": {
+  "$comment": "...",
+  "/library/app-cards": "App cards (KW-APPCARDS): 404 unless APP_CARDS_PREVIEW=1 on a test server (lib/appcards/flag.ts), until Ben releases it."
+}
+```
+
+When the page is released, the same PR that adds it to the launch list or turns its flag on removes its line.
 
 ## Exceptions
 
@@ -69,6 +143,7 @@ node scripts/gate/routes.mjs --base origin/ultimate
 mkdir -p /tmp/keepwise-gate-tools && cp scripts/gate/tools/package*.json /tmp/keepwise-gate-tools/
 npm ci --prefix /tmp/keepwise-gate-tools
 LAUNCH_ALL=1 npm run build && LAUNCH_ALL=1 npx next start -p 3100 &
+CHROME_PATH=/path/to/chrome node scripts/gate/rendered-claims.mjs --url http://localhost:3100
 CHROME_PATH=/path/to/chrome node scripts/gate/browser.mjs --url http://localhost:3100 --routes /,/pricing
 ```
 

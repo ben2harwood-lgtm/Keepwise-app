@@ -30,3 +30,4 @@ coverage/
 .wrangler/
 .dev.vars
 gate-out/
+.study-dry-run/

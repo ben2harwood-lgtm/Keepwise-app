@@ -1,20 +1,25 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CODE_WORD_SHARE } from "../../lib/launch";
+import { servedPath } from "../../lib/release";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/code-word"),
   title: "Family code word and callback card",
   description:
     "Five minutes, free, no account. Agree a family code word and a callback rule for calls that sound like someone you love, then print a wallet card and a fridge card.",
 };
 
 /**
- * /code-word — signature moment 1 (free, no account, no sales prompt).
+ * /code-word — signature moment 1 (free, no account).
  * The word never replaces the callback. Nothing typed here is stored or sent (see CodeWordBuilder).
  */
 export default function CodeWordPage() {
@@ -30,7 +35,7 @@ export default function CodeWordPage() {
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
             <ul className={styles.meta} aria-label="About this tool">
-              <li>Nothing saved or sent</li>
+              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : "Nothing saved or sent"}</li>
               <li>Your word stays off the card</li>
               <li>Prints on one page</li>
             </ul>
@@ -51,7 +56,7 @@ export default function CodeWordPage() {
                 scenario={
                   <>
                     <p>
-                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I'm really scared.&rdquo;
+                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I&apos;m really scared.&rdquo;
                     </p>
                   </>
                 }
@@ -80,12 +85,14 @@ export default function CodeWordPage() {
           <section className={styles.screenOnly} aria-labelledby="next">
             <h2 id="next" className={styles.panelTitle}>If it has already happened</h2>
             <p className={styles.lede} style={{ fontSize: "var(--kw-text-body)" }}>
-              Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>. Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.
+              Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.
+              {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
             <p className={styles.source}>
               Phone numbers checked 6 December 2026 against Stop Scams UK (159), Report Fraud and Police Scotland. This is general guidance, not legal or financial advice.
             </p>
           </section>
+          <WhatNext page="/code-word" />
         </div>
       </main>
       <SiteFooter />

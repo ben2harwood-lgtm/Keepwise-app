@@ -1,6 +1,6 @@
 # Session 5: AI and schoolwork
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: KeepWise guide "AI and schoolwork" (/guides/ai-and-schoolwork); Own Mind L46 room rules ("For [this task],
 may I use AI to [this one thing]?", "AI helped with...; the rest is mine."); JCQ guidance on AI use in assessments
 (https://jcq.org.uk/exams-office/malpractice/artificial-intelligence). Shape and rules as in session 1.
@@ -14,9 +14,63 @@ assessed work with it can break the rules. When unsure, ask the person in charge
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 5A.1, 5B.1 and 5C.1.
+
+**A · Adult, read this example**
+
+> Our teacher allows AI to suggest story settings. It suggests a cave. I close the tool and write my own opening about a tiny sound in the dark.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?
+
+- Get the tool to fill the bubbles too
+- Write our own words and ask the teacher about any extra help
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “Get the tool to fill the bubbles too” The sheet only mentions colours. Who can tell us what other help is allowed?
+- A · Continue — “Write our own words and ask the teacher about any extra help” We can explain our own lines. The teacher can clear up what else is allowed.
+- B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
+- C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
+
+On A, hand over to the child for “The map project”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
+## How to start
+
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "AI can help us learn, like a helper that explains. But homework is for our brain to do the
+**The map project**
+
+Your grown-up is about to open an AI tool for your map project. What do you say?
+
+> Homework group
+>
+> We can get AI to write all the labels for our maps. Everyone’s doing it.
+
+- “Let it write the labels.”
+- “Let it write half of them.”
+- “Let’s wait before we use it.”
+
+**After the choice.** Let the child try again if needed. You can ask what the rules are for this particular project.
+
+**Who sets the rules for the map?** Where should your grown-up send the question about labels?
+
+- The homework group chat
+- Class teacher (already saved in the school app)
+
+**After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
+
+**After the opening check:** "AI can help us learn, like a helper that explains. But homework is for our brain to do the
 work. So the rule is: try first, then ask the helper to explain, then do it ourselves."
 
 **The case.** Three homework moments:
@@ -33,6 +87,27 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**The missing verse**
+
+You’ve written most of a poem for English. What do you do with this suggestion?
+
+> Writing group chat
+>
+> Let AI finish the last verse. We’re allowed help with rhymes, remember?
+
+- Use a generated verse and credit the tool
+- Keep my draft and find out what help is allowed
+- Change a few words in the suggested verse
+
+**After the choice.** Asking for a rhyme and handing in a whole verse are different tasks.
+
+**What did the teacher set?** Where do you ask about the poetry task?
+
+- Friend doing a different English project
+- English department (already saved)
+
+**After the check.** Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
 
 **The case.** Five "rooms" where a teen wants to use AI to rewrite a paragraph:
 1. Revision practice nobody will mark.
@@ -62,6 +137,27 @@ the learning happened.
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
+**The assessed prototype**
+
+Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?
+
+> Studio group
+>
+> Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning.
+
+- Submit the generated evaluation with a credit
+- Use its conclusions in my own words
+- Draft my own evaluation and check the brief
+
+**After the choice.** You can explain which change worked and why you made it.
+
+**Where’s the boundary?** Who can clarify the assessment conditions?
+
+- Design course leader (already saved)
+- Graduate who posted a sample evaluation
+
+**After the check.** The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
+
 **The rules (coursework, also called non-examination assessment or NEA, under JCQ for GCSE, A level and other JCQ
 qualifications):**
 - Work submitted for assessment must be the student's own.
@@ -86,6 +182,73 @@ tomorrow: "For [this task], may I use AI to [this one thing]?"
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 
 **Tonight, off-screen (all routes):** ask the teacher, or look on the school's website, for its AI rule.
+
+## A week later
+
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
+
+Your grown-up has an idea for your music homework. What do you say?
+
+> A suggestion at home
+>
+> How about we get AI to quiz us on the names of the instruments?
+
+- “Let’s find out if that’s allowed.”
+- “Start the quiz now.”
+- “AI is banned for all homework.”
+
+**After the choice.** Let the child try again if needed. The rule for a quiz might be different from the rule for written work.
+
+**Where will you ask about the quiz?** Pick a contact for your grown-up.
+
+- Music teacher (already saved in the school app)
+- The AI tool’s help chat
+
+**After the check.** The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
+
+### Route B · Alongside
+
+Your partner wants to practise for a French speaking task. How do you respond?
+
+> Revision partner
+>
+> Could we get the school’s AI tutor to ask us surprise questions on hobbies?
+
+- Check the practice rules before we start
+- Get it to write our replies as well
+- Tell my partner no practice tools are allowed
+
+**After the choice.** You can still practise together while you find out.
+
+**What counts as practice?** Who can explain the rules for this task?
+
+- Languages teacher (already saved)
+- Pupil who sat last term’s test
+
+**After the check.** The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
+
+### Route C · Hard cases
+
+Your college is grading a live business pitch. You have one evening to rehearse. What do you do?
+
+> Pitch partner
+>
+> The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?
+
+- Let it rewrite the cost slide first
+- Find out which rehearsal help the course permits
+- Drop the rehearsal because AI came up
+
+**After the choice.** There’s a difference between facing a question and having a tool answer it.
+
+**What’s allowed in rehearsal?** Whose answer applies to your pitch?
+
+- Tool provider’s training line
+- Business tutor (already saved)
+
+**After the check.** Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.
 
 ## Notes for reviewers
 

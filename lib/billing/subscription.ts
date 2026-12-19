@@ -3,45 +3,42 @@
  * No database, provider or clock access here: callers pass times in, so every rule is testable.
  * Nothing in this module grants access or moves money.
  */
-import { FOUNDING_ACCESS_START } from "../pricing";
-
-const DAY_MS = 86_400_000;
 export const FIRST_YEAR_DAYS = 365;
 export const COMMERCIAL_REFUND_DAYS = 14;
 export const COOLING_OFF_DAYS = 14;
 
-/** When founding access opens: the founding start, or the payment time if later. */
-export function foundingAccessStart(paidAt: Date, start = FOUNDING_ACCESS_START): Date {
-  const opens = new Date(`${start}T00:00:00Z`);
-  return paidAt.getTime() > opens.getTime() ? paidAt : opens;
+/** Stripe can mark a paid annual subscription as trialing to align its first renewal. */
+export function isRunningSubscriptionStatus(status: unknown): status is "active" | "trialing" {
+  return status === "active" || status === "trialing";
 }
 
-/** The first renewal of a founding membership: 365 days after access opens. */
-export function foundingFirstRenewal(paidAt: Date, start = FOUNDING_ACCESS_START): Date {
-  return new Date(foundingAccessStart(paidAt, start).getTime() + FIRST_YEAR_DAYS * DAY_MS);
+/** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
+export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
+  const day = ukDate(paidAt);
+  const intoDay = paidAt.getTime() - startOfUkDay(day).getTime();
+  const renewalDay = interval === "month" ? addMonths(day, 1) : addDays(day, FIRST_YEAR_DAYS);
+  // A 25-hour day (clocks back) could push a late payment past midnight: keep it on the renewal day.
+  return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
 }
 
-/** Calendar date (yyyy-mm-dd) of an instant in the UK. */
-export function ukDate(at: Date): string {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" })
-    .formatToParts(at);
-  const get = (type: string) => parts.find(p => p.type === type)?.value ?? "";
-  return `${get("year")}-${get("month")}-${get("day")}`;
+/**
+ * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
+ * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
+ */
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
+  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
+  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
+    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
 }
 
-/** The instant a UK calendar day ends: 00:00 London time on the next day (GMT or BST). */
-export function endOfUkDay(isoDay: string): Date {
-  const [y, m, d] = isoDay.split("-").map(Number);
-  const utcMidnight = Date.UTC(y, m - 1, d + 1);
-  const hour = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" }).format(new Date(utcMidnight));
-  return new Date(hour === "01" ? utcMidnight - 3_600_000 : utcMidnight);
-}
-
-/** UK calendar day n days after the given one. */
-function addDays(isoDay: string, days: number): string {
-  const [y, m, d] = isoDay.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
+import type { Plan } from "../pricing";
+import { addDays, endOfUkDay, refundDayEnds, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS } from "./uk-days.mjs";
+// The UK calendar rules (days, bank holidays in every nation, working days) live in uk-days.mjs, shared with the
+// local stand-in.
+export { endOfUkDay, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS };
 
 /**
  * Statutory renewal cooling-off (DMCC Act 2024 s265(2)): ends at the end of the 14th day beginning
@@ -51,28 +48,109 @@ export function coolingOffEnds(renewedAt: Date): Date {
   return endOfUkDay(addDays(ukDate(renewedAt), COOLING_OFF_DAYS));
 }
 
-/** Our commercial promise: a full refund within 14 days (to the instant) of a payment. */
+/**
+ * KeepWise gives 14 UK days after capture, rolling forward to a working day anywhere in the UK.
+ */
 export function commercialRefundEnds(paidAt: Date): Date {
-  return new Date(paidAt.getTime() + COMMERCIAL_REFUND_DAYS * DAY_MS);
+  return refundDayEnds(paidAt);
 }
 
-export interface PaidPeriod {
-  /** When the payment was captured. */
+export interface CancellationPeriod {
+  /** A prepaid gift is never a renewing subscription, even after commencement. */
+  oneOffGift?: boolean;
   paidAt: Date;
-  /** True for a yearly renewal payment (not the first payment). */
+  contractMade?: Date;
+  renewal?: boolean;
+  renewedAt?: Date;
+  plan?: Plan;
+  /** First compliant electronic send or saved durable copy. Null means no evidence of dispatch. */
+  dispatchedAt?: Date | null;
+  /** Actual delivery or saved copy. */
+  cancelInfoAt: Date | null;
+  /** Known compliance or omission, independently of the timing of a later copy. */
+  infoDutyMet?: boolean | null;
+}
+
+export interface PaidPeriod extends CancellationPeriod {
   renewal: boolean;
   refunded: boolean;
 }
 
-export type RefundRight = "commercial" | "cooling-off" | null;
+/** UK calendar day n months after the given one (the last day of the month when it is shorter). */
+function addMonths(isoDay: string, months: number): string {
+  const [y, m, d] = isoDay.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10);
+}
+
+/** The day the DMCC Act 2024 subscription contract rules start for new contracts (UK calendar). */
+export const DMCC_SUBSCRIPTIONS_START = "2027-01-01";
+
+export const underDmcc = (contractMade: Date) => ukDate(contractMade) >= DMCC_SUBSCRIPTIONS_START;
+
+// Twelve months beginning on 29 February include the whole of the following February.
+function lastDayOfYearBeginning(day: string): string {
+  const anniversary = addMonths(day, 12);
+  return day.endsWith("-02-29") ? anniversary : addDays(anniversary, -1);
+}
+
+const latest = (a: Date, b: Date) => a > b ? a : b;
 
 /**
- * Which right, if any, lets this payment be refunded now. Either is enough. A renewal inside the
- * statutory period cancels at once (cancelNow); a commercial refund also ends the membership.
+ * CCR reg 31 counts from receipt, SCR regs 5–6 count a compliant electronic correction as day one.
+ * The contractual benefit runs independently from capture and, if later, actual receipt.
+ * Older callers without separate event dates describe simultaneous events. Explicit null is never a send.
  */
+export function cancelDeadlines(period: CancellationPeriod) {
+  const { paidAt, cancelInfoAt, renewal, infoDutyMet } = period;
+  const contract = period.contractMade ?? paidAt;
+  const start = renewal ? period.renewedAt ?? paidAt : contract;
+  const startDay = ukDate(start);
+  const dmcc = !period.oneOffGift && underDmcc(contract);
+  const qualifying = !renewal || (dmcc && period.plan !== "family-month");
+  const correctionLastDay = lastDayOfYearBeginning(addDays(startDay, 1));
+  const ordinary = coolingOffEnds(start);
+  const sent = period.dispatchedAt === undefined && !period.contractMade ? cancelInfoAt : period.dispatchedAt;
+  const given = dmcc ? sent : cancelInfoAt;
+  const givenDay = given && ukDate(given);
+  // A later copy does not undo compliance. Without a separate determination,
+  // honour the extension unless there is evidence of timely provision.
+  const timely = givenDay === startDay;
+  const breached = !(infoDutyMet ?? timely);
+  let statutory = qualifying ? ordinary : null;
+  if (statutory && breached) {
+    const normalDay = addDays(startDay, COOLING_OFF_DAYS);
+    const lastDay = givenDay && givenDay > startDay && givenDay <= correctionLastDay
+      ? addDays(givenDay, dmcc ? COOLING_OFF_DAYS - 1 : COOLING_OFF_DAYS)
+      : dmcc ? lastDayOfYearBeginning(normalDay) : addMonths(normalDay, 12);
+    statutory = latest(ordinary, endOfUkDay(lastDay));
+  }
+
+  const paidEnd = commercialRefundEnds(paidAt);
+  const receiptEnd = cancelInfoAt && ukDate(cancelInfoAt) <= correctionLastDay
+    ? commercialRefundEnds(cancelInfoAt)
+    : endOfUkDay(workingDayFrom(addMonths(ukDate(new Date(paidEnd.getTime() - 1)), 12)));
+  // On a leap-year boundary the promise quoted on the last dispatch day can outlast
+  // the ordinary twelve-month backstop. Delayed delivery must never shorten it.
+  const quoted = sent && ukDate(sent) <= correctionLastDay ? commercialRefundEnds(sent) : paidEnd;
+  const promise = latest(latest(paidEnd, receiptEnd), quoted);
+  return { statutory, promised: statutory ? latest(promise, statutory) : promise, correctionLastDay,
+    extended: statutory !== null && statutory > ordinary };
+}
+
+/** Exclusive end of the full refund right, including any longer statutory period. */
+export function cancelEnds(period: CancellationPeriod): Date {
+  return cancelDeadlines(period).promised;
+}
+
+export type RefundRight = "commercial" | null;
+
+export function refundWindow(period: PaidPeriod, now: Date) {
+  const { statutory, promised } = cancelDeadlines(period);
+  const right: RefundRight = !period.refunded && period.paidAt <= now && now < promised ? "commercial" : null;
+  return { right, until: right ? promised : null, statutory };
+}
+
 export function refundRight(period: PaidPeriod, now: Date): RefundRight {
-  if (period.refunded || period.paidAt.getTime() > now.getTime()) return null;
-  if (now.getTime() <= commercialRefundEnds(period.paidAt).getTime()) return "commercial";
-  if (period.renewal && now.getTime() < coolingOffEnds(period.paidAt).getTime()) return "cooling-off";
-  return null;
+  return refundWindow(period, now).right;
 }

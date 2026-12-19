@@ -23,6 +23,12 @@ describe("Cloudflare Workers hosting config", () => {
     }
   });
 
+  it("keeps request logs off, as the privacy notice promises (change the notice first)", () => {
+    expect(wrangler.observability).toEqual({ enabled: false });
+    expect(wrangler).not.toHaveProperty("logpush");
+    expect(wrangler).not.toHaveProperty("tail_consumers");
+  });
+
   it("pins Next and has the Cloudflare scripts", () => {
     expect(pkg.dependencies.next).toBe("16.4.5");
     expect(pkg.scripts).toHaveProperty("build:cloudflare");

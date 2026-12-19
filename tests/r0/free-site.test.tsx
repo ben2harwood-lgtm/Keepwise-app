@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
@@ -6,7 +7,7 @@ vi.mock("../../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => true) })
 vi.mock("../../lib/access", () => ({ getCurrentUser: vi.fn(async () => ({ id: "adult", email: "adult@example.invalid" })) }));
 import { canAccessLibrary } from "../../lib/guard";
 import { middleware } from "../../middleware";
-import { FREE_SITE_PATHS, isFreeSiteOnly, isFreeSitePath, salesShown } from "../../lib/release";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSiteOnly, isFreeSitePath, salesShown } from "../../lib/release";
 import HomePage from "../../app/page";
 import ChecklistPage from "../../app/checklist/page";
 import SamplePage from "../../app/sample/page";
@@ -24,6 +25,15 @@ const closed = ["/pricing", "/checkout/system", "/checkout/stay-current", "/sign
   "/api/events", "/admin", "/concierge"];
 
 describe("R0 free-only release (lib/release.ts)", () => {
+  it("keeps the release card's exact paths and page families in sync with middleware", () => {
+    const card = readFileSync("docs/release/R0-FREE-SITE.md", "utf8");
+    const list = (paths: readonly string[]) => paths.map(path => `\`${path}\``).join(", ");
+    expect(card.split(/\r?\n/).filter(line => /^- (Exact paths|Page families) /.test(line))).toEqual([
+      `- Exact paths (${FREE_SITE_PATHS.length}) include ${list(FREE_SITE_PATHS)}.`,
+      `- Page families (${FREE_SITE_PREFIXES.length}) include ${list(FREE_SITE_PREFIXES.map(p => p + "/*"))}.`,
+    ]);
+  });
+
   it("is off unless KEEPWISE_RELEASE is r0", () => {
     expect(isFreeSiteOnly(undefined)).toBe(false);
     expect(isFreeSiteOnly("r1")).toBe(false);
@@ -83,6 +93,6 @@ describe("R0 switch is fixed at build time", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     const { default: nextConfig } = await import("../../next.config.mjs");
     const config = await nextConfig("phase-test");
-    expect(config.env).toEqual({ KEEPWISE_RELEASE: "r0" });
+    expect(config.env).toMatchObject({ KEEPWISE_RELEASE: "r0", KEEPWISE_STUDY: "", KEEPWISE_PREVIEW: "" });
   });
 });

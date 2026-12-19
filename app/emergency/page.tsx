@@ -1,9 +1,13 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import { WhatNext } from "../../components/free-tools/WhatNext";
+import styles from "./print.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/emergency"),
   title: "Emergency signpost — who to contact right now",
   description:
     "A calm list of the right place to go for each online-safety situation. Free, ungated routing to the UK services set up to help.",
@@ -38,13 +42,13 @@ export default function EmergencyPage() {
         </div>
       </header>
 
-      <div className="emergency-band">
+      <div className={`emergency-band ${styles.urgent}`}>
         <div className="container">
           If a child is in immediate danger, call 999 now.
         </div>
       </div>
 
-      <main>
+      <main className={styles.sheet}>
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow" style={{ color: "var(--emergency)" }}>
@@ -71,16 +75,26 @@ export default function EmergencyPage() {
                 Someone threatening to share a nude or intimate image unless paid.
               </p>
               <p>
+                <strong>
+                  If anyone is in immediate danger or someone is threatening
+                  violence, call 999 now.
+                </strong>{" "}
+                If there is no immediate danger, report the blackmail to police on
+                101 now. You can report the threat even if you have never seen the
+                image.
+              </p>
+              <p>
                 <strong>Stop all contact. Don&apos;t pay.</strong> Do not save,
                 screenshot, copy, download, forward, or ask a child to resend a
                 nude or sexual image of an under-18. Tell a trusted adult and
                 use the routes below.
               </p>
               <p>
-                Report to{" "}
-                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> ·
-                call 101, or 999 if at immediate risk. Paying tends to invite more
-                demands. It is not the child&apos;s fault.
+                For suspected online child sexual abuse or grooming, you can also
+                report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.
+                Paying tends to invite more demands. It is not the child&apos;s
+                fault.
               </p>
             </article>
 
@@ -104,10 +118,14 @@ export default function EmergencyPage() {
                 to a private or secret app.
               </p>
               <p>
-                Report to{" "}
-                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. Call
-                999/101 if the child is in immediate or urgent danger. CEOP is for
-                online child sexual abuse and grooming — for bullying, fake
+                <strong>If a child is in immediate danger, call 999 now.</strong>{" "}
+                To report suspected abuse to the police when there is no immediate
+                danger, call 101.
+              </p>
+              <p>
+                You can also report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. CEOP
+                is for online child sexual abuse and grooming — for bullying, fake
                 accounts or hacking, use the platform and Report Harmful Content
                 (below).
               </p>
@@ -125,6 +143,9 @@ export default function EmergencyPage() {
               <p>
                 If money moved through a bank account, contact the bank
                 immediately.
+              </p>
+              <p>
+                <Link href="/first-hour">What to do in the first hour after a scam</Link>
               </p>
             </article>
 
@@ -146,6 +167,19 @@ export default function EmergencyPage() {
             <article className="emergency-card">
               <h3>Your child is distressed, or at risk of self-harm</h3>
               <p>
+                <strong>
+                  Call 999 if their life is at risk: a possible overdose, serious
+                  self-injury, or you feel unable to keep them from harm.
+                </strong>
+              </p>
+              <p>
+                If your child is thinking about hurting themselves or ending their
+                life and you can keep them from harm for now, stay with them and
+                seek urgent advice today from their GP, out-of-hours service or
+                mental health team. If you become unsure you can keep them from
+                harm, call 999.
+              </p>
+              <p>
                 <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
                 0800 1111
               </p>
@@ -153,44 +187,64 @@ export default function EmergencyPage() {
                 Shout (24/7 text): <strong>text SHOUT to 85258</strong>
               </p>
               <p>Samaritans (anyone, 24/7): 116 123</p>
-              <p>
-                <strong>Call 999 if their life is at risk.</strong>
-              </p>
             </article>
 
             <article className="emergency-card">
               <h3>A concern connected to school</h3>
               <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>
               <p>
-                Contact the school&apos;s Designated Safeguarding Lead (DSL)
-                first; escalate to your local authority children&apos;s services
-                if needed. Use CEOP for online sexual abuse/grooming, and 999/101
-                if it&apos;s criminal or urgent.
+                If a child is in immediate danger, call 999. Report blackmail,
+                sexual pressure or suspected abuse to the police (101 when
+                there&apos;s no immediate danger) without waiting for school.
+              </p>
+              <p>
+                If pupils are involved, tell the school&apos;s safeguarding or
+                child-protection lead today. If you need to report a
+                child-protection concern, contact local children&apos;s social
+                services. In Northern Ireland, contact the Gateway team at your
+                local Health and Social Care Trust. Use CEOP for online sexual
+                abuse or grooming.
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>Worried about a child in general</h3>
               <p>
-                <a href="https://www.nspcc.org.uk/">NSPCC Helpline</a>: 0808 800
-                5000 (phone Mon–Fri 10am–4pm) · help@nspcc.org.uk (any time)
+                <a href="https://www.nspcc.org.uk/">
+                  NSPCC Helpline
+                </a>
+                : 0808 800 5000 (phone Mon–Fri 10am–4pm).
+              </p>
+              <p>
+                The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm
+                every day. Email sent outside those hours will not be received. If
+                a child may be at risk and help can&apos;t wait, contact the police
+                or local children&apos;s social services (in Northern Ireland, the
+                Gateway team at your Health and Social Care Trust).
               </p>
             </article>
           </div>
         </section>
 
-        <section className="section section-soft">
+        <section className="section section-soft no-print">
           <div className="container narrow">
             <h2 className="section-title">There&apos;s nothing to sell you here.</h2>
             <p className="page-lede" style={{ fontSize: 19 }}>
               Everything here is free, and always will be. If something urgent is
               happening, the routes above are the right ones — use them first.
             </p>
+            <p>
+              When you&apos;re ready, you can read about{" "}
+              <Link href="/guides/deepfake-of-your-child">fake pictures or videos of your child</Link>,{" "}
+              <Link href="/guides/nudify-apps">“nudify” apps</Link> or{" "}
+              <Link href="/guides/ai-companions">AI companions</Link>.
+            </p>
+            <WhatNext page="/emergency" />
           </div>
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className={`footer ${styles.sources}`}>
         <div className="container footer-grid">
           <p>
             Last checked 3 July 2026 against the National Crime Agency / CEOP,
@@ -202,7 +256,7 @@ export default function EmergencyPage() {
             not an emergency service, safeguarding authority, legal adviser or
             clinical service.
           </p>
-          <p>
+          <p className="no-print">
             <Link href="/">Home</Link>
             {" / "}
             <Link href="/privacy">Privacy</Link>

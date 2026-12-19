@@ -1,0 +1,34 @@
+import SwiftUI
+import Capacitor
+
+@main
+struct CapacitorApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            CapacitorView()
+                .ignoresSafeArea()
+                .onOpenURL { url in
+                    // Never forward malformed wake-ups or their payloads to the web view.
+                    if url.scheme?.lowercased() == "keepwise" {
+                        if SharedInbox.isWakeURL(url), let bridge = KeepWiseBridgeViewController.current, bridge.checkerLive {
+                            bridge.openPendingShare()
+                        }
+                        return
+                    }
+                    SceneDelegateProxy.shared.handle(openURL: url)
+                }
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    SceneDelegateProxy.shared.handle(userActivity: activity)
+                }
+                .onChange(of: scenePhase) { phase in
+                    // Pick up a pending share when the user returns to KeepWise.
+                    if phase == .active { KeepWiseBridgeViewController.current?.openPendingShare() }
+                    // Leaving the app (for example to share something else) drops a picture still waiting.
+                    if phase == .background { KeepWiseBridgeViewController.current?.appLeft() }
+                }
+        }
+    }
+}

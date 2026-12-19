@@ -40,6 +40,8 @@ describe("AI-age follow-up", () => {
   const routeExists = (href: string) => {
     const m = /^\/apps\/([a-z0-9-]+)$/.exec(href);
     if (m) return existsSync(join(ROOT, "content/platforms", `${m[1]}.mdx`));
+    const guide = /^\/guides\/([a-z0-9-]+)$/.exec(href);
+    if (guide) return existsSync(join(ROOT, "app/guides/[slug]/page.tsx")) && existsSync(join(ROOT, "content/guides", `${guide[1]}.mdx`));
     return existsSync(join(ROOT, "app", href.slice(1), "page.tsx"));
   };
 

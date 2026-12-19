@@ -1,0 +1,60 @@
+{
+  "slug": "do-parental-controls-work",
+  "order": 3,
+  "shelf": "parenting-approaches",
+  "question": "Do parental controls and parenting programmes work?",
+  "appliesTo": "Parents of children and teenagers. The research is international.",
+  "answers": [
+    {
+      "heading": "Do parental control tools work?",
+      "certainty": "mixed",
+      "why": "Studies found benefits, harms and no effect, depending on the family and how the tools were used.",
+      "text": "Results varied. The review found little support for controls on their own, and parents valued them more when combined with conversation.",
+      "claims": [
+        "controls-mixed",
+        "controls-not-alone"
+      ]
+    },
+    {
+      "heading": "Do programmes for parents help?",
+      "certainty": "mixed",
+      "why": "A few trials, with results that varied a lot, and different effects on different outcomes.",
+      "text": "Some measures of parents' knowledge or skills improved and others didn't change clearly. Children's screen time was lower than in comparison families. The particular cyberbullying measures studied didn't show a clear change.",
+      "claims": [
+        "zgambo-knowledge",
+        "zgambo-screen-time",
+        "zgambo-bullying"
+      ]
+    }
+  ],
+  "uncertainty": "Less screen time isn't the same as fewer harmful experiences. Few studies measure outcomes such as bullying or unwanted contact.",
+  "implication": "Set up the controls on each device and app, explain why, and keep talking, so your child knows they can come to you.",
+  "evidence": [
+    {
+      "claims": [
+        "controls-mixed",
+        "controls-not-alone"
+      ]
+    },
+    {
+      "claims": [
+        "zgambo-knowledge",
+        "zgambo-screen-time",
+        "zgambo-bullying"
+      ]
+    }
+  ],
+  "wedDo": {
+    "text": "Use the controls on every device and app together with your child, and make it easy for them to tell you when something goes wrong.",
+    "why": "Parents in the research valued controls more as part of a wider approach, and the review found little support for controls on their own."
+  },
+  "changeMind": "Trials that measure harmful experiences, not just minutes, and compare controls with and without regular family conversations.",
+  "links": [],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}

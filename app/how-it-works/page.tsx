@@ -1,63 +1,62 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
-import { Moments, Tag } from "../../components/marketing/Sections";
-import { showStatus } from "../../components/marketing/product";
-import { servedPath } from "../../components/marketing/served";
+import { FeatureList, Moments } from "../../components/marketing/Sections";
+import { availability, type Availability } from "../../components/marketing/product";
+import { displayItems, servedPath } from "../../components/marketing/served";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/how-it-works"),
   title: "How it works",
   description:
-    "Start free tonight with the family code word and the AI pact, make it your household plan, keep it current, and know the first hour if something goes wrong.",
+    "Start free tonight with the family code word and a first-phone plan, make it your household plan, keep it current, and know the first hour if something goes wrong.",
 };
 
-type Step = { n: string; title: string; body: string; items: { name: string; status: "now" | "planned"; href?: string; when?: string }[] };
+type Step = { title: string; body: string; items: (Availability & { name: string })[] };
 
 const steps: Step[] = [
   {
-    n: "1",
     title: "Start free, tonight",
-    body: "No account and no card. Agree the two rules that matter most in the AI age, and see a first-phone plan built from your answers.",
+    body: "No account and no card. Agree a callback rule, and see a first-phone plan built from your answers.",
     items: [
-      { name: "Family code word and callback card", status: "now", href: "/code-word" },
-      { name: "Family AI and Trust Pact", status: "now", href: "/family-pact" },
-      { name: "First-phone plan", status: "now", href: "/start" },
+      { name: "Family code word and callback card", ...availability.codeWord },
+      { name: "AI and schoolwork guide", ...availability.schoolwork },
+      { name: "First-phone plan", ...availability.firstPhone },
     ],
   },
   {
-    n: "2",
     title: "Make it your household plan",
     body: "Membership turns advice from a dozen places into one plan for your household, with owners, dates and checks you run yourself.",
     items: [
-      { name: "Step-by-step set-up and printable pack", status: "now" },
-      { name: "Household map of people, devices and AI tools", status: "now", href: "/library/household" },
-      { name: "Programmes for life events", status: "planned" },
+      { name: "Step-by-step set-up and printable pack", ...availability.pack },
+      { name: "Household map of people, devices and AI tools", ...availability.household },
+      { name: "Programmes for life events", ...availability.programmes },
     ],
   },
   {
-    n: "3",
     title: "Keep it current",
     body: "Apps, scams and AI tools change every month. The plan tells you when to look again, and what changed.",
     items: [
-      { name: "Set-up guides, sourced and dated", status: "now", href: "/guides" },
-      { name: "Scam radar for your household", status: "planned" },
-      { name: "Quarterly family check-in", status: "planned" },
-      { name: "Course: AI, Fakes and What to Trust", status: "planned", when: "Course planned for February" },
+      { name: "Set-up guides, sourced and dated", ...availability.guides },
+      { name: "Scam radar for your household", ...availability.householdRadar },
+      { name: "Quarterly family check-in", ...availability.household },
+      { name: "Course: AI, Fakes and What to Trust", ...availability.course },
     ],
   },
   {
-    n: "4",
     title: "If something happens",
     body: "The worst hour of the year needs the calmest page. Official numbers first, then the steps in order, for each UK nation.",
     items: [
-      { name: "The first hour after a scam", status: "now", href: "/first-hour" },
-      { name: "Emergency signpost", status: "now", href: "/emergency" },
+      { name: "The first hour after a scam", ...availability.firstHour },
+      { name: "Emergency signpost", ...availability.emergency },
     ],
   },
 ];
@@ -65,7 +64,8 @@ const steps: Step[] = [
 /** /how-it-works: the journey from a free start to a plan kept current. Team 7 (Style). */
 export default function HowItWorksPage() {
   const sales = salesShown();
-  const served = (p: string | undefined) => servedPath(p, sales);
+  const visibleSteps = steps.map(step => ({ ...step, items: displayItems(step.items) }))
+    .filter(step => step.items.length > 0);
   return (
     <>
       <SiteHeader descriptor="How it works" />
@@ -75,7 +75,7 @@ export default function HowItWorksPage() {
           <div className="container">
             <p className="kw-home-label">How it works</p>
             <h1 id="kw-hiw-title" className="kw-home-title kw-mk-title">
-              From &ldquo;what if?&rdquo; to a family that knows what to do. <span>In four steps.</span>
+              From &ldquo;what if?&rdquo; to a family that knows what to do. {visibleSteps.length === 4 && <span>In four steps.</span>}
             </h1>
             <p className="kw-home-lede">
               {brand.name} is family safety for the AI age: one plan for scams, AI fakes, apps, games, devices and
@@ -84,28 +84,16 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        <section className="kw-home-section kw-home-section--tight" aria-label="The four steps">
+        <section className="kw-home-section kw-home-section--tight" aria-label="How it works">
           <div className="container">
             <ol className="kw-mk-steps">
-              {steps.map((s) => (
-                <li key={s.n} className="kw-mk-step">
-                  <span className="kw-mk-step__n" aria-hidden="true">{s.n}</span>
+              {visibleSteps.map((s, i) => (
+                <li key={s.title} className="kw-mk-step">
+                  <span className="kw-mk-step__n" aria-hidden="true">{i + 1}</span>
                   <div>
                     <h2 className="kw-mk-step__title">{s.title}</h2>
                     <p className="kw-mk-step__body">{s.body}</p>
-                    <ul className="kw-mk-list kw-mk-list--inline">
-                      {s.items.map((it) => {
-                        const href = it.status === "now" ? served(it.href) : undefined;
-                        return (
-                          <li key={it.name} data-status={showStatus() ? it.status : "now"}>
-                            <span className="kw-mk-list__name">
-                              {href ? <Link href={href} prefetch={false}>{it.name}</Link> : it.name}
-                              <Tag f={it} />
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <FeatureList items={s.items} inline />
                   </div>
                 </li>
               ))}
@@ -113,7 +101,7 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        <Moments served={served} />
+        <Moments />
 
         <section className="kw-home-section kw-home-section--raised" aria-labelledby="kw-hiw-never">
           <div className="container">
@@ -132,10 +120,10 @@ export default function HowItWorksPage() {
         <section className="kw-home-section" aria-labelledby="kw-hiw-start">
           <div className="container narrow">
             <h2 id="kw-hiw-start" className="kw-home-h2">Start with the rules, then make the plan.</h2>
-            {served("/what-you-get") && (
+            {servedPath("/what-you-get") && (
               <p className="kw-home-more"><Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link></p>
             )}
-            <BuyBox sales={sales} />
+            <BuyBox sales={sales}><PurchaseNotes surface="/how-it-works" /></BuyBox>
           </div>
         </section>
       </main>

@@ -45,9 +45,20 @@ describe("KW-REFUND-REQ ask for a refund", () => {
     expect(html).toContain('href="mailto:help@keepwise.test?subject=Refund%20request&amp;body=');
   });
 
-  it("a member does not see it after 14 days", async () => {
+  it("keeps the December refund prompt through the last promised UK day, including the bank holidays", async () => {
+    const row = { ...paid(0), purchased_at: "2026-12-11T10:00:00Z" };
+    const at = (time: string) => refundablePurchase(member, dbWith([row]), Date.parse(time));
+    expect(await at("2026-12-26T12:00:00Z")).not.toBeNull();
+    expect(await at("2026-12-29T23:59:59.999Z")).not.toBeNull();
+    expect(await at("2026-12-30T00:00:00Z")).toBeNull();
+  });
+
+  it("closes at UK midnight after day 14, even when 14 elapsed days have already passed", async () => {
     vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
-    expect(await refundablePurchase(member, dbWith([paid(14.01)]), NOW)).toBeNull();
+    const lastDay = dbWith([paid(14.01)]);
+    expect(await refundablePurchase(member, lastDay, NOW)).not.toBeNull();
+    expect(await refundablePurchase(member, lastDay, Date.parse("2026-11-20T23:59:59.999Z"))).not.toBeNull();
+    expect(await refundablePurchase(member, lastDay, Date.parse("2026-11-21T00:00:00Z"))).toBeNull();
     expect(await refundablePurchase(member, dbWith([paid(40)]), NOW)).toBeNull();
     const html = await memberHome([paid(15)], "help@keepwise.test");
     expect(html).toBe("");
@@ -80,6 +91,8 @@ describe("KW-REFUND-REQ ask for a refund", () => {
     expect([...url.searchParams.keys()]).toEqual(["subject", "body"]);
     expect(url.searchParams.get("subject")).toBe("Refund request");
     expect(url.searchParams.get("body")).toBe(`Purchase reference: ${REF}\nPurchase date: 2026-11-18`);
+    const summer = new URL(refundMailto("help@keepwise.test", { reference: REF, paidAt: "2027-06-30T23:30:00Z" }));
+    expect(summer.searchParams.get("body")).toContain("Purchase date: 2027-07-01");
     expect(href).not.toMatch(/card|last4|cvc|expiry|pi_|ch_|cs_|child|name|age|school|birth/i);
   });
 });

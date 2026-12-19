@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
+import { ERASURE_COOKIE } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({
   getAuthClient: vi.fn(), verifyProviderIdentity: vi.fn(), ensureAdultIdentity: vi.fn(),
@@ -241,6 +242,13 @@ describe("emailed code typed in the browser that asked (cross-device sign-in)", 
   });
 });
 
+it("drops the previous adult's erasure receipt on both successful sign-in paths", async () => {
+  for (const response of [await callback(link()), await typeCode(codePost("code=123456"))]) {
+    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(response.cookies.get(ERASURE_COOKIE)).toMatchObject({ value: "", maxAge: 0, path: "/" });
+  }
+});
+
 describe("sign out", () => {
   it("rejects a cross-origin sign-out request", async () => {
     expect((await signOut(post("/auth/sign-out", "", "https://evil.test"))).status).toBe(403);
@@ -249,6 +257,7 @@ describe("sign out", () => {
   it("clears this browser even if provider revocation fails", async () => {
     mocks.revokeProviderSession.mockRejectedValue(new Error("private provider details"));
     const response = await signOut(post("/auth/sign-out"));
+    expect(response.cookies.get(ERASURE_COOKIE)).toMatchObject({ value: "", maxAge: 0, path: "/" });
     expect(response.status).toBe(303);
     expect(response.cookies.get(SESSION_COOKIE)?.value).toBe("");
     expect(response.cookies.get(FLOW_COOKIE)?.value).toBe("");

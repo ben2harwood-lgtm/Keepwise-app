@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -105,6 +106,11 @@ export default function ForSchoolsPage() {
                 </p>
               </article>
             </div>
+            <p className="section-kicker">
+              Or start today, free: send families{" "}
+              <Link href="/for-schools/family-challenge">the family week</Link>, five
+              short evenings to do together, with nothing to sign up for.
+            </p>
           </div>
         </section>
 

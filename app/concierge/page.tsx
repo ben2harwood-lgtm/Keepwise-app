@@ -34,7 +34,7 @@ export default function ConciergePage() {
               Family Agreement builder, the printables and a year of updates.
               There&apos;s nothing left to book separately.
             </p>
-            <p className="page-lede">
+            <p className="page-lede" data-kw-buy="">
               <Link className="button button-primary" href="/pricing">
                 See what&apos;s included
               </Link>

@@ -1,0 +1,33 @@
+/* Academy age tracks (Team 11). Liquid Glass: --kw-* tokens only. */
+.stack { display: grid; gap: var(--kw-space-6); min-width: 0; }
+.lede { margin: 0; color: var(--kw-color-text-muted); font-size: var(--kw-text-body-lg); line-height: var(--kw-leading-body); max-width: var(--kw-measure-text); }
+.glass {
+  min-width: 0;
+  padding: var(--kw-space-6);
+  background: var(--kw-glass-bg);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-xl);
+  box-shadow: var(--kw-glass-highlight), var(--kw-shadow-1);
+  backdrop-filter: var(--kw-glass-blur);
+  -webkit-backdrop-filter: var(--kw-glass-blur);
+}
+.h2 { margin: 0 0 var(--kw-space-3); font-family: var(--kw-font-display); font-size: var(--kw-text-title-2); line-height: var(--kw-leading-title); color: var(--kw-color-text-strong); }
+.h3 { margin: 0; font-size: var(--kw-text-title-3); line-height: var(--kw-leading-tight); color: var(--kw-color-text-strong); }
+.muted { color: var(--kw-color-text-muted); }
+.small { font-size: var(--kw-text-small); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
+.list { display: grid; gap: var(--kw-space-3); margin: 0; padding: 0; list-style: none; }
+.card { display: grid; gap: var(--kw-space-2); align-content: start; min-width: 0; height: 100%; }
+.card a { color: var(--kw-color-link); }
+.cardLink { font-weight: 700; text-decoration: none; }
+.cardLink:hover { text-decoration: underline; }
+.tag { display: inline-block; width: fit-content; padding: var(--kw-space-1) var(--kw-space-3); font-size: var(--kw-text-caption); border-radius: var(--kw-radius-pill); background: var(--kw-color-surface-2); color: var(--kw-color-text); }
+.tagDone { background: var(--kw-color-accent-soft); }
+.steps { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--kw-space-1); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kw-space-3); }
+.button { min-height: 44px; max-width: 100%; white-space: normal; line-height: 1.3; }
+.button:focus-visible, .summary:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
+.summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--kw-color-link); }
+.message { margin: var(--kw-space-2) 0; padding: var(--kw-space-3) var(--kw-space-4); border-left: 3px solid var(--kw-color-border-strong); background: var(--kw-color-surface); border-radius: var(--kw-radius-sm); }
+.celebrate { margin: 0; font-weight: 700; color: var(--kw-color-accent); }
+@media print { .noPrint { display: none; } }

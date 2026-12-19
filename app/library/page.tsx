@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { AGE_BANDS, byType } from "@/lib/content";
 import { canAccessLibrary } from "@/lib/guard";
 import { getCurrentUser } from "@/lib/access";
-import { endDateWords, renewalOpen } from "@/lib/membership";
-import { RENEWAL_PATH } from "@/lib/launch";
+import { renewalNotice } from "@/components/RenewalNotice";
 import { LibraryLocked } from "@/components/LibraryLocked";
 import { getPlatformCatalogue } from "@/lib/catalogue";
 import { PlatformExplorer } from "@/components/PlatformExplorer";
@@ -175,39 +174,36 @@ const MEMBER_CARDS = [
 ];
 
 /**
- * The end date shows only while MEMBERSHIP_ACCESS_DAYS is on (KW-A8D), plainly and with no countdown.
- * The refund request shows only within 14 days of a paid, unrefunded purchase (KW-REFUND-REQ).
+ * Show the same membership status as the plan, including the legacy one-off renewal window.
+ * The refund request shows only during the promised UK refund window (KW-REFUND-REQ).
  */
 async function MemberHome() {
   const user = await getCurrentUser();
-  const endsAt = user?.accessEndsAt ?? null;
+  const notice = await renewalNotice(user);
   const refund = await refundablePurchase(user);
   return (
-    <main className={styles.dashboard} data-member-home>
+    <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
           <h1 className="page-title">Your family dashboard</h1>
           <Link href="/account">Your account</Link>
         </div>
-        {endsAt && <p data-membership-end>
-          Your membership runs until {endDateWords(endsAt)}.
-          {renewalOpen(endsAt) && <> <Link href={RENEWAL_PATH}>Renew the membership</Link></>}
-        </p>}
+        {notice}
         <RefundRequest purchase={refund} />
 
-        <section className={styles.featured} aria-labelledby="household-heading" data-household-entry>
+        <section className={`kw-glass ${styles.featured}`} aria-labelledby="household-heading" data-household-entry>
           <div>
             <h2 id="household-heading">Your household map</h2>
             <p>Three questions draw your household: each person, their devices, apps and AI tools. Then you get this week’s three actions, kept current as things change.</p>
-            <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
           </div>
+          <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
         </section>
 
-        <section className={styles.featured} aria-labelledby="first-phone-heading">
+        <section className={`card ${styles.featured}`} aria-labelledby="first-phone-heading">
           <div>
             <h2 id="first-phone-heading">Setting up a first phone?</h2>
             <p>Answer four questions, work through the settings together and print a checklist you can keep.</p>
-            <Link className={`button button-primary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
+            <Link className={`button button-secondary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
           </div>
           <nav aria-label="First-phone journey">
             <ol>
@@ -278,7 +274,7 @@ function LibrarySection({
 }
 
 function EveningJourneys() {
-  return <section className="card" aria-labelledby="evening-heading">
+  return <section className={`card ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
     <ul>

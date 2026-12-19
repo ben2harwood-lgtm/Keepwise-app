@@ -1,0 +1,72 @@
+{
+  "slug": "helping-older-relatives-avoid-scams",
+  "order": 6,
+  "shelf": "older-relatives",
+  "question": "What helps older relatives avoid scams?",
+  "appliesTo": "Older adults and the family members who help them. The review is UK-led and draws on international studies; the Age UK programme ran in England and Wales.",
+  "answers": [
+    {
+      "heading": "What makes some older people more likely to be caught out?",
+      "certainty": "limited",
+      "why": "One review explains likely mechanisms; it doesn't test them.",
+      "text": "The research suggests possible reasons, such as isolation, health problems that affect thinking or mood, valuable assets that may attract scammers, less confidence with online security, and how convincing the scam is.",
+      "claims": [
+        "burton-risk-factors"
+      ]
+    },
+    {
+      "heading": "What actually prevents losses?",
+      "certainty": "limited",
+      "why": "The studies here measure calls blocked, confidence or caution, not money lost.",
+      "text": "These studies didn't establish a reduction in money lost. Call blockers stopped nearly all suspected scam calls on the participating lines where they were active. In one email experiment, training made people more cautious without making them better at telling genuine emails from fraudulent ones.",
+      "claims": [
+        "burton-only-awareness",
+        "ageuk-call-blockers",
+        "alberts-cautious-not-better"
+      ]
+    }
+  ],
+  "uncertainty": "The studies we found don't show which kind of help reduces the money older people lose to scams.",
+  "implication": "Set up practical steps together, such as a call blocker and an agreed person to call before paying anyone.",
+  "evidence": [
+    {
+      "claims": [
+        "burton-risk-factors",
+        "burton-only-awareness"
+      ]
+    },
+    {
+      "claims": [
+        "ageuk-call-blockers",
+        "ageuk-self-report"
+      ]
+    },
+    {
+      "claims": [
+        "alberts-cautious-not-better"
+      ]
+    }
+  ],
+  "wedDo": {
+    "text": "Agree a call-back habit and a person they'll call before paying anyone. A family code word can help, but it should never on its own be the reason to pay.",
+    "why": "This is KeepWise's suggestion. These steps don't rely on spotting the scam, but the studies here didn't test them."
+  },
+  "changeMind": "A trial that measures money lost, not just confidence or calls blocked.",
+  "links": [
+    {
+      "href": "/code-word",
+      "label": "Family code word"
+    },
+    {
+      "href": "/trust/evidence/code-word-never-replaces-the-callback",
+      "label": "Why we advise: the code word never replaces the callback"
+    }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}

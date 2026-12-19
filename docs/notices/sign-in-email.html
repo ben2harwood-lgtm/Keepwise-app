@@ -1,0 +1,18 @@
+<!-- KeepWise sign-in email for the sign-in provider's "Magic link" AND "Confirm sign up" templates
+     (docs/notices/NOTICES.md step 5). The link format below (RedirectTo plus token_hash
+     and type=email) is the only one /auth/callback accepts (docs/launch/HOSTED_SETUP_NOTES.md section 2); the
+     provider's ConfirmationURL does not work with this app. Token is the code typed at /auth/code. No template
+     placeholders sit in this comment, so the sent email carries no hidden copy of the link. -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Your KeepWise sign-in code</title></head>
+<body style="margin:0;padding:24px;background:#f4f7f5;font:17px/1.55 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#16241d;">
+<div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;">
+<p style="margin:0 0 20px;font-weight:700;color:#1f5c45;">KeepWise</p>
+<h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;">Your sign-in code</h1>
+<p style="margin:0 0 16px;">Type this code on the sign-in page where you asked:</p>
+<p style="margin:0 0 20px;font-size:30px;font-weight:700;letter-spacing:6px;">{{ .Token }}</p>
+<p style="margin:0 0 16px;">Or <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="color:#1f5c45;font-weight:600;">sign in with this link</a> on the same device.</p>
+<p style="margin:0 0 16px;">The link and the code are the same one-use sign-in and work within ten minutes. If you didn't ask for it, you can ignore this email: nobody can sign in without the code.</p>
+<p style="margin:0 0 16px;"><strong>KeepWise will never phone, text or email you to ask for this code.</strong></p>
+<hr style="border:0;border-top:1px solid #d9e2dd;margin:24px 0;">
+<p style="margin:0;font-size:14px;color:#4a5a52;">You get this because someone asked to sign in to KeepWise with this address.</p>
+</div></body></html>

@@ -1,0 +1,321 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import guard from "../www/store-guard.js";
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+// store-guard.js names the buying paths in order to hide them, so it is checked on its own below.
+const www = readdirSync(new URL("../www", import.meta.url)).filter((f) => /\.(html|js)$/.test(f) && f !== "store-guard.js");
+
+test("the app shows no prices and no way to buy (App Store rule 3.1.1, UK steering rules)", () => {
+  for (const file of www) {
+    const text = read(`www/${file}`);
+    assert.doesNotMatch(text, /£|\bprice|pricing|checkout|subscribe|founding|\/plan\b|\/start\b/i, file);
+  }
+});
+
+test("copy avoids promises the content rules forbid", () => {
+  for (const file of www) {
+    const text = read(`www/${file}`).replace(/<!--[\s\S]*?-->/g, "");
+    assert.doesNotMatch(text, /\bsafe\b|\bprotected\b|guarantee|detects? (fakes|scams)/i, file);
+  }
+});
+
+test("store builds point only at keepwise.uk", () => {
+  const config = JSON.parse(read("capacitor.config.json"));
+  assert.deepEqual(config.server.allowNavigation, ["keepwise.uk"]);
+  assert.match(read("ios/App/App/Info.plist"), /<key>WKAppBoundDomains<\/key>\s*<array>\s*<string>keepwise\.uk<\/string>\s*<\/array>/);
+  assert.equal(config.server.url, undefined, "the home screen must come from the app bundle so it works offline");
+  assert.match(read("www/site.js"), /"https:\/\/keepwise\.uk"/);
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWSite<\/key>\s*<string>https:\/\/keepwise\.uk<\/string>/);
+  assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_site">https:\/\/keepwise\.uk</);
+  assert.equal(config.android.webContentsDebuggingEnabled, false);
+});
+
+test("the home CSP allows bundled scripts and the exact injected buying guard style", () => {
+  const home = read("www/index.html");
+  const meta = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  assert.ok(meta && meta.index < home.search(/<link|<script/));
+  const hash = createHash("sha256").update(guard.CSS).digest("base64");
+  assert.deepEqual(meta[1].split(/;\s*/).sort(), [
+    "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
+    "img-src 'self'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'",
+  ].sort());
+});
+
+test("Android has no outbound file provider or broad path grants", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.doesNotMatch(manifest, /fileprovider|FILE_PROVIDER_PATHS|@xml\/file_paths/i);
+  assert.equal(existsSync(new URL("../android/app/src/main/res/xml/file_paths.xml", import.meta.url)), false);
+});
+
+test("App and CheckThis declare their required reasons without tracking or native collection", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  for (const target of ["App", "CheckThis"]) {
+    const manifest = read(`ios/App/${target}/PrivacyInfo.xcprivacy`);
+    assert.match(manifest, /<key>NSPrivacyTracking<\/key>\s*<false\/>/);
+    assert.match(manifest, /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/);
+    assert.match(manifest, /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/);
+    assert.match(manifest, /NSPrivacyAccessedAPICategoryFileTimestamp[\s\S]*?<string>C617\.1<\/string>/);
+    if (target === "App") assert.match(manifest, /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>CA92\.1<\/string>/);
+    else assert.doesNotMatch(manifest, /UserDefaults/);
+    const build = project.split(`Build configuration list for PBXNativeTarget "${target}"`)[1];
+    const phase = build.split("buildRules")[0].match(/(\w+) \/\* Resources \*\//)[1];
+    const resources = project.split(phase + " /* Resources */ = {")[1].split("};")[0];
+    assert.match(resources, /PrivacyInfo\.xcprivacy in Resources/);
+  }
+});
+
+test("CheckThis uses extension-only APIs and hands off on user launch or return", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  const configs = project.split("isa = XCBuildConfiguration;").filter(c => c.includes("INFOPLIST_FILE = CheckThis/Info.plist;"));
+  assert.equal(configs.length, 2);
+  for (const config of configs) assert.match(config, /APPLICATION_EXTENSION_API_ONLY = YES;/);
+  const share = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.doesNotMatch(share, /UIApplication|UIResponder|openApp\(|Opening KeepWise|keepwise:\/\/check/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /<string>keepwise<\/string>/);
+  assert.match(share, /if saved \{[\s\S]*?Open KeepWise/);
+  assert.match(read("ios/App/App/App.swift"), /phase == \.active .*openPendingShare\(\)/);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func viewDidAppear[\s\S]*?openPendingShare\(\)/);
+});
+
+test("Android keeps sign-in cookies out of backups and doesn't ask for exact alarms", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /android:allowBackup="false"/);
+  assert.match(manifest, /SCHEDULE_EXACT_ALARM" tools:node="remove"/);
+  assert.doesNotMatch(manifest, /activity-alias|android\.intent\.action\.SEND/);
+});
+
+test("iOS and Android build the same checker link as the home screen", () => {
+  const swift = read("ios/App/App/KeepWiseBridge.swift") + read("ios/App/CheckThis/SharedInbox.swift");
+  const java = read("android/app/src/main/java/uk/keepwise/app/ShareLink.java");
+  for (const native of [swift, java]) {
+    assert.match(native, /\/library\/check#share=/);
+    assert.match(native, /4000/);
+  }
+});
+
+test("native guards allow the two deletion endpoints and still block buying", () => {
+  const swift = read("ios/App/App/KeepWiseBridge.swift");
+  const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
+  for (const native of [swift, java]) {
+    const blocked = native.match(/(?:blockedPaths|BLOCKED_PATHS) = (.+)/)[1];
+    assert.deepEqual(blocked.match(/"[^"]+"/g), ['"/checkout"', '"/pricing"', '"/gift"', '"/api/billing"']);
+    for (const path of ["/account/delete/", "/auth/delete-account/"]) assert.ok(native.includes('"' + path + '"'));
+  }
+});
+
+test("both apps block the buying paths and Stripe, and load the same guard script", () => {
+  const swift = read("ios/App/App/KeepWiseBridge.swift");
+  const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
+  for (const path of ["/checkout", "/pricing", "/api/billing"]) {
+    assert.ok(swift.includes(`"${path}"`), `iOS misses ${path}`);
+    assert.ok(java.includes(`"${path}"`), `Android misses ${path}`);
+  }
+  for (const native of [swift, java]) assert.match(native, /stripe\.com/);
+  assert.match(swift, /forResource: "store-guard"[\s\S]*injectionTime: \.atDocumentStart/);
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /registerPlugin\(StoreRulesPlugin\.class\);\s*super\.onCreate/);
+  assert.match(main, /addDocumentStartJavaScript/);
+  assert.match(main, /public\/store-guard\.js/);
+  assert.match(main, /setAllowFileAccess\(false\)/);
+  assert.match(main, /catch \(SecurityException/);
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /ACCESS_NETWORK_STATE/);
+  assert.match(read("android/app/proguard-rules.pro"), /-keep class uk\.keepwise\.app\.\*\*/);
+});
+
+test("the guard hides buy elements and membership prices, not money in guides", () => {
+  for (const sel of ["[data-kw-buy]", "[data-buy]", 'a[href^="/pricing"]', 'a[href^="/checkout"]', 'a[href*="stripe.com"]']) {
+    assert.ok(guard.CSS.includes(sel), sel);
+  }
+  for (const price of ["£79 a year", "£9.99/mo", "£99 per year", "then £99/yr", "£9.99 a month"]) assert.match(price, guard.PRICE, price);
+  assert.ok(!guard.CSS.includes("[data-buy-box]"), "the free-check button lives in the buy box: hide only the buy link");
+  for (const money of ["send £200 now", "lost £1,200 to a scam", "a £5 gift card", "£79"]) assert.doesNotMatch(money, guard.PRICE, money);
+});
+
+test("Android 12+ transfer rules exclude every domain with a path", () => {
+  const rules = read("android/app/src/main/res/xml/data_extraction_rules.xml");
+  for (const section of ["cloud-backup", "device-transfer"]) {
+    const body = rules.split(`<${section}>`)[1].split(`</${section}>`)[0];
+    for (const domain of ["root", "file", "database", "sharedpref", "external"]) {
+      assert.match(body, new RegExp(`<exclude domain="${domain}" path="\\." />`), `${section} ${domain}`);
+    }
+  }
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /usesCleartextTraffic="false"/);
+});
+
+test("iOS share hand-over: capped before writing, file in Caches, out of backups, expires", () => {
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  assert.match(inbox, /func put[\s\S]*clean\(text\)/);
+  assert.match(inbox, /Library\/Caches/);
+  assert.match(inbox, /isExcludedFromBackup = true/);
+  assert.match(inbox, /completeFileProtection/);
+  assert.doesNotMatch(inbox, /UserDefaults/);
+});
+
+test("the share extension's Info.plist names its bundle (Xcode refuses to embed it otherwise)", () => {
+  const plist = read("ios/App/CheckThis/Info.plist");
+  for (const key of ["CFBundleIdentifier", "CFBundleExecutable", "CFBundlePackageType", "NSExtensionPointIdentifier"]) {
+    assert.match(plist, new RegExp(`<key>${key}</key>`), key);
+  }
+});
+
+test("screenshot sharing: images go to the checker in memory, never in the URL", () => {
+  // SEND and MIME filters are checked on the ON manifest in configure.test.mjs.
+  const java = read("android/app/src/main/java/uk/keepwise/app/ShareImage.java");
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  // Both apps run the one hand-over script, filled in with the site's origin.
+  assert.match(main, /handOverTemplate = readAsset\("public\/share-handover\.js"\)/);
+  assert.match(bridge, /forResource: "share-handover", withExtension: "js", subdirectory: "public"/);
+  for (const native of [java, bridge]) {
+    assert.match(native, /__KW_ORIGIN__|ORIGIN_PLACEHOLDER/);
+    assert.match(native, /__KW_JPEG__|JPEG_PLACEHOLDER/);
+  }
+  assert.match(java, /MAX_SIDE = 2000/);
+  assert.match(inbox, /maxSide: CGFloat = 2000/);
+  // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
+  // (The rules themselves are unit-tested: PendingShareTest.java and AppTests/ShareDeliveryTests.swift.)
+  const pendingJava = read("android/app/src/main/java/uk/keepwise/app/PendingShare.java");
+  assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, true\)/);
+  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.takeDeliveredScript\(\), null\)/);
+  assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\), webView\)/);
+  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: true\) else \{ cancel\(\); return \.dropped \}/);
+  // iOS keeps the picture in the app until the checker says it is ready, then re-checks the request, page and
+  // deadline at that moment (Astra B3): no picture ever waits inside the page.
+  assert.match(bridge, /delivery\.wait\(jpeg: jpeg, expires: expires, request: request\)/);
+  assert.match(bridge, /self\.delivery\.tick\(pageReady: \(result as\? Bool\) == true, url: webView\.url, site: site,\s*newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\)/);
+  assert.match(bridge, /let deadline = ShareDelivery\.scriptDeadline\(cutoff: cutoff, now: Date\(\)\)\s*guard deadline > Date\(\), let site, let script = CheckerPage\.handOverScript\(jpeg, site: site, deadline: deadline\)/);
+  assert.match(bridge, /min\(cutoff, now\.addingTimeInterval\(0\.25\)\)/);
+  assert.equal((bridge.match(/evaluateJavaScript\(script/g) || []).length, 1);
+  // A request marker that can't be written removes the old one, so no earlier request stays newest.
+  assert.match(inbox, /\} catch \{\s*try\? FileManager\.default\.removeItem\(at: url\)\s*\}\s*return id/);
+  // An old picture is reported, never swept silently before take().
+  assert.match(bridge, /let image = SharedImageInbox\.take\(\)\s*SharedImageInbox\.dropIfStale\(\)/);
+  assert.equal((bridge.match(/SharedImageInbox\.dropIfStale\(\)/g) || []).length, 1);
+  // A picture that misses its deadline is reported, not dropped silently.
+  assert.match(main, /case FAILED: showHomeNote\("share-failed"\)/);
+  assert.match(bridge, /case \.failed: stopPolling\(\); loadHomeNote\(webView, "share-failed"\)/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}showHomeNote\("share-failed"\)/);
+  // iOS: the deadline runs from when the picture was shared, and old pictures aren't picked up at all.
+  assert.match(bridge, /ShareDelivery\.deadline\(requestStarted: newest\.at, now: Date\(\)\)/);
+  assert.match(bridge, /requestStarted\.addingTimeInterval\(SharedImageInbox\.maxAge\)/);
+  // iOS: every saved share carries the request that produced it, and only the newest request's share is taken or
+  // delivered, including on the page-load path.
+  assert.match(inbox, /try \(tag \+ jpeg\)\.write\(to: url, options: \[\.atomic, \.completeFileProtection\]\)/);
+  assert.match(bridge, /guard let newest = ShareRequest\.current\(\), newest\.id == request else \{ return \}/);
+  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: false\) else \{ cancel\(\); return \.dropped \}/);
+  assert.match(bridge, /guard ShareRequest\.current\(\)\?\.id == shared\.request else \{ return \}/);
+  // An unusable (too old) picture is reported, not dropped silently.
+  assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
+  // Android: the stall timer starts before the provider is asked, and the open itself can be cancelled.
+  const reader = read("android/app/src/main/java/uk/keepwise/app/ShareReader.java");
+  assert.match(reader, /timer\.schedule\(\(\) -> cancelInBackground\(cancel\)[\s\S]{0,120}opener\.open\(cancel\)/);
+  // Cancelling a provider can block, so it never runs on the main thread or the timer.
+  assert.match(main, /shareGeneration\+\+;[\s\S]{0,400}ShareReader\.cancelInBackground\(shareCancel\);/);
+  assert.doesNotMatch(main, /stalled\.cancel\(\)|shareCancel\.cancel\(\)/);
+  assert.match(main, /openAssetFileDescriptor\(uri, "r", signal\)/);
+  // The home box doesn't cut a long paste itself (logic.js cuts it and adds &cut=1).
+  assert.doesNotMatch(read("www/index.html"), /<textarea[^>]*maxlength/);
+  assert.match(inbox, /static let maxAge: TimeInterval = 2 \* 60/);
+  // iOS: a share request only saves its result while it is the newest request.
+  assert.equal((read("ios/App/CheckThis/ShareViewController.swift").match(/guard ShareRequest\.isCurrent\(request\) else/g) || []).length, 2);
+  // Android: a stalled provider is cut off, at most eight reads run at once, and a read still stuck after its time
+  // limit is reported as failed (and its result dropped) even if the provider ignores cancellation.
+  assert.match(main, /new ThreadPoolExecutor\(0, 8, /);
+  assert.match(main, /shareTimer\.schedule\(\(\) -> runOnUiThread\(\(\) -> readOverdue\(generation\)\),\s*ShareImage\.READ_TIMEOUT_MS \+ 1000/);
+  assert.match(main, /private void readOverdue\(int generation\) \{[\s\S]{0,250}shareGeneration\+\+;\s*showHomeNote\("share-failed"\)/);
+  assert.match(reader, /cancel\.setOnCancelListener\(\(\) -> \{[\s\S]{0,120}in\.close\(\)/);
+  // A waiting picture has a deadline from when it was shared, and is dropped (not delivered) once it passes,
+  // including when the app comes back from the background.
+  assert.match(pendingJava, /if \(now > deadline\) return Outcome\.FAILED;/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}pending\.resumed\(SystemClock\.elapsedRealtime\(\)\) == PendingShare\.Outcome\.FAILED/);
+  assert.match(bridge, /if now > expires \{ cancel\(\); return \.failed \}/);
+  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: Date\(\)\) == \.failed \{ stopPolling\(\); loadHomeNote\(webView, "share-failed"\) \}/);
+  // Android: user-qualified authorities refused, and our own provider refused by owner, not by name.
+  assert.match(main, /ownsProvider\(stream\.getAuthority\(\)\)/);
+  assert.match(main, /resolveContentProvider\(authority, 0\)[\s\S]{0,80}getPackageName\(\)\.equals\(info\.packageName\)/);
+  // Android reads the picture once, capped, so what was measured is what is decoded.
+  assert.match(reader, /decodeByteArray\(input, 0, input\.length, bounds\)/);
+  assert.doesNotMatch(reader + main, /decodeStream\(/);
+  // iOS: a new share request clears anything an earlier one left, before it can fail.
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.match(ext, /private func handOver\(\) async \{[\s\S]{0,300}SharedImageInbox\.discard\(\)\s*SharedInbox\.discard\(\)\s*let request = ShareRequest\.begin\(\)/);
+  // iOS: the waiting picture file has file protection and is kept out of backups (checked inside SharedImageInbox).
+  const imageInbox = inbox.slice(inbox.indexOf("enum SharedImageInbox"));
+  assert.ok(imageInbox.length > 0 && inbox.includes("enum SharedImageInbox"));
+  const put = imageInbox.slice(imageInbox.indexOf("static func put"), imageInbox.indexOf("static func take"));
+  assert.match(put, /\.completeFileProtection/);
+  assert.match(put, /isExcludedFromBackup = true/);
+  assert.match(imageInbox, /kCGImageSourceShouldCache: false/);
+  // Android reads only content:// pictures from other apps, off the main thread, turned upright.
+  assert.match(main, /ShareImage\.isReadableUri\(/);
+  assert.match(main, /shareRead = shareWorker\.submit\(/);
+  assert.match(main, /if \(shareRead != null\) shareRead\.cancel\(true\);/);
+  assert.match(reader, /TAG_ORIENTATION/);
+  assert.match(read("ios/App/CheckThis/Info.plist"), /NSExtensionActivationSupportsImageWithMaxCount/);
+  assert.match(read("ios/App/CheckThis/ShareViewController.swift"), /loadFileRepresentation\(forTypeIdentifier: UTType\.image\.identifier\)/);
+  assert.doesNotMatch(read("ios/App/CheckThis/ShareViewController.swift"), /pngData\(\)/);
+  assert.doesNotMatch(main, /share-image=|#share-image\?/);
+});
+
+test("OFF keeps the form hidden and still handles stale shares without opening a missing page", async () => {
+  assert.match(read("www/site.js"), /window\.KW_CHECKER_LIVE = false;/);
+  assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\)\)[\s\S]{0,300}showHomeNote\("checker-soon"\)/);
+  assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard checkerLive else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
+  assert.match(read("www/app.js"), /var checkerLive = window\.KW_CHECKER_LIVE === true;\s*if \(!checkerLive\) \{\s*document\.getElementById\("check-form"\)\.hidden = true;/);
+  assert.doesNotMatch(read("www/index.html"), /checker-off-note/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /CFBundleURLTypes/);
+  // The iOS share extension checks the switch before it reads or saves anything.
+  assert.match(read("ios/App/CheckThis/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  const gate = ext.indexOf('forInfoDictionaryKey: "KWCheckerLive"');
+  assert.ok(gate > 0 && gate < ext.indexOf("await sharedImage()") && gate < ext.indexOf("await sharedText()"));
+  assert.match(read("www/index.html"), /id="checker-soon-note"/);
+});
+
+test("native unit tests are wired into the projects and CI", () => {
+  const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
+  assert.match(pbx, /TEST_HOST = "\$\(BUILT_PRODUCTS_DIR\)\/App\.app\/\$\(BUNDLE_EXECUTABLE_FOLDER_PATH\)\/App"/);
+  for (const f of ["ShareDeliveryTests.swift", "SharedInboxTests.swift"]) assert.match(pbx, new RegExp(f.replace(".", "\\.") + " in Sources"));
+  assert.match(read("ios/App/App.xcodeproj/xcshareddata/xcschemes/AppTests.xcscheme"), /AppTests\.xctest/);
+  assert.match(read("ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme"), /App\.app/);
+  assert.match(read("android/app/build.gradle"), /testImplementation "org\.robolectric:robolectric:/);
+  const ci = read("../.github/workflows/mobile.yml");
+  assert.match(ci, /-scheme AppTests[\s\S]{0,200} test /);
+  assert.match(ci, /testDebugUnitTest/);
+});
+
+test("Android wipes every share payload from the Activity's Intent, checker on or off", () => {
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const payload = read("android/app/src/main/java/uk/keepwise/app/SharedPayload.java");
+  // The first thing openShared does (cold start and onNewIntent both go through it).
+  assert.match(main, /private void openShared\(Intent intent\) \{[\s\S]{0,300}SharedPayload shared = SharedPayload\.take\(intent\);\s*if \(shared == null\) return;/);
+  assert.match(main, /openShared\(getIntent\(\)\)/);
+  assert.match(main, /setIntent\(intent\);\s*openShared\(intent\);/);
+  assert.doesNotMatch(main, /intent\.get(CharSequence|Parcelable|String)Extra|IntentCompat/);
+  assert.match(payload, /intent\.replaceExtras\(new Bundle\(\)\);\s*intent\.setClipData\(null\);\s*intent\.setDataAndType\(null, null\);/);
+  assert.match(read("../docs/mobile/RELEASE.md"), /HOLD iPad B3[\s\S]*HOLD Android S1[\s\S]*HOLD S5/);
+});
+
+test("the Android app explicitly targets the centrally configured SDK", () => {
+  assert.match(read("android/app/build.gradle"), /defaultConfig\s*\{[^}]*\btargetSdk\s*=\s*rootProject\.ext\.targetSdkVersion\b/);
+});
+
+test("only the exact wake-up reaches the inbox, and the extension offers a persistent manual fallback", () => {
+  const app = read("ios/App/App/App.swift");
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.match(inbox, /static let wakeURL = URL\(string: "keepwise:\/\/check"\)!/);
+  assert.match(inbox, /url\.absoluteString == wakeURL\.absoluteString/);
+  assert.match(app, /SharedInbox\.isWakeURL\(url\)[\s\S]{0,140}openPendingShare/);
+  assert.match(app, /url\.scheme\?\.lowercased\(\) == "keepwise"[\s\S]{0,250}return\s*\}\s*SceneDelegateProxy/);
+  assert.doesNotMatch(ext, /UIApplication|UIResponder/);
+  assert.match(ext, /extensionContext\?\.open\(SharedInbox\.wakeURL\)/);
+  assert.match(ext, /Tap Done, then open KeepWise\.[\s\S]{0,130}done\.isHidden = false\s*return/);
+  assert.match(ext, /done\.addTarget[\s\S]*@objc private func dismissShare\(\) \{\s*extensionContext\?\.completeRequest/);
+});

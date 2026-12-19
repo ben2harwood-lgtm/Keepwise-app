@@ -9,58 +9,112 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 | Blank | What is needed |
 |---|---|
 | [NAME] | The product name: Keepwise (Ben, 14 Nov), filled in from the brand setting |
-| [LEGAL NAME] | The company or person that sells it |
-| [ADDRESS] | A contact address (the law requires one for online sales) |
-| [EMAIL] | A support address on the new web address |
-| [ICO NUMBER] | The seller's data protection registration with the ICO, if it has one. If not, registering is a short online form with a yearly fee, and it is Ben's to do |
+| [LEGAL NAME] | The limited company's full name (`NEXT_PUBLIC_LEGAL_NAME`) |
+| [COMPANY NUMBER] | Registered company number (`NEXT_PUBLIC_COMPANY_NUMBER`), including any leading zeros |
+| [REGISTERED IN] | Place of registration (`NEXT_PUBLIC_REGISTERED_IN`, defaults to England and Wales) |
+| [REGISTERED OFFICE] | The company's registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) |
+| [ADDRESS] | Trading address for correspondence and cancellations (`NEXT_PUBLIC_LEGAL_ADDRESS`) |
+| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`, hello@keepwise.uk for live sales) |
+| [ICO NUMBER] | ICO registration number in the company's name (`NEXT_PUBLIC_ICO_NUMBER`) |
 | [VAT LINE] | "Prices include VAT" if the seller is VAT registered; otherwise leave the line out |
 
 ## Refund wording (shown beside the price and in the terms)
 
-> **14-day refund.** If it isn't for you, email [EMAIL] within 14 days of any payment, your first or a renewal, and we
-> will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away.
+> **14-day refund.** If it isn't for you, tell us by the end of the 14th day after any payment, your first or a
+> renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the
+> membership straight away.
 
-Choice made here: the refund applies even after the parent has used the site. That is more generous than the law
-requires and avoids the tick-box about losing cancellation rights that instant digital access otherwise needs. Until
-the self-service refund button is built (after launch), a refund is one email to Ben and one click in the payment
-provider.
+Choice made here: the refund applies even after the parent has used the site, so nothing is ever taken off for use.
+Because the membership opens at once, inside the cancellation period, checkout asks the buyer to tick that they want it
+to start straight away (Consumer Contracts Regulations 2013, reg 36). Before 1 January 2027 the tick also acknowledges
+that the statutory right to cancel does not apply to the digital content once it opens (reg 37). From 1 January 2027 it
+does not: the 2026 Regulations (SI 2026/1275, reg 7) allow that waiver only for a subscription that is digital content
+alone, and the membership mixes a service with content. The box posts the version of the words it showed
+(`startNowWording` in lib/checkout.ts), checkout refuses any other, and the tick is recorded with the checkout. Our own
+full-refund promise stays, so nobody loses money by asking to start. Refunds are one step from the account page.
+
+The membership draft below assumes checkout and notice delivery are open, provider checks are complete and the family course is open for study.
+When checkout or notice delivery is unavailable, the account pages describe sign-in without offering a sale. The local payment adapter and file outbox do not qualify.
+The transfer blanks are public wording from the reviewed provider record. The hosting period is its maximum number of days. Evidence references stay private.
+Ben must confirm the support recipients, basis and deletion practice before publication.
+The ordinary launch omits the course. R0 has its own free-site wording in the two pages. Before provider checks
+are complete, the pages withhold provider arrangements. The notices use `SUPPORT_EMAIL` if valid and not a placeholder, otherwise
+the existing public support setting. The override cannot satisfy checkout readiness.
 
 ## Terms, in plain English
 
-**1. Who we are.** [NAME] is provided by [LEGAL NAME], [ADDRESS]. Contact: [EMAIL].
+**Who can buy** Online only, for one household. The buyer must be a parent or carer aged 18 or over.
 
-**2. What you are buying.** One membership for your household, for 12 months. It opens the member library: a first-phone
+**What you need** You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.
+
+**Payment and commitment** We accept card payments only, in pounds sterling. Minimum commitment is the first paid period, subject to your cancellation and refund rights. Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.
+
+**Renewal** Price changes apply only at renewal. We email you the new price in time to cancel. No minimum notice is needed. Cancel before the renewal date to avoid the next payment.
+
+**Your rights in full** Cancelling and refunds and your consumer rights
+
+**1. Who we are.** [NAME] is provided by [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
+
+**2. What you are buying.** One membership for your household. It opens the member library: a first-phone
 plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own
 instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to
 apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a
-household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months
-is included.
+household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.
 
-**3. Who it is for.** Adults aged 18 or over who are parents or carers. Nothing on [NAME] is for a child to use, and no
-child account is created.
+**3. Who it is for.** Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.
 
-**4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] Payment is taken by
-Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
+**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your first year runs for 365 days from 18 January 2027, or from the day you pay if
-that is later. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
-date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can
-cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
+**5. How long it lasts and renewal.**
+
+**Gift membership.** After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.
+
+**Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
+date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
+18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
+
+We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
+cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for
 and is not renewed.
 
-**6. Refunds and cancelling after a renewal.** As above: 14 days, in full, for any reason. After each yearly renewal
-you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in
-that time, your membership ends straight away and we refund the renewal payment in full. If you pay before 4 January 2027,
-your 14-day refund window ends before your membership opens on 18 January 2027. This is on top of your legal rights in
-section 13.
+**6. Cancelling and refunds.**
 
-**7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
-for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you
-about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.
+**Gift refunds.** While your account stays open, an unused gift stays locked and refundable until you save the confirmation and both deadlines pass. You have at least until the end of the 14th day after payment, UK time, extended to the next working day if that falls on a weekend or UK bank holiday. Your confirmation shows both deadlines and the release date. If you delete your account, you lose access to the download and refund buttons for this gift. Cancellation or a refund voids an unused code. A later refund leaves an already redeemed gift running. Your legal rights are unaffected.
 
-**8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
-browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them.
+**Family and Family Plus.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
+the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
+holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
+11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
+checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1
+January 2027, you also acknowledge that once the library and downloads open, the law's right to cancel does not apply to
+that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for
+the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment,
+with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose "Refund
+this payment" next to the payment on your account page, or tell us clearly that you want to cancel, by email to [EMAIL]
+or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you don't have to. You only
+need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of
+the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your
+membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal
+(to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for
+the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the
+cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights
+in section 13.
+
+Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give notice that I cancel my contract for the
+supply of the following service: [NAME] membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if
+you send this form on paper): ______. Date: ______.
+
+**7. Your account.** While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access.
+
+You sign in with a code we email to you, so keep access to that email address. The membership is
+for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
+before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
+only if you ask for it. We send no marketing emails.
+
+**8. Your answers and progress.** You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your
+browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them.
 If you clear your browser's data they are gone, so print or download your plan if you want to keep it.
 
 **9. What [NAME] is not.** It is not monitoring software, not emergency help, not legal, medical or safeguarding advice,
@@ -73,12 +127,12 @@ situation.
 
 **11. Fair use.** Your membership is for your household. You may use, print and download the content for your
 household's own use, including giving your printed plan or family agreement to the people who look after your child.
-Please do not resell or republish the content, share your sign-in outside your household, try to break or overload the
+Please do not resell or republish the content, share your sign-in with anyone, try to break or overload the
 site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to
 put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we
 close your membership. If we do, we will refund the unused part.
 
-**12. Changes.** We may improve or correct the content. If we ever stop the service during your 12 months we will refund
+**12. Changes.** We may improve or correct the content. If we ever stop the service during the period you have paid for we will refund
 the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.
 
 **13. Our responsibility to you.** We are responsible for our own content, including our instructions. If the
@@ -96,53 +150,80 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 ## Privacy notice, in plain English
 
-**Who is responsible.** [LEGAL NAME], [ADDRESS], [EMAIL]. ICO registration: [ICO NUMBER].
+**Who is responsible.** The data controller is [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
+
+ICO registration in the company's name: [ICO NUMBER].
 
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
 - When your account was made and when you last signed in.
-- Your purchase: the amount, the date, the payment provider's reference and whether it was refunded.
+- Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.
 - That you ticked "I am an adult signing in to my own account".
-- Ordinary technical records our hosting keeps for security, such as the time of a request and the address it came from.
+- Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.
 
-**What stays on your device.** Your answers to the questions (age band, phones and apps), your plan, your progress in
-the library and anything you note in the household planner are kept in your browser on your device. They are not sent to
-us and we cannot see them. Clearing this site's data in your browser removes them.
+**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.
 
-**What we never ask for or hold.** A child's name, date of birth, school, photos, messages or account names.
+**What stays on your device.** Your browser makes your first-phone plan from your answers. We do not receive your answers or plan.
+New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”.
+This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box,
+choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
 
-**Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
+Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
+us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
 
-**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.
+**About children.** The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
+
+**Emails we send.** We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights. We send no marketing emails.
+
+We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.
+
+For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.
+
+**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
 without storing who you are.]
 
-**Why we hold it and the legal basis.** To give you the membership you paid for (contract). To keep payment records the
-tax rules require (legal obligation). To keep the site secure (legitimate interests). We send no marketing emails.
+**Why we hold it and the legal basis.** We use your details to run your account and keep the site secure (legitimate interests). We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines. We send no marketing emails.
 
-**Who else handles it for us.** Stripe (payments). [HOSTING PROVIDER] (runs the site). [DATABASE AND SIGN-IN PROVIDER]
-(holds your account and sends the sign-in email, through [EMAIL SENDER]). Some of these companies process data outside
-the UK under the standard safeguards. [Confirm each provider's name and location once Ben has chosen them.]
+**Who else handles it for us.** [HOSTING PROVIDER] runs the site.
 
-**How long we keep it.** Your account: until you ask us to delete it, or 24 months after your membership ends. Payment
-records: six years, as tax rules require, even if you delete your account. [Confirm periods.]
+Stripe (payments). [DATABASE AND SIGN-IN PROVIDER] (holds your account and sends the sign-in email, through [EMAIL SENDER]). Processing outside the UK and safeguards for accounts: [ACCOUNT TRANSFER]. Email: [EMAIL TRANSFER]. Payments: [PAYMENT TRANSFER]. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
-**Your rights.** You can ask to see, correct or delete what we hold, and to object to how we use it. Your account page
+**How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
+accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
+is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account.
+
+**If you contact us** We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.
+
+**Your right to object** You can object to any use of your information based on our legitimate interests. Tell us how it affects you so we can consider your circumstances. Email [EMAIL].
+
+**Your rights.** You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract. Your account page
 lets you download your email address and purchase details. You can complain to the Information Commissioner's Office
 (ico.org.uk) if you are unhappy with how we handle it. Email [EMAIL].
 
-**Children.** [NAME] is for adults. We do not knowingly collect any child's personal data.
+**For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
+course and the guides without an account. This part is written for you.
+- We don't ask for your name, school, photos or messages to play a session.
+- When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
+- If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
+- You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
+- Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
+- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks.
+- You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
+- If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
-want to use your information for anything new, we will email you before we start.
+want to use your information for anything new, we will also email everyone with an account before we start.
 
 ## Before this is published
 
 1. Ben fills the blanks and approves the wording.
 2. The site's `/terms` and `/privacy` pages are replaced with the approved text (a small build job once approved).
 3. The pages still say "draft" until then, and the buy button stays on the honest "not open yet" page.
-4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
+4. Check that the paid subscription window starts at payment and lasts 365 days for annual plans or one calendar month for monthly Family. Keep `MEMBERSHIP_ACCESS_DAYS=365` for legacy one-off purchases. Subscription access uses the paid invoice period.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
-7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
-8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
+7. KeepWise sends the yearly and monthly reminders as described in section 5. Follow the [subscription runbook](SUBSCRIPTIONS.md#renewal-reminder-emails). Keep Stripe’s upcoming-renewal and trial-ending emails off.
+8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) pending the 8 January readiness review and explicit approval to open sales.
+9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

@@ -2,20 +2,41 @@ import { contentTrace } from "./scripts/content/legacy-trace.mjs";
 import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
 
+const launchAll = process.env.LAUNCH_ALL === "1";
+const release = process.env.KEEPWISE_RELEASE ?? "";
+const study = process.env.KEEPWISE_STUDY ?? "";
+const preview = process.env.KEEPWISE_PREVIEW ?? "";
+
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
-  // R0 release card (lib/release.ts): inlined at build time so prerendered pages and middleware always agree.
-  // Switching to or from the free-only site therefore needs a rebuild, never a runtime variable change.
-  env: { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "" },
+  async headers() {
+    // Keep purchase IDs and signed unsubscribe links out of cross-origin referrers
+    // while preserving the Origin header on same-origin form POSTs.
+    return ["/account/:path*", "/emails/unsubscribe", "/library/emails"].map((source) => ({
+      source,
+      headers: [{ key: "Referrer-Policy", value: "same-origin" }],
+    }));
+  },
+  env: {
+    KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
+    KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
+    KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
+    // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
+    ...(launchAll ? {} : { LAUNCH_ALL: "" }),
+  },
   transpilePackages: ["next-mdx-remote"],
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
 };
 
 export default async function nextConfig(phase) {
+  // Preview, study and all-routes QA can expose unpublished child-facing pages.
+  if (["r0", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {
+    throw new Error("KEEPWISE_RELEASE R0/R1 cannot be combined with KEEPWISE_PREVIEW, KEEPWISE_STUDY or LAUNCH_ALL enabled.");
+  }
   if (phase === "phase-production-build" || phase === "phase-development-server") {
     runContentCommand(["--compile"]);
-    await generateCapabilityIndex(undefined, process.env.LAUNCH_ALL === "1");
+    await generateCapabilityIndex(undefined, launchAll);
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();

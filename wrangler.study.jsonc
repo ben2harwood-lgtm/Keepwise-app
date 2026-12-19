@@ -1,0 +1,23 @@
+{
+  // Family testing study Worker (docs/study/STUDY-DEPLOY.md): a separate free workers.dev address, never the
+  // production "keepwise" Worker or the preview. Deploy only with scripts/study/deploy.sh, which builds with
+  // KEEPWISE_STUDY=1 and refuses LAUNCH_ALL, MEMBERSHIP_ACCESS_DAYS, KEEPWISE_RELEASE and analytics.
+  // Secrets (set once, by deploy.sh): SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY (sk_test_ only),
+  // STRIPE_WEBHOOK_SECRET.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keepwise-study",
+  "account_id": "544788a8015d657e70cc3ac3604e01c1",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "keepwise-study" }],
+  "vars": {
+    "KEEPWISE_STUDY": "1",
+    "BILLING_MODE": "test",
+    "APP_URL": "https://keepwise-study.ben2harwood.workers.dev"
+  }
+}

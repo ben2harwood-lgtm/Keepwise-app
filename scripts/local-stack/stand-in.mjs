@@ -13,12 +13,27 @@ import { KEYS } from "./config.mjs";
 import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { writeFile, readFile } from "node:fs/promises";
 import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
+import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
-const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
+const FUNCTIONS = [
+  ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
+  "kws_prepare_upgrade", "kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion",
+  "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
+  "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
+  "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
+  // Team 12 notices (supabase/migrations/kwn_notices.sql).
+  "kwn_record_ack", "kwn_due_acks",
+  "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
+  "kwn_claim_renewal", "kwn_release_renewal",
+  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_renewal_support", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_purchase_copy", "kwn_delivery_event",
+  // Team 4 sync (supabase/migrations/kwsync_household.sql).
+  "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
+  "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 
@@ -191,18 +206,20 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
   }
 
   async function readRows(table, request, url) {
-    const where = []; const values = [];
+    const where = []; const values = []; let limit = "";
     for (const [key, value] of url.searchParams) {
       if (key === "select") continue;
+      if (key === "limit" && /^[1-9]\d{0,3}$/.test(value)) { limit = ` limit ${value}`; continue; }
       if (!NAME.test(key)) throw notHandled(`the filter ${key}=${value}`);
       if (value === "is.null") { where.push(`"${key}" is null`); continue; }
+      if (value === "not.is.null") { where.push(`"${key}" is not null`); continue; }
       if (!value.startsWith("eq.")) throw notHandled(`the filter ${key}=${value}`);
       values.push(value.slice(3));
       where.push(`"${key}" = $${values.length}`);
     }
     const result = await asRole(apiRole(request),
       `select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")}
-         from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}) t`, values);
+         from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}${limit}) t`, values);
     return rowsReply(200, JSON.parse(result.rows[0].body), request);
   }
 
@@ -242,15 +259,33 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     const args = await readJson(request);
     const given = Object.keys(args).sort().join(",");
     const candidates = (await sql(
-      `select (p.proargnames)[1:p.pronargs] as names, p.prorettype::regtype::text as returns, p.proretset as many,
+      `select (p.proargnames)[1:p.pronargs] as names, p.pronargdefaults as defaults, p.prorettype::regtype::text as returns, p.proretset as many,
          (select array_agg(format_type(a.type, null) order by a.position) from unnest(p.proargtypes::oid[]) with ordinality as a(type, position)) as types
        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [name])).rows;
-    const fn = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given);
+    // Like PostgREST: arguments with defaults may be left out (only trailing ones have defaults).
+    const fits = (candidate) => {
+      const names = [...(candidate.names ?? [])]; const keys = Object.keys(args);
+      const required = names.slice(0, names.length - (candidate.defaults ?? 0));
+      return keys.every((key) => names.includes(key)) && required.every((name) => keys.includes(name));
+    };
+    const found = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given) ?? candidates.find(fits);
+    const fn = found && { ...found, ...(() => {
+      const keep = (found.names ?? []).map((arg, i) => [arg, found.types[i]]).filter(([arg]) => arg in args);
+      return { names: keep.map(([arg]) => arg), types: keep.map(([, type]) => type) };
+    })() };
     if (!fn) throw new Reply(404, { code: "PGRST202", message: `Could not find the function public.${name}(${given}) in the schema cache`, details: null, hint: null });
-    const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg]) : String(args[arg]));
+    const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg])
+      : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    const result = await asRole(role, `select row_to_json(r)::text as body from ${call} r`, values);
+    // Like PostgREST: return JSON and boolean scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "boolean"].includes(fn.returns)) {
+      const scalar = await asRole(role, `select (${call})::text as body`, values);
+      return { status: 200, body: JSON.parse(scalar.rows[0].body) };
+    }
+    // A single OUT column (kwn_record_ack returns TABLE(key text)) makes a bare
+    // function alias a scalar. Project the row first so row_to_json keeps its column name.
+    const result = await asRole(role, `select row_to_json(r)::text as body from (select * from ${call}) r`, values);
     // Like PostgREST: a set-returning function answers with an array (possibly empty).
     if (fn.many) return { status: 200, body: result.rows.map((row) => JSON.parse(row.body)) };
     return { status: 200, body: JSON.parse(result.rows[0].body) };
@@ -279,8 +314,10 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     if (action === "status") return { status: 200, body: { status: intent.refunded ? "confirmed" : pending ? "pending" : "none" } };
     if (action === "refund" || action === "refund-confirm") {
       if (intent.refunded) return { status: 200, body: { status: "confirmed" } };
+      // The account's rule (lib/billing/subscription.ts commercialRefundEnds): to the end of the 14th UK day after
+      // the payment day, or of the next working day.
       const paid = new Date(intent.paid_at).valueOf();
-      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() > paid + 14 * 86400000)) {
+      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() >= refundDayEnds(new Date(paid)).getTime())) {
         throw new Reply(409, { message: "Outside refund window" });
       }
       if (action === "refund-confirm" && !pending) throw new Reply(409, { message: "No pending refund" });
