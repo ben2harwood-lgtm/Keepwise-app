@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -14,6 +15,7 @@ export default async function SignInPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const next = safeReturnPath(searchParams?.next);
+  const reconfirm = next === "/account/delete";
   const available = authConfigured();
   const session = await getAdultSession();
   const reason = typeof searchParams?.reason === "string" ? searchParams.reason : "";
@@ -45,8 +47,8 @@ export default async function SignInPage(props: {
         <section className="page-hero">
           <div className="container narrow">
             <p className="eyebrow">Adult account</p>
-            <h1 className="page-title">{session.status === "authenticated" ? "You are signed in." : `Sign in to ${brand.name}.`}</h1>
-            {session.status === "authenticated" ? (
+            <h1 className="page-title">{session.status === "authenticated" && !reconfirm ? "You are signed in." : `Sign in to ${brand.name}.`}</h1>
+            {session.status === "authenticated" && !reconfirm ? (
               <>
                 <p className="page-lede">Signed in as {session.user.email}.</p>
                 <p><Link className="button button-primary" href={next}>Continue</Link></p>
@@ -56,6 +58,7 @@ export default async function SignInPage(props: {
               </>
             ) : (
               <>
+                {reconfirm && <p>Sign in again to review and confirm account deletion.</p>}
                 <p className="page-lede">Use your own adult email address. We will email you a one-use sign-in link and code; there is no password to remember.</p>
                 {notice ? <p className="memo" role="status">{notice}</p> : null}
                 {codeAsked ? codeForm : null}

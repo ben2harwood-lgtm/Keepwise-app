@@ -1,0 +1,112 @@
+.kit {
+  padding-block: var(--kw-space-6);
+  overflow-wrap: anywhere;
+}
+
+.kit header,
+.kit footer,
+.source {
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.kit footer {
+  margin-top: var(--kw-space-7);
+  padding-top: var(--kw-space-4);
+  border-top: 1px solid var(--kw-color-border);
+}
+
+.kit h1,
+.kit h2 {
+  color: var(--kw-color-text-strong);
+  font: 700 var(--kw-text-title-1) / var(--kw-leading-title) var(--kw-font-display);
+}
+
+.kit h2 {
+  margin-top: var(--kw-space-6);
+  font-size: var(--kw-text-title-3);
+}
+
+.kit a {
+  color: var(--kw-color-link);
+  text-underline-offset: 0.2em;
+}
+
+.kit ul {
+  padding: 0;
+  list-style: none;
+}
+
+.kit li a {
+  display: block;
+  padding-block: var(--kw-space-4);
+  border-bottom: 1px solid var(--kw-color-border);
+  font-weight: 600;
+}
+
+.kit textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--kw-space-3);
+  padding: var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--kw-space-5);
+}
+
+.phones figure {
+  margin: 0;
+}
+
+.phones blockquote {
+  margin: var(--kw-space-4) 0;
+  padding: var(--kw-space-6) var(--kw-space-4);
+  background: var(--kw-color-surface);
+  border: var(--kw-space-1) solid var(--kw-color-text-strong);
+  border-radius: var(--kw-radius-lg);
+  font-size: var(--kw-text-body-lg);
+}
+
+@media print {
+  .kit {
+    padding: 0;
+    font-size: 12pt;
+  }
+
+  .kit * {
+    color: black;
+    background: white;
+  }
+
+  .kit button {
+    display: none;
+  }
+
+  .kit h1 {
+    font-size: 20pt;
+  }
+
+  .kit h2 {
+    margin: 1em 0 0;
+    font-size: 14pt;
+  }
+
+  .kit p {
+    margin: 0.5em 0;
+  }
+
+  .kit .source,
+  .kit footer {
+    color: black;
+    font-size: 11pt;
+  }
+}

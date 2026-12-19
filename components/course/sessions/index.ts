@@ -1,3 +1,4 @@
+import { withInteractions } from "./interactions";
 import type { Route } from "../types";
 import { ROUTES as S2 } from "./session-02";
 import { ROUTES as S3 } from "./session-03";
@@ -15,12 +16,12 @@ import { ROUTES as S10 } from "./session-10";
  */
 export const SESSION_ROUTES: Readonly<Record<string, { routes: readonly Route[]; routine: string }>> = {
   "ai-writes-it-doesnt-know": { routes: S2, routine: "Find it before you use it." },
-  "a-source-can-exist": { routes: S3, routine: "Check the source says what the answer says." },
+  "a-source-can-exist": { routes: withInteractions(3, S3), routine: "Check the source says what the answer says." },
   "what-never-goes-in": { routes: S4, routine: "Our never-goes-in list, in our own words, by the screen." },
   "ai-and-schoolwork": { routes: S5, routine: "The school's AI rule in our own words, and the explain-it-back test." },
-  "real-changed-or-cant-tell-yet": { routes: S6, routine: "Hold it, then check somewhere else." },
+  "real-changed-or-cant-tell-yet": { routes: withInteractions(6, S6), routine: "Hold it, then check somewhere else." },
   "who-posted-it-first": { routes: S7, routine: "Trace it back before sharing it on." },
-  "the-code-on-your-phone": { routes: S8, routine: "Never act on a link or number the message gave you." },
+  "the-code-on-your-phone": { routes: withInteractions(8, S8), routine: "Never act on a link or number the message gave you." },
   "when-you-cant-tell": { routes: S9, routine: "When we can't tell, we ask someone we trust, on a channel we already have." },
   "our-family-plan": { routes: S10, routine: "Our updated Family AI & Trust Pact, with a date to look at it again." },
 };
