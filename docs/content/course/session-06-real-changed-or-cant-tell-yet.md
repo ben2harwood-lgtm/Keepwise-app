@@ -53,6 +53,10 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
+**Last time (say it first, then the example).** Last time we found out the school's rule for AI help. Say the question we ask before we use AI on homework.
+
+*Example:* "For this task, may I use AI to do this one thing?"
+
 **An entry for the photo wall**
 
 Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?
@@ -79,12 +83,12 @@ too good to be true. So we don't decide by looking. We ask: who shared it first?
 
 **The case.** A class "nature wall" with three empty frames, and four pictures:
 1. A whale the size of a ferry, shared by an account called "AmazingSeaPics" and copied to three other sites.
-2. A sunset that appears on three sites, but no one knows who took it.
-3. A mountain view so perfect it looks made, credited to a named photographer on a national park's own site.
-4. A picture of a robin, taken by the class teacher, in the school's own newsletter.
-5. A dragon picture the class made with an AI tool, labelled by the teacher.
+2. A sunset on three sites, none of which names who took it.
+3. A mountain view so perfect it looks made. A national park's own website shows it with a photographer's name next to it.
+4. A picture of a robin. The class teacher says she took it, and it is in the school's newsletter.
+5. A dragon picture the class made with an AI tool. It would hang next to the real photos.
 
-**Decide:** for each: put it on the wall · put it on the wall with a "made picture" sticker · leave it in the tray.
+**Decide:** for each (three choices every time): put it on the wall · wall plus a made sticker · leave it in the tray. The clue cards give only the evidence; none says what to do.
 
 **The trail.** One clue card per picture: who shared it first, where else it appears.
 Reveal: 1 leave in the tray (no trustworthy first source). 2 leave in the tray: "three sites is where it was copied
@@ -92,13 +96,18 @@ to, not where it came from". 3 on the wall: "it looked too perfect, but it's rea
 it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, and we say so.
 "Saying 'fake' to the mountain would have left a real photographer's picture off the wall."
 
-**Write it down:** "If I can't tell if a picture is real, I ____".
+**Write it down and teach it back:** "If I can't tell if a picture is real, then I ____." The child then teaches the rule to the grown-up as if the grown-up is learning it.
 
 **Ending screen:** "Hold it, then check somewhere else."
+**Mission:** at tea this week, teach the hold rule to someone who wasn't here (Gran, a brother or a sister). The child says now: "I will teach ____ on ____."
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**Last time (say it first, then the example).** Last time you worked out where AI help is allowed. Say the question you ask the person in charge.
+
+*Example:* "For this task, may I use AI to do this one thing?"
 
 **The school mural**
 
@@ -128,13 +137,13 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 4. A clip that looks strange (odd lighting, jerky), first posted by a named news outlet whose reporter filmed it at the
    scene; two other outlets report the same event with their own footage.
 
-**Decide first:** forward · wait · check somewhere else, with a one-line reason.
+**Decide first:** forward · hold it · hold it and check somewhere else, with a one-line reason. Post 1: "hold it and check somewhere else" is the course routine and is the right answer, not a partial one.
 
 **The four checks:** who posted it first · does a second, independent place carry it · (with an adult) a reverse
 image search · if still unsure, hold it.
 **Reveal:** 1 and 3 hold; 2 check the school's own site or ask a teacher, don't forward; 4 is genuine: it looked odd,
 but the trail settles it.
-Defence line the teen writes: "It looked ____, but the trail showed ____, so I decided ____."
+Defence line the teen says to the adult (teach-back): "It looked ____, but the trail showed ____, so I decided ____." Then the plan: "If a surprising post arrives, then I hold it and check somewhere else."
 
 **Name the move:** "Provenance, not pixels. How it looks doesn't settle it. Where it came from does."
 
@@ -143,6 +152,10 @@ Defence line the teen writes: "It looked ____, but the trail showed ____, so I d
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
+
+**Last time (say it first, then the example).** Last time you learned that for coursework you ask first and keep a log. Say what the log holds and who you ask.
+
+*Example:* "The tool, the date, my prompt and its answer. I ask the teacher who set the task."
 
 **The jacket listing**
 
@@ -175,12 +188,14 @@ but the trail showed ____, so I decided ____."
 | A shaky phone video of a flood in a (made-up) town, with odd colours | First posted today by a named resident; the council posted its own photos of the same street, and a local reporter filmed it separately | Genuine | It looked odd, but independent sources with their own pictures show the same flood (two outlets sharing one person's video wouldn't count as two) |
 | An "official" image announcing free train travel this weekend | Nothing on the train company's site | Hold | No trustworthy first source |
 
-**Coach the adult:** the adult picks one surprising post from their own feed (optional), and the teen walks them through
+**Teach the adult:** the adult picks one surprising post from their own feed (optional), and the teen walks them through
 the trail.
 
 **Write it down (adds):** "The two places I check before I believe a clip: ____".
 
-**Tonight, off-screen (all routes):** next time a surprising picture arrives, say "can't tell yet" out loud and hold it.
+**Mission (Route C):** this week, when someone in a group chat shares a surprising clip, ask who posted it first before reacting. The teen says now: "I will do this in ____ on ____."
+
+**Missions are separate by route:** Route A teaches the hold rule at tea this week; Route B shows a friend in the group chat how to trace a post before the weekend; Route C asks who posted a clip first in a named chat on a named day. Each ends in "If a surprising picture arrives, then I hold it and check somewhere else."
 
 ## A week later
 

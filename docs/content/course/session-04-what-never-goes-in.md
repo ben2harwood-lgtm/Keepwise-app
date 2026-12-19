@@ -52,6 +52,10 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
+**Last time (say it first, then the example).** Last time we checked a claim against its source. Say what we did.
+
+*Example:* "We found the club's own list and read the part about paint, to see if it said the same as the poster."
+
 **A flag for the parade**
 
 Your grown-up is about to add a file to an AI drawing tool. What do you say?
@@ -73,8 +77,8 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 **After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
 
-**After the opening check:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
-us: our full name, our school, where we live, photos of people, and secrets."
+**After the opening check:** "When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from
+app to app. So some things stay with us: our full name, our school, where we live, photos of people, and private things."
 
 **The case.** A child wants help writing a birthday poem. Three ways to ask, on cards:
 1. "Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road."
@@ -90,14 +94,18 @@ them."
 **Fresh case.** "Help me with my spelling: necessary, separate, definitely." Reveal: "Nothing private here. This is a
 good use."
 
-**Write it down:** our family's "never goes in" list, three to five things, in the child's words.
+**Write it down:** our family's "never goes in" list, three to five things, in the child's words. Then the child says the plan aloud: "If an AI app asks me for ____, then I ____."
 
 **Ending screen:** "Your never-goes-in list is on paper, in your words."
-**Tonight, off-screen:** stick the list near the computer or tablet.
+**Mission:** stick the list near the computer or tablet tonight, then teach it to one person who wasn't here (Gran, a brother or a sister). The child says now: "I will teach my list to ____ on ____." If an AI app asks me for something on our list, then I stop and show my grown-up.
 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**Last time (say it first, then the example).** Last time an answer pointed to a source. How did you check the source really said it?
+
+*Example:* "I opened the source and read the part that matters. A link on its own isn't proof."
 
 **The team stickers**
 
@@ -138,11 +146,19 @@ messages aren't ours to share."
 **Fresh case.** A quiz app built into a game asks: "To make your avatar, tell us your full name, birthday and school."
 Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check with an adult."
 
-**Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, I ____".
+**Teach it back (before the week-later scene).** The teen tells the adult one case from today where the AI didn't need the details, then says: "If an AI app asks me for ____, then I ____."
+
+**Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, then I ____".
+
+**Mission:** before Sunday, show a friend or a brother or sister how to turn "paste the chat" into a question with no names. The teen says now: "I will show ____ on ____."
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
+
+**Last time (say it first, then the example).** Last time you checked a claim against its source. Say the one check you used and what it showed.
+
+*Example:* "A link or a reference isn't proof until I've read the part that matters."
 
 **The rota export**
 
@@ -165,25 +181,29 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 
 **After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
 
-**Independent task (decide before any hint).** The teen wants AI help with a personal statement for college and has
+**Four different cases (decide before any hint).** The teen wants AI help with a personal statement for college and has
 drafted this prompt (made up for practice):
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
 > my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]"
 
-**The teen's job:** rewrite the prompt so the AI can still help, and mark each removed item with why.
+**The teen's job:** four different cases, each with three choices. None is a plain keep-or-remove.
 
-| Item | Expected action | Why |
-| --- | --- | --- |
-| Name, address, phone | Remove | The AI doesn't need them to improve the writing |
-| Health and family details | Remove from the prompt; decide separately whether they belong in the statement at all | Sensitive, and it's your choice who knows |
-| Reference's name and email | Remove | Someone else's details |
-| The statement text | Keep, with names and places swapped for placeholders | This is what the AI needs |
+| Case | What the teen is asked | Expected | Why |
+| --- | --- | --- | --- |
+| Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | The AI doesn't need them to improve the writing; initials and a town can still point to you |
+| Health and family details | The AI asks for more about the anxiety and the split. What do you do? (write more · ask a trusted adult whether it belongs · say you'd rather leave it out and ask about other paragraphs) | Say you'd rather leave it out and work on the other paragraphs | Sensitive, and it's your choice who knows. Asking an adult is a good step and is never wrong |
+| Reference's name and email | Which version of the line do you paste? (name and email · name only · "my head of year") | "My head of year said my project showed leadership." | Someone else's details |
+| The statement text | Which opening line do you paste? (name, town and family detail · family detail only · a blank for the place) | "At [school] I learned to plan, and I want to study design." | Placeholders keep the meaning and drop what points to you |
 
 **Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
 "use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if
 they want to, alone or with an adult they choose.
 
+**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____."
+
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
+
+**Mission:** by Friday, show one colleague or friend at placement or college how to turn a real prompt into one with blanks. The teen says now: "I will show ____ by ____." If I'm about to paste something with a name or a private detail, then I take it out first.
 
 ## A week later
 

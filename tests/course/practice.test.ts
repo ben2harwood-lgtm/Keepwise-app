@@ -35,7 +35,7 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
       const intro = text(renderToStaticMarkup(page)) + meta.description;
       expect(intro).not.toMatch(/callback|number you already have|already saved|your family keeps/i);
       if (number !== 1) expect(intro).not.toContain(SESSION_ROUTES[id].routine);
-      for (const route of routes) expect(intro).not.toContain(route.steps[0].title);
+      for (const route of routes) expect(intro).not.toContain(route.steps.find((step) => step.kind === "choice")!.title);
     });
 
     if (number === 1) {
