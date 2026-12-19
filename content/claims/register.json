@@ -4082,6 +4082,92 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
+      "id": "CLM-1040",
+      "wording": "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.",
+      "sources": [
+        "lib/payment-retention.ts",
+        "mobile/www/account-deletion.html",
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/privacy",
+        "/account/delete",
+        "account-deletion.html"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
+      "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The retained fields, period or tax purpose change."
+    },
+    {
+      "id": "CLM-1041",
+      "wording": "Copies saved on your devices stay there.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete",
+        "account-deletion.html"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
+      "scope": "Local copies on the user’s own devices after account deletion.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Account deletion starts removing local copies."
+    },
+    {
+      "id": "CLM-1042",
+      "wording": "For support or help deleting your account, email hello@keepwise.uk.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1043",
+      "wording": "Spotted something wrong? Include the page and what you saw.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
+      "id": "CLM-1044",
+      "wording": "to correct or delete your account. No deletion request has been submitted by viewing this page.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
+    },
+    {
       "id": "CLM-270",
       "wording": "Apple’s Family Sharing guide",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
@@ -4592,6 +4678,186 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "Deletion, billing recovery, receipt lifetime or release conditions change."
+    },
+    {
+      "id": "CLM-1015",
+      "wording": "Built by an educator and a father, for families facing the AI age.",
+      "sources": [
+        "components/trust/People.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1016",
+      "wording": "Taught in international schools",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1017",
+      "wording": "Father",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1018",
+      "wording": "I've worked in education for years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly.",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1019",
+      "wording": "What KeepWise is, exactly",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1020",
+      "wording": "KeepWise is plain, practical guidance for families on scams, AI, apps, games, devices, screen time and privacy, checked against named sources.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1021",
+      "wording": "Free guides, each dated and sourced.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1022",
+      "wording": "A first-phone plan made from your answers.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1023",
+      "wording": "An AI course for parents.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1024",
+      "wording": "It isn't monitoring software or emergency help.",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1025",
+      "wording": "See what you get",
+      "sources": [
+        "content/trust/about-block.json"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
+      "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
       "id": "CLM-205",
@@ -7508,109 +7774,6 @@
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
-      "id": "CLM-1040",
-      "wording": "Our policy is to keep payment records for six years from the end of the financial year the payment relates to, to meet UK tax and accounting law, even if you delete your account, and then delete or anonymise them (automatic removal is not running yet). These records include amounts, currency, dates, status, payment provider references and minimal billing event records. Our payment provider also keeps its own payment records under its legal obligations.",
-      "sources": [
-        "lib/payment-retention.ts",
-        "mobile/www/account-deletion.html",
-        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
-      ],
-      "surfaces": [
-        "/privacy",
-        "/account/delete",
-        "account-deletion.html"
-      ],
-      "kind": "privacy",
-      "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
-      "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The retained fields, period or tax purpose change."
-    },
-    {
-      "id": "CLM-1041",
-      "wording": "Copies saved on your devices stay there.",
-      "sources": [
-        "mobile/www/account-deletion.html",
-        "app/account/delete/page.tsx"
-      ],
-      "surfaces": [
-        "/account/delete",
-        "account-deletion.html"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
-      "scope": "Local copies on the user’s own devices after account deletion.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "Account deletion starts removing local copies."
-    },
-    {
-      "id": "CLM-1042",
-      "wording": "For support or help deleting your account, email hello@keepwise.uk.",
-      "sources": [
-        "mobile/www/account-deletion.html"
-      ],
-      "surfaces": [
-        "account-deletion.html"
-      ],
-      "kind": "access",
-      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
-      "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The contact address or deletion process changes."
-    },
-    {
-      "id": "CLM-1043",
-      "wording": "Spotted something wrong? Include the page and what you saw.",
-      "sources": [
-        "app/trust/page.tsx"
-      ],
-      "surfaces": [
-        "/trust"
-      ],
-      "kind": "access",
-      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
-      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The contact address or deletion process changes."
-    },
-    {
-      "id": "CLM-1044",
-      "wording": "to correct or delete your account. No deletion request has been submitted by viewing this page.",
-      "sources": [
-        "app/account/page.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
-      "kind": "access",
-      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
-      "scope": "Support contact for corrections, deletion and reports on this page. Inbox delivery is pending.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The contact address or deletion process changes."
-    },
-    {
-      "id": "CLM-850",
-      "wording": "Built by an educator and a neuroscientist, for parents.",
-      "sources": [
-        "components/trust/People.tsx"
-      ],
-      "surfaces": [
-        "/about",
-        "/trust/people"
-      ],
-      "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
-      "owner": "KW-TRUST-A",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
-    },
-    {
       "id": "CLM-851",
       "wording": "Why we started",
       "sources": [
@@ -7621,8 +7784,8 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
+      "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
@@ -7638,8 +7801,8 @@
         "/trust/people"
       ],
       "kind": "boundary",
-      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
-      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
+      "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
@@ -7691,23 +7854,6 @@
       "kind": "boundary",
       "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
       "scope": "Ben only. No adviser or institutional endorsement.",
-      "owner": "KW-TRUST-A",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
-    },
-    {
-      "id": "CLM-856",
-      "wording": "Master’s degree in neuroscience",
-      "sources": [
-        "content/trust/people.json"
-      ],
-      "surfaces": [
-        "/about",
-        "/trust/people"
-      ],
-      "kind": "boundary",
-      "evidence": "Lisa to confirm the description and supply the exact credential. Draft from the 17 December brief.",
-      "scope": "Lisa only. No adviser or institutional endorsement.",
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
