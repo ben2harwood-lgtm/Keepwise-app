@@ -1,4 +1,6 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../components/SiteHeader";
@@ -6,8 +8,9 @@ import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
+import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
-import { servedPath } from "../components/marketing/served";
+import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
 /*
@@ -18,6 +21,7 @@ import { FullOffer, WhyNow } from "../components/marketing/Sections";
  */
 
 export const metadata: Metadata = {
+  ...searchMetadata("/"),
   title: { absolute: `${brand.name}: family safety for the AI age` },
   description:
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
 const choices = [
   {
     label: "A first phone",
-    title: "A first phone or a new tablet",
+    title: "Set up a first iPhone or Android phone",
     body: offer.headline,
     href: "/start",
     cta: "Start the first-phone plan",
@@ -83,21 +87,28 @@ function FakeTextExample() {
 
 export default function HomePage() {
   const sales = salesShown();
-  const served = (p: string | undefined) => servedPath(p, sales);
+  const about = servedPath("/about");
   return (
     <>
       <SiteHeader descriptor="For families" />
       <main className="kw-home">
         {/* First screen: what is changing, plus urgent help that is always visible */}
-        <section className="kw-home-hero kw-home-hero--short" aria-labelledby="kw-home-title">
+        <div className="kw-home-hero kw-home-hero--short">
           <div className="kw-home-hero__aurora" aria-hidden="true" />
           <div className="container">
             <p className="kw-home-label">{brand.name} for families</p>
             <h1 id="kw-home-title" className="kw-home-title kw-home-title--wide">What&apos;s changing in your family?</h1>
             <p className="kw-home-lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
+            <nav className="kw-home-more" aria-label="Device guides">
+              <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account?</Link>
+              <Link href="/guides/tablets" prefetch={false}>Set up an iPad or Fire tablet</Link>
+              <Link href="/guides/windows-pc" prefetch={false}>Set up a Windows laptop or PC</Link>
+            </nav>
+          </div>
+          <section className="container" aria-labelledby="kw-home-title">
             <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
               <span className="kw-home-urgent__label">Something has happened</span>
-              <span className="kw-home-urgent__text">A scam, a hacked account or a lost phone. Official numbers first. Free, no account.</span>
+              <span className="kw-home-urgent__text">Think you’ve been scammed? Official numbers first. Free, no account.</span>
               <span className="kw-home-urgent__cta">The first hour <span aria-hidden="true">→</span></span>
             </Link>
             <div className="kw-home-doors kw-home-doors--choices">
@@ -110,8 +121,8 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/* Why this matters, with the fictional example and the offer */}
         <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-about-title">
@@ -125,12 +136,28 @@ export default function HomePage() {
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
               </p>
-              {served("/everything-we-cover") && (
+              {showHomeEntries() && (
+                <div className="mt-5 grid gap-4 rounded-kw-lg border border-solid border-kw-border-strong bg-kw-surface p-4">
+                  <div role="group" aria-labelledby="first-phone-question">
+                    <h3 id="first-phone-question" className="m-0 text-base text-kw-strong">{firstPhoneQuestion}</h3>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Link className="button button-secondary" href="/first-phone#iphone" prefetch={false}>iPhone</Link>
+                      <Link className="button button-secondary" href="/first-phone#android" prefetch={false}>Android</Link>
+                    </div>
+                  </div>
+                  <Link className="flex min-h-12 flex-wrap items-center justify-between gap-2 text-kw-strong no-underline hover:underline"
+                    href="/first-hour" prefetch={false}>
+                    <strong>Worried about a call or text?</strong>
+                    <span className="kw-home-door__cta">Get free help <span aria-hidden="true">→</span></span>
+                  </Link>
+                </div>
+              )}
+              {servedPath("/everything-we-cover") && (
                 <p className="kw-home-more">
                   <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
                 </p>
               )}
-              <BuyBox sales={sales} />
+              <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
             </div>
             <FakeTextExample />
           </div>
@@ -150,8 +177,8 @@ export default function HomePage() {
                 wrong, for everyone from a first phone to a grandparent. One plan, one place.
               </p>
             </div>
-            <FullOffer served={served} compact />
-            {served("/what-you-get") && (
+            <FullOffer compact />
+            {servedPath("/what-you-get") && (
               <p className="kw-home-more">
                 <Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link>
               </p>
@@ -176,7 +203,7 @@ export default function HomePage() {
         </section>
 
         {/* Membership today */}
-        <section className="kw-home-section" aria-labelledby="kw-today-title">
+        {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-today-title">
           <div className="container kw-home-split">
             <div>
               <p className="kw-home-label">Membership today</p>
@@ -195,10 +222,10 @@ export default function HomePage() {
               <ol className="kw-home-checks">
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
-              <p className="kw-home-fine">{offer.alsoIncluded}</p>
+              {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* How we work */}
         <section className="kw-home-section kw-home-section--raised" aria-labelledby="kw-trust-title">
@@ -212,6 +239,7 @@ export default function HomePage() {
               <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
+            {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}
           </div>
         </section>
 
@@ -223,7 +251,7 @@ export default function HomePage() {
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
-                <BuyBox sales={sales} />
+                <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               </div>
             </div>
           </section>

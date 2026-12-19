@@ -1,0 +1,147 @@
+.screen {
+  padding-block: clamp(var(--kw-space-5), 5vw, var(--kw-space-8)) var(--kw-space-8);
+  color: var(--kw-color-text);
+  overflow-wrap: anywhere;
+}
+
+.screen :global(.kw-glass),
+.screen :global(.card),
+.screen :global(.price-card) {
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+}
+
+.screen :global(.kw-glass),
+.screen :global(.card) {
+  margin-bottom: var(--kw-space-5);
+}
+
+.screen :global(.kw-glass) > :first-child { margin-top: 0; }
+.screen :global(.kw-glass) > :last-child { margin-bottom: 0; }
+
+.intro > :is(h1, p),
+.screen :global(.featured) > p {
+  color: inherit;
+}
+
+/* Translucent chip fills would pick up the opposite theme on tinted glass. */
+.intro :global(.chip) {
+  background: var(--kw-color-surface);
+}
+
+/* Keep the heading and its background paired when blur is unavailable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .screen .intro {
+    background: var(--kw-color-accent);
+    color: var(--kw-color-text-on-accent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .screen .intro {
+    background: var(--kw-color-accent);
+    color: var(--kw-color-text-on-accent);
+  }
+}
+
+.screen :global(.price-card) {
+  min-height: 0;
+  gap: var(--kw-space-4);
+}
+
+.screen :global(.price-card) > :is(p, ul),
+.actions > p {
+  margin: 0;
+}
+
+.screen :global(.price-card) li {
+  font-size: var(--kw-text-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kw-space-3) var(--kw-space-5);
+  margin-block: var(--kw-space-5);
+}
+
+.screen a:not(:global(.button)) {
+  color: var(--kw-color-link);
+  text-underline-offset: 0.18em;
+}
+
+.screen :global(.featured) a:not(:global(.button)) {
+  color: inherit;
+}
+
+.screen nav a,
+.actions > p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kw-tap);
+}
+
+.screen nav p { margin: 0; }
+
+.screen nav [aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 0.15em;
+}
+
+.screen :global(.button) {
+  max-width: 100%;
+  padding: var(--kw-space-3) clamp(var(--kw-space-3), 4vw, var(--kw-space-5));
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.screen :global(.button-secondary) {
+  border-color: var(--kw-color-text-muted);
+}
+
+.screen label + button {
+  display: block;
+  margin-top: var(--kw-space-4);
+}
+
+.screen form + form,
+.screen :global(.card) button {
+  margin-top: var(--kw-space-4);
+}
+
+.screen input[type="checkbox"] {
+  accent-color: var(--kw-color-accent);
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: middle;
+}
+
+.code {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--kw-space-2);
+  padding-inline: var(--kw-space-3);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text);
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen :global(.button):active { transform: none; }
+}
+
+@media print {
+  .screen, .screen * {
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

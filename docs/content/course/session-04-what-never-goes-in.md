@@ -15,9 +15,38 @@ jumper in a photo and a street sign can together point to where a child lives or
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 4A.1, 4B.1 and 4C.1.
+
+**A · Adult, read this example**
+
+> I’d like a drawing of a dragon. My sketch has my address on the back. I keep it here and describe a green dragon with spotty wings instead.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?
+
+- A made-up shop with a stripy roof
+- Our street name and house number
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “A made-up shop with a stripy roof” The stripes give us a design without telling anyone where we live.
+- A · Try again — “Our street name and house number” Those details point to our home. What could we invent for the picture?
+- B · Adult, ask once. What could you describe without copying the chat?
+- C · Adult, ask once. How could you arrange a swap while keeping the rota at work?
+
+On A, hand over to the child for “A flag for the parade”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

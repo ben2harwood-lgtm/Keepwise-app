@@ -432,9 +432,9 @@ Now the part everyone braces for. I'm going to name the genuine risks at this ag
 
 [ON SCREEN: In-game spend — cap it, remove stored cards, check for refunds. National Gambling Helpline: 0808 8020 133. · Full playbook → Bearings/library/playbooks]
 
-**First cyberbullying.** Bullying roughly *doubles* between age eleven and fifteen, so this is often where it starts — and most of it now happens on a device. The move that helps most here is the cornerstone promise: that they can show you anything *without losing the phone* — the most evidence-aligned habit there is. *If it's happening:* **screenshot first** — evidence vanishes when you block — then block and report in-app, don't retaliate, and tell the school if classmates are involved. *Signpost:* **Childline, 0800 1111**, for them; and **Report Harmful Content** at reportharmfulcontent.com for non-criminal stuff. If it crosses into threats or harassment, that's the police on 101.
+**First cyberbullying.** Bullying roughly *doubles* between age eleven and fifteen, so this is often where it starts — and most of it now happens on a device. Agree that they can tell you anything *without losing the phone*. If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it. Note usernames and links instead. Then block and report in-app, don't retaliate, and tell the school if classmates are involved. *Signpost:* **Childline, 0800 1111**, for them; and **Report Harmful Content** at reportharmfulcontent.com for non-criminal stuff. If it crosses into threats or harassment, that's the police on 101.
 
-[ON SCREEN: Cyberbullying — screenshot first, then block & report. Childline 0800 1111 · reportharmfulcontent.com · Full playbook → Bearings/library/playbooks/cyberbullying]
+[ON SCREEN: Cyberbullying — note usernames and links, then block & report. Childline 0800 1111 · reportharmfulcontent.com · Full playbook → Bearings/library/playbooks/cyberbullying]
 
 **Accidental pornography exposure.** I'll be plain because pretending otherwise doesn't help: the Children's Commissioner puts the average age of first exposure in the UK at around thirteen, and a growing share is genuinely *accidental* — a feed, a link. Your network filters lower the odds; they don't eliminate them. So the real protection is that they're not *afraid* to tell you they saw something. *If it happens:* don't shame or punish — especially for an accident; shame just guarantees silence next time. Ask what they saw and how it felt, tighten the filters together, and if a child was *sent* such content by an adult, that's a safeguarding matter — **CEOP**, the school, or **NSPCC on 0808 800 5000**. And if something they've seen leaves them genuinely distressed, you don't have to handle that alone — there are people whose job this is.
 
@@ -442,7 +442,7 @@ Now the part everyone braces for. I'm going to name the genuine risks at this ag
 
 [ON SCREEN: If your child is struggling: Childline 0800 1111 · Shout (text) 85258 · Samaritans 116 123 · full list Bearings/emergency.]
 
-Notice the pattern across all four: the same calm move underneath every one. *Stay calm, don't blame, screenshot before you block, and signpost — don't try to be the emergency service yourself.* For anything live and dangerous, the route is always 999, CEOP, or the helplines. That's not you failing — that's you doing exactly the right thing.
+Notice the pattern across all four: the same calm move underneath every one. *Stay calm, don't blame, note usernames before you block, and signpost — don't try to be the emergency service yourself.* For anything live and dangerous, the route is always 999, CEOP, or the helplines. That's not you failing — that's you doing exactly the right thing.
 
 ---
 
@@ -680,7 +680,7 @@ Sextortion is a financially-motivated scam. Someone — usually pretending to be
 Here's how to have it — sideways, low-key, maybe prompted by something on the news:
 
 [ON SCREEN: The script —
-"There's a scam going round aimed at people your age. Someone pretends to be a teenager, gets flirty fast, gets a person to send a nude — then threatens to share it unless they pay. If that ever happens to you or a mate: stop, don't pay, don't delete anything, block them, and come to me. It's never the victim's fault, and it can be fixed."]
+"There's a scam going round aimed at people your age. Someone pretends to be a teenager, gets flirty fast, gets a person to send a nude — then threatens to share it unless they pay. If that ever happens to you or a mate: stop, don't pay, don't save or share the image, block them, and come to me. It's never the victim's fault, and it can be fixed."]
 
 Notice what that does. It names the threat without terrifying. It pre-loads the exact steps. And it ends on hope — it can be fixed — which is true, and which is what keeps a panicking teenager from doing the worst thing, which is paying or going silent.
 
@@ -732,13 +732,13 @@ We named it already; here are the steps clean, because they're the ones to know 
 [ON SCREEN, building:
 "STOP — don't continue the conversation.
 DON'T PAY — paying never ends it.
-DON'T DELETE — you need the evidence.
-SCREENSHOT the threats.
+Do not save, screenshot, copy, download or forward the image itself.
+Write down the words of any threat.
 TELL a trusted adult.
 REPORT to CEOP / Report Remove.
 999 if there's immediate risk."]
 
-Stop. Don't pay — paying never makes it stop, it marks them as someone who pays. Don't delete anything — that's the evidence. Screenshot the threats. Tell a trusted adult. And report to CEOP — that's ceop.police.uk/Safety-Centre — and to Report Remove, run by Childline with the Internet Watch Foundation, at childline.org.uk/remove, which can get a nude image of an under-eighteen taken down and pre-emptively blocked across platforms. If there's immediate danger, 999. UK authorities are clear children are not prosecuted for being the victim here. Your job is calm and signpost — not detective, not negotiator.
+Stop. Don't pay — paying never makes it stop, it marks them as someone who pays. Do not save, screenshot, copy, download or forward the image itself. Write down the words of any threat. Tell a trusted adult. And report to CEOP — that's ceop.police.uk/Safety-Centre — and to Report Remove, run by Childline with the Internet Watch Foundation, at childline.org.uk/remove, which can get a nude image of an under-eighteen taken down and pre-emptively blocked across platforms. If there's immediate danger, 999. UK authorities are clear children are not prosecuted for being the victim here. Your job is calm and signpost — not detective, not negotiator.
 
 [ON SCREEN: Sextortion — CEOP ceop.police.uk/Safety-Centre · Report Remove childline.org.uk/remove · 999 if immediate risk. Full playbook → /library/playbooks/sextortion.]
 
@@ -748,7 +748,7 @@ Stop. Don't pay — paying never makes it stop, it marks them as someone who pay
 
 Closely related: young people creating and sharing nude images, often consensually with a partner, which can then be forwarded or leaked. The conversation here is the awkward, brilliant one: "What kind of photos do you reckon are okay to send or post, and what isn't? I just want to know what you already think." And give them the gift of an excuse to use: "You can always blame me — 'my mum checks my phone' is a totally fine reason to say no."
 
-If an image is already out: stay calm, don't blame the child, screenshot any threats but don't save or forward the image itself, and use Report Remove at childline.org.uk/remove — an under-eighteen can report their own nude image to have it taken down and pre-emptively blocked. The reassurance you give is honest — UK police use something called Outcome 21 specifically to avoid criminalising children in consensual-sharing cases. So when you say "you won't be in trouble," you're telling the truth.
+If an image is already out: stay calm, don't blame the child. Do not save, screenshot, copy, download or forward the image itself. Write down the words of any threat and use Report Remove at childline.org.uk/remove — an under-eighteen can report their own nude image to have it taken down and pre-emptively blocked. The reassurance you give is honest — UK police use something called Outcome 21 specifically to avoid criminalising children in consensual-sharing cases. So when you say "you won't be in trouble," you're telling the truth.
 
 [ON SCREEN: Sharing images — Report Remove childline.org.uk/remove. Full playbook → /library/playbooks.]
 
@@ -762,9 +762,9 @@ Grooming is someone building trust with a child for abuse — and the one red fl
 
 ### Cyberbullying.
 
-[ON SCREEN: "Cyberbullying — screenshot first, then block."]
+[ON SCREEN: "Cyberbullying — note usernames and links, then block."]
 
-This is the one most likely to actually touch your child this year — and according to Ofcom, prevalence roughly doubles between age eleven and fifteen, so it climbs right through this band. The move that matters most here: agree, early, that they can show you anything without losing the phone. If it's happening: screenshot first — because evidence vanishes the moment you block — then block and report in-app, don't retaliate, and tell the school if classmates are involved; schools have to act even when it happens off-site. Non-criminal harmful content can go to Report Harmful Content at reportharmfulcontent.com. If it tips into threats or harassment, that's the police on 101. And Childline, 0800 1111, is there for your child directly.
+This is the one most likely to actually touch your child this year — and according to Ofcom, prevalence roughly doubles between age eleven and fifteen, so it climbs right through this band. Agree early that they can tell you anything without losing the phone. If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it. Note usernames and links instead. Then block and report in-app, don't retaliate, and tell the school if classmates are involved; schools have to act even when it happens off-site. Non-criminal harmful content can go to Report Harmful Content at reportharmfulcontent.com. If it tips into threats or harassment, that's the police on 101. And Childline, 0800 1111, is there for your child directly.
 
 [ON SCREEN: Cyberbullying — Report Harmful Content reportharmfulcontent.com · Childline 0800 1111 · police 101 if it's threats or harassment. Full playbook → /library/playbooks.]
 
@@ -1025,7 +1025,7 @@ Okay. The threats. I'm going to name the ones that are most salient at fifteen a
 
 **First, sextortion — and image-based abuse more broadly.** This was the headline risk in the thirteen-to-fourteen band, hitting boys hardest, and it absolutely continues here. Someone poses as a peer, gets flirty fast, persuades a young person to send a nude — then threatens to share it unless they pay. There's a newer wrinkle too: AI "nudify" tools can fake a nude from an ordinary photo.
 
-Here's the playbook, and it's worth your teen knowing it *cold*, for themselves or a mate: **Stop. Don't pay. Don't delete anything. Screenshot the threats. Block them. And tell a trusted adult.** Then report to **CEOP** — that's ceop.police.uk/Safety-Centre — and for taking an image down, **Report Remove**, run by the IWF and Childline at childline.org.uk/remove, which works for under-eighteens including for AI-generated fakes. If there's immediate danger, that's 999. What matters more here than any setting is your calm, non-blaming reaction — it's what lets them come to you in the first place. It is *never* the victim's fault, and it can be sorted.
+Here's the playbook, and it's worth your teen knowing it *cold*, for themselves or a mate: **Stop. Don't pay. Do not save, screenshot, copy, download or forward the image itself. Write down the words of any threat. Block them. And tell a trusted adult.** Then report to **CEOP** — that's ceop.police.uk/Safety-Centre — and for taking an image down, **Report Remove**, run by the IWF and Childline at childline.org.uk/remove, which works for under-eighteens including for AI-generated fakes. If there's immediate danger, that's 999. What matters more here than any setting is your calm, non-blaming reaction — it's what lets them come to you in the first place. It is *never* the victim's fault, and it can be sorted.
 
 **[ON SCREEN: "The full playbook → /library/playbooks/sextortion"]**
 
@@ -1033,7 +1033,7 @@ The full step-by-step is in the library at **Bearings/library/playbooks/sextorti
 
 **[ON SCREEN: "2 — Consensual-then-betrayed sharing & coercive control"]**
 
-**Second, the relationship version of that.** At this age relationships move online, and an image shared willingly with a partner can later be forwarded after a breakup, or used to control someone. Same calm response: don't blame, screenshot any threats, use Report Remove, and reassure them. Worth knowing so you can say it honestly — UK police use something called **Outcome 21** specifically to avoid criminalising children in consensual-sharing cases. Your teen is not going to be treated as a criminal for being a victim. That reassurance is true, so use it.
+**Second, the relationship version of that.** At this age relationships move online, and an image shared willingly with a partner can later be forwarded after a breakup, or used to control someone. Same calm response: don't blame them. Do not save, screenshot, copy, download or forward the image itself. Write down the words of any threat, use Report Remove and reassure them. Worth knowing so you can say it honestly — UK police use something called **Outcome 21** specifically to avoid criminalising children in consensual-sharing cases. Your teen is not going to be treated as a criminal for being a victim. That reassurance is true, so use it.
 
 **[B-ROLL: soft-focus shot of two phones on a table, screens dark — restraint, not melodrama]**
 
@@ -1097,7 +1097,7 @@ So let me leave you with something finishable. Not a project. Three things, this
 
 **Two — do one setting review *with* them, not at them.** Sit down together for ten minutes. On Snapchat, check *Contact Me* is set to Friends and Ghost Mode is on. If they're on Discord, set up Family Centre together. Frame it out loud as safety, not control — and let them show you how it works. That role-reversal, where they're the expert, is doing more good than the toggle itself.
 
-**Three — agree the "what we'd do if…" plan.** Five minutes. *"If anything ever went wrong with an image or a message — a leak, a threat, a scam — here's what we'd do together: we don't panic, we don't delete, we screenshot, and we sort it out. As a team."* You're rehearsing calm before you ever need it.
+**Three — agree the "what we'd do if…" plan.** Five minutes. *"If anything ever went wrong with an image or a message — a leak, a threat, a scam — here's what we'd do together: we stay calm, we don't save or share the image, and we sort it out. As a team."* You're rehearsing calm before you ever need it.
 
 **[ON SCREEN: final card — "Coach, don't seize control. Keep the relationship intact, and they keep coming back."]**
 
@@ -1271,13 +1271,13 @@ Fraud is one of the online harms people are most likely to run into — for adul
 
 ### Threat 3 — Sextortion, via adult channels
 
-[ON SCREEN] **Threat: sextortion.** *Stop · don't pay · don't delete · screenshot · tell · report.*
+[ON SCREEN] **Threat: sextortion.** *Stop · don't pay · don't save or share the image · tell · report.*
 
 This one I'll slow down for, because the routes change at eighteen and this is the crux of the handover.
 
 Financially-motivated sextortion — where someone poses as a peer, gets flirty fast, gets a nude sent, then threatens to share it unless they're paid — has, per **CEOP** and the **NCA**, hit teenage boys especially hard, and it doesn't politely stop on someone's eighteenth birthday. So your near-adult needs the response *memorised*, the way they know to dial 999:
 
-> **Stop. Don't pay. Don't delete anything. Block them. Screenshot the threats. And tell someone.** It is never the victim's fault, and it can be sorted.
+> **Stop. Don't pay. Do not save, screenshot, copy, download or forward the image itself. Block them and tell someone.** It is never the victim's fault, and it can be sorted.
 
 [ON SCREEN] **The route changes at 18:** *Under 18 → Report Remove (childline.org.uk/remove). At 18+ → StopNCII.org · Revenge Porn Helpline (revengepornhelpline.org.uk · 0345 6000 459).*
 

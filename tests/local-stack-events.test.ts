@@ -30,6 +30,20 @@ describe("KW-A8 made-up events match what the app accepts", () => {
 });
 
 describe("KW-A8 the price lives in one place", () => {
+  it("lists the complete hosted SQL install with the notice and billing dependencies in order", () => {
+    const notes = readFileSync(join(ROOT, "docs/launch/HOSTED_SETUP_NOTES.md"), "utf8");
+    const hosted = [...notes.matchAll(/^\d+\. `(supabase\/[^\x60]+\.sql)`/gm)].map(match => match[1]);
+    expect([...hosted].sort()).toEqual([...SQL_FILES].sort());
+    for (const files of [hosted, SQL_FILES]) {
+      let previous = -1;
+      for (const name of ["kws_start_now", "kwn_confirmation", "kwn_ack", "kwn_cancellation",
+        "kwn_cancellation_dates", "kws_gift", "kws_family_plans"]) {
+        const index = files.indexOf(`supabase/migrations/${name}.sql`);
+        expect(index, name).toBeGreaterThan(previous);
+        previous = index;
+      }
+    }
+  });
   it("the SQL files exist, in order, and the last word on amounts is a bound, not a price", () => {
     for (const file of SQL_FILES) expect(existsSync(join(ROOT, file)), file).toBe(true);
     expect(SQL_FILES.indexOf("supabase/migrations/kwa8_intent_amount.sql"))

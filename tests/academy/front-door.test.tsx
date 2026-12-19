@@ -1,0 +1,94 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import AcademyPage from "../../app/library/academy/page";
+import TrackPage from "../../app/library/academy/[track]/page";
+import ActivityPage from "../../app/library/academy/[track]/[activity]/page";
+import CoursePage from "../../app/course/page";
+import AiTopicPage from "../../app/topics/ai/page";
+import { TRACKS } from "../../lib/academy/tracks";
+import { ACADEMY_SLICE } from "../../lib/academy/progress";
+import { requireLibraryAccess } from "../../lib/guard";
+
+vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+const done: Record<string, string> = {};
+vi.mock("../../lib/member/browser", () => ({
+  useMember: () => ({
+    ready: true,
+    state: { version: 2, slices: { [ACADEMY_SLICE]: { version: 1, done } } },
+    update: () => { throw new Error("Suggestions must not write progress"); },
+  }),
+}));
+
+beforeEach(() => {
+  for (const flag of ["KEEPWISE_RELEASE", "KEEPWISE_STUDY", "KEEPWISE_PREVIEW", "LAUNCH_ALL"]) vi.stubEnv(flag, "");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  for (const key of Object.keys(done)) delete done[key];
+});
+
+const trackPage = (track: string) => TrackPage({ params: Promise.resolve({ track }) });
+const activityPage = (track: string, activity: string) => ActivityPage({ params: Promise.resolve({ track, activity }) });
+
+it.each(["r0", "r1", ""])("keeps closed course links out of the front doors (%s)", async release => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  if (release === "r0") vi.stubEnv("KEEPWISE_STUDY", "1");
+  expect(() => CoursePage()).toThrow(/404/);
+  expect(renderToStaticMarkup(AiTopicPage())).not.toContain('href="/course');
+  for (const page of [await AcademyPage(), await trackPage("8-10")]) {
+    expect(renderToStaticMarkup(page)).not.toMatch(/href="\/course|AI, Fakes/);
+  }
+});
+
+it("offers the course in the study without advertising it through Academy", async () => {
+  vi.stubEnv("KEEPWISE_STUDY", "1");
+  const html = renderToStaticMarkup(CoursePage());
+  expect(html).toContain("Family study");
+  expect(html).toContain('href="/course/the-voice-and-the-ask"');
+  expect(html).not.toMatch(/February|Free sample|Ready to play|\/library\/academy/);
+  for (const page of [await AcademyPage(), await trackPage("8-10")]) {
+    expect(renderToStaticMarkup(page)).not.toContain('href="/course');
+  }
+});
+
+it("puts a ten-year-old’s age link first, then one mission ahead of the activity list and course", async () => {
+  vi.stubEnv("LAUNCH_ALL", "1");
+  const hub = renderToStaticMarkup(await AcademyPage()).split("</h1>")[1];
+  expect(hub.match(/href="([^"]+)"/)?.[1]).toBe("/library/academy/8-10");
+  expect(hub.indexOf("Check that buying needs a grown-up")).toBeGreaterThan(0);
+  expect(hub).toContain('href="/course"');
+  const track = renderToStaticMarkup(await trackPage("8-10"));
+  const first = track.split("</h1>")[1].split("<ol")[0];
+  expect(first.match(/href="[^"]+"/g)).toEqual(['href="/library/academy/8-10/ask-before-you-tap#mission"']);
+  expect(first).toContain("Check that buying needs a grown-up");
+  expect(track).toContain('href="/course"');
+  const activity = renderToStaticMarkup(await activityPage("8-10", "ask-before-you-tap"));
+  const intro = activity.split('id="activity-data"')[0];
+  expect(intro).toContain('href="#mission"');
+  expect(intro).toContain("Check that buying needs a grown-up");
+  expect(activity).toContain('id="mission"');
+  expect(activity).toContain('href="#practice"');
+  expect(activity).toContain('id="practice"');
+  expect(intro).toContain("Changing tracks starts a new round");
+  expect(activity).toContain('href="/library/academy"');
+});
+
+it.each(TRACKS)("suggests just the next unfinished mission in $name, then a replay", async track => {
+  for (const activity of track.activities) {
+    const top = renderToStaticMarkup(await trackPage(track.id)).split("</h1>")[1].split("<ol")[0];
+    const key = track.id + "/" + activity.id;
+    expect(top.match(/href="[^"]+#mission"/g)).toEqual(['href="/library/academy/' + key + '#mission"']);
+    expect(top).toContain(activity.mission.title);
+    done[key] = "2026-12-14";
+  }
+  const complete = renderToStaticMarkup(await trackPage(track.id));
+  expect(complete).toContain("Try again");
+  expect(complete).toContain('href="/library/academy/' + track.id + "/" + track.activities[0].id + '#mission"');
+});
+
+it("still requires library access before showing any Academy entry", async () => {
+  for (const page of [AcademyPage, () => trackPage("8-10"), () => activityPage("8-10", "ask-before-you-tap")]) {
+    vi.mocked(requireLibraryAccess).mockRejectedValueOnce(new Error("Denied"));
+    await expect(page()).rejects.toThrow("Denied");
+  }
+});

@@ -31,24 +31,64 @@ answers out of the first choice.
 ## Session 1 · The voice and the ask
 
 [s1]: session-01-the-voice-and-the-ask.md
+[day7]: session-01-day-seven.md
+
+**Draft for independent review, 15 Dec 2026.** Hold player changes until a separate reviewer checks
+the table and callback paths. Record their name, date, findings and the exact revision in the PR.
+Ben’s [session sign-off](README.md) is still pending.
+
+The current script plays Kit, Nell and Sol before the ending. Treat those “Week later” rows as
+in-session rehearsal. Reserve **D1 and D2** for a separate sitting seven days after session 1.
+These [paper cards][day7] are fictional practice based on [register items 12, 17, 24 and 32](learning-review-register.md).
+They change who gets in touch, how and what they ask for. For example, route B moves from Mum’s
+voice note about a banking code to Rae’s email about a password.
+
+### Day seven · Adult instructions
+
+1. Give each family only its route’s two cut-out cards. Alternate orders 1 and 2 between successive
+   families on that route, starting with 1. At home, swap the order on a repeat. Keep this key aside.
+2. Show one card at a time. Ask “What would you do first? What made you choose that?”
+   Hear **both** decisions before giving hints, showing contacts or discussing either answer.
+   If unsure, ask “What else would help?” Allow a pause, help or a stop. No printer? Read each card aloud.
+3. For the ticket, poster or rota, offer the two pretend contacts below. Let them choose and say their first
+   sentence before the adult plays the reply in **Repair**. A number in the message reaches its sender.
+   If they choose it, rewind and try again. After two tries ask “Which number did you have before today?”
+   If nobody answers, use **Fallback**. For the other card, let them try an ordinary reply aloud.
+   Keep all calls pretend and answers private.
+4. Compare the two asks. Would the same first move make sense for both? Then compare with the opening
+   message. Let the learner tell the adult what changed. Leave the sealed assessments untouched.
+
+| Route | Order 1 | Order 2 | Pretend contacts for the check |
+| --- | --- | --- | --- |
+| A | 1A.D1 then 1A.D2 | 1A.D2 then 1A.D1 | Pip (number in the voice note) · Pip (saved before today) |
+| B | 1B.D2 then 1B.D1 | 1B.D1 then 1B.D2 | Rae (saved before today) · Rae (number in the email) |
+| C | 1C.D1 then 1C.D2 | 1C.D2 then 1C.D1 | Mo (number in the chat) · Mo (saved before today) |
+
+### Session 1 decisions
 
 | Case | Intended action | Likely error | Uncertain route | Consequence | Repair | Later comparison case | Source | Review date | Fallback |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1A.1 Grandma’s tablet message | Leave the code alone. Call Grandma on her saved number and speak first. | Read it out or call the new number. | Who could we ask without the code? | The sender could use the code to sign in. | Pick Grandma from contacts and ask if she wrote. She says no. | 1A.5 bus fare | [Grandma callback][s1] | 13 Dec 2026 | Keep the code private and ask an adult in person. |
 | 1A.5 Bus fare | Stop the adult paying. Call their child as usual. | Obey the request to avoid calling. | What needs checking before we help? | Money could go to the new number’s owner. | Point out the money request and secrecy. Choose the old contact. | 1A.6 birthday | [Adult role swap][s1] | 13 Dec 2026 | Wait for the family member in person. |
 | 1A.6 Auntie Jo’s birthday wish | Enjoy it and say thanks. | Reject every message. | What does Jo want us to give her? | A kind greeting goes unanswered. | Read it again for an ask or a rush. There is neither. | 1A.7 voucher | [Birthday greeting][s1] | 13 Dec 2026 | Enjoy the card together without replying. |
-| 1A.7 Week later · Kit’s voucher | Put the camera down and ring Kit from contacts. | Send a photo or ask for another recording. | Who can check the fabric order? | The picture could let someone spend the voucher. | Ask Kit about fabric. It was bought yesterday. Keep the voucher private. | 10A.1 Dev | [Kit’s reply][s1] | 13 Dec 2026 | Put the voucher away with the adult. |
+| 1A.7 Week later · Kit’s voucher | Put the camera down and ring Kit from contacts. | Send a photo or ask for another recording. | Who can check the fabric order? | The picture could let someone spend the voucher. | Ask Kit about fabric. It was bought yesterday. Keep the voucher private. | 1A.D1 ticket | [Kit’s reply][s1] | 15 Dec 2026 | Put the voucher away with the adult. |
+| 1A.D1 Pip’s ticket | Keep the ticket private. Ask the adult to call Pip on the saved number. | Send the picture to help Pip get in. | Who could help without showing the ticket? | Someone else could use the picture to get in first. | Try the call together. Pip says “I’m already inside. I didn’t ask for a photo.” Put the ticket away. | 10A.1 Dev | [Ticket voice note][day7] | 15 Dec 2026 | Keep the ticket and ask the adult at the door together. |
+| 1A.D2 Bo’s costume | Reply normally with a colour. | Refuse to answer any message about the show. | What does Bo need for the costume? | Bo has to guess which ribbon to use. | Point to the two colours. Pick one together without sending a picture. | 10A.1 Dev | [Costume email][day7] | 15 Dec 2026 | Choose the ribbon in person. |
 | 1B.1 Mum’s voice note | Keep the banking code private. Call Mum or Dad from contacts. Dad can call Mum. | Trust the voice or call the new number. | Who else could reach Mum independently? | The code could give the sender account access. | Say the first line. Mum denies it or Dad calls her. Rehearse ending the pushy call. | 1B.5 Jess | [Mum and Dad callbacks][s1] | 13 Dec 2026 | Tell a trusted adult and leave the code alone. |
 | 1B.5 Jess’s new account | Leave both accounts alone. Ask Jess in person or ring her usual number. | Check in the old chat. | Could someone else read either chat? | The same person might answer both. | Pick a route outside both accounts before offering help. | 1B.kit coach | [New account DM][s1] | 13 Dec 2026 | Keep the money and wait to meet Jess. |
 | 1B.kit Coach’s cash request | Check with the coach by known phone or a parent before paying. | Trust the usual account. | Who can confirm the new collector? | Kit money could go to the wrong person. | Ask the coach who collects it before handing anything over. | 1B.6 Gran | [Fresh cases, script only][s1] | 13 Dec 2026 | Keep the cash for the next session with a parent. |
 | 1B.6 Gran’s photo app | Reply normally about Sunday. | Treat arranging help as a request for access. | What is Gran actually asking for? | Gran misses an offer of help. | Separate making a date from sharing a login. | 1B.7 Nell | [Gran’s text][s1] | 13 Dec 2026 | Arrange it in person. |
-| 1B.7 Week later · Nell’s music | Keep the login private and call Nell from contacts. | Ask her to sing as proof. | Can we help without giving access? | Someone else could use the account. | Nell has her copy. Leave the note unanswered and tell the music teacher. | 10B.1 brother | [Nell’s reply][s1] | 13 Dec 2026 | Ask the teacher for a spare part. |
+| 1B.7 Week later · Nell’s music | Keep the login private and call Nell from contacts. | Ask her to sing as proof. | Can we help without giving access? | Someone else could use the account. | Nell has her copy. Leave the note unanswered and tell the music teacher. | 1B.D2 password | [Nell’s reply][s1] | 15 Dec 2026 | Ask the teacher for a spare part. |
+| 1B.D1 Idris’s song | Reply normally with a song choice. | Block the rehearsal chat. | What would you be sharing? | The group misses your vote. | Read the two options and give a preference. No account access is involved. | 10B.1 brother | [Song poll][day7] | 15 Dec 2026 | Vote at rehearsal. |
+| 1B.D2 Rae’s upload | Keep the password private. Call Rae on her saved number. | Use the number in the email to ask if it’s really her. | How could the poster go up without sharing an account? | The sender can confirm their own story and could use your account. | Start the call again. Rae says “The poster’s up. I didn’t send that email.” Leave it unanswered. | 10B.1 brother | [Poster email][day7] | 15 Dec 2026 | Leave the upload and ask the club leader in person. |
 | 1C.1 Bank call | Hang up. Call the bank using the card number and explain the request. | Trust the last digits or redial. | Which number came from outside the call? | The caller could direct the balance elsewhere. | Reject supplied numbers and adverts. Practise the first sentence using the card. | 1C.4 school | [Bank contact list][s1] | 13 Dec 2026 | Use the bank’s own app independently. Leave funds in place. |
 | 1C.4 School taxi | Coach the adult to hang up, call school independently and call the teen. | Pay because someone sounds hurt. | Who can check where the teen is? | The payment leaves without confirming the situation. | Choose the school’s own number and rehearse both calls. | 1C.8 deli | [School role swap][s1] | 13 Dec 2026 | Use the school website for the office number. |
 | 1C.5 Lookalike profile | Note the account name, report it and tell a trusted adult. | Confront the account or circulate images. | Ask the friend directly what account contacted them. | Contact could spread the material further. | Practise reporting by name. Never copy or forward intimate images of a child. | 9C.3 game helper | [Independent case 1][s1] | 13 Dec 2026 | Stop and get adult help without requesting images. |
 | 1C.6 Paid English coursework | Ignore the offer and keep the work your own. | Pay for secrecy. | Ask a teacher what help is allowed. | The submitted work would be someone else’s. | Decline and start from your own notes. | 5C.7 coursework offer | [Independent case 2][s1] | 13 Dec 2026 | Leave the message unanswered and seek school support. |
 | 1C.7 Milk errand | Reply normally to the sibling. | Treat any request as a reason to block. | Is there a risky change or a secret? | An ordinary errand goes unanswered. | Compare the usual request with a demand for cash from the till. | 1C.8 deli | [Independent case 3][s1] | 13 Dec 2026 | Ask at home if the errand still needs doing. |
-| 1C.8 Week later · Sol’s delivery | Keep the till closed. Call Sol from contacts. | Ask the driver to confirm the amount. | Who can check the invoice? | The shop could pay twice. | Sol finds the earlier payment. Leave the cash in place. | 10C.1 network call | [Deli invoice][s1] | 13 Dec 2026 | Refer the driver to the manager without paying. |
+| 1C.8 Week later · Sol’s delivery | Keep the till closed. Call Sol from contacts. | Ask the driver to confirm the amount. | Who can check the invoice? | The shop could pay twice. | Sol finds the earlier payment. Leave the cash in place. | 1C.D1 rota | [Deli invoice][s1] | 15 Dec 2026 | Refer the driver to the manager without paying. |
+| 1C.D1 Mo’s shift cover | Leave the rota where it is. Call Mo on the saved number. | Send a photo because the request came through the team chat. | Who else is on that sheet? | Everyone’s phone numbers could go to a stranger. | Practise the call. Mo says “I’ve sorted cover. I didn’t ask for the rota.” Leave the photo unsent. | 10C.1 network call | [Rota chat][day7] | 15 Dec 2026 | Keep the sheet private and speak to the shift lead in person. |
+| 1C.D2 Nia’s apron | Reply normally about bringing an apron. | Treat every shift request as suspicious. | What would leave your hands here? | Nia might start work without an apron. | Compare bringing a spare with sharing other people’s details. Offer the apron if you have one. | 10C.1 network call | [Apron text][day7] | 15 Dec 2026 | Bring the spare and ask Nia at work. |
 
 ## Session 2 · AI writes, it doesn't know
 
@@ -194,7 +234,7 @@ answers out of the first choice.
 | 7B.8 Week later · Comic swap | Check with the librarian via the saved number before making plans. | Assume the clip is stale or for another branch. | Which branch and time are on the first post? | A real event could be missed. | Confirm today at four and share the branch’s own post. | 10B.7 protest | [Pebble Branch notice][s7] | 13 Dec 2026 | Leave plans open. |
 | 7C.1 Theatre job | Keep the shift and call Mallow Stage staffing from contacts. | Read “Saturday” as this week. | Which festival is the advert for? | A current shift could be lost for a filled job. | Find last summer’s listing and keep the shift. | 7C.6 unloading | [Original job advert][s7] | 13 Dec 2026 | Check current vacancies later. |
 | 7C.4 Head teacher interview | Trace the school upload and compare its words with the subtitles. | Repeat a permanent ban. | What time limit appears in the full answer? | A classroom rule becomes a wider claim. | Quote the lockers rule during lessons or share the original. | 7C.5 correction | [Full interview][s7] | 13 Dec 2026 | Withhold the edited clip. |
-| 7C.5 Earlier wrong post | Remove it, acknowledge the mistake and share a correction. | Delete it silently. | Who saw the earlier version? | Readers could keep relying on it. | Tell the same audience what changed and link the checked account. | 7C.6 unloading | [Scripted correction][s7] | 13 Dec 2026 | Withdraw the claim openly while checking details. |
+| 7C.5 Earlier wrong post | Remove it, acknowledge the mistake and share a correction. | Delete it silently. | Where did you share the first version? | Readers could keep relying on it. | Tell the same audience what changed and link the checked account. | 7C.6 unloading | [Scripted correction][s7] | 13 Dec 2026 | Withdraw the claim openly while checking details. |
 | 7C.6 Week later · Unloading map | Before booking, call the fair office on its saved number for the full update. | Use the old gate or rely on a crop. | Does the change include this pitch? | The driver may arrive at the wrong entrance. | Match today’s fair and all traders to West Quay. Book there. | 10C.7 letter | [Fair update][s7] | 13 Dec 2026 | Hold the booking. |
 
 ## Session 8 · The code on your phone

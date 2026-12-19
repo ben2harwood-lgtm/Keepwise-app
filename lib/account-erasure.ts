@@ -5,7 +5,7 @@ import type { CheckoutIntent } from "./checkout";
 import { nativeTerminalUnpaid, stripeConfig } from "./billing/fulfilment";
 import { appOrigin } from "./auth/policy";
 
-export type TerminalProof = { intent: string; provider_session: string };
+export type TerminalProof = { intent: string; provider_session: string | null; billing_off?: true };
 type TerminalUnpaid = (intent: CheckoutIntent) => Promise<string>;
 const nativeTerminal: TerminalUnpaid = async intent => {
   const config = stripeConfig(); const origin = appOrigin();
@@ -21,15 +21,19 @@ const nativeTerminal: TerminalUnpaid = async intent => {
 export async function terminalProofs(db: SupabaseClient, userId: string,
   terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<TerminalProof[]> {
   const pending = await db.from("billing_intents")
-    .select("id,tier,amount_pence,currency,price_id,session_id,created_at,provider_context")
+    .select("id,tier,plan,amount_pence,currency,price_id,session_id,created_at,provider_context")
     .eq("user_id", userId).is("paid_at", null).eq("refunded", false).is("retired_at", null);
   if (pending.error || !pending.data) throw new Error("payment_in_progress");
   const proofs: TerminalProof[] = [];
   for (const row of pending.data) {
+    if (process.env.BILLING_MODE === "off") {
+      proofs.push({ intent: row.id, provider_session: row.session_id, billing_off: true });
+      continue;
+    }
     if (!row.session_id) throw new Error("payment_in_progress");
     let provider_session: string;
     try {
-      provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, amountPence: row.amount_pence,
+      provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence,
         currency: row.currency, priceId: row.price_id, sessionId: row.session_id,
         createdAt: row.created_at, providerContext: row.provider_context });
     } catch { throw new Error("payment_in_progress"); }
@@ -45,15 +49,15 @@ export async function eraseAccount(db: SupabaseClient, userId: string, subject: 
   const proofs = await terminalProofs(db, userId, terminalUnpaid);
   const result = await db.rpc("kwe_erase_account", { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs });
   if (result.error) throw new Error(result.error.message.includes("payment_in_progress") ? "payment_in_progress"
-    // KW-S2: a membership that can still renew is ended first (cancel or refund on the account page).
+    : result.error.message.includes("cancellation_pending") ? "cancellation_pending"
     : result.error.message.includes("subscription_live") ? "subscription_live" : "erasure_unavailable");
 }
 
 export const ERASURE_COOKIE = "kw_erasure_retry";
 export const receiptHash = (receipt: string) => createHash("sha256").update(receipt).digest("hex");
 export function erasureReceipt(subject: string): string {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) throw new Error("erasure_unavailable");
+  const key = process.env.ERASURE_RECEIPT_SECRET;
+  if (!key || key.trim().length < 32 || key === process.env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("erasure_unavailable");
   return createHmac("sha256", key).update(`account-erasure:${subject}`).digest("hex");
 }
 export async function deleteProviderUser(db: SupabaseClient, subject: string): Promise<void> {
@@ -70,4 +74,17 @@ export async function finishErasure(db: SupabaseClient, receipt: string,
   await removeProvider(job.data.subject);
   const done = await db.from("kwe_erasure_jobs").update({ subject: null }).eq("receipt_hash", hash);
   if (done.error) throw new Error("erasure_unavailable");
+}
+
+export function freshForDeletion(issuedAt: number | undefined, now = Date.now()) {
+  if (!issuedAt || !Number.isSafeInteger(issuedAt)) return false;
+  const age = now - issuedAt * 1000;
+  return age >= 0 && age < 600_000;
+}
+
+export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean }> {
+  const { data, error } = await db.rpc("kwe_deletion_state", { adult });
+  if (error || typeof data?.pending !== "boolean" ||
+      (data.due !== null && !Number.isFinite(Date.parse(data.due)))) throw new Error("erasure_unavailable");
+  return data;
 }

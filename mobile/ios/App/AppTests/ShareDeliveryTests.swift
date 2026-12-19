@@ -184,6 +184,18 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertNil(ShareLink.checkURL(site: "https://keepwise.uk", text: "  \n "))
     }
 
+    func testDeletionInApp() {
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete")))
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account")))
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/%64elete-account/")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete/extra")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account/extra")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/gift")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/api/billing/checkout")))
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account")))
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "capacitor://localhost/account-deletion.html")))
+    }
+
     func testStoreRulesBlockBuying() {
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/checkout")))
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/../Pricing/")))

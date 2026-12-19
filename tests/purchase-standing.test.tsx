@@ -62,7 +62,7 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
   });
   it("a paid binding survives a provider outage before the invoice sets paid_at", async () => {
     configure();
-    const subscription = { id: "s", intent_id: bound.id, user_id: adult.id, status: "incomplete",
+    const subscription = { id: "s", intent_id: bound.id, user_id: adult.id, plan: "family-year", status: "incomplete",
       provider_subscription: "sub_first", access_starts: "2027-05-25", current_period_end: "2028-05-25" };
     const db = { from: (table: string) => ({ select: () => ({ eq: () => table === "billing_intents"
       ? { eq: () => ({ data: [bound] }) }

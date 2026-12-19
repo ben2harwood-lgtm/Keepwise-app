@@ -9,6 +9,28 @@
   overflow-wrap: anywhere;
 }
 
+.invitations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2) var(--kw-space-4);
+  margin-bottom: var(--kw-space-4);
+}
+
+.invitations a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--kw-color-link);
+  font-weight: 600;
+}
+
+.panel .suggestion {
+  max-width: 100%;
+  white-space: normal;
+  padding-block: var(--kw-space-2);
+  line-height: var(--kw-leading-body);
+}
+
 .title {
   margin: 0 0 var(--kw-space-3);
   color: var(--kw-color-text-strong);
