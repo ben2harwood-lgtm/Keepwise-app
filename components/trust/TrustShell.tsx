@@ -18,7 +18,7 @@ export type TrustHref = (typeof TRUST_PAGES)[number]["href"];
 
 /** Header, hero and sub-navigation shared by every trust centre page. Server component, no client JavaScript. */
 export function TrustShell({ current, title, lede, children, crumb }: {
-  current: TrustHref;
+  current: TrustHref | "/about";
   /** A page below a sub-navigation page (an evidence card) shows its parent here. */
   crumb?: { href: string; label: string };
   title: string;
@@ -57,7 +57,7 @@ export function TrustShell({ current, title, lede, children, crumb }: {
         </section>
         <div className={`narrow ${styles.body}`}>{children}</div>
       </main>
-      <SiteFooter />
+      <SiteFooter companySurface={current === "/about" ? current : undefined} />
     </>
   );
 }

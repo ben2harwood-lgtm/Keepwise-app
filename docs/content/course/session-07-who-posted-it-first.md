@@ -13,9 +13,38 @@ convincing captions and voices to real footage. The date and place it first appe
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 7A.1, 7B.1 and 7C.1.
+
+**A · Adult, read this example**
+
+> A post says the seed stall is closed. I find the gardener’s first post. It was closed last winter. Today’s update says it’s open, so I leave the old post alone.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A picture of a notice says the puppet show has moved. I’ve paused before passing it on. Where shall we check which show it means?
+
+- Look at when our friend shared the picture
+- Find the theatre’s original notice and latest update
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “Look at when our friend shared the picture” That tells us when our friend shared it. Where could we find the date of the show itself?
+- A · Continue — “Find the theatre’s original notice and latest update” The theatre moved last week’s show. We can leave the old notice out of today’s chat.
+- B · Adult, ask once. How could you tell which rehearsal that room change was for?
+- C · Adult, ask once. How would you check which festival the advert belongs to?
+
+On A, hand over to the child for “The missing banner”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

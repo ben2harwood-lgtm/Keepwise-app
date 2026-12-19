@@ -87,6 +87,7 @@ export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Appl
 }
 
 export function FirstPhonePlanView({
+  children,
   plan,
   isMember,
   notice = null,
@@ -98,6 +99,7 @@ export function FirstPhonePlanView({
   kept = false,
   onKeep,
 }: {
+  children?: React.ReactNode;
   plan: Plan<PublicStep>;
   isMember: boolean;
   /** Server-made words for a refunded, pending or confirming purchase; shown instead of the buy box. */
@@ -153,7 +155,7 @@ export function FirstPhonePlanView({
         ) : notice ? (
           notice
         ) : (
-          <div data-kw-buy=""><BuyBox withFree={false} sales={sales} /></div>
+          <div data-kw-buy=""><BuyBox withFree={false} sales={sales}>{children}</BuyBox></div>
         )}
       </section>
 
@@ -256,7 +258,13 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }: { facts: FactSet<PublicStep>; isMember: boolean; notice?: React.ReactNode; sales?: boolean }) {
+export function FirstPhonePlan({ children, facts, isMember, notice = null, sales = true }: {
+  children?: React.ReactNode;
+  facts: FactSet<PublicStep>;
+  isMember: boolean;
+  notice?: React.ReactNode;
+  sales?: boolean;
+}) {
   const [plan, setPlan] = useState<Plan<PublicStep> | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [kept, setKept] = useState(false);
@@ -351,7 +359,9 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
         onClear={clear}
         kept={kept}
         onKeep={keepAnswers}
-      />
+      >
+        {children}
+      </FirstPhonePlanView>
       <input
         ref={fileInput}
         type="file"

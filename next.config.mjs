@@ -10,7 +10,17 @@ const preview = process.env.KEEPWISE_PREVIEW ?? "";
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
+  async headers() {
+    // Keep purchase IDs and signed unsubscribe links out of cross-origin referrers
+    // while preserving the Origin header on same-origin form POSTs.
+    return ["/account/:path*", "/emails/unsubscribe", "/library/emails"].map((source) => ({
+      source,
+      headers: [{ key: "Referrer-Policy", value: "same-origin" }],
+    }));
+  },
   env: {
+    KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
+    KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
