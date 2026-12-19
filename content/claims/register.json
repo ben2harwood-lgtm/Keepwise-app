@@ -4607,7 +4607,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4624,7 +4626,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4641,12 +4645,14 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
       "id": "CLM-1018",
-      "wording": "I've worked in education for years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly.",
+      "wording": "I've worked in education for 15 years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly.",
       "sources": [
         "content/trust/people.json"
       ],
@@ -4658,7 +4664,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4674,7 +4682,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4690,7 +4700,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4706,7 +4718,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4722,7 +4736,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4754,7 +4770,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -4770,7 +4788,9 @@
       "evidence": "Ben-only About page brief, 18 December 2026. Ben to confirm the wording and, for credentials and story, that it is true, before publication.",
       "scope": "Ben only. No adviser or institutional endorsement. Not shown until approved.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7703,7 +7723,9 @@
       "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
       "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7720,7 +7742,9 @@
       "evidence": "17 December brief. Ben to confirm his own details and permission before publication.",
       "scope": "Confirmed profile only. Ben supplies his own story separately.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7864,7 +7888,9 @@
       "evidence": "NCSC and JAMA Pediatrics evidence cards, Ofcom and UK government digests in content/research. Ben to confirm independence.",
       "scope": "Internal links to cited sources only.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7882,7 +7908,9 @@
       "evidence": "NCSC and JAMA Pediatrics evidence cards, Ofcom and UK government digests in content/research. Ben to confirm independence.",
       "scope": "Internal links to cited sources only.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -7962,7 +7990,9 @@
       "evidence": "Guide updatedAt as used by lib/trust/freshness.ts.",
       "scope": "Historical check of this guide only.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     }
   ]
