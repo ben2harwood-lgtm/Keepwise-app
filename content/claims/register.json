@@ -4082,6 +4082,455 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
+      "id": "CLM-3201",
+      "wording": "A first phone opens the app store, AI chat apps included. Family approvals give you a say before a new app goes on, but only if the request reaches you.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "Apple Ask to Buy and Google Family Link approval help pages (linked from /guides/first-iphone and /guides/first-android); AI chat apps are listed in both stores.",
+      "scope": "60-word newsletter item (outreach T1, T2-T6, T14).",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3202",
+      "wording": "Test it together: on your child's phone, ask for a free app they've never had, and see which adult's phone gets the request.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "Same test as approved CLM-267/268 and CLM-192/193.",
+      "scope": "60-word newsletter item.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3203",
+      "wording": "KeepWise checks each step against Apple's and Google's own help pages; each guide shows the date checked.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "Guides list Apple and Google sources with lastChecked dates (lib/first-phone/plan publicFacts). No outside reviewer.",
+      "scope": "Footnote under the first-phone item. Must not imply outside review.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3204",
+      "wording": "I've been an educator for 15 years, teaching in international schools, and I'm a father.",
+      "sources": [
+        "docs/marketing/outreach-v4.md",
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben's settled bio (standing rules, 19 Dec).",
+      "scope": "Founder credential in outreach T1, FF and the founder video.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3205",
+      "wording": "KeepWise is my small business and will later sell a paid family membership;",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "access",
+      "evidence": "lib/release.ts: paid opening after the r1 review. Swap to 'also sells' at paid opening.",
+      "scope": "Paid-plan disclosure in free outreach (variants STAND, STAND2, STAND3 carry the same meaning).",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3206",
+      "wording": "There's no sign-up, and no advertising or tracking cookies:",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx: 'We do not use advertising or tracking cookies.' and CLM-016.",
+      "scope": "Outreach T7 description of the free pages.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3207",
+      "wording": "What a visitor types stays on that screen and KeepWise never receives it, so close the tab after printing on a shared computer.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "privacy",
+      "evidence": "CLM-019 (approved): names and numbers typed on the callback card stay on the page.",
+      "scope": "Outreach T7, about /code-word.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3208",
+      "wording": "Who to call, in order: the bank or 159, then securing accounts, writing it down and reporting it, with sources and the date last checked.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "app/first-hour/page.tsx step order and its 'Last checked' line.",
+      "scope": "Outreach T7 description of /first-hour.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3209",
+      "wording": "Each step is checked against the official pages listed at its foot, last checked on 6 December 2026.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "app/first-hour/page.tsx 'Last checked 6 December 2026'. Recheck due by 6 Jan 2027.",
+      "scope": "Outreach T8 and T10. Withdraw or update after the next recheck.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3210",
+      "wording": "It has no sign-up and no advertising or tracking cookies.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx and CLM-016.",
+      "scope": "Outreach T8 about /first-hour.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3211",
+      "wording": "A call that sounds like a son or daughter asking urgently for money isn't proof it's them.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "Follows from approved CLM-218 (a familiar voice can be copied) and CLM-243 guide sources (Police Scotland, Think Fraud).",
+      "scope": "Outreach T9.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3212",
+      "wording": "Ofcom and the PSNI both advise checking by ringing back on a number you already have. On a landline, wait a few minutes or use another phone.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "PSNI WhatsApp family impersonation page; Ofcom 'Types of scam calls, texts and messages' (outreach facts sheet, 19 Dec 2026); landline advice in CLM-244 guide text.",
+      "scope": "Outreach T9.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3213",
+      "wording": "The standard advice is to check by calling the person on the number you already have saved for them (PSNI; Ofcom).",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "Outreach facts sheet 19 Dec 2026: PSNI and Ofcom wording quoted.",
+      "scope": "Outreach T11.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3214",
+      "wording": "Before replying, call them on the number you already have saved for them, even if a voice note sounds like them.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "PSNI and Ofcom callback advice; CLM-205, CLM-218.",
+      "scope": "80-word 'Hi Mum' item (outreach T11).",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3215",
+      "wording": "Agree a family code word face to face, never in messages, and still ring back.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "CLM-211 and content/evidence/code-word-never-replaces-the-callback.json. Marked in the item as KeepWise's own suggestion.",
+      "scope": "80-word 'Hi Mum' item.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3216",
+      "wording": "If you've paid, ring your bank on the number on your card, or 159.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "sources",
+      "evidence": "app/first-hour/page.tsx (bank or 159) and CLM-205.",
+      "scope": "80-word 'Hi Mum' item.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3217",
+      "wording": "It can also write the whole piece and invent its sources. Agree three things together: what AI is for in your house, what never goes into a chatbot (names, school, photos), and how you check what it says.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "content/guides/ai-and-schoolwork.mdx (JCQ, Ofqual, consulted 12 Dec 2026).",
+      "scope": "60-word AI homework item (outreach T12).",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3218",
+      "wording": "the games Roblox, Minecraft and Fortnite; Steam; the chat and streaming apps Discord and Twitch; and one guide covering Xbox, PlayStation and Nintendo Switch.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "boundary",
+      "evidence": "content/guides: roblox-chat-and-spending, minecraft-settings, fortnite-settings, steam-families, discord-family-center, twitch-settings, game-consoles. None of these guides has an approved claim yet (Q19 hold).",
+      "scope": "Outreach T13 (on hold).",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3219",
+      "wording": "The membership is the part that goes further: a guided set-up for a first phone over its first 72 hours, with a check-in on day 3, the full member library, printable instructions for carers and family members with an AI agreement for each child, and an Ask your school kit.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "access",
+      "evidence": "Rewords approved CLM-812, CLM-813, CLM-068, CLM-069.",
+      "scope": "Founding Families invite.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3220",
+      "wording": "Nothing renews and there's nothing to cancel. KeepWise Family isn't on sale yet; I'll tell you the price before anyone is asked to pay.",
+      "sources": [
+        "docs/marketing/outreach-v4.md"
+      ],
+      "surfaces": [
+        "Outreach email"
+      ],
+      "kind": "access",
+      "evidence": "Founding Families pack and business facts: free 12 months, no card, no auto-renew; E-06 one grant covers the household (flow still to be tested).",
+      "scope": "Founding Families invite. No reference price.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3221",
+      "wording": "App stores now list AI chat apps alongside the games.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "boundary",
+      "evidence": "AI chatbot apps are listed in the App Store and Google Play; content/guides/ai-chatbots.mdx.",
+      "scope": "Demo clip frame 1, caption and post 1.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3222",
+      "wording": "When your child asks for an app, try: \"Let's choose it together, and you ask me.\" Then check the request reaches you.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved test wording CLM-267/268.",
+      "scope": "Post 4.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3223",
+      "wording": "Just been scammed? Call your bank on the number on your card, or 159. Then follow the first hour, step by step:",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "sources",
+      "evidence": "app/first-hour/page.tsx.",
+      "scope": "Post 8. Pitch-free.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3224",
+      "wording": "Call them on the number you already have saved for them before you reply. That's the PSNI and Ofcom advice.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "sources",
+      "evidence": "Outreach facts sheet 19 Dec 2026.",
+      "scope": "Post 9.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3225",
+      "wording": "AI can write the whole essay and invent its sources. Agree three AI rules at home, then check what your child's school allows.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "boundary",
+      "evidence": "content/guides/ai-and-schoolwork.mdx.",
+      "scope": "Post 10.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3226",
+      "wording": "For scale: UK Finance's Annual Fraud Report 2026 puts all authorised push payment fraud losses in the UK in 2025 at £576.4 million.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "sources",
+      "evidence": "Same source as approved CLM-008 (UK Finance press release, June 2026).",
+      "scope": "Footnote on post 6 only, never as a headline or on an after-a-scam post.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3227",
+      "wording": "I'm not a security firm: I check each step against Apple's, Google's and official UK pages, and the date is on every guide.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "sources",
+      "evidence": "Guides show sources and last-checked dates. No outside reviewer; AI drafting disclosed on /trust.",
+      "scope": "Founder video.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3228",
+      "wording": "If it went to someone else, or nowhere, the next request may not reach you either.",
+      "sources": [
+        "docs/marketing/first-set-v3.md"
+      ],
+      "surfaces": [
+        "Social post / video"
+      ],
+      "kind": "boundary",
+      "evidence": "Follows from approved CLM-269/CLM-194 (what to check if nothing arrives).",
+      "scope": "Founder video.",
+      "owner": "FIN-CLAIMS",
+      "status": "pending-ben",
+      "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
       "id": "CLM-270",
       "wording": "Apple’s Family Sharing guide",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
