@@ -4411,6 +4411,28 @@
       "evidence": "bediou-2018-action-games#fig1 | Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D (2018). Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.. Psychological Bulletin. doi:10.1037/bul0000130 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1630",
+      "wording": "Four decades of research find only a small link between screen use and attention problems, and it varies from child to child.",
+      "lines": [
+        "The evidence suggests a statistically small relationship between screen media use and ADHD-related behaviours.",
+        "Individual differences, such as gender and a tendency to aggression, may change how strong the link is.",
+        "Few studies can show cause.",
+        "Attention problems are measured in different ways."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "beyens-2018-screen-media-adhd-four-decades | Beyens I, Valkenburg PM, Piotrowski JT (2018). Screen media use and ADHD-related behaviors: Four decades of research. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1611611114 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1525",
       "wording": "Social media affects teenagers differently: in one week of real-time checks, most felt the same or better after scrolling, but a minority felt worse.",
       "lines": [
@@ -5061,6 +5083,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "christakis-2004-early-tv-attention | Christakis DA, Zimmerman FJ, DiGiuseppe DL, McCarty CA (2004). Early Television Exposure and Subsequent Attentional Problems in Children. Pediatrics. doi:10.1542/peds.113.4.708 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1631",
+      "wording": "Every hour of TV audible at home meant fewer adult words, fewer baby sounds and fewer back-and-forth conversations.",
+      "lines": [
+        "Each hour of audible television was linked with fewer child vocalisations and conversational turns, and fewer words from adults.",
+        "Observational.",
+        "Recorded television sound only, not other screens."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "christakis-2009-audible-tv-conversational-turns | Christakis DA, Gilkerson J, Richards JA, Zimmerman FJ, Garrison MM, Xu D et al. (2009). Audible Television and Decreased Adult Words, Infant Vocalizations, and Conversational Turns. Archives of Pediatrics & Adolescent Medicine. doi:10.1001/archpediatrics.2009.61 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1429",
@@ -6112,6 +6155,27 @@
       "evidence": "granic-2014-benefits-of-games | Granic I, Lobel A, Engels RCME (2014). The benefits of playing video games.. American Psychologist. doi:10.1037/a0034857 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1632",
+      "wording": "Well-designed interactive apps can help young children learn early skills, especially maths.",
+      "lines": [
+        "Interactive apps showed learning benefits for early academic skills, particularly early maths, in typically developing children.",
+        "Risk of bias was unclear in many studies.",
+        "Studies differed a lot in design."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "griffith-2020-apps-learning-review | Griffith SF, Hagan MB, Heymann P, Heflin BH, Bagner DM (2020). Apps As Learning Tools: A Systematic Review. Pediatrics. doi:10.1542/peds.2019-1579 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1531",
       "wording": "Ordinary people did about as well as a leading computer model at telling fake videos from real ones, but wrong computer advice misled them.",
       "lines": [
@@ -6425,6 +6489,27 @@
       "evidence": "hinkley-2014-idefics-media-wellbeing | Hinkley T, Verbestel V, Ahrens W, Lissner L, Molnár D, Moreno LA et al. (2014). Early Childhood Electronic Media Use as a Predictor of Poorer Well-being. JAMA Pediatrics. doi:10.1001/jamapediatrics.2014.94 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1633",
+      "wording": "Most apps sold as educational are untested; the best ones get children active, engaged, thinking about meaning and interacting with others.",
+      "lines": [
+        "Apps that promote active, engaged, meaningful and socially interactive learning, with a clear learning goal, can be considered educational.",
+        "A framework, not an evaluation.",
+        "The app market has changed since 2015."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hirsh-pasek-2015-educational-apps-pillars | Hirsh-Pasek K, Zosh JM, Golinkoff RM, Gray JH, Robb MB, Kaufman J (2015). Putting Education in “Educational” Apps. Psychological Science in the Public Interest. doi:10.1177/1529100615569721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1543",
       "wording": "Young women who engaged with an attractive peer's social media profile felt worse about their bodies afterwards.",
       "lines": [
@@ -6465,6 +6550,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1634",
+      "wording": "Young children showed better self-control after playing an educational app than after watching a cartoon.",
+      "lines": [
+        "Children were more likely to delay gratification after playing an educational app than after watching a cartoon, and their working memory sometimes improved.",
+        "Small sample.",
+        "Immediate effects only."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "huber-2018-screen-content-executive-function | Huber B, Yeates M, Meyer D, Fleckhammer L, Kaufman J (2018). The effects of screen media content on young children’s executive functioning. Journal of Experimental Child Psychology. doi:10.1016/j.jecp.2018.01.006 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1596",
@@ -6691,6 +6797,27 @@
       "evidence": "jauhiainen-2023-chatgpt-primary-lesson | Jauhiainen JS, Guerra AG (2023). Generative AI and ChatGPT in School Children’s Education: Evidence from a School Lesson. Sustainability. doi:10.3390/su151814025 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1642",
+      "wording": "Young teenagers' mental health was no worse on days they spent more time on technology, and earlier use did not predict later symptoms.",
+      "lines": [
+        "Technology use did not predict later mental health symptoms, and mental health was not worse on days with more technology use.",
+        "Self-reported technology use.",
+        "One sample of a few hundred teenagers."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "jensen-2019-daily-tech-mental-health-ema | Jensen M, George MJ, Russell MR, Odgers CL (2019). Young Adolescents’ Digital Technology Use and Mental Health Symptoms: Little Evidence of Longitudinal or Daily Linkages. Clinical Psychological Science. doi:10.1177/2167702619859336 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1516",
       "wording": "Teenagers with addiction-like use of short-video apps reported poorer sleep, partly linked to higher social anxiety.",
       "lines": [
@@ -6796,6 +6923,27 @@
       "evidence": "kearney-2019-sesame-street | Kearney MS, Levine PB (2019). Early Childhood Education by Television: Lessons from Sesame Street. American Economic Journal: Applied Economics. doi:10.1257/app.20170300 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1643",
+      "wording": "Time on social media, what teens do there, how invested they are and addiction-like use all go with depression and anxiety, but the studies are weak.",
+      "lines": [
+        "Time spent, activity, emotional investment and addiction-like use of social media were all correlated with depression, anxiety and distress.",
+        "Nearly all studies were cross-sectional.",
+        "Few studies."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "keles-2020-social-media-depression-anxiety-review | Keles B, McCrae N, Grealish A (2020). A systematic review: the influence of social media on depression, anxiety and psychological distress in adolescents. International Journal of Adolescence and Youth. doi:10.1080/02673843.2019.1590851 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1532",
       "wording": "UK fourteen-year-olds who spent many hours a day on social media had more depressive symptoms, especially girls, through harassment, poor sleep and body image.",
       "lines": [
@@ -6854,6 +7002,27 @@
       "evidence": "kestin-2025-ai-tutor-rct | Kestin G, Miller K, Klales A, Milbourne T, Ponti G (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. Scientific Reports. doi:10.1038/s41598-025-97652-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1635",
+      "wording": "When adult TV played in the background, parents talked and played less with their young children, and less well.",
+      "lines": [
+        "Both the amount and the quality of parent and child interaction fell when background television was on.",
+        "Small lab study.",
+        "Short-term effect only."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kirkorian-2009-background-tv-parent-child | Kirkorian HL, Pempek TA, Murphy LA, Schmidt ME, Anderson DR (2009). The Impact of Background Television on Parent–Child Interaction. Child Development. doi:10.1111/j.1467-8624.2009.01337.x Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1376",
       "wording": "Teenagers who find planning and focusing harder see AI chatbots as more useful for schoolwork.",
       "lines": [
@@ -6889,6 +7058,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "klarin-2024-adolescents-genai-schoolwork#fig1 | Klarin J, Hoff E, Larsson A, Daukantaitė D (2024). Adolescents’ use and perceived usefulness of generative AI for schoolwork: exploring their relationships with executive functioning and academic achievement. Frontiers in Artificial Intelligence. doi:10.3389/frai.2024.1415782 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1644",
+      "wording": "Teenage girls who saw retouched Instagram selfies felt worse about their bodies, and mostly did not notice the reshaping.",
+      "lines": [
+        "Seeing manipulated Instagram photos directly lowered girls' body image, especially for girls who tend to compare themselves with others.",
+        "Girls rated the manipulated photos more positively and found both versions realistic; body reshaping was not noticed well.",
+        "Short-term effect.",
+        "One experiment."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kleemans-2018-manipulated-instagram-photos-girls | Kleemans M, Daalmans S, Carbaat I, Anschütz D (2018). Picture Perfect: The Direct Effect of Manipulated Instagram Photos on Body Image in Adolescent Girls. Media Psychology. doi:10.1080/15213269.2016.1257392 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1517",
@@ -7305,6 +7496,70 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "lillard-2011-fast-paced-tv | Lillard AS, Peterson J (2011). The Immediate Impact of Different Types of Television on Young Children's Executive Function. Pediatrics. doi:10.1542/peds.2010-1919 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1645",
+      "wording": "Young adults who used social media most had higher odds of depression, rising steadily with use.",
+      "lines": [
+        "Those in the highest quarter of daily social media time had higher odds of depression than those in the lowest, with a steady dose-response pattern.",
+        "Young adults.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lin-2016-social-media-depression-young-adults | Lin Ly, Sidani JE, Shensa A, Radovic A, Miller E, Colditz JB et al. (2016). ASSOCIATION BETWEEN SOCIAL MEDIA USE AND DEPRESSION AMONG U.S. YOUNG ADULTS. Depression and Anxiety. doi:10.1002/da.22466 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1636",
+      "wording": "What toddlers watched mattered: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones.",
+      "lines": [
+        "At 30 months, watching certain programmes designed to engage children directly was linked with larger vocabularies, while some others were linked with fewer words.",
+        "Small sample.",
+        "Programmes from the early two-thousands."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "linebarger-2005-programme-content-language | Linebarger DL, Walker D (2005). Infants’ and Toddlers’ Television Viewing and Language Outcomes. American Behavioral Scientist. doi:10.1177/0002764204271505 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1646",
+      "wording": "Depression risk rose with heavy screen time, but around an hour a day went with the lowest risk, lower than none at all.",
+      "lines": [
+        "Higher screen time was linked with a slightly higher risk of depression overall.",
+        "The link was not a straight line: risk was lowest at about 1 hour a day, lower than for no screen time.",
+        "Mostly snapshot studies.",
+        "Data before smartphones were universal."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "liu-2016-screen-time-depression-dose-response | Liu M, Wu L, Yao S (2016). Dose–response association of screen time-based sedentary behaviour in children and adolescents and depression: a meta-analysis of observational studies. British Journal of Sports Medicine. doi:10.1136/bjsports-2015-095084 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1608",
@@ -7983,6 +8238,27 @@
       "evidence": "modecki-2014-bullying-prevalence-contexts | Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC (2014). Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2014.06.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1637",
+      "wording": "Toddlers learned from live video chat with a responsive adult, but not from the same person on pre-recorded video.",
+      "lines": [
+        "Children in live video chat, but not pre-recorded video, recognised and preferred their partner and learned more new patterns, and the oldest learned more words.",
+        "Small sample.",
+        "Video chat with a trained adult."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "myers-2017-toddlers-learn-video-chat | Myers LJ, LeWitt RB, Gallo RE, Maselli NM (2017). Baby FaceTime: can toddlers learn from online video chat?. Developmental Science. doi:10.1111/desc.12430 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1495",
       "wording": "Having a device in the bedroom and leaving a phone ringer on overnight were both linked with more trouble sleeping.",
       "lines": [
@@ -8089,6 +8365,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "nasem-2024-social-media-adolescent-health | National Academies of Sciences, Engineering, and Medicine (2024). Social Media and Adolescent Health. National Academies Press. doi:10.17226/27396 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1647",
+      "wording": "Teenagers who used social media to compare themselves and seek feedback had more depressive symptoms, especially girls and less popular teens.",
+      "lines": [
+        "Using technology for social comparison and feedback-seeking was linked with depressive symptoms, beyond overall use and earlier symptoms, especially for girls and less popular teenagers.",
+        "One sample.",
+        "Measured before today's platforms."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nesi-2015-social-comparison-feedback-seeking | Nesi J, Prinstein MJ (2015). Using Social Media for Social Comparison and Feedback-Seeking: Gender and Popularity Moderate Associations with Depressive Symptoms. Journal of Abnormal Child Psychology. doi:10.1007/s10802-015-0020-0 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1384",
@@ -8771,6 +9068,27 @@
       "evidence": "prescott-2018-violent-games-aggression | Prescott AT, Sargent JD, Hull JG (2018). Metaanalysis of the relationship between violent video game play and physical aggression over time. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1611617114 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1648",
+      "wording": "Young adults who used social media the most felt the most socially isolated, though it is unclear which comes first.",
+      "lines": [
+        "Young adults in the highest quarter of social media time had twice the odds of feeling more socially isolated than those in the lowest.",
+        "Young adults, not teenagers.",
+        "Cannot show which came first."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "primack-2017-social-media-isolation-young-adults | Primack BA, Shensa A, Sidani JE, Whaite EO, Lin Ly, Rosen D et al. (2017). Social Media Use and Perceived Social Isolation Among Young Adults in the U.S.. American Journal of Preventive Medicine. doi:10.1016/j.amepre.2017.01.010 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1328",
       "wording": "Young people who gamed for under an hour a day were slightly better adjusted than non-gamers; those gaming for over three hours were slightly worse.",
       "lines": [
@@ -9118,6 +9436,27 @@
       "evidence": "roozenbeek-2022-prebunking-videos | Roozenbeek J, van der Linden S, Goldberg B, Rathje S, Lewandowsky S (2022). Psychological inoculation improves resilience against misinformation on social media. Science Advances. doi:10.1126/sciadv.abo6254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1638",
+      "wording": "Toddlers learned new words in person or over live video chat, but not from video that did not respond to them.",
+      "lines": [
+        "Children learned new verbs only in socially responsive interactions, in person or over video chat.",
+        "Small sample.",
+        "Short-term word learning."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "roseberry-2014-skype-word-learning | Roseberry S, Hirsh-Pasek K, Golinkoff RM (2014). Skype Me! Socially Contingent Interactions Help Toddlers Learn Language. Child Development. doi:10.1111/cdev.12166 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1501",
       "wording": "Whether social media harms a teenager depends on who they are, how they use it, and how the platform is designed.",
       "lines": [
@@ -9195,6 +9534,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "sauce-2022-digital-media-intelligence | Sauce B, Liebherr M, Judd N, Klingberg T (2022). The impact of digital media on children’s intelligence while controlling for genetic differences in cognition and socioeconomic background. Scientific Reports. doi:10.1038/s41598-022-11341-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1639",
+      "wording": "Background TV shortened young children's play and broke their focus, even though they barely looked at it.",
+      "lines": [
+        "Background television reduced the length of toy play episodes and focused attention, even though children looked at the TV only briefly.",
+        "Small lab study.",
+        "Adult programme only."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "schmidt-2008-background-tv-toy-play | Schmidt ME, Pempek TA, Kirkorian HL, Lund AF, Anderson DR (2008). The Effects of Background Television on the Toy Play Behavior of Very Young Children. Child Development. doi:10.1111/j.1467-8624.2008.01180.x Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1333",
@@ -9958,6 +10318,27 @@
       "evidence": "tremblay-2011-sedentary-behaviour-review | Tremblay MS, LeBlanc AG, Kho ME, Saunders TJ, Larouche R, Colley RC et al. (2011). Systematic review of sedentary behaviour and health indicators in school-aged children and youth. International Journal of Behavioral Nutrition and Physical Activity. doi:10.1186/1479-5868-8-98 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1649",
+      "wording": "Adults who took a week off Facebook reported higher life satisfaction and more positive emotions, especially heavy and passive users.",
+      "lines": [
+        "Taking a one-week break from Facebook increased life satisfaction and positive emotions, with larger effects for heavy, passive and envious users.",
+        "Adults, not teenagers.",
+        "One week only."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tromholt-2016-facebook-break-experiment | Tromholt M (2016). The Facebook Experiment: Quitting Facebook Leads to Higher Levels of Well-Being. Cyberpsychology, Behavior, and Social Networking. doi:10.1089/cyber.2016.0259 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1627",
       "wording": "Screen time rose for every age group during the pandemic, and primary-age children saw the biggest jump.",
       "lines": [
@@ -10175,6 +10556,27 @@
       "evidence": "vanluydt-2026-full-vs-partial-phone-bans | Vanluydt E, van den Eijnden R, Vonk L, Putrik P, van Amelsvoort T, Delespaul P et al. (2026). Disconnect To Reconnect: How Variations between Types of Smartphone Bans Influence Students’ Well-being and Social Connectedness in Dutch Secondary Education. Journal of Youth and Adolescence. doi:10.1007/s10964-025-02313-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1650",
+      "wording": "Young adults who spent more time on social media reported more anxiety symptoms.",
+      "lines": [
+        "More daily time on social media was linked with greater anxiety symptoms and a higher chance of probable anxiety disorder.",
+        "A snapshot survey.",
+        "Young adults."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vannucci-2017-social-media-anxiety-emerging-adults | Vannucci A, Flannery KM, Ohannessian CM (2017). Social media use and anxiety in emerging adults. Journal of Affective Disorders. doi:10.1016/j.jad.2016.08.040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1537",
       "wording": "In England, very frequent social media use predicted later distress, and in girls this was largely explained by cyberbullying, lost sleep and less exercise.",
       "lines": [
@@ -10237,6 +10639,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "vuorre-2022-gaming-telemetry | Vuorre M, Johannes N, Magnusson K, Przybylski AK (2022). Time spent playing video games is unlikely to impact well-being. Royal Society Open Science. doi:10.1098/rsos.220411 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1640",
+      "wording": "Children who met more of the guidelines for sleep, activity and two hours or less of screen time scored higher on thinking tests.",
+      "lines": [
+        "Each additional guideline met was linked with higher global cognition scores.",
+        "A single point in time.",
+        "Screen time was self-reported."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "walsh-2018-movement-guidelines-cognition | Walsh JJ, Barnes JD, Cameron JD, Goldfield GS, Chaput JP, Gunnell KE et al. (2018). Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study. The Lancet Child & Adolescent Health. doi:10.1016/S2352-4642(18)30278-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1641",
+      "wording": "Only 37% of children met the recommendation of two hours or less of recreational screen time a day.",
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "walsh-2018-movement-guidelines-cognition#fig1 | Walsh JJ, Barnes JD, Cameron JD, Goldfield GS, Chaput JP, Gunnell KE et al. (2018). Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study. The Lancet Child & Adolescent Health. doi:10.1016/S2352-4642(18)30278-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1538",

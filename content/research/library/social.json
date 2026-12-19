@@ -536,6 +536,87 @@
       "doi": "10.1016/j.bodyim.2018.11.002"
     },
     {
+      "id": "kleemans-2018-manipulated-instagram-photos-girls",
+      "title": "Picture Perfect: The Direct Effect of Manipulated Instagram Photos on Body Image in Adolescent Girls",
+      "publisher": "Media Psychology",
+      "published": "2018-01-02",
+      "url": "https://doi.org/10.1080/15213269.2016.1257392",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly showed girls original or retouched and reshaped Instagram selfies, then measured body image.",
+      "topics": [
+        "body-image",
+        "influencers"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Teenage girls who saw retouched Instagram selfies felt worse about their bodies, and mostly did not notice the reshaping.",
+      "authors": "Kleemans M, Daalmans S, Carbaat I, Anschütz D",
+      "venue": "Media Psychology",
+      "caveats": [
+        "Short-term effect.",
+        "One experiment."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kleemans-2018-manipulated-instagram-photos-girls-1",
+          "statement": "Seeing manipulated Instagram photos directly lowered girls' body image, especially for girls who tend to compare themselves with others.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Teenage girls aged 14 to 18",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Media Psychology, 2018-01-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One experiment with a short-term outcome."
+        },
+        {
+          "id": "kleemans-2018-manipulated-instagram-photos-girls-2",
+          "statement": "Girls rated the manipulated photos more positively and found both versions realistic; body reshaping was not noticed well.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Teenage girls aged 14 to 18",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Media Psychology, 2018-01-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same experiment."
+        }
+      ],
+      "sample": {
+        "n": 144,
+        "unit": "girls aged 14 to 18"
+      },
+      "doi": "10.1080/15213269.2016.1257392"
+    },
+    {
       "id": "holland-2016-sns-body-image-review",
       "title": "A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes",
       "publisher": "Body Image",
@@ -2678,6 +2759,67 @@
       "pmid": "32734903"
     },
     {
+      "id": "keles-2020-social-media-depression-anxiety-review",
+      "title": "A systematic review: the influence of social media on depression, anxiety and psychological distress in adolescents",
+      "publisher": "International Journal of Adolescence and Youth",
+      "published": "2020-12-31",
+      "url": "https://doi.org/10.1080/02673843.2019.1590851",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of social media use and depression, anxiety and distress in adolescents.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Time on social media, what teens do there, how invested they are and addiction-like use all go with depression and anxiety, but the studies are weak.",
+      "authors": "Keles B, McCrae N, Grealish A",
+      "venue": "International Journal of Adolescence and Youth",
+      "caveats": [
+        "Nearly all studies were cross-sectional.",
+        "Few studies."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "keles-2020-social-media-depression-anxiety-review-1",
+          "statement": "Time spent, activity, emotional investment and addiction-like use of social media were all correlated with depression, anxiety and distress.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in 13 studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Adolescence and Youth, 2020-12-31",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Twelve of 13 studies were snapshots, with sampling and measurement limits."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 13,
+        "unit": "studies"
+      },
+      "doi": "10.1080/02673843.2019.1590851"
+    },
+    {
       "id": "odgers-2020-annual-research-review",
       "title": "Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions",
       "publisher": "Journal of Child Psychology and Psychiatry",
@@ -2934,6 +3076,67 @@
         "unit": "adolescents and university students"
       },
       "doi": "10.1177/2167702618812727"
+    },
+    {
+      "id": "jensen-2019-daily-tech-mental-health-ema",
+      "title": "Young Adolescents’ Digital Technology Use and Mental Health Symptoms: Little Evidence of Longitudinal or Daily Linkages",
+      "publisher": "Clinical Psychological Science",
+      "published": "2019-11",
+      "url": "https://doi.org/10.1177/2167702619859336",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Measured technology use and mental health, then asked teens several times a day for two weeks about both.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Young teenagers' mental health was no worse on days they spent more time on technology, and earlier use did not predict later symptoms.",
+      "authors": "Jensen M, George MJ, Russell MR, Odgers CL",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Self-reported technology use.",
+        "One sample of a few hundred teenagers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "jensen-2019-daily-tech-mental-health-ema-1",
+          "statement": "Technology use did not predict later mental health symptoms, and mental health was not worse on days with more technology use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Young adolescents assessed once, then tracked by phone for 14 days",
+          "geography": "Not stated in the abstract",
+          "period": "2015 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2019-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A moderate sample with intensive daily data; self-reported use."
+        }
+      ],
+      "sample": {
+        "n": 388,
+        "unit": "adolescents"
+      },
+      "doi": "10.1177/2167702619859336"
     },
     {
       "id": "orben-2019-social-media-life-satisfaction-panel",
@@ -3341,6 +3544,246 @@
       },
       "doi": "10.1016/j.eclinm.2018.12.005",
       "keyClaim": "kelly-2018-millennium-cohort-social-media-1"
+    },
+    {
+      "id": "vannucci-2017-social-media-anxiety-emerging-adults",
+      "title": "Social media use and anxiety in emerging adults",
+      "publisher": "Journal of Affective Disorders",
+      "published": "2017-01",
+      "url": "https://doi.org/10.1016/j.jad.2016.08.040",
+      "kind": "study",
+      "where": "United States",
+      "method": "Online survey of daily social media time and anxiety.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Young adults who spent more time on social media reported more anxiety symptoms.",
+      "authors": "Vannucci A, Flannery KM, Ohannessian CM",
+      "venue": "Journal of Affective Disorders",
+      "caveats": [
+        "A snapshot survey.",
+        "Young adults."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vannucci-2017-social-media-anxiety-emerging-adults-1",
+          "statement": "More daily time on social media was linked with greater anxiety symptoms and a higher chance of probable anxiety disorder.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "A nationally representative sample of US 18 to 22 year olds",
+          "geography": "United States",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Affective Disorders, 2017-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey, as the authors note."
+        }
+      ],
+      "sample": {
+        "n": 563,
+        "unit": "adults aged 18 to 22"
+      },
+      "doi": "10.1016/j.jad.2016.08.040",
+      "pmid": "27723539"
+    },
+    {
+      "id": "lin-2016-social-media-depression-young-adults",
+      "title": "ASSOCIATION BETWEEN SOCIAL MEDIA USE AND DEPRESSION AMONG U.S. YOUNG ADULTS",
+      "publisher": "Depression and Anxiety",
+      "published": "2016-04",
+      "url": "https://doi.org/10.1002/da.22466",
+      "kind": "study",
+      "where": "United States",
+      "method": "National survey of social media time and frequency, and depression.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2016,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Young adults who used social media most had higher odds of depression, rising steadily with use.",
+      "authors": "Lin Ly, Sidani JE, Shensa A, Radovic A, Miller E, Colditz JB et al.",
+      "venue": "Depression and Anxiety",
+      "caveats": [
+        "Young adults.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lin-2016-social-media-depression-young-adults-1",
+          "statement": "Those in the highest quarter of daily social media time had higher odds of depression than those in the lowest, with a steady dose-response pattern.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "A nationally representative sample of US adults aged 19 to 32",
+          "geography": "United States",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Depression and Anxiety, 2016-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A national snapshot survey; direction unknown."
+        }
+      ],
+      "sample": {
+        "n": 1787,
+        "unit": "adults aged 19 to 32"
+      },
+      "doi": "10.1002/da.22466"
+    },
+    {
+      "id": "tromholt-2016-facebook-break-experiment",
+      "title": "The Facebook Experiment: Quitting Facebook Leads to Higher Levels of Well-Being",
+      "publisher": "Cyberpsychology, Behavior, and Social Networking",
+      "published": "2016-11",
+      "url": "https://doi.org/10.1089/cyber.2016.0259",
+      "kind": "study",
+      "where": "Denmark",
+      "method": "Randomly asked people to take a one-week break from Facebook or keep using it.",
+      "topics": [
+        "social-media-mental-health",
+        "healthy-habits"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2016,
+      "design": "rct",
+      "country": "Denmark",
+      "headline": "Adults who took a week off Facebook reported higher life satisfaction and more positive emotions, especially heavy and passive users.",
+      "authors": "Tromholt M",
+      "venue": "Cyberpsychology, Behavior, and Social Networking",
+      "caveats": [
+        "Adults, not teenagers.",
+        "One week only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tromholt-2016-facebook-break-experiment-1",
+          "statement": "Taking a one-week break from Facebook increased life satisfaction and positive emotions, with larger effects for heavy, passive and envious users.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adult Facebook users in Denmark",
+          "geography": "Denmark",
+          "period": "Late 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cyberpsychology, Behavior, and Social Networking, 2016-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One randomised experiment with adults; participants knew their group."
+        }
+      ],
+      "sample": {
+        "n": 1095,
+        "unit": "adults"
+      },
+      "doi": "10.1089/cyber.2016.0259"
+    },
+    {
+      "id": "nesi-2015-social-comparison-feedback-seeking",
+      "title": "Using Social Media for Social Comparison and Feedback-Seeking: Gender and Popularity Moderate Associations with Depressive Symptoms",
+      "publisher": "Journal of Abnormal Child Psychology",
+      "published": "2015-11",
+      "url": "https://doi.org/10.1007/s10802-015-0020-0",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Linked teenagers' online social comparison and seeking feedback with depressive symptoms a year later, allowing for earlier symptoms.",
+      "topics": [
+        "social-media-mental-health",
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers who used social media to compare themselves and seek feedback had more depressive symptoms, especially girls and less popular teens.",
+      "authors": "Nesi J, Prinstein MJ",
+      "venue": "Journal of Abnormal Child Psychology",
+      "caveats": [
+        "One sample.",
+        "Measured before today's platforms."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nesi-2015-social-comparison-feedback-seeking-1",
+          "statement": "Using technology for social comparison and feedback-seeking was linked with depressive symptoms, beyond overall use and earlier symptoms, especially for girls and less popular teenagers.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents, average age about 15, surveyed a year apart",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Abnormal Child Psychology, 2015-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One school sample."
+        }
+      ],
+      "sample": {
+        "n": 619,
+        "unit": "high school students"
+      },
+      "doi": "10.1007/s10802-015-0020-0",
+      "pmid": "25899879"
     }
   ]
 }

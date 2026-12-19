@@ -262,6 +262,67 @@
       "doi": "10.1111/cdev.13422"
     },
     {
+      "id": "primack-2017-social-media-isolation-young-adults",
+      "title": "Social Media Use and Perceived Social Isolation Among Young Adults in the U.S.",
+      "publisher": "American Journal of Preventive Medicine",
+      "published": "2017-07",
+      "url": "https://doi.org/10.1016/j.amepre.2017.01.010",
+      "kind": "study",
+      "where": "United States",
+      "method": "National survey comparing time and frequency of social media use with feeling socially isolated.",
+      "topics": [
+        "friendship-and-belonging",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Young adults who used social media the most felt the most socially isolated, though it is unclear which comes first.",
+      "authors": "Primack BA, Shensa A, Sidani JE, Whaite EO, Lin Ly, Rosen D et al.",
+      "venue": "American Journal of Preventive Medicine",
+      "caveats": [
+        "Young adults, not teenagers.",
+        "Cannot show which came first."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "primack-2017-social-media-isolation-young-adults-1",
+          "statement": "Young adults in the highest quarter of social media time had twice the odds of feeling more socially isolated than those in the lowest.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "A nationally representative sample of US adults aged 19 to 32",
+          "geography": "United States",
+          "period": "Survey October to November 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Journal of Preventive Medicine, 2017-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A national snapshot survey; direction unknown."
+        }
+      ],
+      "sample": {
+        "n": 1787,
+        "unit": "adults aged 19 to 32"
+      },
+      "doi": "10.1016/j.amepre.2017.01.010",
+      "pmid": "28279545"
+    },
+    {
       "id": "uhls-2014-screen-free-camp",
       "title": "Five days at outdoor education camp without screens improves preteen skills with nonverbal emotion cues",
       "publisher": "Computers in Human Behavior",
@@ -604,6 +665,95 @@
       },
       "doi": "10.1186/s12888-019-2350-x",
       "keyClaim": "sohn-2019-problematic-smartphone-use-1"
+    },
+    {
+      "id": "walsh-2018-movement-guidelines-cognition",
+      "title": "Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study",
+      "publisher": "The Lancet Child & Adolescent Health",
+      "published": "2018-11",
+      "url": "https://doi.org/10.1016/S2352-4642(18)30278-5",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared how many of the activity, screen time and sleep guidelines children met with their thinking skills.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-5-12",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Children who met more of the guidelines for sleep, activity and two hours or less of screen time scored higher on thinking tests.",
+      "authors": "Walsh JJ, Barnes JD, Cameron JD, Goldfield GS, Chaput JP, Gunnell KE et al.",
+      "venue": "The Lancet Child & Adolescent Health",
+      "caveats": [
+        "A single point in time.",
+        "Screen time was self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "walsh-2018-movement-guidelines-cognition-1",
+          "statement": "Only 37% of children met the recommendation of two hours or less of recreational screen time a day.",
+          "question": "When does heavy use become a problem?",
+          "population": "US children aged 8 to 11 in the ABCD study",
+          "geography": "United States",
+          "period": "2016 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "4,520 US children aged 8 to 11",
+          "figure": {
+            "value": 37,
+            "unit": "%",
+            "of": "met the screen time recommendation"
+          }
+        },
+        {
+          "id": "walsh-2018-movement-guidelines-cognition-2",
+          "statement": "Each additional guideline met was linked with higher global cognition scores.",
+          "question": "When does heavy use become a problem?",
+          "population": "US children aged 8 to 11 in the ABCD study",
+          "geography": "United States",
+          "period": "2016 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot analysis that cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 4520,
+        "unit": "children aged 8 to 11"
+      },
+      "doi": "10.1016/S2352-4642(18)30278-5",
+      "pmid": "30268792",
+      "keyClaim": "walsh-2018-movement-guidelines-cognition-1"
     },
     {
       "id": "abrahamsson-2026-smartphone-bans-outcomes",

@@ -126,6 +126,87 @@
       "doi": "10.1001/jamapediatrics.2019.3176"
     },
     {
+      "id": "beyens-2018-screen-media-adhd-four-decades",
+      "title": "Screen media use and ADHD-related behaviors: Four decades of research",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2018-10-02",
+      "url": "https://doi.org/10.1073/pnas.1611611114",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies on screen media use and attention problems, hyperactivity and impulsivity.",
+      "topics": [
+        "attention-and-learning",
+        "screen-time-5-12"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Four decades of research find only a small link between screen use and attention problems, and it varies from child to child.",
+      "authors": "Beyens I, Valkenburg PM, Piotrowski JT",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Few studies can show cause.",
+        "Attention problems are measured in different ways."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "beyens-2018-screen-media-adhd-four-decades-1",
+          "statement": "The evidence suggests a statistically small relationship between screen media use and ADHD-related behaviours.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Children and adolescents across four decades of research",
+          "geography": "International",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2018-10-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Many studies, but few can show cause."
+        },
+        {
+          "id": "beyens-2018-screen-media-adhd-four-decades-2",
+          "statement": "Individual differences, such as gender and a tendency to aggression, may change how strong the link is.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Children and adolescents across four decades of research",
+          "geography": "International",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2018-10-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Fewer studies tested this."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1073/pnas.1611611114"
+    },
+    {
       "id": "ra-2018-digital-media-adhd",
       "title": "Association of Digital Media Use With Subsequent Symptoms of Attention-Deficit/Hyperactivity Disorder Among Adolescents",
       "publisher": "JAMA",
@@ -608,6 +689,188 @@
         "unit": "parents"
       },
       "doi": "10.1089/cyber.2019.0512"
+    },
+    {
+      "id": "christakis-2009-audible-tv-conversational-turns",
+      "title": "Audible Television and Decreased Adult Words, Infant Vocalizations, and Conversational Turns",
+      "publisher": "Archives of Pediatrics & Adolescent Medicine",
+      "published": "2009-06-01",
+      "url": "https://doi.org/10.1001/archpediatrics.2009.61",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Children wore digital recorders, and software counted adult words, child sounds and back-and-forth turns, alongside how much TV could be heard.",
+      "topics": [
+        "early-language-and-technoference",
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2009,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "Every hour of TV audible at home meant fewer adult words, fewer baby sounds and fewer back-and-forth conversations.",
+      "authors": "Christakis DA, Gilkerson J, Richards JA, Zimmerman FJ, Garrison MM, Xu D et al.",
+      "venue": "Archives of Pediatrics & Adolescent Medicine",
+      "caveats": [
+        "Observational.",
+        "Recorded television sound only, not other screens."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "christakis-2009-audible-tv-conversational-turns-1",
+          "statement": "Each hour of audible television was linked with fewer child vocalisations and conversational turns, and fewer words from adults.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Young children wearing audio recorders on random days for up to two years",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2009",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2009-06-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Objective audio recordings over many days, though observational."
+        }
+      ],
+      "sample": {
+        "n": 329,
+        "unit": "children aged 2 to 48 months"
+      },
+      "doi": "10.1001/archpediatrics.2009.61"
+    },
+    {
+      "id": "kirkorian-2009-background-tv-parent-child",
+      "title": "The Impact of Background Television on Parent–Child Interaction",
+      "publisher": "Child Development",
+      "published": "2009-09-01",
+      "url": "https://doi.org/10.1111/j.1467-8624.2009.01337.x",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Observed an hour of parent and child play, with an adult TV programme on in the background for half of it.",
+      "topics": [
+        "early-language-and-technoference",
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2009,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "When adult TV played in the background, parents talked and played less with their young children, and less well.",
+      "authors": "Kirkorian HL, Pempek TA, Murphy LA, Schmidt ME, Anderson DR",
+      "venue": "Child Development",
+      "caveats": [
+        "Small lab study.",
+        "Short-term effect only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kirkorian-2009-background-tv-parent-child-1",
+          "statement": "Both the amount and the quality of parent and child interaction fell when background television was on.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Children aged 12, 24 and 36 months, each with a parent, in a lab playroom",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2009",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2009-09-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab experiment; one hour of play."
+        }
+      ],
+      "sample": {
+        "n": 51,
+        "unit": "children aged 1 to 3 with a parent"
+      },
+      "doi": "10.1111/j.1467-8624.2009.01337.x"
+    },
+    {
+      "id": "schmidt-2008-background-tv-toy-play",
+      "title": "The Effects of Background Television on the Toy Play Behavior of Very Young Children",
+      "publisher": "Child Development",
+      "published": "2008-07-01",
+      "url": "https://doi.org/10.1111/j.1467-8624.2008.01180.x",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Children played with toys for an hour, with a game show on in the background for half the time.",
+      "topics": [
+        "early-language-and-technoference",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2008,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Background TV shortened young children's play and broke their focus, even though they barely looked at it.",
+      "authors": "Schmidt ME, Pempek TA, Kirkorian HL, Lund AF, Anderson DR",
+      "venue": "Child Development",
+      "caveats": [
+        "Small lab study.",
+        "Adult programme only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "schmidt-2008-background-tv-toy-play-1",
+          "statement": "Background television reduced the length of toy play episodes and focused attention, even though children looked at the TV only briefly.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "Children aged 12, 24 and 36 months playing with toys",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2008-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab experiment."
+        }
+      ],
+      "sample": {
+        "n": 50,
+        "unit": "children aged 1 to 3"
+      },
+      "doi": "10.1111/j.1467-8624.2008.01180.x"
     },
     {
       "id": "burkhardt-2022-violent-games-age",
@@ -2731,6 +2994,98 @@
       "doi": "10.1177/0956797616678438"
     },
     {
+      "id": "liu-2016-screen-time-depression-dose-response",
+      "title": "Dose–response association of screen time-based sedentary behaviour in children and adolescents and depression: a meta-analysis of observational studies",
+      "publisher": "British Journal of Sports Medicine",
+      "published": "2016-10",
+      "url": "https://doi.org/10.1136/bjsports-2015-095084",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on screen time and depression, testing how risk changes with hours of use.",
+      "topics": [
+        "screen-time-teens",
+        "screen-time-5-12",
+        "healthy-habits"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2016,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Depression risk rose with heavy screen time, but around an hour a day went with the lowest risk, lower than none at all.",
+      "authors": "Liu M, Wu L, Yao S",
+      "venue": "British Journal of Sports Medicine",
+      "caveats": [
+        "Mostly snapshot studies.",
+        "Data before smartphones were universal."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "liu-2016-screen-time-depression-dose-response-1",
+          "statement": "Higher screen time was linked with a slightly higher risk of depression overall.",
+          "question": "How much screen time is too much for a teenager?",
+          "population": "Children and adolescents in 16 observational studies",
+          "geography": "International",
+          "period": "Search to May 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, British Journal of Sports Medicine, 2016-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Mostly cross-sectional studies."
+        },
+        {
+          "id": "liu-2016-screen-time-depression-dose-response-2",
+          "statement": "The link was not a straight line: risk was lowest at about 1 hour a day, lower than for no screen time.",
+          "question": "How much screen time is too much for a teenager?",
+          "population": "Children and adolescents in 16 observational studies",
+          "geography": "International",
+          "period": "Search to May 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, British Journal of Sports Medicine, 2016-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Children and adolescents in pooled studies",
+          "figure": {
+            "value": 1,
+            "unit": "hours",
+            "of": "a day with the lowest risk"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A dose-response estimate from observational data."
+        }
+      ],
+      "lastSearch": "Search to May 2015",
+      "sample": {
+        "n": 127714,
+        "unit": "participants in 16 studies"
+      },
+      "doi": "10.1136/bjsports-2015-095084",
+      "keyClaim": "liu-2016-screen-time-depression-dose-response-2"
+    },
+    {
       "id": "mallawaarachchi-2024-screen-use-contexts",
       "title": "Early Childhood Screen Use Contexts and Cognitive and Psychosocial Outcomes",
       "publisher": "JAMA Pediatrics",
@@ -3275,6 +3630,68 @@
         "unit": "reports"
       },
       "doi": "10.1111/cdev.13429"
+    },
+    {
+      "id": "griffith-2020-apps-learning-review",
+      "title": "Apps As Learning Tools: A Systematic Review",
+      "publisher": "Pediatrics",
+      "published": "2020-01",
+      "url": "https://doi.org/10.1542/peds.2019-1579",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of controlled studies testing whether young children learn from interactive apps.",
+      "topics": [
+        "screen-time-under-5",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Well-designed interactive apps can help young children learn early skills, especially maths.",
+      "authors": "Griffith SF, Hagan MB, Heymann P, Heflin BH, Bagner DM",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Risk of bias was unclear in many studies.",
+        "Studies differed a lot in design."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "griffith-2020-apps-learning-review-1",
+          "statement": "Interactive apps showed learning benefits for early academic skills, particularly early maths, in typically developing children.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children under 6 in 35 controlled studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2020-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Studies varied widely and risk of bias was often unclear."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 35,
+        "unit": "studies"
+      },
+      "doi": "10.1542/peds.2019-1579"
     },
     {
       "id": "hutton-2020-brain-white-matter",
@@ -3875,6 +4292,183 @@
       "keyClaim": "who-2019-under-5-activity-sleep-screens-2"
     },
     {
+      "id": "huber-2018-screen-content-executive-function",
+      "title": "The effects of screen media content on young children’s executive functioning",
+      "publisher": "Journal of Experimental Child Psychology",
+      "published": "2018-06",
+      "url": "https://doi.org/10.1016/j.jecp.2018.01.006",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested self-control and working memory before and after children watched an educational show, played an educational app, or watched a cartoon.",
+      "topics": [
+        "screen-time-under-5",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2018,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Young children showed better self-control after playing an educational app than after watching a cartoon.",
+      "authors": "Huber B, Yeates M, Meyer D, Fleckhammer L, Kaufman J",
+      "venue": "Journal of Experimental Child Psychology",
+      "caveats": [
+        "Small sample.",
+        "Immediate effects only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "huber-2018-screen-content-executive-function-1",
+          "statement": "Children were more likely to delay gratification after playing an educational app than after watching a cartoon, and their working memory sometimes improved.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Two and three year olds",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Experimental Child Psychology, 2018-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small, short experiment."
+        }
+      ],
+      "sample": {
+        "n": 96,
+        "unit": "children aged 2 and 3"
+      },
+      "doi": "10.1016/j.jecp.2018.01.006",
+      "pmid": "29448235"
+    },
+    {
+      "id": "myers-2017-toddlers-learn-video-chat",
+      "title": "Baby FaceTime: can toddlers learn from online video chat?",
+      "publisher": "Developmental Science",
+      "published": "2017-07",
+      "url": "https://doi.org/10.1111/desc.12430",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly assigned toddlers to a week of live FaceTime sessions or matched pre-recorded videos with the same teacher.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2017,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Toddlers learned from live video chat with a responsive adult, but not from the same person on pre-recorded video.",
+      "authors": "Myers LJ, LeWitt RB, Gallo RE, Maselli NM",
+      "venue": "Developmental Science",
+      "caveats": [
+        "Small sample.",
+        "Video chat with a trained adult."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "myers-2017-toddlers-learn-video-chat-1",
+          "statement": "Children in live video chat, but not pre-recorded video, recognised and preferred their partner and learned more new patterns, and the oldest learned more words.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Toddlers taught by a new adult over live video chat or pre-recorded video",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Science, 2017-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small experiment over one week."
+        }
+      ],
+      "doi": "10.1111/desc.12430"
+    },
+    {
+      "id": "hirsh-pasek-2015-educational-apps-pillars",
+      "title": "Putting Education in “Educational” Apps",
+      "publisher": "Psychological Science in the Public Interest",
+      "published": "2015-05",
+      "url": "https://doi.org/10.1177/1529100615569721",
+      "kind": "policy",
+      "where": "Not stated in the abstract",
+      "method": "A review drawing on the science of learning to set out what makes an app genuinely educational.",
+      "topics": [
+        "screen-time-under-5",
+        "screen-time-5-12",
+        "family-media-plans"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "parents"
+      ],
+      "year": 2015,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Most apps sold as educational are untested; the best ones get children active, engaged, thinking about meaning and interacting with others.",
+      "authors": "Hirsh-Pasek K, Zosh JM, Golinkoff RM, Gray JH, Robb MB, Kaufman J",
+      "venue": "Psychological Science in the Public Interest",
+      "caveats": [
+        "A framework, not an evaluation.",
+        "The app market has changed since 2015."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hirsh-pasek-2015-educational-apps-pillars-1",
+          "statement": "Apps that promote active, engaged, meaningful and socially interactive learning, with a clear learning goal, can be considered educational.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children using apps marketed as educational",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science in the Public Interest, 2015-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A framework built on learning science, not a test of specific apps."
+        }
+      ],
+      "doi": "10.1177/1529100615569721"
+    },
+    {
       "id": "hinkley-2014-idefics-media-wellbeing",
       "title": "Early Childhood Electronic Media Use as a Predictor of Poorer Well-being",
       "publisher": "JAMA Pediatrics",
@@ -3934,6 +4528,66 @@
         "unit": "children aged 2 to 6"
       },
       "doi": "10.1001/jamapediatrics.2014.94"
+    },
+    {
+      "id": "roseberry-2014-skype-word-learning",
+      "title": "Skype Me! Socially Contingent Interactions Help Toddlers Learn Language",
+      "publisher": "Child Development",
+      "published": "2014-05-01",
+      "url": "https://doi.org/10.1111/cdev.12166",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Taught toddlers new verbs in person, over live video chat, or by non-responsive video.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2014,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Toddlers learned new words in person or over live video chat, but not from video that did not respond to them.",
+      "authors": "Roseberry S, Hirsh-Pasek K, Golinkoff RM",
+      "venue": "Child Development",
+      "caveats": [
+        "Small sample.",
+        "Short-term word learning."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "roseberry-2014-skype-word-learning-1",
+          "statement": "Children learned new verbs only in socially responsive interactions, in person or over video chat.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Toddlers aged two to two and a half",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2014-05-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab experiment."
+        }
+      ],
+      "sample": {
+        "n": 36,
+        "unit": "toddlers aged 24 to 30 months"
+      },
+      "doi": "10.1111/cdev.12166"
     },
     {
       "id": "lillard-2011-fast-paced-tv",
@@ -4132,6 +4786,66 @@
       },
       "doi": "10.1016/j.jpeds.2007.04.071",
       "pmid": "17889070"
+    },
+    {
+      "id": "linebarger-2005-programme-content-language",
+      "title": "Infants’ and Toddlers’ Television Viewing and Language Outcomes",
+      "publisher": "American Behavioral Scientist",
+      "published": "2005-01",
+      "url": "https://doi.org/10.1177/0002764204271505",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Parents logged what their children watched every three months, and language was tracked over time.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2005,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "What toddlers watched mattered: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones.",
+      "authors": "Linebarger DL, Walker D",
+      "venue": "American Behavioral Scientist",
+      "caveats": [
+        "Small sample.",
+        "Programmes from the early two-thousands."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "linebarger-2005-programme-content-language-1",
+          "statement": "At 30 months, watching certain programmes designed to engage children directly was linked with larger vocabularies, while some others were linked with fewer words.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Infants and toddlers followed from 6 to 30 months",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2005",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Behavioral Scientist, 2005-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small cohort; programme effects could reflect family choices."
+        }
+      ],
+      "sample": {
+        "n": 51,
+        "unit": "infants and toddlers"
+      },
+      "doi": "10.1177/0002764204271505"
     },
     {
       "id": "christakis-2004-early-tv-attention",
