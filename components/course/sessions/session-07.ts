@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -140,6 +141,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\"",
         "Example: \"If something surprising comes, then I check when it first appeared before I share it.\""),
+      ...exemplarSteps(7, "together"),
       ...WEEK_LATER,
       {
         kind: "end",
@@ -393,6 +395,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
         "Example: \"If I find I shared something wrong, then I delete it, say so, and share the correction the same day.\""),
+      ...exemplarSteps(7, "hard-cases"),
       {
         kind: "choice",
         ...help.trace,

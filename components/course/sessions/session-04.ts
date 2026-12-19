@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -250,6 +251,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
         example: ["Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\""],
       },
+      ...exemplarSteps(4, "alongside"),
       {
         kind: "choice",
         ...help.details,
@@ -410,6 +412,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
         example: ["Example: \"Jordan's draft could be tidied with blanks. If I'm about to paste a name or a health detail, then I take it out first.\""],
       },
+      ...exemplarSteps(4, "hard-cases"),
       {
         kind: "choice",
         ...help.details,

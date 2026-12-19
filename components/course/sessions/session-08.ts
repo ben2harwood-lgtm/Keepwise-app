@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -129,6 +130,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If a message asks for a code or for money, then I ...\"",
         "Example: \"If a message asks for a code or money, then I don't tap, I tell a grown-up, and we check in the real app.\""),
+      ...exemplarSteps(8, "together"),
       ...WEEK_LATER,
       {
         kind: "end",
@@ -265,6 +267,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If a message wants a code, a login or money fast, then I ...\"",
         "Example: \"If a message wants a code, a login or money fast, then I leave it and check in the real app or on a number I already have.\""),
+      ...exemplarSteps(8, "alongside"),
       {
         kind: "choice",
         ...help.app,

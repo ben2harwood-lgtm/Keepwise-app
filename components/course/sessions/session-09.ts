@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -149,6 +150,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If I can't tell whether a message is real, then I ...\"",
         "Example: \"If I can't tell, then I ask a grown-up I trust before I do anything.\""),
+      ...exemplarSteps(9, "together"),
       ...WEEK_LATER,
       {
         kind: "end",

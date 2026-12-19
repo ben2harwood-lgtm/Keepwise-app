@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -147,6 +148,7 @@ export const ROUTES: readonly Route[] = [
             ["The chatbot says it's sure and repeats the answer.", "Read the card together to settle it."]),
         ],
       },
+      ...exemplarSteps(2, "together"),
       ...WEEK_LATER,
       teachBack("Teach it back", "Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. No peeking.", [
         "Example: \"We find it before we use it. The chatbot named a book, so we looked for the book.\"",
@@ -300,6 +302,7 @@ export const ROUTES: readonly Route[] = [
             ["A checked detail would vanish too.", "Keep what the museum actually backs."]),
         ],
       },
+      ...exemplarSteps(2, "alongside"),
       {
         kind: "choice",
         ...help.source,
@@ -451,6 +454,7 @@ export const ROUTES: readonly Route[] = [
             ["The same unsupported figure could slip back in.", "Replace it with the advice on the page."]),
         ],
       },
+      ...exemplarSteps(2, "hard-cases"),
       {
         kind: "choice",
         ...help.source,

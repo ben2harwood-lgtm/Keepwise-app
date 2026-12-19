@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -130,6 +131,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say it in your own words: \"At home, AI can help me ____. It doesn't ____.\" Then finish: \"If I'm not sure AI is allowed, then I ____.\"",
         example: ["Example: \"At home, AI can help me understand words and find my spelling mistakes. It doesn't write my work for me.\"", "Plan: \"If I'm not sure AI is allowed, then I ask my teacher before I use it.\""],
       },
+      ...exemplarSteps(5, "together"),
       ...WEEK_LATER,
       {
         kind: "end",
@@ -414,6 +416,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: \"If a coursework task doesn't mention AI, then I ____.\"",
         example: ["Example: \"For my history coursework, may I use AI to suggest sources?\"", "Plan: \"If a coursework task doesn't mention AI, then I ask the teacher before I use it.\""],
       },
+      ...exemplarSteps(5, "hard-cases"),
       {
         kind: "choice",
         ...help.rules,

@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -253,6 +254,7 @@ export const ROUTES: readonly Route[] = [
             ["A real finding might be lost.", "Restore the details about the trained dog."]),
         ],
       },
+      ...exemplarSteps(3, "alongside"),
       {
         kind: "choice",
         ...help.source,
@@ -396,6 +398,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "In one sentence, tell the adult why [3] doesn't count.",
         example: ["Example: \"The article talks about uniform and about bullying, but it never says one affects the other.\""],
       },
+      ...exemplarSteps(3, "hard-cases"),
       {
         kind: "choice",
         ...help.source,

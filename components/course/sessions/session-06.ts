@@ -1,3 +1,4 @@
+import { exemplarSteps } from "../exemplar-steps";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -165,6 +166,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it.",
         example: ["Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\""],
       },
+      ...exemplarSteps(6, "together"),
       ...WEEK_LATER,
       {
         kind: "end",
@@ -301,6 +303,7 @@ export const ROUTES: readonly Route[] = [
             ["Others join in with guesses.", "The sighting is still unconfirmed."]),
         ],
       },
+      ...exemplarSteps(6, "alongside"),
       {
         kind: "choice",
         ...help.image,
@@ -432,6 +435,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "The adult can pick one surprising post from their own feed, if they want to. Teach them the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\" Then say your plan: \"If a surprising post arrives, then I ____.\"",
         example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
+      ...exemplarSteps(6, "hard-cases"),
       {
         kind: "choice",
         ...help.image,
