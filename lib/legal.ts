@@ -52,7 +52,7 @@ async function hasMembershipOrPurchase() {
   const db = getDb();
   if (!db) return false;
   try {
-    return (await accountPurchases(db, user)).length > 0;
+    return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded);
   } catch {
     return false;
   }

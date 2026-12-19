@@ -5,7 +5,7 @@ import { sitemapPaths } from "../../app/sitemap";
 import { FirstPhonePlanView } from "../../components/FirstPhonePlan";
 import { claims } from "../../content/claims/register.json";
 import { assemblePlan } from "../../lib/first-phone/assemble";
-import { parseAnswersFile, STORAGE_KEY } from "../../lib/first-phone/choices";
+import { parseChoices, STORAGE_KEY } from "../../lib/first-phone/choices";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { checkPage, checkRenderedClaims, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
 
@@ -72,7 +72,9 @@ describe("rendered claims gate", () => {
     const page = {
       addInitScript: async (_fn: unknown, { key, answers }: { key: string; answers: string }) => {
         expect(key).toBe(STORAGE_KEY);
-        const plan = assemblePlan(publicFacts, parseAnswersFile(answers)!, "2026-12-13");
+        const record = JSON.parse(answers);
+        expect(record.keep).toBe(true);
+        const plan = assemblePlan(publicFacts, parseChoices(record.choices)!, "2026-12-13");
         html = renderToStaticMarkup(FirstPhonePlanView({ plan, isMember: false }));
       },
       goto: async () => ({ ok: () => html.includes("data-pairing") }),

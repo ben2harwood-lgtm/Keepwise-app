@@ -18,7 +18,7 @@ vi.mock("../lib/privacy-verification", async (original) => {
     ...actual.PRIVACY_VERIFICATION, checkedOn: "2026-12-12", checkedBy: "fixture",
     cloudflareLogsOff: "dashboard", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
     transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework",
-      stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum" },
+      stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum for the mail provider" },
     accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
   };
   return { ...actual, get PRIVACY_VERIFICATION() { return verified.value ? full : actual.PRIVACY_VERIFICATION; } };
@@ -119,7 +119,7 @@ describe("legal notices by release", () => {
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Other Host");
     const { privacy } = await notices();
     expect((await import("../lib/legal")).privacyNoticeReady()).toBe(false);
-    expect(privacy).not.toMatch(/Other Host|Cloudflare|request logs|log exports|UK Extension/i);
+    expect(privacy).not.toMatch(/Other Host|Cloudflare|request logs|log exports|UK Extension|UK Addendum for the mail provider/i);
     expect(privacy).toContain("Draft");
     expect(privacy).toContain("not yet confirmed");
   });
@@ -141,6 +141,7 @@ describe("legal notices by release", () => {
   it.each([
     ["paying member", { hasPaidPurchase: true }, []],
     ["household member", { viaHousehold: true, isCurrent: true }, []],
+    ["buyer awaiting access", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: false }]],
     ["former buyer", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: true }]],
   ] as const)("keeps the terms and payment disclosures for a %s with checkout closed", async (_, access, purchases) => {
     fixture();
@@ -154,6 +155,16 @@ describe("legal notices by release", () => {
     expect(privacy).toContain("Your purchase and membership");
     expect(privacy).toContain("Payment records:");
     expect(privacy).toContain("Stripe");
+  });
+
+  it.each([null, "cs_test_unpaid"])("keeps an unfinished checkout (%s) out of closed-sale notices", async session_id => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    account.purchases.mockResolvedValue([{ session_id, paid_at: null, refunded: false }]);
+    const { terms, privacy } = await notices();
+    expect(terms).toContain("Checkout is closed");
+    expect(terms + privacy).not.toMatch(/renews automatically|cancellation-form|Your purchase and membership|Stripe/);
   });
 
   it("keeps closed sales wording for an account without a purchase record", async () => {
@@ -313,7 +324,7 @@ describe("launch legal settings and copy", () => {
         "[COMPANY NUMBER]": "TEST0001", "[REGISTERED IN]": "Scotland", "[REGISTERED OFFICE]": "2 Example Lane, Test City",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
         "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
-        "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum", "[PAYMENT TRANSFER]": "UK Addendum",
+        "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum for the mail provider", "[PAYMENT TRANSFER]": "UK Addendum",
         "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
