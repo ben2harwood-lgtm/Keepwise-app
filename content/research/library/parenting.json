@@ -133,6 +133,85 @@
       "doi": "10.1080/19452829.2025.2518313"
     },
     {
+      "id": "hiniker-2016-screen-time-tantrums",
+      "title": "Screen Time Tantrums",
+      "publisher": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
+      "published": "2016-05-07",
+      "url": "https://doi.org/10.1145/2858036.2858278",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Interviews and diaries about how young children move on and off screens.",
+      "topics": [
+        "family-media-plans",
+        "screen-time-under-5",
+        "parents-own-use"
+      ],
+      "ages": [
+        "0-4",
+        "parents"
+      ],
+      "year": 2016,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Stopping screen time goes more smoothly for young children when the device itself signals the end than when a parent does.",
+      "authors": "Hiniker A, Suh H, Cao S, Kientz JA",
+      "venue": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Small sample.",
+        "Before today's autoplay-heavy apps."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hiniker-2016-screen-time-tantrums-1",
+          "statement": "Families mostly turned screens on so parents could get things done, and switched them off when parents were ready to give full attention.",
+          "question": "Do family rules and later first phones help?",
+          "population": "27 parents interviewed and 28 families in a diary study",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small qualitative study."
+        },
+        {
+          "id": "hiniker-2016-screen-time-tantrums-2",
+          "statement": "Transitions off screens ended by the technology, such as the end of an episode, went more smoothly than those a parent ended.",
+          "question": "Do family rules and later first phones help?",
+          "population": "27 parents interviewed and 28 families in a diary study",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Diary data from a small sample."
+        }
+      ],
+      "doi": "10.1145/2858036.2858278"
+    },
+    {
       "id": "nagata-2025-media-parenting-practices",
       "title": "Associations between media parenting practices and early adolescent screen use",
       "publisher": "Pediatric Research",
@@ -580,6 +659,90 @@
         "unit": "caregivers observed"
       },
       "doi": "10.1542/peds.2013-3703"
+    },
+    {
+      "id": "livingstone-2023-digital-skills-outcomes-review",
+      "title": "The outcomes of gaining digital skills for young people’s lives and wellbeing: A systematic evidence review",
+      "publisher": "New Media & Society",
+      "published": "2023-05",
+      "url": "https://doi.org/10.1177/14614448211043189",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic evidence review of whether digital skills lead to better outcomes for young people.",
+      "topics": [
+        "talking-with-children",
+        "privacy-and-data",
+        "ai-literacy"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Teenagers with stronger digital skills get more out of the internet, and skill at judging information is what helps most.",
+      "authors": "Livingstone S, Mascheroni G, Stoilova M",
+      "venue": "New Media & Society",
+      "caveats": [
+        "All included studies were snapshot surveys.",
+        "Little research on creative or communication skills."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "livingstone-2023-digital-skills-outcomes-review-1",
+          "statement": "Digital skills were linked with more online opportunities and benefits, and information skills in particular were linked with positive outcomes.",
+          "question": "Does talking about life online make a difference?",
+          "population": "Young people aged 12 to 17 in 34 studies",
+          "geography": "International",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2023-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "34 studies, all snapshot surveys."
+        },
+        {
+          "id": "livingstone-2023-digital-skills-outcomes-review-2",
+          "statement": "Greater digital skills were indirectly linked with more exposure to online risks, but not clearly with harm.",
+          "question": "Does talking about life online make a difference?",
+          "population": "Young people aged 12 to 17 in 34 studies",
+          "geography": "International",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2023-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Few studies looked at harm directly."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 34,
+        "unit": "studies"
+      },
+      "doi": "10.1177/14614448211043189"
     },
     {
       "id": "kalmus-2022-parental-mediation-trends-europe",

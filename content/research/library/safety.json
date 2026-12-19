@@ -1412,6 +1412,123 @@
       "doi": "10.17645/mac.v8i4.3407"
     },
     {
+      "id": "pangrazio-2019-personal-data-literacies",
+      "title": "‘Personal data literacies’: A critical literacies approach to enhancing understandings of personal digital data",
+      "publisher": "New Media & Society",
+      "published": "2019-02",
+      "url": "https://doi.org/10.1177/1461444818799523",
+      "kind": "policy",
+      "where": "Not stated in the abstract",
+      "method": "A conceptual framework for teaching people to understand and manage their personal data.",
+      "topics": [
+        "privacy-and-data",
+        "ai-literacy"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2019,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Understanding your own data is now part of being literate online, and can be taught in five parts, from spotting data to using it tactically.",
+      "authors": "Pangrazio L, Selwyn N",
+      "venue": "New Media & Society",
+      "caveats": [
+        "A framework, not tested evidence of what works.",
+        "Written for educators and researchers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "pangrazio-2019-personal-data-literacies-1",
+          "statement": "The framework sets out five areas of personal data literacy: identifying data, understanding it, reflecting on it, using it, and tactics for managing it.",
+          "question": "What happens to children's data online?",
+          "population": "Young people and citizens generally",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2019-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.1177/1461444818799523"
+    },
+    {
+      "id": "zhao-2019-young-children-privacy-risks",
+      "title": "`I make up a silly name'",
+      "publisher": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "published": "2019-05-02",
+      "url": "https://doi.org/10.1145/3290605.3300336",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Focus groups asking young children how they recognise and deal with privacy risks on tablets.",
+      "topics": [
+        "privacy-and-data",
+        "passwords-and-accounts"
+      ],
+      "ages": [
+        "5-7",
+        "8-10"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "United Kingdom",
+      "headline": "Children as young as six could spot some privacy risks, like oversharing or using their real name, but missed tracking and in-game promotions.",
+      "authors": "Zhao J, Wang G, Dally C, Slovak P, Edbrooke-Childs J, Van Kleek M et al.",
+      "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Small sample of 29 children.",
+        "UK schools only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "zhao-2019-young-children-privacy-risks-1",
+          "statement": "Children aged 6 to 10 could identify risks such as oversharing or revealing their real identity, but were less aware of online tracking and game promotions.",
+          "question": "What happens to children's data online?",
+          "population": "Children aged 6 to 10 from UK schools",
+          "geography": "United Kingdom",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems, 2019-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small focus group study."
+        }
+      ],
+      "sample": {
+        "n": 29,
+        "unit": "children aged 6 to 10"
+      },
+      "doi": "10.1145/3290605.3300336"
+    },
+    {
       "id": "reyes-2018-childrens-apps-tracking",
       "title": "“Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale",
       "publisher": "Proceedings on Privacy Enhancing Technologies",

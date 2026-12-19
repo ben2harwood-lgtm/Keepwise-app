@@ -6361,6 +6361,28 @@
       "evidence": "hinduja-2026-chatbot-risks-us-youth#fig2 | Hinduja S, Patchin JW (2026). Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth. Journal of Adolescence. doi:10.1002/jad.70164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1607",
+      "wording": "Stopping screen time goes more smoothly for young children when the device itself signals the end than when a parent does.",
+      "lines": [
+        "Families mostly turned screens on so parents could get things done, and switched them off when parents were ready to give full attention.",
+        "Transitions off screens ended by the technology, such as the end of an episode, went more smoothly than those a parent ended.",
+        "Small sample.",
+        "Before today's autoplay-heavy apps."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hiniker-2016-screen-time-tantrums | Hiniker A, Suh H, Cao S, Kientz JA (2016). Screen Time Tantrums. Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems. doi:10.1145/2858036.2858278 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1543",
       "wording": "Young women who engaged with an attractive peer's social media profile felt worse about their bodies afterwards.",
       "lines": [
@@ -7241,6 +7263,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "lillard-2011-fast-paced-tv | Lillard AS, Peterson J (2011). The Immediate Impact of Different Types of Television on Young Children's Executive Function. Pediatrics. doi:10.1542/peds.2010-1919 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1608",
+      "wording": "Teenagers with stronger digital skills get more out of the internet, and skill at judging information is what helps most.",
+      "lines": [
+        "Digital skills were linked with more online opportunities and benefits, and information skills in particular were linked with positive outcomes.",
+        "Greater digital skills were indirectly linked with more exposure to online risks, but not clearly with harm.",
+        "All included studies were snapshot surveys.",
+        "Little research on creative or communication skills."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "livingstone-2023-digital-skills-outcomes-review | Livingstone S, Mascheroni G, Stoilova M (2023). The outcomes of gaining digital skills for young people’s lives and wellbeing: A systematic evidence review. New Media & Society. doi:10.1177/14614448211043189 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1569",
@@ -8207,6 +8251,74 @@
       "evidence": "oecd-2025-hows-life-children-digital-age | OECD (2025). How's Life for Children in the Digital Age?. OECD Publishing. doi:10.1787/0854b900-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1615",
+      "wording": "UK children are online almost universally, many under-thirteens already have social media profiles, and half of older children have used AI.",
+      "lines": [
+        "Survey answers from children and parents, which may under-report.",
+        "We read the report's summary findings, not every table."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ofcom-2025-children-media-literacy | Ofcom (2025). Children's Media Literacy Report 2025 (Children and parents: media use and attitudes). Ofcom. https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025 Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1616",
+      "wording": "40% of UK children under 13 have a profile on a social media service.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ofcom-2025-children-media-literacy#fig1 | Ofcom (2025). Children's Media Literacy Report 2025 (Children and parents: media use and attitudes). Ofcom. https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025 Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1617",
+      "wording": "50% of UK 8 to 17 year olds say they have used AI, up from 46% the year before.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ofcom-2025-children-media-literacy#fig2 | Ofcom (2025). Children's Media Literacy Report 2025 (Children and parents: media use and attitudes). Ofcom. https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025 Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1618",
+      "wording": "33% of 8 to 17 year olds saw something worrying or nasty online in the past 12 months.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ofcom-2025-children-media-literacy#fig3 | Ofcom (2025). Children's Media Literacy Report 2025 (Children and parents: media use and attitudes). Ofcom. https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025 Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1547",
       "wording": "Across teenagers in a large national panel, social media use was not a strong predictor of life satisfaction; effects were small, two-way and differed by gender.",
       "lines": [
@@ -8307,6 +8419,27 @@
       "evidence": "orben-2022-windows-of-sensitivity | Orben A, Przybylski AK, Blakemore SJ, Kievit RA (2022). Windows of developmental sensitivity to social media. Nature Communications. doi:10.1038/s41467-022-29296-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1609",
+      "wording": "Understanding your own data is now part of being literate online, and can be taught in five parts, from spotting data to using it tactically.",
+      "lines": [
+        "The framework sets out five areas of personal data literacy: identifying data, understanding it, reflecting on it, using it, and tactics for managing it.",
+        "A framework, not tested evidence of what works.",
+        "Written for educators and researchers."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pangrazio-2019-personal-data-literacies | Pangrazio L, Selwyn N (2019). ‘Personal data literacies’: A critical literacies approach to enhancing understandings of personal digital data. New Media & Society. doi:10.1177/1461444818799523 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1499",
       "wording": "AI-written maths hints helped learners as much as tutor-written hints, but a third of the AI hints first failed quality checks.",
       "lines": [
@@ -8405,6 +8538,58 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1619",
+      "wording": "About a third of US teenagers are on at least one big social media platform almost constantly, and two thirds have used an AI chatbot.",
+      "lines": [
+        "US teens only.",
+        "Self-reported use."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pew-2025-teens-social-media-ai-chatbots | Faverio M, Sidoti O (Pew Research Center) (2025). Teens, Social Media and AI Chatbots 2025. Pew Research Center. https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1620",
+      "wording": "36% of US teens say they use at least one of five major platforms almost constantly.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pew-2025-teens-social-media-ai-chatbots#fig1 | Faverio M, Sidoti O (Pew Research Center) (2025). Teens, Social Media and AI Chatbots 2025. Pew Research Center. https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1621",
+      "wording": "64% of US teens have used an AI chatbot, and about three in ten use one daily.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pew-2025-teens-social-media-ai-chatbots#fig2 | Faverio M, Sidoti O (Pew Research Center) (2025). Teens, Social Media and AI Chatbots 2025. Pew Research Center. https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1561",
@@ -8650,6 +8835,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "radesky-2014-caregiver-phones-meals | Radesky JS, Kistin CJ, Zuckerman B, Nitzberg K, Gross J, Kaplan-Sanoff M et al. (2014). Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants. Pediatrics. doi:10.1542/peds.2013-3703 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1610",
+      "wording": "When young children's tablet and phone use was measured directly, most parents' estimates were wrong, some too high and some too low.",
+      "lines": [
+        "Children with their own device used it for an average of 115.3 minutes a day.",
+        "English-speaking families who volunteered.",
+        "Baseline data from one study."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "radesky-2020-young-children-device-sampling | Radesky JS, Weeks HM, Ball R, Schaller A, Yeo S, Durnez J et al. (2020). Young Children’s Use of Smartphones and Tablets. Pediatrics. doi:10.1542/peds.2019-3518 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1611",
+      "wording": "Most parents misjudged their child's use: 35.7% underestimated it and 34.8% overestimated it.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "radesky-2020-young-children-device-sampling#fig1 | Radesky JS, Weeks HM, Ball R, Schaller A, Yeo S, Durnez J et al. (2020). Young Children’s Use of Smartphones and Tablets. Pediatrics. doi:10.1542/peds.2019-3518 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1447",
@@ -9874,6 +10096,27 @@
       "evidence": "ward-2017-brain-drain-phone-presence | Ward AF, Duke K, Gneezy A, Bos MW (2017). Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity. Journal of the Association for Consumer Research. doi:10.1086/691462 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1612",
+      "wording": "People who fell for online fraud were more likely to be older, more impulsive, and to do more of the online activities that expose people to scams.",
+      "lines": [
+        "Victims of online fraud were more likely to be older, to score high on urgency and sensation seeking, and to take part more often in risky online routines.",
+        "Self-reported victimisation.",
+        "Adults only."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "whitty-2019-cyber-fraud-susceptibility | Whitty MT (2019). Predicting susceptibility to cyber-fraud victimhood. Journal of Financial Crime. doi:10.1108/JFC-10-2017-0095 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1475",
       "wording": "The World Health Organization advises no sedentary screen time for babies, and as little as possible for toddlers and preschoolers.",
       "lines": [
@@ -10125,6 +10368,27 @@
       "evidence": "yang-2024-elfe-screens-cognition | Yang S, Saïd M, Peyre H, Ramus F, Taine M, Law EC et al. (2024). Associations of screen use with cognitive development in early childhood: the ELFE birth cohort. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13887 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1613",
+      "wording": "Teenagers work hard to look interesting, liked and attractive online, sometimes asking friends to help, and girls more so.",
+      "lines": [
+        "Teenagers deliberately posted content to appear interesting, well liked and attractive, and some, more often girls, put great effort into it.",
+        "Small sample.",
+        "Platforms have changed since."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "yau-2019-teen-self-presentation-norms | Yau JC, Reich SM (2019). “It's Just a Lot of Work”: Adolescents’ Self‐Presentation Norms and Practices on Facebook and Instagram. Journal of Research on Adolescence. doi:10.1111/jora.12376 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1391",
       "wording": "Parents often do not know how teenagers really use AI chatbots, and parents and teenagers worry about different things.",
       "lines": [
@@ -10243,6 +10507,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "zhang-2025-genai-mental-health-chatbots-meta | Zhang Q, Zhang R, Xiong Y, Sui Y, Tong C, Lin FH (2025). Generative AI Mental Health Chatbots as Therapeutic Tools: Systematic Review and Meta-Analysis of Their Role in Reducing Mental Health Issues. Journal of Medical Internet Research. doi:10.2196/78238 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1614",
+      "wording": "Children as young as six could spot some privacy risks, like oversharing or using their real name, but missed tracking and in-game promotions.",
+      "lines": [
+        "Children aged 6 to 10 could identify risks such as oversharing or revealing their real identity, but were less aware of online tracking and game promotions.",
+        "Small sample of 29 children.",
+        "UK schools only."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "zhao-2019-young-children-privacy-risks | Zhao J, Wang G, Dally C, Slovak P, Edbrooke-Childs J, Van Kleek M et al. (2019). `I make up a silly name'. Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3290605.3300336 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1460",

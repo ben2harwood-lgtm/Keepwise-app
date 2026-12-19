@@ -1193,6 +1193,66 @@
         "unit": "papers"
       },
       "doi": "10.1007/s11896-019-09334-5"
+    },
+    {
+      "id": "whitty-2019-cyber-fraud-susceptibility",
+      "title": "Predicting susceptibility to cyber-fraud victimhood",
+      "publisher": "Journal of Financial Crime",
+      "published": "2019-01-07",
+      "url": "https://doi.org/10.1108/JFC-10-2017-0095",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Large survey testing whether personality, background and online habits predict falling for online fraud.",
+      "topics": [
+        "scams",
+        "older-relatives"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "People who fell for online fraud were more likely to be older, more impulsive, and to do more of the online activities that expose people to scams.",
+      "authors": "Whitty MT",
+      "venue": "Journal of Financial Crime",
+      "caveats": [
+        "Self-reported victimisation.",
+        "Adults only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "whitty-2019-cyber-fraud-susceptibility-1",
+          "statement": "Victims of online fraud were more likely to be older, to score high on urgency and sensation seeking, and to take part more often in risky online routines.",
+          "question": "How big is fraud, and what helps people avoid it?",
+          "population": "Adults in a large online survey",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Financial Crime, 2019-01-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One large survey; cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 11780,
+        "unit": "adult participants"
+      },
+      "doi": "10.1108/JFC-10-2017-0095"
     }
   ]
 }

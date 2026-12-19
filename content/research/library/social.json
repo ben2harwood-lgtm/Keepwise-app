@@ -1098,6 +1098,68 @@
       "doi": "10.3389/fpsyg.2019.02685"
     },
     {
+      "id": "yau-2019-teen-self-presentation-norms",
+      "title": "“It's Just a Lot of Work”: Adolescents’ Self‐Presentation Norms and Practices on Facebook and Instagram",
+      "publisher": "Journal of Research on Adolescence",
+      "published": "2019-03",
+      "url": "https://doi.org/10.1111/jora.12376",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Focus groups on how teenagers decide what to post on Facebook and Instagram.",
+      "topics": [
+        "influencers",
+        "body-image",
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers work hard to look interesting, liked and attractive online, sometimes asking friends to help, and girls more so.",
+      "authors": "Yau JC, Reich SM",
+      "venue": "Journal of Research on Adolescence",
+      "caveats": [
+        "Small sample.",
+        "Platforms have changed since."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "yau-2019-teen-self-presentation-norms-1",
+          "statement": "Teenagers deliberately posted content to appear interesting, well liked and attractive, and some, more often girls, put great effort into it.",
+          "question": "How do influencers and online ads affect children?",
+          "population": "Adolescents aged 12 to 18 in focus groups",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Research on Adolescence, 2019-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small focus group study."
+        }
+      ],
+      "sample": {
+        "n": 51,
+        "unit": "adolescents aged 12 to 18"
+      },
+      "doi": "10.1111/jora.12376"
+    },
+    {
       "id": "shen-2026-scamp-social-media-depression-anxiety",
       "title": "Social networking site use, depressive and anxiety symptoms in adolescents: evidence from a longitudinal cohort study (SCAMP)",
       "publisher": "BMC Medicine",

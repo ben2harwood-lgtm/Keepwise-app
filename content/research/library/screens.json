@@ -1579,6 +1579,124 @@
       "doi": "10.1556/2006.2025.00043"
     },
     {
+      "id": "ofcom-2025-children-media-literacy",
+      "title": "Children's Media Literacy Report 2025 (Children and parents: media use and attitudes)",
+      "publisher": "Ofcom",
+      "published": "2025-05-07",
+      "url": "https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025",
+      "kind": "statistics",
+      "where": "United Kingdom",
+      "method": "Ofcom's annual UK survey of children's and parents' media use, attitudes and understanding.",
+      "topics": [
+        "screen-time-5-12",
+        "age-checks",
+        "ai-chatbots",
+        "harmful-content",
+        "cyberbullying"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "official-statistics",
+      "country": "United Kingdom",
+      "headline": "UK children are online almost universally, many under-thirteens already have social media profiles, and half of older children have used AI.",
+      "authors": "Ofcom",
+      "venue": "Ofcom",
+      "caveats": [
+        "Survey answers from children and parents, which may under-report.",
+        "We read the report's summary findings, not every table."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "ofcom-2025-children-media-literacy-1",
+          "statement": "40% of UK children under 13 have a profile on a social media service.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "UK children aged 3 to 17 and their parents",
+          "geography": "United Kingdom",
+          "period": "Published May 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 3 to 12",
+          "figure": {
+            "value": 40,
+            "unit": "%",
+            "of": "of under-13s have a social media profile"
+          }
+        },
+        {
+          "id": "ofcom-2025-children-media-literacy-2",
+          "statement": "50% of UK 8 to 17 year olds say they have used AI, up from 46% the year before.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "UK children aged 3 to 17 and their parents",
+          "geography": "United Kingdom",
+          "period": "Published May 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 8 to 17",
+          "figure": {
+            "value": 50,
+            "unit": "%",
+            "of": "of 8 to 17 year olds have used AI"
+          }
+        },
+        {
+          "id": "ofcom-2025-children-media-literacy-3",
+          "statement": "33% of 8 to 17 year olds saw something worrying or nasty online in the past 12 months.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "UK children aged 3 to 17 and their parents",
+          "geography": "United Kingdom",
+          "period": "Published May 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 8 to 17",
+          "figure": {
+            "value": 33,
+            "unit": "%",
+            "of": "saw something worrying or nasty online"
+          }
+        }
+      ],
+      "keyClaim": "ofcom-2025-children-media-literacy-1"
+    },
+    {
       "id": "nagata-2024-screen-time-mental-health-abcd",
       "title": "Screen time and mental health: a prospective analysis of the Adolescent Brain Cognitive Development (ABCD) Study",
       "publisher": "BMC Public Health",
@@ -2101,6 +2219,97 @@
         }
       ],
       "doi": "10.1787/0854b900-en"
+    },
+    {
+      "id": "pew-2025-teens-social-media-ai-chatbots",
+      "title": "Teens, Social Media and AI Chatbots 2025",
+      "publisher": "Pew Research Center",
+      "published": "2025-12-09",
+      "url": "https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/",
+      "kind": "survey",
+      "where": "United States",
+      "method": "National online survey of US teens, recruited through their parents' membership of a probability-based panel.",
+      "topics": [
+        "screen-time-teens",
+        "ai-chatbots",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "United States",
+      "headline": "About a third of US teenagers are on at least one big social media platform almost constantly, and two thirds have used an AI chatbot.",
+      "authors": "Faverio M, Sidoti O (Pew Research Center)",
+      "venue": "Pew Research Center",
+      "caveats": [
+        "US teens only.",
+        "Self-reported use."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "pew-2025-teens-social-media-ai-chatbots-1",
+          "statement": "36% of US teens say they use at least one of five major platforms almost constantly.",
+          "question": "How much screen time is too much for a teenager?",
+          "population": "US teens aged 13 to 17",
+          "geography": "United States",
+          "period": "September 25 to October 9, 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Pew Research Center, 2025-12-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "1,458 US teens aged 13 to 17",
+          "figure": {
+            "value": 36,
+            "unit": "%",
+            "of": "use a major platform almost constantly"
+          }
+        },
+        {
+          "id": "pew-2025-teens-social-media-ai-chatbots-2",
+          "statement": "64% of US teens have used an AI chatbot, and about three in ten use one daily.",
+          "question": "How much screen time is too much for a teenager?",
+          "population": "US teens aged 13 to 17",
+          "geography": "United States",
+          "period": "September 25 to October 9, 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Pew Research Center, 2025-12-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "1,458 US teens aged 13 to 17",
+          "figure": {
+            "value": 64,
+            "unit": "%",
+            "of": "have used an AI chatbot"
+          }
+        }
+      ],
+      "sample": {
+        "n": 1458,
+        "unit": "teens aged 13 to 17"
+      },
+      "keyClaim": "pew-2025-teens-social-media-ai-chatbots-1"
     },
     {
       "id": "madigan-2022-pandemic-screen-time",
@@ -3158,6 +3367,98 @@
         "unit": "children in 42 studies"
       },
       "doi": "10.1001/jamapediatrics.2020.0327"
+    },
+    {
+      "id": "radesky-2020-young-children-device-sampling",
+      "title": "Young Children’s Use of Smartphones and Tablets",
+      "publisher": "Pediatrics",
+      "published": "2020-07-01",
+      "url": "https://doi.org/10.1542/peds.2019-3518",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Measured young children's phone and tablet use directly with tracking apps and battery screenshots, and compared with parents' estimates.",
+      "topics": [
+        "screen-time-under-5",
+        "parental-controls"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "parents"
+      ],
+      "year": 2020,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "When young children's tablet and phone use was measured directly, most parents' estimates were wrong, some too high and some too low.",
+      "authors": "Radesky JS, Weeks HM, Ball R, Schaller A, Yeo S, Durnez J et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "English-speaking families who volunteered.",
+        "Baseline data from one study."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "radesky-2020-young-children-device-sampling-1",
+          "statement": "Children with their own device used it for an average of 115.3 minutes a day.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Parents of children aged 3 to 5",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2020-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "121 children aged 3 to 5 with their own device",
+          "figure": {
+            "value": 115.3,
+            "unit": "minutes",
+            "of": "a day on their own device"
+          }
+        },
+        {
+          "id": "radesky-2020-young-children-device-sampling-2",
+          "statement": "Most parents misjudged their child's use: 35.7% underestimated it and 34.8% overestimated it.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Parents of children aged 3 to 5",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2020-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Parents of 3 to 5 year olds in the study",
+          "figure": {
+            "value": 35.7,
+            "unit": "%",
+            "of": "of parents underestimated use"
+          }
+        }
+      ],
+      "sample": {
+        "n": 346,
+        "unit": "parents of 3 to 5 year olds"
+      },
+      "doi": "10.1542/peds.2019-3518",
+      "keyClaim": "radesky-2020-young-children-device-sampling-1"
     },
     {
       "id": "kearney-2019-sesame-street",
