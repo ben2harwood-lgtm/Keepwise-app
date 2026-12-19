@@ -1,10 +1,9 @@
 import { vi } from "vitest";
+import { stubCompany } from "../helpers/company";
 
 /** Synthetic open checkout with a delivery-capable sender. No provider calls. */
 export function configureTestSales() {
-  vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
-  vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
-  vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "support@fixture.example");
+  stubCompany();
   vi.stubEnv("BILLING_MODE", "test");
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));

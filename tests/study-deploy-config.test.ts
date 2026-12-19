@@ -27,4 +27,10 @@ describe("study site deploy kit", () => {
     const env = readFileSync("scripts/study/study.env", "utf8");
     expect(env).not.toMatch(/sk_(test|live)_|whsec_|sb_secret_|service_role/);
   });
+  it("requires both company addresses, name and number before building for study deployment", () => {
+    const script = readFileSync("scripts/study/deploy.sh", "utf8");
+    const required = script.match(/for need in (.*?); do/)?.[1].split(" ");
+    expect(required).toEqual(expect.arrayContaining(["NEXT_PUBLIC_LEGAL_NAME", "NEXT_PUBLIC_COMPANY_NUMBER",
+      "NEXT_PUBLIC_REGISTERED_OFFICE", "NEXT_PUBLIC_LEGAL_ADDRESS"]));
+  });
 });

@@ -3,45 +3,56 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
-import { acknowledge } from "../../../../lib/notices/acknowledgement";
-import { memberSubscription, setRenewal, endNow, refundAndEnd } from "../../../../lib/billing/membership-account";
+import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
+import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
+import { upgradeToPlus } from "../../../../lib/billing/upgrade";
+import { START_NOW_FIELD } from "../../../../lib/checkout";
+import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
 export async function POST(request: Request): Promise<Response> {
+  const notifiedAt = new Date();
   if (!sameOriginPost(request)) return new Response("Forbidden", { status: 403, headers: AUTH_HEADERS });
   let form: URLSearchParams;
   try { form = await readAuthForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
   const action = form.get("action") ?? "";
+  if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
+    return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
+  }
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
-    ? keys.length === 1 : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
+    ? keys.length === 1
+    : action === "upgrade" ? keys.length === 3 && form.has("quote") && form.has(START_NOW_FIELD)
+    : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
   if (!shapeOk) return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS });
   try {
     const session = await getAdultSession();
     if (session.status !== "authenticated") {
       return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: "/sign-in?next=%2Faccount" } });
     }
-    const db = getDb(); const config = stripeConfig();
-    if (!db || !config) return back("held");
+    const db = getDb();
+    if (!db) return back("held");
     // Ownership comes only from our records for this signed-in adult; the form names nothing else.
     const sub = await memberSubscription(db, session.user);
     if (!sub) return back("held");
-    if (action === "end-now") {
-      const endsAt = await endNow(config, sub);
-      await acknowledge(db, session.user.id, sub.id, { action, endsAt });
-      return back("ended");
+    if (action === "upgrade") {
+      const config = stripeConfig();
+      if (!config || session.user.viaHousehold || !session.user.isCurrent || !session.user.hasPaidPurchase) return back("held");
+      await upgradeToPlus(db, config, sub, form.get("quote")!, form.get(START_NOW_FIELD)!);
+      return back("upgrading");
     }
-    if (action === "refund") {
-      const payment = sub.payments.find((p) => p.invoice === form.get("invoice"));
-      if (!payment) return back("held");
-      const endsAt = await refundAndEnd(config, sub, payment);
-      await acknowledge(db, session.user.id, sub.id, { action, endsAt, invoice: payment.invoice });
-      return back("refunded");
+    if (action === "resume") {
+      const config = stripeConfig();
+      if (!config) return back("held");
+      await withRenewalClaim(db, sub.id, { adult: session.user.id }, () => setRenewal(config, sub, false));
+      return back("resumed");
     }
-    const renewal = await setRenewal(config, sub, action === "cancel");
-    if (action === "cancel") await acknowledge(db, session.user.id, sub.id, { action, ...renewal });
-    return back(action === "cancel" ? "cancelled" : "resumed");
+    if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
+    const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    if (completed !== true) return back("held");
+    if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund");
+    return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
     if (action === "end-now" && error instanceof Error &&
         (error.message === "stripe_partial_refund_held" || error.message === "stripe_capture_time")) {

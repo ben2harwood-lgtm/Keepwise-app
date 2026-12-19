@@ -1,14 +1,16 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustShell } from "../../../components/trust/TrustShell";
 import { checkedLabel } from "../../../components/topics/PlatformEntryPage";
-import { CORRECTION_PROMISE_HOURS, getCorrections } from "../../../lib/trust/corrections";
+import { getCorrections } from "../../../lib/trust/corrections";
 import styles from "../../../components/trust/Trust.module.css";
 
 const LEDE = "Every correction or withdrawal of published KeepWise advice: what changed, why, and when.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust/corrections"),
   title: "Correction log",
   description: LEDE,
 };
@@ -22,12 +24,11 @@ export default function CorrectionsPage() {
   const entries = getCorrections();
   return (
     <TrustShell current="/trust/corrections" title="Correction log" lede={LEDE}>
-      <section className={`kw-glass ${styles.panel}`} aria-labelledby="promise-title">
-        <h2 id="promise-title" className={styles.h2}>Our promise</h2>
+      <section className={`kw-glass ${styles.panel}`} aria-labelledby="scope-title">
+        <h2 id="scope-title" className={styles.h2}>What the log covers</h2>
         <div className={styles.prose}>
           <p>
-            We fix or withdraw a wrong set-up step within {CORRECTION_PROMISE_HOURS} hours of confirming it. Each
-            correction stays on this page for good, and a later fix gets its own entry. Changes made before a page was
+            Each correction or withdrawal has its own entry. Changes made before a page was
             first published are drafts, so they aren&rsquo;t listed.
           </p>
           <p><Link href="/trust">How we check</Link> explains how to tell us about a mistake.</p>

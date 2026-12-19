@@ -37,8 +37,11 @@ Run everything from a clone of `Keepwise-app` on branch `ultimate`, on your Mac.
 6. Copy the project URL, the publishable key (`sb_publishable_…`) and the secret key (`sb_secret_…`).
 
 ## 3. Fill `scripts/study/study.env`
-`SUPABASE_URL`, `STRIPE_PRICE_SYSTEM` and `NEXT_PUBLIC_LEGAL_ADDRESS` (checkout stays closed without the seller address).
-Add `NEXT_PUBLIC_ICO_NUMBER` once registered. No secrets go in this file.
+Fill `SUPABASE_URL` and `STRIPE_PRICE_SYSTEM`. Before building, export `NEXT_PUBLIC_LEGAL_NAME`,
+`NEXT_PUBLIC_COMPANY_NUMBER`, `NEXT_PUBLIC_REGISTERED_OFFICE` and `NEXT_PUBLIC_LEGAL_ADDRESS` (trading address)
+in the shell. Checkout stays closed without all four. Set `NEXT_PUBLIC_REGISTERED_IN` if the company is registered
+outside England and Wales. Export `NEXT_PUBLIC_ICO_NUMBER` once registered in the company's name and
+`NEXT_PUBLIC_VAT_LINE` if applicable. Keep company details and secrets out of the tracked file.
 
 ## 4. Deploy (one command)
 `npx wrangler login` once (your Cloudflare account), then `bash scripts/study/deploy.sh`. It refuses `LAUNCH_ALL`,
@@ -61,3 +64,19 @@ to a host other than the study site, Supabase and `checkout.stripe.com` (there s
 - From your test payment, in the Stripe sandbox: which objects exist (checkout session, payment intent, charge, any
   customer), which you can delete, and how long anything you can't delete is kept. Put that in the protocol's Stripe row,
   the parent information sheet and KW152.
+
+## KW152 notes for optional return practice
+
+Keep `KEEPWISE_COURSE_TRY_ANOTHER` unset pending the children’s privacy assessment and wording review.
+This is a proposed change for sessions 2–9, not a sign-off. The study switch alone does not turn it on.
+
+- After a family marks a session finished, choosing **Try another message** stores the last case number
+  (1, 2 or 3) for that session alongside the original completion day in this browser. No answers, names,
+  age route, visit times or case history are recorded. Nothing is sent or synced.
+- The existing `keepwise:course:v1` key stays the same. Its record changes from version 1 to version 2
+  on the first saved practice choice. A return visit alone makes no change. Another person using the
+  browser could see progress or infer which message came last.
+- Check that **Forget progress on this device** clears the whole record. Without saved progress,
+  practice lasts only on the open page. Families can use the printed cards without device storage.
+- Before enabling, reconcile the child-facing privacy notice, the storage inventory and the family
+  information sheet with this change and record the KW152 decision.

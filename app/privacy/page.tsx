@@ -1,17 +1,24 @@
+import { claims } from "../../content/claims/register.json";
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
+import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { PRIVACY_VERIFICATION } from "../../lib/privacy-verification";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
 
-export const metadata: Metadata = { title: "Privacy notice, in plain English" };
+// Publish each new notice line only after its own wording has been approved.
+const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
+
+export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
-  const { accounts, membership, course, email, identity } = await noticeDetails();
+  const { accounts, membership, course, email, identity, seller } = await noticeDetails();
   const checked = privacyChecked();
+  const registration = icoRegistration(legal.icoNumber);
   return (
     <>
       <SiteHeader descriptor="Privacy" />
@@ -24,16 +31,20 @@ export default async function PrivacyPage() {
               {!checked && " Retention periods and international transfer safeguards are provisional until we have checked them with each provider."}
             </p>}
             <h1 className="page-title">Privacy notice, in plain English</h1>
-            {(identity || email || legal.icoNumber !== "to be confirmed") && <section>
+            <PrivacySummary accounts={accounts} membership={membership} />
+            {(identity || email || registration || legal.icoNumber !== "to be confirmed") && <section>
               <h2>Who is responsible.</h2>
-              <p>{identity && `${identity}.`}{legal.icoNumber !== "to be confirmed" && ` ICO registration: ${legal.icoNumber}.`}{email && ` For anything about your information, email ${email}.`}</p>
+              {seller
+                ? <p>The data controller is {seller}</p>
+                : (identity || email) && <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
+              {registration ?? (legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>)}
             </section>}
             {accounts
               ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />
-              : <FreePrivacy checked={checked} email={email} />}
+              : <FreePrivacy checked={checked} />}
             {email && <section>
               <h2>If you contact us</h2>
-              <p>We use your email address and message to answer your question. Our legal basis is our legitimate interest in helping people who contact us. The people answering your question and our email provider handle the correspondence. We keep it until your question and any follow-up or complaint are resolved, then delete it. Please leave out children’s personal details.</p>
+              <p>We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.</p>
             </section>}
             <section>
               <h2>Your right to object</h2>
@@ -54,7 +65,7 @@ export default async function PrivacyPage() {
                   <li>You can leave the certificate blank. If you type names, they stay on this page. We don&apos;t keep them or send them anywhere. Anyone with access to the PDF or printer may see them.</li>
                   <li>Read aloud only uses a voice that is built into your device. If your device doesn&apos;t have one, the button is hidden.</li>
                 </>}
-                <li>{checked ? <>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device&apos;s internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site&apos;s settings.</> : "Your device sends its internet address so the page can reach you."}</li>
+                <li>{checked ? <>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device&apos;s internet address when a page opens. It uses this to send you the page and to stop attacks.</> : "Your device sends its internet address so the page can reach you."}</li>
                 <li>You have the same rights over your information as adults do.{email && ` To ask us anything about it, you or an adult you trust can email ${email}.`}</li>
                 <li>If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.</li>
               </ul>
@@ -71,24 +82,23 @@ export default async function PrivacyPage() {
   );
 }
 
-function HostingDetails({ checked, email }: { checked: boolean; email: string | null }) {
+function HostingDetails({ checked }: { checked: boolean }) {
   if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
-  const days = PRIVACY_VERIFICATION.cloudflareRetentionDays;
-  return <p>{legal.hostingProvider} runs the site. Request logs and log exports are off. The provider keeps request details for up to {days} {days === 1 ? "day" : "days"}. Processing outside the UK and safeguards: {PRIVACY_VERIFICATION.transfers.cloudflare}.{email && ` Email ${email} for details or a copy of the safeguards.`}</p>;
+  return <p>{legal.hostingProvider} runs the site.</p>;
 }
 
 function FirstPhonePrivacy() {
   return <p>Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.</p>;
 }
 
-function FreePrivacy({ checked, email }: { checked: boolean; email: string | null }) {
+function FreePrivacy({ checked }: { checked: boolean }) {
   return (
     <>
       <section>
         <h2>When you visit</h2>
         <p>You browse for free without signing in. We do not create an account or take payment details.</p>
         <p>We use your internet address, the page you request and the time of the request to deliver pages and help prevent misuse. Our legal basis is our legitimate interest in running the site and keeping it secure.</p>
-        <HostingDetails checked={checked} email={email} />
+        <HostingDetails checked={checked} />
       </section>
       <section>
         <h2>What stays on your device</h2>
@@ -111,7 +121,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>When your account was made and when you last signed in.</li>
           {membership && <li>Your purchase and membership: each payment&apos;s amount and date, the payment provider&apos;s reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.</li>}
           <li>That you ticked &quot;I am an adult signing in to my own account&quot;.</li>
-          <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site&apos;s configuration.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
+          <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
         </ul>
       </section>
       {membership && checked && <section>
@@ -147,27 +157,28 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       <section>
         <h2>Emails we send.</h2>
         {membership ? <>
-          <p>We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice. We send no marketing emails.</p>
-          <p>We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.</p>
-          <p>Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.</p>
+          <p>We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights. We send no marketing emails.</p>
+          <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
+          <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <p>We email you a code to sign in.</p>}
       </section>
       <section>
         <h2>Cookies.</h2>
-        <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.</p>
+        <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.{approved("CLM-1000") && " After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again."} No advertising or tracking cookies.</p>
       </section>
       <section>
         <h2>Why we hold it and the legal basis.</h2>
-        <p>We use your details to run your account and keep the site secure (legitimate interests).{membership && " We provide your membership under our contract and keep payment and delivery records to meet our tax and consumer law obligations."}{syncLive() && " For an adult who joins a member's household without paying, the reasons are set out under household sharing above."} We send no marketing emails.</p>
+        <p>We use your details to run your account and keep the site secure (legitimate interests).{membership && " We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines."}{syncLive() && " For an adult who joins a member's household without paying, the reasons are set out under household sharing above."} We send no marketing emails.</p>
       </section>
       <section>
         <h2>Who else handles it for us.</h2>
-        <HostingDetails checked={checked} email={email} />
+        <HostingDetails checked={checked} />
         {checked ? <p>{membership && "Stripe (payments). "}{legal.dataProvider} (holds your account{syncLive() && ", the locked household plan and the sharing details above"} and sends the sign-in email, through {legal.emailSender}). Processing outside the UK and safeguards for accounts: {PRIVACY_VERIFICATION.transfers.databaseAndSignIn}. Email: {PRIVACY_VERIFICATION.transfers.emailSender}.{membership && ` Payments: ${PRIVACY_VERIFICATION.transfers.stripe}.`}{email && ` Email ${email} for details or a copy.`}</p> :
           <p>Provisional until checked: We are checking which companies handle your information{syncLive() && ", including the locked household plan and the sharing details above"}, where they process it and what safeguards apply.</p>}
       </section>
       <section>
         <h2>How long we keep it.</h2>
+        {approved("CLM-1001") && <p>When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled.</p>}
         <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}{membership && (checked ? " Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account." : " We are checking how long payment records are kept.")}</p>
       </section>
     </>

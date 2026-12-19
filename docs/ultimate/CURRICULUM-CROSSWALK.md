@@ -237,7 +237,7 @@ These age-band packs, playbooks and modules provide source material distinct fro
 
 ## Earlier scenario drafts
 
-Sources [scenario data](../../lib/ai-safety-scenarios.ts) and [scenario pack](../../63_AI_Safety_Course_Scenario_Trainer_Content.md). All eight source scenarios are held for safeguarding, with additional legal review for the Image Pressure Route-Out scenario. The draft trainer has no public route in this baseline. The review states belong to the actual authored scenarios and carry over until the exact adaptations are cleared.
+Sources [scenario data](../../lib/ai-safety-scenarios.ts) and scenario pack (`63_AI_Safety_Course_Scenario_Trainer_Content.md`). All eight source scenarios are held for safeguarding, with additional legal review for the Image Pressure Route-Out scenario. The draft trainer has no public route in this baseline. The review states belong to the actual authored scenarios and carry over until the exact adaptations are cleared.
 
 | Source ID | Scenario | Target IDs | Disposition | Adaptation |
 | --- | --- | --- | --- | --- |
@@ -259,9 +259,9 @@ Keep these as linked references or presentation components. Canonical activity w
 | [51_AI_Readiness_Lab_Curriculum_Spec.md](../../51_AI_Readiness_Lab_Curriculum_Spec.md) | `CUR-02-L1`, `CUR-02-L5`, `CUR-02-L6` | Keep as reference | Curriculum and age-band scope. Reuse objectives and adapt to the 18-pathway structure. |
 | [52_AI_Readiness_Lab_Lesson_Plans.md](../../52_AI_Readiness_Lab_Lesson_Plans.md) | `CUR-02-L1`, `CUR-02-L4`, `CUR-02-L6`, `CUR-03-L1`, `CUR-14-L2` | Keep as reference | Facilitator plans and authored family activities. Adapt to the declared role and turn prompts into bounded inert examples where needed. |
 | [53_AI_Readiness_Lab_Parent_Workbook.md](../../53_AI_Readiness_Lab_Parent_Workbook.md) | `MIS-02-A`, `MIS-02-B`, `MIS-03-B` | Keep as reference | Worksheets 1 and 4 support the use agreement. Worksheet 6 supports corroboration. Check current sources and use fictional input. |
-| [54_AI_Readiness_Lab_Offer_and_Taster.md](../../54_AI_Readiness_Lab_Offer_and_Taster.md) | `CUR-02-L5` | Keep as reference | Taster as an editorial lead for a small learning activity. Derive claims from accepted content and user evidence. |
+| `54_AI_Readiness_Lab_Offer_and_Taster.md` | `CUR-02-L5` | Keep as reference | Taster as an editorial lead for a small learning activity. Derive claims from accepted content and user evidence. |
 | [55_AI_Readiness_Lab_Complete_Course_Pack.md](../../55_AI_Readiness_Lab_Complete_Course_Pack.md) | `CUR-02-L2`, `CUR-02-L5`, `CUR-03-L1`, `CUR-14-L2`, `MIS-02-A`, `MIS-02-B` | Keep as reference | Complete pack overlaps the spec, facilitator plans and workbook. Reuse a single authoritative activity per objective after comparing versions. |
-| [63_AI_Safety_Course_Scenario_Trainer_Content.md](../../63_AI_Safety_Course_Scenario_Trainer_Content.md) | `SIM-02-A`, `SIM-02-B`, `SIM-03-A`, `SIM-04-A`, `SIM-05-A`, `SIM-10-B`, `SIM-10-C`, `SIM-14-A` | Keep as reference | Historical companion prose for the eight scenario IDs above. Preserve review holds and avoid separate drifting variants. |
+| `63_AI_Safety_Course_Scenario_Trainer_Content.md` | `SIM-02-A`, `SIM-02-B`, `SIM-03-A`, `SIM-04-A`, `SIM-05-A`, `SIM-10-B`, `SIM-10-C`, `SIM-14-A` | Keep as reference | Historical companion prose for the eight scenario IDs above. Preserve review holds and avoid separate drifting variants. |
 | [32_AgeBand_Cards_and_Weekend_Checklists.md](../../32_AgeBand_Cards_and_Weekend_Checklists.md) | `MIS-01-A`, `MIS-06-A` | Keep as reference | Source prompts for a printable starter map and one adult-confirmed step. Verify applicability and remove duplicate instructions. |
 | [33_Printable_AgeBand_Cards.html](../../33_Printable_AgeBand_Cards.html) | `MIS-01-A`, `MIS-06-A` | Keep as reference | Existing printable layout and card structure. Source instructions separately. |
 | [81_AI_Safety_Course_Founding_Pilot_Printable_Pack.html](../../81_AI_Safety_Course_Founding_Pilot_Printable_Pack.html) | `MIS-02-A`, `MIS-05-B`, `MIS-10-A` | Keep as reference | Draft print structure and worksheet ideas. Keep sensitive routes outside customer material until specialist review. |
@@ -305,3 +305,54 @@ The plan defines 174 target records across 18 tracks, comprising 90 lessons, 48 
 - Keep Tracks 05 and 10, `CUR-06-L5`, `SIM-06-B`, the child and teen variants of Lab 14, and `CUR-16-L3` held. Keep material on grooming, threats, intimate images, self-harm and coercion held across adjacent targets as well. The historical held course and draft scenarios retain their review status.
 - Keep platform, payment, helper and account actions in simulations inert. For any practical adult-controlled mission, document the official action route, stop conditions, observable outcome and data boundary. A user-confirmed step never becomes an observed device or service result.
 - Before any target is published, validate exact sources, recorded scope and release approvals and include the underlying mechanism evidence where needed. Track 07's initial Mac items and Track 04's initial checker items keep their prototype and human-evidence gates.
+
+## KW168 guidance mapping
+
+The tables above record reuse in the original plan. This separate inventory tracks work still needed to compare the curriculum with RSHE and UKCIS guidance. A row records neither release nor external review.
+
+Use one row per [numbered Academy track](../../content/academy/), [age track](../../lib/academy/tracks.ts), [household programme](../../lib/programmes/catalogue.ts) and session of [AI, Fakes & What to Trust](../../lib/course/sessions.ts). Numbered tracks include draft and held material across all variants.
+
+Keep `mapping needed` and both dashes until the outcome has been checked. Then enter the guidance title and specific outcome, the edition (including its year or version number) and the guidance publication date (`YYYY-MM-DD`).
+
+| KW168 item | ID | Guidance outcome | Guidance edition | Guidance date |
+| --- | --- | --- | --- | --- |
+| Track | `01` | mapping needed | — | — |
+| Track | `02` | mapping needed | — | — |
+| Track | `03` | mapping needed | — | — |
+| Track | `04` | mapping needed | — | — |
+| Track | `05` | mapping needed | — | — |
+| Track | `06` | mapping needed | — | — |
+| Track | `07` | mapping needed | — | — |
+| Track | `08` | mapping needed | — | — |
+| Track | `09` | mapping needed | — | — |
+| Track | `10` | mapping needed | — | — |
+| Track | `11` | mapping needed | — | — |
+| Track | `12` | mapping needed | — | — |
+| Track | `13` | mapping needed | — | — |
+| Track | `14` | mapping needed | — | — |
+| Track | `15` | mapping needed | — | — |
+| Track | `16` | mapping needed | — | — |
+| Track | `17` | mapping needed | — | — |
+| Track | `18` | mapping needed | — | — |
+| Age track | `8-10` | mapping needed | — | — |
+| Age track | `11-12` | mapping needed | — | — |
+| Age track | `13-14` | mapping needed | — | — |
+| Age track | `15-16` | mapping needed | — | — |
+| Age track | `17-18` | mapping needed | — | — |
+| Age track | `adults` | mapping needed | — | — |
+| Programme | `new-device` | mapping needed | — | — |
+| Programme | `first-ai-app` | mapping needed | — | — |
+| Programme | `secondary-school` | mapping needed | — | — |
+| Programme | `relative-online` | mapping needed | — | — |
+| Programme | `travel` | mapping needed | — | — |
+| Programme | `new-console` | mapping needed | — | — |
+| Session | `the-voice-and-the-ask` | mapping needed | — | — |
+| Session | `ai-writes-it-doesnt-know` | mapping needed | — | — |
+| Session | `a-source-can-exist` | mapping needed | — | — |
+| Session | `what-never-goes-in` | mapping needed | — | — |
+| Session | `ai-and-schoolwork` | mapping needed | — | — |
+| Session | `real-changed-or-cant-tell-yet` | mapping needed | — | — |
+| Session | `who-posted-it-first` | mapping needed | — | — |
+| Session | `the-code-on-your-phone` | mapping needed | — | — |
+| Session | `when-you-cant-tell` | mapping needed | — | — |
+| Session | `our-family-plan` | mapping needed | — | — |

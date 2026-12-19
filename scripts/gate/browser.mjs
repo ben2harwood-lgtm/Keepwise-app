@@ -19,8 +19,10 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
-import { CONFIG, ROOT } from "./routes.mjs";
+import { CONFIG, ROOT, darkRouteErrors, darkRouteFor } from "./routes.mjs";
+import { isLaunchPath } from "../../lib/launch.ts";
 import { memberCookie, SESSION_COOKIE } from "./member.mjs";
+import { skipAuditsFor } from "./crawl.mjs";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
@@ -68,7 +70,7 @@ async function jsBytes(browser, url, cookie) {
 }
 
 /** In-page: sideways scroll and clipped text. Runs in the browser. */
-function layoutProblems() {
+export function layoutProblems() {
   const problems = [];
   const doc = document.documentElement;
   if (doc.scrollWidth > window.innerWidth + 1) problems.push(`page scrolls sideways (${doc.scrollWidth}px content in a ${window.innerWidth}px view)`);
@@ -91,6 +93,14 @@ function layoutProblems() {
     if (problems.length > 12) break;
   }
   return problems;
+}
+
+export async function axeViolations(page, axeSource) {
+  await page.addScriptTag({ content: axeSource });
+  const run = await page.evaluate(() =>
+    // eslint-disable-next-line no-undef
+    axe.run(document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }));
+  return run.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, target: v.nodes[0]?.target?.join(" ") }));
 }
 
 async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
@@ -116,37 +126,35 @@ async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
     await page.screenshot({ path: join(outDir, shot), fullPage: true });
     const layout = await page.evaluate(layoutProblems);
     const noindex = await page.evaluate(() => /noindex/i.test(document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? ""));
-    let axe = null;
-    if (view.axe) {
-      await page.addScriptTag({ content: axeSource });
-      const run = await page.evaluate(() =>
-        // eslint-disable-next-line no-undef
-        axe.run(document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }));
-      axe = run.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, target: v.nodes[0]?.target?.join(" ") }));
-    }
+    const axe = view.axe ? await axeViolations(page, axeSource) : null;
     results.push({ view: view.id, status, landed, screenshot: shot, layout, axe, consoleErrors, noindex });
     await ctx.close();
   }
   return results;
 }
 
+const LIGHTHOUSE_TIMEOUT_MS = 240_000;
 async function lighthouseRun(url, { noindex = false, cookie } = {}) {
   const { default: lighthouse } = await importTool("lighthouse");
+  const robotsTxt = await fetch(new URL("/robots.txt", url), { signal: AbortSignal.timeout(15_000) }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   const chromeLauncher = await importTool("chrome-launcher");
   const chrome = await chromeLauncher.launch({
     chromePath: process.env.CHROME_PATH || undefined,
     chromeFlags: ["--headless=new", "--no-sandbox", "--disable-gpu"],
   });
+  // A stuck Chrome has hung whole CI runs for hours. Fail this attempt after four minutes instead.
+  let timer;
+  const stuck = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Lighthouse stalled on ${url} for ${LIGHTHOUSE_TIMEOUT_MS / 1000}s`)), LIGHTHOUSE_TIMEOUT_MS); });
   try {
-    const { lhr } = await lighthouse(url, {
+    const { lhr } = await Promise.race([stuck, lighthouse(url, {
       port: chrome.port,
       logLevel: "error",
       output: "json",
       onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
       ...(cookie ? { extraHeaders: { Cookie: `${SESSION_COOKIE}=${cookie}` } } : {}),
-      // A page that asks not to be indexed (sign-in, for example) isn't marked down for it.
-      ...(noindex ? { skipAudits: ["is-crawlable"] } : {}),
-    });
+      // A page or site that asks not to be crawled (sign-in, or search held across releases) isn't marked down for it.
+      ...(skipAuditsFor({ noindex, robotsTxt }).length ? { skipAudits: skipAuditsFor({ noindex, robotsTxt }) } : {}),
+    })]);
     const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, c]) => [k, Math.round((c.score ?? 0) * 100)]));
     const failing = Object.values(lhr.audits)
       .filter((a) => a.scoreDisplayMode === "binary" && a.score !== null && a.score < 1)
@@ -159,6 +167,7 @@ async function lighthouseRun(url, { noindex = false, cookie } = {}) {
       failingAudits: failing.slice(0, 15),
     };
   } finally {
+    clearTimeout(timer);
     await chrome.kill();
   }
 }
@@ -176,7 +185,11 @@ function lighthouseProblems(lh) {
 async function lighthouseBest(url, opts) {
   let best;
   for (let i = 0; i < 3; i++) {
-    const lh = await lighthouseRun(url, opts);
+    let lh;
+    for (let attempt = 0; ; attempt++) {
+      try { lh = await lighthouseRun(url, opts); break; }
+      catch (error) { if (attempt >= 1 || !/stalled/.test(String(error?.message))) throw error; console.error(`${error.message}; trying once more`); }
+    }
     lh.problems = lighthouseProblems(lh);
     if (!best || lh.problems.length < best.problems.length || (lh.problems.length === best.problems.length && lh.scores.performance > best.scores.performance)) best = { ...lh, runs: i + 1 };
     if (best.problems.length === 0) break;
@@ -197,6 +210,25 @@ async function checkBase(browser, baseUrl, route, outDir, axeSource, cookie) {
   }
   if (!flag("--no-lighthouse")) problems.push(...(await lighthouseBest(baseUrl + withQuery(route), { noindex: views.some((v) => v.noindex), cookie })).problems);
   return { problems };
+}
+
+/**
+ * HTTP status problems for one route. An error status fails, except on a route listed in config.json `darkRoutes`
+ * (built dark behind a default-off flag): that must answer exactly 404 in every view, have a reason and be off the
+ * launch list. A dark route that serves a page has been released, so it fails until it is taken off `darkRoutes`.
+ */
+export function statusProblems(route, views, config = CONFIG, launched = isLaunchPath) {
+  const key = darkRouteFor(route, config);
+  if (!key) {
+    const problems = views.flatMap((v) => v.status === 401 ? [`${v.view}: the member session was refused (landed on ${v.landed})`]
+      : v.status >= 400 ? [`${v.view}: HTTP ${v.status}`] : []);
+    return { dark: false, problems, warnings: [] };
+  }
+  const problems = darkRouteErrors({ darkRoutes: { [key]: config.darkRoutes[key] } }, launched);
+  if (launched(route) && !problems.some((p) => p.includes("launch list"))) problems.push(`${route}: listed in darkRoutes (${key}) but on the launch list (lib/launch.ts); remove it from darkRoutes`);
+  const other = [...new Set(views.map((v) => v.status).filter((s) => s !== 404))];
+  if (other.length) problems.push(`${route}: listed in darkRoutes (${key}) as 404 until released, but answered HTTP ${other.join(", ")}; if it is released, remove it from darkRoutes so the gate checks it in full`);
+  return { dark: true, problems, warnings: problems.length ? [] : [`dark until released, answered 404 as expected: ${config.darkRoutes[key]}`] };
 }
 
 /** Lab noise allowed before a metric counts as worse than the base branch. */
@@ -268,9 +300,15 @@ async function main() {
     if (!flag("--js-only")) {
       entry.views = await viewChecks(browser, base, route, outDir, axeSource, cookie);
       entry.mode = indirect.has(route) && baseUrl ? "no-worse" : "full";
+      const status = statusProblems(route, entry.views);
+      if (status.dark) {
+        // A dark route is only checked for its 404 (or, once it serves a page, failed until taken off darkRoutes).
+        entry.dark = true; entry.mode = "dark";
+        entry.problems.push(...status.problems); entry.warnings.push(...status.warnings);
+        entry.pass = entry.problems.length === 0; report.routes.push(entry); continue;
+      }
+      entry.problems.push(...status.problems);
       for (const v of entry.views) {
-        if (v.status === 401) entry.problems.push(`${v.view}: the member session was refused (landed on ${v.landed})`);
-        else if (v.status >= 400) entry.problems.push(`${v.view}: HTTP ${v.status}`);
         for (const l of v.layout) entry.problems.push(`${v.view}: ${l}`);
         for (const a of v.axe ?? []) {
           const line = `${v.view}: axe ${a.impact} ${a.id} (${a.nodes}x) ${a.help}${a.target ? ` at ${a.target}` : ""}`;
@@ -312,7 +350,7 @@ function toMarkdown(report) {
   for (const r of report.routes) {
     const lh = r.lighthouse;
     const js = r.baseJsKb != null ? `${r.jsKb} (base ${r.baseJsKb})` : r.baseRef ? `${r.jsKb} (new route)` : `${r.jsKb}`;
-    lines.push(`| \`${r.route}\`${r.mode === "no-worse" ? " (shared change: no worse than base)" : ""} | ${r.pass ? "pass" : `**fail (${r.problems.length})**`} | ${lh?.scores.performance ?? "-"} | ${lh?.scores.accessibility ?? "-"} | ${lh?.scores["best-practices"] ?? "-"} | ${lh?.scores.seo ?? "-"} | ${lh ? `${lh.lcpMs} ms` : "-"} | ${lh?.cls ?? "-"} | ${lh ? `${lh.tbtMs} ms` : "-"} | ${js} |`);
+    lines.push(`| \`${r.route}\`${r.mode === "no-worse" ? " (shared change: no worse than base)" : r.mode === "dark" ? " (dark until released: must be 404)" : ""} | ${r.pass ? "pass" : `**fail (${r.problems.length})**`} | ${lh?.scores.performance ?? "-"} | ${lh?.scores.accessibility ?? "-"} | ${lh?.scores["best-practices"] ?? "-"} | ${lh?.scores.seo ?? "-"} | ${lh ? `${lh.lcpMs} ms` : "-"} | ${lh?.cls ?? "-"} | ${lh ? `${lh.tbtMs} ms` : "-"} | ${js} |`);
   }
   for (const r of report.routes) {
     if (!r.problems.length && !r.warnings.length) continue;

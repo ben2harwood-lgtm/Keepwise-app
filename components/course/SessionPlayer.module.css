@@ -5,7 +5,73 @@
 .panel {
   min-width: 0;
   padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
   overflow-wrap: anywhere;
+}
+
+.controls,
+.sample {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2) var(--kw-space-4);
+  padding-block: var(--kw-space-2);
+  font-weight: 600;
+}
+
+.controls {
+  position: sticky;
+  top: 74px;
+  z-index: 1;
+  margin-bottom: var(--kw-space-4);
+  background: var(--kw-color-surface);
+  border-bottom: 1px solid var(--kw-color-border);
+  font-size: var(--kw-text-small);
+}
+
+.panel :is(button, a, h2) {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 320px) {
+  .controls {
+    gap: var(--kw-space-1) var(--kw-space-2);
+  }
+
+  .panel :is(button, a, h2) {
+    scroll-margin-top: 9rem;
+  }
+}
+
+.controls a,
+.sample a {
+  color: var(--kw-color-link);
+  text-decoration: underline;
+}
+
+.sample {
+  border-block: 1px solid var(--kw-color-border);
+}
+
+.stop {
+  min-height: 44px;
+  padding-inline: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.context {
+  margin: 0 0 var(--kw-space-2);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
 }
 
 .topline {
@@ -113,6 +179,88 @@
   line-height: var(--kw-leading-body);
 }
 
+/* Session 1 shares the player with the other sessions and the Academy. */
+.intro {
+  display: grid;
+  gap: var(--kw-space-1);
+  padding-block: var(--kw-space-3);
+}
+
+.intro p,
+.intro h1 {
+  margin: 0;
+  line-height: var(--kw-leading-title);
+}
+
+.intro h1 {
+  color: var(--kw-color-text-strong);
+  font: 700 var(--kw-text-title-2) / var(--kw-leading-title) var(--kw-font-display);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.sessionOne .routes {
+  grid-template-columns: 1fr;
+  gap: var(--kw-space-2);
+  margin-top: var(--kw-space-2);
+}
+
+.sessionOne .routeButton {
+  grid-template-columns: 1fr 1fr 2fr;
+  align-items: baseline;
+  padding: var(--kw-space-2) var(--kw-space-3);
+  line-height: var(--kw-leading-title);
+  border-color: var(--kw-color-text-muted);
+}
+
+.sessionOne .routeButton:hover {
+  background: var(--kw-color-accent-soft);
+}
+
+.sessionOne .routeName,
+.sessionOne .routeAges {
+  font-size: var(--kw-text-body);
+}
+
+.sessionOne .routeHow {
+  line-height: var(--kw-leading-title);
+}
+
+.sessionOne button,
+.sessionOne .actions a {
+  min-height: 48px;
+}
+
+/* Leave space above keyboard focus for the wrapping preview strip and its outline. */
+.sessionOne :is(button, a, [tabindex]) {
+  scroll-margin-block: var(--kw-space-7) var(--kw-space-2);
+}
+
+.sessionOne :is(button, a):focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sessionOne .panel {
+    padding: var(--kw-space-3);
+  }
+
+  .sessionOne .panel:has(.routes) .stepTitle {
+    font-size: var(--kw-text-title-3);
+    margin-bottom: var(--kw-space-2);
+  }
+
+  .sessionOne .routeButton {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .sessionOne .routeHow {
+    flex-basis: 100%;
+  }
+}
+
 /* Made-up message */
 
 .message {
@@ -176,6 +324,7 @@
   background: var(--kw-color-accent-soft);
 }
 
+.option[aria-disabled="true"],
 .option:disabled,
 .contact:disabled {
   cursor: default;
@@ -294,15 +443,6 @@
   cursor: pointer;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bar span {
     transition: none;
@@ -390,4 +530,95 @@
   color: var(--kw-color-highlight);
   font-size: var(--kw-text-small);
   font-weight: 700;
+}
+
+.phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+  margin-top: var(--kw-space-4);
+}
+
+/* Optional practice phone. Leave the sticky space below the site header for the message. */
+.panel:has(.phone) .controls {
+  position: static;
+}
+
+.phone {
+  max-width: 26rem;
+  margin: var(--kw-space-4) auto;
+  padding: var(--kw-space-3);
+  border: 5px solid var(--kw-color-text-strong);
+  border-radius: var(--kw-radius-xl);
+  background: var(--kw-color-surface);
+  box-shadow: var(--kw-shadow-2);
+}
+
+.phoneTop {
+  position: sticky;
+  top: 80px;
+  padding-bottom: var(--kw-space-2);
+  background: var(--kw-color-surface);
+}
+
+.phoneBar {
+  display: flex;
+  align-items: center;
+  gap: var(--kw-space-2);
+  padding-bottom: var(--kw-space-2);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+}
+
+.phoneBar .stop {
+  margin-left: auto;
+}
+
+.phone .bubble {
+  max-height: 34svh;
+  overflow-y: auto;
+  padding: var(--kw-space-3);
+}
+
+.phone :is(.options, .contacts) {
+  margin-top: var(--kw-space-2);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.phone :is(.option, .contact) {
+  padding: var(--kw-space-2);
+  gap: var(--kw-space-2);
+  scroll-margin-top: calc(34svh + 6rem);
+}
+
+/* At high zoom or in landscape, pin just the scrollable text so a choice can still fit. */
+@media (max-width: 320px), (max-height: 520px) {
+  .phone {
+    padding: var(--kw-space-2);
+    border-width: 3px;
+    border-radius: var(--kw-radius-md);
+  }
+
+  .phoneTop {
+    display: contents;
+  }
+
+  .phoneBar {
+    flex-wrap: wrap;
+  }
+
+  .phone .bubble {
+    position: sticky;
+    top: 80px;
+    max-height: 25svh;
+    padding: var(--kw-space-2);
+  }
+
+  .phone .avatar {
+    display: none;
+  }
+
+  .phone :is(.option, .contact) {
+    scroll-margin-top: calc(25svh + var(--kw-space-2));
+  }
 }

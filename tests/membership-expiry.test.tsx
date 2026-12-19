@@ -11,7 +11,7 @@ vi.mock("../lib/auth/session", async importOriginal => ({
   getAdultSession: vi.fn(async () => ({ status: "authenticated", expiresAt: Date.now() / 1000 + 600, user: signedIn.user })),
 }));
 import { resolveAdultSession, type SessionIo, type PurchaseAccessRow, type RenewalAccessRow } from "../lib/auth/session";
-import { hasLibraryAccess, hasCurrentEntitlement, type AccessUser } from "../lib/access";
+import { hasLibraryAccess, hasCurrentEntitlement, ownEndsAt, type AccessUser } from "../lib/access";
 import { accessOpen, endDateWords, membershipAccessDays, membershipEndsAt, renewalOpen } from "../lib/membership";
 import { databaseCheckoutIo, prepareCheckout, type CheckoutIo } from "../lib/checkout";
 import { stripePriceId } from "../lib/billing/fulfilment";
@@ -29,10 +29,14 @@ afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); vi.clearAllMocks(); })
 /** The real session reader with fake rows: one paid base purchase and any renewals. */
 async function adultWith(purchasedAt: string, renewals: RenewalAccessRow[] = []): Promise<AccessUser> {
   const purchases: PurchaseAccessRow[] = [{ user_id: "a1", tier: "system", status: "paid", updates_until: "2099-01-01", purchased_at: purchasedAt }];
+  return sessionWith({ purchases, subscriptions: [], renewals });
+}
+
+async function sessionWith(rows: Awaited<ReturnType<SessionIo["accessRows"]>>): Promise<AccessUser> {
   const io: SessionIo = {
     verify: async () => ({ id: "subject", email: "adult@example.test" }),
     findAdult: async () => ({ id: "a1", auth_subject: "subject", email: "adult@example.test", is_admin: false }) as never,
-    accessRows: async () => ({ purchases, subscriptions: [], renewals }),
+    accessRows: async () => rows,
   };
   const token = ["e30", Buffer.from(JSON.stringify({ exp: Math.floor(NOW / 1000) + 600 })).toString("base64url"), "sig"].join(".");
   const session = await resolveAdultSession(token, io, NOW);
@@ -114,11 +118,40 @@ describe("KW-A8D renewal checkout", () => {
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   function io(user: AccessUser): CheckoutIo {
     return { adult: vi.fn(async () => user),
-      createIntent: vi.fn(async (_id, tier) => ({ id: "intent", tier, amountPence: 7900, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
+      createIntent: vi.fn(async (_id, tier) => ({ id: "intent", tier, plan: tier === "system" ? "family-year" as const : null, amountPence: 9900, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
       createSession: vi.fn(async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency })),
       bindSession: vi.fn(async () => {}), noteStartNow: vi.fn(async () => {}),
     };
   }
+  const gift = { access_starts: ago(360), access_ends: ago(-5), via_gift: true };
+  it("lets a gift-only recipient start a first purchase five days before expiry, without offering manual renewal", async () => {
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    const user = await sessionWith({ purchases: [], subscriptions: [], membership: gift });
+    expect(hasLibraryAccess(user)).toBe(true);
+    expect(hasCurrentEntitlement(user)).toBe(true);
+    expect(await purchaseStanding(user, null)).toBe("none");
+    expect(user.hasPaidPurchase).toBe(false);
+    expect(ownEndsAt(user)).toBeNull();
+    const store = io(user);
+    await expect(prepareCheckout("stay-current", store)).rejects.toThrow("checkout_denied");
+    expect(store.createIntent).not.toHaveBeenCalled();
+    await expect(prepareCheckout("system", store)).resolves.toContain("https://checkout.stripe.com/");
+    expect(store.createIntent).toHaveBeenCalledWith(user.id, "system", "family-year");
+  });
+
+  it("still blocks a duplicate purchase when a gift outlasts the paid subscription", async () => {
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    const membership = { ...gift, subscription_ends: ago(-2) };
+    const user = await sessionWith({ purchases: [], subscriptions: [], membership });
+    expect(await purchaseStanding(user, null)).toBe("member");
+    const store = io(user);
+    await expect(prepareCheckout("system", store)).rejects.toThrow("checkout_denied");
+    expect(store.createIntent).not.toHaveBeenCalled();
+    expect(user.accessEndsAt).toBe(gift.access_ends);
+    expect(ownEndsAt(user)).toBe(membership.subscription_ends);
+  });
+
   it("with the setting on, renewal is refused while the end is more than 30 days away, and offered within 30 days or after", async () => {
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
     const far = io({ ...member, accessEndsAt: new Date(Date.now() + 60 * DAY).toISOString() });
@@ -146,7 +179,7 @@ describe("KW-A8D renewal checkout", () => {
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "");
     expect(stripePriceId("stay-current")).toBeNull(); // setting off: unchanged, the dormant renewal price only
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
-    const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 7900,
+    const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 9900,
       currency: "GBP", price_id: "price_system", session_id: null, created_at: new Date().toISOString(), refunded: false, provider_context: null };
     const rpc = vi.fn(async (name: string) => {
       if (name === "kws_note_start_now") return { data: { noted: true }, error: null };
@@ -157,7 +190,7 @@ describe("KW-A8D renewal checkout", () => {
     const createSession: CheckoutIo["createSession"] = async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture",
       intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency });
     await prepareCheckout("stay-current", databaseCheckoutIo(db, user, createSession, "price_system"));
-    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_system", amount: 7900 });
+    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_system", amount: 9900 });
     expect(rpc).toHaveBeenCalledWith("kw005_bind_session", { intent: row.id, provider_session: "cs_test_fixture" });
   });
 
@@ -177,6 +210,16 @@ describe("KW-A8D page words", () => {
   }
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   const banned = /\b(safe|protected|verified|certified|guarantee|hurry|last chance|only \d+ days|days left|countdown)\b/i;
+
+  it("shows only the system checkout form for a gift-only recipient near expiry", async () => {
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    signedIn.user = await sessionWith({ purchases: [], subscriptions: [],
+      membership: { access_starts: ago(360), access_ends: ago(-5), via_gift: true } });
+    const page = async (tier: string) => renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier }) }));
+    expect(await page("system")).toContain('name="tier" value="system"');
+    expect(await page("stay-current")).not.toContain("<form");
+  });
 
   it("an ended membership is told plainly, with the end date and a renewal link, and no buy box", () => {
     const html = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="ended" endsAt="2027-05-01T12:00:00.000Z" />);

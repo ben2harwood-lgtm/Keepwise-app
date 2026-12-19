@@ -8,6 +8,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { heldClaims } from "../lib/held-claims.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
@@ -20,7 +21,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
   if (!Array.isArray(register?.claims)) return ["register.claims must be an array"];
   for (const c of register.claims) {
     const at = c?.id ?? "(no id)";
-    if (!/^CLM-\d{3}$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001`);
+    if (!/^CLM-(?:\d{3}|[1-9]\d{3})$/.test(c?.id ?? "")) problems.push(`${at}: id must look like CLM-001 or CLM-1000`);
     if (ids.has(c.id)) problems.push(`${at}: duplicate id`);
     ids.add(c.id);
     for (const field of ["wording", "evidence", "scope", "owner", "withdrawWhen"]) {
@@ -28,6 +29,13 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     }
     if (!KINDS.has(c.kind)) problems.push(`${at}: kind must be one of ${[...KINDS].join(", ")}`);
     if (!STATUSES.has(c.status)) problems.push(`${at}: status must be one of ${[...STATUSES].join(", ")}`);
+    if (c.status === "approved") {
+      const fields = [c.wording, c.scope, c.owner, c.sources, c.surfaces].flat();
+      if (c.kind === "testing" || c.kind === "outcome") fields.push(c.evidence, ...Object.values(c.testing ?? {}));
+      for (const area of heldClaims("register", ...fields)) {
+        problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision`);
+      }
+    }
     if (c.status === "approved" && (c.approvedBy !== "Ben" || !/^\d{4}-\d{2}-\d{2}$/.test(c.approvedOn ?? ""))) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn YYYY-MM-DD`);
     }
