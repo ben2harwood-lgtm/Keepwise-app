@@ -6,9 +6,11 @@ import TermsPage from "../app/terms/page";
 import PrivacyPage from "../app/privacy/page";
 import PricingPage, { generateMetadata as pricingMetadata } from "../app/pricing/page";
 import HomePage from "../app/page";
+import WhatYouGetPage from "../app/what-you-get/page";
 import EmergencyPage from "../app/emergency/page";
 import CheckoutPage, { generateMetadata as checkoutMetadata } from "../app/checkout/[tier]/page";
 import { offer } from "../lib/offer";
+import { claims } from "../content/claims/register.json";
 import { brand } from "../lib/brand";
 import { gbp, pricing } from "../lib/pricing";
 import { checkoutConfig, startNowWording } from "../lib/checkout";
@@ -27,6 +29,81 @@ const checkoutHtml = renderToStaticMarkup(await CheckoutPage({ params: Promise.r
 const emergencyHtml = renderToStaticMarkup(EmergencyPage());
 const text = (html: string) =>
   html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+
+describe("B8 free and paid first-phone comparison", () => {
+  const freePlan = "Answer four questions without signing in to build your first-phone plan on this device.";
+  const steps = "See the steps in order and what each one is for.";
+  const guided = "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.";
+  const rights = "Our refund promise is in addition to your statutory rights.";
+  const access = "Library access starts as soon as you pay.";
+  const yearly = "Yearly total due today";
+  const monthly = "Monthly total due today";
+  const yearLength = "The first year lasts 365 days.";
+  const monthLength = "The first month lasts one calendar month.";
+  const drafts = [freePlan, steps, guided, rights, access, yearly, monthly, yearLength, monthLength];
+
+  it("keeps the draft out of the default release and requires an explicit switch", async () => {
+    for (const flag of [undefined, "0", "true"]) {
+      vi.stubEnv("PRICING_COMPARISON", flag);
+      const copy = text(renderToStaticMarkup(await PricingPage()));
+      expect(copy).toContain("A first-phone plan made from your answers, on screen at once.");
+      for (const line of drafts) expect(copy).not.toContain(line);
+    }
+  });
+
+  it("separates the free plan from the guided set-up and registers every draft line", async () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    const html = renderToStaticMarkup(await PricingPage());
+    const [free, family] = html.split("<article").slice(1).map(card => text(card.split("</article>")[0]));
+    expect(free).toContain(freePlan);
+    expect(free).toContain(steps);
+    expect(free).not.toMatch(/72-hour|3-day check-in|printable pack|£/);
+    expect(family).toContain(guided);
+    expect(family).toContain("A printable pack: your dated checklist, a family agreement");
+    expect(family).not.toContain("on screen at once");
+    expect(offer.youGet).toContain(guided);
+    expect(html).not.toMatch(/Family Plus|plus-year/);
+    for (const wording of drafts) {
+      expect(claims).toContainEqual(expect.objectContaining({
+        wording, status: expect.stringMatching(/^(pending-ben|approved)$/), surfaces: expect.arrayContaining(["/pricing"]),
+      }));
+    }
+  });
+
+  it("keeps the shared member benefit off the free-only site", () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    for (const page of [HomePage, WhatYouGetPage]) {
+      vi.stubEnv("KEEPWISE_RELEASE", "r1");
+      expect(text(renderToStaticMarkup(page()))).toContain(guided);
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect(text(renderToStaticMarkup(page()))).not.toContain(guided);
+    }
+  });
+
+  it("shows totals and UK renewals with the household terms before choosing either interval", async () => {
+    vi.stubEnv("PRICING_COMPARISON", "1");
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    vi.useFakeTimers({ now: new Date("2027-01-31T15:00:00Z"), toFake: ["Date"] });
+    try {
+      const html = renderToStaticMarkup(await PricingPage());
+      const [family, plus] = html.split("<article").slice(2).map(card => text(card.split("data-buy-box")[0]));
+      expect(family).toContain("Monthly total due today £11");
+      expect(family).toContain(monthLength);
+      expect(family).toContain("renews automatically on 28 February 2027 at £11 a month unless you cancel");
+      expect(plus).not.toMatch(/Monthly total|£11|a month/);
+      for (const [card, price] of [[family, "£99"], [plus, "£199"]]) {
+        expect(card).toContain("Online only, for one household. The buyer must be a parent or carer aged 18 or over.");
+        expect(card).toContain(access);
+        expect(card).toContain(`Yearly total due today ${price}`);
+        expect(card).toContain(yearLength);
+        expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
+        expect(card).toContain("Cancel any time in one step from your account.");
+        expect(card).toContain("Get a full refund within 14 days of every payment, including renewals.");
+        expect(card).toContain(rights);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+});
 
 describe("KW-A1 membership offer", () => {
   it("the price is one setting: 9900 pence, the same on renewal, shown as the setting says", () => {
@@ -171,6 +248,7 @@ describe("KW-A1 membership offer", () => {
 
 describe("KW-A1 launch list", () => {
   it("serves listed paths and what sits under prefixes", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
     for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
       "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
       "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",

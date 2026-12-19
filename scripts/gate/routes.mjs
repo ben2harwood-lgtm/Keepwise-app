@@ -8,7 +8,7 @@
  *
  *   node scripts/gate/routes.mjs --base origin/ultimate   # routes touched since the merge base
  *   node scripts/gate/routes.mjs --all                    # every gated route
- * Prints JSON: { routes, indirect, notYetGated: {route, why}[], missingSamples, reasons }
+ * Prints JSON: { routes, indirect, notYetGated: {route, why}[], dark: {route, why}[], missingSamples, reasons }
  * `indirect` routes were reached only through shared code (components, lib, styles, content), not their own folder.
  * The gate holds those to "no worse than the base branch" and every other route to the full bar.
  */
@@ -17,6 +17,7 @@ import { join, dirname, relative, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { isLaunchPath } from "../../lib/launch.ts";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const CONFIG = JSON.parse(readFileSync(join(ROOT, "scripts/gate/config.json"), "utf8"));
@@ -120,6 +121,28 @@ export function changedFiles(base, root = ROOT) {
   return out.split("\n").map((s) => s.trim()).filter(Boolean);
 }
 
+/** A config key matches the route and what sits below it; a key ending in / matches only what sits below it. */
+const under = (key, route) => (key.endsWith("/") ? route.startsWith(key) : route === key || route.startsWith(`${key}/`));
+
+/** The `darkRoutes` key a route falls under, if any. */
+export function darkRouteFor(route, config = CONFIG) {
+  return Object.keys(config.darkRoutes ?? {}).find((key) => !key.startsWith("$") && under(key, route));
+}
+
+/**
+ * `darkRoutes` lists pages built dark behind a default-off flag, so they answer 404 even in the gate's LAUNCH_ALL=1
+ * build. Each needs a reason, and none may be on the launch list (lib/launch.ts): a released page is checked in full.
+ */
+export function darkRouteErrors(config = CONFIG, launched = isLaunchPath) {
+  const errors = [];
+  for (const [key, why] of Object.entries(config.darkRoutes ?? {})) {
+    if (key.startsWith("$")) continue;
+    if (typeof why !== "string" || !why.trim()) errors.push(`darkRoutes ${key}: give a reason (which flag keeps it dark)`);
+    if (launched(key.replace(/(.)\/$/, "$1"))) errors.push(`darkRoutes ${key}: on the launch list (lib/launch.ts), so it is released; remove it from darkRoutes`);
+  }
+  return errors;
+}
+
 /** @param {string[] | "all"} changed */
 export function affectedRoutes(changed, root = ROOT, config = CONFIG) {
   const pages = pageFiles(root).map((file) => ({ file, route: routeFromPageFile(file) })).filter((p) => p.route);
@@ -147,8 +170,7 @@ export function affectedRoutes(changed, root = ROOT, config = CONFIG) {
   const routes = [];
   const indirect = [];
   for (const route of [...new Set(touched)].sort()) {
-    const skip = Object.keys(config.notYetGated).find((key) =>
-      key.endsWith("/") ? route.startsWith(key) : route === key || route.startsWith(`${key}/`));
+    const skip = Object.keys(config.notYetGated).find((key) => under(key, route));
     if (skip) { notYetGated.push({ route, why: config.notYetGated[skip] }); continue; }
     if (route.includes("[")) {
       const samples = config.dynamicSamples[route];
@@ -163,8 +185,11 @@ export function affectedRoutes(changed, root = ROOT, config = CONFIG) {
       if (!routes.includes(route)) { routes.push(route); indirect.push(route); reasons[route] ??= "the gate itself changed"; }
     }
   }
+  // Dark routes stay in `routes`: the browser check requires them to answer 404 (browser.mjs statusProblems).
+  const dark = [...new Set(routes)].filter((route) => darkRouteFor(route, config))
+    .map((route) => ({ route, why: config.darkRoutes[darkRouteFor(route, config)] }));
   // "all" (push to ultimate, run by hand) holds every route to the full bar, so the report shows the real gap.
-  return { routes: [...new Set(routes)], indirect: changed === "all" ? [] : [...new Set(indirect)], notYetGated, missingSamples, reasons };
+  return { routes: [...new Set(routes)], indirect: changed === "all" ? [] : [...new Set(indirect)], notYetGated, dark, missingSamples, reasons };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
