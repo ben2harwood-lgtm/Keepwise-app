@@ -14,7 +14,10 @@ import ResearchLibrary from "../../app/research/page";
 import { isOverdue } from "../../components/research/OverdueNotice";
 import { DigestView } from "../../components/research/DigestView";
 import DigestRoute from "../../app/research/[slug]/page";
+import TopicRoute, { generateStaticParams as topicParams } from "../../app/research/topics/[topic]/page";
+import { HELD_TOPICS } from "../../lib/research/topics";
 import config from "../../scripts/gate/config.json";
+import { topicHasPage } from "../../lib/research/hub";
 
 /** Research library (docs/research/DESIGN.md): data rules, one-claim checking, review dates, G2 hold, live links. */
 
@@ -172,6 +175,7 @@ function deadLinks(html: string): string[] {
   return [...html.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]).filter((href) => {
     if (href.startsWith("/guides/")) return !guides.has(href.slice(8));
     if (href.startsWith("/trust/evidence/")) return !cards.has(href.slice(16));
+    if (href.startsWith("/research/topics/")) return !topicHasPage(href.slice(17));
     if (href.startsWith("/research/")) return !digests.has(href.slice(10));
     return !fs.existsSync(path.join(process.cwd(), "app", href, "page.tsx"));
   });
@@ -213,5 +217,24 @@ describe("pages", () => {
     const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
     expect(html).toContain("Review due by");
     expect(html).not.toContain("data-overdue");
+  });
+
+  it("renders every hub topic brief in the fixed format, with no dead links and no held topic", async () => {
+    const params = topicParams();
+    expect(params.length).toBeGreaterThan(0);
+    for (const { topic } of params) {
+      expect(HELD_TOPICS.has(topic), topic).toBe(false);
+      const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
+      expect(html, topic).toContain("The short answer");
+      for (const re of G2_HELD_TERMS) expect(re.test(html.replace(/<[^>]+>/g, " ")), `${topic}: ${re}`).toBe(false);
+      expect(deadLinks(html), topic).toEqual([]);
+    }
+  });
+
+  it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
+    const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
+    for (const re of G2_HELD_TERMS) expect(re.test(text), String(re)).toBe(false);
+    const samples = (config.dynamicSamples as Record<string, string[]>)["/research/topics/[topic]"];
+    for (const s of samples) expect(topicParams().some((p) => `/research/topics/${p.topic}` === s), s).toBe(true);
   });
 });

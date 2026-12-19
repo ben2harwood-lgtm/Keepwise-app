@@ -1,0 +1,52 @@
+import React from "react";
+import { CERTAINTY, type Source } from "../../lib/research/library";
+import { LANES, designName, mainClaim } from "../../lib/research/hub";
+import styles from "./Hub.module.css";
+
+/**
+ * The evidence at a glance: each study is a mark placed by year and by how it was done, shaped by how sure its main
+ * finding is. The drawing is decorative; the same facts are in a table for screen readers.
+ */
+export function EvidenceChart({ studies }: { studies: Source[] }) {
+  const dated = studies.filter((s) => s.year);
+  if (dated.length < 2) return null;
+  const years = dated.map((s) => s.year!);
+  const from = Math.min(...years);
+  const to = Math.max(...years, from + 1);
+  const x = (y: number) => 2 + ((y - from) / (to - from)) * 96;
+  const lanes = LANES.map((l) => ({ ...l, studies: dated.filter((s) => s.design && l.designs.includes(s.design)) })).filter((l) => l.studies.length);
+  const ticks = [...new Set([from, Math.round(from + (to - from) / 3), Math.round(from + (2 * (to - from)) / 3), to])];
+  const level = (s: Source) => mainClaim(s)?.certainty ?? "none";
+  return (
+    <figure className={styles.chart}>
+      <figcaption>Each mark is one study, placed by year and by how it was done. Its shape shows how sure we can be about what it found.</figcaption>
+      <div className={styles.plot} aria-hidden="true">
+        {lanes.map((l) => (
+          <div key={l.id} className={styles.lane}>
+            <span>{l.name}</span>
+            <span className={styles.track}>
+              {l.studies.map((s, i) => (
+                <span key={s.id} className={styles.dot} data-level={level(s)} title={`${s.year}: ${s.headline ?? s.title}`}
+                  style={{ left: `${x(s.year!).toFixed(1)}%`, top: `${8 + (i % 3) * 10}px` }} />
+              ))}
+            </span>
+          </div>
+        ))}
+        <div className={styles.lane}><span /><span className={styles.axis}>{ticks.map((t) => <span key={t}>{t}</span>)}</span></div>
+      </div>
+      <ul className={styles.legend} aria-hidden="true">
+        {(["strong", "mixed", "limited"] as const).map((k) => <li key={k}><span className={styles.dot} data-level={k} />{CERTAINTY[k].name}</li>)}
+        <li><span className={styles.dot} data-level="none" />Not rated</li>
+      </ul>
+      <div className={styles.srOnly}><table>
+        <caption>Studies on this topic by year, type and how sure we can be</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Found</th><th scope="col">How sure</th></tr></thead>
+        <tbody>
+          {dated.map((s) => (
+            <tr key={s.id}><td>{s.year}</td><td>{designName(s)}</td><td>{s.headline ?? s.title}</td><td>{level(s) === "none" ? "Not rated" : CERTAINTY[level(s) as keyof typeof CERTAINTY].name}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+    </figure>
+  );
+}
