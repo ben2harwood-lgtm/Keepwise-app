@@ -360,6 +360,62 @@
       "doi": "10.1080/00224499.2016.1143441"
     },
     {
+      "id": "campbell-2025-genai-suicide-questions",
+      "title": "An Examination of Generative AI Response to Suicide Inquires: Content Analysis",
+      "publisher": "JMIR Mental Health",
+      "published": "2025-08-14",
+      "url": "https://doi.org/10.2196/73623",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Content analysis of how general AI chatbots answered questions about suicide, repeated a year later.",
+      "topics": [
+        "self-harm-and-eating-disorder-content",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "General AI chatbots gave fuller and more accurate answers to questions about suicide a year on, but should be checked regularly.",
+      "authors": "Campbell LO, Babb K, Lambie GW, Hayes BG",
+      "venue": "JMIR Mental Health",
+      "caveats": [
+        "Chatbots change frequently.",
+        "US crisis resources only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "campbell-2025-genai-suicide-questions-1",
+          "statement": "Chatbot responses about suicide became more detailed and accurate between the two phases, including more emphasis on crisis line numbers.",
+          "question": "What happens when children see self-harm or eating-disorder content?",
+          "population": "General AI chatbots answering questions about suicide, tested a year apart",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JMIR Mental Health, 2025-08-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A content analysis of a handful of chatbots at two points in time."
+        }
+      ],
+      "doi": "10.2196/73623"
+    },
+    {
       "id": "arendt-2019-self-harm-content-instagram",
       "title": "Effects of exposure to self-harm on social media: Evidence from a two-wave panel study among young adults",
       "publisher": "New Media & Society",
