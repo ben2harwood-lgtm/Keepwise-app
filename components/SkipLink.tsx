@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./SkipLink.module.css";
 
 const TARGET = "main-content";
 
-/** Give the page's first <main> the skip link's target id and make it focusable. Returns it, or null. */
+/**
+ * Give the page's first <main> the skip link's target id (keeping an id it already has, such as /start's
+ * "no-plan") and make it focusable. Returns it, or null.
+ */
 export function markMainTarget(doc: Document = document): HTMLElement | null {
   const main = doc.getElementById(TARGET) ?? doc.querySelector("main");
   if (!main) return null;
@@ -22,13 +25,14 @@ export function markMainTarget(doc: Document = document): HTMLElement | null {
  */
 export function SkipLink() {
   const pathname = usePathname();
+  const [target, setTarget] = useState(TARGET);
   useEffect(() => {
-    markMainTarget();
+    setTarget(markMainTarget()?.id || TARGET);
   }, [pathname]);
   return (
     <a
       className={styles.skip}
-      href={`#${TARGET}`}
+      href={`#${target}`}
       onClick={(event) => {
         const main = markMainTarget();
         if (!main) return;

@@ -182,6 +182,10 @@ describe("small accessibility fixes", () => {
     expect(main.attrs.get("tabindex")).toBe("-1");
     const none = { getElementById: () => null, querySelector: () => null } as unknown as Document;
     expect(markMainTarget(none)).toBeNull();
+    const start = fake("no-plan");
+    const startDoc = { getElementById: () => null, querySelector: () => start } as unknown as Document;
+    expect(markMainTarget(startDoc)?.id).toBe("no-plan");
+    expect(start.attrs.get("tabindex")).toBe("-1");
   });
 
   it("names each of the makers' other pages in the /plan sources by what it is", async () => {
