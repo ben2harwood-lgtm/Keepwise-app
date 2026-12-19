@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
+import { EasyRead, EasyReadLink, FacilitatorNote, RecallPrompt, ReturnHook } from "../../components/free-tools/LearningExtras";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -79,6 +80,9 @@ export default function FirstHourPage() {
             <h1 className={styles.title}>The first hour after a scam</h1>
             <p className={`${styles.lede} ${styles.screenOnly}`}>
               <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account? Start here.</Link>
+            </p>
+            <p className={`${styles.lede} ${styles.screenOnly}`}>
+              <EasyReadLink />: shorter lines and bigger type.
             </p>
             <p className={`${styles.lede} ${styles.screenOnly}`}>
               Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
@@ -214,6 +218,74 @@ export default function FirstHourPage() {
               </p>
             </div>
           </section>
+
+          <RecallPrompt
+            title="Say the steps back"
+            question="Cover the page. Say the five steps in order, out loud, to someone or to yourself. Then check."
+            answer="Stop contact. Call your bank, or 159. Change passwords, email first. Write down what happened. Report it."
+          />
+
+          <ReturnHook
+            intro="A month on, come back to this page for two minutes and check each line. If a line does not fit your case, skip it."
+            checks={[
+              "If you see a payment on your bank statement that you don't know, then call your bank straight away.",
+              "If anyone contacts you offering to get your money back for a fee, then stop and don't pay. It is very likely another scam.",
+              "If you have not yet told someone you trust, then tell one person this week.",
+              "If you were given a reference number, then keep it until the bank or police say the case is closed.",
+            ]}
+          />
+
+          <FacilitatorNote
+            ifWrong="If they replied, paid or clicked, don't ask why. Say: 'Thank you for telling me. Let's do the next step.' Blame makes people hide things."
+            light="Do one step, then a pause and a drink of water. Doing the steps in order matters more than doing them fast."
+            stop="Do steps 1 to 3 first. If they are too upset to go on, the rest can wait until later today. If they feel very low, call Samaritans on 116 123 with them."
+          />
+
+          <EasyRead printable intro="Short steps, in this order. Do one at a time. It is not your fault.">
+            <h3>1. Stop</h3>
+            <ul>
+              <li>Stop talking to them.</li>
+              <li>Do not send more money.</li>
+              <li>Do not argue.</li>
+              <li>If they ring back, hang up.</li>
+            </ul>
+            <h3>2. Call your bank</h3>
+            <ul>
+              <li>Call the number on the back of your card.</li>
+              <li>Or call 159.</li>
+              <li>Say what happened.</li>
+              <li>Ask them to try to stop the payment.</li>
+              <li>Write down who you spoke to.</li>
+            </ul>
+            <h3>3. Change your passwords</h3>
+            <ul>
+              <li>Change your email password first.</li>
+              <li>Then your bank password.</li>
+              <li>Turn on 2-step checks if you can.</li>
+            </ul>
+            <h3>4. Write down what happened</h3>
+            <ul>
+              <li>Never save or send a sexual picture of anyone under 18. Not even as proof.</li>
+              <li>Write down the time and the phone number.</li>
+              <li>Keep your emails and receipts.</li>
+            </ul>
+            <h3>5. Report it</h3>
+            <ul>
+              <li>England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040.</li>
+              <li>Scotland: phone Police Scotland on 101.</li>
+              <li>Forward scam texts to 7726. It is free.</li>
+            </ul>
+            <h3>After the five steps</h3>
+            <ul>
+              <li>{"We can't say if you will get money back."}</li>
+              <li>Your bank decides.</li>
+              <li>You can ask them to look again.</li>
+              <li>Tell one person you trust.</li>
+              <li>Feeling very low? Samaritans, any time: 116 123.</li>
+              <li>If someone is in danger, call 999.</li>
+            </ul>
+            <p>These numbers come from the full page above, last checked 6 December 2026.</p>
+          </EasyRead>
 
           <section aria-labelledby="sources">
             <div className={`${styles.actions} ${styles.screenOnly}`}>
