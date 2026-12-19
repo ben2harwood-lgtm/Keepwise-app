@@ -4120,6 +4120,18 @@
       "owner": "Team 11 Programmes and academy",
       "status": "pending-ben",
       "withdrawWhen": "Epic changes which payments require approval or either supporting record expires or is withdrawn."
+      "id": "CLM-3216",
+      "wording": "A family plan for roaming, hotel Wi-Fi and managing without a phone abroad.",
+      "sources": [
+        "content/programmes/travel.draft.ts"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "Draft programme steps only. Source gaps are marked source needed. Educator and safeguarding reviews are pending.",
+      "scope": "Unpublished travel draft for UK households. No claim about availability or emergency services abroad.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "The draft changes scope or is superseded."
     },
     {
       "id": "CLM-270",
