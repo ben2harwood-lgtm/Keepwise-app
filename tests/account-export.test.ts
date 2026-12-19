@@ -8,6 +8,7 @@ import { GET } from "../app/api/account/export/route";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 

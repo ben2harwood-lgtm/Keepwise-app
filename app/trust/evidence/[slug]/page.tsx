@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -17,7 +18,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = getEvidenceCard((await params).slug);
   if (!card) return {};
-  return { title: `Why we advise: ${card.advice}`, description: card.answer };
+  return { ...searchMetadata(`/trust/evidence/${card.slug}`), title: `Why we advise: ${card.advice}`, description: card.answer };
 }
 
 export default async function EvidenceCardRoute({ params }: Props) {

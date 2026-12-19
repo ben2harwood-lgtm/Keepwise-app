@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
 import { POST } from "../app/api/billing/gift/route";
-import { GIFT_TERMS } from "../lib/billing/gift";
+import { GIFT_TERMS, giftDeadlines } from "../lib/billing/gift";
 import { offer } from "../lib/pricing";
 import { startNowWording } from "../lib/checkout";
 import { safeReturnPath } from "../lib/auth/policy";
@@ -19,7 +19,7 @@ vi.mock("../lib/checkout", async original => ({
 }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: fixture.rpc }) }));
-vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => fixture.canSell }));
+vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => fixture.canSell, sellerDisclosure: "Fixture Seller Ltd, help@example.test" }));
 vi.mock("../components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("../components/SiteFooter", () => ({ SiteFooter: () => null }));
 
@@ -106,6 +106,81 @@ describe("gift page and server actions", () => {
     const open = renderToStaticMarkup(await page());
     expect(open).toContain("Download gift code");
     expect(open).not.toContain("Refund this unused gift");
+  });
+
+  it("holds a gift without a saved confirmation even after the ordinary payment window", async () => {
+    fixture.rpc.mockResolvedValueOnce({ data: [{ intent, paid_at: "2026-12-11T09:00Z",
+      amount_pence: 9900, refundable: true, refund_until: null }], error: null });
+    const html = renderToStaticMarkup(await page());
+    expect(html).toContain("Save gift confirmation");
+    expect(html).toContain("Refund this unused gift");
+    expect(html).not.toMatch(/1970|Invalid Date|value="(issue|replace)"/);
+  });
+
+  it("counts a late one-off correction from receipt even in 2027 and keeps the longer working-day promise", () => {
+    const paid = new Date("2027-01-05T11:00Z");
+    const late = giftDeadlines(paid, new Date("2027-01-23T14:00Z"));
+    expect(late.statutory).toEqual(new Date("2027-02-07T00:00Z"));
+    expect(late.promised).toEqual(new Date("2027-02-09T00:00Z"));
+    expect(giftDeadlines(paid, paid).promised).toEqual(new Date("2027-01-20T00:00Z"));
+    expect(giftDeadlines(paid, new Date("2028-01-06T14:00Z")).statutory).toEqual(new Date("2028-01-20T00:00Z"));
+  });
+
+  it("supplies the buyer a private, durable copy with both deadlines and no payment or code", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2027-01-23T14:00Z"));
+    const form = "action=confirm&intent=" + intent;
+    expect((await post(form + "&saved_at=2026-01-01")).status).toBe(400);
+    expect((await post(form)).headers.get("location")).toContain("held");
+    expect(fixture.rpc).toHaveBeenCalledTimes(1);
+    fixture.rpc.mockResolvedValueOnce({ data: [{ intent, paid_at: "2027-01-05T11:00Z",
+      amount_pence: 9900, refund_until: null, refundable: true }], error: null })
+      .mockImplementationOnce(async (_, args) => ({ data: { copy: args.receipt }, error: null }));
+    const response = await post(form);
+    expect(response.headers.get("content-disposition")).toContain("attachment");
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    const copy = await response.text();
+    for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
+      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice"]) {
+      expect(copy).toContain(phrase);
+    }
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({
+      buyer: "adult", mode: "test", intent, saved_at: "2027-01-23T14:00:00.000Z",
+      release_at: "2027-02-09T00:00:00.000Z", receipt: copy,
+    }));
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("does not backdate availability when the first save follows the correction backstop", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2028-03-01T14:00Z"));
+    fixture.rpc.mockResolvedValueOnce({ data: [{ intent, paid_at: "2027-01-05T11:00Z",
+      amount_pence: 9900, refund_until: null, refundable: true }], error: null })
+      .mockImplementationOnce(async (_, args) => ({ data: { copy: args.receipt }, error: null }));
+    const copy = await (await post("action=confirm&intent=" + intent)).text();
+    expect(copy).toContain("available when you save this confirmation on 1 March 2028");
+    expect(copy).not.toContain("available from the start of");
+  });
+
+  it("gives a dated cancellation record even when the buyer cancelled before saving a copy", async () => {
+    fixture.rpc.mockResolvedValueOnce({ data: [{ intent, paid_at: "2027-01-05T11:00Z", amount_pence: 9900,
+      pending: true, refund_until: null }], error: null }).mockResolvedValueOnce({
+      data: { copy: null, cancelled_at: "2027-01-07T18:00Z", refunded: false }, error: null,
+    });
+    const copy = await (await post("action=confirm&intent=" + intent)).text();
+    expect(copy).toContain("We received your gift cancellation on 7 January 2027");
+    expect(copy).not.toContain("has been refunded");
+    expect(copy).not.toContain("available from");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("offers previously saved records even if seller configuration later becomes unavailable", async () => {
+    fixture.canSell = false;
+    fixture.rpc.mockResolvedValueOnce({ data: [{ intent, paid_at: "2027-01-05T11:00Z",
+      amount_pence: 9900, refund_until: "2027-01-20T00:00Z" }], error: null })
+      .mockResolvedValueOnce({ data: { copy: "Original gift confirmation" }, error: null });
+    expect(await (await post("action=confirm&intent=" + intent)).text()).toBe("Original gift confirmation");
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({ receipt: null }));
   });
 
   it("requires the same origin, a verified adult and server-owned purchase details", async () => {

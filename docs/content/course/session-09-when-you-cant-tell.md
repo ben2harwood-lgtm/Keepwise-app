@@ -20,9 +20,38 @@ the home.
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 9A.1, 9B.1 and 9C.1.
+
+**A · Adult, read this example**
+
+> Someone in a new chat wants our rehearsal video. I’m unsure who they are. I ask my grown-up beside me. We agree to keep the video here while we check with the group leader.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A stranger in the craft chat wants our team list. I’ve left the message alone. Who could help us work out what to do?
+
+- Ask the stranger if they’re in charge
+- Ask our grown-up to ring the organiser from their contacts
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “Ask the stranger if they’re in charge” They could just say yes. Who did we know before the chat started?
+- A · Continue — “Ask our grown-up to ring the organiser from their contacts” We know how to reach the organiser. The list stays with us while we ask.
+- B · Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?
+- C · Adult, ask once. What would you do with the key if the owner couldn’t be reached?
+
+On A, hand over to the child for “The badge order”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

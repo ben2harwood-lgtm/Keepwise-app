@@ -1,3 +1,5 @@
+import { SearchArticle } from "@/components/SearchArticle";
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -11,6 +13,7 @@ import styles from "../../components/guides/GuidePage.module.css";
 const LEAD = "Step-by-step help for a new phone, a worrying text or AI at home. Free, with no account.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/guides"),
   title: "Free guides for families",
   description: LEAD,
 };
@@ -46,6 +49,7 @@ export default function GuidesIndex() {
   const other = guides.filter((g) => !known.has(g.kind));
   return (
     <>
+      <SearchArticle path="/guides" headline="Free guides for families" dateModified="2026-12-15" />
       <SiteHeader descriptor="Free guides" />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>

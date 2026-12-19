@@ -5,6 +5,7 @@ import { requireLibraryAccess } from "../../../../lib/guard";
 import { getCapability } from "../../../../features/_shell";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { journeys, choiceDestination, agreementRoute } from "./journeys";
+import styles from "../../activities.module.css";
 
 export const metadata = { title: "What is worrying your family?" };
 
@@ -16,23 +17,23 @@ export default async function FamilyWorriesPage() {
     <p id="top">Choose a worry, then one next step. Use fictional examples. Do not enter incident details, account details, payment data or anything about a child.</p>
     <p><a href="/emergency">Something has happened? Free official help, without an account</a></p>
     <p>This page has no input boxes. Your browser may retain history; leaving a page does not erase device traces.</p>
-    <nav aria-label="Choose a family worry" className="no-print">
-      <ul>{journeys.map((journey) => <li key={journey.id} style={{ marginBottom: "0.75rem" }}>
+    <nav aria-label="Choose a family worry" className={`no-print kw-glass ${styles.worries}`}>
+      <ul>{journeys.map((journey) => <li key={journey.id}>
         <a href={`#worry-${journey.id}`}>{journey.title}</a>
       </li>)}</ul>
     </nav>
     {journeys.map((journey) => {
       const registered = journey.capability && getCapability(journey.capability.slug, preview);
       const capability = journey.capability && shouldServe(`/library/x/${journey.capability.slug}`, process.env.LAUNCH_ALL) ? registered : undefined;
-      return <section key={journey.id} id={`worry-${journey.id}`} aria-labelledby={`title-${journey.id}`} className="card" style={{ marginBlock: "1rem", scrollMarginTop: "1rem" }}>
+      return <section key={journey.id} id={`worry-${journey.id}`} aria-labelledby={`title-${journey.id}`} className={`card ${styles.journey}`}>
         <h2 id={`title-${journey.id}`}>{journey.title}</h2>
         {journey.task && <p>{journey.task}</p>}
         {journey.choices.map((choice) => {
           const destination = choice.practice && capability?.Screen && journey.capability
             ? { href: `/library/x/${journey.capability.slug}`, next: journey.capability.label }
             : choiceDestination(choice, preview);
-          return <details key={choice.label} style={{ marginBlock: "1rem" }}>
-          <summary style={{ minHeight: 44, paddingBlock: "0.75rem", cursor: "pointer" }}>{choice.practice && capability?.Screen ? "Adult fictional companion practice" : choice.label}</summary>
+          return <details key={choice.label}>
+          <summary>{choice.practice && capability?.Screen ? "Adult fictional companion practice" : choice.label}</summary>
           {choice.action && <p>{choice.action}</p>}
           <p><a href={destination.href} rel={destination.href.startsWith("https:") ? "noreferrer" : undefined} referrerPolicy="no-referrer">{destination.next}</a></p>
           {journey.id >= 18 && <p><a href="/emergency">All official-help routes and eligibility context</a></p>}

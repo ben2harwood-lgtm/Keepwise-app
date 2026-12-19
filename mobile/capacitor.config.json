@@ -5,8 +5,7 @@
   "loggingBehavior": "none",
   "server": {
     "allowNavigation": [
-      "keepwise.uk",
-      "www.keepwise.uk"
+      "keepwise.uk"
     ]
   },
   "ios": {
