@@ -22,6 +22,7 @@
 /* ---------- Band hero ---------- */
 
 .band {
+  overflow-wrap: anywhere;
   background: var(--kw-band-bg);
   color: var(--kw-band-text);
   padding: var(--kw-space-8) 0 var(--kw-space-8);
@@ -77,7 +78,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--kw-space-3);
   margin: var(--kw-space-4) 0 0;
 }
@@ -131,6 +132,7 @@
 /* ---------- Page body ---------- */
 
 .body {
+  overflow-wrap: anywhere;
   display: grid;
   gap: var(--kw-space-9);
   padding-block: var(--kw-space-7) var(--kw-space-9);
@@ -352,13 +354,6 @@
   line-height: var(--kw-leading-title);
 }
 
-.question > p:first-of-type {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-}
-
 .question p {
   margin: 0;
   color: var(--kw-band-text-muted);
@@ -375,7 +370,7 @@
   color: var(--kw-color-text-strong);
   font-size: var(--kw-text-small);
   font-weight: 700;
-  white-space: nowrap;
+  flex-wrap: wrap;
 }
 
 .bars {
@@ -602,7 +597,7 @@
 
 .who {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--kw-space-3);
   margin: 0;
 }
@@ -889,6 +884,9 @@
 }
 
 .searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   min-height: 52px;
   padding: 0 var(--kw-space-5);
   border: 1px solid var(--kw-glass-border);
@@ -1011,4 +1009,42 @@
 
 .lanePanel > .cards {
   padding-bottom: var(--kw-space-5);
+}
+
+/* Grid children may shrink below their content, so wide tables scroll inside their own box. */
+.body > *,
+.section > *,
+.main > *,
+.bandInner > * {
+  min-width: 0;
+}
+
+.short > *,
+.answer > *,
+.grid > *,
+.tile > *,
+.question > *,
+.card > *,
+.forYou > *,
+.cards > *,
+.lanePanel > * {
+  min-width: 0;
+}
+
+/* 375px at 200% zoom leaves about 130px: tighten the padded boxes. */
+@media (max-width: 24rem) {
+  .short,
+  .card,
+  .tile,
+  .question,
+  .forYou,
+  .chart,
+  .mapWrap,
+  .search,
+  .held,
+  .keyNumber,
+  .why,
+  .sureItem {
+    padding: var(--kw-space-3);
+  }
 }
