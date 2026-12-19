@@ -1,6 +1,6 @@
 # KeepWise first marketing set v3 (19 Dec 2026)
 
-Drafts only. Nothing is posted, scheduled or sent. Lifted from v2 (independent review: FIX, 7/10) to the same bar as outreach v4. Wording tagged **CLM-nnn** is already approved in the claims register; everything else is new and sits in the register as **pending-ben** (CLM-3201 onwards) until Ben approves it on a card.
+Drafts only. Nothing is posted, scheduled or sent. Lifted from v2 (independent review: FIX, 7/10) to the same bar as outreach v4. Wording tagged **CLM-nnn** is already approved in the claims register; everything else is new and sits in the register as **pending-ben** (CLM-3401 onwards) until Ben approves it on a card.
 
 **What changed from v2, in one breath:** it now leads with the AI age; the fear is real and sourced (a copied voice; the UK Finance scam-loss figure as a footnote on a prevention post, never on an after-a-scam post) and always paired with one action; every "[claim needed]" and "[fill in]" is gone, either resolved from the live site or moved to the gate list; the founder bio is the settled one; the separate callback-card text and partner sheet are cut because the live pages already do those jobs (fewer new claims, nothing to drift); the posts come with designed tiles.
 
@@ -39,7 +39,7 @@ Use the page as it stands. It makes the card itself, so there is no separate car
 
 | # | Seconds | Picture | Voice / on-screen text | Wording |
 |---|---|---|---|---|
-| 1 | 0-4 | Two phones side by side, adult left, child right. Disclosure on screen. | Ben: "App stores now list AI chat apps alongside the games. So when your child asks for one, which phone gets the request?" Text: "Which phone?" | new (CLM-3221) |
+| 1 | 0-4 | Two phones side by side, adult left, child right. Disclosure on screen. | Ben: "App stores now list AI chat apps alongside the games. So when your child asks for one, which phone gets the request?" Text: "Which phone?" | new (CLM-3421) |
 | 2 | 4-10 | Close on child phone: request a free app they've never had | "Together, pick a free app they've never had, and ask for it on their phone." | CLM-267 / CLM-192 |
 | 3 | 10-16 | Cut to adult phone: the request arrives | "Which adult got the request?" | CLM-268 / CLM-193 |
 | 4 | 16-23 | If nothing arrived: the check | iPhone: "If nothing arrives, check that you're in your child's contacts and can receive iMessages." Android: "If nothing arrives, check that notifications are on for Family Link and the Play Store." | CLM-269 / CLM-194 |
@@ -80,21 +80,21 @@ One at a time, each in its own slot, after the demo clip's 3 Jan review. Every o
 
 | # | Post (after the disclosure line) | Link | Wording |
 |---|---|---|---|
-| 1 | The demo clip caption (section 3) | /first-phone | new (CLM-3221) + approved |
+| 1 | The demo clip caption (section 3) | /first-phone | new (CLM-3421) + approved |
 | 2 | Nothing arrived on your phone? If nothing arrives, check that you're in your child's contacts and can receive iMessages. | /guides/first-iphone | CLM-269 |
 | 3 | Same test on Android. If nothing arrives, check that notifications are on for Family Link and the Play Store. | /guides/first-android | CLM-194 |
-| 4 | When your child asks for an app, try: "Let's choose it together, and you ask me." Then check the request reaches you. | /first-phone | new (CLM-3222) |
+| 4 | When your child asks for an app, try: "Let's choose it together, and you ask me." Then check the request reaches you. | /first-phone | new (CLM-3422) |
 | 5 | Christmas (section 1). HOLD. | /guides/christmas-phone | CLM-181, 182 |
-| 6 | A familiar voice can be copied and a code word can be overheard. Agree how you'll check before anyone asks for money. *Footnote (small, above the footer rule):* For scale: UK Finance's Annual Fraud Report 2026 puts all authorised push payment fraud losses in the UK in 2025 at £576.4 million. | /code-word | CLM-218 + new (CLM-3226) |
+| 6 | A familiar voice can be copied and a code word can be overheard. Agree how you'll check before anyone asks for money. *Footnote (small, above the footer rule):* For scale: UK Finance's Annual Fraud Report 2026 puts all authorised push payment fraud losses in the UK in 2025 at £576.4 million. | /code-word | CLM-218 + new (CLM-3426) |
 | 7 | Can we agree a family code word face to face? Keep the word out of messages. | /code-word | CLM-211 (first two sentences) |
-| 8 | Just been scammed? Call your bank on the number on your card, or 159. Then follow the first hour, step by step: keepwise.uk/first-hour | /first-hour | new (CLM-3223) |
-| 9 | "Hi Mum, new number"? Call them on the number you already have saved for them before you reply. That's the PSNI and Ofcom advice. | /guides/hi-mum-texts | new (CLM-3224) |
-| 10 | AI can write the whole essay and invent its sources. Agree three AI rules at home, then check what your child's school allows. | /guides/ai-and-schoolwork | new (CLM-3225) |
+| 8 | Just been scammed? Call your bank on the number on your card, or 159. Then follow the first hour, step by step: keepwise.uk/first-hour | /first-hour | new (CLM-3423) |
+| 9 | "Hi Mum, new number"? Call them on the number you already have saved for them before you reply. That's the PSNI and Ofcom advice. | /guides/hi-mum-texts | new (CLM-3424) |
+| 10 | AI can write the whole essay and invent its sources. Agree three AI rules at home, then check what your child's school allows. | /guides/ai-and-schoolwork | new (CLM-3425) |
 
 Posts 6 to 9 are scam posts: pitch-free, no sales prompt, and the link goes to a free page with no purchase link.
 
 ## Gate list (Ben's own items only)
-1. Approve the pending claims on one card (CLM-3201 onwards).
+1. Approve the pending claims on one card (CLM-3401 onwards).
 2. Switches on at go-live: `KEEPWISE_CHRISTMAS_PHONE=1` (by 22 Dec), `KEEPWISE_TWO_PHONE_TEST=1` (before post 1).
 3. Film the demo clip and the founder video.
 4. Decide post 5 (Christmas) under decision B.

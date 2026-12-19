@@ -4082,7 +4082,35 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-3201",
+      "id": "CLM-3213",
+      "wording": "These checks show you the settings on screen. They cannot confirm what the app has kept or deleted.",
+      "sources": [
+        "docs/content/ai-app-setup-guides.md"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "The four drafts ask families to inspect their own settings. There is no connection to an app or check of its records.",
+      "scope": "Closed AI app set-up drafts for educator review only. Applies to the manual checks in all four guides.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The checks change scope or the guides gain access to account data."
+    },
+    {
+      "id": "CLM-3214",
+      "wording": "Epic has separate controls for voice chat, friend requests and real-money payments.",
+      "sources": [
+        "content/programmes/consoles-and-gaming.ts"
+      ],
+      "surfaces": [],
+      "kind": "sources",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1, Social Permissions and Purchasing Permissions. Draft record consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Adult-managed Epic account with an existing parental controls PIN.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes the permissions or the supporting record expires or is withdrawn."
+    },
+    {
+      "id": "CLM-3401",
       "wording": "A first phone opens the app store, AI chat apps included. Family approvals give you a say before a new app goes on, but only if the request reaches you.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4098,7 +4126,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3202",
+      "id": "CLM-3402",
       "wording": "Test it together: on your child's phone, ask for a free app they've never had, and see which adult's phone gets the request.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4114,7 +4142,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3203",
+      "id": "CLM-3403",
       "wording": "KeepWise checks each step against Apple's and Google's own help pages; each guide shows the date checked.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4130,7 +4158,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3204",
+      "id": "CLM-3404",
       "wording": "I've been an educator for 15 years, teaching in international schools, and I'm a father.",
       "sources": [
         "docs/marketing/outreach-v4.md",
@@ -4147,7 +4175,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3205",
+      "id": "CLM-3405",
       "wording": "KeepWise is my small business and will later sell a paid family membership;",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4163,7 +4191,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3206",
+      "id": "CLM-3406",
       "wording": "There's no sign-up, and no advertising or tracking cookies:",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4179,7 +4207,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3207",
+      "id": "CLM-3407",
       "wording": "What a visitor types stays on that screen and KeepWise never receives it, so close the tab after printing on a shared computer.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4195,7 +4223,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3208",
+      "id": "CLM-3408",
       "wording": "Who to call, in order: the bank or 159, then securing accounts, writing it down and reporting it, with sources and the date last checked.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4211,7 +4239,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3209",
+      "id": "CLM-3409",
       "wording": "Each step is checked against the official pages listed at its foot, last checked on 6 December 2026.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4227,7 +4255,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3210",
+      "id": "CLM-3410",
       "wording": "It has no sign-up and no advertising or tracking cookies.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4243,7 +4271,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3211",
+      "id": "CLM-3411",
       "wording": "A call that sounds like a son or daughter asking urgently for money isn't proof it's them.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4259,7 +4287,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3212",
+      "id": "CLM-3412",
       "wording": "Ofcom and the PSNI both advise checking by ringing back on a number you already have. On a landline, wait a few minutes or use another phone.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4275,7 +4303,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3213",
+      "id": "CLM-3413",
       "wording": "The standard advice is to check by calling the person on the number you already have saved for them (PSNI; Ofcom).",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4291,7 +4319,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3214",
+      "id": "CLM-3414",
       "wording": "Before replying, call them on the number you already have saved for them, even if a voice note sounds like them.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4307,7 +4335,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3215",
+      "id": "CLM-3415",
       "wording": "Agree a family code word face to face, never in messages, and still ring back.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4323,7 +4351,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3216",
+      "id": "CLM-3416",
       "wording": "If you've paid, ring your bank on the number on your card, or 159.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4339,7 +4367,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3217",
+      "id": "CLM-3417",
       "wording": "It can also write the whole piece and invent its sources. Agree three things together: what AI is for in your house, what never goes into a chatbot (names, school, photos), and how you check what it says.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4355,7 +4383,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3218",
+      "id": "CLM-3418",
       "wording": "the games Roblox, Minecraft and Fortnite; Steam; the chat and streaming apps Discord and Twitch; and one guide covering Xbox, PlayStation and Nintendo Switch.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4371,7 +4399,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3219",
+      "id": "CLM-3419",
       "wording": "The membership is the part that goes further: a guided set-up for a first phone over its first 72 hours, with a check-in on day 3, the full member library, printable instructions for carers and family members with an AI agreement for each child, and an Ask your school kit.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4387,7 +4415,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3220",
+      "id": "CLM-3420",
       "wording": "Nothing renews and there's nothing to cancel. KeepWise Family isn't on sale yet; I'll tell you the price before anyone is asked to pay.",
       "sources": [
         "docs/marketing/outreach-v4.md"
@@ -4403,7 +4431,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3221",
+      "id": "CLM-3421",
       "wording": "App stores now list AI chat apps alongside the games.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4419,7 +4447,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3222",
+      "id": "CLM-3422",
       "wording": "When your child asks for an app, try: \"Let's choose it together, and you ask me.\" Then check the request reaches you.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4435,7 +4463,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3223",
+      "id": "CLM-3423",
       "wording": "Just been scammed? Call your bank on the number on your card, or 159. Then follow the first hour, step by step:",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4451,7 +4479,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3224",
+      "id": "CLM-3424",
       "wording": "Call them on the number you already have saved for them before you reply. That's the PSNI and Ofcom advice.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4467,7 +4495,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3225",
+      "id": "CLM-3425",
       "wording": "AI can write the whole essay and invent its sources. Agree three AI rules at home, then check what your child's school allows.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4483,7 +4511,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3226",
+      "id": "CLM-3426",
       "wording": "For scale: UK Finance's Annual Fraud Report 2026 puts all authorised push payment fraud losses in the UK in 2025 at £576.4 million.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4499,7 +4527,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3227",
+      "id": "CLM-3427",
       "wording": "I'm not a security firm: I check each step against Apple's, Google's and official UK pages, and the date is on every guide.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4515,7 +4543,7 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
-      "id": "CLM-3228",
+      "id": "CLM-3428",
       "wording": "If it went to someone else, or nowhere, the next request may not reach you either.",
       "sources": [
         "docs/marketing/first-set-v3.md"
@@ -4529,6 +4557,34 @@
       "owner": "FIN-CLAIMS",
       "status": "pending-ben",
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
+    },
+    {
+      "id": "CLM-3215",
+      "wording": "Epic payment approval does not cover payments through another platform or purchases made with in-game currency.",
+      "sources": [
+        "content/programmes/consoles-and-gaming.ts"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1 and content/sources/17/src-epic-payment-scope.json v1. Draft records consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Only the Epic Games payment PIN on an adult-authorised account.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes which payments require approval or either supporting record expires or is withdrawn."
+    },
+    {
+      "id": "CLM-3216",
+      "wording": "A family plan for roaming, hotel Wi-Fi and managing without a phone abroad.",
+      "sources": [
+        "content/programmes/travel.draft.ts"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "Draft programme steps only. Source gaps are marked source needed. Educator and safeguarding reviews are pending.",
+      "scope": "Unpublished travel draft for UK households. No claim about availability or emergency services abroad.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "The draft changes scope or is superseded."
     },
     {
       "id": "CLM-270",

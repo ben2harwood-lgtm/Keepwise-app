@@ -1,6 +1,6 @@
 # KeepWise outreach copy v4 (19 Dec 2026)
 
-Drafts only. Nothing has been sent. Every new sentence is in the claims register as pending-ben (CLM-3201 onwards) and can't go out until Ben approves it on a card. Designed HTML for each email is in `emails/`, previews in `previews/`.
+Drafts only. Nothing has been sent. Every new sentence is in the claims register as pending-ben (CLM-3401 onwards) and can't go out until Ben approves it on a card. Designed HTML for each email is in `emails/`, previews in `previews/`.
 
 **Voice:** Ben alone, "I" throughout. **Merge fields** are written `{{like_this}}`; the pre-send gate below fails any email that still contains `{{`. For a general inbox with no name, the greeting is just "Hello,".
 
