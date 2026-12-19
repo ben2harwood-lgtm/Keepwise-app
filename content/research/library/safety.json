@@ -891,6 +891,94 @@
       "doi": "10.1080/15405702.2016.1223300"
     },
     {
+      "id": "snyder-2017-doxing-measured",
+      "title": "Fifteen minutes of unwanted fame",
+      "publisher": "Proceedings of the 2017 Internet Measurement Conference",
+      "published": "2017-11",
+      "url": "https://doi.org/10.1145/3131365.3131385",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Built a tool to detect dox files and measure how often doxing happened, who was targeted and what followed.",
+      "topics": [
+        "doxxing"
+      ],
+      "ages": [
+        "parents",
+        "14-17"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Researchers measured doxing at scale and found revenge and justice were the most common motives.",
+      "authors": "Snyder P, Doerfler P, Kanich C, McCoy D",
+      "venue": "Proceedings of the 2017 Internet Measurement Conference",
+      "caveats": [
+        "Three sites only.",
+        "Adults and young people not separated."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "snyder-2017-doxing-measured-1",
+          "statement": "About 0.3% of files shared on the sites studied were doxes.",
+          "question": "What can strangers learn from what children post?",
+          "population": "Over 1.7 million text files posted to three sites often used to share doxes",
+          "geography": "Not stated in the abstract",
+          "period": "About thirteen weeks",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 Internet Measurement Conference, 2017-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Over 1.7 million text files on three sites",
+          "figure": {
+            "value": 0.3,
+            "unit": "%",
+            "of": "of shared files were doxes"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Three sites over about thirteen weeks."
+        },
+        {
+          "id": "snyder-2017-doxing-measured-2",
+          "statement": "Justice and revenge were the most often cited motives, and recent anti-abuse efforts by social networks reduced how often victims closed or restricted their accounts.",
+          "question": "What can strangers learn from what children post?",
+          "population": "Over 1.7 million text files posted to three sites often used to share doxes",
+          "geography": "Not stated in the abstract",
+          "period": "About thirteen weeks",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 Internet Measurement Conference, 2017-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same study."
+        }
+      ],
+      "sample": {
+        "n": 1700000,
+        "unit": "text files"
+      },
+      "doi": "10.1145/3131365.3131385",
+      "keyClaim": "snyder-2017-doxing-measured-1"
+    },
+    {
       "id": "lahti-2024-social-media-threats-finland",
       "title": "Social media threats and health among adolescents: evidence from the health behaviour in school-aged children study",
       "publisher": "Child and Adolescent Psychiatry and Mental Health",
@@ -1147,6 +1235,94 @@
       "doi": "10.1080/01639625.2016.1196985"
     },
     {
+      "id": "oksanen-2014-online-hate-young-finns",
+      "title": "Exposure to Online Hate among Young Social Media Users",
+      "publisher": "Sociological Studies of Children and Youth",
+      "published": "2014-09-25",
+      "url": "https://doi.org/10.1108/s1537-466120140000018021",
+      "kind": "study",
+      "where": "Finland",
+      "method": "Survey of exposure to, and being targeted by, hateful material online.",
+      "topics": [
+        "harmful-content",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2014,
+      "design": "cross-sectional",
+      "country": "Finland",
+      "headline": "Most Finnish teenagers on Facebook had seen hateful material online, and about one in five had been targeted.",
+      "authors": "Oksanen A, Hawdon J, Holkeri E, Näsi M, Räsänen P",
+      "venue": "Sociological Studies of Children and Youth",
+      "caveats": [
+        "One country.",
+        "Facebook users only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "oksanen-2014-online-hate-young-finns-1",
+          "statement": "67% of respondents had been exposed to hateful material online, and 21% had been targeted by it.",
+          "question": "How often do children see harmful content, and what does it do?",
+          "population": "723 Finnish Facebook users aged 15 to 18",
+          "geography": "Finland",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sociological Studies of Children and Youth, 2014-09-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "723 Finnish Facebook users aged 15 to 18",
+          "figure": {
+            "value": 67,
+            "unit": "%",
+            "of": "had seen hateful material online"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One national sample of social media users."
+        },
+        {
+          "id": "oksanen-2014-online-hate-young-finns-2",
+          "statement": "Exposure was linked with high online activity, weaker family attachment and being victimised offline.",
+          "question": "How often do children see harmful content, and what does it do?",
+          "population": "723 Finnish Facebook users aged 15 to 18",
+          "geography": "Finland",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sociological Studies of Children and Youth, 2014-09-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Snapshot survey."
+        }
+      ],
+      "sample": {
+        "n": 723,
+        "unit": "Facebook users aged 15 to 18"
+      },
+      "doi": "10.1108/s1537-466120140000018021",
+      "keyClaim": "oksanen-2014-online-hate-young-finns-1"
+    },
+    {
       "id": "evans-2023-livestream-food-marketing",
       "title": "Recall of food marketing on videogame livestreaming platforms: Associations with adolescent diet-related behaviours and health",
       "publisher": "Appetite",
@@ -1266,6 +1442,205 @@
         "unit": "young people aged 14 to 24"
       },
       "doi": "10.3390/healthcare9020192"
+    },
+    {
+      "id": "lu-2018-live-streaming-china-practices",
+      "title": "You Watch, You Give, and You Engage",
+      "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "published": "2018-04-21",
+      "url": "https://doi.org/10.1145/3173574.3174040",
+      "kind": "survey",
+      "where": "China",
+      "method": "Online survey and interviews about broadcasting and viewing habits.",
+      "topics": [
+        "livestreaming"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2018,
+      "design": "survey",
+      "country": "China",
+      "headline": "Reward systems, gifting and fan group chats were central to what kept live stream viewers engaged.",
+      "authors": "Lu Z, Xia H, Heo S, Wigdor D",
+      "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "One country.",
+        "Adults and young people not separated."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lu-2018-live-streaming-china-practices-1",
+          "statement": "Reward systems and fan group chats played a big role in engaging live stream users, who wanted deeper ways to interact beyond comments and gifts.",
+          "question": "What are the risks of children livestreaming?",
+          "population": "527 live streaming users in China, plus 14 interviews",
+          "geography": "China",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One survey and a few interviews."
+        }
+      ],
+      "sample": {
+        "n": 527,
+        "unit": "live streaming users"
+      },
+      "doi": "10.1145/3173574.3174040"
+    },
+    {
+      "id": "wohn-2018-why-viewers-pay-streamers",
+      "title": "Explaining Viewers' Emotional, Instrumental, and Financial Support Provision for Live Streamers",
+      "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "published": "2018-04-21",
+      "url": "https://doi.org/10.1145/3173574.3174048",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Survey of why viewers gave money and other support to their favourite live streamer.",
+      "topics": [
+        "livestreaming",
+        "in-app-spending"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2018,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "Viewers who felt a one-sided bond with a live streamer were more likely to support them, including with money.",
+      "authors": "Wohn DY, Freeman G, McLaughlin C",
+      "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Paying viewers only.",
+        "Ages not given in the abstract."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "wohn-2018-why-viewers-pay-streamers-1",
+          "statement": "A one-sided (parasocial) relationship with the streamer was consistently linked with emotional, practical and financial support.",
+          "question": "What are the risks of children livestreaming?",
+          "population": "230 live stream viewers who had given money to a streamer",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One survey of paying viewers."
+        },
+        {
+          "id": "wohn-2018-why-viewers-pay-streamers-2",
+          "statement": "Lonely viewers were more likely to give practical support.",
+          "question": "What are the risks of children livestreaming?",
+          "population": "230 live stream viewers who had given money to a streamer",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 230,
+        "unit": "viewers who had paid a streamer"
+      },
+      "doi": "10.1145/3173574.3174048"
+    },
+    {
+      "id": "hamilton-2014-twitch-communities-ethnography",
+      "title": "Streaming on twitch",
+      "publisher": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "published": "2014-04-26",
+      "url": "https://doi.org/10.1145/2556288.2557048",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Ethnographic study of how communities form around game streams.",
+      "topics": [
+        "livestreaming",
+        "gaming",
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2014,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Game live streams worked as online hangouts where informal communities formed around shared interests.",
+      "authors": "Hamilton WA, Garretson O, Kerne A",
+      "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "One platform, early in its growth.",
+        "Describes, does not measure."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hamilton-2014-twitch-communities-ethnography-1",
+          "statement": "Live game streams acted as virtual third places where informal communities formed, socialised and built shared identities.",
+          "question": "What are the risks of children livestreaming?",
+          "population": "Live streams of video games on a large streaming site",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 2014-04-26",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One ethnographic study."
+        }
+      ],
+      "doi": "10.1145/2556288.2557048"
     },
     {
       "id": "al-2024-tiktok-eye-challenges",
@@ -1529,6 +1904,142 @@
         }
       ],
       "doi": "10.1145/3173574.3174030"
+    },
+    {
+      "id": "thomas-2017-stolen-credentials-ecosystem",
+      "title": "Data Breaches, Phishing, or Malware?",
+      "publisher": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+      "published": "2017-10-30",
+      "url": "https://doi.org/10.1145/3133956.3134067",
+      "kind": "study",
+      "where": "International",
+      "method": "A year-long measurement of logins stolen through data breaches, phishing kits and keylogging software.",
+      "topics": [
+        "passwords-and-accounts",
+        "scams"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "longitudinal",
+      "country": "International",
+      "headline": "Billions of usernames and passwords from data breaches were traded online, and some still opened people's email accounts.",
+      "authors": "Thomas K, Li F, Zand A, Barrett J, Ranieri J, Invernizzi L et al.",
+      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+      "caveats": [
+        "Co-written by staff of the email provider studied.",
+        "Data from 2016 and 2017."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thomas-2017-stolen-credentials-ecosystem-1",
+          "statement": "Over one year the researchers found 1.9 billion usernames and passwords exposed in data breaches and 12.4 million potential victims of phishing kits.",
+          "question": "How should a family secure its accounts?",
+          "population": "Stolen usernames and passwords traded online, with Google accounts as a case study",
+          "geography": "International",
+          "period": "March 2016 to March 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017-10-30",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large measurement study by a major email provider."
+        },
+        {
+          "id": "thomas-2017-stolen-credentials-ecosystem-2",
+          "statement": "Adding extra risk signals, such as a user's usual locations and devices, to sign-in checks helped reduce the risk of accounts being taken over.",
+          "question": "How should a family secure its accounts?",
+          "population": "Stolen usernames and passwords traded online, with Google accounts as a case study",
+          "geography": "International",
+          "period": "March 2016 to March 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017-10-30",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One provider's case study."
+        }
+      ],
+      "doi": "10.1145/3133956.3134067"
+    },
+    {
+      "id": "florencio-2007-web-password-habits",
+      "title": "A large-scale study of web password habits",
+      "publisher": "Proceedings of the 16th international conference on World Wide Web",
+      "published": "2007-05-08",
+      "url": "https://doi.org/10.1145/1242572.1242661",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Software on users' machines recorded how many passwords people had, how strong they were and how often they were reused.",
+      "topics": [
+        "passwords-and-accounts"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2007,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "A study of half a million people measured how many passwords they juggle, how weak they are and how often they reuse them.",
+      "authors": "Florencio D, Herley C",
+      "venue": "Proceedings of the 16th international conference on World Wide Web",
+      "caveats": [
+        "Data from 2007.",
+        "Describes habits rather than harm."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "florencio-2007-web-password-habits-1",
+          "statement": "Recording real password use across half a million users gave detailed measures of password strength, re-use across sites and how often passwords were forgotten.",
+          "question": "How should a family secure its accounts?",
+          "population": "Half a million computer users over three months",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 16th international conference on World Wide Web, 2007-05-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Large but old data, before password managers were common."
+        }
+      ],
+      "sample": {
+        "n": 500000,
+        "unit": "users"
+      },
+      "doi": "10.1145/1242572.1242661"
     },
     {
       "id": "stoilova-2021-privacy-evidence-map",

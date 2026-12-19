@@ -1310,6 +1310,143 @@
       "doi": "10.1145/3544548.3581196"
     },
     {
+      "id": "aeschlimann-2020-children-voice-assistant-interaction",
+      "title": "Communicative and social consequences of interactions with voice assistants",
+      "publisher": "Computers in Human Behavior",
+      "published": "2020-11",
+      "url": "https://doi.org/10.1016/j.chb.2020.106466",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Children did a treasure hunt with either a person or a voice assistant, then sharing and helping tasks.",
+      "topics": [
+        "ai-chatbots"
+      ],
+      "ages": [
+        "5-7"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Five and six year olds told a voice assistant less than they told a person, and did not treat it the same way.",
+      "authors": "Aeschlimann S, Bleiker M, Wechner M, Gampe A",
+      "venue": "Computers in Human Behavior",
+      "caveats": [
+        "Small sample.",
+        "One lab game."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "aeschlimann-2020-children-voice-assistant-interaction-1",
+          "statement": "Children gave voice assistants less information than humans, and what the assistant said affected their choices less than what a person said.",
+          "question": "How are children using AI chatbots?",
+          "population": "72 children aged 5 and 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2020-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab experiment."
+        },
+        {
+          "id": "aeschlimann-2020-children-voice-assistant-interaction-2",
+          "statement": "Children in all conditions enjoyed the treasure hunt.",
+          "question": "How are children using AI chatbots?",
+          "population": "72 children aged 5 and 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2020-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same experiment."
+        }
+      ],
+      "sample": {
+        "n": 72,
+        "unit": "children aged 5 to 6"
+      },
+      "doi": "10.1016/j.chb.2020.106466"
+    },
+    {
+      "id": "xu-2020-children-perceptions-conversational-agents",
+      "title": "What Are You Talking To?: Understanding Children's Perceptions of Conversational Agents",
+      "publisher": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "published": "2020-04-21",
+      "url": "https://doi.org/10.1145/3313831.3376416",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Asked young children whether voice assistants are alive or objects, and why.",
+      "topics": [
+        "ai-chatbots",
+        "ai-literacy"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2020,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Young children often saw voice assistants as partly alive and partly machine, or as neither.",
+      "authors": "Xu Y, Warschauer M",
+      "venue": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Small sample.",
+        "Before today's chatbots."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "xu-2020-children-perceptions-conversational-agents-1",
+          "statement": "Children sometimes gave voice assistants both object-like and living qualities, or saw them as neither.",
+          "question": "How are children using AI chatbots?",
+          "population": "Children aged 3 to 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems, 2020-04-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small study of young children."
+        }
+      ],
+      "doi": "10.1145/3313831.3376416"
+    },
+    {
       "id": "druga-2017-children-perceive-voice-assistants",
       "title": "\"Hey Google is it OK if I eat you?\"",
       "publisher": "Proceedings of the 2017 Conference on Interaction Design and Children",
@@ -5536,6 +5673,62 @@
       "doi": "10.1126/sciadv.adh1850"
     },
     {
+      "id": "appel-2022-detecting-political-deepfakes",
+      "title": "The detection of political deepfakes",
+      "publisher": "Journal of Computer-Mediated Communication",
+      "published": "2022-07-14",
+      "url": "https://doi.org/10.1093/jcmc/zmac008",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested who could correctly spot deepfake videos of well-known politicians.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People who think more analytically were better at spotting deepfake videos.",
+      "authors": "Appel M, Prietzel F",
+      "venue": "Journal of Computer-Mediated Communication",
+      "caveats": [
+        "Adults.",
+        "Deepfake quality has improved since."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "appel-2022-detecting-political-deepfakes-1",
+          "statement": "Analytic thinking, and in one study political interest, was linked with correctly identifying deepfakes and doubting a fake news story about a leaked video.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in three preregistered studies",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Computer-Mediated Communication, 2022-07-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Three preregistered experiments with adults."
+        }
+      ],
+      "doi": "10.1093/jcmc/zmac008"
+    },
+    {
       "id": "groh-2022-people-vs-machines-fake-videos",
       "title": "Deepfake detection by human crowds, machines, and machine-informed crowds",
       "publisher": "Proceedings of the National Academy of Sciences",
@@ -6150,6 +6343,66 @@
       "pmid": "33731933"
     },
     {
+      "id": "basol-2020-fake-news-game-controlled",
+      "title": "Good News about Bad News: Gamified Inoculation Boosts Confidence and Cognitive Immunity Against Fake News",
+      "publisher": "Journal of Cognition",
+      "published": "2020-01-10",
+      "url": "https://doi.org/10.5334/joc.91",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared the fake news game with a control game, testing people on 18 fake headlines before and after.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Compared with a control game, the fake news game improved people's ability to spot manipulation tricks.",
+      "authors": "Basol M, Roozenbeek J, Van der Linden S",
+      "venue": "Journal of Cognition",
+      "caveats": [
+        "Small sample.",
+        "Short-term test."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "basol-2020-fake-news-game-controlled-1",
+          "statement": "Playing the game significantly improved people's ability to spot misinformation techniques compared with a control game, and increased confidence in correct judgements.",
+          "question": "Can children tell what is real online?",
+          "population": "196 adults",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Cognition, 2020-01-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small controlled experiment."
+        }
+      ],
+      "sample": {
+        "n": 196,
+        "unit": "adults"
+      },
+      "doi": "10.5334/joc.91"
+    },
+    {
       "id": "guess-2020-media-literacy-tips",
       "title": "A digital media literacy intervention increases discernment between mainstream and false news in the United States and India",
       "publisher": "Proceedings of the National Academy of Sciences",
@@ -6266,6 +6519,68 @@
         }
       ],
       "doi": "10.1177/2056305120903408"
+    },
+    {
+      "id": "roozenbeek-2019-fake-news-game-large",
+      "title": "Fake news game confers psychological resistance against online misinformation",
+      "publisher": "Palgrave Communications",
+      "published": "2019-06-25",
+      "url": "https://doi.org/10.1057/s41599-019-0279-9",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Players took the role of a fake news producer and learned six common tricks; their skill at spotting false posts was measured before and after.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy",
+        "talking-with-children"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2019,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Playing a game about how fake news is made helped people spot and resist misinformation.",
+      "authors": "Roozenbeek J, van der Linden S",
+      "venue": "Palgrave Communications",
+      "caveats": [
+        "No control group.",
+        "Self-selected players."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "roozenbeek-2019-fake-news-game-large-1",
+          "statement": "People's ability to spot and resist misinformation improved after playing, regardless of education, age, politics or thinking style.",
+          "question": "Can children tell what is real online?",
+          "population": "15,151 people who played an online game",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Palgrave Communications, 2019-06-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Very large, but before-and-after with no control group."
+        }
+      ],
+      "sample": {
+        "n": 15151,
+        "unit": "players"
+      },
+      "doi": "10.1057/s41599-019-0279-9"
     },
     {
       "id": "mcgrew-2018-civic-online-reasoning",

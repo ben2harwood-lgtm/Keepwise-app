@@ -553,6 +553,89 @@
       "doi": "10.1371/journal.pone.0206767"
     },
     {
+      "id": "petrovskaya-2022-unfair-game-monetisation",
+      "title": "Predatory Monetisation? A Categorisation of Unfair, Misleading and Aggressive Monetisation Techniques in Digital Games from the Player Perspective",
+      "publisher": "Journal of Business Ethics",
+      "published": "2022-12",
+      "url": "https://doi.org/10.1007/s10551-021-04970-6",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Players described a time they met in-game purchases that felt misleading, aggressive or unfair, and the answers were sorted into types.",
+      "topics": [
+        "in-app-spending",
+        "gambling-and-loot-boxes",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Players described dozens of spending tricks in games that felt unfair, several of which may not fit consumer law.",
+      "authors": "Petrovskaya E, Zendle D",
+      "venue": "Journal of Business Ethics",
+      "caveats": [
+        "Players' perceptions.",
+        "Ages of players not given in the abstract."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "petrovskaya-2022-unfair-game-monetisation-1",
+          "statement": "Players reported 35 separate monetisation techniques across eight areas, including game design built to drive spending, in-game currencies and pay-to-win.",
+          "question": "How do games and apps get children to spend?",
+          "population": "1,104 video game players describing unfair spending experiences",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Business Ethics, 2022-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Players' own accounts."
+        },
+        {
+          "id": "petrovskaya-2022-unfair-game-monetisation-2",
+          "statement": "Several reported practices seemed not to align with existing UK consumer protection rules, according to the authors.",
+          "question": "How do games and apps get children to spend?",
+          "population": "1,104 video game players describing unfair spending experiences",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Business Ethics, 2022-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors' legal reading."
+        }
+      ],
+      "sample": {
+        "n": 1104,
+        "unit": "video game players"
+      },
+      "doi": "10.1007/s10551-021-04970-6"
+    },
+    {
       "id": "radesky-2022-manipulative-design-apps",
       "title": "Prevalence and Characteristics of Manipulative Design in Mobile Applications Used by Children",
       "publisher": "JAMA Network Open",
@@ -842,6 +925,140 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.3389/fpsyg.2022.912242"
+    },
+    {
+      "id": "brashier-2020-aging-fake-news-review",
+      "title": "Aging in an Era of Fake News",
+      "publisher": "Current Directions in Psychological Science",
+      "published": "2020-06",
+      "url": "https://doi.org/10.1177/0963721420915872",
+      "kind": "charity-report",
+      "where": "Not stated in the abstract",
+      "method": "A short review of why older adults may be more susceptible to fake news.",
+      "topics": [
+        "older-relatives",
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Older adults' greater trust, newness to social media and gaps in digital skills, more than memory decline, may explain why they share more fake news.",
+      "authors": "Brashier NM, Schacter DL",
+      "venue": "Current Directions in Psychological Science",
+      "caveats": [
+        "A short review.",
+        "US-focused evidence."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "brashier-2020-aging-fake-news-review-1",
+          "statement": "Cognitive decline alone cannot explain older adults' engagement with fake news; social changes, greater trust and gaps in digital literacy also play a part.",
+          "question": "What helps older relatives avoid scams?",
+          "population": "Research on older adults and misinformation",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Current Directions in Psychological Science, 2020-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review by the authors."
+        }
+      ],
+      "doi": "10.1177/0963721420915872"
+    },
+    {
+      "id": "guess-2019-fake-news-sharing-age",
+      "title": "Less than you think: Prevalence and predictors of fake news dissemination on Facebook",
+      "publisher": "Science Advances",
+      "published": "2019-01-04",
+      "url": "https://doi.org/10.1126/sciadv.aau4586",
+      "kind": "study",
+      "where": "United States",
+      "method": "Linked a survey with what respondents actually shared on Facebook.",
+      "topics": [
+        "older-relatives",
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Sharing fake news was rare, but people over sixty-five shared far more of it than the youngest adults.",
+      "authors": "Guess A, Nagler J, Tucker J",
+      "venue": "Science Advances",
+      "caveats": [
+        "One election.",
+        "One platform."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "guess-2019-fake-news-sharing-age-1",
+          "statement": "Sharing articles from fake news sites was relatively rare.",
+          "question": "What helps older relatives avoid scams?",
+          "population": "US survey respondents linked to their Facebook sharing",
+          "geography": "United States",
+          "period": "2016 US election",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science Advances, 2019-01-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Real sharing data, one election."
+        },
+        {
+          "id": "guess-2019-fake-news-sharing-age-2",
+          "statement": "Users over 65 shared nearly seven times as many fake news articles as the youngest age group, even allowing for political views.",
+          "question": "What helps older relatives avoid scams?",
+          "population": "US survey respondents linked to their Facebook sharing",
+          "geography": "United States",
+          "period": "2016 US election",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science Advances, 2019-01-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Same data."
+        }
+      ],
+      "doi": "10.1126/sciadv.aau4586",
+      "pmid": "30662946"
     },
     {
       "id": "shao-2019-older-adults-fraud-review",

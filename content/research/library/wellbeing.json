@@ -603,6 +603,211 @@
       "doi": "10.1111/jsr.13899"
     },
     {
+      "id": "allcott-2022-digital-addiction-experiment",
+      "title": "Digital Addiction",
+      "publisher": "American Economic Review",
+      "published": "2022-07-01",
+      "url": "https://doi.org/10.1257/aer.20210867",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly offered payments to cut social media use and tools to set future screen time limits.",
+      "topics": [
+        "healthy-habits",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Paying people to cut social media had lasting effects, and letting them set limits cut use, signs of habit and self-control problems.",
+      "authors": "Allcott H, Gentzkow M, Song L",
+      "venue": "American Economic Review",
+      "caveats": [
+        "Adults.",
+        "The share figure depends on the model."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "allcott-2022-digital-addiction-experiment-1",
+          "statement": "Temporary incentives to reduce social media use had persistent effects, and letting people set limits on future screen time substantially reduced use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adult smartphone users in a randomised experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2022-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A randomised experiment in a leading journal."
+        },
+        {
+          "id": "allcott-2022-digital-addiction-experiment-2",
+          "statement": "The authors' model suggests self-control problems cause 31 percent of social media use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adult smartphone users in a randomised experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2022-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Adult smartphone users in the experiment",
+          "figure": {
+            "value": 31,
+            "unit": "%",
+            "of": "of social media use due to self-control problems (model estimate)"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A model-based estimate."
+        }
+      ],
+      "doi": "10.1257/aer.20210867",
+      "keyClaim": "allcott-2022-digital-addiction-experiment-2"
+    },
+    {
+      "id": "radtke-2022-digital-detox-review",
+      "title": "Digital detox: An effective solution in the smartphone era? A systematic literature review",
+      "publisher": "Mobile Media & Communication",
+      "published": "2022-05",
+      "url": "https://doi.org/10.1177/20501579211028647",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of breaks from smartphones or social media and their effects.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Taking breaks from phones or social media had mixed results: some studies found benefits, others did not.",
+      "authors": "Radtke T, Apel T, Schenkel K, Keller J, von Lindern E",
+      "venue": "Mobile Media & Communication",
+      "caveats": [
+        "Mostly adults.",
+        "Detox lengths and types varied."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "radtke-2022-digital-detox-review-1",
+          "statement": "Effects of digital detox on health and wellbeing, relationships, self-control and performance varied across studies, with some positive and some not.",
+          "question": "When does heavy use become a problem?",
+          "population": "3,625 participants in 21 studies, 12 of them randomised trials",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Mobile Media & Communication, 2022-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review including randomised trials, with varied designs."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 21,
+        "unit": "studies"
+      },
+      "doi": "10.1177/20501579211028647"
+    },
+    {
+      "id": "lyngs-2019-digital-self-control-tools",
+      "title": "Self-Control in Cyberspace",
+      "publisher": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "published": "2019-05-02",
+      "url": "https://doi.org/10.1145/3290605.3300361",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed the design features of tools meant to help people control their device use.",
+      "topics": [
+        "healthy-habits",
+        "parental-controls"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Hundreds of digital self-control tools share a few common designs, and some useful approaches are rarely used.",
+      "authors": "Lyngs U, Lukoff K, Slovak P, Binns R, Slack A, Inzlicht M et al.",
+      "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Does not test whether tools work.",
+        "Tools change."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lyngs-2019-digital-self-control-tools-1",
+          "statement": "Analysing 367 tools revealed common design features and showed some self-control mechanisms that current tools under-use.",
+          "question": "When does heavy use become a problem?",
+          "population": "367 digital self-control apps and browser extensions from three stores",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems, 2019-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A design review, not a test of effects."
+        }
+      ],
+      "sample": {
+        "n": 367,
+        "unit": "apps and browser extensions"
+      },
+      "doi": "10.1145/3290605.3300361"
+    },
+    {
       "id": "malinauskas-2019-internet-addiction-interventions",
       "title": "A meta-analysis of psychological interventions for Internet/smartphone addiction among adolescents",
       "publisher": "Journal of Behavioral Addictions",
@@ -658,6 +863,65 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1556/2006.8.2019.72"
+    },
+    {
+      "id": "monge-2019-digital-wellbeing-apps-study",
+      "title": "The Race Towards Digital Wellbeing",
+      "publisher": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "published": "2019-05-02",
+      "url": "https://doi.org/10.1145/3290605.3300616",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Reviewed app features, analysed user reviews and ran a three-week real-world trial of one app.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Digital wellbeing apps helped in some situations but did not build new habits.",
+      "authors": "Monge Roffarello A, De Russis L",
+      "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Small field study.",
+        "Adults."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "monge-2019-digital-wellbeing-apps-study-1",
+          "statement": "Digital wellbeing apps were appreciated and useful in specific situations, but did not promote new habits and were seen as not restrictive enough.",
+          "question": "When does heavy use become a problem?",
+          "population": "42 digital wellbeing apps, 1,128 user reviews and a 3-week study with 38 people",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems, 2019-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Small field study plus reviews."
+        }
+      ],
+      "sample": {
+        "n": 42,
+        "unit": "apps"
+      },
+      "doi": "10.1145/3290605.3300616"
     },
     {
       "id": "sohn-2019-problematic-smartphone-use",
@@ -1482,6 +1746,91 @@
       },
       "doi": "10.1001/jamanetworkopen.2021.27892",
       "keyClaim": "tandon-2021-activity-screens-mental-health-pandemic-1"
+    },
+    {
+      "id": "lanca-2020-screen-time-myopia-review",
+      "title": "The association between digital screen time and myopia: A systematic review",
+      "publisher": "Ophthalmic and Physiological Optics",
+      "published": "2020-03",
+      "url": "https://doi.org/10.1111/opo.12657",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of screen time and short-sightedness, with a meta-analysis of five studies.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Evidence linking screen time with short-sightedness in children was mixed, though newer studies leaned towards a link.",
+      "authors": "Lanca C, Saw S",
+      "venue": "Ophthalmic and Physiological Optics",
+      "caveats": [
+        "Mostly snapshot studies.",
+        "Time outdoors and schoolwork also matter."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lanca-2020-screen-time-myopia-review-1",
+          "statement": "Seven of 15 studies found an association between screen time and short-sightedness, with more recent studies showing a trend towards a link.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "49,789 children aged 3 to 19 in 15 studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmic and Physiological Optics, 2020-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review of mostly snapshot studies."
+        },
+        {
+          "id": "lanca-2020-screen-time-myopia-review-2",
+          "statement": "A pooled analysis of five studies found screen time was not associated with short-sightedness.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "49,789 children aged 3 to 19 in 15 studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmic and Physiological Optics, 2020-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only five studies could be pooled."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 15,
+        "unit": "studies"
+      },
+      "doi": "10.1111/opo.12657"
     },
     {
       "id": "fang-2019-screen-time-obesity",

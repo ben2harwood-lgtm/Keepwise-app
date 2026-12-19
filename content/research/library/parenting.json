@@ -479,6 +479,90 @@
       "keyClaim": "ghosh-2018-children-views-parental-control-apps-1"
     },
     {
+      "id": "livingstone-2017-enabling-restrictive-mediation",
+      "title": "Maximizing Opportunities and Minimizing Risks for Children Online: The Role of Digital Skills in Emerging Strategies of Parental Mediation",
+      "publisher": "Journal of Communication",
+      "published": "2017-02",
+      "url": "https://doi.org/10.1111/jcom.12277",
+      "kind": "survey",
+      "where": "International",
+      "method": "Survey identifying parents' strategies for guiding children online.",
+      "topics": [
+        "parental-controls",
+        "talking-with-children"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "survey",
+      "country": "International",
+      "headline": "Restrictive parenting online meant fewer risks but fewer opportunities, while enabling parenting brought more of both.",
+      "authors": "Livingstone S, Ólafsson K, Helsper EJ, Lupiáñez-Villanueva F, Veltri GA, Folkvord F",
+      "venue": "Journal of Communication",
+      "caveats": [
+        "European countries only.",
+        "Parents' reports."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "livingstone-2017-enabling-restrictive-mediation-1",
+          "statement": "Enabling mediation was linked with more online opportunities and more risks; restrictive mediation with fewer risks but fewer opportunities.",
+          "question": "Do parental controls work?",
+          "population": "6,400 parents of 6 to 14 year olds in eight European countries",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Communication, 2017-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A large survey; cannot show cause."
+        },
+        {
+          "id": "livingstone-2017-enabling-restrictive-mediation-2",
+          "statement": "Restrictive mediation was favoured when parents or children had lower digital skills.",
+          "question": "Do parental controls work?",
+          "population": "6,400 parents of 6 to 14 year olds in eight European countries",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Communication, 2017-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 6400,
+        "unit": "parents of 6 to 14 year olds"
+      },
+      "doi": "10.1111/jcom.12277"
+    },
+    {
       "id": "wisniewski-2017-parental-control-vs-self-regulation",
       "title": "Parental Control vs. Teen Self-Regulation",
       "publisher": "Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing",
@@ -705,6 +789,61 @@
       "doi": "10.1080/08838150802437396"
     },
     {
+      "id": "kushlev-2019-smartphones-distract-parents",
+      "title": "Smartphones distract parents from cultivating feelings of connection when spending time with their children",
+      "publisher": "Journal of Social and Personal Relationships",
+      "published": "2019-06",
+      "url": "https://doi.org/10.1177/0265407518769387",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly asked parents at a museum to use their phones often or rarely, then ran a diary study.",
+      "topics": [
+        "parents-own-use"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Parents told to use their phones more at a museum felt more distracted and less connected to their children.",
+      "authors": "Kushlev K, Dunn EW",
+      "venue": "Journal of Social and Personal Relationships",
+      "caveats": [
+        "Parents' own feelings.",
+        "Short-term."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kushlev-2019-smartphones-distract-parents-1",
+          "statement": "Frequent phone use made parents feel more distracted, which reduced their feelings of connection and the meaning they got from time with their children.",
+          "question": "Does our own phone use affect our children?",
+          "population": "Parents visiting a science museum with their children, and parents in a week-long diary study",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Social and Personal Relationships, 2019-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A field experiment plus a diary study; parent-reported feelings."
+        }
+      ],
+      "doi": "10.1177/0265407518769387"
+    },
+    {
       "id": "mcdaniel-2018-technoference-behaviour",
       "title": "Technoference: Parent Distraction With Technology and Associations With Child Behavior Problems",
       "publisher": "Child Development",
@@ -844,6 +983,96 @@
         "unit": "Instagram photos"
       },
       "doi": "10.1145/3025453.3025928"
+    },
+    {
+      "id": "radesky-2015-mothers-phones-structured-task",
+      "title": "Maternal Mobile Device Use During a Structured Parent–Child Interaction Task",
+      "publisher": "Academic Pediatrics",
+      "published": "2015-03",
+      "url": "https://doi.org/10.1016/j.acap.2014.10.001",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Videotaped a lab task about trying foods and counted how often mothers prompted their children, comparing those who used a phone.",
+      "topics": [
+        "parents-own-use",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "5-7",
+        "parents"
+      ],
+      "year": 2015,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Mothers who used a phone during a shared task talked to and engaged their children less.",
+      "authors": "Radesky J, Miller AL, Rosenblum KL, Appugliese D, Kaciroti N, Lumeng JC",
+      "venue": "Academic Pediatrics",
+      "caveats": [
+        "One short lab task.",
+        "Low-income families only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "radesky-2015-mothers-phones-structured-task-1",
+          "statement": "23.1% of mothers spontaneously used a mobile device during the task.",
+          "question": "Does our own phone use affect our children?",
+          "population": "225 low-income mothers and their children aged about 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Academic Pediatrics, 2015-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "225 low-income mothers",
+          "figure": {
+            "value": 23.1,
+            "unit": "%",
+            "of": "of mothers used a phone during the task"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One lab task."
+        },
+        {
+          "id": "radesky-2015-mothers-phones-structured-task-2",
+          "statement": "Mothers who used a device started fewer verbal and non-verbal interactions with their children.",
+          "question": "Does our own phone use affect our children?",
+          "population": "225 low-income mothers and their children aged about 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Academic Pediatrics, 2015-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Observed, not randomised."
+        }
+      ],
+      "sample": {
+        "n": 225,
+        "unit": "mother and child pairs"
+      },
+      "doi": "10.1016/j.acap.2014.10.001",
+      "pmid": "25454369",
+      "keyClaim": "radesky-2015-mothers-phones-structured-task-1"
     },
     {
       "id": "radesky-2014-caregiver-phones-meals",
@@ -1048,6 +1277,125 @@
         }
       ],
       "doi": "10.1111/chso.12553"
+    },
+    {
+      "id": "coyne-2017-parenting-and-digital-media-review",
+      "title": "Parenting and Digital Media",
+      "publisher": "Pediatrics",
+      "published": "2017-11-01",
+      "url": "https://doi.org/10.1542/peds.2016-1758n",
+      "kind": "charity-report",
+      "where": "Not stated in the abstract",
+      "method": "An expert workgroup reviewed research on family dynamics and media.",
+      "topics": [
+        "talking-with-children",
+        "parents-own-use",
+        "family-media-plans"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Children's media habits are shaped by the parent-child relationship, parents' guidance and parents' own screen use.",
+      "authors": "Coyne SM, Radesky J, Collier KM, Gentile DA, Linder JR, Nathanson AI et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Not a systematic review.",
+        "Calls for better long-term studies."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "coyne-2017-parenting-and-digital-media-review-1",
+          "statement": "Child characteristics, the parent-child relationship, parental guidance and parents' own media use can all influence children's media use and its effects.",
+          "question": "Does talking about life online make a difference?",
+          "population": "Research on families, parenting and media from recent decades",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2017-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A workgroup review, not a formal systematic review."
+        }
+      ],
+      "doi": "10.1542/peds.2016-1758n"
+    },
+    {
+      "id": "nathanson-1999-parental-mediation-aggression",
+      "title": "Identifying and Explaining the Relationship Between Parental Mediation and Children's Aggression",
+      "publisher": "Communication Research",
+      "published": "1999-04",
+      "url": "https://doi.org/10.1177/009365099026002002",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Survey of how parents guided children's viewing of violent TV and children's aggressive tendencies.",
+      "topics": [
+        "talking-with-children",
+        "parental-controls"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "parents"
+      ],
+      "year": 1999,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "Children whose parents talked about or limited violent TV had fewer aggressive tendencies, while simply watching together did not help.",
+      "authors": "NATHANSON AI",
+      "venue": "Communication Research",
+      "caveats": [
+        "TV era.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nathanson-1999-parental-mediation-aggression-1",
+          "statement": "Active and restrictive mediation were both linked with lower aggressive tendencies, while simply watching together was linked with higher TV-induced aggression.",
+          "question": "Does talking about life online make a difference?",
+          "population": "394 parents and children in school years 2 to 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 1999",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Communication Research, 1999-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey from the TV era."
+        }
+      ],
+      "sample": {
+        "n": 394,
+        "unit": "parents and children"
+      },
+      "doi": "10.1177/009365099026002002"
     }
   ]
 }

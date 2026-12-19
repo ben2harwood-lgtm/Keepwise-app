@@ -2159,6 +2159,90 @@
       "doi": "10.1073/pnas.1611617114"
     },
     {
+      "id": "mihara-2017-gaming-disorder-epidemiology-review",
+      "title": "Cross‐sectional and longitudinal epidemiological studies of I nternet gaming disorder: A systematic review of the literature",
+      "publisher": "Psychiatry and Clinical Neurosciences",
+      "published": "2017-07",
+      "url": "https://doi.org/10.1111/pcn.12532",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of how common gaming disorder is and what goes with it.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys and younger people.",
+      "authors": "Mihara S, Higuchi S",
+      "venue": "Psychiatry and Clinical Neurosciences",
+      "caveats": [
+        "Measures differed widely.",
+        "Before the WHO diagnosis."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mihara-2017-gaming-disorder-epidemiology-review-1",
+          "statement": "The prevalence of gaming disorder ranged from 0.7% to 27.5% across studies.",
+          "question": "Is gaming good or bad for children?",
+          "population": "37 snapshot and 13 long-term studies of gaming disorder",
+          "geography": "International",
+          "period": "Studies up to 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychiatry and Clinical Neurosciences, 2017-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "37 snapshot studies",
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review, but measures differed widely."
+        },
+        {
+          "id": "mihara-2017-gaming-disorder-epidemiology-review-2",
+          "statement": "Prevalence was higher in males than females in most studies, and tended to be more stable among adolescents than adults.",
+          "question": "Is gaming good or bad for children?",
+          "population": "37 snapshot and 13 long-term studies of gaming disorder",
+          "geography": "International",
+          "period": "Studies up to 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychiatry and Clinical Neurosciences, 2017-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same review."
+        }
+      ],
+      "lastSearch": "Studies up to 2016",
+      "sample": {
+        "n": 50,
+        "unit": "studies"
+      },
+      "doi": "10.1111/pcn.12532"
+    },
+    {
       "id": "przybylski-2017-gaming-disorder-clinical-relevance",
       "title": "Internet Gaming Disorder: Investigating the Clinical Relevance of a New Phenomenon",
       "publisher": "American Journal of Psychiatry",
@@ -2366,6 +2450,62 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1037/a0034857"
+    },
+    {
+      "id": "k-hn-2014-video-game-training-brain",
+      "title": "Playing Super Mario induces structural brain plasticity: gray matter changes resulting from training with a commercial video game",
+      "publisher": "Molecular Psychiatry",
+      "published": "2014-02",
+      "url": "https://doi.org/10.1038/mp.2013.120",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared brain scans before and after two months of at least 30 minutes of daily gaming.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2014,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Two months of playing a platform game increased grey matter in brain areas used for navigation and planning.",
+      "authors": "Kühn S, Gleich T, Lorenz RC, Lindenberger U, Gallinat J",
+      "venue": "Molecular Psychiatry",
+      "caveats": [
+        "Small sample of adults.",
+        "Brain changes, not real-world outcomes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "k-hn-2014-video-game-training-brain-1",
+          "statement": "Video game training increased grey matter in areas linked with spatial navigation, planning, working memory and motor performance.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Adults who trained on a platform video game for two months, and a control group",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Molecular Psychiatry, 2014-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small brain-scan experiment with adults."
+        }
+      ],
+      "doi": "10.1038/mp.2013.120",
+      "pmid": "24166407"
     },
     {
       "id": "przybylski-2014-gaming-adjustment",
@@ -6645,6 +6785,95 @@
         "unit": "adolescents aged 16 to 19"
       },
       "doi": "10.1136/bmjopen-2014-006748"
+    },
+    {
+      "id": "gradisar-2013-bedtime-technology-poll",
+      "title": "The Sleep and Technology Use of Americans: Findings from the National Sleep Foundation’s 2011 Sleep in America Poll",
+      "publisher": "Journal of Clinical Sleep Medicine",
+      "published": "2013-12-15",
+      "url": "https://doi.org/10.5664/jcsm.3272",
+      "kind": "survey",
+      "where": "United States",
+      "method": "National poll of technology use in the hour before bed and sleep quality.",
+      "topics": [
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2013,
+      "design": "survey",
+      "country": "United States",
+      "headline": "Nine in ten Americans used a device in the hour before bed, and interactive devices went with more trouble falling asleep.",
+      "authors": "Gradisar M, Wolfson AR, Harvey AG, Hale L, Rosenberg R, Czeisler CA",
+      "venue": "Journal of Clinical Sleep Medicine",
+      "caveats": [
+        "Data from 2011.",
+        "Self-reported sleep."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "gradisar-2013-bedtime-technology-poll-1",
+          "statement": "72% of adolescents used a mobile phone in the hour before bed.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "1,508 Americans aged 13 to 64, matched to census data",
+          "geography": "United States",
+          "period": "2011",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Clinical Sleep Medicine, 2013-12-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "171 adolescents aged 13 to 18",
+          "figure": {
+            "value": 72,
+            "unit": "%",
+            "of": "of adolescents used a phone in the hour before bed"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A national poll from 2011."
+        },
+        {
+          "id": "gradisar-2013-bedtime-technology-poll-2",
+          "statement": "Using more interactive devices, such as phones, computers and consoles, before bed was linked with more difficulty falling asleep, unlike passive devices such as TV.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "1,508 Americans aged 13 to 64, matched to census data",
+          "geography": "United States",
+          "period": "2011",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Clinical Sleep Medicine, 2013-12-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot poll."
+        }
+      ],
+      "sample": {
+        "n": 1508,
+        "unit": "people aged 13 to 64"
+      },
+      "doi": "10.5664/jcsm.3272",
+      "pmid": "24340291",
+      "keyClaim": "gradisar-2013-bedtime-technology-poll-1"
     }
   ]
 }
