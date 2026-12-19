@@ -178,3 +178,41 @@ test("a retry that gets through clears the earlier 'couldn't check' note", () =>
   assert.deepEqual(p.delivered(), ["NEW1"]);
   assert.equal(p.failNote(), null);
 });
+
+test("B3: the foreground poll and final script submission both require the current request", () => {
+  const inbox = readFileSync(new URL("../ios/App/CheckThis/SharedInbox.swift", import.meta.url), "utf8");
+  const request = inbox.slice(inbox.indexOf("enum ShareRequest"), inbox.indexOf("enum SharedImageInbox"));
+  assert.ok(request.includes("share-owner"), "a surviving share-request alone still authorises A");
+  assert.match(request, /String\(contentsOf: owner, encoding: \.utf8\) == String\(parts\[0\]\)/);
+  assert.match(swift, /guard let request, ShareRequest\.isCurrent\(request\) else \{ return \}\s*webView\.evaluateJavaScript\(script/);
+});
+
+test("S1: a completed worker cannot veto a queued timeout or deliver past the read deadline", () => {
+  const overdue = main.slice(main.indexOf("private void readOverdue")).split("\n    }")[0];
+  assert.ok(!overdue.includes("shareRead.isDone()"), "a finished worker bypasses the queued failure");
+  assert.match(java, /READ_TIMEOUT_MS = 15_000L/);
+  assert.match(main, /SystemClock\.elapsedRealtime\(\) >= readDeadline/);
+  assert.match(main, /catch \(RejectedExecutionException \w+\) \{[^}]*showHomeNote\("share-failed"\)/);
+});
+
+test("S5: a failed replacement stops the old page timer even if its callback is already queued", () => {
+  for (const cancel of [CANCEL, swiftString("cancelScript")]) {
+    const p = page({ ready: false });
+    p.run(fill("OLD1"));
+    const queued = [...p.timers.values()][0];
+    p.run(cancel);
+    p.window.__kwShareImageReady = true;
+    queued();
+    p.tick(16_000);
+    assert.deepEqual(p.delivered(), []);
+    p.run(fill("RETRY"));
+    assert.deepEqual(p.delivered(), ["RETRY"]);
+  }
+});
+
+test("S5: Android wires eight workers with no queue and reports rejection on the home screen", () => {
+  assert.match(main, /new ThreadPoolExecutor\(0, 8, 30, TimeUnit\.SECONDS, new SynchronousQueue<>\(\)\)/);
+  assert.match(main, /shareRead = shareWorker\.submit\([\s\S]*?catch \(RejectedExecutionException e\) \{[^}]*replace\(null\);\s*showHomeNote\("share-failed"\)/);
+  assert.match(main, /void showHomeNote\(String note\) \{ MainActivity\.this\.showHomeNote\(note\); \}/);
+  assert.match(main, /generation == reads\.shareGeneration[^}]*loadUrl\(bridge\.getLocalUrl\(\) \+ "\/index.html#" \+ note\)/);
+});

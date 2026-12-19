@@ -1,0 +1,79 @@
+.play,
+.details {
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.play {
+  background: var(--kw-color-surface);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  box-shadow: var(--kw-shadow-2);
+}
+
+.play p {
+  margin: 0;
+}
+
+.play button,
+.link {
+  display: flex;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--kw-space-3);
+  font: inherit;
+  color: var(--kw-color-text-strong);
+}
+
+.play button {
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: var(--kw-color-surface);
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+}
+
+.play button:hover,
+.play button:focus-visible {
+  background: var(--kw-color-accent-soft);
+  border-color: var(--kw-color-accent);
+}
+
+.play h2:focus {
+  outline: 2px solid var(--kw-color-focus);
+  outline-offset: 3px;
+}
+
+@media screen {
+  .paper:not(:target) {
+    display: none;
+  }
+
+  .paper {
+    padding-block: var(--kw-space-5);
+  }
+}
+
+@media print {
+  .paper {
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .paper :is(h2, h3, p, ol) {
+    margin: 0 0 var(--kw-space-2);
+  }
+
+  .paper article,
+  .answers > div {
+    break-inside: avoid;
+    margin-bottom: var(--kw-space-4);
+  }
+
+  .answers {
+    break-before: page;
+  }
+}

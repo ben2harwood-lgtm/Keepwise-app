@@ -1,0 +1,1 @@
+| `astra/kw-course-try-another` | Team 8 Content | Codex | 2 | Optional return messages and paper cards for sessions 2–9. Device-only case number. Off pending KW152, independent review, guides review and Ben’s wording sign-off. |

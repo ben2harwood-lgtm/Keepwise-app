@@ -1,5 +1,7 @@
 "use client";
 
+// The isolated checker does not load the Next.js root stylesheet.
+import "../../../app/tokens.css";
 import React, { useCallback, useEffect, useId, useRef, useState, type ClipboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { MAX_INPUT_CHARACTERS } from "../logic/analyse";
@@ -118,7 +120,7 @@ export function RequestCheck({ release, createWorker }: RequestCheckProps) {
   }
 
   return (
-    <section className={styles.checker} aria-labelledby={`${id}-title`} translate="no">
+    <section className={`kw-glass ${styles.checker}`} aria-labelledby={`${id}-title`} translate="no">
       <h1 id={`${id}-title`}>Check a request in a message</h1>
       <p>For adults. Choose the words you want to check. The checker cannot tell who sent the message.</p>
       {available ? (
@@ -169,15 +171,15 @@ export function RequestCheck({ release, createWorker }: RequestCheckProps) {
               <option value="other">Another language or I’m not sure</option>
             </select>
             <div className={styles.buttons}>
-              {outcome === "working" ? <button type="button" onClick={cancel}>Cancel check</button> : (
-                <button type="button" className={styles.primary} onClick={runCheck} disabled={issue !== null || !language}>Run check</button>
+              {outcome === "working" ? <button type="button" className="button button-secondary" onClick={cancel}>Cancel check</button> : (
+                <button type="button" className="button button-primary" onClick={runCheck} disabled={issue !== null || !language}>Run check</button>
               )}
-              <button type="button" disabled={!text} onClick={() => {
+              <button type="button" className="button button-secondary" disabled={!text} onClick={() => {
                 const input = textarea.current;
                 if (input && input.selectionStart !== input.selectionEnd) insert(input, REDACTION);
                 else input?.focus();
               }}>Redact selected text</button>
-              <button type="button" onClick={() => {
+              <button type="button" className="button button-secondary" onClick={() => {
                 flushSync(clearEditor);
                 textarea.current?.focus();
               }}>Clear</button>
@@ -191,7 +193,7 @@ export function RequestCheck({ release, createWorker }: RequestCheckProps) {
                 text={text} release={release} result={result} failure={failure} headingId={headingId}
                 onSelect={({ start, end }: TextSpan) => select(start, end)}
               />
-              <details className={styles.family}>
+              <details className={`card ${styles.family}`}>
                 <summary>Review our urgent-request checking routine</summary>
                 <p>When a message asks for something urgent, pause and check with the person through a contact you already use.</p>
                 <p>Practise together with a made-up request. Agree who you’d contact and how you’d start a fresh conversation.</p>

@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import guard from "../www/store-guard.js";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 // store-guard.js names the buying paths in order to hide them, so it is checked on its own below.
@@ -22,7 +24,8 @@ test("copy avoids promises the content rules forbid", () => {
 
 test("store builds point only at keepwise.uk", () => {
   const config = JSON.parse(read("capacitor.config.json"));
-  assert.deepEqual(config.server.allowNavigation, ["keepwise.uk", "www.keepwise.uk"]);
+  assert.deepEqual(config.server.allowNavigation, ["keepwise.uk"]);
+  assert.match(read("ios/App/App/Info.plist"), /<key>WKAppBoundDomains<\/key>\s*<array>\s*<string>keepwise\.uk<\/string>\s*<\/array>/);
   assert.equal(config.server.url, undefined, "the home screen must come from the app bundle so it works offline");
   assert.match(read("www/site.js"), /"https:\/\/keepwise\.uk"/);
   assert.match(read("ios/App/App/Info.plist"), /<key>KWSite<\/key>\s*<string>https:\/\/keepwise\.uk<\/string>/);
@@ -30,11 +33,58 @@ test("store builds point only at keepwise.uk", () => {
   assert.equal(config.android.webContentsDebuggingEnabled, false);
 });
 
+test("the home CSP allows bundled scripts and the exact injected buying guard style", () => {
+  const home = read("www/index.html");
+  const meta = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  assert.ok(meta && meta.index < home.search(/<link|<script/));
+  const hash = createHash("sha256").update(guard.CSS).digest("base64");
+  assert.deepEqual(meta[1].split(/;\s*/).sort(), [
+    "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
+    "img-src 'self'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'",
+  ].sort());
+});
+
+test("Android has no outbound file provider or broad path grants", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.doesNotMatch(manifest, /fileprovider|FILE_PROVIDER_PATHS|@xml\/file_paths/i);
+  assert.equal(existsSync(new URL("../android/app/src/main/res/xml/file_paths.xml", import.meta.url)), false);
+});
+
+test("App and CheckThis declare their required reasons without tracking or native collection", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  for (const target of ["App", "CheckThis"]) {
+    const manifest = read(`ios/App/${target}/PrivacyInfo.xcprivacy`);
+    assert.match(manifest, /<key>NSPrivacyTracking<\/key>\s*<false\/>/);
+    assert.match(manifest, /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/);
+    assert.match(manifest, /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/);
+    assert.match(manifest, /NSPrivacyAccessedAPICategoryFileTimestamp[\s\S]*?<string>C617\.1<\/string>/);
+    if (target === "App") assert.match(manifest, /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>CA92\.1<\/string>/);
+    else assert.doesNotMatch(manifest, /UserDefaults/);
+    const build = project.split(`Build configuration list for PBXNativeTarget "${target}"`)[1];
+    const phase = build.split("buildRules")[0].match(/(\w+) \/\* Resources \*\//)[1];
+    const resources = project.split(phase + " /* Resources */ = {")[1].split("};")[0];
+    assert.match(resources, /PrivacyInfo\.xcprivacy in Resources/);
+  }
+});
+
+test("CheckThis uses extension-only APIs and hands off on user launch or return", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  const configs = project.split("isa = XCBuildConfiguration;").filter(c => c.includes("INFOPLIST_FILE = CheckThis/Info.plist;"));
+  assert.equal(configs.length, 2);
+  for (const config of configs) assert.match(config, /APPLICATION_EXTENSION_API_ONLY = YES;/);
+  const share = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.doesNotMatch(share, /UIApplication|UIResponder|openApp\(|Opening KeepWise|keepwise:\/\/check/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /<string>keepwise<\/string>/);
+  assert.match(share, /if saved \{[\s\S]*?Open KeepWise/);
+  assert.match(read("ios/App/App/App.swift"), /phase == \.active .*openPendingShare\(\)/);
+  assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func viewDidAppear[\s\S]*?openPendingShare\(\)/);
+});
+
 test("Android keeps sign-in cookies out of backups and doesn't ask for exact alarms", () => {
   const manifest = read("android/app/src/main/AndroidManifest.xml");
   assert.match(manifest, /android:allowBackup="false"/);
   assert.match(manifest, /SCHEDULE_EXACT_ALARM" tools:node="remove"/);
-  assert.match(manifest, /android\.intent\.action\.SEND[\s\S]*text\/plain/);
+  assert.doesNotMatch(manifest, /activity-alias|android\.intent\.action\.SEND/);
 });
 
 test("iOS and Android build the same checker link as the home screen", () => {
@@ -46,12 +96,13 @@ test("iOS and Android build the same checker link as the home screen", () => {
   }
 });
 
-test("both native navigation guards hold the deletion page and submission", () => {
+test("native guards allow the two deletion endpoints and still block buying", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift");
   const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
-  for (const path of ["/account/delete", "/auth/delete-account"]) {
-    assert.ok(swift.includes(`"${path}"`), `iOS misses ${path}`);
-    assert.ok(java.includes(`"${path}"`), `Android misses ${path}`);
+  for (const native of [swift, java]) {
+    const blocked = native.match(/(?:blockedPaths|BLOCKED_PATHS) = (.+)/)[1];
+    assert.deepEqual(blocked.match(/"[^"]+"/g), ['"/checkout"', '"/pricing"', '"/gift"', '"/api/billing"']);
+    for (const path of ["/account/delete/", "/auth/delete-account/"]) assert.ok(native.includes('"' + path + '"'));
   }
 });
 
@@ -74,9 +125,7 @@ test("both apps block the buying paths and Stripe, and load the same guard scrip
   assert.match(read("android/app/proguard-rules.pro"), /-keep class uk\.keepwise\.app\.\*\*/);
 });
 
-test("the guard hides buy elements and membership prices, not money in guides", async () => {
-  const { createRequire } = await import("node:module");
-  const guard = createRequire(import.meta.url)("../www/store-guard.js");
+test("the guard hides buy elements and membership prices, not money in guides", () => {
   for (const sel of ["[data-kw-buy]", "[data-buy]", 'a[href^="/pricing"]', 'a[href^="/checkout"]', 'a[href*="stripe.com"]']) {
     assert.ok(guard.CSS.includes(sel), sel);
   }
@@ -113,8 +162,7 @@ test("the share extension's Info.plist names its bundle (Xcode refuses to embed 
 });
 
 test("screenshot sharing: images go to the checker in memory, never in the URL", () => {
-  const manifest = read("android/app/src/main/AndroidManifest.xml");
-  assert.match(manifest, /android:mimeType="image\/\*"/);
+  // SEND and MIME filters are checked on the ON manifest in configure.test.mjs.
   const java = read("android/app/src/main/java/uk/keepwise/app/ShareImage.java");
   const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
@@ -213,14 +261,15 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.doesNotMatch(main, /share-image=|#share-image\?/);
 });
 
-test("until the checker is live on the release site, shares and the home check say 'opens soon' instead of a missing page", async () => {
+test("OFF keeps the form hidden and still handles stale shares without opening a missing page", async () => {
   assert.match(read("www/site.js"), /window\.KW_CHECKER_LIVE = false;/);
   assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
   assert.match(read("ios/App/App/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\)\)[\s\S]{0,300}showHomeNote\("checker-soon"\)/);
   assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard checkerLive else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
   assert.match(read("www/app.js"), /var checkerLive = window\.KW_CHECKER_LIVE === true;\s*if \(!checkerLive\) \{\s*document\.getElementById\("check-form"\)\.hidden = true;/);
-  assert.match(read("www/index.html"), /id="checker-off-note"/);
+  assert.doesNotMatch(read("www/index.html"), /checker-off-note/);
+  assert.doesNotMatch(read("ios/App/App/Info.plist"), /CFBundleURLTypes/);
   // The iOS share extension checks the switch before it reads or saves anything.
   assert.match(read("ios/App/CheckThis/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
   const ext = read("ios/App/CheckThis/ShareViewController.swift");
@@ -251,4 +300,22 @@ test("Android wipes every share payload from the Activity's Intent, checker on o
   assert.doesNotMatch(main, /intent\.get(CharSequence|Parcelable|String)Extra|IntentCompat/);
   assert.match(payload, /intent\.replaceExtras\(new Bundle\(\)\);\s*intent\.setClipData\(null\);\s*intent\.setDataAndType\(null, null\);/);
   assert.match(read("../docs/mobile/RELEASE.md"), /HOLD iPad B3[\s\S]*HOLD Android S1[\s\S]*HOLD S5/);
+});
+
+test("the Android app explicitly targets the centrally configured SDK", () => {
+  assert.match(read("android/app/build.gradle"), /defaultConfig\s*\{[^}]*\btargetSdk\s*=\s*rootProject\.ext\.targetSdkVersion\b/);
+});
+
+test("only the exact wake-up reaches the inbox, and the extension offers a persistent manual fallback", () => {
+  const app = read("ios/App/App/App.swift");
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.match(inbox, /static let wakeURL = URL\(string: "keepwise:\/\/check"\)!/);
+  assert.match(inbox, /url\.absoluteString == wakeURL\.absoluteString/);
+  assert.match(app, /SharedInbox\.isWakeURL\(url\)[\s\S]{0,140}openPendingShare/);
+  assert.match(app, /url\.scheme\?\.lowercased\(\) == "keepwise"[\s\S]{0,250}return\s*\}\s*SceneDelegateProxy/);
+  assert.doesNotMatch(ext, /UIApplication|UIResponder/);
+  assert.match(ext, /extensionContext\?\.open\(SharedInbox\.wakeURL\)/);
+  assert.match(ext, /Tap Done, then open KeepWise\.[\s\S]{0,130}done\.isHidden = false\s*return/);
+  assert.match(ext, /done\.addTarget[\s\S]*@objc private func dismissShare\(\) \{\s*extensionContext\?\.completeRequest/);
 });
