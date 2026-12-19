@@ -325,3 +325,9 @@ describe("KW-S2 auto-renewing membership access", () => {
     expect(user.hasPaidPurchase).toBe(false);
   });
 });
+
+it("uses only the verified browser token's own issuance time for deletion freshness", async () => {
+  const jwt = token(undefined, { iat: NOW / 1000 - 601 });
+  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", issuedAt: NOW / 1000 - 601 });
+  expect(await resolveAdultSession(jwt, { ...io(), verify: async () => null }, NOW)).toEqual({ status: "invalid", user: null });
+});

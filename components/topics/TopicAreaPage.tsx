@@ -1,3 +1,4 @@
+import { SearchArticle, TOPICS_MODIFIED } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
@@ -35,6 +36,8 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
   ] : [];
   return (
     <>
+      <SearchArticle path={`/topics/${area.slug}`} headline={area.name} dateModified={TOPICS_MODIFIED}
+        parent={{ path: "/topics", name: "Topics" }} />
       <SiteHeader descriptor={area.name} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>

@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 import { NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-// The only stand-ins on the app side: Next's per-request cookie store and cache switch.
+// Stand in for Next's per-request cookie store and cache switch. F8 also simulates a listed event route.
 const browser = vi.hoisted(() => ({ session: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
   cookies: () => ({ get: (name: string) => (name === "kw_adult_session" && browser.session ? { name, value: browser.session } : undefined) }),
@@ -28,6 +28,7 @@ import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
+import { giftDeadlines } from "../lib/billing/gift";
 import { cancelDeadlines } from "../lib/billing/subscription";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
@@ -45,6 +46,9 @@ import { POST as requestLink } from "../app/auth/request/route";
 import { GET as openCallback } from "../app/auth/callback/route";
 import { POST as checkoutPost } from "../app/api/billing/checkout/route";
 import { POST as webhookPost } from "../app/api/billing/webhook/route";
+import * as launch from "../lib/launch";
+import { POST as postEvent } from "../app/api/events/route";
+import { countConfirmedOptIn } from "../lib/funnel-server";
 import { POST as signOut } from "../app/auth/sign-out/route";
 
 const APP = "http://localhost:3999"; // the app's address in links; nothing needs to listen there
@@ -1236,7 +1240,7 @@ it("synthetic purchase-expiry-renewal journey through the existing checkout and 
 
 describe("prepaid gift memberships", () => {
   const hash = (code: string) => createHash("sha256").update(code).digest("hex");
-  async function paidGift(daysAgo = 0) {
+  async function giftPayment(daysAgo = 0) {
     const buyerSession = await signIn(newEmail());
     const buyer = (await adultFor(buyerSession))!;
     const io = databaseCheckoutIo(db, buyer, async () => { throw new Error("no provider"); }, "price_gift", undefined, hash("gift"));
@@ -1252,16 +1256,96 @@ describe("prepaid gift memberships", () => {
     const details = { buyer: buyer.id, intent, mode: "test" };
     const digest = hash(intent);
     const issue = (replacing = false) => db.rpc("kws_issue_gift", { ...details, digest, replacing });
+    const redeem = (adult: string) => db.rpc("kws_redeem_gift", { adult, mode: "test", digest, wording: startNowWording().version });
+    const save = (at: Date, receipt = "Gift confirmation", owner = details.buyer) =>
+      db.rpc("kws_save_gift_confirmation", { ...details, buyer: owner, saved_at: at.toISOString(),
+        release_at: giftDeadlines(paid, at).promised.toISOString(), receipt });
+    return { buyerSession, details, digest, issue, redeem, terms, paid, save };
+  }
+
+  // PR 87 scenarios with the buyer's confirmation saved on payment day.
+  async function paidGift(daysAgo = 0) {
+    const gift = await giftPayment(daysAgo);
+    const { paid, details, issue } = gift;
+    expect((await gift.save(paid)).error).toBeNull();
     const { promised } = cancelDeadlines({ paidAt: paid, cancelInfoAt: paid });
-    const gifts = await db.rpc("kws_gifts_for", { buyer: buyer.id, mode: "test" });
+    const gifts = await db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" });
     expect(gifts.error).toBeNull();
     expect(new Date(gifts.data[0].refund_until)).toEqual(promised);
     const locked = Date.now() < promised.getTime();
     expect(gifts.data[0].refundable).toBe(locked);
     if (!locked) expect((await issue()).error).toBeNull();
-    const redeem = (adult: string) => db.rpc("kws_redeem_gift", { adult, mode: "test", digest, wording: startNowWording().version });
-    return { buyerSession, details, digest, issue, redeem, terms };
+    return gift;
   }
+
+  it("holds a missing confirmation, then honours the first late save even across payment and download retries", async () => {
+    const { buyerSession, details, digest, issue, redeem, terms, paid, save } = await giftPayment(30);
+    const other = (await adultFor(await signIn(newEmail())))!;
+    const list = () => db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" });
+    expect((await list()).data[0]).toMatchObject({ refundable: true, refund_until: null });
+    expect((await issue()).error).toBeTruthy();
+    const late = new Date(Date.now() - 86_400_000);
+    expect((await save(late, "Wrong owner", other.id)).error).toBeTruthy();
+    // Even a service call cannot present the original payment deadline as a late correction.
+    expect((await db.rpc("kws_save_gift_confirmation", { ...details, saved_at: late.toISOString(),
+      release_at: giftDeadlines(paid, paid).promised.toISOString(), receipt: "Stale date" })).error).toBeTruthy();
+    expect((await save(late)).data.copy).toBe("Gift confirmation");
+    expect((await save(new Date(), "Replacement")).data.copy).toBe("Gift confirmation");
+    await applyEvent(madeUpEvent("paid", terms));
+    expect(new Date((await list()).data[0].refund_until)).toEqual(giftDeadlines(paid, late).promised);
+    expect((await issue()).error).toBeTruthy();
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    expect((await issue(true)).error).toBeTruthy();
+    expect((await redeem(other.id)).error).toBeTruthy();
+    expect(hasLibraryAccess(await adultFor(buyerSession))).toBe(false);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    expect((await save(new Date())).data.cancelled_at).toBeTruthy();
+    await applyEvent({ ...madeUpEvent("refunded", terms), occurredAt: new Date().toISOString() });
+    expect((await redeem(other.id)).error).toBeTruthy();
+    expect((await list()).data[0]).toMatchObject({ issued: false, refunded: true, refundable: false });
+  });
+
+  it("lets an unconfirmed gift be used after its buyer erases their account", async () => {
+    const { details, digest, issue, redeem } = await giftPayment(30);
+    const other = (await adultFor(await signIn(newEmail())))!;
+    expect((await issue()).error).toBeTruthy();
+    // Erasure clears the buyer from the intent; no confirmation can be saved after that.
+    await stack.sql("update billing_intents set user_id=null,auth_subject=null,provider_context=null,erased_at=now() where id=$1", [details.intent]);
+    const row = (await stack.sql("select refund_until, payment_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
+    expect(Number.isFinite(new Date(row.refund_until).getTime())).toBe(true);
+    expect(new Date(row.refund_until).getTime()).toBeLessThanOrEqual(Date.now() + 1000);
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    expect((await redeem(other.id)).error).toBeNull();
+  });
+
+  it("records a purchase copy for a gift redeemed before confirmations existed, without changing its dates", async () => {
+    const { details, issue, redeem, save } = await giftPayment(60);
+    expect((await save(new Date(Date.now() - 30 * 86_400_000))).error).toBeNull();
+    expect((await issue()).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeNull();
+    await stack.sql("update kws_gifts set confirmed_at=null, confirmation=null where intent_id=$1", [details.intent]);
+    const before = (await stack.sql("select refund_until, redeemed_at from kws_gifts where intent_id=$1", [details.intent])).rows[0];
+    const saved = await save(new Date(), "Legacy gift confirmation");
+    expect(saved.error).toBeNull();
+    expect(saved.data.copy).toBe("Legacy gift confirmation");
+    expect((await stack.sql("select refund_until, redeemed_at from kws_gifts where intent_id=$1", [details.intent])).rows[0]).toEqual(before);
+    expect((await save(new Date(), "Replacement")).data.copy).toBe("Legacy gift confirmation");
+  });
+
+  it("accepts cancellation without a confirmation and cannot reopen the gift by saving one", async () => {
+    const { details, issue, save } = await giftPayment(30);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    expect((await save(new Date())).data.cancelled_at).toBeTruthy();
+    expect((await issue()).error).toBeTruthy();
+  });
+
+  it("releases after a late confirmation's extended period without a new payment", async () => {
+    const { details, issue, redeem, save } = await giftPayment(60);
+    expect((await save(new Date(Date.now() - 30 * 86_400_000))).error).toBeNull();
+    expect((await issue()).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeNull();
+    expect((await stack.sql("select id from billing_subscriptions where intent_id=$1", [details.intent])).rows).toEqual([]);
+  });
 
   it("locks first issue, replacement and even a known code until the refund deadline", async () => {
     const { details, digest, issue, redeem } = await paidGift();
@@ -1403,5 +1487,63 @@ describe("prepaid gift memberships", () => {
       from kws_gifts g join billing_intents i on i.id=g.intent_id where i.id=$1`, [details.intent])).rows)
       .toEqual([{ user_id: null, auth_subject: null, recipient_id: null, code_hash: null, redeemed_at: expect.anything() }]);
     expect((await redeem((await adultFor(await signIn(newEmail())))!.id)).error).toBeTruthy();
+  });
+});
+
+describe("F8 daily funnel counts", () => {
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+  it("persists just the UK day, fixed metric and count and restricts functions to service calls", async () => {
+    const columns = await stack.sql(`select column_name, data_type from information_schema.columns
+      where table_schema = 'public' and table_name = 'kw_funnel_daily' order by ordinal_position`);
+    expect(columns.rows.map(row => row.column_name)).toEqual(["day", "metric", "total"]);
+    expect(columns.rows.map(row => row.data_type)).toEqual(["date", "text", "bigint"]);
+    for (const fn of ["kw_funnel_increment(text)", "kw_funnel_counts()", "kw_funnel_prune()"]) {
+      const permissions = await stack.sql(`select has_function_privilege('anon',$1,'execute') as anon,
+        has_function_privilege('authenticated',$1,'execute') as member,
+        has_function_privilege('service_role',$1,'execute') as service`, [fn]);
+      expect(permissions.rows).toEqual([{ anon: false, member: false, service: true }]);
+    }
+    const privateTable = await stack.sql(`select relrowsecurity,
+      has_table_privilege('anon',oid,'select,insert,update,delete') as anon,
+      has_table_privilege('authenticated',oid,'select,insert,update,delete') as member
+      from pg_class where oid = 'public.kw_funnel_daily'::regclass`);
+    expect(privateTable.rows).toEqual([{ relrowsecurity: true, anon: false, member: false }]);
+    expect((await db.rpc("kw_funnel_increment", { metric: "adult@example.test" })).error).toBeTruthy();
+    expect((await db.rpc("kw_funnel_increment", { metric: "visit" })).error).toBeTruthy();
+    const post = (body: unknown) => postEvent(new Request(APP + "/api/events", {
+      method: "POST", headers: { origin: APP, "content-type": "application/json", "x-forwarded-for": "192.0.2.1" },
+      body: JSON.stringify(body),
+    }));
+    vi.stubEnv("NEXT_PUBLIC_FUNNEL_COUNTS", "1");
+    expect((await post({ type: "card_printed" })).status).toBe(404);
+    const listed = launch.isLaunchPath;
+    vi.spyOn(launch, "isLaunchPath").mockImplementation(path => path === "/api/events" || listed(path));
+    for (const body of [{ type: "view_code_word", props: {} }, { type: "share_account" },
+      { type: "view_family_pact" }, { type: "opt_in_confirmed" }]) {
+      expect((await post(body)).status).toBe(400);
+    }
+    for (const type of ["card_printed", "card_printed", "view_code_word", "share_plan"]) {
+      expect((await post({ type })).status).toBe(202);
+    }
+    await countConfirmedOptIn();
+    expect((await stack.sql("select type from events")).rows).toEqual([]);
+    const day = (await stack.sql("select (now() at time zone 'Europe/London')::date::text as today")).rows[0].today;
+    expect((await db.rpc("kw_funnel_counts")).data).toEqual([
+      { day, metric: "card_printed", total: 2 }, { day, metric: "opt_in_confirmed", total: 1 },
+      { day, metric: "share_plan", total: 1 }, { day, metric: "view_code_word", total: 1 },
+    ]);
+  });
+
+  it("hides expired days before maintenance and deletes them even without another increment", async () => {
+    await stack.sql(`insert into kw_funnel_daily (day, metric, total)
+      select (now() at time zone 'Europe/London')::date - age_days, 'view_start', age_days
+      from (values (89), (90), (91)) as dates(age_days)`);
+    const { data } = await db.rpc("kw_funnel_counts");
+    expect(data.filter((row: { metric: string }) => row.metric === "view_start"))
+      .toEqual([{ day: expect.any(String), metric: "view_start", total: 89 }]);
+    expect((await db.rpc("kw_funnel_prune")).error).toBeNull();
+    expect((await stack.sql("select total::int from kw_funnel_daily where metric='view_start'")).rows)
+      .toEqual([{ total: 89 }]);
   });
 });

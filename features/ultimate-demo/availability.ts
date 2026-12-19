@@ -1,5 +1,6 @@
 import type { CapabilityManifest } from "../../contracts/capability";
 import { isLaunchPath } from "../../lib/launch";
+import { isFreeSiteOnly, isFreeSitePath } from "../../lib/release";
 
 /** Existing journeys predate capability registrations. Their route settings are the only claim here. */
 const legacy = [
@@ -14,7 +15,8 @@ export function getAvailability(
   manifests: readonly CapabilityManifest[],
   { launchPath = isLaunchPath, preview = false }: { launchPath?: typeof isLaunchPath; preview?: boolean } = {},
 ) {
-  const configured = legacy.filter(({ href }) => launchPath(href));
+  const freeOnly = isFreeSiteOnly();
+  const configured = legacy.filter(({ href }) => launchPath(href) && (!freeOnly || isFreeSitePath(href)));
   const capabilities = manifests
     .filter(({ reviewStatus }) => reviewStatus === "draft" || reviewStatus === "published")
     .map((manifest) => {
@@ -22,7 +24,7 @@ export function getAvailability(
       // Content approval (published) and the build's release switch are separate facts; neither is a hosted release.
       const approved = manifest.reviewStatus === "published";
       const published = approved && manifest.release === "enabled";
-      const launched = published && launchPath(href);
+      const launched = !freeOnly && published && launchPath(href);
       return {
         id: manifest.id,
         title: manifest.title,
@@ -30,7 +32,7 @@ export function getAvailability(
           : published ? "Awaiting an open launch route"
           : approved ? "Content approved, switched off in this build"
           : "Preview",
-        href: launched || preview ? href : undefined,
+        href: launched || (preview && !freeOnly) ? href : undefined,
       };
     }).sort((a, b) => a.title.localeCompare(b.title, "en-GB"));
   return { configured, capabilities };

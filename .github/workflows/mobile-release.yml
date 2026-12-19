@@ -1,0 +1,198 @@
+name: Mobile release (signed)
+
+# Team 13 (store apps). Signed iPhone and Android builds for the stores, started by hand and only on `ultimate`.
+# Secrets live in the protected environment "store-release" (set up by mobile/scripts/setup-store-release.sh): Ben
+# approves each run, and the environment only accepts the ultimate branch. Nothing here runs on a push or a pull
+# request. Android goes to Play's INTERNAL track only (mobile/scripts/play-upload.mjs refuses every other track);
+# iPhone goes to TestFlight. Moving a build on to review or production is done by Ben in the store consoles.
+# Version 1 ships with the scam checker OFF (docs/mobile/RELEASE.md): the guard job fails if any switch says otherwise.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which app to build
+        type: choice
+        options: [both, android, ios]
+        default: both
+      upload:
+        description: Upload to TestFlight / Play internal testing (off = build only and keep the file for 14 days)
+        type: boolean
+        default: false
+      version:
+        description: Marketing version shown in the stores
+        type: string
+        default: "1.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: mobile
+
+jobs:
+  guard:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from ultimate with a numeric marketing version
+        env:
+          KW_VERSION_NAME: ${{ inputs.version }}
+        working-directory: .
+        run: |
+          [ "${GITHUB_REF}" = "refs/heads/ultimate" ] || { echo "Signed builds only run from the ultimate branch."; exit 1; }
+          [[ "$KW_VERSION_NAME" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Use a version like 1.0 or 1.0.1."; exit 1; }
+      - uses: actions/checkout@v4
+      - name: Require successful native CI on this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/check-native-ci.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Test the bundle signer check without release secrets
+        run: bash tests/verify-bundle.sh
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Tests
+        run: npm test
+      - name: Release settings (store site, checker off, no buying)
+        run: |
+          node scripts/configure.mjs
+          grep -q 'window.KW_SITE = "https://keepwise.uk";' www/site.js
+          grep -q 'window.KW_CHECKER_LIVE = false;' www/site.js
+          grep -Eq '<string name="keepwise_checker_live"[^>]*>false</string>' android/app/src/main/res/values/strings.xml
+          for plist in ios/App/App/Info.plist ios/App/CheckThis/Info.plist; do
+            tr -d '[:space:]' < "$plist" | grep -q '<key>KWCheckerLive</key><false/>' || { echo "$plist: checker switch is not false"; exit 1; }
+          done
+          git diff --exit-code -- www android ios || { echo "configure.mjs changed committed files: commit the release settings first."; exit 1; }
+
+  android:
+    if: inputs.platform == 'both' || inputs.platform == 'android'
+    needs: guard
+    runs-on: ubuntu-latest
+    environment: store-release
+    env:
+      KW_VERSION_CODE: ${{ github.run_number }}
+      KW_VERSION_NAME: ${{ inputs.version }}
+      RELEASE_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Version must be plain digits (it reaches Gradle and shell commands)
+        working-directory: .
+        run: |
+          [[ "$KW_VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx cap sync android
+      - name: Build the signed bundle
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KW_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KW_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          [ -n "$KEYSTORE_B64" ] || { echo "ANDROID_KEYSTORE_B64 isn't set: run mobile/scripts/setup-store-release.sh android"; exit 1; }
+          umask 077
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export KW_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
+          cd android && ./gradlew --no-daemon bundleRelease
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Verify the bundle against the approved upload certificate
+        env:
+          ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+        run: java scripts/VerifyBundle.java android/app/build/outputs/bundle/release/app-release.aab
+      - name: Check the signed bundle before upload
+        run: |
+          aab=android/app/build/outputs/bundle/release/app-release.aab
+          # Check the merged release XML, including library declarations. A missing glob fails closed.
+          python3 scripts/check-package.py "$aab" android/app/build/intermediates/merged_manifest*/release/*/AndroidManifest.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keepwise-android-release-aab
+          path: mobile/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14
+      - name: Upload to Play internal testing
+        if: inputs.upload
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          # Draft until the app has been through its first review; the first bundle of a new app is uploaded by hand.
+          PLAY_STATUS: draft
+        run: |
+          [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] || { echo "PLAY_SERVICE_ACCOUNT_JSON isn't set: run mobile/scripts/setup-store-release.sh play"; exit 1; }
+          node scripts/play-upload.mjs android/app/build/outputs/bundle/release/app-release.aab "KeepWise $KW_VERSION_NAME ($RELEASE_NUMBER)"
+
+  ios:
+    if: inputs.platform == 'both' || inputs.platform == 'ios'
+    needs: guard
+    runs-on: macos-26
+    environment: store-release
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      VERSION: ${{ inputs.version }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Version must be plain digits (it reaches xcodebuild)
+        working-directory: .
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx cap sync ios
+      - name: Archive (signed by Apple's cloud-managed certificates)
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          [ -n "$KEY_P8" ] && [ -n "$TEAM" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] || { echo "Apple secrets missing: run mobile/scripts/setup-store-release.sh apple"; exit 1; }
+          umask 077
+          echo "$KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          cd ios/App
+          xcodebuild archive -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -n 40
+          python3 ../../scripts/check-package.py "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+      - name: Export (and upload to TestFlight when asked)
+        env:
+          UPLOAD: ${{ inputs.upload }}
+        run: |
+          destination=export; [ "$UPLOAD" = "true" ] && destination=upload
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$destination</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" | tail -n 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.upload }}
+        with:
+          name: keepwise-ios-release-ipa
+          path: ${{ runner.temp }}/export/*.ipa
+          retention-days: 14
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

@@ -191,11 +191,11 @@ The existing lockfile is tracked at the baseline. The root dependencies and deve
 | Capability | Baseline | Source or reuse lead | Smallest residual and delivery owner |
 | --- | --- | --- | --- |
 | KW097 Group access codes | Missing | [`app/api/schools/route.ts`](../../app/api/schools/route.ts) | W51 held. Implement scoped organisation sponsorship redemption only after the money lane and first paying family. |
-| KW098 Facilitator packs | Part-built | [`13_School_PTA_Outreach_Pack.md`](../../13_School_PTA_Outreach_Pack.md), [`55_AI_Readiness_Lab_Complete_Course_Pack.md`](../../55_AI_Readiness_Lab_Complete_Course_Pack.md) | W51 held. Inventory available material and complete reviewed, runnable facilitator sessions after prerequisites. |
+| KW098 Facilitator packs | Part-built | `13_School_PTA_Outreach_Pack.md`, [`55_AI_Readiness_Lab_Complete_Course_Pack.md`](../../55_AI_Readiness_Lab_Complete_Course_Pack.md) | W51 held. Inventory available material and complete reviewed, runnable facilitator sessions after prerequisites. |
 | KW099 Authorised policy publishing | Missing | [`app/for-schools/page.tsx`](../../app/for-schools/page.tsx) | W51 held. Add authorised versioned organisation policy publishing with separate tenant authority. |
 | KW100 Privacy-preserving participation reporting | Missing | [`lib/events.ts`](../../lib/events.ts) | W51 held. Design necessary cohort totals with privacy thresholds and no incident or concern data. |
 | KW101 Organisation access administration | Part-built | [`app/for-schools/page.tsx`](../../app/for-schools/page.tsx), [`app/api/schools/route.ts`](../../app/api/schools/route.ts) | W51 held. Existing enquiry can remain separate; add authorised billing, invitation and admin tooling later. |
-| KW102 Co-branded programme delivery | Missing | [`lib/brand.ts`](../../lib/brand.ts), [`13_School_PTA_Outreach_Pack.md`](../../13_School_PTA_Outreach_Pack.md) | W51 held. Secure organisation permission and maintain agreement-scoped branding over one content source. |
+| KW102 Co-branded programme delivery | Missing | [`lib/brand.ts`](../../lib/brand.ts), `13_School_PTA_Outreach_Pack.md` | W51 held. Secure organisation permission and maintain agreement-scoped branding over one content source. |
 
 ## Specialist services
 
