@@ -4,7 +4,6 @@ import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
-import { isPreviewSite } from "@/lib/preview";
 import { OfflineReading } from "@/components/OfflineReading";
 import { manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
