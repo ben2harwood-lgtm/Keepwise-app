@@ -4082,6 +4082,34 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
+      "id": "CLM-3213",
+      "wording": "These checks show you the settings on screen. They cannot confirm what the app has kept or deleted.",
+      "sources": [
+        "docs/content/ai-app-setup-guides.md"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "The four drafts ask families to inspect their own settings. There is no connection to an app or check of its records.",
+      "scope": "Closed AI app set-up drafts for educator review only. Applies to the manual checks in all four guides.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The checks change scope or the guides gain access to account data."
+    },
+    {
+      "id": "CLM-3214",
+      "wording": "Epic has separate controls for voice chat, friend requests and real-money payments.",
+      "sources": [
+        "content/programmes/consoles-and-gaming.ts"
+      ],
+      "surfaces": [],
+      "kind": "sources",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1, Social Permissions and Purchasing Permissions. Draft record consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Adult-managed Epic account with an existing parental controls PIN.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes the permissions or the supporting record expires or is withdrawn."
+    },
+    {
       "id": "CLM-3217",
       "wording": "Safer Internet Day – Who’s calling?\n\nPlay in pairs with a grown-up. Leave phones aside. Use only the made-up story below. Keep real names, numbers and code words private. There’s nothing to write down or send.",
       "sources": [
@@ -4144,6 +4172,34 @@
       "owner": "S2 Hosting and release",
       "status": "pending-ben",
       "withdrawWhen": "The pact, first-hour guidance or family dialogue changes."
+    },
+    {
+      "id": "CLM-3215",
+      "wording": "Epic payment approval does not cover payments through another platform or purchases made with in-game currency.",
+      "sources": [
+        "content/programmes/consoles-and-gaming.ts"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1 and content/sources/17/src-epic-payment-scope.json v1. Draft records consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Only the Epic Games payment PIN on an adult-authorised account.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes which payments require approval or either supporting record expires or is withdrawn."
+    },
+    {
+      "id": "CLM-3216",
+      "wording": "A family plan for roaming, hotel Wi-Fi and managing without a phone abroad.",
+      "sources": [
+        "content/programmes/travel.draft.ts"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "Draft programme steps only. Source gaps are marked source needed. Educator and safeguarding reviews are pending.",
+      "scope": "Unpublished travel draft for UK households. No claim about availability or emergency services abroad.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "The draft changes scope or is superseded."
     },
     {
       "id": "CLM-270",

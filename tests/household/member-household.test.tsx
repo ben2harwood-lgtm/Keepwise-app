@@ -9,7 +9,9 @@ import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
 import { STORAGE_KEY, type FirstPhoneChoices } from "../../lib/first-phone/choices";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
+import { buildFirstPhonePlan } from "../../lib/first-phone/plan";
 import { EMPTY_PROGRESS, PROGRESS_KEY, setTick, withProgress } from "../../lib/first-phone/progress";
+import { keysFor } from "../../components/FirstPhoneWalkthrough";
 import { markDone, startMap, updatePerson } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 import { readBackup, restoreBackup } from "../../lib/member/browser";
@@ -155,6 +157,58 @@ describe("first-phone answers kept for this visit only", () => {
     expect(html).toContain("Matched source");
     expect(html).not.toContain("Other source");
     expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+  });
+});
+
+describe("first-phone re-check date on the household page", () => {
+  const family: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: ["youtube"] };
+  const keys = keysFor(buildFirstPhonePlan(family, "2026-12-01"));
+
+  function renderAt(isoTime: string, progress: ReturnType<typeof readBackup>["progress"]) {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(isoTime));
+    restoreBackup({ ...readBackup(schema), choices: family, progress }, schema);
+    hooks.slots = [];
+    hooks.cursor = 0;
+    screen();
+    return renderToStaticMarkup(screen().tree);
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("marks incomplete estimates provisional instead of showing an unlabelled moving pack date", () => {
+    const html = renderAt("2026-12-11T12:00:00Z", EMPTY_PROGRESS);
+    expect(html).toContain("Provisional: about 10 January 2027 if you finish today");
+    expect(html).not.toContain("Re-check date in a pack made today");
+    expect(html).not.toContain("2027-01-10");
+  });
+
+  it("keeps one completion-based date (31 Dec) when reopened later (11 Dec) and isolates siblings", () => {
+    const completedOnDec1 = keys.reduce(
+      (progress, key, index) => setTick(progress, key, true, index === 0 ? "2026-12-01" : "2026-11-29"),
+      EMPTY_PROGRESS,
+    );
+    const childOneComplete = withProgress({ version: 3, child: 1, completed: {} }, "iphone", completedOnDec1);
+
+    const htmlChild1 = renderAt("2026-12-11T12:00:00Z", childOneComplete);
+    expect(htmlChild1).toContain("31 December 2026");
+    expect(htmlChild1).not.toContain("10 January 2027");
+    expect(htmlChild1).not.toContain("2027-01-10");
+    expect(htmlChild1).not.toContain("Provisional");
+
+    const htmlChild2 = renderAt("2026-12-11T12:00:00Z", { ...childOneComplete, child: 2 });
+    expect(htmlChild2).toContain("Provisional: about 10 January 2027 if you finish today");
+    expect(htmlChild2).not.toContain("31 December 2026");
+  });
+
+  it("does not invent a date when all ticks are undated", () => {
+    const undated = { version: 2 as const, activeStage: "today" as const, completed: Object.fromEntries(keys.map((key) => [key, null])) };
+    const html = renderAt("2026-12-11T12:00:00Z", undated);
+    expect(html).toContain("No completion date was saved. Choose a re-check date together.");
+    expect(html).not.toContain("10 January 2027");
+    expect(html).not.toContain("2027-01-10");
   });
 });
 
