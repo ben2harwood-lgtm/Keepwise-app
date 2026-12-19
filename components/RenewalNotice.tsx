@@ -5,6 +5,8 @@ import { membershipState, renewalMarker } from "../lib/billing/membership-state"
 import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
+import { foundingEnds, foundingOpen } from "../lib/billing/founding";
+import { salesShown } from "../lib/release";
 
 /** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
 export async function renewalNotice(user: AccessUser | null) {
@@ -18,9 +20,15 @@ export async function renewalNotice(user: AccessUser | null) {
   }
   const state = membershipState(user, sub);
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
+    // A Founding Families year is free and invited. It has its own words and never offers a purchase.
+    if (foundingOpen()) {
+      const db = getDb();
+      const founding = db ? await foundingEnds(db, user.id).catch(() => null) : null;
+      if (founding) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
+    }
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
-      {renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link href="/checkout/system">Buy a membership</Link></span>}
+      {salesShown() && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link href="/checkout/system">Buy a membership</Link></span>}
     </p>;
   }
   if (!state.message) return null;

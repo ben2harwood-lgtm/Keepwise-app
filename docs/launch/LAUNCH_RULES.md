@@ -27,3 +27,7 @@ the set-up walkthrough, a printable pack with the family agreement, email-link s
     update it to the new truth and say so in your report.
 12. **Git.** Work only in your own worktree and branch. Commit only files you changed (never `node_modules`). Never touch
     the main folder, `feat/milestone-2`, `save/*` or another piece's branch. Never delete files: switch things off instead.
+
+## Members, no checkout (`KEEPWISE_RELEASE=r0m`, 18 Dec 2026)
+
+Ben's choice for inviting Founding Families before sales open. It serves the free site plus sign-in, account, library and `/founding`, and closes every route that can start or change a payment (`/pricing`, `/checkout`, `/gift`, `/api/billing/*` except Founding Families' own redeem route, `/api/account/membership`, `/api/account/refund`). Pages hide buying links the same way as R0 (`salesShown()` is false). Activating it is a rebuild and redeploy with the new value, and Ben's go, like R0 and R1. It cannot be combined with preview, study or all-routes QA. Set `FOUNDING_FAMILIES=1` only when the first invitation is about to be sent.

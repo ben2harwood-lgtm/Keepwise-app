@@ -9,6 +9,7 @@
     "/api/account/membership": "Account page membership forms (cancel or resume renewal, refund and end) post to our own route, which calls Stripe server-side.",
     "/api/account/refund": "Account page refund request form (our own route).",
     "/api/billing/checkout": "Checkout form posts to our own billing route, which hands over to Stripe.",
+    "/api/billing/founding": "Founding Families invitation page (/founding, off unless FOUNDING_FAMILIES=1) posts the invitation code to our own route, which stores only its hash and opens a free 12-month window. No payment, no third party.",
     "/api/billing/gift": "Gift forms post to our own billing route for checkout, code issue, replacement, redemption and refunds. Stripe calls for checkout and refunds run server-side.",
     "/api/billing/local": "Local test billing stub form (scripts/local-stack); never a live payment.",
     "/api/concierge": "Concierge enquiry form posts to our own API.",
