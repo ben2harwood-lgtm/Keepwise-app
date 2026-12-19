@@ -116,8 +116,8 @@ export default function BrowserCheckScreen() {
         </p>
         <p>
           Starting it loads a small image from two Cloudflare test sites (one for malware, one for adult content), one
-          from Wikimedia Commons and one from KeepWise. Like any website, Cloudflare and Wikimedia see your
-          connection&apos;s address. Nothing about your household is sent. The results stay in this browser.
+          from KeepWise&apos;s check address on keepwise.online and one from this site. Like any website, Cloudflare sees
+          your connection&apos;s address. Nothing about your household is sent. The results stay in this browser.
         </p>
         <form id={formId} className={styles.section} onSubmit={(event) => { event.preventDefault(); void start(); }}>
           <fieldset className={styles.choices}>

@@ -20,7 +20,7 @@ export const siteNames: Record<Category, string> = {
 export const reasons: Record<Exclude<SiteReason, "reached" | "reached-once" | "fast-failure-with-reference">, string> = {
   offline: "This browser said it was offline, so a failed load tells us nothing.",
   "control-failed": "A small image from KeepWise didn't load either, so the connection may be the problem.",
-  "other-site-control-failed": "A neutral image from Wikimedia Commons didn't load either, so something in this browser or on this network (such as an extension, an ad-blocker or a work or school network) may be stopping images from other sites.",
+  "other-site-control-failed": "A neutral image from KeepWise's check address (keepwise.online) didn't load either, so something in this browser or on this network (such as an extension, an ad-blocker or a work or school network) may be stopping images from other sites, or blocking KeepWise's own addresses.",
   "slow-failure": "The load failed slowly. A filter's block usually fails at once, so this could be an ordinary network problem.",
   "timed-out": "The load didn't finish in time, which could be an ordinary network problem.",
   "reference-down": "KeepWise's server couldn't reach the test site either, so it may be down for everyone.",

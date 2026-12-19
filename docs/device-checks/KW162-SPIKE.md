@@ -18,7 +18,7 @@ CORS needed, nothing read from it) and see only whether it loaded and how fast.
 **Telling a block from an ordinary failure.** A failed load counts as "blocked" only when all of these hold:
 
 1. KeepWise's own image loads before and after (the connection works);
-2. a neutral image on another site (Wikimedia Commons `Example.svg`) loads before and after, so an extension,
+2. a neutral image on another site (`https://check.keepwise.online/control.svg`, KeepWise's own Cloudflare Pages site; was Wikimedia Commons until Dec 2026) loads before and after, so an extension,
    ad-blocker or network that stops all other-site images isn't read as a filter;
 3. the browser says it is online;
 4. both tries of the test image fail, half a second apart, and fail fast (within 1 s; simulated blocks took 1 to 17 ms;
