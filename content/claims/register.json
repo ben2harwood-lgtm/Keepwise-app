@@ -4153,6 +4153,48 @@
       "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1555",
+      "wording": "Testing of parental control tools found widespread security and privacy flaws that could leak family data or let an attacker take over.",
+      "lines": [
+        "Security and privacy problems were widespread across the parental control tools tested, including ways private information could leak or an attacker could take control.",
+        "Products tested in 2020 may have changed.",
+        "A technical audit, not a study of families."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ali-2020-parental-control-security-risks | Ali S, Elgharabawy M, Duchaussoy Q, Mannan M, Youssef A (2020). Betrayed by the Guardian: Security and Privacy Risks of Parental Control Solutions. Annual Computer Security Applications Conference. doi:10.1145/3427228.3427287 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1539",
+      "wording": "After hands-on lessons, middle schoolers understood that AI-made media can look believable without being true.",
+      "lines": [
+        "Students showed they understood that generative media can be believable but not true, and can spread misinformation.",
+        "Small group, no comparison.",
+        "Before today's generative AI tools."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ali-2021-middle-school-generative-ai-literacy | Ali S, DiPaola D, Lee I, Sindato V, Kim G, Blumofe R et al. (2021). Children as creators, thinkers and citizens in an AI-driven future. Computers and Education: Artificial Intelligence. doi:10.1016/j.caeai.2021.100040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1342",
       "wording": "Adults paid to come off Facebook for a month were a little happier, spent more time with family and friends, and used it less afterwards.",
       "lines": [
@@ -4850,6 +4892,27 @@
       "evidence": "chaarani-2022-gaming-cognition | Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP (2022). Association of Video Gaming With Cognitive Performance Among Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.35721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1540",
+      "wording": "An early, influential study found that each extra daily hour of television at ages one and three went with a higher chance of attention problems at seven.",
+      "lines": [
+        "Each additional hour of daily television at ages one and three was linked with a higher chance of attention problems at age seven.",
+        "Television only, from the late twentieth century.",
+        "Observational; family factors could explain part of the link."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "christakis-2004-early-tv-attention | Christakis DA, Zimmerman FJ, DiGiuseppe DL, McCarty CA (2004). Early Television Exposure and Subsequent Attentional Problems in Children. Pediatrics. doi:10.1542/peds.113.4.708 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1429",
       "wording": "An anti-scam board game boosted older adults' confidence and awareness of scam situations for at least two weeks.",
       "lines": [
@@ -5053,6 +5116,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "de-2026-ai-companions-loneliness | De Freitas J, Oğuz-Uğuralp Z, Uğuralp AK, Puntoni S (2026). AI Companions Reduce Loneliness. Journal of Consumer Research. doi:10.1093/jcr/ucaf040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1541",
+      "wording": "Babies learned no more words from a month of a popular baby DVD than babies who never watched it; parents teaching in everyday life worked best.",
+      "lines": [
+        "Babies who watched the word-learning DVD did not learn more words than a control group, and the most learning happened when parents taught the words during everyday activities.",
+        "Parents who liked the DVD tended to overestimate how much their child had learned from it.",
+        "One DVD and a small sample.",
+        "Tested words only, over one month."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "deloache-2010-baby-media-learning | DeLoache JS, Chiong C, Sherman K, Islam N, Vanderborght M, Troseth GL et al. (2010). Do Babies Learn From Baby Media?. Psychological Science. doi:10.1177/0956797610384145 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1368",
@@ -5523,6 +5608,27 @@
       "evidence": "girouard-hallam-2022-voice-assistant-trust | Girouard-Hallam LN, Danovitch JH (2022). Children’s trust in and learning from voice assistants.. Developmental Psychology. doi:10.1037/dev0001318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1556",
+      "wording": "Teenagers who bought loot boxes were more likely to be gambling online six months later.",
+      "lines": [
+        "Buying loot boxes was common and stable over six months, and was linked with online gambling six months later.",
+        "Only six months of follow-up.",
+        "Links with clinical gambling disorder need more study."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "gonz-lez-cabrera-2023-loot-boxes-prospective | González-Cabrera J, Basterra-González A, Ortega-Barón J, Caba-Machado V, Díaz-López A, Pontes HM et al. (2023). Loot box purchases and their relationship with internet gaming disorder and online gambling disorder in adolescents: A prospective study. Computers in Human Behavior. doi:10.1016/j.chb.2023.107685 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1437",
       "wording": "Pupils at schools with strict phone policies used phones less during the school day, but their overall use and wellbeing were no different.",
       "lines": [
@@ -5645,6 +5751,28 @@
       "evidence": "guess-2020-media-literacy-tips#fig1 | Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al. (2020). A digital media literacy intervention increases discernment between mainstream and false news in the United States and India. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1920498117 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1542",
+      "wording": "Switching adults to a time-ordered feed cut time on the apps sharply, but did not change their political attitudes over three months.",
+      "lines": [
+        "Moving users from the algorithmic feed to a chronological feed substantially reduced the time they spent on the platforms.",
+        "The chronological feed did not significantly change political attitudes or knowledge during the three-month study.",
+        "Adults during one US election.",
+        "Run in partnership with the platform's owner."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "guess-2023-feed-algorithm-experiment | Guess AM, Malhotra N, Pan J, Barberá P, Allcott H, Brown T et al. (2023). How do social media feed algorithms affect attitudes and behavior in an election campaign?. Science. doi:10.1126/science.abp9364 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1310",
       "wording": "Nine in ten studies found that more screen time goes with shorter or later sleep in school-age children and teenagers.",
       "lines": [
@@ -5679,6 +5807,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hale-2015-screen-sleep-review#fig1 | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1557",
+      "wording": "Misogynist influencer content appealed to boys by playing on their fears about money and status, and was often treated as humour.",
+      "lines": [
+        "The content mainstreamed misogynistic ideas by tapping into boys' worries about their economic futures, offering dating and money advice.",
+        "The researchers suggest offering boys alternatives rather than simply attacking the influencer's messages, which can feed his rebel image.",
+        "Small focus group in London.",
+        "Describes appeal, not how many boys are affected."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "haslop-2024-teen-boys-misogynist-influencer | Haslop C, Ringrose J, Cambazoglu I, Milne B (2024). Mainstreaming the Manosphere’s Misogyny Through Affective Homosocial Currencies: Exploring How Teen Boys Navigate the Andrew Tate Effect. Social Media + Society. doi:10.1177/20563051241228811 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1483",
@@ -5790,6 +5940,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hinduja-2026-chatbot-risks-us-youth#fig2 | Hinduja S, Patchin JW (2026). Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth. Journal of Adolescence. doi:10.1002/jad.70164 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1543",
+      "wording": "Young women who engaged with an attractive peer's social media profile felt worse about their bodies afterwards.",
+      "lines": [
+        "Engaging with an attractive peer's profile increased negative body image, while engaging with a family member's did not.",
+        "Small effect.",
+        "Young adult women, not teenagers."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hogue-2019-engaging-attractive-peers-body-image | Hogue JV, Mills JS (2019). The effects of active social media engagement with peers on body image in young women. Body Image. doi:10.1016/j.bodyim.2018.11.002 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1352",
@@ -5929,6 +6100,28 @@
       "evidence": "ivie-2020-depressive-symptoms-meta | Ivie EJ, Pettitt A, Moses LJ, Allen NB (2020). A meta-analysis of the association between adolescent social media use and depressive symptoms. Journal of Affective Disorders. doi:10.1016/j.jad.2020.06.014 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1544",
+      "wording": "People could not tell AI-written personal profiles from human ones, because they relied on misleading clues.",
+      "lines": [
+        "Participants could not reliably identify AI-written self-presentations in work, hospitality and dating contexts.",
+        "People used flawed clues, such as first-person words or mentions of family, to decide that text was human-written.",
+        "Adults only.",
+        "AI writing has changed since."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "jakesch-2023-ai-language-heuristics | Jakesch M, Hancock JT, Naaman M (2023). Human heuristics for AI-generated language are flawed. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2208839120 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1312",
       "wording": "In babies and toddlers, more screen time goes with poorer sleep, but the quality of the evidence is very low.",
       "lines": [
@@ -6012,6 +6205,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "k-bis-2021-fooled-twice | Köbis NC, Doležalová B, Soraperra I (2021). Fooled twice: People cannot detect deepfakes but think they can. iScience. doi:10.1016/j.isci.2021.103364 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1558",
+      "wording": "Across Europe, parents have shifted from setting rules and restrictions towards talking with children and guiding their internet use.",
+      "lines": [
+        "Between 2010 and 2018, active guidance from parents rose in several European countries, while restrictive rules declined.",
+        "Based on children's reports of their parents' behaviour.",
+        "Differences between countries remain large."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kalmus-2022-parental-mediation-trends-europe | Kalmus V, Sukk M, Soo K (2022). Towards more active parenting: Trends in parental mediation of children’s internet use in European countries. Children & Society. doi:10.1111/chso.12553 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1314",
@@ -6214,6 +6428,65 @@
       "evidence": "kowalski-2014-cyberbullying-meta | Kowalski RM, Giumetti GW, Schroeder AN, Lattanner MR (2014). Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.. Psychological Bulletin. doi:10.1037/a0035618 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1545",
+      "wording": "People largely could not tell AI-written news stories from real ones, though reading them did little to change their views.",
+      "lines": [
+        "Individuals were largely unable to distinguish AI-generated news stories from human-written ones.",
+        "Reading the AI-generated stories did little to change people's policy views.",
+        "Used an older, weaker AI model.",
+        "Adults only."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kreps-2022-ai-generated-news | Kreps S, McCain RM, Brundage M (2022). All the News That’s Fit to Fabricate: AI-Generated Text as a Tool of Media Misinformation. Journal of Experimental Political Science. doi:10.1017/XPS.2020.37 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1559",
+      "wording": "Nearly half of young gamers had engaged with loot boxes, and those who bought or sold loot box items were more likely to show gambling problems.",
+      "lines": [
+        "Young people who bought or sold loot box items were more likely to be at-risk or problem gamblers.",
+        "One snapshot survey.",
+        "Cannot show which came first."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kristiansen-2020-loot-boxes-adolescent-gamers | Kristiansen S, Severin MC (2020). Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey. Addictive Behaviors. doi:10.1016/j.addbeh.2019.106254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1560",
+      "wording": "45.6% of young people who played games in the past year had engaged with loot boxes.",
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kristiansen-2020-loot-boxes-adolescent-gamers#fig1 | Kristiansen S, Severin MC (2020). Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey. Addictive Behaviors. doi:10.1016/j.addbeh.2019.106254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1378",
       "wording": "AI chatbots have an empathy gap: they can respond badly when children share personal things, so they need child-centred design.",
       "lines": [
@@ -6298,6 +6571,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "lain-2022-phishing-long-term | Lain D, Kostiainen K, Čapkun S (2022). Phishing in Organizations: Findings from a Large-Scale and Long-Term Study. 2022 IEEE Symposium on Security and Privacy (SP). doi:10.1109/sp46214.2022.9833766 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1546",
+      "wording": "Adults who took a one-week break from social media reported better wellbeing and less depression and anxiety than those who carried on.",
+      "lines": [
+        "A one-week break from social media improved wellbeing and reduced depression and anxiety compared with usual use.",
+        "Adults, not teenagers.",
+        "Only one week; participants knew which group they were in."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lambert-2022-one-week-social-media-break | Lambert J, Barnstable G, Minter E, Cooper J, McEwan D (2022). Taking a One-Week Break from Social Media Improves Well-Being, Depression, and Anxiety: A Randomized Controlled Trial. Cyberpsychology, Behavior, and Social Networking. doi:10.1089/cyber.2021.0324 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1486",
@@ -7345,6 +7639,27 @@
       "evidence": "oecd-2025-hows-life-children-digital-age | OECD (2025). How's Life for Children in the Digital Age?. OECD Publishing. doi:10.1787/0854b900-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1547",
+      "wording": "Across teenagers in a large national panel, social media use was not a strong predictor of life satisfaction; effects were small, two-way and differed by gender.",
+      "lines": [
+        "Social media effects on life satisfaction were small at best, ran in both directions over time, differed for girls and boys, and depended on how the data were analysed.",
+        "Self-reported social media use.",
+        "Data from the early twenty-tens."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "orben-2019-social-media-life-satisfaction-panel | Orben A, Dienlin T, Przybylski AK (2019). Social media’s enduring effect on adolescent life satisfaction. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1902058116 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
       "lines": [
@@ -7522,6 +7837,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1561",
+      "wording": "Influencers promoting unhealthy food made children eat more straight away, while influencers promoting vegetables had no effect.",
+      "lines": [
+        "Influencer marketing of unhealthy foods increased children's immediate food intake, but influencer promotion of vegetables did not change it.",
+        "Few studies, mostly short-term.",
+        "Lab settings may differ from real feeds."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "powell-2024-influencers-health-outcomes | Powell J, Pring T (2024). The impact of social media influencers on health outcomes: Systematic review. Social Science & Medicine. doi:10.1016/j.socscimed.2023.116472 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1469",
@@ -7785,6 +8121,27 @@
       "evidence": "reyes-2018-childrens-apps-tracking#fig1 | Reyes I, Wijesekera P, Reardon J, On AEB, Razaghpanah A, Vallina-Rodriguez N et al. (2018). “Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale. Proceedings on Privacy Enhancing Technologies. doi:10.1515/popets-2018-0021 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1548",
+      "wording": "An audit of YouTube found users consistently moving from milder to more extreme far-right channels over time.",
+      "lines": [
+        "Users consistently migrated from milder to more extreme content, and many who commented on far-right videos had earlier commented on milder channels.",
+        "Comments are a partial view of what people watch.",
+        "YouTube has changed its recommendations since 2019."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ribeiro-2020-youtube-radicalisation-audit | Ribeiro MH, Ottoni R, West R, Almeida VAF, Meira W (2020). Auditing radicalization pathways on YouTube. Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency. doi:10.1145/3351095.3372879 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1358",
       "wording": "US teenagers who spent more than three hours a day on social media were more likely to develop anxiety or low mood later.",
       "lines": [
@@ -7804,6 +8161,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "riehm-2019-internalizing-problems | Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al. (2019). Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2019.2325 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1549",
+      "wording": "Screen time is one of the clearest causes of weight gain in children, through eating while watching, food adverts and lost sleep.",
+      "lines": [
+        "Trials that reduced children's screen time in community settings reduced weight gain, showing cause and effect.",
+        "Screens appear to drive weight gain through eating while watching, exposure to food marketing, and shorter sleep.",
+        "Most trials focused on television.",
+        "Newer mobile media need more study."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "robinson-2017-screen-media-obesity | Robinson TN, Banda JA, Hale L, Lu AS, Fleming-Milici F, Calvert SL et al. (2017). Screen Media Exposure and Obesity in Children and Adolescents. Pediatrics. doi:10.1542/peds.2016-1758K Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1387",
@@ -7931,6 +8310,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "shannon-2022-problematic-social-media-meta | Shannon H, Bush K, Villeneuve PJ, Hellemans KG, Guimond S (2022). Problematic Social Media Use in Adolescents and Young Adults: Systematic Review and Meta-analysis. JMIR Mental Health. doi:10.2196/33450 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1562",
+      "wording": "Older adults are disproportionately targeted by fraudsters, and isolation, trust and changes in thinking make some more vulnerable.",
+      "lines": [
+        "Factors linked with fraud victimisation in older adults include cognitive decline, emotional and motivational changes, being very trusting, social isolation and lack of information about fraud.",
+        "Fraud against older adults is widely under-reported.",
+        "A narrative review without pooled numbers.",
+        "Little of the research was about online scams specifically."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "shao-2019-older-adults-fraud-review | Shao J, Zhang Q, Ren Y, Li X, Lin T (2019). Why are older adults victims of fraud? Current knowledge and prospects regarding older adults’ vulnerability to fraud. Journal of Elder Abuse & Neglect. doi:10.1080/08946566.2019.1625842 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1535",
@@ -8264,6 +8665,43 @@
       "evidence": "takahashi-2023-screen-time-age-one | Takahashi I, Obara T, Ishikuro M, Murakami K, Ueno F, Noda A et al. (2023). Screen Time at Age 1 Year and Communication and Problem-Solving Developmental Delay at 2 and 4 Years. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.3057 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1550",
+      "wording": "Five-year-olds with more than two hours of daily screen time were more likely to have attention and behaviour problems.",
+      "lines": [
+        "Average screen time was about an hour and a half a day at both three and five.",
+        "Parents reported both screen time and behaviour.",
+        "The very wide range of the estimate means the true size is uncertain."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tamana-2019-preschool-inattention-child-cohort | Tamana SK, Ezeugwu V, Chikuma J, Lefebvre DL, Azad MB, Moraes TJ et al. (2019). Screen-time is associated with inattention problems in preschoolers: Results from the CHILD birth cohort study. PLOS ONE. doi:10.1371/journal.pone.0213995 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1551",
+      "wording": "Children with more than two hours a day of screen time were 5.9 times more likely to have clinically significant inattention problems than those with under half an hour.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tamana-2019-preschool-inattention-child-cohort#fig1 | Tamana SK, Ezeugwu V, Chikuma J, Lefebvre DL, Azad MB, Moraes TJ et al. (2019). Screen-time is associated with inattention problems in preschoolers: Results from the CHILD birth cohort study. PLOS ONE. doi:10.1371/journal.pone.0213995 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1505",
       "wording": "School studies of generative AI report risks to children's wellbeing, independent thinking and creativity, and point to ways of reducing them.",
       "lines": [
@@ -8384,6 +8822,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "thorell-2024-adhd-longitudinal-review | Thorell LB, Burén J, Ström Wiman J, Sandberg D, Nutley SB (2024). Longitudinal associations between digital media use and ADHD symptoms in children and adolescents: a systematic literature review. European Child & Adolescent Psychiatry. doi:10.1007/s00787-022-02130-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1552",
+      "wording": "Side-by-side 'Instagram versus reality' posts left young women less dissatisfied with their bodies than idealised images.",
+      "lines": [
+        "Viewing 'Instagram vs reality' or natural images led to less body dissatisfaction than viewing idealised images.",
+        "Young adult women, not teenagers.",
+        "Short-term effect only."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tiggemann-2020-instagram-vs-reality | Tiggemann M, Anderberg I (2020). Social media is not real: The effect of ‘Instagram vs reality’ images on women’s social comparison and body image. New Media & Society. doi:10.1177/1461444819888720 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1454",
@@ -8835,6 +9294,27 @@
       "evidence": "zendle-2019-adolescents-loot-boxes#fig1 | Zendle D, Meyer R, Over H (2019). Adolescents and loot boxes: links with problem gambling and motivations for purchase. Royal Society Open Science. doi:10.1098/rsos.190049 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1553",
+      "wording": "Students who accept AI answers without question risk weaker critical thinking and reasoning, according to an early review.",
+      "lines": [
+        "Over-reliance on AI dialogue systems was linked with weaker decision-making, critical thinking and analytical reasoning in students.",
+        "Few studies, mainly university students.",
+        "Early research on a fast-changing technology."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "zhai-2024-over-reliance-ai-dialogue | Zhai C, Wibowo S, Li LD (2024). The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. Smart Learning Environments. doi:10.1186/s40561-024-00316-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1509",
       "wording": "Purpose-built AI mental health chatbots have been tested in trials, mostly with adults, which differs from children using general chatbots for comfort.",
       "lines": [
@@ -8875,6 +9355,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "zhou-2022-online-social-support | Zhou Z, Cheng Q (2022). Relationship between online social support and adolescents’ mental health: A systematic review and meta‐analysis. Journal of Adolescence. doi:10.1002/jad.12031 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1554",
+      "wording": "Babies who watched more baby DVDs knew fewer words, while no such link was seen in toddlers.",
+      "lines": [
+        "Among babies aged 8 to 16 months, each daily hour of baby DVDs or videos was linked with lower vocabulary scores.",
+        "One survey at one point in time.",
+        "Parents reported both viewing and vocabulary."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "zimmerman-2007-baby-dvds-language | Zimmerman FJ, Christakis DA, Meltzoff AN (2007). Associations between Media Viewing and Language Development in Children Under Age 2 Years. The Journal of Pediatrics. doi:10.1016/j.jpeds.2007.04.071 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-269",

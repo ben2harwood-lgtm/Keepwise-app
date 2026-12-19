@@ -2338,6 +2338,68 @@
       "doi": "10.1111/bjet.13334"
     },
     {
+      "id": "zhai-2024-over-reliance-ai-dialogue",
+      "title": "The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review",
+      "publisher": "Smart Learning Environments",
+      "published": "2024-06-18",
+      "url": "https://doi.org/10.1186/s40561-024-00316-7",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of how over-reliance on AI chat tools affects students' decision-making, critical thinking and reasoning.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2024,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Students who accept AI answers without question risk weaker critical thinking and reasoning, according to an early review.",
+      "authors": "Zhai C, Wibowo S, Li LD",
+      "venue": "Smart Learning Environments",
+      "caveats": [
+        "Few studies, mainly university students.",
+        "Early research on a fast-changing technology."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "zhai-2024-over-reliance-ai-dialogue-1",
+          "statement": "Over-reliance on AI dialogue systems was linked with weaker decision-making, critical thinking and analytical reasoning in students.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Students in 14 studies",
+          "geography": "International",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Smart Learning Environments, 2024-06-18",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only 14 studies, mostly in higher education."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 14,
+        "unit": "studies"
+      },
+      "doi": "10.1186/s40561-024-00316-7"
+    },
+    {
       "id": "cao-2026-children-trust-technology-meta",
       "title": "Children’s selective trust in technological informants: A meta-analysis.",
       "publisher": "Developmental Psychology",
@@ -2923,6 +2985,66 @@
       "doi": "10.1111/cdev.13708"
     },
     {
+      "id": "ali-2021-middle-school-generative-ai-literacy",
+      "title": "Children as creators, thinkers and citizens in an AI-driven future",
+      "publisher": "Computers and Education: Artificial Intelligence",
+      "published": "2021",
+      "url": "https://doi.org/10.1016/j.caeai.2021.100040",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Taught middle schoolers how generative AI makes images and fake media, and discussed misinformation.",
+      "topics": [
+        "ai-literacy",
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2021,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "After hands-on lessons, middle schoolers understood that AI-made media can look believable without being true.",
+      "authors": "Ali S, DiPaola D, Lee I, Sindato V, Kim G, Blumofe R et al.",
+      "venue": "Computers and Education: Artificial Intelligence",
+      "caveats": [
+        "Small group, no comparison.",
+        "Before today's generative AI tools."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ali-2021-middle-school-generative-ai-literacy-1",
+          "statement": "Students showed they understood that generative media can be believable but not true, and can spread misinformation.",
+          "question": "What do children need to understand about AI?",
+          "population": "Middle school students in AI learning activities",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers and Education: Artificial Intelligence, 2021",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small classroom study without a comparison group."
+        }
+      ],
+      "sample": {
+        "n": 38,
+        "unit": "middle school students"
+      },
+      "doi": "10.1016/j.caeai.2021.100040"
+    },
+    {
       "id": "ng-2021-conceptualizing-ai-literacy",
       "title": "Conceptualizing AI literacy: An exploratory review",
       "publisher": "Computers and Education: Artificial Intelligence",
@@ -3186,6 +3308,87 @@
       "doi": "10.1093/cybsec/tyad011"
     },
     {
+      "id": "jakesch-2023-ai-language-heuristics",
+      "title": "Human heuristics for AI-generated language are flawed",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2023-03-14",
+      "url": "https://doi.org/10.1073/pnas.2208839120",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Six experiments asking people to tell AI-written personal profiles from human-written ones.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People could not tell AI-written personal profiles from human ones, because they relied on misleading clues.",
+      "authors": "Jakesch M, Hancock JT, Naaman M",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Adults only.",
+        "AI writing has changed since."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "jakesch-2023-ai-language-heuristics-1",
+          "statement": "Participants could not reliably identify AI-written self-presentations in work, hospitality and dating contexts.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults judging written self-descriptions",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2023-03-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Six experiments with a large total sample."
+        },
+        {
+          "id": "jakesch-2023-ai-language-heuristics-2",
+          "statement": "People used flawed clues, such as first-person words or mentions of family, to decide that text was human-written.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults judging written self-descriptions",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2023-03-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Shows why intuition fails; adults only."
+        }
+      ],
+      "sample": {
+        "n": 4600,
+        "unit": "participants in six experiments"
+      },
+      "doi": "10.1073/pnas.2208839120"
+    },
+    {
       "id": "miller-2023-ai-hyperrealism",
       "title": "AI Hyperrealism: Why AI Faces Are Perceived as More Real Than Human Ones",
       "publisher": "Psychological Science",
@@ -3399,6 +3602,82 @@
         }
       ],
       "doi": "10.1073/pnas.2110013119"
+    },
+    {
+      "id": "kreps-2022-ai-generated-news",
+      "title": "All the News That’s Fit to Fabricate: AI-Generated Text as a Tool of Media Misinformation",
+      "publisher": "Journal of Experimental Political Science",
+      "published": "2022",
+      "url": "https://doi.org/10.1017/XPS.2020.37",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Three experiments testing whether people found AI-written news stories credible compared with real ones.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People largely could not tell AI-written news stories from real ones, though reading them did little to change their views.",
+      "authors": "Kreps S, McCain RM, Brundage M",
+      "venue": "Journal of Experimental Political Science",
+      "caveats": [
+        "Used an older, weaker AI model.",
+        "Adults only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kreps-2022-ai-generated-news-1",
+          "statement": "Individuals were largely unable to distinguish AI-generated news stories from human-written ones.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in three online experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Experimental Political Science, 2022",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Three experiments with an older AI model."
+        },
+        {
+          "id": "kreps-2022-ai-generated-news-2",
+          "statement": "Reading the AI-generated stories did little to change people's policy views.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in three online experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Experimental Political Science, 2022",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Short exposure in an experiment."
+        }
+      ],
+      "doi": "10.1017/XPS.2020.37"
     },
     {
       "id": "nightingale-2022-ai-faces",

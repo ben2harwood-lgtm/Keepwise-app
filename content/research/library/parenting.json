@@ -216,6 +216,62 @@
       "doi": "10.1038/s41390-024-03243-y"
     },
     {
+      "id": "ali-2020-parental-control-security-risks",
+      "title": "Betrayed by the Guardian: Security and Privacy Risks of Parental Control Solutions",
+      "publisher": "Annual Computer Security Applications Conference",
+      "published": "2020-12-07",
+      "url": "https://doi.org/10.1145/3427228.3427287",
+      "kind": "study",
+      "where": "International",
+      "method": "Systematically tested the security and privacy of a range of parental control products.",
+      "topics": [
+        "parental-controls",
+        "privacy-and-data"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "International",
+      "headline": "Testing of parental control tools found widespread security and privacy flaws that could leak family data or let an attacker take over.",
+      "authors": "Ali S, Elgharabawy M, Duchaussoy Q, Mannan M, Youssef A",
+      "venue": "Annual Computer Security Applications Conference",
+      "caveats": [
+        "Products tested in 2020 may have changed.",
+        "A technical audit, not a study of families."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ali-2020-parental-control-security-risks-1",
+          "statement": "Security and privacy problems were widespread across the parental control tools tested, including ways private information could leak or an attacker could take control.",
+          "question": "Do parental controls work?",
+          "population": "Parental control routers, Windows apps, Chrome extensions and Android apps",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Annual Computer Security Applications Conference, 2020-12-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A technical test of products available in 2020; specific products may have been fixed since."
+        }
+      ],
+      "doi": "10.1145/3427228.3427287"
+    },
+    {
       "id": "ghosh-2018-children-views-parental-control-apps",
       "title": "Safety vs. Surveillance",
       "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
@@ -464,6 +520,64 @@
         "unit": "caregivers observed"
       },
       "doi": "10.1542/peds.2013-3703"
+    },
+    {
+      "id": "kalmus-2022-parental-mediation-trends-europe",
+      "title": "Towards more active parenting: Trends in parental mediation of children’s internet use in European countries",
+      "publisher": "Children & Society",
+      "published": "2022-09",
+      "url": "https://doi.org/10.1111/chso.12553",
+      "kind": "survey",
+      "where": "12 European countries",
+      "method": "Compared children's reports of how their parents guide their internet use in 2010 and 2018.",
+      "topics": [
+        "talking-with-children",
+        "parental-controls"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "survey",
+      "country": "12 European countries",
+      "headline": "Across Europe, parents have shifted from setting rules and restrictions towards talking with children and guiding their internet use.",
+      "authors": "Kalmus V, Sukk M, Soo K",
+      "venue": "Children & Society",
+      "caveats": [
+        "Based on children's reports of their parents' behaviour.",
+        "Differences between countries remain large."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kalmus-2022-parental-mediation-trends-europe-1",
+          "statement": "Between 2010 and 2018, active guidance from parents rose in several European countries, while restrictive rules declined.",
+          "question": "Does talking about life online make a difference?",
+          "population": "Children aged 11 to 16 in 12 European countries (EU Kids Online)",
+          "geography": "12 European countries",
+          "period": "2010 and 2018 survey waves",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Children & Society, 2022-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Large repeated surveys across 12 countries, though countries differed widely."
+        }
+      ],
+      "doi": "10.1111/chso.12553"
     }
   ]
 }

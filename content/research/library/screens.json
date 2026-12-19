@@ -2946,6 +2946,93 @@
       "doi": "10.1001/jamapediatrics.2018.5056"
     },
     {
+      "id": "tamana-2019-preschool-inattention-child-cohort",
+      "title": "Screen-time is associated with inattention problems in preschoolers: Results from the CHILD birth cohort study",
+      "publisher": "PLOS ONE",
+      "published": "2019-04-17",
+      "url": "https://doi.org/10.1371/journal.pone.0213995",
+      "kind": "study",
+      "where": "Canada",
+      "method": "Compared parent-reported screen time at three and five with behaviour checklists at age five.",
+      "topics": [
+        "screen-time-under-5",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "Canada",
+      "headline": "Five-year-olds with more than two hours of daily screen time were more likely to have attention and behaviour problems.",
+      "authors": "Tamana SK, Ezeugwu V, Chikuma J, Lefebvre DL, Azad MB, Moraes TJ et al.",
+      "venue": "PLOS ONE",
+      "caveats": [
+        "Parents reported both screen time and behaviour.",
+        "The very wide range of the estimate means the true size is uncertain."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tamana-2019-preschool-inattention-child-cohort-1",
+          "statement": "Children with more than two hours a day of screen time were 5.9 times more likely to have clinically significant inattention problems than those with under half an hour.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in the Canadian CHILD birth cohort, screen time at three and five",
+          "geography": "Canada",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, PLOS ONE, 2019-04-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Children in the CHILD cohort at age five",
+          "figure": {
+            "value": 5.9,
+            "unit": "x",
+            "of": "more likely to have inattention problems"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One cohort; few children were in the highest group, so the estimate is imprecise."
+        },
+        {
+          "id": "tamana-2019-preschool-inattention-child-cohort-2",
+          "statement": "Average screen time was about an hour and a half a day at both three and five.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in the Canadian CHILD birth cohort, screen time at three and five",
+          "geography": "Canada",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, PLOS ONE, 2019-04-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "sample": {
+        "n": 2322,
+        "unit": "children"
+      },
+      "doi": "10.1371/journal.pone.0213995",
+      "keyClaim": "tamana-2019-preschool-inattention-child-cohort-1"
+    },
+    {
       "id": "who-2019-under-5-activity-sleep-screens",
       "title": "To grow up healthy, children need to sit less and play more",
       "publisher": "World Health Organization",
@@ -3083,6 +3170,205 @@
         "unit": "four-year-olds"
       },
       "doi": "10.1542/peds.2010-1919"
+    },
+    {
+      "id": "deloache-2010-baby-media-learning",
+      "title": "Do Babies Learn From Baby Media?",
+      "publisher": "Psychological Science",
+      "published": "2010-11",
+      "url": "https://doi.org/10.1177/0956797610384145",
+      "kind": "study",
+      "where": "United States",
+      "method": "Randomly assigned babies to watch a popular word-learning DVD for a month, with or without a parent, or to have parents teach the words in daily life.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2010,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Babies learned no more words from a month of a popular baby DVD than babies who never watched it; parents teaching in everyday life worked best.",
+      "authors": "DeLoache JS, Chiong C, Sherman K, Islam N, Vanderborght M, Troseth GL et al.",
+      "venue": "Psychological Science",
+      "caveats": [
+        "One DVD and a small sample.",
+        "Tested words only, over one month."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "deloache-2010-baby-media-learning-1",
+          "statement": "Babies who watched the word-learning DVD did not learn more words than a control group, and the most learning happened when parents taught the words during everyday activities.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Babies aged 12 to 18 months and their parents",
+          "geography": "United States",
+          "period": "Published 2010",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2010-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One randomised experiment with a single DVD."
+        },
+        {
+          "id": "deloache-2010-baby-media-learning-2",
+          "statement": "Parents who liked the DVD tended to overestimate how much their child had learned from it.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Babies aged 12 to 18 months and their parents",
+          "geography": "United States",
+          "period": "Published 2010",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2010-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One study."
+        }
+      ],
+      "doi": "10.1177/0956797610384145"
+    },
+    {
+      "id": "zimmerman-2007-baby-dvds-language",
+      "title": "Associations between Media Viewing and Language Development in Children Under Age 2 Years",
+      "publisher": "The Journal of Pediatrics",
+      "published": "2007-10",
+      "url": "https://doi.org/10.1016/j.jpeds.2007.04.071",
+      "kind": "study",
+      "where": "United States",
+      "method": "Telephone survey of parents about their babies' viewing and a standard checklist of words the child knew.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2007,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Babies who watched more baby DVDs knew fewer words, while no such link was seen in toddlers.",
+      "authors": "Zimmerman FJ, Christakis DA, Meltzoff AN",
+      "venue": "The Journal of Pediatrics",
+      "caveats": [
+        "One survey at one point in time.",
+        "Parents reported both viewing and vocabulary."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "zimmerman-2007-baby-dvds-language-1",
+          "statement": "Among babies aged 8 to 16 months, each daily hour of baby DVDs or videos was linked with lower vocabulary scores.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "US parents of children aged 2 to 24 months",
+          "geography": "United States",
+          "period": "Survey February 2006",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Journal of Pediatrics, 2007-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey; parents who use more baby videos may differ in other ways."
+        }
+      ],
+      "sample": {
+        "n": 1008,
+        "unit": "parents of children under two"
+      },
+      "doi": "10.1016/j.jpeds.2007.04.071",
+      "pmid": "17889070"
+    },
+    {
+      "id": "christakis-2004-early-tv-attention",
+      "title": "Early Television Exposure and Subsequent Attentional Problems in Children",
+      "publisher": "Pediatrics",
+      "published": "2004-04-01",
+      "url": "https://doi.org/10.1542/peds.113.4.708",
+      "kind": "study",
+      "where": "United States",
+      "method": "Tested whether hours of television at ages one and three predicted attention problems at age seven.",
+      "topics": [
+        "screen-time-under-5",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2004,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "An early, influential study found that each extra daily hour of television at ages one and three went with a higher chance of attention problems at seven.",
+      "authors": "Christakis DA, Zimmerman FJ, DiGiuseppe DL, McCarty CA",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Television only, from the late twentieth century.",
+        "Observational; family factors could explain part of the link."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "christakis-2004-early-tv-attention-1",
+          "statement": "Each additional hour of daily television at ages one and three was linked with a higher chance of attention problems at age seven.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "US children in a national survey, television at ages one and three",
+          "geography": "United States",
+          "period": "Published 2004",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2004-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "An older observational study of television only; family factors could explain part of the link."
+        }
+      ],
+      "sample": {
+        "n": 1345,
+        "unit": "children"
+      },
+      "doi": "10.1542/peds.113.4.708"
     },
     {
       "id": "jiang-2024-short-video-sleep",

@@ -986,6 +986,86 @@
       "doi": "10.1111/cch.12701"
     },
     {
+      "id": "robinson-2017-screen-media-obesity",
+      "title": "Screen Media Exposure and Obesity in Children and Adolescents",
+      "publisher": "Pediatrics",
+      "published": "2017-11-01",
+      "url": "https://doi.org/10.1542/peds.2016-1758K",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Review of research on screen media and obesity, including trials that reduced screen time.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Screen time is one of the clearest causes of weight gain in children, through eating while watching, food adverts and lost sleep.",
+      "authors": "Robinson TN, Banda JA, Hale L, Lu AS, Fleming-Milici F, Calvert SL et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Most trials focused on television.",
+        "Newer mobile media need more study."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "robinson-2017-screen-media-obesity-1",
+          "statement": "Trials that reduced children's screen time in community settings reduced weight gain, showing cause and effect.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children and adolescents",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2017-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Supported by randomised trials, though mostly of television."
+        },
+        {
+          "id": "robinson-2017-screen-media-obesity-2",
+          "statement": "Screens appear to drive weight gain through eating while watching, exposure to food marketing, and shorter sleep.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children and adolescents",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2017-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Mechanisms are supported by different kinds of studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1542/peds.2016-1758K"
+    },
+    {
       "id": "tremblay-2011-sedentary-behaviour-review",
       "title": "Systematic review of sedentary behaviour and health indicators in school-aged children and youth",
       "publisher": "International Journal of Behavioral Nutrition and Physical Activity",
