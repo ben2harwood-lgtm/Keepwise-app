@@ -4110,6 +4110,70 @@
       "withdrawWhen": "Epic changes the permissions or the supporting record expires or is withdrawn."
     },
     {
+      "id": "CLM-3217",
+      "wording": "Safer Internet Day – Who’s calling?\n\nPlay in pairs with a grown-up. Leave phones aside. Use only the made-up story below. Keep real names, numbers and code words private. There’s nothing to write down or send.",
+      "sources": [
+        "docs/launch/safer-internet-day-DRAFT.md"
+      ],
+      "surfaces": [
+        "Safer Internet Day family activity (print draft)"
+      ],
+      "kind": "privacy",
+      "evidence": "The paper activity uses a fictional call and spoken answers only. There are no forms, fields, links or return instructions.",
+      "scope": "Title and instructions for an adult and child at home.",
+      "owner": "S2 Hosting and release",
+      "status": "pending-ben",
+      "withdrawWhen": "The activity requests real details, device use or a submitted response."
+    },
+    {
+      "id": "CLM-3218",
+      "wording": "1. Take the call\n\nGrown-up, pretend you’re calling from a new number. Read this aloud.\n\n“It’s me! I’ve missed the bus. Can you send me money for a taxi? I’ll give you a number to ring me back on.”\n\nPartner, what would you say? Try it aloud before you read on.",
+      "sources": [
+        "docs/launch/safer-internet-day-DRAFT.md"
+      ],
+      "surfaces": [
+        "Safer Internet Day family activity (print draft)"
+      ],
+      "kind": "boundary",
+      "evidence": "The fictional request adapts the unfamiliar number and travel money scenario in app/code-word/page.tsx.",
+      "scope": "Pretend call for two readers. No real call or payment.",
+      "owner": "S2 Hosting and release",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario or the source exercise changes."
+    },
+    {
+      "id": "CLM-3219",
+      "wording": "2. Swap roles\n\nRead the call again with the roles reversed. This time the caller adds, “I even know our family code word!”\n\nDoes that change your answer? Which number would you use to check?\n\nTry saying, “I’ll hang up and call you back.” Pretend to hang up. Point to your choice and say why.\n\nA. The number the caller just gave me.\n\nB. The number I already had saved for that person.\n\nChoose B. Even if the caller knows the word, call back on the number you already trust before sending any money.",
+      "sources": [
+        "docs/launch/safer-internet-day-DRAFT.md"
+      ],
+      "surfaces": [
+        "Safer Internet Day family activity (print draft)"
+      ],
+      "kind": "boundary",
+      "evidence": "app/code-word/page.tsx and the fk-callback line in components/free-tools/pact-content.ts use an existing number even when a caller sounds familiar.",
+      "scope": "Callback rehearsal only. The word does not establish identity.",
+      "owner": "S2 Hosting and release",
+      "status": "pending-ben",
+      "withdrawWhen": "The callback rule, choices or guidance change."
+    },
+    {
+      "id": "CLM-3220",
+      "wording": "3. Make a family promise\n\nImagine you stayed on the call. Tell your grown-up, “I said I’d send the money. I’m worried you’ll be cross.”\n\nGrown-up, try saying, “I’m glad you told me. We’ll work it out together.”\n\nNow finish this together in your own words. “When someone wants us to hurry, we’ll …”\n\nWhat would you want to hear if you were the one asking for help?",
+      "sources": [
+        "docs/launch/safer-internet-day-DRAFT.md"
+      ],
+      "surfaces": [
+        "Safer Internet Day family activity (print draft)"
+      ],
+      "kind": "boundary",
+      "evidence": "The opening of components/free-tools/pact-content.ts and step 7 of app/first-hour/page.tsx support asking for help without blame.",
+      "scope": "Family conversation only, with no incident reporting or collection of answers.",
+      "owner": "S2 Hosting and release",
+      "status": "pending-ben",
+      "withdrawWhen": "The pact, first-hour guidance or family dialogue changes."
+    },
+    {
       "id": "CLM-3215",
       "wording": "Epic payment approval does not cover payments through another platform or purchases made with in-game currency.",
       "sources": [
