@@ -2,6 +2,97 @@
   "$comment": "Research hub records, theme 'money'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
   "sources": [
     {
+      "id": "xiao-2024-loot-box-disclosure-china",
+      "title": "Gaming the system: suboptimal compliance with loot box probability disclosure regulations in China",
+      "publisher": "Behavioural Public Policy",
+      "published": "2024-07",
+      "url": "https://doi.org/10.1017/bpp.2021.23",
+      "kind": "study",
+      "where": "China",
+      "method": "Checked the top-grossing games for loot boxes and how clearly they disclosed the odds of winning.",
+      "topics": [
+        "gambling-and-loot-boxes",
+        "in-app-spending"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "cross-sectional",
+      "country": "China",
+      "headline": "Almost all top-grossing games in China contained loot boxes, including most rated for twelve and over, and few showed the odds prominently.",
+      "authors": "Xiao LY, Henderson LL, Yang Y, Newall PWS",
+      "venue": "Behavioural Public Policy",
+      "caveats": [
+        "One country's app store at one point in time.",
+        "Counts games, not how often children buy."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "xiao-2024-loot-box-disclosure-china-1",
+          "statement": "Loot boxes were found in 91 of the 100 highest-grossing iPhone games in China.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "The 100 highest-grossing iPhone games in China",
+          "geography": "China",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Behavioural Public Policy, 2024-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "The 100 highest-grossing iPhone games in China",
+          "figure": {
+            "value": 91,
+            "unit": "%",
+            "of": "of top-grossing games had loot boxes"
+          }
+        },
+        {
+          "id": "xiao-2024-loot-box-disclosure-china-2",
+          "statement": "Only 5.5% of games showed the odds automatically on the purchase page, the most prominent way.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "The 100 highest-grossing iPhone games in China",
+          "geography": "China",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Behavioural Public Policy, 2024-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Top-grossing Chinese iPhone games with loot boxes",
+          "figure": {
+            "value": 5.5,
+            "unit": "%",
+            "of": "showed odds prominently"
+          }
+        }
+      ],
+      "sample": {
+        "n": 100,
+        "unit": "top-grossing iPhone games"
+      },
+      "doi": "10.1017/bpp.2021.23",
+      "keyClaim": "xiao-2024-loot-box-disclosure-china-1"
+    },
+    {
       "id": "gonz-lez-cabrera-2023-loot-boxes-prospective",
       "title": "Loot box purchases and their relationship with internet gaming disorder and online gambling disorder in adolescents: A prospective study",
       "publisher": "Computers in Human Behavior",
@@ -118,6 +209,84 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1177/14614448211027175"
+    },
+    {
+      "id": "xiao-2022-loot-box-regulation-approaches",
+      "title": "Regulating Gambling-Like Video Game Loot Boxes: a Public Health Framework Comparing Industry Self-Regulation, Existing National Legal Approaches, and Other Potential Approaches",
+      "publisher": "Current Addiction Reports",
+      "published": "2022-07-26",
+      "url": "https://doi.org/10.1007/s40429-022-00424-9",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Review comparing national laws and industry self-regulation of loot boxes, using a public health framework.",
+      "topics": [
+        "gambling-and-loot-boxes",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Countries regulate loot boxes very differently, from an effective ban in Belgium to disclosure rules in China, while the UK has largely waited and watched.",
+      "authors": "Xiao LY, Henderson LL, Nielsen RKL, Newall PWS",
+      "venue": "Current Addiction Reports",
+      "caveats": [
+        "Policies have changed since 2022.",
+        "A narrative review."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "xiao-2022-loot-box-regulation-approaches-1",
+          "statement": "Belgium has effectively banned paid loot boxes, China requires the odds to be published, and most other countries, including the UK, have not regulated their sale.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "Loot box regulation across countries",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Current Addiction Reports, 2022-07-26",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A review of policy as it stood in 2022; laws are changing."
+        },
+        {
+          "id": "xiao-2022-loot-box-regulation-approaches-2",
+          "statement": "Industry self-regulation appears to achieve lower compliance than comparable national laws.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "Loot box regulation across countries",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Current Addiction Reports, 2022-07-26",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Based on a small number of compliance studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1007/s40429-022-00424-9"
     },
     {
       "id": "garea-2021-loot-box-meta",

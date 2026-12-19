@@ -915,6 +915,71 @@
       "doi": "10.1016/j.socscimed.2023.116472"
     },
     {
+      "id": "evans-2023-game-influencer-food-marketing-meta",
+      "title": "A systematic review and meta‐analysis of the effect of digital game‐based or influencer food and non‐alcoholic beverage marketing on children and adolescents: Exploring hierarchy of effects outcomes",
+      "publisher": "Obesity Reviews",
+      "published": "2023-12",
+      "url": "https://doi.org/10.1111/obr.13630",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on food marketing through games and influencers and its effect on children's preferences and eating.",
+      "topics": [
+        "influencers",
+        "livestreaming",
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Food marketing through influencers and games made children like the foods more and eat more of them.",
+      "authors": "Evans RK, Christiansen P, Finlay A, Jones A, Maden M, Boyland E",
+      "venue": "Obesity Reviews",
+      "caveats": [
+        "Few studies of livestreaming itself.",
+        "Mostly short-term outcomes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "evans-2023-game-influencer-food-marketing-meta-1",
+          "statement": "Food marketing through influencers and digital games was linked with more positive attitudes to the foods and greater consumption.",
+          "question": "How do influencers and online ads affect children?",
+          "population": "Young people aged 18 and under in 22 studies",
+          "geography": "International",
+          "period": "Search March 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Obesity Reviews, 2023-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A meta-analysis of 20 studies, though few looked at livestreams specifically."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 22,
+        "unit": "studies"
+      },
+      "doi": "10.1111/obr.13630"
+    },
+    {
       "id": "coates-2019-influencer-snacks",
       "title": "Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial",
       "publisher": "Pediatrics",
@@ -1031,6 +1096,95 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.3389/fpsyg.2019.02685"
+    },
+    {
+      "id": "shen-2026-scamp-social-media-depression-anxiety",
+      "title": "Social networking site use, depressive and anxiety symptoms in adolescents: evidence from a longitudinal cohort study (SCAMP)",
+      "publisher": "BMC Medicine",
+      "published": "2026-02-03",
+      "url": "https://doi.org/10.1186/s12916-026-04667-5",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Followed pupils from 31 London schools to see whether social media time at 11 to 12 predicted later depression and anxiety, and whether sleep explained it.",
+      "topics": [
+        "social-media-mental-health",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "longitudinal",
+      "country": "United Kingdom",
+      "headline": "London pupils who spent more than three hours a day on social media at eleven or twelve had more depression and anxiety symptoms a few years later, partly through lost sleep.",
+      "authors": "Shen C, Girela-Serrano BM, Di Simplicio M, Spiers A, Dumontheil I, Thomas MSC et al.",
+      "venue": "BMC Medicine",
+      "caveats": [
+        "Social media time was self-reported.",
+        "Observational; other factors may play a part."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "shen-2026-scamp-social-media-depression-anxiety-1",
+          "statement": "Compared with half an hour a day or less, more than 3 hours a day of social media at age 11 to 12 was linked with higher odds of clinically significant depressive and anxiety symptoms two to three years later.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "London secondary pupils followed from age 11 to 12 until 13 to 15",
+          "geography": "United Kingdom",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Medicine, 2026-02-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "2,350 London pupils aged 11 to 12 at the start",
+          "figure": {
+            "value": 3,
+            "unit": "hours",
+            "of": "a day of social media"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "A large school cohort with follow-up, but social media time was self-reported."
+        },
+        {
+          "id": "shen-2026-scamp-social-media-depression-anxiety-2",
+          "statement": "Too little sleep on school nights and taking longer to fall asleep explained part of the link.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "London secondary pupils followed from age 11 to 12 until 13 to 15",
+          "geography": "United Kingdom",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Medicine, 2026-02-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Mediation analyses rest on assumptions about cause."
+        }
+      ],
+      "sample": {
+        "n": 2350,
+        "unit": "adolescents at 31 London schools"
+      },
+      "doi": "10.1186/s12916-026-04667-5",
+      "keyClaim": "shen-2026-scamp-social-media-depression-anxiety-1"
     },
     {
       "id": "t-lb-ll-2026-social-media-umbrella-power",

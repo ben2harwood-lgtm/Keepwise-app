@@ -4111,6 +4111,28 @@
       "evidence": "abrahamsson-2026-smartphone-bans-outcomes | Abrahamsson S (2026). Smartphone Bans, Student Outcomes and Mental Health. Journal of Human Resources. doi:10.3368/jhr.0224-13403r2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1571",
+      "wording": "A whole-school restorative programme did not change outcomes overall, but students who actually experienced restorative practices reported less cyberbullying.",
+      "lines": [
+        "The programme did not produce significant changes in treatment schools overall.",
+        "Students who reported more experience of restorative practices had better school climate and less cyberbullying victimisation.",
+        "Mostly white students in one US area.",
+        "Programme delivery varied between schools."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "acosta-2019-restorative-practices-rct | Acosta J, Chinman M, Ebener P, Malone PS, Phillips A, Wilks A (2019). Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention. Journal of Youth and Adolescence. doi:10.1007/s10964-019-01013-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1300",
       "wording": "Overall screen time was not linked with school results, but more television and gaming were linked with slightly lower grades.",
       "lines": [
@@ -4151,6 +4173,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1563",
+      "wording": "Eye specialists warn that some online trends, such as putting substances in eyes or sun-gazing, can seriously damage teenagers' sight.",
+      "lines": [
+        "Most internet challenges are harmless, but some eye-related trends pose serious risks to teenagers seeking peer approval.",
+        "A narrative review, not a systematic count.",
+        "Does not estimate how many children are harmed."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "al-2024-tiktok-eye-challenges | Al Hassan S, Bou Ghannam A, S.Saade J (2024). An Emerging Ophthalmology Challenge: A Narrative Review of TikTok Trends Impacting Eye Health Among Children and Adolescents. Ophthalmology and Therapy. doi:10.1007/s40123-024-00885-3 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1555",
@@ -4446,6 +4489,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "bick-2026-what-work-genai-does | Bick A, Blandin A, Deming D, Schumacher T (2026). What Work Does Generative AI Do?. National Bureau of Economic Research. doi:10.3386/w35677 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1564",
+      "wording": "People judged online harassment as more deserved when the target had done wrong, but seeing someone step in reduced that.",
+      "lines": [
+        "People saw online harassment as more deserved and justified when the target had committed an offence.",
+        "Seeing a bystander intervene reduced how justified people thought the harassment was.",
+        "Adults, not children.",
+        "Measured attitudes, not behaviour."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "blackwell-2018-harassment-perceived-justified | Blackwell L, Chen T, Schoenebeck S, Lampe C (2018). When Online Harassment Is Perceived as Justified. Proceedings of the International AAAI Conference on Web and Social Media. doi:10.1609/icwsm.v12i1.15036 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1409",
@@ -4892,6 +4957,28 @@
       "evidence": "chaarani-2022-gaming-cognition | Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP (2022). Association of Video Gaming With Cognitive Performance Among Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.35721 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1565",
+      "wording": "About one in ten secondary students had taken part in doxing, and girls and boys tended to look for different kinds of information.",
+      "lines": [
+        "Just over one in ten students had engaged in doxing.",
+        "Girls were more likely to seek social information about others, while boys were more likely to seek identifying details and where someone lives.",
+        "One city.",
+        "Does not measure the harm to those targeted."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "chen-2019-adolescent-doxing | Chen M, Cheung ASY, Chan KL (2019). Doxing: What Adolescents Look for and Their Intentions. International Journal of Environmental Research and Public Health. doi:10.3390/ijerph16020218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1540",
       "wording": "An early, influential study found that each extra daily hour of television at ages one and three went with a higher chance of attention problems at seven.",
       "lines": [
@@ -5183,6 +5270,27 @@
       "evidence": "dibben-2023-device-use-sleep-mental-health | Dibben GO, Martin A, Shore CB, Johnstone A, McMellon C, Palmer V et al. (2023). Adolescents’ interactive electronic device use, sleep and mental health: a systematic review of prospective studies. Journal of Sleep Research. doi:10.1111/jsr.13899 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1566",
+      "wording": "Doctors reported serious burns in young people who attempted social media challenges involving boiling water or fire.",
+      "lines": [
+        "Burns from challenges ranged from superficial to full-thickness burns covering almost a quarter of the body.",
+        "Only three cases.",
+        "Cannot show how common such injuries are."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "doh-2024-tiktok-challenge-burns | Doh CY, Maluso PJ, Kohler CL, Dvorak JE (2024). Burn Injuries From TikTok Challenges: A Brief Report. The American Surgeon™. doi:10.1177/00031348231220568 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1307",
       "wording": "More screen time in children up to twelve goes with slightly more behaviour and emotional problems, but the link is small.",
       "lines": [
@@ -5223,6 +5331,48 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "eu-kids-online-2020-survey | Šmahel D, Macháčková H, Mascheroni G, Dědková L, Staksrud E, Ólafsson K et al. (2020). EU Kids Online 2020: survey results from 19 countries. EU Kids Online, London School of Economics and Political Science. doi:10.21953/lse.47fdeqj01ofo Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1567",
+      "wording": "Food marketing through influencers and games made children like the foods more and eat more of them.",
+      "lines": [
+        "Food marketing through influencers and digital games was linked with more positive attitudes to the foods and greater consumption.",
+        "Few studies of livestreaming itself.",
+        "Mostly short-term outcomes."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "evans-2023-game-influencer-food-marketing-meta | Evans RK, Christiansen P, Finlay A, Jones A, Maden M, Boyland E (2023). A systematic review and meta‐analysis of the effect of digital game‐based or influencer food and non‐alcoholic beverage marketing on children and adolescents: Exploring hierarchy of effects outcomes. Obesity Reviews. doi:10.1111/obr.13630 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1568",
+      "wording": "Teenagers who remembered junk food marketing on game livestreams were more likely to buy and eat the foods promoted.",
+      "lines": [
+        "Recall of unhealthy food marketing on game livestreaming platforms was linked with buying and eating the marketed foods.",
+        "Self-reported recall and eating.",
+        "A snapshot survey cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "evans-2023-livestream-food-marketing | Evans R, Christiansen P, Masterson T, Pollack C, Albadri S, Boyland E (2023). Recall of food marketing on videogame livestreaming platforms: Associations with adolescent diet-related behaviours and health. Appetite. doi:10.1016/j.appet.2023.106584 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1432",
@@ -5385,6 +5535,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "ferguson-2025-experiments-meta | Ferguson CJ (2025). Do social media experiments prove a link with mental health: A methodological and meta-analytic review.. Psychology of Popular Media. doi:10.1037/ppm0000541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1572",
+      "wording": "A peer-tutoring programme in Spanish schools was followed by less bullying and cyberbullying and a better school climate.",
+      "lines": [
+        "Schools using the peer-tutoring programme saw reductions in bullying, cyberbullying and cybervictimisation, and improvements in school climate.",
+        "Quasi-experimental design.",
+        "One country; long-term effects not reported in the abstract."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ferrer-cascales-2019-peer-tutoring-bullying-programme | Ferrer-Cascales R, Albaladejo-Blázquez N, Sánchez-SanSegundo M, Portilla-Tamarit I, Lordan O, Ruiz-Robledillo N (2019). Effectiveness of the TEI Program for Bullying and Cyberbullying Reduction and School Climate Improvement. International Journal of Environmental Research and Public Health. doi:10.3390/ijerph16040580 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1433",
@@ -6739,6 +6910,28 @@
       "evidence": "lillard-2011-fast-paced-tv | Lillard AS, Peterson J (2011). The Immediate Impact of Different Types of Television on Young Children's Executive Function. Pediatrics. doi:10.1542/peds.2010-1919 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1569",
+      "wording": "Age checks online are often ineffective as currently used, and can undermine children's other rights, such as privacy and being heard.",
+      "lines": [
+        "In law and in practice, age assurance was often ineffective at keeping children away from online risks.",
+        "As currently implemented, age assurance risks children's rights to privacy, non-discrimination and to be heard.",
+        "Focused on Europe.",
+        "Age assurance technology is changing fast."
+      ],
+      "sources": [
+        "content/research/library/rules.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "livingstone-2024-age-assurance-childrens-rights | Livingstone S, Nair A, Stoilova M, van der Hof S, Caglar C (2024). Children’s Rights and Online Age Assurance Systems. The International Journal of Children’s Rights. doi:10.1163/15718182-32030001 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1380",
       "wording": "A widely used framework sets out what people need to understand about AI: what it is, what it can do, how it works, and how to use it critically.",
       "lines": [
@@ -7112,6 +7305,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "mavc-2025-school-programmes-screen-time-meta | Žmavc M, Horvat J, Židan M, Selak Š (2025). The effectiveness of school-based interventions to reduce problematic digital technology use and screen time: A systematic review and meta-analysis. Journal of Behavioral Addictions. doi:10.1556/2006.2025.00043 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1573",
+      "wording": "Many parents use location tracking on their children, and they disagree about whether it is sensible family logistics or surveillance.",
+      "lines": [
+        "A significant number of parents used tracking tools, with views ranging from support for child wellbeing and logistics to opposition on grounds of children's independence.",
+        "Small self-selected sample.",
+        "Parents' views only, not children's."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mavoa-2023-parents-child-tracking-attitudes | Mavoa J, Coghlan S, Nansen B (2023). “It’s About Safety Not Snooping”: Parental Attitudes to Child Tracking Technologies and Geolocation Data. Surveillance & Society. doi:10.24908/ss.v21i1.15719 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1534",
@@ -7617,6 +7831,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "oecd-2021-children-digital-risks | OECD (2021). Children in the digital environment. OECD Digital Economy Papers. doi:10.1787/9b8f222e-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1570",
+      "wording": "The OECD sets out what companies should build into digital services from the start for children, including age checks and easy ways to complain.",
+      "lines": [
+        "The report proposes eight components of digital safety by design for children, including practical tools, a culture of safety and ways to reduce harm.",
+        "A policy framework rather than evidence of what works.",
+        "We read the summary only."
+      ],
+      "sources": [
+        "content/research/library/rules.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "oecd-2024-digital-safety-by-design | OECD (2024). Towards digital safety by design for children. OECD Digital Economy Papers. doi:10.1787/c167b650-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1468",
@@ -8332,6 +8567,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "shao-2019-older-adults-fraud-review | Shao J, Zhang Q, Ren Y, Li X, Lin T (2019). Why are older adults victims of fraud? Current knowledge and prospects regarding older adults’ vulnerability to fraud. Journal of Elder Abuse & Neglect. doi:10.1080/08946566.2019.1625842 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1574",
+      "wording": "London pupils who spent more than three hours a day on social media at eleven or twelve had more depression and anxiety symptoms a few years later, partly through lost sleep.",
+      "lines": [
+        "Compared with half an hour a day or less, more than 3 hours a day of social media at age 11 to 12 was linked with higher odds of clinically significant depressive and anxiety symptoms two to three years later.",
+        "Too little sleep on school nights and taking longer to fall asleep explained part of the link.",
+        "Social media time was self-reported.",
+        "Observational; other factors may play a part."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "shen-2026-scamp-social-media-depression-anxiety | Shen C, Girela-Serrano BM, Di Simplicio M, Spiers A, Dumontheil I, Thomas MSC et al. (2026). Social networking site use, depressive and anxiety symptoms in adolescents: evidence from a longitudinal cohort study (SCAMP). BMC Medicine. doi:10.1186/s12916-026-04667-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1535",
@@ -9195,6 +9452,65 @@
       "evidence": "wu-2024-chatbots-learning-meta | Wu R, Yu Z (2024). Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis. British Journal of Educational Technology. doi:10.1111/bjet.13334 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1575",
+      "wording": "Countries regulate loot boxes very differently, from an effective ban in Belgium to disclosure rules in China, while the UK has largely waited and watched.",
+      "lines": [
+        "Belgium has effectively banned paid loot boxes, China requires the odds to be published, and most other countries, including the UK, have not regulated their sale.",
+        "Industry self-regulation appears to achieve lower compliance than comparable national laws.",
+        "Policies have changed since 2022.",
+        "A narrative review."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "xiao-2022-loot-box-regulation-approaches | Xiao LY, Henderson LL, Nielsen RKL, Newall PWS (2022). Regulating Gambling-Like Video Game Loot Boxes: a Public Health Framework Comparing Industry Self-Regulation, Existing National Legal Approaches, and Other Potential Approaches. Current Addiction Reports. doi:10.1007/s40429-022-00424-9 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1576",
+      "wording": "Almost all top-grossing games in China contained loot boxes, including most rated for twelve and over, and few showed the odds prominently.",
+      "lines": [
+        "Loot boxes were found in 91 of the 100 highest-grossing iPhone games in China.",
+        "One country's app store at one point in time.",
+        "Counts games, not how often children buy."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "xiao-2024-loot-box-disclosure-china | Xiao LY, Henderson LL, Yang Y, Newall PWS (2024). Gaming the system: suboptimal compliance with loot box probability disclosure regulations in China. Behavioural Public Policy. doi:10.1017/bpp.2021.23 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1577",
+      "wording": "Only 5.5% of games showed the odds automatically on the purchase page, the most prominent way.",
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "xiao-2024-loot-box-disclosure-china#fig1 | Xiao LY, Henderson LL, Yang Y, Newall PWS (2024). Gaming the system: suboptimal compliance with loot box probability disclosure regulations in China. Behavioural Public Policy. doi:10.1017/bpp.2021.23 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1390",
       "wording": "A talking AI reading partner that asked questions during a story helped young children understand it as well as a human partner did.",
       "lines": [
@@ -9214,6 +9530,50 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "xu-2022-dialogic-reading-agent | Xu Y, Aubele J, Vigil V, Bustamante AS, Kim YS, Warschauer M (2022). Dialogue with a conversational agent promotes children’s story comprehension via enhancing engagement. Child Development. doi:10.1111/cdev.13708 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1578",
+      "wording": "In a very large Japanese cohort, more TV and DVD time at ages one and two came before slightly lower developmental scores a year later.",
+      "lines": [
+        "More TV and DVD time at ages one and two was linked with slightly lower developmental scores a year later.",
+        "Children with weaker communication skills also went on to watch more TV and DVDs, so the link runs both ways.",
+        "Development was reported by mothers, not assessed by clinicians.",
+        "Television and DVDs only, not tablets or phones."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "yamamoto-2023-japan-tv-dvd-development | Yamamoto M, Mezawa H, Sakurai K, Mori C, Japan Environment and Children’s Study Group, Kamijima M et al. (2023). Screen Time and Developmental Performance Among Children at 1-3 Years of Age in the Japan Environment and Children’s Study. JAMA Pediatrics. doi:10.1001/jamapediatrics.2023.3643 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1579",
+      "wording": "In a French national cohort, having the TV on during family meals mattered more for young children's language than total screen time.",
+      "lines": [
+        "Having the TV on during family meals at age two was linked with lower vocabulary at two and lower development scores at three and a half, whereas total screen time was not linked with later scores once earlier ability was allowed for.",
+        "Overall links between screen time and cognition were weak after allowing for family background and lifestyle.",
+        "Screen use was reported by parents.",
+        "Observational; families differ in many ways."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "yang-2024-elfe-screens-cognition | Yang S, Saïd M, Peyre H, Ramus F, Taine M, Law EC et al. (2024). Associations of screen use with cognitive development in early childhood: the ELFE birth cohort. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13887 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1391",

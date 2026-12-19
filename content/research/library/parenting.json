@@ -216,6 +216,66 @@
       "doi": "10.1038/s41390-024-03243-y"
     },
     {
+      "id": "mavoa-2023-parents-child-tracking-attitudes",
+      "title": "“It’s About Safety Not Snooping”: Parental Attitudes to Child Tracking Technologies and Geolocation Data",
+      "publisher": "Surveillance & Society",
+      "published": "2023-03-16",
+      "url": "https://doi.org/10.24908/ss.v21i1.15719",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Online survey of parents about using location-tracking apps on their children, analysed for themes.",
+      "topics": [
+        "parental-controls",
+        "privacy-and-data"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "Many parents use location tracking on their children, and they disagree about whether it is sensible family logistics or surveillance.",
+      "authors": "Mavoa J, Coghlan S, Nansen B",
+      "venue": "Surveillance & Society",
+      "caveats": [
+        "Small self-selected sample.",
+        "Parents' views only, not children's."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mavoa-2023-parents-child-tracking-attitudes-1",
+          "statement": "A significant number of parents used tracking tools, with views ranging from support for child wellbeing and logistics to opposition on grounds of children's independence.",
+          "question": "Do parental controls work?",
+          "population": "Parents of children aged 5 to 18",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Surveillance & Society, 2023-03-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small, self-selected online survey."
+        }
+      ],
+      "sample": {
+        "n": 112,
+        "unit": "parents of 5 to 18 year olds"
+      },
+      "doi": "10.24908/ss.v21i1.15719"
+    },
+    {
       "id": "ali-2020-parental-control-security-risks",
       "title": "Betrayed by the Guardian: Security and Privacy Risks of Parental Control Solutions",
       "publisher": "Annual Computer Security Applications Conference",

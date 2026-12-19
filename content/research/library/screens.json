@@ -2365,6 +2365,88 @@
       "doi": "10.1001/jamapediatrics.2024.2620"
     },
     {
+      "id": "yang-2024-elfe-screens-cognition",
+      "title": "Associations of screen use with cognitive development in early childhood: the ELFE birth cohort",
+      "publisher": "Journal of Child Psychology and Psychiatry",
+      "published": "2024-05",
+      "url": "https://doi.org/10.1111/jcpp.13887",
+      "kind": "study",
+      "where": "France",
+      "method": "Linked parent-reported screen time and context at two, three and a half and five and a half with cognitive tests.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2024,
+      "design": "longitudinal",
+      "country": "France",
+      "headline": "In a French national cohort, having the TV on during family meals mattered more for young children's language than total screen time.",
+      "authors": "Yang S, Saïd M, Peyre H, Ramus F, Taine M, Law EC et al.",
+      "venue": "Journal of Child Psychology and Psychiatry",
+      "caveats": [
+        "Screen use was reported by parents.",
+        "Observational; families differ in many ways."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "yang-2024-elfe-screens-cognition-1",
+          "statement": "Having the TV on during family meals at age two was linked with lower vocabulary at two and lower development scores at three and a half, whereas total screen time was not linked with later scores once earlier ability was allowed for.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in the French national ELFE birth cohort, ages two to five and a half",
+          "geography": "France",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Child Psychology and Psychiatry, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large national cohort with careful adjustment, though screen use was parent-reported."
+        },
+        {
+          "id": "yang-2024-elfe-screens-cognition-2",
+          "statement": "Overall links between screen time and cognition were weak after allowing for family background and lifestyle.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in the French national ELFE birth cohort, ages two to five and a half",
+          "geography": "France",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Child Psychology and Psychiatry, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Large sample; observational."
+        }
+      ],
+      "sample": {
+        "n": 13763,
+        "unit": "children"
+      },
+      "doi": "10.1111/jcpp.13887"
+    },
+    {
       "id": "bustamante-2023-executive-function",
       "title": "Relation between executive functions and screen time exposure in under 6 year-olds: A meta-analysis",
       "publisher": "Computers in Human Behavior",
@@ -2483,6 +2565,86 @@
         "unit": "mother and child pairs"
       },
       "doi": "10.1001/jamapediatrics.2023.3057"
+    },
+    {
+      "id": "yamamoto-2023-japan-tv-dvd-development",
+      "title": "Screen Time and Developmental Performance Among Children at 1-3 Years of Age in the Japan Environment and Children’s Study",
+      "publisher": "JAMA Pediatrics",
+      "published": "2023-11-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2023.3643",
+      "kind": "study",
+      "where": "Japan",
+      "method": "Tested in both directions whether TV and DVD time at one and two predicted later development, and whether development predicted later viewing.",
+      "topics": [
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2023,
+      "design": "longitudinal",
+      "country": "Japan",
+      "headline": "In a very large Japanese cohort, more TV and DVD time at ages one and two came before slightly lower developmental scores a year later.",
+      "authors": "Yamamoto M, Mezawa H, Sakurai K, Mori C, Japan Environment and Children’s Study Group, Kamijima M et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Development was reported by mothers, not assessed by clinicians.",
+        "Television and DVDs only, not tablets or phones."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "yamamoto-2023-japan-tv-dvd-development-1",
+          "statement": "More TV and DVD time at ages one and two was linked with slightly lower developmental scores a year later.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in a national Japanese birth cohort, ages one to three",
+          "geography": "Japan",
+          "period": "Recruited 2011 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2023-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A very large national cohort testing both directions, though the effects were small and parent-reported."
+        },
+        {
+          "id": "yamamoto-2023-japan-tv-dvd-development-2",
+          "statement": "Children with weaker communication skills also went on to watch more TV and DVDs, so the link runs both ways.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in a national Japanese birth cohort, ages one to three",
+          "geography": "Japan",
+          "period": "Recruited 2011 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2023-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Same cohort; shows why simple snapshots can mislead."
+        }
+      ],
+      "sample": {
+        "n": 57980,
+        "unit": "children"
+      },
+      "doi": "10.1001/jamapediatrics.2023.3643"
     },
     {
       "id": "courage-2021-toddlers-tablets-learning",

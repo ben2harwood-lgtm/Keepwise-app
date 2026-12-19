@@ -233,6 +233,147 @@
       "doi": "10.1093/jcmc/zmz031"
     },
     {
+      "id": "acosta-2019-restorative-practices-rct",
+      "title": "Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention",
+      "publisher": "Journal of Youth and Adolescence",
+      "published": "2019-05",
+      "url": "https://doi.org/10.1007/s10964-019-01013-2",
+      "kind": "study",
+      "where": "United States",
+      "method": "A two-year cluster-randomised trial of a whole-school restorative practices programme.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2019,
+      "design": "rct",
+      "country": "United States",
+      "headline": "A whole-school restorative programme did not change outcomes overall, but students who actually experienced restorative practices reported less cyberbullying.",
+      "authors": "Acosta J, Chinman M, Ebener P, Malone PS, Phillips A, Wilks A",
+      "venue": "Journal of Youth and Adolescence",
+      "caveats": [
+        "Mostly white students in one US area.",
+        "Programme delivery varied between schools."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "acosta-2019-restorative-practices-rct-1",
+          "statement": "The programme did not produce significant changes in treatment schools overall.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Middle school students in grades six and seven",
+          "geography": "United States",
+          "period": "Two-year trial, published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A randomised trial across 13 schools."
+        },
+        {
+          "id": "acosta-2019-restorative-practices-rct-2",
+          "statement": "Students who reported more experience of restorative practices had better school climate and less cyberbullying victimisation.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Middle school students in grades six and seven",
+          "geography": "United States",
+          "period": "Two-year trial, published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "This part is observational within the trial."
+        }
+      ],
+      "sample": {
+        "n": 2771,
+        "unit": "students at 13 middle schools"
+      },
+      "doi": "10.1007/s10964-019-01013-2",
+      "pmid": "30900083"
+    },
+    {
+      "id": "ferrer-cascales-2019-peer-tutoring-bullying-programme",
+      "title": "Effectiveness of the TEI Program for Bullying and Cyberbullying Reduction and School Climate Improvement",
+      "publisher": "International Journal of Environmental Research and Public Health",
+      "published": "2019-02-16",
+      "url": "https://doi.org/10.3390/ijerph16040580",
+      "kind": "study",
+      "where": "Spain",
+      "method": "Schools were assigned to a peer-tutoring anti-bullying programme or to a control group and compared before and after.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "experiment",
+      "country": "Spain",
+      "headline": "A peer-tutoring programme in Spanish schools was followed by less bullying and cyberbullying and a better school climate.",
+      "authors": "Ferrer-Cascales R, Albaladejo-Blázquez N, Sánchez-SanSegundo M, Portilla-Tamarit I, Lordan O, Ruiz-Robledillo N",
+      "venue": "International Journal of Environmental Research and Public Health",
+      "caveats": [
+        "Quasi-experimental design.",
+        "One country; long-term effects not reported in the abstract."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ferrer-cascales-2019-peer-tutoring-bullying-programme-1",
+          "statement": "Schools using the peer-tutoring programme saw reductions in bullying, cyberbullying and cybervictimisation, and improvements in school climate.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Spanish students aged 11 to 16",
+          "geography": "Spain",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Environmental Research and Public Health, 2019-02-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A quasi-experimental study in one country."
+        }
+      ],
+      "sample": {
+        "n": 2057,
+        "unit": "students at 22 schools"
+      },
+      "doi": "10.3390/ijerph16040580"
+    },
+    {
       "id": "kowalski-2014-cyberbullying-meta",
       "title": "Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.",
       "publisher": "Psychological Bulletin",
@@ -351,6 +492,169 @@
       },
       "doi": "10.1016/j.jadohealth.2014.06.007",
       "pmid": "25168105"
+    },
+    {
+      "id": "chen-2019-adolescent-doxing",
+      "title": "Doxing: What Adolescents Look for and Their Intentions",
+      "publisher": "International Journal of Environmental Research and Public Health",
+      "published": "2019-01-14",
+      "url": "https://doi.org/10.3390/ijerph16020218",
+      "kind": "study",
+      "where": "Hong Kong",
+      "method": "Surveyed students about seeking out and sharing other people's personal information.",
+      "topics": [
+        "doxxing",
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "cross-sectional",
+      "country": "Hong Kong",
+      "headline": "About one in ten secondary students had taken part in doxing, and girls and boys tended to look for different kinds of information.",
+      "authors": "Chen M, Cheung ASY, Chan KL",
+      "venue": "International Journal of Environmental Research and Public Health",
+      "caveats": [
+        "One city.",
+        "Does not measure the harm to those targeted."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "chen-2019-adolescent-doxing-1",
+          "statement": "Just over one in ten students had engaged in doxing.",
+          "question": "What can strangers learn from what children post?",
+          "population": "A representative sample of Hong Kong secondary school students",
+          "geography": "Hong Kong",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Environmental Research and Public Health, 2019-01-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One representative survey in Hong Kong."
+        },
+        {
+          "id": "chen-2019-adolescent-doxing-2",
+          "statement": "Girls were more likely to seek social information about others, while boys were more likely to seek identifying details and where someone lives.",
+          "question": "What can strangers learn from what children post?",
+          "population": "A representative sample of Hong Kong secondary school students",
+          "geography": "Hong Kong",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Environmental Research and Public Health, 2019-01-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One survey; small differences."
+        }
+      ],
+      "sample": {
+        "n": 2120,
+        "unit": "secondary school students"
+      },
+      "doi": "10.3390/ijerph16020218"
+    },
+    {
+      "id": "blackwell-2018-harassment-perceived-justified",
+      "title": "When Online Harassment Is Perceived as Justified",
+      "publisher": "Proceedings of the International AAAI Conference on Web and Social Media",
+      "published": "2018-06-15",
+      "url": "https://doi.org/10.1609/icwsm.v12i1.15036",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested whether people see online shaming and doxing as more deserved when the target has done something wrong, and whether a bystander speaking up changes that.",
+      "topics": [
+        "doxxing",
+        "cyberbullying"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2018,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People judged online harassment as more deserved when the target had done wrong, but seeing someone step in reduced that.",
+      "authors": "Blackwell L, Chen T, Schoenebeck S, Lampe C",
+      "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+      "caveats": [
+        "Adults, not children.",
+        "Measured attitudes, not behaviour."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "blackwell-2018-harassment-perceived-justified-1",
+          "statement": "People saw online harassment as more deserved and justified when the target had committed an offence.",
+          "question": "What can strangers learn from what children post?",
+          "population": "Adults in two online experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the International AAAI Conference on Web and Social Media, 2018-06-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two online experiments with adults."
+        },
+        {
+          "id": "blackwell-2018-harassment-perceived-justified-2",
+          "statement": "Seeing a bystander intervene reduced how justified people thought the harassment was.",
+          "question": "What can strangers learn from what children post?",
+          "population": "Adults in two online experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the International AAAI Conference on Web and Social Media, 2018-06-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One experiment; short-term attitudes."
+        }
+      ],
+      "sample": {
+        "n": 592,
+        "unit": "adult participants in two experiments"
+      },
+      "doi": "10.1609/icwsm.v12i1.15036"
     },
     {
       "id": "blum-ross-2017-sharenting",
@@ -612,6 +916,67 @@
       "doi": "10.1787/9b8f222e-en"
     },
     {
+      "id": "evans-2023-livestream-food-marketing",
+      "title": "Recall of food marketing on videogame livestreaming platforms: Associations with adolescent diet-related behaviours and health",
+      "publisher": "Appetite",
+      "published": "2023-07",
+      "url": "https://doi.org/10.1016/j.appet.2023.106584",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Online survey of teenagers' recall of food marketing on game livestreaming platforms, and what they buy and eat.",
+      "topics": [
+        "livestreaming",
+        "influencers",
+        "physical-health"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers who remembered junk food marketing on game livestreams were more likely to buy and eat the foods promoted.",
+      "authors": "Evans R, Christiansen P, Masterson T, Pollack C, Albadri S, Boyland E",
+      "venue": "Appetite",
+      "caveats": [
+        "Self-reported recall and eating.",
+        "A snapshot survey cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "evans-2023-livestream-food-marketing-1",
+          "statement": "Recall of unhealthy food marketing on game livestreaming platforms was linked with buying and eating the marketed foods.",
+          "question": "What are the risks of children livestreaming?",
+          "population": "Adolescents, average age about 17",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Appetite, 2023-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One snapshot survey with self-reported recall."
+        }
+      ],
+      "sample": {
+        "n": 490,
+        "unit": "adolescents"
+      },
+      "doi": "10.1016/j.appet.2023.106584"
+    },
+    {
       "id": "cabeza-ram-rez-2021-game-streaming-youth",
       "title": "Video Game Streaming in Young People and Teenagers: Uptake, User Groups, Dangers, and Opportunities",
       "publisher": "Healthcare",
@@ -670,6 +1035,123 @@
         "unit": "young people aged 14 to 24"
       },
       "doi": "10.3390/healthcare9020192"
+    },
+    {
+      "id": "al-2024-tiktok-eye-challenges",
+      "title": "An Emerging Ophthalmology Challenge: A Narrative Review of TikTok Trends Impacting Eye Health Among Children and Adolescents",
+      "publisher": "Ophthalmology and Therapy",
+      "published": "2024-04",
+      "url": "https://doi.org/10.1007/s40123-024-00885-3",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Narrative review of online trends that put children's and teenagers' eyes at risk.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Eye specialists warn that some online trends, such as putting substances in eyes or sun-gazing, can seriously damage teenagers' sight.",
+      "authors": "Al Hassan S, Bou Ghannam A, S.Saade J",
+      "venue": "Ophthalmology and Therapy",
+      "caveats": [
+        "A narrative review, not a systematic count.",
+        "Does not estimate how many children are harmed."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "al-2024-tiktok-eye-challenges-1",
+          "statement": "Most internet challenges are harmless, but some eye-related trends pose serious risks to teenagers seeking peer approval.",
+          "question": "Are online challenges a real risk?",
+          "population": "Children and teenagers exposed to eye-related online trends",
+          "geography": "International",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmology and Therapy, 2024-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review drawing on case reports, not a measure of how common harm is."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1007/s40123-024-00885-3"
+    },
+    {
+      "id": "doh-2024-tiktok-challenge-burns",
+      "title": "Burn Injuries From TikTok Challenges: A Brief Report",
+      "publisher": "The American Surgeon™",
+      "published": "2024-05",
+      "url": "https://doi.org/10.1177/00031348231220568",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "A brief report of three cases of burns after social media challenges involving boiling water or flame.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2024,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Doctors reported serious burns in young people who attempted social media challenges involving boiling water or fire.",
+      "authors": "Doh CY, Maluso PJ, Kohler CL, Dvorak JE",
+      "venue": "The American Surgeon™",
+      "caveats": [
+        "Only three cases.",
+        "Cannot show how common such injuries are."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "doh-2024-tiktok-challenge-burns-1",
+          "statement": "Burns from challenges ranged from superficial to full-thickness burns covering almost a quarter of the body.",
+          "question": "Are online challenges a real risk?",
+          "population": "Three patients treated for burns after social media challenges",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The American Surgeon™, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Three case reports show what can happen, not how often."
+        }
+      ],
+      "sample": {
+        "n": 3,
+        "unit": "patients"
+      },
+      "doi": "10.1177/00031348231220568"
     },
     {
       "id": "praesidio-2021-online-challenges-and-hoaxes",
