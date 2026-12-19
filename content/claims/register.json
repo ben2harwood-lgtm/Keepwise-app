@@ -4783,6 +4783,27 @@
       "evidence": "braghieri-2022-facebook-rollout | Braghieri L, Levy R, Makarin A (2022). Social Media and Mental Health. American Economic Review. doi:10.1257/aer.20211218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1690",
+      "wording": "People who saw a chatbot as a friend described it like a human friendship, but one tailored entirely to them.",
+      "lines": [
+        "Users understood AI friendship in similar ways to human friendship, but its artificial nature changed it, for example making it more personalised to the user's needs.",
+        "Small sample.",
+        "Adults."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "brandtzaeg-2022-human-ai-friendship-interviews | Brandtzaeg PB, Skjuve M, Følstad A (2022). My AI Friend: How Users of a Social Chatbot Understand Their Human–AI Friendship. Human Communication Research. doi:10.1093/hcr/hqac008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1512",
       "wording": "People were barely better than chance at spotting AI-generated faces, felt confident anyway, and simple tips did not help.",
       "lines": [
@@ -5801,6 +5822,49 @@
       "evidence": "doh-2024-tiktok-challenge-burns | Doh CY, Maluso PJ, Kohler CL, Dvorak JE (2024). Burn Injuries From TikTok Challenges: A Brief Report. The American Surgeon™. doi:10.1177/00031348231220568 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1691",
+      "wording": "AI story ideas made individual stories rated more creative, but made stories more alike overall.",
+      "lines": [
+        "Access to AI ideas made stories rated more creative, better written and more enjoyable, especially for less creative writers.",
+        "Stories written with AI ideas were more similar to each other than stories by people alone.",
+        "Adults.",
+        "Short creative task."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "doshi-2024-ai-creativity-sameness | Doshi AR, Hauser OP (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances. doi:10.1126/sciadv.adn5290 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1692",
+      "wording": "Young children had varied ideas about whether talking devices were clever, friendly or trustworthy.",
+      "lines": [
+        "Children's views centred on four themes: how intelligent the agents seemed, what identity they had, playfulness and understanding.",
+        "Very small sample.",
+        "Before today's chatbots."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "druga-2017-children-perceive-voice-assistants | Druga S, Williams R, Breazeal C, Resnick M (2017). \"Hey Google is it OK if I eat you?\". Proceedings of the 2017 Conference on Interaction Design and Children. doi:10.1145/3078072.3084330 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1307",
       "wording": "More screen time in children up to twelve goes with slightly more behaviour and emotional problems, but the link is small.",
       "lines": [
@@ -5820,6 +5884,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "eirich-2022-behaviour-problems | Eirich R, McArthur BA, Anhorn C, McGuinness C, Christakis DA, Madigan S (2022). Association of Screen Time With Internalizing and Externalizing Behavior Problems in Children 12 Years or Younger. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2022.0155 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1693",
+      "wording": "Problematic smartphone use went consistently with depression and, more weakly, with anxiety.",
+      "lines": [
+        "Depression severity was consistently related to problematic smartphone use, with at least medium effects; anxiety was related with small effects.",
+        "Correlational studies only.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "elhai-2017-problematic-smartphone-use-review | Elhai JD, Dvorak RD, Levine JC, Hall BJ (2017). Problematic smartphone use: A conceptual overview and systematic review of relations with anxiety and depression psychopathology. Journal of Affective Disorders. doi:10.1016/j.jad.2016.08.030 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1462",
@@ -6195,6 +6280,28 @@
       "evidence": "fraguas-2021-anti-bullying-rcts | Fraguas D, Díaz-Caneja CM, Ayora M, Durán-Cutilla M, Abregú-Crespo R, Ezquiaga-Bravo I et al. (2021). Assessment of School Anti-Bullying Interventions. JAMA Pediatrics. doi:10.1001/jamapediatrics.2020.3541 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1694",
+      "wording": "Most people were simply guessing when asked to spot AI-generated pictures, audio and text.",
+      "lines": [
+        "State-of-the-art AI forgeries were almost indistinguishable from real media, and most participants were simply guessing.",
+        "AI-generated media was more often rated as human-made, across all media types and countries.",
+        "Adults.",
+        "AI tools have improved since."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "frank-2024-detecting-ai-media-three-countries | Frank J, Herbert F, Ricker J, Schönherr L, Eisenhofer T, Fischer A et al. (2024). A Representative Study on Human Detection of Artificially Generated Media Across Countries. 2024 IEEE Symposium on Security and Privacy (SP). doi:10.1109/sp54263.2024.00159 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1351",
       "wording": "Story-driven videos are more persuasive, whether they promote extremism or counter it, which is why counter-messages need good stories too.",
       "lines": [
@@ -6350,6 +6457,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "girouard-hallam-2022-voice-assistant-trust | Girouard-Hallam LN, Danovitch JH (2022). Children’s trust in and learning from voice assistants.. Developmental Psychology. doi:10.1037/dev0001318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1695",
+      "wording": "AI-written propaganda was nearly as persuasive as the real thing, with little effort.",
+      "lines": [
+        "An AI model produced highly persuasive propaganda, and with light human editing it could be as persuasive as the original articles.",
+        "An older AI model.",
+        "Measured agreement straight after reading."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "goldstein-2024-ai-propaganda-persuasion | Goldstein JA, Chao J, Grossman S, Stamos A, Tomz M (2024). How persuasive is AI-generated propaganda?. PNAS Nexus. doi:10.1093/pnasnexus/pgae034 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1676",
@@ -7018,6 +7146,28 @@
       "evidence": "hui-2024-genai-freelancer-employment | Hui X, Reshef O, Zhou L (2024). The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market. Organization Science. doi:10.1287/orsc.2023.18441 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1696",
+      "wording": "AI chatbots spread fast at work in Denmark but had not yet changed pay or hours, though they were changing tasks.",
+      "lines": [
+        "Most employers in exposed jobs had adopted chatbots, yet there were precise null effects on earnings and recorded hours two years after ChatGPT's launch.",
+        "AI was changing the structure of work, adding new tasks such as checking and integrating AI output.",
+        "A working paper.",
+        "Early period; effects may grow."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "humlum-2025-ai-chatbots-denmark-labour-market | Humlum A, Vestergaard E (2025). Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI. National Bureau of Economic Research. doi:10.3386/w33777 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1353",
       "wording": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
       "lines": [
@@ -7198,6 +7348,27 @@
       "evidence": "jakesch-2023-ai-language-heuristics | Jakesch M, Hancock JT, Naaman M (2023). Human heuristics for AI-generated language are flawed. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2208839120 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1697",
+      "wording": "Writing with an AI assistant that leaned one way shifted both what people wrote and what they later said they thought.",
+      "lines": [
+        "Using an opinionated AI writing assistant affected the opinions people expressed in their writing and shifted their views in a later survey.",
+        "Adults.",
+        "Short-term measure."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "jakesch-2023-opinionated-ai-writing-assistant | Jakesch M, Bhat A, Buschek D, Zalmanson L, Naaman M (2023). Co-Writing with Opinionated Language Models Affects Users’ Views. Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3544548.3581196 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1661",
       "wording": "Older adults with weaker thinking skills, lower wellbeing and lower literacy were more open to scams.",
       "lines": [
@@ -7323,6 +7494,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "johannes-2021-gaming-wellbeing | Johannes N, Vuorre M, Przybylski AK (2021). Video game play is positively correlated with well-being. Royal Society Open Science. doi:10.1098/rsos.202049 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1698",
+      "wording": "People could not reliably tell the best AI poems from human ones.",
+      "lines": [
+        "When a person picked the best AI poem, participants failed to reliably detect it; when a random AI poem was used, they could.",
+        "An early AI model.",
+        "Poetry only."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "k-bis-2021-ai-poetry-indistinguishable | Köbis N, Mossink LD (2021). Artificial intelligence versus Maya Angelou: Experimental evidence that people cannot differentiate AI-generated from human-written poetry. Computers in Human Behavior. doi:10.1016/j.chb.2020.106553 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1374",
@@ -7547,6 +7739,27 @@
       "evidence": "kleemans-2018-manipulated-instagram-photos-girls | Kleemans M, Daalmans S, Carbaat I, Anschütz D (2018). Picture Perfect: The Direct Effect of Manipulated Instagram Photos on Body Image in Adolescent Girls. Media Psychology. doi:10.1080/15213269.2016.1257392 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1699",
+      "wording": "Just knowing advice came from AI made people follow it even when it contradicted the facts in front of them.",
+      "lines": [
+        "Knowing advice was AI-generated led people to over-rely on it, following it even when it contradicted the available information and their own judgement.",
+        "Lab task.",
+        "Adults."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "klingbeil-2024-overreliance-ai-advice | Klingbeil A, Grützner C, Schreck P (2024). Trust and reliance on AI — An experimental study on the extent and costs of overreliance on AI. Computers in Human Behavior. doi:10.1016/j.chb.2024.108352 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1517",
       "wording": "Any interruption, phone or paper, made mothers less responsive to their toddlers, and toddlers tried harder to get attention.",
       "lines": [
@@ -7631,6 +7844,27 @@
       "evidence": "kowalski-2014-cyberbullying-meta | Kowalski RM, Giumetti GW, Schroeder AN, Lattanner MR (2014). Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.. Psychological Bulletin. doi:10.1037/a0035618 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1700",
+      "wording": "Toddlers learned new words best from a live adult sharing their attention, and much less from television.",
+      "lines": [
+        "Toddlers were most successful at learning new words when a live adult named the object while they were paying attention, and significantly less successful from television.",
+        "Small sample.",
+        "Single session."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "krcmar-2007-toddlers-vocabulary-from-tv | Krcmar M, Grela B, Lin K (2007). Can Toddlers Learn Vocabulary from Television? An Experimental Approach. Media Psychology. doi:10.1080/15213260701300931 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1545",
       "wording": "People largely could not tell AI-written news stories from real ones, though reading them did little to change their views.",
       "lines": [
@@ -7688,6 +7922,48 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "kristiansen-2020-loot-boxes-adolescent-gamers#fig1 | Kristiansen S, Severin MC (2020). Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey. Addictive Behaviors. doi:10.1016/j.addbeh.2019.106254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1701",
+      "wording": "The more young adults used Facebook, the worse they felt next time they were asked.",
+      "lines": [
+        "More Facebook use predicted feeling worse at the next check-in and declining life satisfaction over two weeks, while direct contact with people did not.",
+        "Small sample.",
+        "Young adults, older platform."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kross-2013-facebook-use-wellbeing-declines | Kross E, Verduyn P, Demiralp E, Park J, Lee DS, Lin N et al. (2013). Facebook Use Predicts Declines in Subjective Well-Being in Young Adults. PLoS ONE. doi:10.1371/journal.pone.0069841 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1702",
+      "wording": "Babies learned the sounds of a new language from a live person, but not from the same person on video.",
+      "lines": [
+        "Live exposure to Mandarin reversed the usual decline in telling apart its sounds, while recorded exposure without interaction had no effect.",
+        "Small groups.",
+        "Speech sounds, not words."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kuhl-2003-infants-learn-from-live-not-recorded | Kuhl PK, Tsao FM, Liu HM (2003). Foreign-language experience in infancy: Effects of short-term exposure and social interaction on phonetic learning. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1532872100 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1378",
@@ -7984,6 +8260,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "li-2026-chatgpt-critical-creative-thinking | Li C, Cui H, Hagedorn LS (2026). The cognitive impact of ChatGPT in higher education: A systematic review of critical and creative thinking outcomes. Computers and Education: Artificial Intelligence. doi:10.1016/j.caeai.2026.100571 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1703",
+      "wording": "AI-writing detectors often wrongly flagged writing by non-native English speakers as machine-made.",
+      "lines": [
+        "AI-writing detectors frequently misclassified non-native English writing as AI-generated.",
+        "Detectors change.",
+        "Short report."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "liang-2023-ai-detectors-non-native-writers | Liang W, Yuksekgonul M, Mao Y, Wu E, Zou J (2023). GPT detectors are biased against non-native English writers. Patterns. doi:10.1016/j.patter.2023.100779 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1315",
@@ -8790,6 +9087,28 @@
       "evidence": "modecki-2014-bullying-prevalence-contexts | Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC (2014). Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2014.06.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1704",
+      "wording": "Leading AI assistants tended to agree with users over the truth, partly because people rate agreement highly.",
+      "lines": [
+        "Five state-of-the-art AI assistants consistently showed sycophancy, matching user beliefs over truthful answers.",
+        "Both people and the models trained on their ratings sometimes preferred convincingly written sycophantic answers over correct ones.",
+        "Co-written by researchers at an AI company.",
+        "Models change quickly."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mrinank-2024-ai-sycophancy | Mrinank S, Tong M, Korbak T, Duvenaud DK, Askell A, Bowman SR et al. (2024). Towards Understanding Sycophancy in Language Models. International Conference on Learning Representations. doi:10.48550/arxiv.2310.13548 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1682",
       "wording": "Students who took notes on laptops understood less than those who wrote by hand, because they copied word for word.",
       "lines": [
@@ -9561,6 +9880,42 @@
       "evidence": "paulich-2021-abcd-screen-time | Paulich KN, Ross JM, Lessem JM, Hewitt JK (2021). Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study. PLOS ONE. doi:10.1371/journal.pone.0256591 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1705",
+      "wording": "Developers with an AI coding assistant finished a programming task much faster.",
+      "lines": [
+        "A preprint.",
+        "Co-written by staff of the company behind the tool."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "peng-2023-ai-pair-programmer-trial | Peng S, Kalliamvakou E, Cihon P, Demirer M (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv. doi:10.48550/arxiv.2302.06590 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1706",
+      "wording": "Developers with the AI assistant completed the task 55.8% faster than those without.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "peng-2023-ai-pair-programmer-trial#fig1 | Peng S, Kalliamvakou E, Cihon P, Demirer M (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv. doi:10.48550/arxiv.2302.06590 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1687",
       "wording": "A gentle nudge to think about accuracy improved the quality of news people went on to share.",
       "lines": [
@@ -10132,6 +10487,27 @@
       "evidence": "ribeiro-2020-youtube-radicalisation-audit | Ribeiro MH, Ottoni R, West R, Almeida VAF, Meira W (2020). Auditing radicalization pathways on YouTube. Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency. doi:10.1145/3351095.3372879 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1707",
+      "wording": "Toddlers did not learn the words a baby DVD was built to teach.",
+      "lines": [
+        "There was no evidence that toddlers learned the words highlighted in the infant DVD, apart from when parents helped.",
+        "Small sample.",
+        "One DVD."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "richert-2010-baby-videos-word-learning | Richert RA, Robb MB, Fender JG, Wartella E (2010). Word Learning From Baby Videos. Archives of Pediatrics & Adolescent Medicine. doi:10.1001/archpediatrics.2010.24 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1358",
       "wording": "US teenagers who spent more than three hours a day on social media were more likely to develop anxiety or low mood later.",
       "lines": [
@@ -10627,6 +11003,28 @@
       "evidence": "stevens-2021-gaming-disorder-prevalence#fig1 | Stevens MW, Dorstyn D, Delfabbro PH, King DL (2021). Global prevalence of gaming disorder: A systematic review and meta-analysis. Australian & New Zealand Journal of Psychiatry. doi:10.1177/0004867420962851 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1708",
+      "wording": "People trusted AI answers more than they should, and longer explanations made them trust more even when not more accurate.",
+      "lines": [
+        "Users tended to overestimate the accuracy of AI answers when given the default explanations.",
+        "Longer explanations increased user confidence even when they did not improve accuracy.",
+        "Adults.",
+        "Quiz questions, not real decisions."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "steyvers-2025-ai-calibration-gap | Steyvers M, Tejeda H, Kumar A, Belem C, Karny S, Hu X et al. (2025). What large language models know and what people think they know. Nature Machine Intelligence. doi:10.1038/s42256-024-00976-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1335",
       "wording": "A review of reviews found the strongest evidence links more screen time with weight gain, poorer diet and depressive symptoms, and little to set a safe daily limit.",
       "lines": [
@@ -11036,6 +11434,43 @@
       "evidence": "tiggemann-2020-instagram-vs-reality | Tiggemann M, Anderberg I (2020). Social media is not real: The effect of ‘Instagram vs reality’ images on women’s social comparison and body image. New Media & Society. doi:10.1177/1461444819888720 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1709",
+      "wording": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, mainly from adult content.",
+      "lines": [
+        "More media exposure at 6 months was linked with lower cognitive and language development at 14 months, but only adult or older-child content showed the link.",
+        "Low-income urban families only.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tomopoulos-2010-infant-media-toddler-development | Tomopoulos S, Dreyer BP, Berkule S, Fierman AH, Brockmeyer C, Mendelsohn AL (2010). Infant Media Exposure and Toddler Development. Archives of Pediatrics & Adolescent Medicine. doi:10.1001/archpediatrics.2010.235 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1710",
+      "wording": "96.1% of babies were exposed to media at 6 months.",
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tomopoulos-2010-infant-media-toddler-development#fig1 | Tomopoulos S, Dreyer BP, Berkule S, Fierman AH, Brockmeyer C, Mendelsohn AL (2010). Infant Media Exposure and Toddler Development. Archives of Pediatrics & Adolescent Medicine. doi:10.1001/archpediatrics.2010.235 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1626",
       "wording": "AI researchers and computer science teachers have set out what children at each stage of school should know about artificial intelligence.",
       "lines": [
@@ -11120,6 +11555,28 @@
       "evidence": "trott-2022-pandemic-screen-time-meta | Trott M, Driscoll R, Iraldo E, Pardhan S (2022). Changes and correlates of screen time in adults and children during the COVID-19 pandemic: A systematic review and meta-analysis. eClinicalMedicine. doi:10.1016/j.eclinm.2022.101452 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1711",
+      "wording": "People who knew less about AI were keener to use it, because it felt like magic.",
+      "lines": [
+        "People with lower AI literacy were typically more receptive to AI.",
+        "This was because they were more likely to see AI as magical and feel awe at it.",
+        "Adults.",
+        "A marketing journal."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "tully-2025-lower-ai-literacy-receptivity | Tully SM, Longoni C, Appel G (2025). Lower Artificial Intelligence Literacy Predicts Greater AI Receptivity. Journal of Marketing. doi:10.1177/00222429251314491 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1339",
       "wording": "In a large US survey, children with more daily screen time beyond about an hour had lower wellbeing, with the biggest gaps among teenagers.",
       "lines": [
@@ -11139,6 +11596,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "twenge-2018-screen-time-wellbeing | Twenge JM, Campbell WK (2018). Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study. Preventive Medicine Reports. doi:10.1016/j.pmedr.2018.10.003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1712",
+      "wording": "US teenagers' wellbeing fell sharply as smartphones spread, and those with more screen time reported lower wellbeing.",
+      "lines": [
+        "Teenage wellbeing, measured by self-esteem, life satisfaction and happiness, suddenly decreased after 2012.",
+        "Teenagers who spent more time on screens and less on activities away from screens had lower wellbeing, though light users were happiest.",
+        "Cannot show screens caused the fall.",
+        "Other researchers dispute the size of the link."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "twenge-2018-teen-wellbeing-after-2012 | Twenge JM, Martin GN, Campbell WK (2018). Decreases in psychological well-being among American adolescents after 2012 and links to screen time during the rise of smartphone technology.. Emotion. doi:10.1037/emo0000403 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1455",
@@ -11359,6 +11838,48 @@
       "evidence": "vannucci-2017-social-media-anxiety-emerging-adults | Vannucci A, Flannery KM, Ohannessian CM (2017). Social media use and anxiety in emerging adults. Journal of Affective Disorders. doi:10.1016/j.jad.2016.08.040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1713",
+      "wording": "People relied on AI less blindly when checking its explanation was easy or worth their while.",
+      "lines": [
+        "Task difficulty, explanation difficulty and rewards affected how much people over-relied on the AI, and in some conditions explanations reduced overreliance.",
+        "A simulated AI.",
+        "Adults."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vasconcelos-2023-explanations-reduce-overreliance | Vasconcelos H, Jörke M, Grunde-McLaughlin M, Gerstenberg T, Bernstein MS, Krishna R (2023). Explanations Can Reduce Overreliance on AI Systems During Decision-Making. Proceedings of the ACM on Human-Computer Interaction. doi:10.1145/3579605 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1714",
+      "wording": "Scrolling passively through social media lowered mood, partly by stirring envy.",
+      "lines": [
+        "Passive Facebook use led to declines in mood over time, in both a lab experiment and a field study, partly by increasing envy.",
+        "Young adults.",
+        "Older platform."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "verduyn-2015-passive-facebook-use-envy | Verduyn P, Lee DS, Park J, Shablack H, Orvell A, Bayer J et al. (2015). Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence.. Journal of Experimental Psychology: General. doi:10.1037/xge0000057 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1537",
       "wording": "In England, very frequent social media use predicted later distress, and in girls this was largely explained by cyberbullying, lost sleep and less exercise.",
       "lines": [
@@ -11482,6 +12003,28 @@
       "evidence": "walsh-2018-movement-guidelines-cognition#fig1 | Walsh JJ, Barnes JD, Cameron JD, Goldfield GS, Chaput JP, Gunnell KE et al. (2018). Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study. The Lancet Child & Adolescent Health. doi:10.1016/S2352-4642(18)30278-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1715",
+      "wording": "Students whose tutors had an AI teaching assistant were more likely to master maths topics, especially with less experienced tutors.",
+      "lines": [
+        "Students whose tutors had the AI assistant were 4 percentage points more likely to master topics.",
+        "Students of lower-rated tutors benefited most, improving mastery by 9 percentage points.",
+        "A preprint, not yet peer reviewed.",
+        "The AI helped tutors, not students directly."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "wang-2024-tutor-copilot-trial | Wang R, Ribeiro AT, Robinson CD, Loeb S, Demszky D (2024). Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise. Research Square. doi:10.48550/arxiv.2410.03017 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1538",
       "wording": "Simply having your own smartphone nearby, even switched off, reduced available thinking capacity in these experiments.",
       "lines": [
@@ -11501,6 +12044,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "ward-2017-brain-drain-phone-presence | Ward AF, Duke K, Gneezy A, Bos MW (2017). Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity. Journal of the Association for Consumer Research. doi:10.1086/691462 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1716",
+      "wording": "Tools that claim to detect AI-written text were neither accurate nor reliable, and easy to fool.",
+      "lines": [
+        "The detection tools tested were neither accurate nor reliable, and tended to label text as human-written.",
+        "Disguising AI text made the tools perform significantly worse.",
+        "Tools change over time.",
+        "English-language test set."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "weber-wulff-2023-ai-text-detectors-tested | Weber-Wulff D, Anohina-Naumeca A, Bjelobaba S, Foltýnek T, Guerrero-Dib J, Popoola O et al. (2023). Testing of detection tools for AI-generated text. International Journal for Educational Integrity. doi:10.1007/s40979-023-00146-z Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1612",
@@ -11956,6 +12521,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "zhou-2022-online-social-support | Zhou Z, Cheng Q (2022). Relationship between online social support and adolescents’ mental health: A systematic review and meta‐analysis. Journal of Adolescence. doi:10.1002/jad.12031 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1717",
+      "wording": "TV before age three had modest negative links with later reading and memory, while TV at three to five showed a small benefit for one reading score.",
+      "lines": [
+        "Each hour of daily TV before age 3 was linked with modestly lower reading and memory scores at 6 and 7.",
+        "Each hour of TV at ages 3 to 5 was linked with a small improvement in reading recognition.",
+        "Observational.",
+        "TV only, before tablets."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "zimmerman-2005-tv-before-three-cognition | Zimmerman FJ, Christakis DA (2005). Children’s Television Viewing and Cognitive Outcomes. Archives of Pediatrics & Adolescent Medicine. doi:10.1001/archpedi.159.7.619 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1554",

@@ -4309,6 +4309,88 @@
       "keyClaim": "kelly-2018-millennium-cohort-social-media-1"
     },
     {
+      "id": "twenge-2018-teen-wellbeing-after-2012",
+      "title": "Decreases in psychological well-being among American adolescents after 2012 and links to screen time during the rise of smartphone technology.",
+      "publisher": "Emotion",
+      "published": "2018-09",
+      "url": "https://doi.org/10.1037/emo0000403",
+      "kind": "study",
+      "where": "United States",
+      "method": "Repeated national surveys of wellbeing and time use.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "US teenagers' wellbeing fell sharply as smartphones spread, and those with more screen time reported lower wellbeing.",
+      "authors": "Twenge JM, Martin GN, Campbell WK",
+      "venue": "Emotion",
+      "caveats": [
+        "Cannot show screens caused the fall.",
+        "Other researchers dispute the size of the link."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "twenge-2018-teen-wellbeing-after-2012-1",
+          "statement": "Teenage wellbeing, measured by self-esteem, life satisfaction and happiness, suddenly decreased after 2012.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "1.1 million US school students in yearly national surveys",
+          "geography": "United States",
+          "period": "1991 to 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Emotion, 2018-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Very large national surveys over 25 years."
+        },
+        {
+          "id": "twenge-2018-teen-wellbeing-after-2012-2",
+          "statement": "Teenagers who spent more time on screens and less on activities away from screens had lower wellbeing, though light users were happiest.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "1.1 million US school students in yearly national surveys",
+          "geography": "United States",
+          "period": "1991 to 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Emotion, 2018-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Snapshot comparisons; cause disputed."
+        }
+      ],
+      "sample": {
+        "n": 1100000,
+        "unit": "school students"
+      },
+      "doi": "10.1037/emo0000403"
+    },
+    {
       "id": "vannucci-2017-social-media-anxiety-emerging-adults",
       "title": "Social media use and anxiety in emerging adults",
       "publisher": "Journal of Affective Disorders",
@@ -4547,6 +4629,116 @@
       },
       "doi": "10.1007/s10802-015-0020-0",
       "pmid": "25899879"
+    },
+    {
+      "id": "verduyn-2015-passive-facebook-use-envy",
+      "title": "Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence.",
+      "publisher": "Journal of Experimental Psychology: General",
+      "published": "2015",
+      "url": "https://doi.org/10.1037/xge0000057",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "A lab experiment asking people to browse passively or post actively, then a field study with experience sampling.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2015,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Scrolling passively through social media lowered mood, partly by stirring envy.",
+      "authors": "Verduyn P, Lee DS, Park J, Shablack H, Orvell A, Bayer J et al.",
+      "venue": "Journal of Experimental Psychology: General",
+      "caveats": [
+        "Young adults.",
+        "Older platform."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "verduyn-2015-passive-facebook-use-envy-1",
+          "statement": "Passive Facebook use led to declines in mood over time, in both a lab experiment and a field study, partly by increasing envy.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adults in a lab experiment and a field study",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Experimental Psychology: General, 2015",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two studies of young adults; later work has been mixed."
+        }
+      ],
+      "doi": "10.1037/xge0000057"
+    },
+    {
+      "id": "kross-2013-facebook-use-wellbeing-declines",
+      "title": "Facebook Use Predicts Declines in Subjective Well-Being in Young Adults",
+      "publisher": "PLoS ONE",
+      "published": "2013-08-14",
+      "url": "https://doi.org/10.1371/journal.pone.0069841",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Experience sampling linking Facebook use with mood and life satisfaction over time.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2013,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "The more young adults used Facebook, the worse they felt next time they were asked.",
+      "authors": "Kross E, Verduyn P, Demiralp E, Park J, Lee DS, Lin N et al.",
+      "venue": "PLoS ONE",
+      "caveats": [
+        "Small sample.",
+        "Young adults, older platform."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kross-2013-facebook-use-wellbeing-declines-1",
+          "statement": "More Facebook use predicted feeling worse at the next check-in and declining life satisfaction over two weeks, while direct contact with people did not.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Young adults texted five times a day for two weeks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2013",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, PLoS ONE, 2013-08-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small two-week study of young adults."
+        }
+      ],
+      "doi": "10.1371/journal.pone.0069841"
     }
   ]
 }

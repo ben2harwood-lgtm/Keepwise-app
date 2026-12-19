@@ -837,6 +837,69 @@
       "keyClaim": "walsh-2018-movement-guidelines-cognition-1"
     },
     {
+      "id": "elhai-2017-problematic-smartphone-use-review",
+      "title": "Problematic smartphone use: A conceptual overview and systematic review of relations with anxiety and depression psychopathology",
+      "publisher": "Journal of Affective Disorders",
+      "published": "2017-01",
+      "url": "https://doi.org/10.1016/j.jad.2016.08.030",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of problematic smartphone use and depression, anxiety, stress and self-esteem.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Problematic smartphone use went consistently with depression and, more weakly, with anxiety.",
+      "authors": "Elhai JD, Dvorak RD, Levine JC, Hall BJ",
+      "venue": "Journal of Affective Disorders",
+      "caveats": [
+        "Correlational studies only.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "elhai-2017-problematic-smartphone-use-review-1",
+          "statement": "Depression severity was consistently related to problematic smartphone use, with at least medium effects; anxiety was related with small effects.",
+          "question": "When does heavy use become a problem?",
+          "population": "23 peer-reviewed papers",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Affective Disorders, 2017-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Consistent, but all the studies were correlational."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 23,
+        "unit": "papers"
+      },
+      "doi": "10.1016/j.jad.2016.08.030",
+      "pmid": "27736736"
+    },
+    {
       "id": "abrahamsson-2026-smartphone-bans-outcomes",
       "title": "Smartphone Bans, Student Outcomes and Mental Health",
       "publisher": "Journal of Human Resources",

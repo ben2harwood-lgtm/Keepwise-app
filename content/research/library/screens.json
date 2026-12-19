@@ -1311,6 +1311,122 @@
       "doi": "10.1111/j.1467-8624.2008.01180.x"
     },
     {
+      "id": "krcmar-2007-toddlers-vocabulary-from-tv",
+      "title": "Can Toddlers Learn Vocabulary from Television? An Experimental Approach",
+      "publisher": "Media Psychology",
+      "published": "2007-06-21",
+      "url": "https://doi.org/10.1080/15213260701300931",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared toddlers learning new words from a live adult, an adult on TV and a children's TV clip.",
+      "topics": [
+        "early-language-and-technoference",
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2007,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Toddlers learned new words best from a live adult sharing their attention, and much less from television.",
+      "authors": "Krcmar M, Grela B, Lin K",
+      "venue": "Media Psychology",
+      "caveats": [
+        "Small sample.",
+        "Single session."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "krcmar-2007-toddlers-vocabulary-from-tv-1",
+          "statement": "Toddlers were most successful at learning new words when a live adult named the object while they were paying attention, and significantly less successful from television.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "48 toddlers aged 15 to 24 months",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Media Psychology, 2007-06-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small experiment."
+        }
+      ],
+      "sample": {
+        "n": 48,
+        "unit": "toddlers aged 15 to 24 months"
+      },
+      "doi": "10.1080/15213260701300931"
+    },
+    {
+      "id": "kuhl-2003-infants-learn-from-live-not-recorded",
+      "title": "Foreign-language experience in infancy: Effects of short-term exposure and social interaction on phonetic learning",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2003-07-22",
+      "url": "https://doi.org/10.1073/pnas.1532872100",
+      "kind": "study",
+      "where": "United States",
+      "method": "Babies had 12 sessions of Mandarin from live speakers, or the same speakers on video or audio only.",
+      "topics": [
+        "early-language-and-technoference",
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2003,
+      "design": "experiment",
+      "country": "United States",
+      "headline": "Babies learned the sounds of a new language from a live person, but not from the same person on video.",
+      "authors": "Kuhl PK, Tsao FM, Liu HM",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Small groups.",
+        "Speech sounds, not words."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kuhl-2003-infants-learn-from-live-not-recorded-1",
+          "statement": "Live exposure to Mandarin reversed the usual decline in telling apart its sounds, while recorded exposure without interaction had no effect.",
+          "question": "Do screens and our own phones affect how young children learn to talk?",
+          "population": "9-month-old American babies",
+          "geography": "United States",
+          "period": "Published 2003",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2003-07-22",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A classic, well-controlled experiment; small groups."
+        }
+      ],
+      "doi": "10.1073/pnas.1532872100"
+    },
+    {
       "id": "burkhardt-2022-violent-games-age",
       "title": "A Meta-Analysis on the Longitudinal, Age-Dependent Effects of Violent Video Games on Aggression",
       "publisher": "Media Psychology",
@@ -5345,6 +5461,153 @@
       "doi": "10.1177/0956797610384145"
     },
     {
+      "id": "richert-2010-baby-videos-word-learning",
+      "title": "Word Learning From Baby Videos",
+      "publisher": "Archives of Pediatrics & Adolescent Medicine",
+      "published": "2010-05-01",
+      "url": "https://doi.org/10.1001/archpediatrics.2010.24",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Half the children got a baby word-learning DVD to watch at home for six weeks, with lab vocabulary tests every two weeks.",
+      "topics": [
+        "screen-time-under-5",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2010,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Toddlers did not learn the words a baby DVD was built to teach.",
+      "authors": "Richert RA, Robb MB, Fender JG, Wartella E",
+      "venue": "Archives of Pediatrics & Adolescent Medicine",
+      "caveats": [
+        "Small sample.",
+        "One DVD."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "richert-2010-baby-videos-word-learning-1",
+          "statement": "There was no evidence that toddlers learned the words highlighted in the infant DVD, apart from when parents helped.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "96 children aged 12 to 24 months",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2010",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2010-05-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small experiment over six weeks."
+        }
+      ],
+      "sample": {
+        "n": 96,
+        "unit": "children aged 12 to 24 months"
+      },
+      "doi": "10.1001/archpediatrics.2010.24"
+    },
+    {
+      "id": "tomopoulos-2010-infant-media-toddler-development",
+      "title": "Infant Media Exposure and Toddler Development",
+      "publisher": "Archives of Pediatrics & Adolescent Medicine",
+      "published": "2010-12-01",
+      "url": "https://doi.org/10.1001/archpediatrics.2010.235",
+      "kind": "study",
+      "where": "United States",
+      "method": "Measured media exposure at 6 months and development at 14 months.",
+      "topics": [
+        "screen-time-under-5"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2010,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, mainly from adult content.",
+      "authors": "Tomopoulos S, Dreyer BP, Berkule S, Fierman AH, Brockmeyer C, Mendelsohn AL",
+      "venue": "Archives of Pediatrics & Adolescent Medicine",
+      "caveats": [
+        "Low-income urban families only.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tomopoulos-2010-infant-media-toddler-development-1",
+          "statement": "96.1% of babies were exposed to media at 6 months.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "259 low-income mothers and babies at an urban public hospital",
+          "geography": "United States",
+          "period": "2005 to 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2010-12-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "259 babies at an urban public hospital",
+          "figure": {
+            "value": 96.1,
+            "unit": "%",
+            "of": "of babies exposed to media at 6 months"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One hospital's families."
+        },
+        {
+          "id": "tomopoulos-2010-infant-media-toddler-development-2",
+          "statement": "More media exposure at 6 months was linked with lower cognitive and language development at 14 months, but only adult or older-child content showed the link.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "259 low-income mothers and babies at an urban public hospital",
+          "geography": "United States",
+          "period": "2005 to 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2010-12-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One cohort; cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 259,
+        "unit": "mother and baby pairs"
+      },
+      "doi": "10.1001/archpediatrics.2010.235",
+      "keyClaim": "tomopoulos-2010-infant-media-toddler-development-1"
+    },
+    {
       "id": "zimmerman-2007-baby-dvds-language",
       "title": "Associations between Media Viewing and Language Development in Children Under Age 2 Years",
       "publisher": "The Journal of Pediatrics",
@@ -5464,6 +5727,84 @@
         "unit": "infants and toddlers"
       },
       "doi": "10.1177/0002764204271505"
+    },
+    {
+      "id": "zimmerman-2005-tv-before-three-cognition",
+      "title": "Children’s Television Viewing and Cognitive Outcomes",
+      "publisher": "Archives of Pediatrics & Adolescent Medicine",
+      "published": "2005-07-01",
+      "url": "https://doi.org/10.1001/archpedi.159.7.619",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Linked TV viewing before age 3 and at 3 to 5 with reading and memory at 6 and 7, allowing for home stimulation and mother's education.",
+      "topics": [
+        "screen-time-under-5",
+        "attention-and-learning"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2005,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "TV before age three had modest negative links with later reading and memory, while TV at three to five showed a small benefit for one reading score.",
+      "authors": "Zimmerman FJ, Christakis DA",
+      "venue": "Archives of Pediatrics & Adolescent Medicine",
+      "caveats": [
+        "Observational.",
+        "TV only, before tablets."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "zimmerman-2005-tv-before-three-cognition-1",
+          "statement": "Each hour of daily TV before age 3 was linked with modestly lower reading and memory scores at 6 and 7.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in a nationally representative data set, followed to ages 6 and 7",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2005",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2005-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "National data, but observational."
+        },
+        {
+          "id": "zimmerman-2005-tv-before-three-cognition-2",
+          "statement": "Each hour of TV at ages 3 to 5 was linked with a small improvement in reading recognition.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children in a nationally representative data set, followed to ages 6 and 7",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2005",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2005-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same data."
+        }
+      ],
+      "doi": "10.1001/archpedi.159.7.619"
     },
     {
       "id": "christakis-2004-early-tv-attention",
