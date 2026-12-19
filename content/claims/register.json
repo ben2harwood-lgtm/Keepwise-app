@@ -2086,7 +2086,9 @@
       "evidence": "One-off Stripe mode in tests/checkout.test.ts. Expiry and subscription isolation in tests-db/local-stack.test.ts await database verification.",
       "scope": "Standalone gift only. Separate subscriptions continue independently.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Gift purchase, renewal or expiry changes."
     },
     {
@@ -3862,7 +3864,9 @@
       "evidence": "Existing banner instruction in app/emergency/page.tsx with the service named for screen readers. See mobile/tests/accessibility.test.mjs.",
       "scope": "Accessible name on the bundled emergency banner. Independent human emergency sign-off required.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -6319,7 +6323,9 @@
       "evidence": "app/emergency/page.tsx, Sextortion or blackmail in progress. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6335,7 +6341,9 @@
       "evidence": "app/emergency/page.tsx, A nude or sexual image of an under-18 — shared or threatened. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6351,7 +6359,9 @@
       "evidence": "app/emergency/page.tsx, Suspected grooming. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6367,12 +6377,14 @@
       "evidence": "app/emergency/page.tsx, A scam, fraud, or money lost. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
       "id": "CLM-904",
-      "wording": "<h2>Harmful content or abuse on a platform</h2>\n      <p>Bullying, fake accounts, hacking, or harmful material.</p>\n      <p>Report it to the platform first. If that doesn't resolve it, use <a href=\"https://reportharmfulcontent.com/\">Report Harmful Content</a> for platform-reporting guidance (currently operating on a limited basis). It is not the route for sexual images of under-18s; use the image route above for that.</p>",
+      "wording": "<h2>Harmful content or abuse on a platform</h2>\n      <p>Bullying, fake accounts, hacking, or harmful material.</p>\n      <p>Report it to the platform first. If that doesn't resolve it, use <a href=\"https://reportharmfulcontent.com/\">Report Harmful Content</a> for platform-reporting guidance. It is not the route for sexual images of under-18s; use the image route above for that.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -6383,7 +6395,9 @@
       "evidence": "app/emergency/page.tsx, Harmful content or abuse on a platform. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6399,7 +6413,9 @@
       "evidence": "app/emergency/page.tsx, Your child is distressed, or at risk of self-harm. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6415,7 +6431,9 @@
       "evidence": "app/emergency/page.tsx, A concern connected to school. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6431,7 +6449,9 @@
       "evidence": "app/emergency/page.tsx, Worried about a child in general. tests/mobile/emergency-parity.test.ts compares the rendered instructions and service links. Independent source check pending.",
       "scope": "Bundled UK emergency signposting only.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The guidance, service coverage, contact details or availability change."
     },
     {
@@ -6664,7 +6684,9 @@
       "evidence": "One-off Stripe mode in tests/checkout.test.ts. Expiry and subscription isolation in tests-db/local-stack.test.ts await database verification.",
       "scope": "Standalone gift only. Separate subscriptions continue independently.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "Gift purchase, renewal or expiry changes."
     },
     {
@@ -8116,7 +8138,9 @@
       "evidence": "Existing /trust/corrections log and /trust/freshness guide records.",
       "scope": "Footer links. Date is the latest recorded guide check, never the build date.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -8132,7 +8156,9 @@
       "evidence": "Existing /trust/corrections log and /trust/freshness guide records.",
       "scope": "Footer links. Date is the latest recorded guide check, never the build date.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
