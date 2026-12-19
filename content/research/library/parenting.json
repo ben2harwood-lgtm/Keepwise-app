@@ -1,0 +1,67 @@
+{
+  "$comment": "Research hub records, theme 'parenting'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "radesky-2014-caregiver-phones-meals",
+      "title": "Patterns of Mobile Device Use by Caregivers and Children During Meals in Fast Food Restaurants",
+      "publisher": "Pediatrics",
+      "published": "2014-04-01",
+      "url": "https://doi.org/10.1542/peds.2013-3703",
+      "kind": "study",
+      "where": "United States",
+      "method": "Researchers quietly observed caregivers and children at meals and wrote detailed notes on phone use and behaviour.",
+      "topics": [
+        "parents-own-use",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "parents"
+      ],
+      "year": 2014,
+      "design": "qualitative",
+      "country": "United States",
+      "headline": "Watching families at mealtimes, researchers saw that parents absorbed in their phones often responded more harshly when children sought attention.",
+      "authors": "Radesky JS, Kistin CJ, Zuckerman B, Nitzberg K, Gross J, Kaplan-Sanoff M et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "A small observational study in one US city.",
+        "It describes patterns; it cannot show that phones cause harsher parenting."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "radesky-2014-caregiver-phones-meals-1",
+          "statement": "Most observed caregivers used a mobile device during the meal, and those most absorbed in their device often responded harshly to children's misbehaviour.",
+          "question": "Does our own phone use affect our children?",
+          "population": "Caregivers eating with young children in fast-food restaurants",
+          "geography": "United States",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2014-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "An observational study designed to generate ideas, not test them."
+        }
+      ],
+      "sample": {
+        "n": 55,
+        "unit": "caregivers observed"
+      },
+      "doi": "10.1542/peds.2013-3703"
+    }
+  ]
+}
