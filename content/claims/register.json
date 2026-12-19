@@ -8020,6 +8020,453 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-1600",
+      "wording": "Three longer tracks for after the basics: a parent and a teenager together, grown-ups using AI at work, and grandparents helping with a first phone.",
+      "sources": [
+        "lib/academy/advanced.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/[track]",
+        "/library/advanced/[track]/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or what the page does changes."
+    },
+    {
+      "id": "CLM-1601",
+      "wording": "Draft for testing. The wording here may change.",
+      "sources": [
+        "lib/academy/advanced.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/[track]",
+        "/library/advanced/[track]/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or what the page does changes."
+    },
+    {
+      "id": "CLM-1602",
+      "wording": "Every case is made up. Your answers aren’t saved or sent.",
+      "sources": [
+        "lib/academy/advanced.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/[track]",
+        "/library/advanced/[track]/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or what the page does changes."
+    },
+    {
+      "id": "CLM-1603",
+      "wording": "Your family action is below this practice round.",
+      "sources": [
+        "lib/academy/advanced.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/[track]",
+        "/library/advanced/[track]/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or what the page does changes."
+    },
+    {
+      "id": "CLM-1604",
+      "wording": "Anyone can skip a question.",
+      "sources": [
+        "lib/academy/advanced.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/[track]",
+        "/library/advanced/[track]/[session]"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or what the page does changes."
+    },
+    {
+      "id": "CLM-1605",
+      "wording": "A parent and a teenager do each session side by side. The teenager reads, the parent asks. About 10 minutes each.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/teens"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft track description for the dark advanced library (KW-ADVLIB). Describes the format only.",
+      "scope": "Advanced library, Teens, together track only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The track's format or wording changes."
+    },
+    {
+      "id": "CLM-1606",
+      "wording": "On your own or with another adult. Each session ends with something to bring home. About 10 to 15 minutes each.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/ai-at-work"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft track description for the dark advanced library (KW-ADVLIB). Describes the format only.",
+      "scope": "Advanced library, AI at work track only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The track's format or wording changes."
+    },
+    {
+      "id": "CLM-1607",
+      "wording": "For grandparents, on their own or with the grandchild’s parent. About 10 minutes each.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced",
+        "/library/advanced/grandparent"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft track description for the dark advanced library (KW-ADVLIB). Describes the format only.",
+      "scope": "Advanced library, Grandparents and a first phone track only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The track's format or wording changes."
+    },
+    {
+      "id": "CLM-1610",
+      "wording": "A screenshot can travel far beyond the chat it came from. Ask before you share someone else’s words or picture.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/group-chat-screenshots"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Screenshots in the group chat”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1611",
+      "wording": "A photo with other people in it belongs to them too. Asking first works both ways in a family.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/asking-before-posting"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Asking before you post”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1612",
+      "wording": "Some apps can show your location to friends. Choose together who sees it, and when it is switched off.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/who-sees-where-you-are"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Who sees where you are”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1613",
+      "wording": "Chatbots can help you understand homework, but schools have their own rules, and the answers can be wrong.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “AI and homework”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1614",
+      "wording": "Friends you meet in games and apps can be real friends. Keep personal details back until you know who they are.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/friends-made-online"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Friends made online”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1615",
+      "wording": "Games and apps are built to make spending quick. Agree a spending plan before the next offer appears.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens",
+        "/library/advanced/teens/spending-in-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Spending in apps and games”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1620",
+      "wording": "What you paste into a chatbot may be kept or used by the company that runs it. Follow your employer’s rules first.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/what-not-to-paste"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “What not to paste”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1621",
+      "wording": "Chatbots can write confident answers that are wrong, including made-up sources. Check before you rely on it.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/check-the-output"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Check the output”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1622",
+      "wording": "A voice can be faked. If a call asks for money or secrets, hang up and call back on a number you already have.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/the-voice-on-the-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “The boss’s voice on the phone”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1623",
+      "wording": "An email asking to change where money goes can be a trick. Check by phone on a number from your own records.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/payment-details-change"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “New bank details by email”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1624",
+      "wording": "Your own health, money and family details are worth keeping back from chatbots unless you’re sure where they go.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/your-own-details"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Your own details in chatbots”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1625",
+      "wording": "The habits from work help at home: keep private details back, check what it says, and call back before you pay.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work",
+        "/library/advanced/ai-at-work/bring-it-home"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Bring it home”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1630",
+      "wording": "A message from a new number saying it’s a grandchild can be a trick. Call back on the number you already have.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/new-number-text"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session ““Hi Gran, it’s me on a new number””: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1631",
+      "wording": "Calls saying they are from your bank or a delivery firm can be a trick. Hang up and use a number you trust.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/calls-aimed-at-you"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Calls and messages aimed at you”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1632",
+      "wording": "When a grandchild shows you their phone, ask questions rather than taking it over. Leave the settings to their parents.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/ask-dont-fix"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Ask, don’t fix”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1633",
+      "wording": "Ask the parents, and the grandchild if they’re old enough, before sharing their photo with anyone beyond the family.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/photos-of-grandchildren"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Photos of the grandchildren”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1634",
+      "wording": "Grandchildren cope best when the phone rules at your house match home. Agree them with the parents beforehand.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/rules-at-your-house"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “Rules at your house”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1635",
+      "wording": "A grandchild may ask you to pay for something in a game. Check with their parents first, every time.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent",
+        "/library/advanced/grandparent/buying-in-games"
+      ],
+      "kind": "boundary",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "scope": "Advanced library session “When they ask you to buy something”: made-up practice scenario only.",
+      "owner": "KW-ADVLIB",
+      "status": "pending-ben",
+      "withdrawWhen": "The session's scenario, feedback or family action changes."
     }
   ]
 }
