@@ -8,6 +8,8 @@ import { trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
+import { legal } from "../../lib/legal";
+import { claims } from "../../content/claims/register.json";
 import styles from "../../components/trust/Trust.module.css";
 
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
@@ -24,8 +26,13 @@ export const metadata: Metadata = {
  * /trust (KW139, Team 10 Trust and sources): the trust strategy's seven questions, answered with today's real
  * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
+// The direct support line shows only once Ben approves its wording (CLM-860, CLM-1043).
+const approved = (id: string) => claims.some(c => c.id === id && c.status === "approved");
+
 export default function TrustPage() {
   const email = brand.supportEmail;
+  const supportLine = approved("CLM-860") && approved("CLM-1043");
+  const fallbackEmail = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
   return (
     <TrustShell current="/trust" title="How KeepWise checks its advice" lede={LEDE}>
       <ol className={styles.questions}>
@@ -123,8 +130,16 @@ export default function TrustPage() {
                 what changed, why and when.
               </p>
               <p>
-                For support, account deletion or corrections, email <a href={`mailto:${email}`}>{email}</a>.
-                Spotted something wrong? Include the page and what you saw.
+                {supportLine ? (
+                  <>
+                    For support, account deletion or corrections, email <a href={`mailto:${email}`}>{email}</a>.
+                    Spotted something wrong? Include the page and what you saw.
+                  </>
+                ) : fallbackEmail ? (
+                  <>Spotted something wrong? Email <a href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a> with the page and what you saw.</>
+                ) : (
+                  <>Spotted something wrong? Tell us through the contact details on our <Link href="/privacy">privacy page</Link>, with the page and what you saw.</>
+                )}
               </p>
             </div>
           </section>

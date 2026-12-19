@@ -57,7 +57,7 @@ it("links from Account only when deletion is served and explains how to end a ru
   }
 });
 
-it("shows one support address on Trust, Account, Delete and the offline deletion page", async () => {
+it("shows one support address on Account, Delete and the offline deletion page, and on Trust once approved", async () => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", undefined);
   const { default: Trust } = await import("../../app/trust/page");
@@ -66,9 +66,15 @@ it("shows one support address on Trust, Account, Delete and the offline deletion
   session.mockResolvedValue({ status: "authenticated", user: { id: "fixture" } });
   const account = renderToStaticMarkup(await Account({}));
   expect(account).not.toContain("The support address for account requests is still to be confirmed");
-  for (const html of [renderToStaticMarkup(Trust()), account, renderToStaticMarkup(await Delete({}))]) {
+  for (const html of [account, renderToStaticMarkup(await Delete({}))]) {
     expect(html).toContain('href="mailto:hello@keepwise.uk">hello@keepwise.uk</a>');
   }
+  // Trust is a signed-out public page: the address shows there only once Ben approves CLM-860 and CLM-1043.
+  const { claims } = await import("../../content/claims/register.json");
+  const trustApproved = ["CLM-860", "CLM-1043"].every(id => claims.some(c => c.id === id && c.status === "approved"));
+  const trust = renderToStaticMarkup(Trust());
+  if (trustApproved) expect(trust).toContain('href="mailto:hello@keepwise.uk">hello@keepwise.uk</a>');
+  else expect(trust).not.toContain("hello@keepwise.uk");
   expect(readFileSync("mobile/www/account-deletion.html", "utf8")).toContain("hello@keepwise.uk");
 });
 
