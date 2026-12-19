@@ -13,6 +13,7 @@ import {
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
+import { Routines } from "./Routines";
 import { RelativeView } from "./RelativeView";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
@@ -96,6 +97,8 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       setEditing(id);
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
     }} />
+
+    <Routines map={map} today={today} save={save} />
 
     <section aria-labelledby="the-map">
       <h2 id="the-map" className={styles.h2}>The map</h2>

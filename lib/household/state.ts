@@ -9,8 +9,8 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
-  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
+  type AccountId, type AwayTime, type FreePlace, type Mode, type MorningTime, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
 export const SLICE = "household-map";
@@ -27,6 +27,13 @@ export type PersonId = `p${number}`;
 /** Who can get this person back into their main account, or who they would call to check an urgent request. */
 export type Link = PersonId | "self" | "outside" | "unsure";
 
+/**
+ * A person's agreed phone times beyond school nights (school nights stay in Person.away). Fixed choices only.
+ * What the family agreed, never what a phone reported: KeepWise doesn't read or change device settings.
+ */
+export type Routine = { weekend?: AwayTime; holiday?: AwayTime; morning?: MorningTime };
+const ROUTINE_KEYS = ["weekend", "holiday", "morning"] as const;
+
 export type Person = {
   id: PersonId;
   role: Role;
@@ -38,6 +45,8 @@ export type Person = {
   swapped?: string;
   charge?: keyof typeof CHARGE_PLACES;
   away?: typeof AWAY_TIMES[number];
+  /** Weekend, holiday and school-morning times. Absent until one is chosen; never an empty object. */
+  routine?: Routine;
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
@@ -84,6 +93,10 @@ export type StoredMap = {
   checkIns: string[];
   /** The household record, oldest first (see LogEntry). */
   log?: string[];
+  /** Which set of phone times applies now. Absent means term time. */
+  mode?: Mode;
+  /** Places and times the household agrees are phone-free. Absent until one is chosen; never empty. */
+  free?: FreePlace[];
 };
 /** The "household-marks" slice: done and set-aside marks, kept apart so each slice has room to grow. */
 export type StoredMarks = { version: 1; marks: Marks };
@@ -114,6 +127,15 @@ export function deviceCheckPerson(key: string) {
   const [kind, id] = key.split(":");
   return ["phone", "tablet", "console", "app", "schooldev", "downtime", "bedtime"].includes(kind) ? id : undefined;
 }
+function readRoutine(value: unknown): value is Routine {
+  const routine = readRecord<Routine>(value, {
+    weekend: oneOf(AWAY_TIMES),
+    holiday: oneOf(AWAY_TIMES),
+    morning: oneOf(MORNING_TIMES),
+  }, ROUTINE_KEYS);
+  return routine !== null && Object.keys(routine).length > 0;
+}
+
 const isLink = (value: unknown) => value === "self" || value === "outside" || value === "unsure" || isPersonId(value);
 
 function readPerson(value: unknown): Person | null {
@@ -126,6 +148,7 @@ function readPerson(value: unknown): Person | null {
     swapped: validDay,
     charge: oneOf(keys(CHARGE_PLACES)),
     away: oneOf(AWAY_TIMES),
+    routine: readRoutine,
     devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
     apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
     ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
@@ -133,7 +156,7 @@ function readPerson(value: unknown): Person | null {
     recovery: isLink,
     checksWith: isLink,
     k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
-  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "k"]);
+  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "routine", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -167,7 +190,9 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
     shared: uniqueTextList(oneOf(keys(SHARED)), keys(SHARED).length),
     checkIns: list(validDay, MAX_CHECK_INS),
     log: list((entry) => readLogEntry(entry) !== null, MAX_LOG),
-  }, ["log"]);
+    mode: oneOf(keys(MODES)),
+    free: uniqueTextList(oneOf(keys(FREE_PLACES)), keys(FREE_PLACES).length, 1),
+  }, ["log", "mode", "free"]);
   if (!map) return null;
   const ids = map.people.map(({ id }) => id);
   if (new Set(ids).size !== ids.length) return null;
@@ -383,6 +408,30 @@ export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Om
     const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
     return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
   }) };
+}
+
+/** Set one routine time for a person (or clear it with null). An emptied routine is removed, never stored as {}. */
+export function setRoutine(map: HouseholdMap, id: PersonId, field: keyof Routine, value: AwayTime | MorningTime | null): HouseholdMap {
+  return { ...map, people: map.people.map((person) => {
+    if (person.id !== id) return person;
+    const routine: Routine = { ...person.routine };
+    if (value === null) delete routine[field]; else (routine as Record<string, string>)[field] = value;
+    const { routine: _old, ...rest } = person;
+    return Object.keys(routine).length ? { ...rest, routine } : rest;
+  }) };
+}
+
+/** Switch the household between term time, holidays and exams. Term time is stored as no mode at all. */
+export function setMode(map: HouseholdMap, mode: Mode): HouseholdMap {
+  const { mode: _old, ...rest } = map;
+  return mode === "term" ? rest : { ...rest, mode };
+}
+
+/** Add or remove a phone-free place. An empty list is removed, never stored. */
+export function toggleFree(map: HouseholdMap, place: FreePlace): HouseholdMap {
+  const free = toggleIn(map.free ?? [], place);
+  const { free: _old, ...rest } = map;
+  return free.length ? { ...rest, free } : rest;
 }
 
 /** Replace only the chosen phone. The same model can be new, and the map lists device types once. */

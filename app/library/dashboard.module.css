@@ -129,3 +129,23 @@
     flex-wrap: wrap;
   }
 }
+
+/* "Everything in your membership": every area, grouped by what families need. */
+.areas {
+  margin-block: var(--kw-space-6);
+}
+
+.areasTitle {
+  margin: 0 0 var(--kw-space-4);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.action h3 {
+  margin: 0 0 var(--kw-space-2);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  line-height: var(--kw-leading-title);
+}
