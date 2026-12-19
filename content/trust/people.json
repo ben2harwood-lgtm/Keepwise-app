@@ -4,10 +4,10 @@
     "name": "Ben",
     "role": "founder",
     "credentials": [
-      "Published author",
-      "Master’s degree",
+      "Educator for 15 years",
       "Taught in international schools",
       "Father",
+      "Master’s degree",
       "Named educator and safeguarding lead for the course"
     ],
     "degree": "",
@@ -16,6 +16,7 @@
     "photo": "",
     "alt": "",
     "photoConsent": false,
-    "story": "I've worked in education for years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly."
+    "story": "I’ve been an educator for 15 years, teaching in international schools, and I’m a father. In classrooms and at home I watched AI arrive faster than anyone was ready for: voices that can be faked, pictures that aren’t real, chatbots that talk like friends. Most of the advice I found was either frightening or vague, and it rarely told a parent what to do tonight. So I built KeepWise: plain, practical guidance, dated and checked against named sources, that helps families talk it through and choose their next step together.",
+    "shortBio": "Ben is an educator of 15 years who has taught in international schools, and a father. He founded KeepWise to give families plain, practical, sourced help with scams, AI, apps and screens."
   }
 ]
