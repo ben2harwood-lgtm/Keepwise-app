@@ -778,13 +778,14 @@
 
 .track {
   position: relative;
-  height: 44px;
+  height: 48px;
   border-bottom: 1px dashed var(--kw-color-border-strong);
 }
 
 .dot {
   position: absolute;
   top: 15px;
+  box-shadow: 0 0 0 2px var(--kw-color-surface);
   width: 14px;
   height: 14px;
   margin-left: -7px;
@@ -958,4 +959,56 @@
 .numberTile {
   flex-direction: column;
   align-items: flex-start;
+}
+
+/* ---------- Studies grouped by how they were done ---------- */
+
+.lanePanel {
+  border-top: 1px solid var(--kw-color-border-strong);
+}
+
+.lanePanel summary {
+  display: flex;
+  list-style: none;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kw-space-3);
+  cursor: pointer;
+}
+
+.lanePanel summary:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+.lanePanel summary::-webkit-details-marker {
+  display: none;
+}
+
+.lanePanel summary::after {
+  content: "+";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--kw-color-accent-soft);
+  color: var(--kw-color-accent);
+  font-size: 1.25rem;
+  line-height: 32px;
+  text-align: center;
+}
+
+.lanePanel[open] summary::after {
+  content: "\2212";
+}
+
+.laneName {
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  font-weight: 600;
+}
+
+.lanePanel > .cards {
+  padding-bottom: var(--kw-space-5);
 }

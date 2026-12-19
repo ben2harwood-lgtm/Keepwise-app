@@ -25,10 +25,14 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
           <div key={l.id} className={styles.lane}>
             <span>{l.name}</span>
             <span className={styles.track}>
-              {l.studies.map((s, i) => (
-                <span key={s.id} className={styles.dot} data-level={level(s)} title={`${s.year}: ${s.headline ?? s.title}`}
-                  style={{ left: `${x(s.year!).toFixed(1)}%`, top: `${8 + (i % 3) * 10}px` }} />
-              ))}
+              {l.studies.map((s, i) => {
+                // Studies from the same year stack in a small grid instead of covering each other.
+                const k = l.studies.slice(0, i).filter((o) => o.year === s.year).length;
+                return (
+                  <span key={s.id} className={styles.dot} data-level={level(s)} title={`${s.year}: ${s.headline ?? s.title}`}
+                    style={{ left: `calc(${x(s.year!).toFixed(1)}% + ${Math.floor(k / 3) * 16}px)`, top: `${4 + (k % 3) * 13}px` }} />
+                );
+              })}
             </span>
           </div>
         ))}

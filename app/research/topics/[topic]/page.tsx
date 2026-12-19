@@ -10,7 +10,7 @@ import { HubBand } from "../../../../components/research/HubBand";
 import { StudyCard } from "../../../../components/research/StudyCard";
 import { Strength } from "../../../../components/research/Strength";
 import {
-  AGE_NAMES, FILTER_AGES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
+  AGE_NAMES, FILTER_AGES, LANES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
 } from "../../../../lib/research/hub";
 import styles from "../../../../components/research/Hub.module.css";
 
@@ -119,8 +119,15 @@ export default async function TopicRoute({ params }: Props) {
               {studies.length > 0 && (
                 <section id="studies" className={styles.section} aria-labelledby="studies-h">
                   <h2 id="studies-h" className={styles.h2}>The studies</h2>
-                  <p className={styles.note}>Strongest kinds of study first, then newest. Each one is an AI-drafted summary that hasn&rsquo;t yet been approved by a person.</p>
-                  <div className={styles.cards}>{studies.map((s) => <StudyCard key={s.id} source={s} />)}</div>
+                  <p className={styles.note}>Grouped by how each study was done, strongest kinds first, then newest. Each one is an AI-drafted summary that hasn&rsquo;t yet been approved by a person.</p>
+                  {studies.length <= 8
+                    ? <div className={styles.cards}>{studies.map((s) => <StudyCard key={s.id} source={s} />)}</div>
+                    : LANES.map((l) => ({ ...l, list: studies.filter((s) => s.design && l.designs.includes(s.design)) })).filter((l) => l.list.length).map((l, i) => (
+                      <details key={l.id} className={styles.lanePanel} open={i === 0}>
+                        <summary><span className={styles.laneName}>{l.name}</span><span className={styles.note}>{l.list.length} {l.list.length === 1 ? "study" : "studies"}</span></summary>
+                        <div className={styles.cards}>{l.list.map((s) => <StudyCard key={s.id} source={s} />)}</div>
+                      </details>
+                    ))}
                 </section>
               )}
               {related.length > 0 && (
