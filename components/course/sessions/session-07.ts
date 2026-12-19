@@ -1,4 +1,5 @@
 import { help } from "../hints";
+import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 7: Who posted it first. Script: docs/content/course/session-07-who-posted-it-first.md */
@@ -11,12 +12,12 @@ const OPENING: Step[] = [
     lead: "Your grown-up is about to pass this on to the street group. What do you say?",
     message: { from: "A forwarded appeal", text: "Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee." },
     options: [
-      hmm("“Ask the neighbours to search.”", "When did the committee need help?",
+      hmm("“Ask the neighbours to search.”", "That is kind. It might send people out for nothing. When did the committee need help?",
         ["Neighbours might search all afternoon.", "Hold the request and look for an update."]),
+      no("“Add a photo of the hall so people can help.”", "More people would see an appeal that might be old. First find out when it was written.",
+        ["The appeal reaches even more people.", "Look for the date first."]),
       ok("“Wait before you send it on.”", "You can find out when the appeal began.",
         ["Nobody has started searching yet.", "You can check the date together."]),
-      hmm("“Add a photo of the hall so people can help.”", "That's kind, but first find out when the appeal was written. Is it still needed?",
-        ["More people see an appeal that might be old.", "Look for the date first."]),
     ],
   },
   {
@@ -30,6 +31,8 @@ const OPENING: Step[] = [
         ["Another copy arrives without a date.", "Try the people who look after the hall."]),
       ok("Hall committee", "The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today.",
         ["The committee looks through its notices.", "You can ask what happened to the banner."]),
+      hmm("A neighbour who also got the appeal", "Asking is never wrong, and they may know something. But they got a copy like yours. Who looks after the hall?",
+        ["The neighbour has the same picture.", "Try the people who look after the hall."]),
     ],
   },
 ];
@@ -39,14 +42,14 @@ const WEEK_LATER: Step[] = [
     kind: "choice",
     ...help.trace,
     title: "A week later",
-    lead: "Your grown-up wants to put this clip on the village page. What do you say?",
+    lead: "Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?",
     message: { from: "A video in a walking group", text: "Look at the new rope bridge over our stream! Film by Pine Path Walks." },
     options: [
+      no("“Post it with our village name.”", "Nothing shows the bridge is in your village. Taking the place name off and checking the first clip comes first.",
+        ["People might look for a bridge in your village.", "Remove the place name and check the first clip."]),
       ok("“Let’s leave it off the page for now.”", "You can look for the original caption before you decide.",
         ["The bridge stays off the village page.", "You can check where the bridge stands."]),
-      hmm("“Post it with our village name.”", "What connects this bridge to your village?",
-        ["People might look for a bridge in your village.", "Remove the place name and check the first clip."]),
-      hmm("“Say the bridge is made up.”", "The clip could show a real bridge.",
+      hmm("“Say the bridge is made up.”", "The clip could show a real bridge. You don’t know yet.",
         ["A real bridge might get called a trick.", "Look for a place in the first caption."]),
     ],
   },
@@ -57,26 +60,36 @@ const WEEK_LATER: Step[] = [
     title: "Who knows where it was filmed?",
     lead: "Where should your grown-up ask for the first post?",
     contacts: [
-      ok("Pine Path Walks", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
-        ["The walkers pull up their first post.", "You can read the place name together."]),
       hmm("Comments under the shared clip", "The comments are about this copy. Who filmed it?",
         ["People guess different places.", "Look for the walkers who made the clip."]),
+      hmm("A friend who walks that way", "Asking is never wrong. A friend may know the stream, but not who filmed this clip. Who made it?",
+        ["Your friend isn’t sure either.", "Look for the walkers who made the clip."]),
+      ok("Pine Path Walks", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
+        ["The walkers pull up their first post.", "You can read the place name together."]),
     ],
   },
 ];
 
+const RETURN_HOOK = "In a week, say your if-then plan out loud again. Can you still say it without looking?";
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "Last time we looked at a picture and could say real, changed or can’t tell yet. What did we do when we couldn’t tell? Say it out loud. The grown-up listens.",
+        example: ["Example: \"We held it and asked who shared it first.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\""],
+      },
       ...OPENING,
       {
         kind: "read",
-        title: "A real picture with a wrong label",
+        title: "What you just did",
         body: [
+          "You didn’t pass it on. You asked when it first appeared. That is the rule: trace it back before you share it on.",
           "Sometimes a real picture gets a wrong label. Like a photo of snow from years ago, shared today saying \"look outside!\".",
-          "So we ask: when did this first appear?",
         ],
       },
       {
@@ -85,11 +98,11 @@ export const ROUTES: readonly Route[] = [
         title: "The park",
         message: { from: "A post", text: "Look! Our town park is flooded TODAY! (with a photo)" },
         options: [
-          no("Share it", "Let's check when the photo first appeared.",
+          no("Share it with the street group", "Someone might cancel a trip to the park. Pause and check when the photo appeared.",
             ["Someone might cancel a trip to the park.", "Pause and check when the photo appeared."]),
-          hmm("Wait", "Waiting is good. What could we check?",
-            ["The picnic plans are still up in the air.", "Look for the picture in the paper."]),
-          ok("Check first", "Yes. Let's look at the clue.",
+          hmm("Ask the person who posted it if it’s from today", "Asking is never wrong. They may only know when they saw it. Where could you find the first time it appeared?",
+            ["They say yes, it’s today.", "Look for the picture in the paper."]),
+          ok("Look for when the photo first appeared", "Yes. Let's look at the clue.",
             ["You keep the picnic basket handy.", "There’s time to look for the photo."]),
         ],
       },
@@ -99,12 +112,12 @@ export const ROUTES: readonly Route[] = [
         title: "The clue",
         cards: [{ from: "Clue card", text: "The same photo in a local newspaper from three years ago." }],
         options: [
-          ok("Real photo, wrong day", "Yes. The photo is real, but it isn't from today.",
-            ["The photo matches but the dates differ.", "You leave today’s caption off."]),
           hmm("Real photo, but the newspaper must be wrong", "The clue card shows an earlier date for the same photo. Go with what the trail shows.",
             ["You doubt the oldest record.", "Compare the dates before deciding."]),
           hmm("It's a fake photo", "The photo is real. It's the day that's wrong.",
             ["A real photo might get thrown out.", "Compare the dates before deciding."]),
+          ok("Real photo, wrong day", "Yes. The photo is real, but it isn't from today.",
+            ["The photo matches but the dates differ.", "You leave today’s caption off."]),
         ],
       },
       {
@@ -113,29 +126,42 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "The school's own page", text: "Snow day! School closed today. (with a photo of the playground)" },
         options: [
-          ok("This one's right", "Yes. The school posted it itself, today.",
-            ["You show your family today’s school notice.", "You can change your plans together."]),
           hmm("Wait a day and see if others say it too", "Waiting costs you here: the school posted it itself, today.",
             ["You wait and school is closed.", "Look at the school's own page and the date."]),
+          ok("This one's right", "Yes. The school posted it itself, today. Not every surprising post is old.",
+            ["You show your family today’s school notice.", "You can change your plans together."]),
           hmm("It's an old photo", "The school posted it itself, today. Some surprising things are true.",
             ["You might set off for school anyway.", "Look again at the date beside the school name."]),
         ],
       },
+      teachBack("Teach it back", "Tell your grown-up how we checked the park photo. Say what we looked for and what we found.", [
+        "Example: \"We looked for when the photo first appeared. It was in the paper three years ago.\"",
+        "Grown-up, ask one question: \"What would you have told the group?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\"",
+        "Example: \"If something surprising comes, then I check when it first appeared before I share it.\""),
       ...WEEK_LATER,
       {
         kind: "end",
         title: "Trace it back before sharing it on",
         body: [
           "Before I share something surprising, I check when it first appeared.",
-          "Tonight, off-screen: find the first upload of one video you've seen this week, with a grown-up.",
+          "Mission this week: pick one grown-up and a day. With them, find the first upload of one video you've seen this week.",
+          RETURN_HOOK,
         ],
       },
     ],
   },
   {
     ...ALONGSIDE,
-    how: "The young person leads, with an adult alongside. About 20 minutes.",
+    how: "The young person leads, with an adult alongside. About 18 minutes. You can stop after any step.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "Last time: how a picture looks doesn't settle if it's real. What does? Say it in your own words. The adult listens.",
+        example: ["Example: \"Where it came from. Who made it, and when.\""],
+      },
       {
         kind: "choice",
         ...help.trace,
@@ -145,10 +171,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Tell everyone to head to the gym", "The screenshot doesn’t show which day “today” means.",
             ["The cast could arrive at an empty gym.", "Hold the update and check today’s list."]),
-          ok("Wait before announcing a change", "You need the date and the group named in the first notice.",
-            ["The cast keeps the original plan for now.", "You have time to check the room."]),
           hmm("Count how many friends have the screenshot", "They could all have copies of the same post.",
             ["You find lots of copies of one notice.", "Look for a date instead."]),
+          ok("Wait before announcing a change", "You need the date and the group named in the first notice.",
+            ["The cast keeps the original plan for now.", "You have time to check the room."]),
         ],
       },
       {
@@ -162,6 +188,16 @@ export const ROUTES: readonly Route[] = [
             ["Another screenshot lands without a date.", "Ask the person running rehearsals."]),
           ok("Lantern Players director", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.",
             ["The director checks the rehearsal list.", "You can compare the two dates."]),
+          hmm("A cast member who was at the last rehearsal", "Asking is never wrong. They know what happened then, not what the director posted today. Who runs rehearsals?",
+            ["They remember a different room.", "Ask the person running rehearsals."]),
+        ],
+      },
+      {
+        kind: "read",
+        title: "What you just did",
+        body: [
+          "You didn’t go by how many people had the screenshot. You asked who posted it first and when.",
+          "That is the rule: trace it back. A new caption on old footage is an easy trick to pull.",
         ],
       },
       {
@@ -171,12 +207,12 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Group chat", text: "Huge queue at Hexley station RIGHT NOW. (with a video)" },
         lead: "Decide first. Then follow the trail.",
         options: [
-          no("Forward it", "Check where the video first appeared.",
+          hmm("Ignore it", "Ignoring it is fine for you. If friends are worried, the trail helps them.",
+            ["The group might still change plans.", "Trace the clip before deciding."]),
+          no("Forward it", "Someone might change trains over an old clip. Hold it and find where the video first appeared.",
             ["Someone might change trains over an old clip.", "Hold it and find the earliest upload."]),
           ok("Trace it back first", "Good. Here's the trail.",
             ["You find another caption for the same queue.", "Now you can compare the places."]),
-          hmm("Ignore it", "That's safe, but if friends are worried, the trail helps.",
-            ["The group might still change plans.", "Trace the clip before deciding."]),
         ],
       },
       {
@@ -188,12 +224,12 @@ export const ROUTES: readonly Route[] = [
           { from: "Original caption", text: "Queue for a concert in a different city." },
         ],
         options: [
-          ok("Real video, new story", "Yes. Sharing it could worry a lot of people.",
-            ["The concert footage keeps its original story.", "The local warning stops here."]),
-          hmm("Real video, but share it in case it helps", "The first upload was four years ago in a different city. Sharing it as new would worry people.",
-            ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
           hmm("A fake video", "The video is real. The caption is new.",
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
+          ok("Real video, new story", "Yes. Sharing it could worry a lot of people.",
+            ["The concert footage keeps its original story.", "The local warning stops here."]),
+          no("Real video, but share it in case it helps", "The first upload was four years ago in a different city. Sharing it as new would worry people.",
+            ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
         ],
       },
       {
@@ -202,12 +238,12 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "A post", text: "Government confirms schools shut all week. (over a real storm photo)" },
         options: [
-          hmm("Ask the person who sent it where it came from", "That's a fair question, but they may have only seen it too. Check the council or school site.",
-            ["Your friend says they got it from a group.", "The official site hasn't been looked at."]),
-          no("Share it: the photo is real", "A real photo doesn't make the caption true.",
-            ["A storm photo could become a closure notice.", "Look for a decision from the school."]),
           ok("Check the council or school site", "Yes. Real photo, invented claim. The official source settles it.",
             ["The photo stays separate from the decision.", "You can check whether school is open."]),
+          hmm("Ask the person who sent it where it came from", "That's a fair question, but they may have only seen it too. Check the council or school site.",
+            ["Your friend says they got it from a group.", "The official site hasn't been looked at."]),
+          no("Share it: the photo is real", "A real photo doesn't make the caption true. Look for a decision from the school.",
+            ["A storm photo could become a closure notice.", "Look for a decision from the school."]),
         ],
       },
       {
@@ -216,33 +252,33 @@ export const ROUTES: readonly Route[] = [
         title: "Calibration case",
         message: { from: "A local news outlet's own account", text: "Live: fire engine on the high street now. (also reported on its website)" },
         options: [
-          ok("Fine to believe", "Yes. And there's still no need to forward it.",
-            ["The street matches the report on the news site.", "You can show where the news came from."]),
           hmm("Share it so others know", "Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.",
             ["The post spreads wider than the outlet's own.", "You can show where the news came from."]),
           hmm("Hold it", "The outlet posted it on its own account and its website. This one checks out.",
             ["You might miss a current local report.", "Compare the post with the news site."]),
+          ok("Fine to believe, no need to forward", "Yes. The street matches the report on the news site.",
+            ["The street matches the report on the news site.", "You can show where the news came from."]),
         ],
       },
-      {
-        kind: "say",
-        title: "Your trace-it-back steps",
-        prompt: "Say your steps out loud before you see ours.",
-        example: ["Example: \"Find the first time it appeared, read what it said then, and check where it was.\""],
-      },
+      teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.", [
+        "Example: \"Find the first time it appeared, read what it said then, and check where it was.\"",
+        "Adult, ask one question: \"What would change your mind?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If a clip or screenshot asks me to act fast, then I ...\"",
+        "Example: \"If a clip asks me to act fast, then I find the first post and its date before I tell anyone.\""),
       {
         kind: "choice",
         ...help.trace,
         title: "A week later",
-        lead: "A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?",
+        lead: "Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?",
         message: { from: "Readers’ group repost", text: "Free comic swap at Pebble Branch this afternoon! Bring a book." },
         options: [
           hmm("Tell everyone the boxes prove it’s today", "A box of books doesn’t tell you when the swap runs.",
             ["People could make a wasted trip.", "Check the event date in the first post."]),
-          hmm("Say it’s an old video", "You don’t have a date for the recording yet.",
-            ["Someone might miss the swap.", "Look for the original before ruling it out."]),
           ok("Hold off making plans until I find the first post", "You want the branch, date and time together.",
             ["Your plans stay open.", "You can check the swap time first."]),
+          hmm("Say it’s an old video", "You don’t have a date for the recording yet.",
+            ["Someone might miss the swap.", "Look for the original before ruling it out."]),
         ],
       },
       {
@@ -252,10 +288,12 @@ export const ROUTES: readonly Route[] = [
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
         contacts: [
-          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.",
-            ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
           hmm("Reader who added the music", "They made a version of the clip. Who announced the event?",
             ["The reader remembers the music alone.", "Ask the branch about the event."]),
+          hmm("A friend who goes to the library", "Asking is never wrong. A friend may know the branch but not today's event. Who announced it?",
+            ["Your friend hasn't seen the post.", "Ask the branch about the event."]),
+          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.",
+            ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
         ],
       },
       {
@@ -263,15 +301,22 @@ export const ROUTES: readonly Route[] = [
         title: "Trace it back",
         body: [
           "A new caption on old footage is an easy trick to pull.",
-          "Tonight, off-screen: find the first upload of one video you've seen this week.",
+          "Mission this week: pick one friend and a day. Show them how you find the first upload of a video you've both seen.",
+          RETURN_HOOK,
         ],
       },
     ],
   },
   {
     ...HARD_CASES,
-    how: "The young person works it out first. About 20 minutes.",
+    how: "The young person works it out first. About 18 minutes. You can stop after any step.",
     steps: [
+      {
+        kind: "say",
+        title: "Before we start",
+        prompt: "Last time you met a picture that might be real, changed, or can’t tell yet. What was the one check that moved you from can’t tell towards a decision? Say it in your own words.",
+        example: ["Example: \"Find where it came from first: who made it and when.\""],
+      },
       {
         kind: "choice",
         ...help.trace,
@@ -279,12 +324,12 @@ export const ROUTES: readonly Route[] = [
         lead: "You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?",
         message: { from: "Local vacancies feed", text: "Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre." },
         options: [
-          ok("Keep my shift while I trace the advert", "A repost can make an old opening look current.",
-            ["Your shift stays in the diary.", "You can check when the vacancy opened."]),
-          hmm("Give up my shift and go along", "You’d lose pay if the interviews have already happened.",
+          no("Give up my shift and go along to the open interview", "You’d lose pay if the interviews have already happened. Keep the shift while you check the listing.",
             ["You might lose work for a job already filled.", "Keep the shift while you check the listing."]),
           hmm("Ask how many people plan to go", "Other applicants may be relying on the same crop.",
             ["A crowd could turn up for an old advert.", "Look for the original date."]),
+          ok("Keep my shift while I trace the advert", "A repost can make an old opening look current.",
+            ["Your shift stays in the diary.", "You can check when the vacancy opened."]),
         ],
       },
       {
@@ -298,61 +343,69 @@ export const ROUTES: readonly Route[] = [
             ["The office searches its vacancy records.", "You can check whether applications are open."]),
           hmm("Vacancies feed tip line", "They can date the repost. You need the employer’s original date.",
             ["The feed repeats the advert without a closing date.", "Try the theatre directly."]),
+          hmm("A friend who works at the theatre café", "Asking is never wrong. They may know, but they don’t run hiring. Who posted the first advert?",
+            ["Your friend hasn’t heard of interviews.", "Try the theatre directly."]),
         ],
       },
       {
         kind: "read",
-        title: "\"Head teacher bans phones forever\"",
-        body: ["A clip of a real-looking interview, with subtitles saying a (made-up) head teacher \"banned phones forever\". Work it out before any hint."],
-        cards: [
-          { from: "Search panel", text: "First appearance: the school's own channel, two days earlier." },
-          { from: "The school's full interview, own captions", text: "\"Phones stay in lockers during lessons.\"" },
+        title: "What you just did",
+        body: [
+          "You kept your shift until you knew which Saturday the advert meant. That is tracing it back: the first post and its date.",
+          "Next case: a clip with subtitles. Work it out before any hint.",
         ],
       },
       {
         kind: "choice",
         ...help.evidence,
-        title: "What do you do?",
+        title: "\"Head teacher bans phones forever\"",
+        lead: "A clip of a real-looking interview has subtitles saying a (made-up) head teacher \"banned phones forever\". What do you do?",
         cards: [
           { from: "Search panel", text: "First appearance: the school's own channel, two days earlier." },
           { from: "The school's full interview, own captions", text: "\"Phones stay in lockers during lessons.\"" },
         ],
         options: [
-          no("Share the subtitled clip", "The subtitles don't match what was said.",
+          hmm("Leave it and carry on scrolling", "That's fine, and if friends are sharing it, you could help with the original.",
+            ["The misleading version might stand unchallenged.", "Point people to the full interview."]),
+          no("Share the subtitled clip with my group chat so people can see it", "The subtitles don't match what was said.",
             ["A classroom rule might sound like a wider ban.", "Compare the subtitles with the full interview."]),
           ok("Don't share it; share the original or say what was really said", "Yes. The first upload is the school's own, and it says phones stay in lockers during lessons.",
             ["Your group hears the rule in context.", "They can check the original wording."]),
-          hmm("Leave it", "That's fine, and if friends are sharing it, you could help with the original.",
-            ["The misleading version might stand unchallenged.", "Point people to the full interview."]),
         ],
       },
       {
         kind: "choice",
         ...help.correction,
         title: "Then the harder part",
-        lead: "You realise you shared a different wrong post last week.",
+        lead: "You realise you shared a different wrong post last week. It happens to everyone. What do you do?",
         options: [
-          hmm("Leave it: nobody noticed", "Others may still believe it.",
-            ["Someone could rely on the post later.", "Take it down and tell the same audience what changed."]),
           ok("Delete it, say so, and share the correction", "Yes. Correcting yourself is what careful people do.",
             ["The old post comes down.", "Readers can follow the correction to its source."]),
-          hmm("Delete it quietly", "Taking it down helps, but others saw it. Say what was wrong as well.",
+          hmm("Delete it quietly so no one makes a fuss", "Taking it down helps, but others saw it. Say what was wrong as well.",
             ["The post vanishes and the people who saw it still believe it.", "Tell the same audience what changed."]),
+          hmm("Leave it: nobody noticed it, so it doesn't matter now", "Others may still believe it. Take it down and tell the same audience what changed.",
+            ["Someone could rely on the post later.", "Take it down and tell the same audience what changed."]),
         ],
       },
+      teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.", [
+        "Example: \"Find the first post and its date. If I shared something wrong, I delete it, say so and share the correction.\"",
+        "Adult, ask one question: \"What would you check first?\"",
+      ]),
+      ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
+        "Example: \"If I find I shared something wrong, then I delete it, say so, and share the correction the same day.\""),
       {
         kind: "choice",
         ...help.trace,
         title: "A week later",
-        lead: "You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?",
+        lead: "Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?",
         message: { from: "Vinyl sellers’ thread", text: "All traders now unload at West Quay instead of the main gate. Map from the fair organisers." },
         options: [
-          hmm("Tell the driver to use West Quay", "The map might belong to another event.",
+          hmm("Use the main gate because it’s on my first invoice", "The organisers might have issued an update since then.",
+            ["An old invoice might send the driver to the wrong gate.", "Check today’s instructions."]),
+          no("Tell the driver to use West Quay", "The map might belong to another event. Check the full map before booking.",
             ["The driver could follow a map for another event.", "Check the full map before booking."]),
           ok("Hold the booking until I find the map in context", "The full notice should tell you which fair and which traders it covers.",
             ["The driver waits for a confirmed entrance.", "You have time to check the map heading."]),
-          hmm("Use the main gate because it’s on my first invoice", "The organisers might have issued an update since then.",
-            ["An old invoice might send the driver to the wrong gate.", "Check today’s instructions."]),
         ],
       },
       {
@@ -364,6 +417,8 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Driver who shared the crop", "The driver has the same partial map.",
             ["You get another copy with the heading missing.", "Ask the fair office for the full map."]),
+          hmm("Another trader in the thread", "Asking is never wrong. They may have the same crop. Who made the map?",
+            ["They have the cropped map too.", "Ask the fair office for the full map."]),
           ok("Record fair office", "The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking.",
             ["The office opens today’s plan.", "You can check which entrance traders should use."]),
         ],
@@ -371,7 +426,11 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",
-        body: ["I delete it, say so, and share the correction.", "Tonight, off-screen: find the first upload of one video you've seen this week."],
+        body: [
+          "I delete it, say so, and share the correction.",
+          "Mission this week: pick one friend or family member and a day. Show them how you find the first upload of one video you've seen.",
+          RETURN_HOOK,
+        ],
       },
     ],
   },

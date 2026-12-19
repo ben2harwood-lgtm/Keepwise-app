@@ -8455,6 +8455,40 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
+    },
+    {
+      "id": "CLM-2451",
+      "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
+      "sources": [
+        "components/course/sessions/session-08.ts"
+      ],
+      "surfaces": [
+        "/course/the-code-on-your-phone",
+        "/course/the-code-on-your-phone/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Same claim as CLM-2451 in the K2 academy PR (reused here, not a new claim; merge into one entry with both sources). Read 2026-12-18 by this builder at http://stopscamsuk.org.uk/159 (the https www address redirects there): 159 is for when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording.",
+      "scope": "Session 8 Hard cases (ages 15 to 18), money already moved. Not every bank takes part.",
+      "owner": "KW-EDU-S3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2750",
+      "wording": "Game staff don't usually ask for a password in a message.",
+      "sources": [
+        "components/course/sessions/session-09.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Hedged with 'usually'. Not yet sourced: the builder could not open a platform help page in this run (a Minecraft support page timed out on 2026-12-18). Before approval, attach a dated read of at least two games' own support pages that say staff will not ask for your password.",
+      "scope": "Session 9 Hard cases (ages 15 to 18): the sample reply a teen gives a younger sibling. It is advice about messages, not a statement about any named game.",
+      "owner": "KW-EDU-S3",
+      "status": "pending-ben",
+      "withdrawWhen": "A platform source contradicts it or Ben asks for the sentence to go."
     }
   ]
 }
