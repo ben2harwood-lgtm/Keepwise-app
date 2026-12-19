@@ -1,0 +1,2140 @@
+{
+  "$comment": "Research hub records, theme 'ai'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "brynjolfsson-2025-genai-at-work",
+      "title": "Generative AI at Work",
+      "publisher": "The Quarterly Journal of Economics",
+      "published": "2025-04-08",
+      "url": "https://doi.org/10.1093/qje/qjae044",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared agents before and after they were given an AI assistant, as access was rolled out in stages.",
+      "topics": [
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "natural-experiment",
+      "country": "Not stated in the abstract",
+      "headline": "An AI assistant made customer-support staff more productive, with the biggest gains for the least experienced.",
+      "authors": "Brynjolfsson E, Li D, Raymond L",
+      "venue": "The Quarterly Journal of Economics",
+      "caveats": [
+        "One company and one kind of work.",
+        "The most skilled workers saw small declines in quality."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "brynjolfsson-2025-genai-at-work-1",
+          "statement": "Access to AI assistance increased productivity by 15% on average, with the biggest gains for less experienced and lower-skilled workers.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "Customer-support agents at one company",
+          "geography": "Not stated in the abstract",
+          "period": "Staggered rollout",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Quarterly Journal of Economics, 2025-04-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Issues resolved per hour by the same agents before AI access",
+          "figure": {
+            "value": 15,
+            "unit": "%",
+            "of": "more issues resolved per hour"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A strong design, but one company and one type of job."
+        }
+      ],
+      "sample": {
+        "n": 5172,
+        "unit": "customer-support agents"
+      },
+      "doi": "10.1093/qje/qjae044",
+      "keyClaim": "brynjolfsson-2025-genai-at-work-1"
+    },
+    {
+      "id": "lee-2025-genai-critical-thinking",
+      "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers",
+      "publisher": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+      "published": "2025-04-26",
+      "url": "https://doi.org/10.1145/3706598.3713778",
+      "kind": "survey",
+      "where": "International",
+      "method": "Surveyed workers about 936 real examples of using generative AI and when they used critical thinking.",
+      "topics": [
+        "ai-and-future-skills",
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "International",
+      "headline": "The more people trust AI, the less critical thinking they apply; the more they trust themselves, the more they apply.",
+      "authors": "Lee HP(, Sarkar A, Tankelevitch L, Drosos I, Rintel S, Banks R et al.",
+      "venue": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Adults at work, self-reported.",
+        "Based on workers' own reports of when they think critically."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lee-2025-genai-critical-thinking-1",
+          "statement": "Higher confidence in generative AI was associated with less critical thinking, while higher self-confidence was associated with more.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "Knowledge workers using generative AI at work",
+          "geography": "International",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, 2025-04-26",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Self-reported survey of workers."
+        }
+      ],
+      "sample": {
+        "n": 319,
+        "unit": "knowledge workers"
+      },
+      "doi": "10.1145/3706598.3713778"
+    },
+    {
+      "id": "noy-2023-chatgpt-productivity",
+      "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+      "publisher": "Science",
+      "published": "2023-07-14",
+      "url": "https://doi.org/10.1126/science.adh2586",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "A pre-registered experiment randomly giving half of the professionals ChatGPT for work-style writing tasks.",
+      "topics": [
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Professionals given ChatGPT finished writing tasks much faster with better quality, and the gap between weaker and stronger writers narrowed.",
+      "authors": "Noy S, Zhang W",
+      "venue": "Science",
+      "caveats": [
+        "Short, mid-level writing tasks online.",
+        "Does not show long-term effects on jobs or skills."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "noy-2023-chatgpt-productivity-1",
+          "statement": "ChatGPT cut the average time taken by 40% and raised output quality by 18%.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "College-educated professionals doing writing tasks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Average task time of professionals without ChatGPT in the same experiment",
+          "figure": {
+            "value": 40,
+            "unit": "%",
+            "of": "less time taken"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A randomised experiment, but short online tasks."
+        }
+      ],
+      "sample": {
+        "n": 453,
+        "unit": "college-educated professionals"
+      },
+      "doi": "10.1126/science.adh2586",
+      "keyClaim": "noy-2023-chatgpt-productivity-1"
+    },
+    {
+      "id": "hinduja-2026-chatbot-risks-us-youth",
+      "title": "Risks and Harms of Conversational Artificial Intelligence (CAI) Chatbot Use Among US Youth",
+      "publisher": "Journal of Adolescence",
+      "published": "2026-07",
+      "url": "https://doi.org/10.1002/jad.70164",
+      "kind": "survey",
+      "where": "United States",
+      "method": "An anonymous national online survey asking teenagers how they use AI chatbots and what has gone wrong.",
+      "topics": [
+        "ai-chatbots",
+        "ai-companions"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "survey",
+      "country": "United States",
+      "headline": "Most US teenagers have used an AI chatbot, many for friendship or advice, and almost half reported at least one harmful experience.",
+      "authors": "Hinduja S, Patchin JW",
+      "venue": "Journal of Adolescence",
+      "caveats": [
+        "Self-reported experiences in an online survey.",
+        "US young people; chatbot designs change quickly."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hinduja-2026-chatbot-risks-us-youth-1",
+          "statement": "Over 60% of US 13 to 17 year olds reported using an AI chatbot, and 11.4% did so every day or nearly every day.",
+          "question": "How are children using AI chatbots?",
+          "population": "Nationally representative sample of US 13 to 17 year olds",
+          "geography": "United States",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescence, 2026-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "3,466 US young people aged 13 to 17",
+          "figure": {
+            "value": 11.4,
+            "unit": "%",
+            "of": "use a chatbot daily or nearly daily"
+          }
+        },
+        {
+          "id": "hinduja-2026-chatbot-risks-us-youth-2",
+          "statement": "47.1% reported at least one specific risk or harm, such as being asked for uncomfortable personal information (32.3%) or feeling manipulated or pressured (23.1%).",
+          "question": "How are children using AI chatbots?",
+          "population": "Nationally representative sample of US 13 to 17 year olds",
+          "geography": "United States",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescence, 2026-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "3,466 US young people aged 13 to 17",
+          "figure": {
+            "value": 47.1,
+            "unit": "%",
+            "of": "reported at least one harm"
+          }
+        },
+        {
+          "id": "hinduja-2026-chatbot-risks-us-youth-3",
+          "statement": "Younger teenagers, aged 13, reported higher rates of most negative experiences.",
+          "question": "How are children using AI chatbots?",
+          "population": "Nationally representative sample of US 13 to 17 year olds",
+          "geography": "United States",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescence, 2026-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One survey; group differences were tested, not explained."
+        }
+      ],
+      "sample": {
+        "n": 3466,
+        "unit": "young people aged 13 to 17"
+      },
+      "doi": "10.1002/jad.70164",
+      "keyClaim": "hinduja-2026-chatbot-risks-us-youth-1"
+    },
+    {
+      "id": "mcbain-2026-chatbot-advice",
+      "title": "AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults",
+      "publisher": "JAMA Pediatrics",
+      "published": "2026-08-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2026.2015",
+      "kind": "survey",
+      "where": "United States",
+      "method": "A national survey on whether young people turn to AI chatbots for advice about their mental health, and whether they tell anyone.",
+      "topics": [
+        "ai-chatbots"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "survey",
+      "country": "United States",
+      "headline": "About one in five US adolescents and young adults have asked an AI chatbot for mental health advice, and most have told no one.",
+      "authors": "McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Self-reported, in one survey.",
+        "Most users rated the advice helpful, but the survey did not check its quality."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mcbain-2026-chatbot-advice-1",
+          "statement": "19.2% of US 12 to 21 year olds reported having used AI chatbots for mental health advice.",
+          "question": "How are children using AI chatbots?",
+          "population": "Nationally representative sample of US 12 to 21 year olds",
+          "geography": "United States",
+          "period": "November 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2026-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 12 to 21, weighted to the national population (1,009 surveyed)",
+          "figure": {
+            "value": 19.2,
+            "unit": "%",
+            "of": "used a chatbot for mental health advice"
+          }
+        },
+        {
+          "id": "mcbain-2026-chatbot-advice-2",
+          "statement": "63.3% of those who had done so had not told anyone.",
+          "question": "How are children using AI chatbots?",
+          "population": "Nationally representative sample of US 12 to 21 year olds",
+          "geography": "United States",
+          "period": "November 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2026-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 12 to 21 who had used a chatbot for mental health advice",
+          "figure": {
+            "value": 63.3,
+            "unit": "%",
+            "of": "told no one"
+          }
+        }
+      ],
+      "sample": {
+        "n": 1009,
+        "unit": "young people aged 12 to 21"
+      },
+      "doi": "10.1001/jamapediatrics.2026.2015",
+      "keyClaim": "mcbain-2026-chatbot-advice-1"
+    },
+    {
+      "id": "internet-matters-2025-me-myself-and-ai",
+      "title": "Me, Myself and AI: Understanding and safeguarding children's use of AI chatbots",
+      "publisher": "Internet Matters",
+      "published": "2025-07-12",
+      "url": "https://www.internetmatters.org/hub/research/me-myself-and-ai-chatbot-research/",
+      "kind": "survey",
+      "where": "United Kingdom",
+      "method": "A UK survey of children and parents, with user testing of AI chatbots, by the charity Internet Matters.",
+      "topics": [
+        "ai-chatbots",
+        "ai-companions",
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "United Kingdom",
+      "headline": "Most UK children have now used an AI chatbot, for schoolwork, advice and company, and many trust what it tells them.",
+      "authors": "Internet Matters",
+      "venue": "Internet Matters",
+      "caveats": [
+        "The full method and sample size were not read; figures come from the charity's summary page.",
+        "A survey describes what children say they do; it does not show effects."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-1",
+          "statement": "42% of children who use AI chatbots use them for schoolwork.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 9 to 17 who use AI chatbots",
+          "figure": {
+            "value": 42,
+            "unit": "%",
+            "of": "use chatbots for schoolwork"
+          }
+        },
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-2",
+          "statement": "23% of children who use AI chatbots have used them to ask for advice.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 9 to 17 who use AI chatbots",
+          "figure": {
+            "value": 23,
+            "unit": "%",
+            "of": "use chatbots for advice"
+          }
+        },
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-3",
+          "statement": "Half of vulnerable children who use chatbots said talking to one feels like talking to a friend.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "keyClaim": "internet-matters-2025-me-myself-and-ai-1"
+    },
+    {
+      "id": "yu-2025-parent-teen-genai-safety",
+      "title": "Exploring Parent-Child Perceptions on Safety in Generative AI: Concerns, Mitigation Strategies, and Design Implications",
+      "publisher": "2025 IEEE Symposium on Security and Privacy (SP)",
+      "published": "2025-05-12",
+      "url": "https://doi.org/10.1109/sp61157.2025.00090",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed online discussions and interviewed parents and teenagers about how teenagers use generative AI and what worries each side.",
+      "topics": [
+        "ai-chatbots",
+        "parental-controls"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Parents often do not know how teenagers really use AI chatbots, and parents and teenagers worry about different things.",
+      "authors": "Yu Y, Sharma T, Hu M, Wang J, Wang Y",
+      "venue": "2025 IEEE Symposium on Security and Privacy (SP)",
+      "caveats": [
+        "Only 20 people were interviewed.",
+        "Online posts may not represent typical families."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "yu-2025-parent-teen-genai-safety-1",
+          "statement": "Parents were often unaware of uses such as character chatbots for emotional support or virtual relationships, and they worried about data, misinformation and inappropriate content, while teenagers worried more about getting hooked on AI relationships.",
+          "question": "How are children using AI chatbots?",
+          "population": "Seven teenagers and 13 parents, plus public online posts",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, 2025 IEEE Symposium on Security and Privacy (SP), 2025-05-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small interview study plus online posts; it describes views, not how common they are."
+        }
+      ],
+      "sample": {
+        "n": 20,
+        "unit": "parents and teenagers interviewed"
+      },
+      "doi": "10.1109/sp61157.2025.00090"
+    },
+    {
+      "id": "bhatt-2026-conversational-ai-development",
+      "title": "Conversational artificial intelligence and children’s social-emotional development: a scoping review",
+      "publisher": "European Journal of Pediatrics",
+      "published": "2026-10-08",
+      "url": "https://doi.org/10.1007/s00431-026-07487-0",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A scoping review mapping evidence on how children's interactions with conversational AI relate to their social and emotional development.",
+      "topics": [
+        "ai-companions",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Making AI seem more human increases children's trust and closeness, but no study has shown a lasting developmental benefit or that AI can stand in for human relationships.",
+      "authors": "Bhatt AH, Nimbalkar SM, Nimbalkar AS",
+      "venue": "European Journal of Pediatrics",
+      "caveats": [
+        "A scoping review maps evidence; it does not pool results.",
+        "Most studies were short-term."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "bhatt-2026-conversational-ai-development-1",
+          "statement": "Relational design increased children's sense that AI is human-like, along with their trust and emotional closeness.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Children and adolescents under 18 interacting with chatbots, voice assistants, social robots and AI toys",
+          "geography": "International",
+          "period": "Searches to 3 August 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, European Journal of Pediatrics, 2026-10-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Evidence varied widely in design and was mostly short-term."
+        },
+        {
+          "id": "bhatt-2026-conversational-ai-development-2",
+          "statement": "No study established a lasting developmental benefit, or that AI can safely substitute for human relationships.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Children and adolescents under 18 interacting with chatbots, voice assistants, social robots and AI toys",
+          "geography": "International",
+          "period": "Searches to 3 August 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, European Journal of Pediatrics, 2026-10-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A gap in the evidence, not proof of harm."
+        }
+      ],
+      "lastSearch": "Searches to 3 August 2026",
+      "sample": {
+        "n": 34,
+        "unit": "evidence sources"
+      },
+      "doi": "10.1007/s00431-026-07487-0",
+      "pmid": "42844463"
+    },
+    {
+      "id": "de-2026-ai-companions-loneliness",
+      "title": "AI Companions Reduce Loneliness",
+      "publisher": "Journal of Consumer Research",
+      "published": "2026-04-01",
+      "url": "https://doi.org/10.1093/jcr/ucaf040",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Five studies, including experiments and a week-long study, on whether AI companion apps relieve loneliness in adults.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2026,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "In adults, short chats with an AI companion relieved loneliness about as much as talking to a person, mainly when it made them feel heard.",
+      "authors": "De Freitas J, Oğuz-Uğuralp Z, Uğuralp AK, Puntoni S",
+      "venue": "Journal of Consumer Research",
+      "caveats": [
+        "Adults only, not children or teenagers.",
+        "Measured momentary loneliness over days, not long-term wellbeing or dependence."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "de-2026-ai-companions-loneliness-1",
+          "statement": "AI companions reduced loneliness in the short term on a par with interacting with another person, and more than activities such as watching videos.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Adult consumers across five studies",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Consumer Research, 2026-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Short-term effects in adults; long-term effects were not measured."
+        }
+      ],
+      "doi": "10.1093/jcr/ucaf040"
+    },
+    {
+      "id": "fang-2026-chatbot-psychosocial-rct",
+      "title": "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study",
+      "publisher": "Research Square",
+      "published": "2026-04-27",
+      "url": "https://doi.org/10.48550/arxiv.2503.17473",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly assigned adults to chat with a chatbot by text or voice, about personal or neutral topics, every day for four weeks.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2026,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "In a four-week experiment, people who chose to use a chatbot more ended up lonelier and more emotionally dependent on it, whatever version they used.",
+      "authors": "Fang CM, Liu AR, Danry V, Lee E, Chan SWT, Pataranutaporn P et al.",
+      "venue": "Research Square",
+      "caveats": [
+        "A preprint, not yet peer reviewed in a journal when we checked.",
+        "Adults, not children."
+      ],
+      "verified": {
+        "exists": "openalex",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fang-2026-chatbot-psychosocial-rct-1",
+          "statement": "The text or voice condition made no significant difference, but participants who voluntarily used the chatbot more showed consistently worse outcomes for loneliness, emotional dependence and problematic use.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Adult chatbot users in a four-week experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Four weeks",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Research Square, 2026-04-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Randomised, but the key finding is about self-chosen use, which cannot show cause; and it is a preprint."
+        }
+      ],
+      "sample": {
+        "n": 981,
+        "unit": "adult participants"
+      },
+      "doi": "10.48550/arxiv.2503.17473"
+    },
+    {
+      "id": "common-sense-2025-teens-ai-companions",
+      "title": "Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions",
+      "publisher": "Common Sense Media",
+      "published": "2025-07-16",
+      "url": "https://about.commonsensemedia.org/research/reports/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions",
+      "kind": "survey",
+      "where": "Not stated on the summary page",
+      "method": "A survey of teenagers about AI companions by Common Sense Media, a children's media charity.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "Not stated on the summary page",
+      "headline": "Most teenagers in this survey had tried an AI companion, and a sizeable minority had turned to one instead of a person for a serious conversation.",
+      "authors": "Common Sense Media",
+      "venue": "Common Sense Media",
+      "caveats": [
+        "The sample size and country were not stated on the summary page we read.",
+        "Common Sense Media campaigns on this issue and advises that no one under 18 use AI companions."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "common-sense-2025-teens-ai-companions-1",
+          "statement": "Nearly three in four teens said they had used an AI companion, and about half used them regularly.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Teenagers",
+          "geography": "Not stated on the summary page",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Common Sense Media, 2025-07-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "common-sense-2025-teens-ai-companions-2",
+          "statement": "About a third of teens had chosen an AI companion over a person for a serious conversation, and about a quarter had shared personal information with one.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Teenagers",
+          "geography": "Not stated on the summary page",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Common Sense Media, 2025-07-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        }
+      ]
+    },
+    {
+      "id": "kurian-2025-empathy-gap",
+      "title": "‘No, Alexa, no!’: designing child-safe AI and protecting children from the risks of the ‘empathy gap’ in large language models",
+      "publisher": "Learning, Media and Technology",
+      "published": "2025-10-02",
+      "url": "https://doi.org/10.1080/17439884.2024.2367052",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A conceptual article drawing on cases of chatbot interactions and research across education and computer science.",
+      "topics": [
+        "ai-companions",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "report",
+      "country": "International",
+      "headline": "AI chatbots have an empathy gap: they can respond badly when children share personal things, so they need child-centred design.",
+      "authors": "Kurian N",
+      "venue": "Learning, Media and Technology",
+      "caveats": [
+        "A conceptual article; cases were selected, not sampled.",
+        "Recommendations, not tested interventions."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kurian-2025-empathy-gap-1",
+          "statement": "The article sets out recommendations for child-centred AI across eight areas, including human intervention, transparency, regulation and school and family engagement.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Children using conversational and generative AI",
+          "geography": "International",
+          "period": "Published online 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Learning, Media and Technology, 2025-10-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A conceptual paper drawing on selected cases, not new data."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1080/17439884.2024.2367052"
+    },
+    {
+      "id": "bastani-2025-ai-without-guardrails",
+      "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2025-07",
+      "url": "https://doi.org/10.1073/pnas.2422633122",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "A field experiment giving high school students a standard ChatGPT-style tutor, a tutor designed to protect learning, or no AI, then removing access for the exam.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Students who practised maths with an unrestricted AI did better while they had it, then worse than students who never had it once it was taken away.",
+      "authors": "Bastani H, Bastani O, Sungu A, Ge H, Kabakcı Ö, Mariman R",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "One subject, maths, in one school system.",
+        "Short-term exam results."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "bastani-2025-ai-without-guardrails-1",
+          "statement": "Access to a standard GPT-4 interface improved practice grades by 48%, but when access was removed students scored 17% lower than those who never had it.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Nearly a thousand high school maths students",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2025-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Exam grades of students without AI access in the same experiment",
+          "figure": {
+            "value": 17,
+            "unit": "%",
+            "of": "lower grades once AI was removed"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A well-designed field experiment, in one school system and one subject."
+        },
+        {
+          "id": "bastani-2025-ai-without-guardrails-2",
+          "statement": "A tutor designed with learning safeguards largely avoided the drop.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Nearly a thousand high school maths students",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2025-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same experiment."
+        }
+      ],
+      "doi": "10.1073/pnas.2422633122",
+      "keyClaim": "bastani-2025-ai-without-guardrails-1"
+    },
+    {
+      "id": "deng-2025-chatgpt-learning-review",
+      "title": "Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies",
+      "publisher": "Computers & Education",
+      "published": "2025-04",
+      "url": "https://doi.org/10.1016/j.compedu.2024.105224",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of experimental studies on ChatGPT and student learning.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Early experiments suggest ChatGPT improves students' marks and motivation, but the studies have weaknesses and may measure the AI's work, not the student's.",
+      "authors": "Deng R, Jiang M, Yu X, Lu Y, Liu S",
+      "venue": "Computers & Education",
+      "caveats": [
+        "Mostly university students.",
+        "Many assessments may have measured ChatGPT's output, not students' own skills."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "deng-2025-chatgpt-learning-review-1",
+          "statement": "ChatGPT interventions improved academic performance and motivation and reduced mental effort, with no effect on self-efficacy.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Students in 69 experimental studies, mostly at university",
+          "geography": "International",
+          "period": "Studies 2022 to 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers & Education, 2025-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors warn of small samples and assessments that may reflect the AI's output rather than learning."
+        }
+      ],
+      "lastSearch": "Studies 2022 to 2024",
+      "sample": {
+        "n": 69,
+        "unit": "experimental studies"
+      },
+      "doi": "10.1016/j.compedu.2024.105224"
+    },
+    {
+      "id": "gerlich-2025-cognitive-offloading",
+      "title": "AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking",
+      "publisher": "Societies",
+      "published": "2025-01-03",
+      "url": "https://doi.org/10.3390/soc15010006",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Surveys and interviews on how often people use AI tools and their critical thinking scores.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "People who lean on AI tools more often score lower on critical thinking, and younger people lean on them most.",
+      "authors": "Gerlich M",
+      "venue": "Societies",
+      "caveats": [
+        "A snapshot, so cause is not shown.",
+        "Self-reported AI use."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "gerlich-2025-cognitive-offloading-1",
+          "statement": "Frequent AI tool use was linked with lower critical thinking, through more cognitive offloading, and younger participants showed higher dependence and lower scores.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Participants of different ages and education levels",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Societies, 2025-01-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A single cross-sectional study; it cannot show that AI use lowers critical thinking."
+        }
+      ],
+      "sample": {
+        "n": 666,
+        "unit": "participants"
+      },
+      "doi": "10.3390/soc15010006"
+    },
+    {
+      "id": "kestin-2025-ai-tutor-rct",
+      "title": "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting",
+      "publisher": "Scientific Reports",
+      "published": "2025-06-03",
+      "url": "https://doi.org/10.1038/s41598-025-97652-6",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly compared a custom AI tutor built on good teaching practice with an in-class active learning lesson.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "A carefully designed AI tutor helped university students learn more in less time than a good in-person lesson.",
+      "authors": "Kestin G, Miller K, Klales A, Milbourne T, Ponti G",
+      "venue": "Scientific Reports",
+      "caveats": [
+        "University students, one course.",
+        "The tutor was purpose-built around teaching principles, unlike general chatbots."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kestin-2025-ai-tutor-rct-1",
+          "statement": "Students learned significantly more in less time with the custom AI tutor than in an in-class active learning session, and felt more engaged.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "College students in one course",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Scientific Reports, 2025-06-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One randomised trial in one university course."
+        }
+      ],
+      "doi": "10.1038/s41598-025-97652-6"
+    },
+    {
+      "id": "kosmyna-2025-your-brain-on-chatgpt",
+      "title": "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task",
+      "publisher": "arXiv",
+      "published": "2025-06-10",
+      "url": "https://doi.org/10.48550/arxiv.2506.08872",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Participants wrote essays with an AI assistant, a search engine or no tools while their brain activity was recorded.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2025,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People who wrote essays with an AI assistant showed less brain engagement and remembered less of their own work than those who wrote unaided.",
+      "authors": "Kosmyna N, Hauptmann E, Yuan Y, Situ J, Liao X, Beresnitzky AV et al.",
+      "venue": "arXiv",
+      "caveats": [
+        "A preprint, not peer reviewed in a journal when we checked.",
+        "Small adult sample; brain measures are hard to interpret."
+      ],
+      "verified": {
+        "exists": "openalex",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kosmyna-2025-your-brain-on-chatgpt-1",
+          "statement": "Essay writers using an AI assistant showed the weakest brain connectivity, felt the least ownership of their essays and struggled to quote their own work.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Adult participants writing essays over four months",
+          "geography": "Not stated in the abstract",
+          "period": "Four sessions over four months",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, arXiv, 2025-06-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small preprint study with adults; not yet peer reviewed when we checked."
+        }
+      ],
+      "doi": "10.48550/arxiv.2506.08872"
+    },
+    {
+      "id": "klarin-2024-adolescents-genai-schoolwork",
+      "title": "Adolescents’ use and perceived usefulness of generative AI for schoolwork: exploring their relationships with executive functioning and academic achievement",
+      "publisher": "Frontiers in Artificial Intelligence",
+      "published": "2024-08-28",
+      "url": "https://doi.org/10.3389/frai.2024.1415782",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Two surveys of how often teenagers use generative AI for schoolwork and how useful they find it.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers who find planning and focusing harder see AI chatbots as more useful for schoolwork.",
+      "authors": "Klarin J, Hoff E, Larsson A, Daukantaitė D",
+      "venue": "Frontiers in Artificial Intelligence",
+      "caveats": [
+        "Surveys from early in the generative AI era; use has grown since.",
+        "Self-reported use and usefulness."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "klarin-2024-adolescents-genai-schoolwork-1",
+          "statement": "Adolescents with more executive function difficulties rated generative AI as more useful for schoolwork, especially for completing assignments.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Younger (mean age 14) and older (mean age 17) adolescents",
+          "geography": "Not stated in the abstract",
+          "period": "Early generative AI period",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Frontiers in Artificial Intelligence, 2024-08-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two surveys early in the generative AI era."
+        },
+        {
+          "id": "klarin-2024-adolescents-genai-schoolwork-2",
+          "statement": "Use rose with age: 14.8% of younger adolescents and 52.6% of older adolescents reported using generative AI.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Younger (mean age 14) and older (mean age 17) adolescents",
+          "geography": "Not stated in the abstract",
+          "period": "Early generative AI period",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Frontiers in Artificial Intelligence, 2024-08-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "359 older adolescents (mean age 17) in Study 2",
+          "figure": {
+            "value": 52.6,
+            "unit": "%",
+            "of": "of older adolescents used generative AI"
+          }
+        }
+      ],
+      "sample": {
+        "n": 744,
+        "unit": "adolescents in two studies"
+      },
+      "doi": "10.3389/frai.2024.1415782",
+      "keyClaim": "klarin-2024-adolescents-genai-schoolwork-2"
+    },
+    {
+      "id": "wu-2024-chatbots-learning-meta",
+      "title": "Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis",
+      "publisher": "British Journal of Educational Technology",
+      "published": "2024-01",
+      "url": "https://doi.org/10.1111/bjet.13334",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis of randomised studies of AI chatbots and students' learning.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2024,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "AI chatbots had a large positive effect on learning in randomised studies, larger in higher education than in primary school.",
+      "authors": "Wu R, Yu Z",
+      "venue": "British Journal of Educational Technology",
+      "caveats": [
+        "Effects may differ for today's general-purpose chatbots.",
+        "Short interventions; long-term learning unknown."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "wu-2024-chatbots-learning-meta-1",
+          "statement": "AI chatbots had a large effect on students' learning outcomes, with larger effects in higher education than in primary education.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "Students in 24 randomised studies",
+          "geography": "International",
+          "period": "Studies available in 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, British Journal of Educational Technology, 2024-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "24 studies, mostly short; publication bias is possible."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 24,
+        "unit": "randomised studies"
+      },
+      "doi": "10.1111/bjet.13334"
+    },
+    {
+      "id": "andries-2023-children-understanding-ai",
+      "title": "Alexa doesn't have that many feelings: Children's understanding of AI through interactions with smart speakers in their homes",
+      "publisher": "Computers and Education: Artificial Intelligence",
+      "published": "2023",
+      "url": "https://doi.org/10.1016/j.caeai.2023.100176",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Questionnaires and interviews with children about how voice assistants like smart speakers work.",
+      "topics": [
+        "ai-literacy",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13"
+      ],
+      "year": 2023,
+      "design": "qualitative",
+      "country": "United Kingdom",
+      "headline": "Most primary-age children overestimated how intelligent voice assistants are and did not understand what happens to their data.",
+      "authors": "Andries V, Robertson J",
+      "venue": "Computers and Education: Artificial Intelligence",
+      "caveats": [
+        "Children in one part of the UK.",
+        "About voice assistants, before widespread chatbot use."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "andries-2023-children-understanding-ai-1",
+          "statement": "Most children overestimated the assistants' intelligence, were unsure whether they had feelings, and lacked an accurate understanding of data privacy.",
+          "question": "What do children need to understand about AI?",
+          "population": "Primary school children aged 5 to 12 in Scotland",
+          "geography": "United Kingdom",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers and Education: Artificial Intelligence, 2023",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A mixed-methods study in Scotland."
+        }
+      ],
+      "doi": "10.1016/j.caeai.2023.100176"
+    },
+    {
+      "id": "casal-otero-2023-ai-literacy-k12",
+      "title": "AI literacy in K-12: a systematic literature review",
+      "publisher": "International Journal of STEM Education",
+      "published": "2023-04-19",
+      "url": "https://doi.org/10.1186/s40594-023-00418-7",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of how AI literacy is being taught in schools worldwide.",
+      "topics": [
+        "ai-literacy"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Schools are starting to teach AI, but hardly any programmes check whether pupils actually understood it.",
+      "authors": "Casal-Otero L, Catala A, Fernández-Morante C, Taboada M, Cebreiro B, Barro S",
+      "venue": "International Journal of STEM Education",
+      "caveats": [
+        "Maps what exists; does not show which approaches work.",
+        "Search via one database."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "casal-otero-2023-ai-literacy-k12-1",
+          "statement": "There were hardly any experiences that assessed whether students understood AI concepts after learning, and little attention to the downsides of using AI.",
+          "question": "What do children need to understand about AI?",
+          "population": "179 documents on AI literacy in schools",
+          "geography": "International",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of STEM Education, 2023-04-19",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A systematic review mapping practice, not testing it."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 179,
+        "unit": "documents"
+      },
+      "doi": "10.1186/s40594-023-00418-7"
+    },
+    {
+      "id": "girouard-hallam-2022-voice-assistant-trust",
+      "title": "Children’s trust in and learning from voice assistants.",
+      "publisher": "Developmental Psychology",
+      "published": "2022-04",
+      "url": "https://doi.org/10.1037/dev0001318",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Two experiments on whether children trust and learn from a voice assistant or a person, for facts and for personal information.",
+      "topics": [
+        "ai-literacy",
+        "ai-chatbots"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10"
+      ],
+      "year": 2022,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "As children get older they trust voice assistants more for facts but still prefer people for personal things.",
+      "authors": "Girouard-Hallam LN, Danovitch JH",
+      "venue": "Developmental Psychology",
+      "caveats": [
+        "Mostly White, upper-middle-class families.",
+        "Lab tasks with a novel assistant."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "girouard-hallam-2022-voice-assistant-trust-1",
+          "statement": "With age, children increasingly trusted and chose the voice assistant for factual information and the human for personal information.",
+          "question": "What do children need to understand about AI?",
+          "population": "Children aged 4 to 5 and 7 to 8, mostly from White upper-middle-class families",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Psychology, 2022-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two small lab experiments with a narrow sample."
+        }
+      ],
+      "sample": {
+        "n": 160,
+        "unit": "children aged 4 to 8"
+      },
+      "doi": "10.1037/dev0001318"
+    },
+    {
+      "id": "xu-2022-dialogic-reading-agent",
+      "title": "Dialogue with a conversational agent promotes children’s story comprehension via enhancing engagement",
+      "publisher": "Child Development",
+      "published": "2022-03-01",
+      "url": "https://doi.org/10.1111/cdev.13708",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly assigned children to be read a story by a conversational agent or a person, with or without questions during the story.",
+      "topics": [
+        "ai-literacy",
+        "early-language-and-technoference"
+      ],
+      "ages": [
+        "0-4",
+        "5-7"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "A talking AI reading partner that asked questions during a story helped young children understand it as well as a human partner did.",
+      "authors": "Xu Y, Aubele J, Vigil V, Bustamante AS, Kim YS, Warschauer M",
+      "venue": "Child Development",
+      "caveats": [
+        "One short session.",
+        "A research agent designed for reading, not a general chatbot."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "xu-2022-dialogic-reading-agent-1",
+          "statement": "A conversational agent that asked questions during reading replicated the benefits of a human reading partner for story comprehension.",
+          "question": "What do children need to understand about AI?",
+          "population": "Children aged 3 to 6",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2022-03-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One randomised study of a single short session."
+        }
+      ],
+      "sample": {
+        "n": 117,
+        "unit": "children aged 3 to 6"
+      },
+      "doi": "10.1111/cdev.13708"
+    },
+    {
+      "id": "ng-2021-conceptualizing-ai-literacy",
+      "title": "Conceptualizing AI literacy: An exploratory review",
+      "publisher": "Computers and Education: Artificial Intelligence",
+      "published": "2021",
+      "url": "https://doi.org/10.1016/j.caeai.2021.100041",
+      "kind": "research-review",
+      "where": "International",
+      "method": "An exploratory review of how AI literacy has been defined and taught.",
+      "topics": [
+        "ai-literacy"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2021,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "AI literacy has four parts: knowing and understanding AI, using it, evaluating and creating with it, and its ethics.",
+      "authors": "Ng DTK, Leung JKL, Chu SKW, Qiao MS",
+      "venue": "Computers and Education: Artificial Intelligence",
+      "caveats": [
+        "Conceptual, not a test of teaching.",
+        "Before generative AI chatbots."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ng-2021-conceptualizing-ai-literacy-1",
+          "statement": "The review proposes four aspects of AI literacy: know and understand, use and apply, evaluate and create, and ethical issues.",
+          "question": "What do children need to understand about AI?",
+          "population": "Thirty peer-reviewed articles on AI literacy",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers and Education: Artificial Intelligence, 2021",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A conceptual review of 30 articles."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 30,
+        "unit": "articles"
+      },
+      "doi": "10.1016/j.caeai.2021.100041"
+    },
+    {
+      "id": "long-2020-what-is-ai-literacy",
+      "title": "What is AI Literacy? Competencies and Design Considerations",
+      "publisher": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "published": "2020-04-21",
+      "url": "https://doi.org/10.1145/3313831.3376727",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Synthesised research into a set of core AI literacy competencies.",
+      "topics": [
+        "ai-literacy"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "A widely used framework sets out what people need to understand about AI: what it is, what it can do, how it works, and how to use it critically.",
+      "authors": "Long D, Magerko B",
+      "venue": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Published before generative AI chatbots became widespread.",
+        "A framework, not evidence that teaching it works."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "long-2020-what-is-ai-literacy-1",
+          "statement": "The paper defines AI literacy as a set of core competencies for understanding, using and critically evaluating AI, with design considerations for educators.",
+          "question": "What do children need to understand about AI?",
+          "population": "Interdisciplinary research on understanding AI",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems, 2020-04-21",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A conceptual synthesis, not a test of teaching."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1145/3313831.3376727"
+    },
+    {
+      "id": "miller-2023-ai-hyperrealism",
+      "title": "AI Hyperrealism: Why AI Faces Are Perceived as More Real Than Human Ones",
+      "publisher": "Psychological Science",
+      "published": "2023-12",
+      "url": "https://doi.org/10.1177/09567976231207095",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Two experiments asked people to judge whether faces were AI-generated or human.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "AI faces can look more human than real faces, and the people who get it most wrong are often the most confident.",
+      "authors": "Miller EJ, Steward BA, Witkower Z, Sutherland CAM, Krumhuber EG, Dawel A",
+      "venue": "Psychological Science",
+      "caveats": [
+        "Mainly White faces.",
+        "Adults judging still images."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "miller-2023-ai-hyperrealism-1",
+          "statement": "White AI-generated faces were judged human more often than real human faces, and the people who made the most errors were the most confident.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in two experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2023-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two experiments with adults; mainly White faces."
+        }
+      ],
+      "sample": {
+        "n": 734,
+        "unit": "adults in two experiments"
+      },
+      "doi": "10.1177/09567976231207095"
+    },
+    {
+      "id": "nightingale-2022-ai-faces",
+      "title": "AI-synthesized faces are indistinguishable from real faces and more trustworthy",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2022-02-22",
+      "url": "https://doi.org/10.1073/pnas.2120481119",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested whether people could tell AI-made faces from real photographs, and how trustworthy they found them.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "AI-generated faces are now indistinguishable from real ones, and people rate them as more trustworthy.",
+      "authors": "Nightingale SJ, Farid H",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Still images of faces only.",
+        "Adults, not children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nightingale-2022-ai-faces-1",
+          "statement": "AI-synthesised faces were indistinguishable from real faces and were rated as more trustworthy.",
+          "question": "Can children tell what is real online?",
+          "population": "Adult participants judging faces",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2022-02-22",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "Replicated in later studies, and the technology has improved since."
+        }
+      ],
+      "doi": "10.1073/pnas.2120481119"
+    },
+    {
+      "id": "roozenbeek-2022-prebunking-videos",
+      "title": "Psychological inoculation improves resilience against misinformation on social media",
+      "publisher": "Science Advances",
+      "published": "2022-08-26",
+      "url": "https://doi.org/10.1126/sciadv.abo6254",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Short videos explaining common manipulation tricks were tested in six randomised studies and as YouTube adverts.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Short videos that explain common manipulation tricks helped people spot misinformation, including when shown as real YouTube adverts.",
+      "authors": "Roozenbeek J, van der Linden S, Goldberg B, Rathje S, Lewandowsky S",
+      "venue": "Science Advances",
+      "caveats": [
+        "Adults; effects on children are less studied.",
+        "Effects were measured soon after watching."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "roozenbeek-2022-prebunking-videos-1",
+          "statement": "The videos improved recognition of manipulation techniques, the ability to tell trustworthy from untrustworthy content, and sharing decisions.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in six experiments plus a YouTube field study",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science Advances, 2022-08-26",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "Seven pre-registered studies, including a real-world field test."
+        }
+      ],
+      "sample": {
+        "n": 6464,
+        "unit": "participants in six randomised studies"
+      },
+      "doi": "10.1126/sciadv.abo6254"
+    },
+    {
+      "id": "wineburg-2022-lateral-reading",
+      "title": "Lateral reading on the open Internet: A district-wide field study in high school government classes.",
+      "publisher": "Journal of Educational Psychology",
+      "published": "2022-07",
+      "url": "https://doi.org/10.1037/edu0000740",
+      "kind": "study",
+      "where": "United States (one urban district)",
+      "method": "Teachers gave six one-hour lessons in fact-checkers' techniques, such as reading laterally across other sites, compared with regular classes.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "United States (one urban district)",
+      "headline": "Six lessons teaching teenagers to check sources the way professional fact-checkers do made them better at judging online content.",
+      "authors": "Wineburg S, Breakstone J, McGrew S, Smith MD, Ortega T",
+      "venue": "Journal of Educational Psychology",
+      "caveats": [
+        "One urban district.",
+        "Measured soon after the lessons."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "wineburg-2022-lateral-reading-1",
+          "statement": "Students in classrooms taught fact-checkers' strategies improved significantly in judging the credibility of digital content compared with students in regular classes.",
+          "question": "Can children tell what is real online?",
+          "population": "High school government students in one urban US district",
+          "geography": "United States (one urban district)",
+          "period": "Three months of lessons",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Educational Psychology, 2022-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A cluster-randomised field study in one district."
+        }
+      ],
+      "sample": {
+        "n": 499,
+        "unit": "high school students"
+      },
+      "doi": "10.1037/edu0000740"
+    },
+    {
+      "id": "k-bis-2021-fooled-twice",
+      "title": "Fooled twice: People cannot detect deepfakes but think they can",
+      "publisher": "iScience",
+      "published": "2021-11",
+      "url": "https://doi.org/10.1016/j.isci.2021.103364",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Asked people to tell real videos from deepfakes, with and without warnings and money for getting it right.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People cannot reliably spot deepfake videos, warnings and rewards do not help, and they think they are better at it than they are.",
+      "authors": "Köbis NC, Doležalová B, Soraperra I",
+      "venue": "iScience",
+      "caveats": [
+        "Deepfakes have improved since 2021.",
+        "Adults in an online experiment."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "k-bis-2021-fooled-twice-1",
+          "statement": "Participants could not reliably tell deepfakes from real videos; neither raising awareness nor financial incentives improved accuracy, and people overestimated their own ability.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in a pre-registered experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, iScience, 2021-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A pre-registered experiment, but 2021 deepfakes and one sample."
+        }
+      ],
+      "sample": {
+        "n": 210,
+        "unit": "participants"
+      },
+      "doi": "10.1016/j.isci.2021.103364"
+    },
+    {
+      "id": "guess-2020-media-literacy-tips",
+      "title": "A digital media literacy intervention increases discernment between mainstream and false news in the United States and India",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2020-07-07",
+      "url": "https://doi.org/10.1073/pnas.1920498117",
+      "kind": "study",
+      "where": "United States and India",
+      "method": "Survey experiments testing short tips on spotting false news.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "rct",
+      "country": "United States and India",
+      "headline": "A short set of tips for spotting false news improved people's ability to tell real from false headlines, sometimes for weeks.",
+      "authors": "Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al.",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "No effect in a largely rural sample in northern India.",
+        "Adults; text headlines, not AI-generated media."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "guess-2020-media-literacy-tips-1",
+          "statement": "The tips improved discernment between mainstream and false headlines by 26.5% in a US national sample, and the effect was still measurable weeks later.",
+          "question": "Can children tell what is real online?",
+          "population": "Survey samples in the United States and India",
+          "geography": "United States and India",
+          "period": "Around elections, published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2020-07-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Discernment between mainstream and false headlines, US national sample",
+          "figure": {
+            "value": 26.5,
+            "unit": "%",
+            "of": "better discernment"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Pre-registered experiments, but no effect in a rural Indian sample."
+        }
+      ],
+      "doi": "10.1073/pnas.1920498117",
+      "keyClaim": "guess-2020-media-literacy-tips-1"
+    },
+    {
+      "id": "mcgrew-2018-civic-online-reasoning",
+      "title": "Can Students Evaluate Online Sources? Learning From Assessments of Civic Online Reasoning",
+      "publisher": "Theory & Research in Social Education",
+      "published": "2018-04-03",
+      "url": "https://doi.org/10.1080/00933104.2017.1416320",
+      "kind": "study",
+      "where": "United States",
+      "method": "Gave students short tasks testing whether they could judge the credibility of online claims, sources and evidence.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Across age groups, students struggled to judge whether online claims, sources and evidence were credible.",
+      "authors": "McGrew S, Breakstone J, Ortega T, Smith M, Wineburg S",
+      "venue": "Theory & Research in Social Education",
+      "caveats": [
+        "Not a representative sample.",
+        "Before generative AI."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mcgrew-2018-civic-online-reasoning-1",
+          "statement": "Across tasks and grade levels, students struggled to evaluate online claims, sources and evidence effectively.",
+          "question": "Can children tell what is real online?",
+          "population": "Middle school, high school and college students in 12 US states",
+          "geography": "United States",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Theory & Research in Social Education, 2018-04-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Assessment development research, not a representative sample."
+        }
+      ],
+      "doi": "10.1080/00933104.2017.1416320"
+    }
+  ]
+}

@@ -1,0 +1,1467 @@
+{
+  "$comment": "Research hub records, theme 'social'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "ahmmad-2025-filter-bubbles-youth",
+      "title": "Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth",
+      "publisher": "Societies",
+      "published": "2025-10-30",
+      "url": "https://doi.org/10.3390/soc15110301",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of research on filter bubbles, echo chambers and algorithmic bias among young people.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Recommendation systems tend to narrow what young people see, and while many teenagers partly understand this, their control over their feeds is limited.",
+      "authors": "Ahmmad M, Shahzad K, Iqbal A, Latif M",
+      "venue": "Societies",
+      "caveats": [
+        "Most studies were from Western countries.",
+        "Few longitudinal studies, and definitions varied."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ahmmad-2025-filter-bubbles-youth-1",
+          "statement": "The reviewed studies consistently found that algorithms amplify sameness of viewpoint, and that young people are partly aware of this but constrained by opaque recommender systems.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Young people in 30 studies across major platforms",
+          "geography": "International",
+          "period": "Studies 2015 to 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Societies, 2025-10-30",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A mix of methods and mostly Western studies; few followed young people over time."
+        }
+      ],
+      "lastSearch": "Studies 2015 to 2025",
+      "sample": {
+        "n": 30,
+        "unit": "studies"
+      },
+      "doi": "10.3390/soc15110301"
+    },
+    {
+      "id": "fortunato-2026-body-image-meta",
+      "title": "Relation Between Social Media Use and Body Image Concerns and Disordered Eating in Adolescence: A Systematic Review and Meta-Analysis",
+      "publisher": "Adolescent Research Review",
+      "published": "2026-09",
+      "url": "https://doi.org/10.1007/s40894-026-00285-7",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled 45 studies on social media use and body image concerns in adolescents.",
+      "topics": [
+        "body-image"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "More social media use goes with more body image worries in teenagers, especially on image-heavy platforms and among girls.",
+      "authors": "Fortunato L, Gullo S, Muscolino A, La Tona A, Rodgers RF, Lo Coco G",
+      "venue": "Adolescent Research Review",
+      "caveats": [
+        "Mostly observational studies.",
+        "Comparisons between platforms come from different studies, not head-to-head tests."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fortunato-2026-body-image-meta-1",
+          "statement": "Higher social media engagement was linked with greater body image concerns in both snapshot and longitudinal studies.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Adolescents in 45 studies",
+          "geography": "International",
+          "period": "Studies 2005 to mid-2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Adolescent Research Review, 2026-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "Consistent across 45 studies and two study designs, though cause is not proven."
+        },
+        {
+          "id": "fortunato-2026-body-image-meta-2",
+          "statement": "Links were stronger in studies of Instagram use and in samples with more girls.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Adolescents in 45 studies",
+          "geography": "International",
+          "period": "Studies 2005 to mid-2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Adolescent Research Review, 2026-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Based on comparisons between studies."
+        }
+      ],
+      "lastSearch": "Studies 2005 to mid-2024",
+      "sample": {
+        "n": 33086,
+        "unit": "adolescents in 45 studies"
+      },
+      "doi": "10.1007/s40894-026-00285-7"
+    },
+    {
+      "id": "maes-2025-body-positive-views",
+      "title": "A qualitative exploration of Belgian adolescents’ and young adults’ views on idealized and body positive content on social media",
+      "publisher": "Body Image",
+      "published": "2025-09",
+      "url": "https://doi.org/10.1016/j.bodyim.2025.101938",
+      "kind": "study",
+      "where": "Belgium",
+      "method": "Asked young people in their own words about idealised and body-positive content in their feeds.",
+      "topics": [
+        "body-image",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "qualitative",
+      "country": "Belgium",
+      "headline": "Young people say idealised images trigger unhealthy comparisons, and many want filters removed and feeds that show more body-positive content.",
+      "authors": "Maes C, Fardouly J, Vandenbosch L",
+      "venue": "Body Image",
+      "caveats": [
+        "Qualitative interviews in one country.",
+        "It describes views, not effects."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "maes-2025-body-positive-views-1",
+          "statement": "Participants said idealised content often triggers unhealthy body comparisons, though many played down its effect on themselves, especially boys and young men.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Belgian adolescents and young adults",
+          "geography": "Belgium",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Body Image, 2025-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Qualitative research describes experiences; it does not measure how common they are."
+        }
+      ],
+      "doi": "10.1016/j.bodyim.2025.101938",
+      "pmid": "40645011"
+    },
+    {
+      "id": "thai-2024-reducing-use-body-esteem",
+      "title": "Reducing social media use improves appearance and weight esteem in youth with emotional distress.",
+      "publisher": "Psychology of Popular Media",
+      "published": "2024-01",
+      "url": "https://doi.org/10.1037/ppm0000460",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly assigned distressed heavy users to limit social media on their phones to an hour a day, checked with screen time trackers, or to carry on as usual.",
+      "topics": [
+        "body-image",
+        "healthy-habits"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2024,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Young people who cut back their social media for four weeks felt better about their appearance and weight than those who did not.",
+      "authors": "Thai H, Davis CG, Mahboob W, Perry S, Adams A, Goldfield GS",
+      "venue": "Psychology of Popular Media",
+      "caveats": [
+        "A specific group: distressed young people who used social media heavily.",
+        "Three weeks of reduced use is short, and participants knew their group."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thai-2024-reducing-use-body-esteem-1",
+          "statement": "Limiting social media to about an hour a day improved appearance and weight esteem compared with unrestricted use.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Young people aged 17 to 25 with heavy social media use and emotional distress",
+          "geography": "Not stated in the abstract",
+          "period": "One-week baseline and three-week intervention",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychology of Popular Media, 2024-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A randomised trial, but short and in a specific group of distressed young people."
+        }
+      ],
+      "sample": {
+        "n": 220,
+        "unit": "young people aged 17 to 25"
+      },
+      "doi": "10.1037/ppm0000460"
+    },
+    {
+      "id": "holland-2016-sns-body-image-review",
+      "title": "A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes",
+      "publisher": "Body Image",
+      "published": "2016-06",
+      "url": "https://doi.org/10.1016/j.bodyim.2016.02.008",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies on social networking sites and body image.",
+      "topics": [
+        "body-image"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2016,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Photo-based activities, like viewing and posting pictures, are the parts of social media most linked with body worries, through comparing looks.",
+      "authors": "Holland G, Tiggemann M",
+      "venue": "Body Image",
+      "caveats": [
+        "Mostly correlational studies.",
+        "Published in 2016, before short-video platforms."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "holland-2016-sns-body-image-review-1",
+          "statement": "Viewing and uploading photos were identified as particularly linked with body image concerns, and appearance comparison appeared to explain much of the link.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Participants in 20 studies of social networking sites",
+          "geography": "International",
+          "period": "Studies to 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Body Image, 2016-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Mostly correlational studies; the authors call for longitudinal and experimental work."
+        }
+      ],
+      "lastSearch": "Studies to 2015",
+      "sample": {
+        "n": 20,
+        "unit": "studies"
+      },
+      "doi": "10.1016/j.bodyim.2016.02.008",
+      "pmid": "26995158"
+    },
+    {
+      "id": "fardouly-2015-facebook-body-image",
+      "title": "Social comparisons on social media: The impact of Facebook on young women's body image concerns and mood",
+      "publisher": "Body Image",
+      "published": "2015-03",
+      "url": "https://doi.org/10.1016/j.bodyim.2014.12.002",
+      "kind": "study",
+      "where": "Not stated in the abstract (authors based in Australia)",
+      "method": "Randomly assigned women to browse Facebook, a fashion magazine website, or a neutral website for 10 minutes.",
+      "topics": [
+        "body-image"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2015,
+      "design": "experiment",
+      "country": "Not stated in the abstract (authors based in Australia)",
+      "headline": "Ten minutes on Facebook left young women in a worse mood than a neutral website, and those prone to comparing looks felt worse about their appearance.",
+      "authors": "Fardouly J, Diedrichs PC, Vartanian LR, Halliwell E",
+      "venue": "Body Image",
+      "caveats": [
+        "Young adult women, not teenagers.",
+        "A short lab session, not everyday use."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fardouly-2015-facebook-body-image-1",
+          "statement": "Women who browsed Facebook for 10 minutes reported a more negative mood than those who browsed a neutral website.",
+          "question": "Does social media affect how children feel about their bodies?",
+          "population": "Young women",
+          "geography": "Not stated in the abstract (authors based in Australia)",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Body Image, 2015-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small lab experiment with adult women."
+        }
+      ],
+      "sample": {
+        "n": 112,
+        "unit": "women"
+      },
+      "doi": "10.1016/j.bodyim.2014.12.002",
+      "pmid": "25615425"
+    },
+    {
+      "id": "frischlich-2019-narrative-persuasion",
+      "title": "The Power of a Good Story: Narrative Persuasion in Extremist Propaganda and Videos against Violent Extremism",
+      "publisher": "Kölner Universitäts PublikationsServer (Universität zu Köln)",
+      "published": "2019-02-25",
+      "url": "https://doi.org/10.4119/ijcv-3106",
+      "kind": "study",
+      "where": "Germany",
+      "method": "Two experiments showed participants extremist propaganda videos and videos countering extremism, with and without a strong story.",
+      "topics": [
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2019,
+      "design": "experiment",
+      "country": "Germany",
+      "headline": "Story-driven videos are more persuasive, whether they promote extremism or counter it, which is why counter-messages need good stories too.",
+      "authors": "Frischlich L, Rieger D, Morten A, Bente G",
+      "venue": "International Journal of Conflict and Violence",
+      "caveats": [
+        "Measured short-term reactions in experiments.",
+        "Participants were not specifically children."
+      ],
+      "verified": {
+        "exists": "openalex",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "frischlich-2019-narrative-persuasion-1",
+          "statement": "Stronger narrative made both extremist propaganda and counter-extremism videos more persuasive and more likely to be shared.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "German participants of different religious and cultural backgrounds",
+          "geography": "Germany",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Conflict and Violence, 2019-02-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Two experiments measuring immediate reactions, not real-world behaviour."
+        }
+      ],
+      "doi": "10.4119/ijcv-3106"
+    },
+    {
+      "id": "coates-2019-influencer-snacks",
+      "title": "Social Media Influencer Marketing and Children’s Food Intake: A Randomized Trial",
+      "publisher": "Pediatrics",
+      "published": "2019-04-01",
+      "url": "https://doi.org/10.1542/peds.2018-2554",
+      "kind": "study",
+      "where": "Not stated in the abstract (authors based in the UK)",
+      "method": "Randomly showed children fake posts of popular YouTubers with unhealthy snacks, healthy snacks or non-food products, then offered snacks.",
+      "topics": [
+        "influencers"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2019,
+      "design": "rct",
+      "country": "Not stated in the abstract (authors based in the UK)",
+      "headline": "Children who saw influencers with unhealthy snacks ate more of them straight afterwards, while healthy-snack posts made no difference.",
+      "authors": "Coates AE, Hardman CA, Halford JCG, Christiansen P, Boyland EJ",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Measured immediate snacking, not long-term diet.",
+        "One trial with 176 children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "coates-2019-influencer-snacks-1",
+          "statement": "Children who viewed influencers with unhealthy snacks ate significantly more calories overall than children who viewed influencers with non-food products.",
+          "question": "How do influencers and online ads affect children?",
+          "population": "UK children aged 9 to 11",
+          "geography": "Not stated in the abstract (authors based in the UK)",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2019-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A randomised trial of an immediate effect in one setting."
+        }
+      ],
+      "sample": {
+        "n": 176,
+        "unit": "children aged 9 to 11"
+      },
+      "doi": "10.1542/peds.2018-2554"
+    },
+    {
+      "id": "de-2019-influencer-marketing-children",
+      "title": "What Is Influencer Marketing and How Does It Target Children? A Review and Direction for Future Research",
+      "publisher": "Frontiers in Psychology",
+      "published": "2019-12-03",
+      "url": "https://doi.org/10.3389/fpsyg.2019.02685",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Reviewed how influencer marketing works and the few studies on its effect on young children.",
+      "topics": [
+        "influencers"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13"
+      ],
+      "year": 2019,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Children under twelve find it hard to recognise sponsored influencer content as advertising, and research on its effects is still scarce.",
+      "authors": "De Veirman M, Hudders L, Nelson MR",
+      "venue": "Frontiers in Psychology",
+      "caveats": [
+        "Few studies were available on under-12s.",
+        "Mostly conceptual."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "de-2019-influencer-marketing-children-1",
+          "statement": "Children under 12 have limited advertising literacy, which makes them a vulnerable audience for sponsored influencer content, but research on its effects in this age group is scarce.",
+          "question": "How do influencers and online ads affect children?",
+          "population": "Children under 12",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Frontiers in Psychology, 2019-12-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A review drawing on few studies; mostly sets out a research agenda."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.3389/fpsyg.2019.02685"
+    },
+    {
+      "id": "ferguson-2025-experiments-meta",
+      "title": "Do social media experiments prove a link with mental health: A methodological and meta-analytic review.",
+      "publisher": "Psychology of Popular Media",
+      "published": "2025-04",
+      "url": "https://doi.org/10.1037/ppm0000541",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled experiments in which people were asked to give up or reduce social media, and looked for signs of bias.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2025,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Pooling experiments where people gave up social media found no clear overall effect on mental health, with very different results between studies.",
+      "authors": "Ferguson CJ",
+      "venue": "Psychology of Popular Media",
+      "caveats": [
+        "The journal published a correction to some sample and effect sizes; we read the corrected record.",
+        "Participants usually know they are cutting back, which can colour their answers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ferguson-2025-experiments-meta-1",
+          "statement": "Across abstinence experiments, the pooled effect of cutting social media on wellbeing was statistically no different from zero, with large differences between studies.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Participants in experiments where people cut or stopped social media",
+          "geography": "International",
+          "period": "Studies to 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychology of Popular Media, 2025-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Experiments disagree; the author also notes their designs have built-in weaknesses."
+        }
+      ],
+      "lastSearch": "Studies to 2024",
+      "doi": "10.1037/ppm0000541"
+    },
+    {
+      "id": "fassi-2024-clinical-samples",
+      "title": "Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples",
+      "publisher": "JAMA Pediatrics",
+      "published": "2024-08-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2024.2078",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Reviewed 143 studies and pooled the few that studied teenagers already receiving mental health care.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Few studies look at teenagers already struggling with their mental health, and those that do find similar small links to everyone else.",
+      "authors": "Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Very few studies of teenagers already in care.",
+        "Correlational studies."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fassi-2024-clinical-samples-1",
+          "statement": "Only 11% of effect sizes came from clinical samples, where social media use had a small positive link with anxiety and low mood, similar to community samples.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in 143 studies, including clinical samples",
+          "geography": "International",
+          "period": "Studies available in 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2024-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "886 effect sizes from 143 studies",
+          "figure": {
+            "value": 11,
+            "unit": "%",
+            "of": "of effect sizes from clinical samples"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Few clinical studies exist, so the estimate is uncertain."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 1094890,
+        "unit": "adolescents in 143 studies"
+      },
+      "doi": "10.1001/jamapediatrics.2024.2078",
+      "keyClaim": "fassi-2024-clinical-samples-1"
+    },
+    {
+      "id": "nasem-2024-social-media-adolescent-health",
+      "title": "Social Media and Adolescent Health",
+      "publisher": "National Academies Press",
+      "published": "2024-03-25",
+      "url": "https://doi.org/10.17226/27396",
+      "kind": "policy",
+      "where": "United States",
+      "method": "A committee of the US National Academies reviewed the research on social media and adolescent health and made recommendations.",
+      "topics": [
+        "social-media-mental-health",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "report",
+      "country": "United States",
+      "headline": "A major US scientific review of social media and teenage health focused its recommendations on platform design, transparency and media literacy.",
+      "authors": "National Academies of Sciences, Engineering, and Medicine",
+      "venue": "National Academies Press",
+      "caveats": [
+        "We read the summary only, not the full report.",
+        "Written about the US."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nasem-2024-social-media-adolescent-health-1",
+          "statement": "The committee made recommendations on platform design, transparency and accountability, digital media literacy, online harassment and support for researchers.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US adolescents",
+          "geography": "United States",
+          "period": "Published March 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, National Academies Press, 2024-03-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.17226/27396"
+    },
+    {
+      "id": "us-surgeon-general-2023-social-media-advisory",
+      "title": "Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory",
+      "publisher": "US Department of Health and Human Services",
+      "published": "2023-05-23",
+      "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html",
+      "kind": "official-advice",
+      "where": "United States",
+      "method": "A public health advisory from the US Surgeon General summarising research on social media use and young people's mental health.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens",
+        "body-image"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2023,
+      "design": "guidance",
+      "country": "United States",
+      "headline": "The US Surgeon General warned that there is not yet enough evidence to say social media is harmless for young people's mental health.",
+      "authors": "Office of the US Surgeon General",
+      "venue": "US Department of Health and Human Services",
+      "caveats": [
+        "An advisory summarises other people's research rather than adding new data.",
+        "Most of the evidence it cites is observational."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-1",
+          "statement": "Up to 95% of US 13 to 17 year olds use a social media platform, and about a third say they use it almost constantly.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 13 to 17",
+          "figure": {
+            "value": 95,
+            "unit": "%",
+            "of": "use a social media platform"
+          }
+        },
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-2",
+          "statement": "Teenagers who spent more than 3 hours a day on social media faced double the risk of depression and anxiety symptoms.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US teenagers aged 12 to 15 in the cited cohort study",
+          "figure": {
+            "value": 3,
+            "unit": "hours",
+            "of": "a day on social media"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "This comes from one large cohort study cited in the advisory; it shows a link, not cause."
+        },
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-3",
+          "statement": "46% of 13 to 17 year olds said social media makes them feel worse about their bodies.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 13 to 17 surveyed",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "feel worse about their bodies"
+          }
+        }
+      ],
+      "keyClaim": "us-surgeon-general-2023-social-media-advisory-1"
+    },
+    {
+      "id": "braghieri-2022-facebook-rollout",
+      "title": "Social Media and Mental Health",
+      "publisher": "American Economic Review",
+      "published": "2022-11-01",
+      "url": "https://doi.org/10.1257/aer.20211218",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared student mental health before and after Facebook reached each college, using the staggered rollout as a natural experiment.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "natural-experiment",
+      "country": "United States",
+      "headline": "When Facebook first arrived at US colleges, students' mental health got worse, apparently through unfavourable comparisons with others.",
+      "authors": "Braghieri L, Levy R, Makarin A",
+      "venue": "American Economic Review",
+      "caveats": [
+        "Early Facebook was very different from today's platforms.",
+        "College students, not school-age children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "braghieri-2022-facebook-rollout-1",
+          "statement": "The arrival of Facebook at a college had a negative effect on student mental health and increased reports of poor mental health affecting studies.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US college students when Facebook arrived at their college",
+          "geography": "United States",
+          "period": "Facebook rollout, 2004 to 2006",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2022-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A strong causal design, but about early Facebook and college students, not today's teenagers."
+        }
+      ],
+      "doi": "10.1257/aer.20211218"
+    },
+    {
+      "id": "orben-2022-windows-of-sensitivity",
+      "title": "Windows of developmental sensitivity to social media",
+      "publisher": "Nature Communications",
+      "published": "2022-03-28",
+      "url": "https://doi.org/10.1038/s41467-022-29296-3",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Compared social media use and life satisfaction across ages, and followed young people year to year.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "longitudinal",
+      "country": "United Kingdom",
+      "headline": "Social media seems to hit hardest at particular ages: around eleven to thirteen for girls and fourteen to fifteen for boys.",
+      "authors": "Orben A, Przybylski AK, Blakemore SJ, Kievit RA",
+      "venue": "Nature Communications",
+      "caveats": [
+        "Social media use was estimated by participants, not measured.",
+        "The effects found were small on average."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "orben-2022-windows-of-sensitivity-1",
+          "statement": "Higher social media use predicted lower life satisfaction a year later during particular windows: ages 11 to 13 for girls and 14 to 15 for boys, and again at 19 for both.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "UK participants aged 10 to 80, with 17,409 aged 10 to 21 followed over time",
+          "geography": "United Kingdom",
+          "period": "Two UK datasets",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Communications, 2022-03-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Large UK datasets followed over time, but use was self-estimated and effects were small."
+        },
+        {
+          "id": "orben-2022-windows-of-sensitivity-2",
+          "statement": "Lower life satisfaction also predicted more social media use later, so the link runs both ways.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "UK participants aged 10 to 80, with 17,409 aged 10 to 21 followed over time",
+          "geography": "United Kingdom",
+          "period": "Two UK datasets",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Communications, 2022-03-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same data; shows the direction is not only from social media to mood."
+        }
+      ],
+      "sample": {
+        "n": 84011,
+        "unit": "participants aged 10 to 80"
+      },
+      "doi": "10.1038/s41467-022-29296-3"
+    },
+    {
+      "id": "valkenburg-2022-umbrella-review",
+      "title": "Social media use and its impact on adolescent mental health: An umbrella review of the evidence",
+      "publisher": "Current Opinion in Psychology",
+      "published": "2022-04",
+      "url": "https://doi.org/10.1016/j.copsyc.2021.08.017",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A review of 25 reviews on social media and adolescent mental health.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "umbrella-review",
+      "country": "International",
+      "headline": "A review of reviews found most researchers describe the link between social media and teenage mental health as weak or inconsistent, while a few call it substantial.",
+      "authors": "Valkenburg PM, Meier A, Beyens I",
+      "venue": "Current Opinion in Psychology",
+      "caveats": [
+        "Reviews overlap and draw on many of the same studies.",
+        "It describes how researchers interpret the evidence, not new data."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "valkenburg-2022-umbrella-review-1",
+          "statement": "Most of the 25 reviews interpreted the links between social media use and mental health as weak or inconsistent; a few described them as substantial and harmful.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Reviews published 2019 to mid-2021",
+          "geography": "International",
+          "period": "Reviews from 2019 to mid-2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Current Opinion in Psychology, 2022-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Reviews of the same evidence reached different conclusions, which is itself the finding."
+        }
+      ],
+      "lastSearch": "Reviews from 2019 to mid-2021",
+      "sample": {
+        "n": 25,
+        "unit": "reviews"
+      },
+      "doi": "10.1016/j.copsyc.2021.08.017"
+    },
+    {
+      "id": "vuorre-2021-associations-not-increasing",
+      "title": "There Is No Evidence That Associations Between Adolescents’ Digital Technology Engagement and Mental Health Problems Have Increased",
+      "publisher": "Clinical Psychological Science",
+      "published": "2021-09",
+      "url": "https://doi.org/10.1177/2167702621994549",
+      "kind": "study",
+      "where": "UK and United States",
+      "method": "Tested whether links between technology use and mental health have grown stronger over the years.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "cross-sectional",
+      "country": "UK and United States",
+      "headline": "Over three decades, there was little sign that technology use has become more strongly linked with teenage mental health problems.",
+      "authors": "Vuorre M, Orben A, Przybylski AK",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Data on newer apps cover only a short period.",
+        "Repeated snapshots, not the same young people followed over time."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vuorre-2021-associations-not-increasing-1",
+          "statement": "Links between technology use and depression became weaker over the last decade, while links between social media use and emotional problems became stronger; five other links did not change.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in three nationally representative samples over several decades",
+          "geography": "UK and United States",
+          "period": "Repeated surveys over three decades",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2021-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Results differed by technology and outcome."
+        }
+      ],
+      "doi": "10.1177/2167702621994549"
+    },
+    {
+      "id": "allcott-2020-facebook-deactivation",
+      "title": "The Welfare Effects of Social Media",
+      "publisher": "American Economic Review",
+      "published": "2020-03-01",
+      "url": "https://doi.org/10.1257/aer.20190658",
+      "kind": "study",
+      "where": "United States",
+      "method": "Randomly paid some users to deactivate Facebook for four weeks and compared them with users who kept using it.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Adults paid to come off Facebook for a month were a little happier, spent more time with family and friends, and used it less afterwards.",
+      "authors": "Allcott H, Braghieri L, Eichmeyer S, Gentzkow M",
+      "venue": "American Economic Review",
+      "caveats": [
+        "Adults, not children.",
+        "One platform for four weeks; effects were modest."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "allcott-2020-facebook-deactivation-1",
+          "statement": "Deactivating Facebook for four weeks increased subjective wellbeing and time spent socialising offline, and reduced later Facebook use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US adult Facebook users",
+          "geography": "United States",
+          "period": "Four weeks before the 2018 US midterm elections",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2020-03-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A large randomised trial, but adults, one platform and four weeks."
+        }
+      ],
+      "doi": "10.1257/aer.20190658"
+    },
+    {
+      "id": "ivie-2020-depressive-symptoms-meta",
+      "title": "A meta-analysis of the association between adolescent social media use and depressive symptoms",
+      "publisher": "Journal of Affective Disorders",
+      "published": "2020-10",
+      "url": "https://doi.org/10.1016/j.jad.2020.06.014",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on adolescents' self-reported social media use and depressive symptoms.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Teenagers who use more social media report slightly more depressive symptoms, but studies vary widely.",
+      "authors": "Ivie EJ, Pettitt A, Moses LJ, Allen NB",
+      "venue": "Journal of Affective Disorders",
+      "caveats": [
+        "Very high variation between studies suggests other factors matter a lot.",
+        "Overall time online may hide which kinds of use help or harm."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ivie-2020-depressive-symptoms-meta-1",
+          "statement": "Social media use had a small but significant positive correlation with depressive symptoms across 12 studies.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in 12 studies",
+          "geography": "International",
+          "period": "Studies available in 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Affective Disorders, 2020-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Small effect with very high variation between studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 12,
+        "unit": "studies"
+      },
+      "doi": "10.1016/j.jad.2020.06.014",
+      "pmid": "32734903"
+    },
+    {
+      "id": "odgers-2020-annual-research-review",
+      "title": "Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions",
+      "publisher": "Journal of Child Psychology and Psychiatry",
+      "published": "2020-03",
+      "url": "https://doi.org/10.1111/jcpp.13190",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Brought together reviews, large pre-registered cohort studies and day-by-day tracking studies on digital technology and teenage depression and anxiety.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "The most rigorous studies find only small links between daily technology use and teenagers' wellbeing, and cannot tell cause from effect.",
+      "authors": "Odgers CL, Jensen MR",
+      "venue": "Journal of Child Psychology and Psychiatry",
+      "caveats": [
+        "Most research is correlational.",
+        "Much early research studied adults rather than adolescents."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "odgers-2020-annual-research-review-1",
+          "statement": "The most rigorous pre-registered studies report small links between daily digital technology use and adolescent wellbeing that are unlikely to matter clinically.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Adolescents in reviews, cohort studies and day-by-day studies",
+          "geography": "International",
+          "period": "Reviews 2014 to 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Child Psychology and Psychiatry, 2020-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Good studies agree the average link is small, but averages may hide effects for some teenagers."
+        }
+      ],
+      "lastSearch": "Reviews 2014 to 2019",
+      "doi": "10.1111/jcpp.13190"
+    },
+    {
+      "id": "boers-2019-screen-time-depression",
+      "title": "Association of Screen Time and Depression in Adolescence",
+      "publisher": "JAMA Pediatrics",
+      "published": "2019-09-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2019.1759",
+      "kind": "study",
+      "where": "Canada",
+      "method": "Measured screen time and depressive symptoms every year for four years and looked at changes within each young person.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "Canada",
+      "headline": "In the years a teenager's social media use went up, their depressive symptoms tended to rise too.",
+      "authors": "Boers E, Afzali MH, Newton N, Conrod P",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Screen time and symptoms were self-reported.",
+        "Same-year changes cannot show which came first."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "boers-2019-screen-time-depression-1",
+          "statement": "A 1-hour increase in a teenager's social media use in a given year was linked with a further increase in depressive symptoms that same year.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Canadian adolescents followed yearly from about age 12",
+          "geography": "Canada",
+          "period": "Four years",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2019-09-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Within-person analysis is stronger than snapshots, but the change was small and self-reported."
+        }
+      ],
+      "sample": {
+        "n": 3826,
+        "unit": "adolescents"
+      },
+      "doi": "10.1001/jamapediatrics.2019.1759"
+    },
+    {
+      "id": "riehm-2019-internalizing-problems",
+      "title": "Associations Between Time Spent Using Social Media and Internalizing and Externalizing Problems Among US Youth",
+      "publisher": "JAMA Psychiatry",
+      "published": "2019-12-01",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2019.2325",
+      "kind": "study",
+      "where": "United States",
+      "method": "Followed a national sample of US teenagers to see whether social media time predicted later anxiety, low mood and behaviour problems.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "US teenagers who spent more than three hours a day on social media were more likely to develop anxiety or low mood later.",
+      "authors": "Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al.",
+      "venue": "JAMA Psychiatry",
+      "caveats": [
+        "Self-reported time on social media.",
+        "Associations with behaviour problems alone were not found."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "riehm-2019-internalizing-problems-1",
+          "statement": "After adjusting for other factors, more than 3 hours a day on social media was linked with a higher risk of later internalising problems such as anxiety and low mood, compared with no use.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US adolescents aged 12 to 15 in a national cohort",
+          "geography": "United States",
+          "period": "Followed for up to two years",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Psychiatry, 2019-12-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Followed over time, but self-reported use and problems."
+        }
+      ],
+      "sample": {
+        "n": 6595,
+        "unit": "adolescents aged 12 to 15"
+      },
+      "doi": "10.1001/jamapsychiatry.2019.2325"
+    },
+    {
+      "id": "hunt-2018-no-more-fomo",
+      "title": "No More FOMO: Limiting Social Media Decreases Loneliness and Depression",
+      "publisher": "Journal of Social and Clinical Psychology",
+      "published": "2018-12",
+      "url": "https://doi.org/10.1521/jscp.2018.37.10.751",
+      "kind": "study",
+      "where": "United States",
+      "method": "Randomly assigned students to limit Facebook, Instagram and Snapchat to 10 minutes each a day, or to carry on as usual, for three weeks.",
+      "topics": [
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2018,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
+      "authors": "Hunt MG, Marx R, Lipson C, Young J",
+      "venue": "Journal of Social and Clinical Psychology",
+      "caveats": [
+        "143 university students at one university.",
+        "Participants knew they were limiting use, which can shape how they answer."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hunt-2018-no-more-fomo-1",
+          "statement": "Students who limited each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Undergraduates at one US university",
+          "geography": "United States",
+          "period": "Three weeks",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Social and Clinical Psychology, 2018-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small randomised trial; participants knew which group they were in."
+        }
+      ],
+      "sample": {
+        "n": 143,
+        "unit": "undergraduates"
+      },
+      "doi": "10.1521/jscp.2018.37.10.751"
+    }
+  ]
+}

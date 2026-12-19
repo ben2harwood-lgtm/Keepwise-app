@@ -1,0 +1,94 @@
+{
+  "$comment": "Research hub records, theme 'rules'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "barnes-2026-australia-minimum-age",
+      "title": "Assessing early effects of Australia’s Social Media Minimum Age Act on adolescents’ social media use: observational study",
+      "publisher": "BMJ",
+      "published": "2026-06-24",
+      "url": "https://doi.org/10.1136/bmj-2026-363695",
+      "kind": "study",
+      "where": "Australia",
+      "method": "Followed the same adolescents before and after Australia's minimum age of 16 for social media accounts took effect.",
+      "topics": [
+        "age-checks",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "longitudinal",
+      "country": "Australia",
+      "headline": "Soon after Australia's under-sixteen social media law began, most under-sixteens in one study were still using the platforms covered.",
+      "authors": "Barnes C, Hall A, Mantach S, Oldmeadow C, Attia J, Backholer K et al.",
+      "venue": "BMJ",
+      "caveats": [
+        "Early effects only, shortly after the law began.",
+        "A few hundred adolescents, self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "barnes-2026-australia-minimum-age-1",
+          "statement": "More than 85% of participants under 16 still reported using platforms covered by the Act at follow-up, mostly through their own accounts.",
+          "question": "Do age limits and age checks work?",
+          "population": "Australian adolescents surveyed before and after the under-16 social media law",
+          "geography": "Australia",
+          "period": "Baseline and follow-up around the start of the age restrictions",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMJ, 2026-06-24",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Participants aged under 16 among 408 followed up",
+          "figure": {
+            "value": 85,
+            "unit": "%",
+            "of": "of under-16s still used covered platforms"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One early study of a few hundred adolescents."
+        },
+        {
+          "id": "barnes-2026-australia-minimum-age-2",
+          "statement": "Some reported getting around the rules, such as using a fake account or a private browser.",
+          "question": "Do age limits and age checks work?",
+          "population": "Australian adolescents surveyed before and after the under-16 social media law",
+          "geography": "Australia",
+          "period": "Baseline and follow-up around the start of the age restrictions",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMJ, 2026-06-24",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Self-reported."
+        }
+      ],
+      "sample": {
+        "n": 408,
+        "unit": "adolescents followed up"
+      },
+      "doi": "10.1136/bmj-2026-363695",
+      "keyClaim": "barnes-2026-australia-minimum-age-1"
+    }
+  ]
+}

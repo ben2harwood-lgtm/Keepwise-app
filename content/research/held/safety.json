@@ -1,0 +1,779 @@
+{
+  "$comment": "Research hub records, theme 'safety'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "madigan-2018-unwanted-exposure-solicitation",
+      "title": "The Prevalence of Unwanted Online Sexual Exposure and Solicitation Among Youth: A Meta-Analysis",
+      "publisher": "Journal of Adolescent Health",
+      "published": "2018-08",
+      "url": "https://doi.org/10.1016/j.jadohealth.2018.03.012",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on unwanted exposure to sexual material and unwanted sexual requests online.",
+      "topics": [
+        "contact-from-strangers",
+        "pornography"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "About one in five young people have had unwanted exposure to sexual material online, and about one in nine an unwanted sexual request.",
+      "authors": "Madigan S, Villani V, Azzopardi C, Laut D, Smith T, Temple JR et al.",
+      "venue": "Journal of Adolescent Health",
+      "caveats": [
+        "Rates fell over time across studies, so older studies push the average up.",
+        "Studies defined unwanted contact differently."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "madigan-2018-unwanted-exposure-solicitation-1",
+          "statement": "The mean prevalence of unwanted online exposure to sexually explicit material was 20.3%, and of unwanted online sexual solicitation 11.5%.",
+          "question": "How often are children contacted by strangers online?",
+          "population": "Young people in 31 and 9 samples",
+          "geography": "International",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescent Health, 2018-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "37,649 young people in 31 samples (exposure); 18,272 in 9 samples (solicitation)",
+          "figure": {
+            "value": 20.3,
+            "unit": "%",
+            "of": "unwanted exposure"
+          }
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1016/j.jadohealth.2018.03.012",
+      "pmid": "29921546",
+      "keyClaim": "madigan-2018-unwanted-exposure-solicitation-1"
+    },
+    {
+      "id": "finkelhor-2022-online-offences-prevalence",
+      "title": "Prevalence of Online Sexual Offenses Against Children in the US",
+      "publisher": "JAMA Network Open",
+      "published": "2022-10-14",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2022.34471",
+      "kind": "survey",
+      "where": "United States",
+      "method": "A national survey of young adults about online sexual offences they experienced before 18.",
+      "topics": [
+        "grooming",
+        "sextortion",
+        "sharing-images",
+        "contact-from-strangers"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "survey",
+      "country": "United States",
+      "headline": "Many online sexual offences against children are committed by people they know, such as dating partners and friends, not only by online strangers.",
+      "authors": "Finkelhor D, Turner H, Colburn D",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "Adults recalling their childhood.",
+        "US data."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "finkelhor-2022-online-offences-prevalence-1",
+          "statement": "15.6% reported online child sexual abuse before age 18, and 5.4% reported online grooming by adults.",
+          "question": "What does the research say about online grooming?",
+          "population": "US young adults reporting on their childhood",
+          "geography": "United States",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2022-10-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "2,639 US young adults reporting on childhood",
+          "figure": {
+            "value": 15.6,
+            "unit": "%",
+            "of": "online child sexual abuse before 18"
+          }
+        },
+        {
+          "id": "finkelhor-2022-online-offences-prevalence-2",
+          "statement": "The peak age of vulnerability was 13 to 17, and perpetrators in most categories were mainly dating partners, friends and acquaintances rather than strangers.",
+          "question": "What does the research say about online grooming?",
+          "population": "US young adults reporting on their childhood",
+          "geography": "United States",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2022-10-14",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One national survey relying on recall."
+        }
+      ],
+      "sample": {
+        "n": 2639,
+        "unit": "young adults"
+      },
+      "doi": "10.1001/jamanetworkopen.2022.34471",
+      "keyClaim": "finkelhor-2022-online-offences-prevalence-1"
+    },
+    {
+      "id": "thomas-2026-online-misogyny-review",
+      "title": "Is exposure to online misogyny associated with mental health outcomes in girls and young women? A systematic review of longitudinal studies",
+      "publisher": "Women's Health",
+      "published": "2026-09",
+      "url": "https://doi.org/10.1177/17455057261485065",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies that followed girls and young women over time after exposure to online misogyny.",
+      "topics": [
+        "pornography",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2026,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Only a handful of studies have followed girls and young women after exposure to online misogyny, and they point to later mental health harm.",
+      "authors": "Thomas C, Tinner LE, Bennett J, Anderson LG, Winstone L",
+      "venue": "Women's Health",
+      "caveats": [
+        "Only six studies, using different methods.",
+        "No studies covered gender-diverse young people."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thomas-2026-online-misogyny-review-1",
+          "statement": "Six longitudinal studies gave preliminary support for links between online pornography exposure or online sexual harassment and later mental health problems in adolescent girls and young women.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "Adolescent and young adult women in six longitudinal studies",
+          "geography": "International",
+          "period": "Pre-registered review published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Women's Health, 2026-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only six varied studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 7379,
+        "unit": "participants in six studies"
+      },
+      "doi": "10.1177/17455057261485065"
+    },
+    {
+      "id": "thurman-2021-pornography-platforms-vpn",
+      "title": "The regulation of internet pornography: What a survey of under‐18s tells us about the necessity for and potential efficacy of emerging legislative approaches",
+      "publisher": "Policy & Internet",
+      "published": "2021-09",
+      "url": "https://doi.org/10.1002/poi3.250",
+      "kind": "survey",
+      "where": "United Kingdom",
+      "method": "A survey of 16 and 17 year olds in the UK about where they had seen pornography and whether they used tools that hide their location.",
+      "topics": [
+        "pornography",
+        "age-checks"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "United Kingdom",
+      "headline": "Older teenagers had seen pornography on social media more often than on dedicated sites, and many already used tools that get round country-level age checks.",
+      "authors": "Thurman N, Obster F",
+      "venue": "Policy & Internet",
+      "caveats": [
+        "One UK survey of older teenagers only.",
+        "Using a VPN does not show it was used to get round age checks."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thurman-2021-pornography-platforms-vpn-1",
+          "statement": "63% had seen pornography on social media platforms, compared with 47% on pornographic websites.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "16 and 17 year olds in the UK",
+          "geography": "United Kingdom",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Policy & Internet, 2021-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "16 and 17 year olds surveyed in the UK",
+          "figure": {
+            "value": 63,
+            "unit": "%",
+            "of": "had seen it on social media"
+          }
+        },
+        {
+          "id": "thurman-2021-pornography-platforms-vpn-2",
+          "statement": "46% of 16 and 17 year olds had used a virtual private network or Tor browser.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "16 and 17 year olds in the UK",
+          "geography": "United Kingdom",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Policy & Internet, 2021-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "16 and 17 year olds surveyed in the UK",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "had used a VPN or Tor"
+          }
+        }
+      ],
+      "doi": "10.1002/poi3.250",
+      "keyClaim": "thurman-2021-pornography-platforms-vpn-1"
+    },
+    {
+      "id": "peter-2016-adolescents-pornography-review",
+      "title": "Adolescents and Pornography: A Review of 20 Years of Research",
+      "publisher": "The Journal of Sex Research",
+      "published": "2016-05-03",
+      "url": "https://doi.org/10.1080/00224499.2016.1143441",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A review of twenty years of research on adolescents' use of pornography.",
+      "topics": [
+        "pornography"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2016,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Twenty years of research link teenagers' pornography use with more stereotyped beliefs about sex, but the studies cannot show cause.",
+      "authors": "Peter J, Valkenburg PM",
+      "venue": "The Journal of Sex Research",
+      "caveats": [
+        "Studies cannot show cause.",
+        "Ends in 2015, before smartphones were near universal for teenagers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "peter-2016-adolescents-pornography-review-1",
+          "statement": "Pornography use was associated with more permissive sexual attitudes and stronger gender-stereotypical sexual beliefs, but methodological shortcomings preclude causal conclusions.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "Adolescents in research published 1995 to 2015",
+          "geography": "International",
+          "period": "Studies 1995 to 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Journal of Sex Research, 2016-05-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "The authors highlight biases and design weaknesses."
+        }
+      ],
+      "lastSearch": "Studies 1995 to 2015",
+      "doi": "10.1080/00224499.2016.1143441"
+    },
+    {
+      "id": "arendt-2019-self-harm-content-instagram",
+      "title": "Effects of exposure to self-harm on social media: Evidence from a two-wave panel study among young adults",
+      "publisher": "New Media & Society",
+      "published": "2019-11",
+      "url": "https://doi.org/10.1177/1461444819850106",
+      "kind": "study",
+      "where": "United States",
+      "method": "Surveyed young adults twice, a month apart, about exposure to self-harm content on Instagram and their wellbeing.",
+      "topics": [
+        "self-harm-and-eating-disorder-content"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "longitudinal",
+      "country": "United States",
+      "headline": "Young adults who saw self-harm content on Instagram were more likely to report self-harm and related thoughts a month later.",
+      "authors": "Arendt F, Scherr S, Romer D",
+      "venue": "New Media & Society",
+      "caveats": [
+        "Young adults, not children.",
+        "Self-reported exposure and outcomes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "arendt-2019-self-harm-content-instagram-1",
+          "statement": "Exposure to self-harm content on Instagram at the first survey predicted self-harm and suicidality-related outcomes a month later.",
+          "question": "What happens when children see self-harm or eating-disorder content?",
+          "population": "US young adults in a two-wave panel survey",
+          "geography": "United States",
+          "period": "One month",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, New Media & Society, 2019-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One panel survey of young adults over a month."
+        }
+      ],
+      "sample": {
+        "n": 729,
+        "unit": "young adults"
+      },
+      "doi": "10.1177/1461444819850106"
+    },
+    {
+      "id": "twenge-2018-depressive-symptoms-trends",
+      "title": "Increases in Depressive Symptoms, Suicide-Related Outcomes, and Suicide Rates Among U.S. Adolescents After 2010 and Links to Increased New Media Screen Time",
+      "publisher": "Clinical Psychological Science",
+      "published": "2018-01",
+      "url": "https://doi.org/10.1177/2167702617723376",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared national trends in teenage mental health with trends in time spent on new media and on non-screen activities.",
+      "topics": [
+        "self-harm-and-eating-disorder-content",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "As US teenagers' time on phones and social media rose after the early twenty-tens, reported depressive symptoms rose too, especially among girls.",
+      "authors": "Twenge JM, Joiner TE, Rogers ML, Martin GN",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Two trends rising together cannot show that one caused the other.",
+        "Other analyses of similar data find much smaller links."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "twenge-2018-depressive-symptoms-trends-1",
+          "statement": "Depressive symptoms, suicide-related outcomes and suicide rates among US adolescents rose between 2010 and 2015, especially among girls, and teenagers who spent more time on new media were more likely to report mental health issues.",
+          "question": "What happens when children see self-harm or eating-disorder content?",
+          "population": "US adolescents in grades 8 to 12, plus national statistics for ages 13 to 18",
+          "geography": "United States",
+          "period": "2010 to 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2018-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Trends moving together do not show cause; other researchers dispute how much of the rise screens explain."
+        }
+      ],
+      "sample": {
+        "n": 506820,
+        "unit": "adolescents in two national surveys"
+      },
+      "doi": "10.1177/2167702617723376"
+    },
+    {
+      "id": "marchant-2017-internet-self-harm-review",
+      "title": "A systematic review of the relationship between internet use, self-harm and suicidal behaviour in young people: The good, the bad and the unknown",
+      "publisher": "PLOS ONE",
+      "published": "2017-08-16",
+      "url": "https://doi.org/10.1371/journal.pone.0181722",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of internet use and self-harm in young people.",
+      "topics": [
+        "self-harm-and-eating-disorder-content"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "The internet can both harm and help young people who self-harm: risky content and heavy use on one side, support and reaching out on the other.",
+      "authors": "Marchant A, Hawton K, Stewart A, Montgomery P, Singaravelu V, Lloyd K et al.",
+      "venue": "PLOS ONE",
+      "caveats": [
+        "Studies varied in quality.",
+        "Published in 2017."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "marchant-2017-internet-self-harm-review-1",
+          "statement": "Links with self-harm were strongest for internet addiction, high levels of use and websites with self-harm content, but the internet also offered crisis support and reduced isolation.",
+          "question": "What happens when children see self-harm or eating-disorder content?",
+          "population": "Young people in 46 studies",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, PLOS ONE, 2017-08-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Studies of varying quality with positive, negative and mixed findings."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 46,
+        "unit": "studies"
+      },
+      "doi": "10.1371/journal.pone.0181722"
+    },
+    {
+      "id": "patchin-2020-sextortion-us-youth",
+      "title": "Sextortion Among Adolescents: Results From a National Survey of U.S. Youth",
+      "publisher": "Sexual Abuse",
+      "published": "2020-02",
+      "url": "https://doi.org/10.1177/1079063218800469",
+      "kind": "survey",
+      "where": "United States",
+      "method": "A national survey asking students whether they had been threatened with the sharing of intimate images, or had threatened others.",
+      "topics": [
+        "sextortion"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "survey",
+      "country": "United States",
+      "headline": "Around one in twenty US secondary school students said they had been a victim of sextortion, and boys were more often targeted.",
+      "authors": "Patchin JW, Hinduja S",
+      "venue": "Sexual Abuse",
+      "caveats": [
+        "Survey data collected before the recent rise in financially motivated sextortion.",
+        "Self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "patchin-2020-sextortion-us-youth-1",
+          "statement": "Approximately 5% of students reported being a victim of sextortion, and about 3% admitted threatening others.",
+          "question": "What is sextortion and how often does it happen?",
+          "population": "Nationally representative US middle and high school students",
+          "geography": "United States",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sexual Abuse, 2020-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "5,568 US middle and high school students",
+          "figure": {
+            "value": 5,
+            "unit": "%",
+            "of": "reported being a victim"
+          }
+        },
+        {
+          "id": "patchin-2020-sextortion-us-youth-2",
+          "statement": "Boys and non-heterosexual young people were more likely to be targeted.",
+          "question": "What is sextortion and how often does it happen?",
+          "population": "Nationally representative US middle and high school students",
+          "geography": "United States",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Sexual Abuse, 2020-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One national survey."
+        }
+      ],
+      "sample": {
+        "n": 5568,
+        "unit": "middle and high school students"
+      },
+      "doi": "10.1177/1079063218800469",
+      "keyClaim": "patchin-2020-sextortion-us-youth-1"
+    },
+    {
+      "id": "mori-2019-sexting-mental-health",
+      "title": "Association of Sexting With Sexual Behaviors and Mental Health Among Adolescents",
+      "publisher": "JAMA Pediatrics",
+      "published": "2019-08-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2019.1658",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on sexting and teenagers' sexual behaviour and mental health.",
+      "topics": [
+        "sharing-images"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Teenagers who sext are more likely to report mental health difficulties, especially younger teenagers.",
+      "authors": "Mori C, Temple JR, Browne D, Madigan S",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Cannot show which comes first.",
+        "Consensual and pressured sexting are often not separated."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mori-2019-sexting-mental-health-1",
+          "statement": "Sexting was associated with sexual behaviour and mental health difficulties, especially in younger adolescents.",
+          "question": "How common is image sharing among teenagers, and what helps?",
+          "population": "Adolescents in pooled studies",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2019-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Mostly cross-sectional studies; direction unknown."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1001/jamapediatrics.2019.1658"
+    },
+    {
+      "id": "madigan-2018-sexting-prevalence",
+      "title": "Prevalence of Multiple Forms of Sexting Behavior Among Youth",
+      "publisher": "JAMA Pediatrics",
+      "published": "2018-04-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2017.5314",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on how many young people send, receive and forward sexual images or messages.",
+      "topics": [
+        "sharing-images"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2018,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Sharing intimate images is not unusual among teenagers, it becomes more common with age, and a minority have had images forwarded without consent.",
+      "authors": "Madigan S, Ly A, Rash CL, Van Ouytsel J, Temple JR",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Definitions of sexting varied between studies.",
+        "Prevalence rose over time, so older studies may understate it."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "madigan-2018-sexting-prevalence-1",
+          "statement": "On average 14.8% of young people had sent a sext and 27.4% had received one.",
+          "question": "How common is image sharing among teenagers, and what helps?",
+          "population": "Young people aged about 12 to 17 in 39 studies",
+          "geography": "International",
+          "period": "Studies to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2018-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "110,380 young people in 39 studies",
+          "figure": {
+            "value": 14.8,
+            "unit": "%",
+            "of": "had sent a sext"
+          }
+        },
+        {
+          "id": "madigan-2018-sexting-prevalence-2",
+          "statement": "8.4% had had a sext forwarded without their consent.",
+          "question": "How common is image sharing among teenagers, and what helps?",
+          "population": "Young people aged about 12 to 17 in 39 studies",
+          "geography": "International",
+          "period": "Studies to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2018-04-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Young people in the 4 studies that measured this",
+          "figure": {
+            "value": 8.4,
+            "unit": "%",
+            "of": "had a sext forwarded without consent"
+          }
+        }
+      ],
+      "lastSearch": "Studies to 2017",
+      "sample": {
+        "n": 110380,
+        "unit": "young people in 39 studies"
+      },
+      "doi": "10.1001/jamapediatrics.2017.5314",
+      "keyClaim": "madigan-2018-sexting-prevalence-1"
+    }
+  ]
+}

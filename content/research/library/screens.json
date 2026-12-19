@@ -1149,6 +1149,66 @@
       "doi": "10.1371/journal.pone.0256591"
     },
     {
+      "id": "eu-kids-online-2020-survey",
+      "title": "EU Kids Online 2020: survey results from 19 countries",
+      "publisher": "EU Kids Online",
+      "published": "2020-01-01",
+      "url": "https://doi.org/10.21953/lse.47fdeqj01ofo",
+      "kind": "survey",
+      "where": "19 European countries",
+      "method": "A large survey run by the EU Kids Online network across 19 European countries.",
+      "topics": [
+        "screen-time-5-12",
+        "harmful-content"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "survey",
+      "country": "19 European countries",
+      "headline": "The largest European survey of children online maps their access, skills, risks and opportunities across nineteen countries.",
+      "authors": "Šmahel D, Macháčková H, Mascheroni G, Dědková L, Staksrud E, Ólafsson K et al.",
+      "venue": "EU Kids Online, London School of Economics and Political Science",
+      "caveats": [
+        "We read the summary only; country results vary widely.",
+        "Data were collected in 2017 to 2019, before the pandemic and before AI chatbots."
+      ],
+      "verified": {
+        "exists": "openalex",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "eu-kids-online-2020-survey-1",
+          "statement": "The survey asked children aged 9 to 16 about their internet access, online activities, digital skills, risks and opportunities.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "Children aged 9 to 16 in 19 European countries",
+          "geography": "19 European countries",
+          "period": "Autumn 2017 to summer 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, EU Kids Online, London School of Economics and Political Science, 2020-01-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "sample": {
+        "n": 25101,
+        "unit": "children aged 9 to 16"
+      },
+      "doi": "10.21953/lse.47fdeqj01ofo"
+    },
+    {
       "id": "twenge-2018-screen-time-wellbeing",
       "title": "Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study",
       "publisher": "Preventive Medicine Reports",
@@ -1210,6 +1270,60 @@
         "unit": "children aged 2 to 17"
       },
       "doi": "10.1016/j.pmedr.2018.10.003"
+    },
+    {
+      "id": "oecd-2025-hows-life-children-digital-age",
+      "title": "How's Life for Children in the Digital Age?",
+      "publisher": "OECD Publishing",
+      "published": "2025-05-15",
+      "url": "https://doi.org/10.1787/0854b900-en",
+      "kind": "policy",
+      "where": "OECD countries",
+      "method": "An OECD report drawing on the latest cross-national data about children's digital lives.",
+      "topics": [
+        "screen-time-teens",
+        "harmful-content",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2025,
+      "design": "report",
+      "country": "OECD countries",
+      "headline": "The OECD says children need both shielding from online risks and the skills to use digital media well, with families, schools and companies all involved.",
+      "authors": "OECD",
+      "venue": "OECD Publishing",
+      "caveats": [
+        "A policy report that summarises data; we read the summary only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "oecd-2025-hows-life-children-digital-age-1",
+          "statement": "The OECD calls for a whole-of-society approach that keeps children from harm and helps them benefit from digital media, while also tackling problems offline.",
+          "question": "How much screen time is too much for a teenager?",
+          "population": "Children in OECD countries",
+          "geography": "OECD countries",
+          "period": "Published May 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, OECD Publishing, 2025-05-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.1787/0854b900-en"
     },
     {
       "id": "madigan-2022-pandemic-screen-time",
@@ -2161,6 +2275,85 @@
         "unit": "mothers and children"
       },
       "doi": "10.1001/jamapediatrics.2018.5056"
+    },
+    {
+      "id": "who-2019-under-5-activity-sleep-screens",
+      "title": "To grow up healthy, children need to sit less and play more",
+      "publisher": "World Health Organization",
+      "published": "2019-04-24",
+      "url": "https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+      "kind": "official-advice",
+      "where": "International",
+      "method": "World Health Organization guidelines on physical activity, sitting still and sleep for children under 5, announced on its news page.",
+      "topics": [
+        "screen-time-under-5",
+        "physical-health"
+      ],
+      "ages": [
+        "0-4"
+      ],
+      "year": 2019,
+      "design": "guidance",
+      "country": "International",
+      "headline": "The World Health Organization advises no sedentary screen time for babies, and as little as possible for toddlers and preschoolers.",
+      "authors": "World Health Organization",
+      "venue": "World Health Organization",
+      "caveats": [
+        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study.",
+        "It covers sitting-still screen time, not video calls or active play with technology."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "who-2019-under-5-activity-sleep-screens-1",
+          "statement": "For babies under one year old, the World Health Organization says sedentary screen time is not recommended.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children under 5",
+          "geography": "International",
+          "period": "Guidelines published April 2019",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, World Health Organization, 2019-04-24",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "who-2019-under-5-activity-sleep-screens-2",
+          "statement": "For children aged two to four, it advises no more than 1 hour of sedentary screen time a day, and says less is better.",
+          "question": "How much screen time is right for babies and toddlers?",
+          "population": "Children under 5",
+          "geography": "International",
+          "period": "Guidelines published April 2019",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, World Health Organization, 2019-04-24",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "Guideline for children aged 2 to 4",
+          "figure": {
+            "value": 1,
+            "unit": "hours",
+            "of": "of sedentary screen time a day at most"
+          }
+        }
+      ],
+      "keyClaim": "who-2019-under-5-activity-sleep-screens-2"
     },
     {
       "id": "lillard-2011-fast-paced-tv",
