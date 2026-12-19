@@ -1012,6 +1012,61 @@
       "keyClaim": "sohn-2019-problematic-smartphone-use-1"
     },
     {
+      "id": "panova-2018-smartphone-addiction-question",
+      "title": "Is smartphone addiction really an addiction?",
+      "publisher": "Journal of Behavioral Addictions",
+      "published": "2018-06-12",
+      "url": "https://doi.org/10.1556/2006.7.2018.49",
+      "kind": "charity-report",
+      "where": "Not stated in the abstract",
+      "method": "A review of whether research supports calling heavy smartphone use an addiction.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2018,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "A review found too little support to call heavy smartphone use an addiction, suggesting 'problematic use' instead.",
+      "authors": "Panova T, Carbonell X",
+      "venue": "Journal of Behavioral Addictions",
+      "caveats": [
+        "A narrative review.",
+        "The debate continues."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "panova-2018-smartphone-addiction-question-1",
+          "statement": "The authors did not find sufficient support to confirm smartphone addiction exists, and suggest describing the behaviour as problematic or maladaptive use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Quantitative and qualitative studies of 'smartphone addiction'",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Behavioral Addictions, 2018-06-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review; researchers disagree."
+        }
+      ],
+      "doi": "10.1556/2006.7.2018.49"
+    },
+    {
       "id": "walsh-2018-movement-guidelines-cognition",
       "title": "Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study",
       "publisher": "The Lancet Child & Adolescent Health",

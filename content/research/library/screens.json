@@ -3314,6 +3314,62 @@
       "doi": "10.21953/lse.47fdeqj01ofo"
     },
     {
+      "id": "k-2020-screen-time-mayhem",
+      "title": "The Conceptual and Methodological Mayhem of “Screen Time”",
+      "publisher": "International Journal of Environmental Research and Public Health",
+      "published": "2020-05-22",
+      "url": "https://doi.org/10.3390/ijerph17103661",
+      "kind": "charity-report",
+      "where": "Not stated in the abstract",
+      "method": "A critical review of how screen time is defined and measured.",
+      "topics": [
+        "screen-time-5-12",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2020,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Researchers argued 'screen time' is poorly defined and measured, and that what children do on screens matters more.",
+      "authors": "K. Kaye L, Orben A, A. Ellis D, C. Hunter S, Houghton S",
+      "venue": "International Journal of Environmental Research and Public Health",
+      "caveats": [
+        "A commentary, not new data.",
+        "Recommendations rather than findings."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "k-2020-screen-time-mayhem-1",
+          "statement": "The authors argue screen time research suffers from poor definitions, non-standard mostly self-report measures and too little long-term evidence for causal effects.",
+          "question": "What does screen time do to primary-age children?",
+          "population": "The research literature on screen time",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Environmental Research and Public Health, 2020-05-22",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A critical commentary."
+        }
+      ],
+      "doi": "10.3390/ijerph17103661"
+    },
+    {
       "id": "twenge-2018-screen-time-wellbeing",
       "title": "Associations between screen time and lower psychological well-being among children and adolescents: Evidence from a population-based study",
       "publisher": "Preventive Medicine Reports",
@@ -6540,6 +6596,88 @@
       "doi": "10.1001/jamapediatrics.2016.2341"
     },
     {
+      "id": "exelmans-2016-bedtime-phone-adults-sleep",
+      "title": "Bedtime mobile phone use and sleep in adults",
+      "publisher": "Social Science & Medicine",
+      "published": "2016-01",
+      "url": "https://doi.org/10.1016/j.socscimed.2015.11.037",
+      "kind": "study",
+      "where": "Belgium",
+      "method": "Survey of phone use in bed and sleep quality, tiredness and insomnia.",
+      "topics": [
+        "sleep-and-screens",
+        "parents-own-use"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2016,
+      "design": "cross-sectional",
+      "country": "Belgium",
+      "headline": "Adults who texted or called after lights out slept worse and were more tired.",
+      "authors": "Exelmans L, Van den Bulck J",
+      "venue": "Social Science & Medicine",
+      "caveats": [
+        "Adults.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "exelmans-2016-bedtime-phone-adults-sleep-1",
+          "statement": "Six in ten adults took their phone into the bedroom.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "844 Flemish adults aged 18 to 94",
+          "geography": "Belgium",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Science & Medicine, 2016-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One regional survey."
+        },
+        {
+          "id": "exelmans-2016-bedtime-phone-adults-sleep-2",
+          "statement": "Texting or calling after lights out was linked with worse sleep quality, more insomnia symptoms and more fatigue.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "844 Flemish adults aged 18 to 94",
+          "geography": "Belgium",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Science & Medicine, 2016-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey."
+        }
+      ],
+      "sample": {
+        "n": 844,
+        "unit": "adults aged 18 to 94"
+      },
+      "doi": "10.1016/j.socscimed.2015.11.037",
+      "pmid": "26688552"
+    },
+    {
       "id": "woods-2016-sleepyteens-social-media",
       "title": "#Sleepyteens: Social media use in adolescence is associated with poor sleep quality, anxiety, depression and low self‐esteem",
       "publisher": "Journal of Adolescence",
@@ -6785,6 +6923,89 @@
         "unit": "adolescents aged 16 to 19"
       },
       "doi": "10.1136/bmjopen-2014-006748"
+    },
+    {
+      "id": "lemola-2015-teen-night-media-sleep-mood",
+      "title": "Adolescents’ Electronic Media Use at Night, Sleep Disturbance, and Depressive Symptoms in the Smartphone Age",
+      "publisher": "Journal of Youth and Adolescence",
+      "published": "2015-02",
+      "url": "https://doi.org/10.1007/s10964-014-0176-x",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Questionnaires on media use in bed, sleep and depressive symptoms, comparing smartphone owners with others.",
+      "topics": [
+        "sleep-and-screens",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers with smartphones used more media in bed and went to bed later, and poor sleep partly linked night media use with low mood.",
+      "authors": "Lemola S, Perkinson-Gloor N, Brand S, Dewald-Kaufmann JF, Grob A",
+      "venue": "Journal of Youth and Adolescence",
+      "caveats": [
+        "One sample.",
+        "Self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lemola-2015-teen-night-media-sleep-mood-1",
+          "statement": "Smartphone ownership was linked with more media use in bed before sleep and later bedtimes, but not directly with sleep problems or depressive symptoms.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "362 teenagers aged 12 to 17",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2015-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey."
+        },
+        {
+          "id": "lemola-2015-teen-night-media-sleep-mood-2",
+          "statement": "Sleep disturbance partly explained the link between media use in bed and depressive symptoms.",
+          "question": "Do phones and screens at night harm children's sleep?",
+          "population": "362 teenagers aged 12 to 17",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2015-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey; cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 362,
+        "unit": "teenagers aged 12 to 17"
+      },
+      "doi": "10.1007/s10964-014-0176-x",
+      "pmid": "25204836"
     },
     {
       "id": "gradisar-2013-bedtime-technology-poll",

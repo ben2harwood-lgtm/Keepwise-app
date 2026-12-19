@@ -4090,6 +4090,28 @@
       "evidence": "aap-2026-digital-ecosystems-policy | Munzer T, Parga-Belinkie J, Milkovich LM, Tomopoulos S, Ajumobi T, Cross C et al. (2026). Digital Ecosystems, Children, and Adolescents: Policy Statement. Pediatrics. doi:10.1542/peds.2025-075320 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1753",
+      "wording": "University students under heavy workload and time pressure used ChatGPT more, and heavier use went with more procrastination and lower grades.",
+      "lines": [
+        "Students facing higher workload and time pressure were more likely to use ChatGPT.",
+        "ChatGPT use was linked with more procrastination, self-reported memory problems and lower academic performance.",
+        "University students, not school pupils.",
+        "Self-reported measures."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "abbas-2024-chatgpt-students-procrastination | Abbas M, Jam FA, Khan TI (2024). Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students. International Journal of Educational Technology in Higher Education. doi:10.1186/s41239-024-00444-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1423",
       "wording": "School smartphone bans had no average effect, but reduced bullying and helped girls, especially those from disadvantaged backgrounds.",
       "lines": [
@@ -5249,6 +5271,28 @@
       "evidence": "champion-2023-health4life-trial | Champion KE, Newton NC, Gardner LA, Chapman C, Thornton L, Slade T et al. (2023). Health4Life eHealth intervention to modify multiple lifestyle risk behaviours among adolescent students in Australia: a cluster-randomised controlled trial. The Lancet Digital Health. doi:10.1016/s2589-7500(23)00028-6 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1754",
+      "wording": "University students were mostly positive about AI for learning, but worried about accuracy, privacy and their own development.",
+      "lines": [
+        "Students were generally positive about generative AI for personalised support, writing help and research.",
+        "Students also raised concerns about accuracy, privacy, ethics and the effect on their personal development and careers.",
+        "University students.",
+        "Early in ChatGPT's spread."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "chan-2023-students-views-generative-ai | Chan CKY, Hu W (2023). Students’ voices on generative AI: perceptions, benefits, and challenges in higher education. International Journal of Educational Technology in Higher Education. doi:10.1186/s41239-023-00411-8 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1590",
       "wording": "Reading on a light-emitting device before bed delayed sleep and the body clock, and left people less alert next morning, compared with a printed book.",
       "lines": [
@@ -6111,6 +6155,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "evans-2023-livestream-food-marketing | Evans R, Christiansen P, Masterson T, Pollack C, Albadri S, Boyland E (2023). Recall of food marketing on videogame livestreaming platforms: Associations with adolescent diet-related behaviours and health. Appetite. doi:10.1016/j.appet.2023.106584 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1755",
+      "wording": "Adults who texted or called after lights out slept worse and were more tired.",
+      "lines": [
+        "Six in ten adults took their phone into the bedroom.",
+        "Texting or calling after lights out was linked with worse sleep quality, more insomnia symptoms and more fatigue.",
+        "Adults.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "exelmans-2016-bedtime-phone-adults-sleep | Exelmans L, Van den Bulck J (2016). Bedtime mobile phone use and sleep in adults. Social Science & Medicine. doi:10.1016/j.socscimed.2015.11.037 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1595",
@@ -7740,6 +7806,27 @@
       "evidence": "johannes-2021-gaming-wellbeing | Johannes N, Vuorre M, Przybylski AK (2021). Video game play is positively correlated with well-being. Royal Society Open Science. doi:10.1098/rsos.202049 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1756",
+      "wording": "Researchers argued 'screen time' is poorly defined and measured, and that what children do on screens matters more.",
+      "lines": [
+        "The authors argue screen time research suffers from poor definitions, non-standard mostly self-report measures and too little long-term evidence for causal effects.",
+        "A commentary, not new data.",
+        "Recommendations rather than findings."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "k-2020-screen-time-mayhem | K. Kaye L, Orben A, A. Ellis D, C. Hunter S, Houghton S (2020). The Conceptual and Methodological Mayhem of “Screen Time”. International Journal of Environmental Research and Public Health. doi:10.3390/ijerph17103661 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1698",
       "wording": "People could not reliably tell the best AI poems from human ones.",
       "lines": [
@@ -8509,6 +8596,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "lee-2025-genai-critical-thinking | Lee HP(, Sarkar A, Tankelevitch L, Drosos I, Rintel S, Banks R et al. (2025). The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers. Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3706598.3713778 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1757",
+      "wording": "Teenagers with smartphones used more media in bed and went to bed later, and poor sleep partly linked night media use with low mood.",
+      "lines": [
+        "Smartphone ownership was linked with more media use in bed before sleep and later bedtimes, but not directly with sleep problems or depressive symptoms.",
+        "Sleep disturbance partly explained the link between media use in bed and depressive symptoms.",
+        "One sample.",
+        "Self-reported."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "lemola-2015-teen-night-media-sleep-mood | Lemola S, Perkinson-Gloor N, Brand S, Dewald-Kaufmann JF, Grob A (2015). Adolescents’ Electronic Media Use at Night, Sleep Disturbance, and Depressive Symptoms in the Smartphone Age. Journal of Youth and Adolescence. doi:10.1007/s10964-014-0176-x Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1416",
@@ -10289,6 +10398,27 @@
       "evidence": "pangrazio-2019-personal-data-literacies | Pangrazio L, Selwyn N (2019). ‘Personal data literacies’: A critical literacies approach to enhancing understandings of personal digital data. New Media & Society. doi:10.1177/1461444818799523 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1758",
+      "wording": "A review found too little support to call heavy smartphone use an addiction, suggesting 'problematic use' instead.",
+      "lines": [
+        "The authors did not find sufficient support to confirm smartphone addiction exists, and suggest describing the behaviour as problematic or maladaptive use.",
+        "A narrative review.",
+        "The debate continues."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "panova-2018-smartphone-addiction-question | Panova T, Carbonell X (2018). Is smartphone addiction really an addiction?. Journal of Behavioral Addictions. doi:10.1556/2006.7.2018.49 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1499",
       "wording": "AI-written maths hints helped learners as much as tutor-written hints, but a third of the AI hints first failed quality checks.",
       "lines": [
@@ -10324,6 +10454,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "pardos-2024-chatgpt-maths-hints#fig1 | Pardos ZA, Bhandari S (2024). ChatGPT-generated help produces learning gains equivalent to human tutor-authored help on mathematics skills. PLOS ONE. doi:10.1371/journal.pone.0304013 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1759",
+      "wording": "What people say about their screen time matched their logged use only moderately and was rarely accurate.",
+      "lines": [
+        "Self-reported media use correlated only moderately with logged use, and self-reports were rarely accurate.",
+        "Measures of problematic media use were even more weakly related to usage logs.",
+        "Mixed ages.",
+        "Raises doubts about many screen time studies."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "parry-2021-self-report-vs-logged-use-meta | Parry DA, Davidson BI, Sewall CJR, Fisher JT, Mieczkowski H, Quintana DS (2021). A systematic review and meta-analysis of discrepancies between logged and self-reported digital media use. Nature Human Behaviour. doi:10.1038/s41562-021-01117-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1521",
@@ -10402,6 +10554,50 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "peng-2023-ai-pair-programmer-trial#fig1 | Peng S, Kalliamvakou E, Cihon P, Demirer M (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv. doi:10.48550/arxiv.2302.06590 Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1760",
+      "wording": "People fell for fake headlines more through not thinking carefully than through political bias.",
+      "lines": [
+        "People who scored higher on a reflective thinking test were better at telling fake news from real, even for headlines that fitted their politics.",
+        "The authors conclude susceptibility to fake news is driven more by lazy thinking than by partisan bias.",
+        "Online workers, not a representative sample.",
+        "Correlational."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pennycook-2019-lazy-not-biased-fake-news | Pennycook G, Rand DG (2019). Lazy, not biased: Susceptibility to partisan fake news is better explained by lack of reasoning than by motivated reasoning. Cognition. doi:10.1016/j.cognition.2018.06.011 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1761",
+      "wording": "People shared false health claims partly because they did not stop to think about accuracy, and a simple reminder helped.",
+      "lines": [
+        "People were far worse at telling true from false when deciding what to share than when asked directly about accuracy.",
+        "A simple accuracy reminder nearly tripled how well people's sharing choices separated true from false content.",
+        "Sharing intentions, not real sharing.",
+        "Adults recruited online."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pennycook-2020-accuracy-nudge-health-misinformation | Pennycook G, McPhetres J, Zhang Y, Lu JG, Rand DG (2020). Fighting COVID-19 Misinformation on Social Media: Experimental Evidence for a Scalable Accuracy-Nudge Intervention. Psychological Science. doi:10.1177/0956797620939054 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1687",
@@ -11303,6 +11499,43 @@
       "evidence": "scott-2019-social-media-sleep-mcs | Scott H, Biello SM, Woods HC (2019). Social media use and adolescent sleep patterns: cross-sectional findings from the UK millennium cohort study. BMJ Open. doi:10.1136/bmjopen-2019-031161 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1762",
+      "wording": "People got their own phone time badly wrong, and how wrong depended on their mood.",
+      "lines": [
+        "Participants misestimated their weekly iPhone use by 19.1 hours and social media use by 12.2 hours on average.",
+        "Adults.",
+        "iPhone users only."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "sewall-2020-estimated-versus-actual-phone-use | Sewall CJR, Bear TM, Merranko J, Rosen D (2020). How psychosocial well-being and usage amount predict inaccuracies in retrospective estimates of digital technology use. Mobile Media & Communication. doi:10.1177/2050157920902830 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1763",
+      "wording": "Links between estimated use and wellbeing were consistently stronger than links between actual use and wellbeing.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "sewall-2020-estimated-versus-actual-phone-use#fig1 | Sewall CJR, Bear TM, Merranko J, Rosen D (2020). How psychosocial well-being and usage amount predict inaccuracies in retrospective estimates of digital technology use. Mobile Media & Communication. doi:10.1177/2050157920902830 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1449",
       "wording": "There is no clear evidence that older people fall for online fraud more often than other adults, and why some are targeted is still unsettled.",
       "lines": [
@@ -11820,6 +12053,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "t-lb-ll-2026-social-media-umbrella-power | Tølbøll KB (2026). Review: Social media use and adolescent mental health – an umbrella review and power analysis. Child and Adolescent Mental Health. doi:10.1111/camh.70071 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1764",
+      "wording": "Users said a companion chatbot eased loneliness and gave them somewhere to talk without fear of judgement.",
+      "lines": [
+        "Users described the chatbot as giving companionship that eased loneliness, a place to talk about anything without fear of judgement, and uplifting messages.",
+        "Users who chose to review the app.",
+        "Does not measure harms."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ta-2020-companion-chatbot-social-support | Ta V, Griffith C, Boatfield C, Wang X, Civitello M, Bader H et al. (2020). User Experiences of Social Support From Companion Chatbots in Everyday Contexts: Thematic Analysis. Journal of Medical Internet Research. doi:10.2196/16235 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1337",
@@ -12627,6 +12881,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "vuorre-2022-gaming-telemetry | Vuorre M, Johannes N, Magnusson K, Przybylski AK (2022). Time spent playing video games is unlikely to impact well-being. Royal Society Open Science. doi:10.1098/rsos.220411 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1765",
+      "wording": "Across the world, the spread of the internet was not consistently linked with worse wellbeing or mental health.",
+      "lines": [
+        "The past two decades saw only small and inconsistent changes in global wellbeing and mental health, not suggesting a consistent link with internet and mobile broadband adoption.",
+        "Country-level data.",
+        "Others argue teenage-specific trends differ."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vuorre-2024-global-wellbeing-internet-age | Vuorre M, Przybylski AK (2024). Global Well-Being and Mental Health in the Internet Age. Clinical Psychological Science. doi:10.1177/21677026231207791 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1640",

@@ -2499,6 +2499,62 @@
       "doi": "10.1016/j.chbr.2024.100404"
     },
     {
+      "id": "vuorre-2024-global-wellbeing-internet-age",
+      "title": "Global Well-Being and Mental Health in the Internet Age",
+      "publisher": "Clinical Psychological Science",
+      "published": "2024-09",
+      "url": "https://doi.org/10.1177/21677026231207791",
+      "kind": "study",
+      "where": "International",
+      "method": "Compared changes in wellbeing and mental health across countries with the spread of internet and mobile broadband.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2024,
+      "design": "cross-sectional",
+      "country": "International",
+      "headline": "Across the world, the spread of the internet was not consistently linked with worse wellbeing or mental health.",
+      "authors": "Vuorre M, Przybylski AK",
+      "venue": "Clinical Psychological Science",
+      "caveats": [
+        "Country-level data.",
+        "Others argue teenage-specific trends differ."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vuorre-2024-global-wellbeing-internet-age-1",
+          "statement": "The past two decades saw only small and inconsistent changes in global wellbeing and mental health, not suggesting a consistent link with internet and mobile broadband adoption.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Global data on wellbeing, mental health and internet adoption over two decades",
+          "geography": "International",
+          "period": "About 2000 to 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Clinical Psychological Science, 2024-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Large global data, but country-level and not about individual use."
+        }
+      ],
+      "doi": "10.1177/21677026231207791"
+    },
+    {
       "id": "maza-2023-habitual-checking-brain",
       "title": "Association of Habitual Checking Behaviors on Social Media With Longitudinal Functional Brain Development",
       "publisher": "JAMA Pediatrics",
@@ -3177,6 +3233,88 @@
       "pmid": "33404948"
     },
     {
+      "id": "parry-2021-self-report-vs-logged-use-meta",
+      "title": "A systematic review and meta-analysis of discrepancies between logged and self-reported digital media use",
+      "publisher": "Nature Human Behaviour",
+      "published": "2021-05-17",
+      "url": "https://doi.org/10.1038/s41562-021-01117-5",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Preregistered meta-analysis of how well people's reports of their media use match logged use.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2021,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "What people say about their screen time matched their logged use only moderately and was rarely accurate.",
+      "authors": "Parry DA, Davidson BI, Sewall CJR, Fisher JT, Mieczkowski H, Quintana DS",
+      "venue": "Nature Human Behaviour",
+      "caveats": [
+        "Mixed ages.",
+        "Raises doubts about many screen time studies."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "parry-2021-self-report-vs-logged-use-meta-1",
+          "statement": "Self-reported media use correlated only moderately with logged use, and self-reports were rarely accurate.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Studies measuring media use both by self-report and by device logs",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Human Behaviour, 2021-05-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A preregistered meta-analysis of 106 effect sizes."
+        },
+        {
+          "id": "parry-2021-self-report-vs-logged-use-meta-2",
+          "statement": "Measures of problematic media use were even more weakly related to usage logs.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "Studies measuring media use both by self-report and by device logs",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature Human Behaviour, 2021-05-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Same meta-analysis."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 106,
+        "unit": "effect sizes"
+      },
+      "doi": "10.1038/s41562-021-01117-5"
+    },
+    {
       "id": "valkenburg-2021-person-specific-self-esteem",
       "title": "Social Media Use and Adolescents’ Self-Esteem: Heading for a Person-Specific Media Effects Paradigm",
       "publisher": "Journal of Communication",
@@ -3718,6 +3856,94 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1007/s00127-019-01825-4"
+    },
+    {
+      "id": "sewall-2020-estimated-versus-actual-phone-use",
+      "title": "How psychosocial well-being and usage amount predict inaccuracies in retrospective estimates of digital technology use",
+      "publisher": "Mobile Media & Communication",
+      "published": "2020-09",
+      "url": "https://doi.org/10.1177/2050157920902830",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared people's own estimates of phone and social media time with their phone's Screen Time records.",
+      "topics": [
+        "social-media-mental-health",
+        "healthy-habits"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "People got their own phone time badly wrong, and how wrong depended on their mood.",
+      "authors": "Sewall CJR, Bear TM, Merranko J, Rosen D",
+      "venue": "Mobile Media & Communication",
+      "caveats": [
+        "Adults.",
+        "iPhone users only."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "sewall-2020-estimated-versus-actual-phone-use-1",
+          "statement": "Participants misestimated their weekly iPhone use by 19.1 hours and social media use by 12.2 hours on average.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "325 iPhone users",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Mobile Media & Communication, 2020-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "325 iPhone users",
+          "figure": {
+            "value": 19.1,
+            "unit": "hours",
+            "of": "a week misestimated phone use"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One sample of adults."
+        },
+        {
+          "id": "sewall-2020-estimated-versus-actual-phone-use-2",
+          "statement": "Links between estimated use and wellbeing were consistently stronger than links between actual use and wellbeing.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "325 iPhone users",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Mobile Media & Communication, 2020-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same study."
+        }
+      ],
+      "sample": {
+        "n": 325,
+        "unit": "iPhone users"
+      },
+      "doi": "10.1177/2050157920902830",
+      "keyClaim": "sewall-2020-estimated-versus-actual-phone-use-1"
     },
     {
       "id": "boers-2019-screen-time-depression",

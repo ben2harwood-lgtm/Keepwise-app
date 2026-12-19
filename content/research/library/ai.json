@@ -2491,6 +2491,65 @@
       "doi": "10.1016/j.ijhcs.2021.102601"
     },
     {
+      "id": "ta-2020-companion-chatbot-social-support",
+      "title": "User Experiences of Social Support From Companion Chatbots in Everyday Contexts: Thematic Analysis",
+      "publisher": "Journal of Medical Internet Research",
+      "published": "2020-03-06",
+      "url": "https://doi.org/10.2196/16235",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Thematic analysis of reviews and users' open-ended answers about the support they got.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Users said a companion chatbot eased loneliness and gave them somewhere to talk without fear of judgement.",
+      "authors": "Ta V, Griffith C, Boatfield C, Wang X, Civitello M, Bader H et al.",
+      "venue": "Journal of Medical Internet Research",
+      "caveats": [
+        "Users who chose to review the app.",
+        "Does not measure harms."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ta-2020-companion-chatbot-social-support-1",
+          "statement": "Users described the chatbot as giving companionship that eased loneliness, a place to talk about anything without fear of judgement, and uplifting messages.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "1,854 public reviews of a companion chatbot and 66 users' written accounts",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Medical Internet Research, 2020-03-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Self-selected reviews and accounts from users."
+        }
+      ],
+      "sample": {
+        "n": 1854,
+        "unit": "user reviews"
+      },
+      "doi": "10.2196/16235"
+    },
+    {
       "id": "li-2026-chatgpt-critical-creative-thinking",
       "title": "The cognitive impact of ChatGPT in higher education: A systematic review of critical and creative thinking outcomes",
       "publisher": "Computers and Education: Artificial Intelligence",
@@ -3171,6 +3230,86 @@
       "doi": "10.1016/j.lindif.2025.102646"
     },
     {
+      "id": "abbas-2024-chatgpt-students-procrastination",
+      "title": "Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students",
+      "publisher": "International Journal of Educational Technology in Higher Education",
+      "published": "2024-02-16",
+      "url": "https://doi.org/10.1186/s41239-024-00444-7",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Built a measure of ChatGPT use, then followed students over three waves to link workload, use and outcomes.",
+      "topics": [
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "longitudinal",
+      "country": "Not stated in the abstract",
+      "headline": "University students under heavy workload and time pressure used ChatGPT more, and heavier use went with more procrastination and lower grades.",
+      "authors": "Abbas M, Jam FA, Khan TI",
+      "venue": "International Journal of Educational Technology in Higher Education",
+      "caveats": [
+        "University students, not school pupils.",
+        "Self-reported measures."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "abbas-2024-chatgpt-students-procrastination-1",
+          "statement": "Students facing higher workload and time pressure were more likely to use ChatGPT.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "University students in a scale study (165) and a three-wave study (494)",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Educational Technology in Higher Education, 2024-02-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Self-reported survey waves at university."
+        },
+        {
+          "id": "abbas-2024-chatgpt-students-procrastination-2",
+          "statement": "ChatGPT use was linked with more procrastination, self-reported memory problems and lower academic performance.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "University students in a scale study (165) and a three-wave study (494)",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Educational Technology in Higher Education, 2024-02-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Time-lagged survey; cannot rule out other causes."
+        }
+      ],
+      "sample": {
+        "n": 494,
+        "unit": "university students"
+      },
+      "doi": "10.1186/s41239-024-00444-7"
+    },
+    {
       "id": "darvishi-2024-ai-assistance-student-agency",
       "title": "Impact of AI assistance on student agency",
       "publisher": "Computers & Education",
@@ -3736,6 +3875,87 @@
         "unit": "studies"
       },
       "doi": "10.1186/s40561-024-00316-7"
+    },
+    {
+      "id": "chan-2023-students-views-generative-ai",
+      "title": "Students’ voices on generative AI: perceptions, benefits, and challenges in higher education",
+      "publisher": "International Journal of Educational Technology in Higher Education",
+      "published": "2023-07-17",
+      "url": "https://doi.org/10.1186/s41239-023-00411-8",
+      "kind": "survey",
+      "where": "Hong Kong",
+      "method": "Survey of students' familiarity with, hopes for and worries about generative AI in learning.",
+      "topics": [
+        "ai-in-schoolwork",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "survey",
+      "country": "Hong Kong",
+      "headline": "University students were mostly positive about AI for learning, but worried about accuracy, privacy and their own development.",
+      "authors": "Chan CKY, Hu W",
+      "venue": "International Journal of Educational Technology in Higher Education",
+      "caveats": [
+        "University students.",
+        "Early in ChatGPT's spread."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "chan-2023-students-views-generative-ai-1",
+          "statement": "Students were generally positive about generative AI for personalised support, writing help and research.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "399 undergraduate and postgraduate students in Hong Kong",
+          "geography": "Hong Kong",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Educational Technology in Higher Education, 2023-07-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One survey in one city."
+        },
+        {
+          "id": "chan-2023-students-views-generative-ai-2",
+          "statement": "Students also raised concerns about accuracy, privacy, ethics and the effect on their personal development and careers.",
+          "question": "Does AI help or harm children's learning?",
+          "population": "399 undergraduate and postgraduate students in Hong Kong",
+          "geography": "Hong Kong",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Educational Technology in Higher Education, 2023-07-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 399,
+        "unit": "university students"
+      },
+      "doi": "10.1186/s41239-023-00411-8"
     },
     {
       "id": "jauhiainen-2023-chatgpt-primary-lesson",
@@ -6466,6 +6686,86 @@
       "keyClaim": "guess-2020-media-literacy-tips-1"
     },
     {
+      "id": "pennycook-2020-accuracy-nudge-health-misinformation",
+      "title": "Fighting COVID-19 Misinformation on Social Media: Experimental Evidence for a Scalable Accuracy-Nudge Intervention",
+      "publisher": "Psychological Science",
+      "published": "2020-07",
+      "url": "https://doi.org/10.1177/0956797620939054",
+      "kind": "study",
+      "where": "United States",
+      "method": "Two experiments on sharing true and false health claims, one adding a simple reminder to think about accuracy.",
+      "topics": [
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "United States",
+      "headline": "People shared false health claims partly because they did not stop to think about accuracy, and a simple reminder helped.",
+      "authors": "Pennycook G, McPhetres J, Zhang Y, Lu JG, Rand DG",
+      "venue": "Psychological Science",
+      "caveats": [
+        "Sharing intentions, not real sharing.",
+        "Adults recruited online."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "pennycook-2020-accuracy-nudge-health-misinformation-1",
+          "statement": "People were far worse at telling true from false when deciding what to share than when asked directly about accuracy.",
+          "question": "Can children tell what is real online?",
+          "population": "More than 1,700 US adults recruited online",
+          "geography": "United States",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2020-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Online experiments with adults."
+        },
+        {
+          "id": "pennycook-2020-accuracy-nudge-health-misinformation-2",
+          "statement": "A simple accuracy reminder nearly tripled how well people's sharing choices separated true from false content.",
+          "question": "Can children tell what is real online?",
+          "population": "More than 1,700 US adults recruited online",
+          "geography": "United States",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2020-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same experiments."
+        }
+      ],
+      "sample": {
+        "n": 1700,
+        "unit": "adults"
+      },
+      "doi": "10.1177/0956797620939054"
+    },
+    {
       "id": "vaccari-2020-deepfakes-uncertainty-trust",
       "title": "Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News",
       "publisher": "Social Media + Society",
@@ -6519,6 +6819,88 @@
         }
       ],
       "doi": "10.1177/2056305120903408"
+    },
+    {
+      "id": "pennycook-2019-lazy-not-biased-fake-news",
+      "title": "Lazy, not biased: Susceptibility to partisan fake news is better explained by lack of reasoning than by motivated reasoning",
+      "publisher": "Cognition",
+      "published": "2019-07",
+      "url": "https://doi.org/10.1016/j.cognition.2018.06.011",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Linked a test of reflective thinking with how people judged real and fake headlines.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "People fell for fake headlines more through not thinking carefully than through political bias.",
+      "authors": "Pennycook G, Rand DG",
+      "venue": "Cognition",
+      "caveats": [
+        "Online workers, not a representative sample.",
+        "Correlational."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "pennycook-2019-lazy-not-biased-fake-news-1",
+          "statement": "People who scored higher on a reflective thinking test were better at telling fake news from real, even for headlines that fitted their politics.",
+          "question": "Can children tell what is real online?",
+          "population": "3,446 people recruited through an online work platform",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cognition, 2019-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Two large studies, but correlational."
+        },
+        {
+          "id": "pennycook-2019-lazy-not-biased-fake-news-2",
+          "statement": "The authors conclude susceptibility to fake news is driven more by lazy thinking than by partisan bias.",
+          "question": "Can children tell what is real online?",
+          "population": "3,446 people recruited through an online work platform",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Cognition, 2019-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors' interpretation."
+        }
+      ],
+      "sample": {
+        "n": 3446,
+        "unit": "online workers"
+      },
+      "doi": "10.1016/j.cognition.2018.06.011",
+      "pmid": "29935897"
     },
     {
       "id": "roozenbeek-2019-fake-news-game-large",
