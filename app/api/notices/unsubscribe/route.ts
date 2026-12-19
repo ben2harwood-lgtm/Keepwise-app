@@ -8,6 +8,7 @@ import { AUTH_HEADERS, readAuthForm } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { readUnsubscribe } from "../../../../lib/notices/tokens";
 import { unsubscribe } from "../../../../lib/notices/choices";
+import { stopCircleReminders } from "../../../../lib/circle/reminders";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
@@ -24,7 +25,8 @@ export async function POST(request: Request): Promise<Response> {
   const db = getDb();
   try {
     if (!db) throw new Error("unavailable");
-    await unsubscribe(db, target.userId, target.kind);
+    if (target.kind === "circle") await stopCircleReminders(db, target.userId);
+    else await unsubscribe(db, target.userId, target.kind);
   } catch {
     return fromPage ? page("held") : new Response("Try again later", { status: 503, headers: AUTH_HEADERS });
   }
