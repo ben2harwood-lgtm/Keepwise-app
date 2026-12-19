@@ -1,5 +1,8 @@
 "use client";
 import React, { useState } from "react";
+import { CODE_WORD_SHARE } from "../../lib/launch";
+import { BlankNumbers, CALLBACK_RULE } from "./CallbackCard";
+import { ShareToFamily } from "./ShareToFamily";
 import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 
@@ -42,8 +45,7 @@ const EMPTY: Person[] = [
   { name: "", number: "" },
 ];
 
-export const CALLBACK_RULE =
-  "If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We call back on a number we already have, even if they sound right and even if they know our code word.";
+export { CALLBACK_RULE };
 
 export function CodeWordBuilder() {
   const [suggestion, setSuggestion] = useState<string | null>(null);
@@ -184,21 +186,14 @@ export function CodeWordBuilder() {
           </div>
         </div>
       </section>
+
+      {CODE_WORD_SHARE && <ShareToFamily />}
     </>
   );
 }
 
 function Numbers({ people }: { people: Person[] }) {
-  if (people.length === 0) {
-    return (
-      <dl className={styles.numbers}>
-        <div><dt>Name</dt><dd>Number</dd></div>
-        {[1, 2, 3].map((row) => (
-          <div key={row}><dt>&nbsp;</dt><dd>&nbsp;</dd></div>
-        ))}
-      </dl>
-    );
-  }
+  if (people.length === 0) return <BlankNumbers />;
   return (
     <dl className={styles.numbers}>
       {people.map((p, i) => (

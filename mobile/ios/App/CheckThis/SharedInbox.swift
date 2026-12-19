@@ -25,6 +25,12 @@ enum ShareStore {
 /// excluded from backups, readable only while the phone is unlocked, read once, and dropped after
 /// 10 minutes (also on every app launch), so shared text never sits around.
 enum SharedInbox {
+    static let wakeURL = URL(string: "keepwise://check")!
+
+    static func isWakeURL(_ url: URL) -> Bool {
+        url.absoluteString == wakeURL.absoluteString
+    }
+
     static let group = "group.uk.keepwise.app"
     static let maxShare = 4000
     static let maxAge: TimeInterval = 10 * 60
@@ -128,17 +134,17 @@ enum SharedInbox {
 /// request has started, even one that then failed. So a failed share can never let an earlier picture through.
 enum ShareRequest {
     private static var fileURL: URL? { ShareStore.directory?.appendingPathComponent("share-request") }
+    private static var ownerURL: URL? { ShareStore.directory?.appendingPathComponent("share-owner") }
 
-    /// Starts a new request and returns its id. Holds no shared content: an id and a time only.
-    /// If the new marker can't be written, the old one is removed instead, so no earlier request stays "newest": the
-    /// app then delivers nothing it was still waiting on (ShareDelivery needs the newest request to match).
-    /// If even that fails, the app still drops any waiting picture: sharing anything means leaving the app, and
-    /// leaving the app drops it (ShareDelivery.leftApp).
+    /// Split View can leave the app polling throughout a failed share. Change the owner in place first:
+    /// an existing file can still be truncated when the directory forbids both atomic replacement and
+    /// removal of the request marker. An incomplete owner or a mismatch authorises neither request.
     @discardableResult
     static func begin() -> String {
         let id = UUID().uuidString
-        guard var url = fileURL else { return id }
+        guard var url = fileURL, let owner = ownerURL else { return id }
         do {
+            try Data(id.utf8).write(to: owner)
             guard let data = "\(id)\n\(Date().timeIntervalSince1970)".data(using: .utf8) else { throw CocoaError(.fileWriteUnknown) }
             try data.write(to: url, options: [.atomic])
             var values = URLResourceValues()
@@ -154,10 +160,16 @@ enum ShareRequest {
     static func current() -> (id: String, at: Date)? { read() }
 
     private static func read() -> (id: String, at: Date)? {
-        guard let url = fileURL, let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }
-        let parts = text.split(separator: "\n")
-        guard parts.count == 2, let seconds = Double(parts[1]) else { return nil }
-        return (String(parts[0]), Date(timeIntervalSince1970: seconds))
+        guard let url = fileURL, let owner = ownerURL else { return nil }
+        do {
+            let text = try String(contentsOf: url, encoding: .utf8)
+            let parts = text.split(separator: "\n")
+            guard parts.count == 2, let seconds = Double(parts[1]),
+                  try String(contentsOf: owner, encoding: .utf8) == String(parts[0]) else { return nil }
+            return (String(parts[0]), Date(timeIntervalSince1970: seconds))
+        } catch {
+            return nil
+        }
     }
 
     static func isCurrent(_ id: String) -> Bool { read()?.id == id }

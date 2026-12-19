@@ -305,3 +305,54 @@ The plan defines 174 target records across 18 tracks, comprising 90 lessons, 48 
 - Keep Tracks 05 and 10, `CUR-06-L5`, `SIM-06-B`, the child and teen variants of Lab 14, and `CUR-16-L3` held. Keep material on grooming, threats, intimate images, self-harm and coercion held across adjacent targets as well. The historical held course and draft scenarios retain their review status.
 - Keep platform, payment, helper and account actions in simulations inert. For any practical adult-controlled mission, document the official action route, stop conditions, observable outcome and data boundary. A user-confirmed step never becomes an observed device or service result.
 - Before any target is published, validate exact sources, recorded scope and release approvals and include the underlying mechanism evidence where needed. Track 07's initial Mac items and Track 04's initial checker items keep their prototype and human-evidence gates.
+
+## KW168 guidance mapping
+
+The tables above record reuse in the original plan. This separate inventory tracks work still needed to compare the curriculum with RSHE and UKCIS guidance. A row records neither release nor external review.
+
+Use one row per [numbered Academy track](../../content/academy/), [age track](../../lib/academy/tracks.ts), [household programme](../../lib/programmes/catalogue.ts) and session of [AI, Fakes & What to Trust](../../lib/course/sessions.ts). Numbered tracks include draft and held material across all variants.
+
+Keep `mapping needed` and both dashes until the outcome has been checked. Then enter the guidance title and specific outcome, the edition (including its year or version number) and the guidance publication date (`YYYY-MM-DD`).
+
+| KW168 item | ID | Guidance outcome | Guidance edition | Guidance date |
+| --- | --- | --- | --- | --- |
+| Track | `01` | mapping needed | — | — |
+| Track | `02` | mapping needed | — | — |
+| Track | `03` | mapping needed | — | — |
+| Track | `04` | mapping needed | — | — |
+| Track | `05` | mapping needed | — | — |
+| Track | `06` | mapping needed | — | — |
+| Track | `07` | mapping needed | — | — |
+| Track | `08` | mapping needed | — | — |
+| Track | `09` | mapping needed | — | — |
+| Track | `10` | mapping needed | — | — |
+| Track | `11` | mapping needed | — | — |
+| Track | `12` | mapping needed | — | — |
+| Track | `13` | mapping needed | — | — |
+| Track | `14` | mapping needed | — | — |
+| Track | `15` | mapping needed | — | — |
+| Track | `16` | mapping needed | — | — |
+| Track | `17` | mapping needed | — | — |
+| Track | `18` | mapping needed | — | — |
+| Age track | `8-10` | mapping needed | — | — |
+| Age track | `11-12` | mapping needed | — | — |
+| Age track | `13-14` | mapping needed | — | — |
+| Age track | `15-16` | mapping needed | — | — |
+| Age track | `17-18` | mapping needed | — | — |
+| Age track | `adults` | mapping needed | — | — |
+| Programme | `new-device` | mapping needed | — | — |
+| Programme | `first-ai-app` | mapping needed | — | — |
+| Programme | `secondary-school` | mapping needed | — | — |
+| Programme | `relative-online` | mapping needed | — | — |
+| Programme | `travel` | mapping needed | — | — |
+| Programme | `new-console` | mapping needed | — | — |
+| Session | `the-voice-and-the-ask` | mapping needed | — | — |
+| Session | `ai-writes-it-doesnt-know` | mapping needed | — | — |
+| Session | `a-source-can-exist` | mapping needed | — | — |
+| Session | `what-never-goes-in` | mapping needed | — | — |
+| Session | `ai-and-schoolwork` | mapping needed | — | — |
+| Session | `real-changed-or-cant-tell-yet` | mapping needed | — | — |
+| Session | `who-posted-it-first` | mapping needed | — | — |
+| Session | `the-code-on-your-phone` | mapping needed | — | — |
+| Session | `when-you-cant-tell` | mapping needed | — | — |
+| Session | `our-family-plan` | mapping needed | — | — |

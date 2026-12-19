@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,6 +13,7 @@ import styles from "../../../components/trust/Trust.module.css";
 const LEDE = "Once a year, everything we corrected, what we tested and what outsiders have checked. This first edition covers the time before memberships open.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust/report"),
   title: "Transparency report",
   description: LEDE,
 };

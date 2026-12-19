@@ -58,6 +58,15 @@ const paragraphs = (html: string) => {
 };
 
 describe("legal notices by release", () => {
+  it("isolates the sales quote so store readers keep the renewal notice", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    const { terms } = await notices();
+    const { planPrices } = await import("../lib/offer");
+    expect(terms).toContain(`<span data-kw-buy="true">${planPrices()}</span>`);
+    expect(terms).toMatch(/<\/span>[^<]*If we ever change the renewal price/);
+  });
+
   it.each(["r0", "r1"])("renders the %s notices without unconfirmed provider arrangements", async release => {
     fixture();
     verified.value = false;
@@ -88,15 +97,16 @@ describe("legal notices by release", () => {
     expect({ terms: paragraphs(terms), privacy: paragraphs(privacy) }).toMatchSnapshot();
   });
 
-  it("discloses the checked R0 period, overseas safeguard, support handling and qualified rights", async () => {
+  it("omits withdrawn R0 hosting claims and discloses support handling and qualified rights", async () => {
     fixture();
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     const { privacy } = await notices();
-    expect(privacy).toContain("14 days");
-    expect(privacy).toContain("United States under the UK Extension");
+    expect(privacy).not.toContain("14 days");
+    expect(privacy).not.toMatch(/request logs|log exports/i);
+    expect(privacy).not.toContain("United States under the UK Extension");
     expect(privacy).not.toContain("private evidence");
     const support = privacy.split("If you contact us")[1].split("</section>")[0];
-    for (const phrase of ["legitimate interest", "email provider", "resolved"]) expect(support).toContain(phrase);
+    expect(support).toContain("We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.");
     expect(privacy).toContain("<h2>Your right to object");
     expect(privacy).toContain("automatically");
     expect(privacy).toContain("consent or a contract");
@@ -179,11 +189,11 @@ describe("legal notices by release", () => {
   it("offers inherited access only while sharing is live", async () => {
     fixture();
     vi.stubEnv("SYNC_PAUSED", "1");
-    expect((await notices()).terms).toContain("Only the paying adult");
+    expect((await notices()).terms).toContain("only the adult who holds the membership can use it to sign in to the library");
     vi.stubEnv("LAUNCH_ALL", "1");
     const { terms } = await notices();
     expect(terms).toContain("approved adults in your household");
-    expect(terms).not.toContain("Only the paying adult");
+    expect(terms).not.toContain("only the adult who holds the membership can use it to sign in to the library");
   });
 
   it("uses the real address when the override is a placeholder and explains account and notice records", async () => {
@@ -194,8 +204,8 @@ describe("legal notices by release", () => {
       expect(html).toContain("support@fixture.example");
       expect(html).not.toMatch(/example.com/i);
     }
-    expect(terms).toContain("Only the paying adult");
-    for (const phrase of ["check-in", "scam radar", "bounced", "cancellation deadline", "receipt cookie", "one hour"]) {
+    expect(terms).toContain("only the adult who holds the membership can use it to sign in to the library");
+    for (const phrase of ["check-in", "scam radar", "reports of sending, delivery or failure", "cancellation deadline", "receipt cookie", "one hour"]) {
       expect(privacy).toContain(phrase);
     }
   });
@@ -302,8 +312,7 @@ describe("launch legal settings and copy", () => {
         "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
         "[COMPANY NUMBER]": "TEST0001", "[REGISTERED IN]": "Scotland", "[REGISTERED OFFICE]": "2 Example Lane, Test City",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
-        "[HOSTING PROVIDER]": "Cloudflare", "[RETENTION DAYS]": "14",
-        "[HOSTING TRANSFER]": "United States under the UK Extension to the EU-US Data Privacy Framework", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
+        "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
         "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum", "[PAYMENT TRANSFER]": "UK Addendum",
         "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
@@ -410,4 +419,22 @@ it("keeps build notes off the public pages and lists the launch conditions the w
   const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");
   expect(draft).toContain("MEMBERSHIP_ACCESS_DAYS=365");
   expect(draft).toContain("(`/account/delete`) is not on the launch list");
+});
+
+it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
+  fixture();
+  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  const { claims } = await import("../content/claims/register.json");
+  const ids = ["CLM-1000", "CLM-1001"];
+  const copy = claims.filter(c => ids.includes(c.id));
+  expect(copy).toHaveLength(2);
+  const current = text((await notices()).privacy);
+  for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
+  vi.resetModules();
+  vi.doMock("../content/claims/register.json", () => ({
+    claims: claims.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
+  }));
+  onTestFinished(() => vi.doUnmock("../content/claims/register.json"));
+  const approved = text((await notices()).privacy);
+  for (const c of copy) expect(approved).toContain(c.wording);
 });
