@@ -63,7 +63,7 @@ it("keeps pending copy hidden even with a reachable About page", () => {
   allowAbout();
   const records = claims.filter(c => c.owner === "KW-TRUST-A");
   expect(records.map(c => c.wording)).toContain(headline);
-  for (const c of records) expect(c.status).toBe("pending-ben");
+  for (const c of records) expect(c.status).toMatch(/^(pending-ben|withdrawn)$/);
   const html = render(<About />);
   expect(html).toContain("AI models draft");
   expect(html).not.toMatch(/Ben, founder|Lisa|neuroscien|Why we started|What KeepWise is, exactly|See what you get|Research we draw on|17364736|Sources checked/);
@@ -202,7 +202,8 @@ it("shows a confirmed profile only after its wording clears on the page", () => 
     confirmClaims();
     for (const html of [render(<About />), render(<PeoplePage />)]) {
       expect(html).toContain("Ben, founder");
-      expect(html).toContain("Published author");
+      expect(html).toContain("Educator for 15 years");
+      expect(html).not.toContain("Published author");
       expect(html).not.toMatch(/Lisa|neuroscien/);
       expect(html).toContain("Taught in international schools");
     }
