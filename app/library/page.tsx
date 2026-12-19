@@ -15,6 +15,7 @@ import { HouseholdGlance } from "@/components/household/HouseholdGlance";
 import { getMemberSchema } from "@/lib/member/content";
 import { syncLive, syncPaused } from "@/lib/sync/switch";
 import { MEMBER_AREAS } from "@/lib/member/areas";
+import { childCardShown } from "@/lib/household/kids";
 
 export const metadata: Metadata = { title: "Guidance library" };
 
@@ -148,7 +149,8 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <HouseholdGlance baseSchema={getMemberSchema()} syncOn={syncLive()} syncPaused={syncPaused()} />
+        <HouseholdGlance baseSchema={getMemberSchema()} syncOn={syncLive()} syncPaused={syncPaused()}
+          childCard={childCardShown()} />
 
         <section aria-labelledby="everything-heading" className={styles.areas}>
           <h2 id="everything-heading" className={styles.areasTitle}>Everything in your membership</h2>

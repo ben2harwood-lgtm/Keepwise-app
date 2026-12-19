@@ -40,3 +40,5 @@
 .tile p { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: var(--kw-space-2) var(--kw-space-5); margin: var(--kw-space-4) 0 0; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.device { font-size: var(--kw-text-small); color: var(--kw-color-text-muted); }
+.device[data-state="due"], .device[data-state="not-checked"] { color: var(--kw-color-caution); font-weight: 600; }

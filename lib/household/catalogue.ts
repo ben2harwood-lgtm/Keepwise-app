@@ -89,6 +89,17 @@ export const MODE_HINTS: Record<Mode, string> = {
   exams: "School-night times every night, weekends included.",
 };
 
+/**
+ * Trusted grown-ups a child can go to, beyond the adults on the map. Fixed choices only: never a name.
+ * A child's list may also hold adults and older relatives from the map, by person id.
+ */
+export const TRUSTED_OUTSIDE = {
+  teacher: "A teacher at school",
+  other: "Another grown-up they trust",
+} as const;
+export type TrustedOutside = keyof typeof TRUSTED_OUTSIDE;
+export const MAX_TRUSTED = 4;
+
 /** Places and times the household agrees are phone-free, for everyone. Fixed choices only. */
 export const FREE_PLACES = {
   bedrooms: "Bedrooms at night",

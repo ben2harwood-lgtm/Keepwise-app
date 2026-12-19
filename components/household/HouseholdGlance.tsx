@@ -13,13 +13,14 @@ import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS } from "../../lib/household/catalogue";
 import { allActions, buildPlan } from "../../lib/household/plan";
 import { modeLabel, modeOf, tonightWords } from "../../lib/household/routine";
+import { DEVICE_STATE_WORDS, deviceStatuses } from "../../lib/household/device-status";
 import {
   MARKS_SLICE, OUTSIDE_VIEWER, SLICE, joinHousehold, personLabel, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type PersonId,
 } from "../../lib/household/state";
 import { useSharingHere } from "../../lib/sync/viewer";
 import styles from "./glance.module.css";
 
-export function HouseholdGlance({ baseSchema, syncOn = false, syncPaused = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean }) {
+export function HouseholdGlance({ baseSchema, syncOn = false, syncPaused = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; childCard?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready } = useMember(schema);
   const sharing = syncOn || syncPaused;
@@ -42,11 +43,11 @@ export function HouseholdGlance({ baseSchema, syncOn = false, syncPaused = false
     <NextLink className="button button-primary" href="/library/household">Draw your household map</NextLink>
   </section>;
 
-  return <Glance map={map} viewer={viewer} />;
+  return <Glance map={map} viewer={viewer} childCard={childCard} />;
 }
 
 /** The dashboard view of a household map. `today` is the local day; exported for tests. */
-export function Glance({ map, viewer, today = todayLocal() }: { map: HouseholdMap; viewer: PersonId | null; today?: string }) {
+export function Glance({ map, viewer, today = todayLocal(), childCard = false }: { map: HouseholdMap; viewer: PersonId | null; today?: string; childCard?: boolean }) {
   const plan = buildPlan(map, today, allActions(map, viewer));
   const first = plan.thisWeek[0];
   const openFor = (id: PersonId) => plan.actions.filter((a) => a.people.includes(id) && a.status !== "done" && a.status !== "later").length;
@@ -81,6 +82,9 @@ export function Glance({ map, viewer, today = todayLocal() }: { map: HouseholdMa
             <h3>{personLabel(map, person, viewer)}</h3>
             {person.ageBand && <p className={styles.muted}>Age {AGE_BAND_LABELS[person.ageBand]}</p>}
             {person.role !== "older" && <p>Tonight: {tonight ?? "no time agreed yet"}</p>}
+            {deviceStatuses(plan, person).map((d) => <p key={d.device} className={styles.device} data-state={d.state}>
+              {d.label}: {DEVICE_STATE_WORDS[d.state]}{d.nextLook ? `, next look ${shortDay(d.nextLook)}` : ""}
+            </p>)}
             <p className={styles.muted}>{open === 0 ? "All done for now" : `${open} ${open === 1 ? "thing" : "things"} to do`}</p>
           </li>;
         })}
@@ -88,7 +92,11 @@ export function Glance({ map, viewer, today = todayLocal() }: { map: HouseholdMa
       <p className={styles.links}>
         <NextLink href="/library/household#routines">Change phone times</NextLink>
         <NextLink href="/library/household#the-map">Open the household map</NextLink>
+        {/* The child's card is held: linked only where the household page shows it (preview site, LAUNCH_ALL). */}
+        {childCard && map.people.some((p) => p.role === "child") && <NextLink href="/library/household#child-cards">Open your child’s card</NextLink>}
       </p>
     </section>
   </div>;
 }
+
+const shortDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
