@@ -6,10 +6,11 @@ import { readUnsubscribe } from "../../../lib/notices/tokens";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Stop an email", robots: { index: false, follow: false } };
 
-const NAMES = { checkin: "quarterly check-in reminders", radar: "the weekly scam radar" } as const;
+const NAMES = { checkin: "quarterly check-in reminders", radar: "the weekly scam radar", recheck: "yearly re-check reminders" } as const;
 const STATES: Record<string, string> = {
   "done-checkin": "Done. You won’t get quarterly check-in reminders any more.",
   "done-radar": "Done. You won’t get the weekly scam radar any more.",
+  "done-recheck": "Done. You won’t get yearly re-check reminders any more.",
   invalid: "This link doesn’t work. It may have been copied only in part. You can change your emails from your membership instead.",
   held: "We couldn’t make that change just now. Nothing has changed. Please try again in a few minutes.",
 };
