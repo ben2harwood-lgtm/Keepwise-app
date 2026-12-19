@@ -88,8 +88,11 @@
 @media (prefers-reduced-motion: reduce) {
   .person { animation: none; }
 }
+/* Shown only on paper, where the matching selects are hidden. */
+.printOnly { display: none; }
 @media print {
   .noPrint { display: none; }
+  .printOnly { display: block; }
   .glass, .task { background: none; border: 1px solid; box-shadow: none; backdrop-filter: none; }
 }
 

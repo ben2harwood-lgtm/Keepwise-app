@@ -5,7 +5,7 @@
  * latest from another adult. Pure and deterministic. The result is re-read with Team 3's strict
  * readers; if it fails, the remote record is kept whole and the screen says so.
  */
-import { readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
+import { readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, withoutTrusted, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
 
 export interface SyncedHousehold { map: StoredMap; marks: StoredMarks }
 export type Notice = "person-kept-theirs" | "kept-theirs";
@@ -66,6 +66,7 @@ function renumber(value: SyncedHousehold, from: string, to: string): SyncedHouse
   const map = { ...value.map } as StoredMap & { log?: string[] };
   map.people = value.map.people.map((person) => ({
     ...person, id: link(person.id), recovery: link(person.recovery), checksWith: link(person.checksWith),
+    ...(person.trusted ? { trusted: person.trusted.map(link) } : {}),
   }));
   if (Array.isArray(map.log)) map.log = map.log.map(swap);
   const marks: Record<string, string> = {};
@@ -162,9 +163,11 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   }
   const ids = new Set<string>(people.map(({ id }) => id));
   const present = (text: string) => personsIn(text).every((id) => ids.has(id));
+  // A trusted grown-up removed by either side leaves every child's list (an emptied list is dropped).
+  const grownUps = new Set<string>(people.filter(({ role }) => role !== "child").map(({ id }) => id));
   for (const [index, person] of people.entries()) {
     people[index] = {
-      ...person,
+      ...withoutTrusted(person, (t) => !isPersonId(t) || grownUps.has(t)),
       recovery: isPersonId(person.recovery) && !ids.has(person.recovery) ? "unsure" : person.recovery,
       checksWith: isPersonId(person.checksWith) && !ids.has(person.checksWith) ? "unsure" : person.checksWith,
     };

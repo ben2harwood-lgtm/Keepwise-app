@@ -2,18 +2,20 @@
 import NextLink from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import {
-  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
+  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, AWAY_TIMES, CHARGE_PLACES, DEVICES, MAX_TRUSTED, RELATIONS, RELATIONS_FOR, SHARED, TRUSTED_OUTSIDE, keys,
   type AgeBand, type Relation, type Role,
 } from "../../lib/household/catalogue";
 import { allActions, buildPlan, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setLater, setOwner, toggleIn,
-  undoDone, updatePerson, type HouseholdMap, type Link, type Person,
+  addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setLater, setOwner, toggleIn, toggleTrusted,
+  undoDone, updatePerson, type HouseholdMap, type Link, type Person, type Trusted,
 } from "../../lib/household/state";
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
+import { Routines } from "./Routines";
 import { RelativeView } from "./RelativeView";
+import { ChildCard } from "./ChildCard";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
@@ -24,7 +26,7 @@ type Apply = (next: HouseholdMap) => unknown;
 
 export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
   const { viewer, label, phrase, me } = useViewer(map);
-  const { shared, pausedHere, unknownHere, clearedHere } = usePageFlags();
+  const { shared, pausedHere, unknownHere, clearedHere, childCard } = usePageFlags();
   // Clearing here also stops sharing (or leaves the household) on this browser.
   const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
@@ -33,6 +35,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [relative, setRelative] = useState<Person["id"] | null>(null);
+  const [card, setCard] = useState<Person["id"] | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (justMade) top.current?.focus(); }, [justMade]);
 
@@ -47,6 +50,12 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
     if (save(next) && justMade && action.key === first?.key && finished(next, action.key)) setFirstDone(true);
   };
   const olderPeople = map.people.filter((p) => p.role === "older");
+  const children = map.people.filter((p) => p.role === "child");
+  const cardFor = childCard && card && children.find((p) => p.id === card);
+  if (cardFor) return <ChildCard map={map} child={cardFor} today={today} onClose={() => {
+    setCard(null);
+    requestAnimationFrame(() => document.getElementById("child-cards")?.scrollIntoView());
+  }} />;
   const showing = relative && olderPeople.find((p) => p.id === relative);
   if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
     practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
@@ -97,6 +106,8 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
     }} />
 
+    <Routines map={map} today={today} save={save} />
+
     <section aria-labelledby="the-map">
       <h2 id="the-map" className={styles.h2}>The map</h2>
       <ul className={styles.map}>
@@ -130,6 +141,13 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
       </li>)}</ul>
     </section>
+
+    {childCard && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="child-cards">
+      <h2 id="child-cards" className={styles.h2}>Your child’s card</h2>
+      <p className={styles.muted}>A page to go through with your child, then leave open on a family tablet or print for their room: their phone times, who they go to when something feels wrong, and how to ask for something. Nothing they tap is saved or sent.</p>
+      <div className={styles.row}>{children.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
+        onClick={() => { setCard(p.id); window.scrollTo(0, 0); }}>Open the card for {phrase(p)}</button>)}</div>
+    </section>}
 
     {olderPeople.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
       <h2 id="relative-views" className={styles.h2}>Large-type view</h2>
@@ -326,6 +344,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
       <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
       {person.account !== "none" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
+      {person.role === "child" && <p className={styles.line}>Trusted grown-ups: {trustedWords(map, person, viewing.label)}</p>}
       <PhoneChange map={map} person={person} today={today} save={save} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
@@ -349,6 +368,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
         {person.account !== "none" && person.account !== "unsure" && <AnswerSelect map={map} person={person} field="recovery" save={save} />}
         <AnswerSelect map={map} person={person} field="checksWith" save={save} />
       </div>
+      {person.role === "child" && <TrustedChips map={map} person={person} save={save} />}
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
@@ -359,6 +379,25 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
         onClick={() => save(removePerson(map, person.id))}>Remove from the map</button>}
     </div>
   </>;
+}
+
+/** A child's trusted grown-ups in words, in the order chosen. */
+function trustedWords(map: HouseholdMap, person: Person, label: (p: Person) => string): string {
+  if (!person.trusted?.length) return "Not answered yet";
+  return person.trusted.map((t) => {
+    const grownUp = map.people.find((p) => p.id === t);
+    return grownUp ? label(grownUp) : TRUSTED_OUTSIDE[t as keyof typeof TRUSTED_OUTSIDE];
+  }).join(", ");
+}
+
+/** Who a child goes to when something online feels wrong: grown-ups on the map, a teacher, or another grown-up. */
+function TrustedChips({ map, person, save }: { map: HouseholdMap; person: Person; save: Save }) {
+  const { label } = useViewer(map);
+  const grownUps = map.people.filter((p) => p.role !== "child");
+  const options = [...grownUps.map((p) => p.id), ...keys(TRUSTED_OUTSIDE)] as Trusted[];
+  const labels = Object.fromEntries([...grownUps.map((p) => [p.id, label(p)]), ...Object.entries(TRUSTED_OUTSIDE)]) as Record<Trusted, string>;
+  return <Chips label={`Trusted grown-ups (up to ${MAX_TRUSTED})`} options={options} labels={labels} selected={person.trusted ?? []}
+    onToggle={(who) => save(toggleTrusted(map, person.id, who))} />;
 }
 
 function Tags({ items, apps, ai }: { items: string[]; apps: string[]; ai: string[] }) {

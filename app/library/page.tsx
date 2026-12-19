@@ -11,6 +11,11 @@ import { RefundRequest } from "@/components/RefundRequest";
 import { refundablePurchase } from "@/lib/billing/refund";
 import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
+import { HouseholdGlance } from "@/components/household/HouseholdGlance";
+import { getMemberSchema } from "@/lib/member/content";
+import { syncLive, syncPaused } from "@/lib/sync/switch";
+import { MEMBER_AREAS } from "@/lib/member/areas";
+import { childCardShown } from "@/lib/household/kids";
 
 export const metadata: Metadata = { title: "Guidance library" };
 
@@ -125,53 +130,6 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
   );
 }
 
-const FAMILY_ACTIONS = [
-  {
-    title: "Check something",
-    text: "Work through a decision about a new app or game.",
-    links: [
-      { href: "/library/tools/new-app-decision", label: "Check a new app or game" },
-      { href: "/library/tools", label: "Browse household tools" },
-    ],
-  },
-  {
-    title: "Set something up",
-    text: "Work through phone settings or find instructions for an app, device or console.",
-    links: [
-      { href: "/library/first-phone", label: "First-phone set-up" },
-      { href: "/library/platforms", label: "Find an app or device guide" },
-    ],
-  },
-  {
-    title: "Learn and practise",
-    text: "Take a short parent course or try a conversation with fictional replies.",
-    links: [
-      { href: "/library/courses", label: "Browse parent courses" },
-      { href: "/library/practice", label: "Practise a conversation" },
-    ],
-  },
-  {
-    title: "Our family plan",
-    text: "Open the household planner to see the progress saved in this browser.",
-    links: [{ href: "/library/household", label: "Open household planner" }],
-  },
-  {
-    title: "What’s changed",
-    text: "Read dated updates and see what you may want to check again.",
-    links: [{ href: "/library/whats-changing", label: "Read the updates" }],
-  },
-  {
-    title: "Get help",
-    text: "Find official help when something has happened or you’re worried about immediate harm.",
-    links: [{ href: "/emergency", label: "Find official help" }],
-  },
-];
-
-const MEMBER_CARDS = [
-  { href: "/plan", title: "Your plan" },
-  { href: "/library/first-phone", title: "Set-up steps" },
-  { href: "/library/first-phone/pack", title: "Your printable pack" },
-];
 
 /**
  * Show the same membership status as the plan, including the legacy one-off renewal window.
@@ -191,42 +149,23 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <section className={`kw-glass ${styles.featured}`} aria-labelledby="household-heading" data-household-entry>
-          <div>
-            <h2 id="household-heading">Your household map</h2>
-            <p>Three questions draw your household: each person, their devices, apps and AI tools. Then you get this week’s three actions, kept current as things change.</p>
+        <HouseholdGlance baseSchema={getMemberSchema()} syncOn={syncLive()} syncPaused={syncPaused()}
+          childCard={childCardShown()} />
+
+        <section aria-labelledby="everything-heading" className={styles.areas}>
+          <h2 id="everything-heading" className={styles.areasTitle}>Everything in your membership</h2>
+          <div className="card-grid">
+            {MEMBER_AREAS.map(({ id, title, text, links }) => (
+              <article className={`card ${styles.action}`} key={id} aria-labelledby={`area-${id}`}>
+                <h3 id={`area-${id}`}>{title}</h3>
+                <p>{text}</p>
+                <ul>
+                  {links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
+                </ul>
+              </article>
+            ))}
           </div>
-          <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
         </section>
-
-        <section className={`card ${styles.featured}`} aria-labelledby="first-phone-heading">
-          <div>
-            <h2 id="first-phone-heading">Setting up a first phone?</h2>
-            <p>Answer four questions, work through the settings together and print a checklist you can keep.</p>
-            <Link className={`button button-secondary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
-          </div>
-          <nav aria-label="First-phone journey">
-            <ol>
-              {MEMBER_CARDS.map(({ href, title }) => (
-                <li key={href}><Link href={href}>{title}</Link></li>
-              ))}
-            </ol>
-          </nav>
-        </section>
-
-        <EveningJourneys />
-
-        <div className="card-grid">
-          {FAMILY_ACTIONS.map(({ title, text, links }) => (
-            <article className={`card ${styles.action}`} key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
-              <ul>
-                {links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
       </div>
     </main>
   );

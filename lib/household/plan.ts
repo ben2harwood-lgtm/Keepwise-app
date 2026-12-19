@@ -75,6 +75,25 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   ],
 };
 
+/** Sign-in health: turning on a second step at sign-in, by main account. Official settings paths only. */
+const TWO_STEP_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
+  apple: [
+    "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security.",
+    "Check Two-Factor Authentication says On. If it doesn’t, turn it on and follow the steps.",
+    "Make sure the trusted phone number is one that is still in use.",
+  ],
+  google: [
+    "Sign in at myaccount.google.com and choose Security.",
+    "Open 2-Step Verification and turn it on if it’s off.",
+    "Add a second way in, such as a passkey or the Google prompt on another phone.",
+  ],
+  microsoft: [
+    "Sign in at account.microsoft.com and open Security.",
+    "Open Advanced security options and turn on two-step verification if it’s off.",
+    "Check the phone numbers and email addresses listed are still in use.",
+  ],
+};
+
 const PRACTICE_TITLE = "We practised the callback together";
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
@@ -113,6 +132,16 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     why: "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
     steps: ACCOUNT_STEPS[person.account],
     answer: { person: person.id, field: "recovery" },
+  });
+
+  // Grown-ups only: a child's account is usually managed through the family's own controls, which the phone check covers.
+  // Keeping it to adults also keeps the largest household's marks inside the slice limit.
+  if (person.role !== "child" && person.account !== "unsure" && person.account !== "none") actions.push({
+    key: `twostep:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 63 : 59, review: 365, minutes: 5,
+    title: `Turn on two-step sign-in for ${their} ${ACCOUNTS[person.account]}`,
+    why: "A password can be guessed or stolen. A second step at sign-in means a password alone can’t open the account.",
+    steps: TWO_STEP_STEPS[person.account],
+    link: { href: "/guides/hacked-account-or-lost-phone", label: "Open the hacked account guide" },
   });
 
   if (person.apps.includes("banking")) actions.push({
@@ -314,6 +343,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     checks: you ? "Choose who you would check with" : `Choose who ${who} checks with`,
     account: `Note which account ${whose} devices sign in with`,
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
+    twostep: `Turn on two-step sign-in for ${whose} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
     practised: PRACTICE_TITLE,
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,

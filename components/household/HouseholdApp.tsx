@@ -19,7 +19,7 @@ import { ViewerProvider } from "./viewer";
 import { MapHome } from "./MapHome";
 import styles from "./household.module.css";
 
-export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, corrections = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean }) {
+export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready, message, update } = useMember(schema);
   const [justMade, setJustMade] = useState(false);
@@ -139,7 +139,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
         </select>
         {choosing && <p role="alert">{choosing}</p>}
       </section>
-      : ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, clearedHere, corrections }}>
+      : ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, clearedHere, corrections, childCard }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
     </ViewerProvider>
       : ready && (shared || pausedHere || clearedHere || (unknownHere && loaded)) ? <section className={styles.glass} aria-labelledby="cleared-here">
