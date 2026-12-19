@@ -28,6 +28,7 @@ function request(body = "confirm=delete", origin: string | null = APP, cookie = 
   } });
 }
 beforeEach(() => {
+  vi.stubEnv("ERASURE_RECEIPT_SECRET", "x".repeat(32));
   vi.stubEnv("APP_URL", APP); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "made-up-server-key");
   acknowledgementFails = false;
   pending = [];
@@ -36,6 +37,7 @@ beforeEach(() => {
   provider = vi.fn().mockResolvedValue({ error: null }); rpc = vi.fn().mockResolvedValue({ error: null });
   db = { rpc, auth: { admin: { deleteUser: provider } }, from: (table: string) => ({
     select: () => ({ eq: () => ({
+      data: [], error: null,
       is: () => ({ eq: () => ({ is: async () => ({ data: pending, error: null }) }) }),
       single: async () => ({ data: { auth_subject: SUBJECT }, error: null }),
       maybeSingle: async () => ({ data: table === "kwe_erasure_jobs" ? job : null, error: null }),
@@ -46,7 +48,7 @@ beforeEach(() => {
     } }),
   }) } as unknown as SupabaseClient;
   mocks.db.mockReturnValue(db);
-  mocks.session.mockResolvedValue({ status: "authenticated", user: { id: "server-adult" } });
+  mocks.session.mockResolvedValue({ status: "authenticated", issuedAt: Math.floor(Date.now()/1000), user: { id: "server-adult" } });
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -177,6 +179,7 @@ describe("adult account erasure", () => {
     await expect(deleteProviderUser(db, SUBJECT)).rejects.toThrow();
   });
   it("has a plain confirmation page, switched off until its release, with no fixed width or account identifier input", async () => {
+    rpc.mockResolvedValue({ data: { pending: false, due: null }, error: null });
     const html = renderToStaticMarkup(await Page({}));
     expect(html).toContain('action="/auth/delete-account"'); expect(html).toContain('type="checkbox"');
     expect(html).toContain("six years"); expect(html).toContain("Request any refund first");
@@ -195,4 +198,55 @@ describe("adult account erasure", () => {
     mocks.session.mockResolvedValue({ status: "unlinked", user: null });
     expect(renderToStaticMarkup(await Page({}))).not.toContain("Your account has been deleted");
   });
+});
+
+it.each(["expired", "absent", "authenticated"])("returns %s or stale sessions to fresh sign-in before confirming", async status => {
+  mocks.session.mockResolvedValue({ status, user: { id: "server-adult" }, issuedAt: Math.floor(Date.now()/1000) - 601 });
+  const response = await POST(request());
+  expect(response.status).toBe(303);
+  expect(response.headers.get("location")).toBe(APP + "/sign-in?next=/account/delete");
+  expect(rpc).not.toHaveBeenCalled();
+  expect(provider).not.toHaveBeenCalled();
+});
+
+it("requires a separate receipt secret even when the service key is available", () => {
+  for (const key of [undefined, "x".repeat(31)]) {
+    vi.stubEnv("ERASURE_RECEIPT_SECRET", key);
+    expect(() => erasureReceipt(SUBJECT)).toThrow("erasure_unavailable");
+  }
+  vi.stubEnv("ERASURE_RECEIPT_SECRET", "y".repeat(32));
+  const before = erasureReceipt(SUBJECT);
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "changed");
+  expect(erasureReceipt(SUBJECT)).toBe(before);
+});
+
+it("retires even unbound pending checkouts only in explicit off mode", async () => {
+  vi.stubEnv("BILLING_MODE", "off");
+  pending = [{ ...pendingIntent, session_id: null as unknown as string }];
+  const proof = vi.fn();
+  await eraseAccount(db, "server-adult", SUBJECT, receipt, proof);
+  expect(proof).not.toHaveBeenCalled();
+  expect(rpc).toHaveBeenCalledWith("kwe_erase_account", expect.objectContaining({
+    terminal_proofs: [{ intent: pendingIntent.id, provider_session: null, billing_off: true }],
+  }));
+});
+
+it("replays a lost completion redirect from its one-hour receipt without a second erase", async () => {
+  const response = await POST(request());
+  const ticket = response.cookies.get(ERASURE_COOKIE)!;
+  expect(ticket).toMatchObject({ maxAge: 3600, httpOnly: true, path: "/" });
+  mocks.session.mockResolvedValue({ status: "absent", user: null });
+  const replay = await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${ticket.value}`));
+  expect(replay.headers.get("location")).toContain("state=done");
+  expect(provider).toHaveBeenCalledTimes(1);
+  expect(rpc).toHaveBeenCalledTimes(1);
+});
+
+it("fails closed on an absent receipt key before initiating erasure", async () => {
+  vi.stubEnv("ERASURE_RECEIPT_SECRET", undefined);
+  const response = await POST(request());
+  expect(response.headers.get("location")).toContain("state=retry");
+  expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined();
+  expect(rpc).not.toHaveBeenCalled();
+  expect(provider).not.toHaveBeenCalled();
 });

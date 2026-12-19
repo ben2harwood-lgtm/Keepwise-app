@@ -1,0 +1,146 @@
+import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { NextRequest } from "next/server";
+import { middleware } from "../../middleware";
+import { PRACTICE } from "../../components/course/sample";
+import { ArrangeStep } from "../../components/course/ArrangeStep";
+import type { Option } from "../../components/course/types";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { SESSION_ROUTES } from "../../components/course/sessions";
+import { withInteractions } from "../../components/course/sessions/interactions";
+import { PaperSession } from "../../components/course/PaperSession";
+import { stepSpeech } from "../../components/course/SessionPlayer";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { claims } from "../../content/claims/register.json";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { isLaunchPath } from "../../lib/launch";
+
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'").replace(/\s+/g, " ");
+
+for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includes(s.number))) {
+  describe(`session ${number} extra practice`, () => {
+    const routes = SESSION_ROUTES[id].routes;
+    const paper = (enabled: boolean) => renderToStaticMarkup(
+      <PaperSession number={number} title={title} routes={withInteractions(number, routes, enabled)} />
+    );
+
+    it("ships neither the extra steps nor their paper keys by default", async () => {
+      expect(withInteractions(number, routes)).toBe(routes);
+      expect(isLaunchPath(`/course/${id}`)).toBe(false);
+      const draft = paper(false);
+      const path = `/course/${id}/paper`;
+      const response = middleware(new NextRequest(new URL(path, "https://example.invalid")));
+      expect(response.status).toBe(404);
+      const html = await response.text();
+      // The private paper already carries the pending practice notice. No additional claims may appear.
+      expect(checkRenderedClaims(path, text(draft), claims)).toEqual(checkRenderedClaims(path, PRACTICE, claims));
+      for (const step of withInteractions(number, routes, true)[0].steps.slice(-6, -3)) {
+        expect(JSON.stringify(routes)).not.toContain(step.title);
+        expect(draft).not.toContain(step.title);
+        expect(html).not.toContain(step.title);
+      }
+      expect(checkRenderedClaims(`/course/${id}/paper`, text(html), claims)).toEqual([]);
+    });
+
+    it("keeps each route's ending, offers a real reply and hides the key from the learner and voice", () => {
+      const html = paper(true);
+      const problems = checkRenderedClaims(`/course/${id}/paper`, text(html), claims);
+      for (const step of withInteractions(number, routes, true)[0].steps.slice(-6, -3)) {
+        if (!("lead" in step)) throw Error("Missing exercise prompt");
+        const entry = claims.find(c => c.wording === step.lead);
+        expect(entry?.status).toBe("pending-ben");
+        expect(problems.join()).toContain(entry!.id);
+      }
+      withInteractions(number, routes, true).forEach(({ steps, name, id }, index) => {
+        expect(steps.slice(-3)).toEqual(routes[index].steps.slice(-3));
+        expect(steps.at(-3)?.title).toBe("A week later");
+        const [phrase, order, sort] = steps.slice(-6, -3);
+        if (phrase.kind !== "phrase" || order.kind !== "order" || sort.kind !== "sort") throw Error("Missing practice");
+        const section = html.split(`id="route-${id}"`)[1].split("</details>")[0];
+        const [questions, key] = text(section).split(`Answers for the adult: ${name}`);
+        expect(phrase.options.filter(o => o.outcome === "next")).toHaveLength(1);
+        expect(order.answer).not.toEqual(order.items);
+        expect([...order.items].sort()).toEqual([...order.answer].sort());
+        expect(sort.messages.length).toBeGreaterThanOrEqual(3);
+        expect(sort.messages.length).toBeLessThanOrEqual(4);
+        expect(new Set(sort.messages.map(m => m.action))).toEqual(new Set(["Reply", "Check first", "Leave alone"]));
+        for (const step of [phrase, order, sort]) {
+          const spoken = stepSpeech(step, false);
+          const labels = step.kind === "phrase" ? step.options.map(o => o.label)
+            : step.kind === "order" ? step.items : step.messages.map(m => m.text);
+          const reasons = step.kind === "phrase" ? step.options.filter(o => o.outcome === "next").map(o => o.feedback)
+            : step.kind === "order" ? [step.feedback] : step.messages.map(m => m.why);
+          for (const line of [step.title, step.lead, ...labels]) {
+            expect(questions).toContain(line);
+            expect(spoken).toContain(line);
+          }
+          for (const reason of reasons) {
+            expect(questions).not.toContain(reason);
+            expect(spoken).not.toContain(reason);
+            expect(key).toContain(reason);
+          }
+        }
+      });
+    });
+  });
+}
+
+function buttons(node: ReactNode): ReactElement[] {
+  return Children.toArray(node).flatMap(child => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    return child.type === "button" ? [child] : buttons(child.props.children);
+  });
+}
+
+it("checks only complete attempts, reads changes in order and allows repairs without advancing", () => {
+  const routes = SESSION_ROUTES["a-source-can-exist"].routes;
+  const [, order, sort] = withInteractions(3, routes, true)[0].steps.slice(-6, -3);
+  if (order.kind !== "order" || sort.kind !== "sort") throw Error("Missing steps");
+  let draft: string[] = [];
+  let feedback: Option | undefined;
+  const onNext = vi.fn();
+  const controls = (step: typeof order | typeof sort) => buttons(ArrangeStep({
+    step, draft, feedback, onNext,
+    change: next => { draft = next; feedback = undefined; },
+    check: result => { feedback = result; },
+  }));
+  const focus = vi.fn();
+  vi.stubGlobal("requestAnimationFrame", (fn: () => void) => fn());
+  try {
+    const move = (name: string) => controls(order).find(b => b.props["aria-label"]?.startsWith(name))!
+      .props.onClick({ currentTarget: { focus } });
+    expect(controls(order).at(-1)?.props.disabled).toBe(true);
+    move("Up, step 1");
+    expect(draft).toEqual([]);
+    move("Down, step 1");
+    expect(focus).toHaveBeenCalled();
+    controls(order).at(-1)?.props.onClick();
+    expect(feedback).toMatchObject({ outcome: "stay", feedback: order.hint });
+    move("Up, step 3");
+    expect(feedback).toBeUndefined();
+    expect(stepSpeech(order, false, undefined, draft)).toContain(order.answer.map((s, i) => `${i + 1}. ${s}`).join(" "));
+    controls(order).at(-1)?.props.onClick();
+    expect(feedback).toMatchObject({ outcome: "next", feedback: order.feedback });
+    expect(controls(order).at(-1)?.props.children).toBe("Continue");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+
+  draft = [];
+  feedback = undefined;
+  const choose = (i: number, action: string) => controls(sort).filter(b => b.props.children === action)[i].props.onClick();
+  choose(2, "Leave alone");
+  expect(controls(sort).at(-1)?.props.disabled).toBe(true);
+  expect(stepSpeech(sort, false, undefined, draft)).toContain("Chosen. Leave alone");
+  choose(0, "Leave alone");
+  choose(1, "Leave alone");
+  controls(sort).at(-1)?.props.onClick();
+  expect(feedback).toMatchObject({ outcome: "stay" });
+  sort.messages.forEach((m, i) => choose(i, m.action));
+  expect(feedback).toBeUndefined();
+  controls(sort).at(-1)?.props.onClick();
+  expect(feedback).toMatchObject({ outcome: "next" });
+  expect(onNext).not.toHaveBeenCalled();
+  controls(sort).at(-1)?.props.onClick();
+  expect(onNext).toHaveBeenCalledOnce();
+});

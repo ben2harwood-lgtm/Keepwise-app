@@ -39,20 +39,22 @@ export function recordedDay(value: unknown): value is string {
   return validDay(value) && value <= new Date().toISOString().slice(0, 10);
 }
 
-export function GuideDetails({ guide }: { guide: Guide }) {
+type LabelProps = { guide: Guide; freshness?: React.ReactNode };
+
+export function GuideDetails({ guide, freshness }: LabelProps) {
   return (
     <>
       <ul className={styles.meta}>
         <li>{guide.kind}</li>
         <ReaderAges bands={guide.ageBands} platform={guide.platforms.length === 1 ? guide.platforms[0] : undefined} />
       </ul>
-      <GuideLabels guide={guide} />
+      <GuideLabels guide={guide} freshness={freshness} />
     </>
   );
 }
 
 /** Only the named source carries a consultation date. A help link alone says nothing about testing. */
-export function GuideLabels({ guide }: { guide: Guide }) {
+export function GuideLabels({ guide, freshness }: LabelProps) {
   const source = guide.sourceLinks.find((s) => recordedDay(s.consultedOn));
   const help = guide.sourceLinks.find((s) => s.makerHelp === true);
   const app = guide.kind === "Setup guide" && guide.platforms.length === 1
@@ -61,7 +63,7 @@ export function GuideLabels({ guide }: { guide: Guide }) {
   const test = guide.deviceTest;
   const tested = test && recordedDay(test.date) && test.device?.trim() && test.record?.trim();
   const full = guide.body.trim().length > 0;
-  if (!full && !pointer && !source && !tested) return null;
+  if (!freshness && !full && !pointer && !source && !tested) return null;
   return (
     <ul className={styles.meta}>
       {full && <li>Full guide</li>}
@@ -71,7 +73,7 @@ export function GuideLabels({ guide }: { guide: Guide }) {
           <a href={pointer.url} rel="noopener noreferrer">{"title" in pointer ? pointer.title : pointer.label}</a>
         </li>
       )}
-      {source?.consultedOn && (
+      {freshness ? <li>{freshness}</li> : source?.consultedOn && (
         <li>
           Source consulted <time dateTime={source.consultedOn}>{checkedLabel(source.consultedOn)}</time>
           {source.url !== pointer?.url && <> · <a href={source.url} rel="noopener noreferrer">{source.title}</a></>}

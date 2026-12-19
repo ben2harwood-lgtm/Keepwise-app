@@ -1,0 +1,61 @@
+# Safeguarding review · G2
+
+**DRAFT · not approved · not legal advice**
+
+Internal review for Ben, safeguarding lead and decision owner · 16 December 2026 · repository snapshot `e8d2e8ca326d`
+
+**Keep recruitment, child-facing releases and household sharing on hold.** Ben's [course brief](../content/course/README.md) separates adult review, family testing and publication. This is a desk review of the repository. It records no completed family testing, specialist review, current service verification or sign-off. Use [KW152](KW152-childrens-privacy-assessment-DRAFT.md) for the data, recipients, retention and deletion evidence.
+
+## Read these two findings first
+
+1. **A general evidence prompt could be misunderstood.** The [online-harms text](../../lib/topics/areas.ts) pairs fake images of real people with a general instruction to keep evidence. The [topic page](../../app/topics/online-harms/page.tsx) uses a [template](../../components/topics/TopicAreaPage.tsx) that displays this line. The [emergency page](../../app/emergency/page.tsx), [first-hour page](../../app/first-hour/page.tsx) and [cyberbullying guide](../../content/guides/cyberbullying.mdx) distinguish sexual images of under-18s from ordinary evidence. A family may read the topic alone. **S1** covers the potential conflict. No wording has been changed or cleared.
+2. **The study course can point to a closed activity.** [Session 10](../../components/course/sessions/session-10.ts) ends with a link to `/family-pact`. The [session page](../../app/course/%5Bsession%5D/page.tsx) supplies steps to the [player](../../components/course/SessionPlayer.tsx), which renders end links. The [study exception](../../lib/launch.ts) covers only `/course` and its descendants. The pact remains off-list. Check the ending with adults before any family invitation. **S2** covers the fallback. This is a source finding, not a hosted walkthrough.
+
+## Scope of the holds
+
+The [R0 list](../../lib/release.ts), [ordinary launch list](../../lib/launch.ts), [middleware](../../middleware.ts) and [build checks](../../next.config.mjs) define reachability. [Route tests](../../tests/child-routes.test.ts) check 404 responses, suppressed link destinations and [sitemap exclusion](../../app/sitemap.ts) for the main held activities in R0 and R1. These checks cannot establish suitability for a child.
+
+| Surface | Boundary for this review | Decision |
+| --- | --- | --- |
+| Free guides, topics, `/emergency`, `/first-hour`, [callback card](../../components/free-tools/CodeWordBuilder.tsx), [first-phone plan](../../app/plan/page.tsx) | Reachable on both lists. A child could read alone or see an adult's plan. Keep accountless help distinct from teaching, membership and incident intake. | S1, S3, S4 |
+| [Family course](../../app/course/page.tsx), [all ten sessions](../../lib/course/sessions.ts), paper versions and [record](../../app/course/record/page.tsx) | Held in both releases, including the sample. Together 8–11, Alongside 12–14 and Hard cases 15–18 all involve an adult. Study indexing restrictions do not establish invitation-only access. Child-alone versions still need G2 and KW152. | S2, S3, S6 |
+| [Academy](../../lib/academy/tracks.ts) and [activities](../../app/library/academy/%5Btrack%5D/%5Bactivity%5D/page.tsx) | All tracks held, including adults. Ages 8–10 and 11–12 with an adult, 13–14, 15–16 and 17–18 with an adult alongside. Review real-world missions and [paper practice](../../components/academy/PaperActivity.tsx) separately. Course age routes differ. | S2, S3 |
+| [Pact](../../components/free-tools/FamilyPact.tsx), [family agreement](../../app/library/family-agreement/page.tsx), [school challenge](../../app/for-schools/family-challenge/page.tsx) | Held. [Pact bands](../../components/free-tools/pact-content.ts) are 8–12, 13–15 and 16–18. The challenge also points to the pact. Review every onward link and printed copy. The [member first-phone pack](../../components/FirstPhonePack.tsx) is a separate R1 route with agreement checkboxes. | S2, S4 |
+| [Adult practice](../../components/MemberPractice.tsx), [family worries](../../app/library/tools/family-worries/page.tsx), [household](../../app/library/household/page.tsx) and [programmes](../../app/library/programmes/page.tsx) | R1 member surfaces can concern children. Fictional conversation branches can persist. The sharing screen can render while [sync remains off](../../lib/sync/switch.ts). The child-route hold does not cover every adult-led activity. | S4, S5 |
+| [Online harms](../../lib/topics/areas.ts), [research](../research/DESIGN.md) and [sensitive playbooks](../LANES.md) | The four topic headings are cyberbullying, online challenges, livestreaming and doxxing. [Research limits](../../lib/research/library.ts) exclude sexual or image-based bullying, harmful methods, exploitation scenarios and stalking playbooks. Other serious harms remain held. The [course outline](../content/course/README.md) holds the AI-friend session separately from the [existing guide](../../content/guides/ai-companions.mdx). | S1, S7 |
+
+## Review with fictional cases before involving children
+
+These are proposed checks for Ben and the reviewers. Each row describes a failure to look for and the evidence to record. No row has been passed here.
+
+| Situation | Check against the repository | Evidence to retain |
+| --- | --- | --- |
+| A child wants to stop or tells the adult something real | Compare the [adult notes](../content/course/README.md#for-the-adult-running-a-session), [player](../../components/course/SessionPlayer.tsx) and [paper copy](../../components/course/PaperSession.tsx). Check that stopping or skipping needs no explanation, the adult response avoids probing or asking for images, and the child has a private alternative outside the home. | Route, step, format and any gap in the response or exit. No account of a disclosure in learning notes. S3 |
+| A learner believes a pretend action is real, or feels blamed for a mistake | Use the [decision table](../content/course/decision-table.md) to check fictional framing, independent first choice, calm retry, asking for help and a way to point instead of speak. Check read-aloud, keyboard, screen reader and paper. Compare adult hints with what the child sees. | Age route, format, barrier or misunderstanding and retest outcome. S2, S6 |
+| A child wants a helper or worry to stay private | Compare [session 10's private list](../../components/course/sessions/session-10.ts) with the [pact's printable helpers and own words](../../components/free-tools/FamilyPact.tsx). Check that declining to name someone, save progress or add [certificate names](../../components/course/Certificate.tsx) leaves a usable activity. | Record what another person could see on screen, in print, in a shared calendar or after restoring a [backup](../../lib/member/browser.ts). S4 |
+| An approved adult is unsafe, or a device is shared | Walk through the [unsafe-household scenarios](../sync/G3-SYNC-DESIGN.md#domestic-abuse-and-unsafe-households-specialist-review-still-required). Include forced approval, visible requests, recovery contacts, dated changes, removal, lost devices and failed local deletion. A quick exit can leave history. Other adults may notice departure and keep copies. | Specialist findings on what each person sees before joining, while sharing and after exit. Include the [off and paused screens](../../components/sync/SharingApp.tsx) and [account leave path](../../app/api/account/household/route.ts). S5 |
+| Someone sends sensitive details to support | Compare the [notice's correspondence section](../../app/privacy/page.tsx) and the [field-name guard](../../lib/pii.ts). An allowed message can still contain personal information. The [emergency page](../../app/emergency/page.tsx) is a signpost, not a case service. | Named responsible role, cover, restricted record location and disposal rule once agreed. Keep incident details out of this review. S3, KW152 P6 |
+
+## Testing and publication are separate decisions
+
+The [course requirements](../content/course/README.md), [pilot and assessment plan](../content/course/assessment.md) and [study checklist](../study/STUDY-DEPLOY.md) set the sequence.
+
+- **Before invitations**, finish the course and adult checks. Record safeguarding, age suitability, education, accessibility and privacy reviews. Verify actual study access, indexing restrictions, data destinations and test-data disposal. A working study build does not authorise recruitment.
+- **Before each sitting**, the protocol requires parent consent and the child's own assent. Either can stop immediately without explanation. Do not proceed after refusal or withdrawal. The [day-seven cards](../content/course/session-01-day-seven.md) are practice only.
+- **During the pilot**, use aggregate findings without names, answers or disclosures. A harmful misconception, blocked access or repeated confusion between simulation and reality stops expansion across families, routes and sessions. Clarify the first confusion, review after each sitting, correct the affected step with Team 8 and recheck that route and format. Unknown findings keep expansion on hold.
+- **Before publication**, the formal assessment has separate unseen immediate and four-week checks and fixed thresholds for each age route. A missed threshold holds that route for rewrite and retest. Pilot results and completion ticks cannot establish effectiveness. Ben signs each session separately alongside the required reviewer and 10/10 checks.
+
+## Ben decides
+
+All items remain open. Record each decision against the exact revision and audience. A decision on one route does not release another.
+
+1. **Ben decides S1** — Does the online-harms evidence line need correction or withdrawal? Assign the independent human editor. For any emergency wording change, apply the [lane rule](../LANES.md#emergency-wording-all-tiers) across web, [pinned plan](../../lib/signpost.ts), [print](../../app/library/first-phone/pack/page.tsx) and [offline](../../mobile/www/emergency.html) copies. Require current official links, urgency and sequence checks, service scope, numbers, hours, date and named sign-off in the PR. Recheck after any further edit.
+2. **Ben decides S2** — Which activities and age bands are suitable with which adult support? Resolve the held pact destination in session 10 and the school challenge without widening access. Record a fallback and adult walkthrough for each format.
+3. **Ben decides S3** — Who handles a concern if the accompanying adult is unsafe, the lead is unavailable or a disclosure reaches support? Confirm the alternative trusted-adult route, escalation process, minimum restricted record, access and retention with KW152 P6.
+4. **Ben decides S4** — Which details must stay private or be omitted from plans, practice history, reminders, backups and printouts? Confirm how children can decline, understand who will see a routine and keep a private alternative. See KW152 P2–P3.
+5. **Ben decides S5** — Obtain specialist domestic-abuse review before any sharing release. Decide whether each adult needs a device-only entry, whether equal access and removal powers are acceptable, and whether warnings, recovery and exit wording address the residual risk. See KW152 P4.
+6. **Ben decides S6** — Confirm the testing sequence, access controls, named reviewers, consent and assent process, observation limits, withdrawal handling and who can restart after a stop. Record a separate recruitment decision after KW152 P7 and adult review.
+7. **Ben decides S7** — Which individual topics, examples and onward links stay held or need specialist review? Apply the boundary to each digest, linked guide, script and mission. A topic heading alone cannot clear a specific example.
+8. **Ben decides S8** — Record hold, revise or accept separately for each session, age route, format and release after reviewing the evidence and KW152 P8. Identify the next review date or trigger. No release, live charging or study authorisation follows from this draft.
+
+**Decision record** — ID ___ · route, age and format ___ · revision ___ · outcome and reason ___ · reviewer, date and evidence ___ · unresolved risk and next check ___

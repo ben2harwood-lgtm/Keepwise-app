@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "../dashboard.module.css";
 import type { Metadata } from "next";
 import { requireLibraryAccess } from "@/lib/guard";
 
@@ -17,8 +18,8 @@ export default async function PlanStartPage() {
   await requireLibraryAccess();
 
   return (
-    <main>
-      <section className="page-hero">
+    <main className="kw-backdrop">
+      <section className={styles.start}>
         <div className="container narrow">
           <p className="eyebrow">
             <Link href="/library">Library</Link> &nbsp;/&nbsp; Household Plan
@@ -34,8 +35,8 @@ export default async function PlanStartPage() {
         </div>
       </section>
 
-      <section className="section section-soft">
-        <div className="container narrow">
+      <section className={styles.example}>
+        <div className={`narrow kw-glass ${styles.panel}`}>
           <p className="eyebrow">Example household</p>
           <h2 className="section-title">What we&apos;d do first.</h2>
           <p className="page-lede">
@@ -49,8 +50,8 @@ export default async function PlanStartPage() {
             haven&apos;t taken yet: have the sextortion conversation, then check
             the accounts are private and who can message your child.
           </p>
-          <p style={{ marginTop: 28 }}>
-            <Link className="button button-primary" href="/library">
+          <p className={styles.explore}>
+            <Link className={`button button-primary ${styles.sample}`} href="/library">
               Explore the library
             </Link>
           </p>

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { publishedScamTexts } from "../content/guides/scam-texts";
 import { readRecord, text, validDay } from "../contracts/primitives";
 import { byType, type ContentDoc } from "./content";
 import { getArea, type TopicArea } from "./topics/areas";
@@ -54,9 +55,9 @@ let cache: Guide[] | null = null;
 
 /** Every guide, in frontmatter `order`. */
 export function getGuides(): Guide[] {
-  if (cache) return cache;
-  cache = byType("guide").map((doc) => ({ ...doc, ...extras(doc.slug) }));
-  return cache;
+  cache ??= byType("guide").map((doc) => ({ ...doc, ...extras(doc.slug) }));
+  const scamTexts = publishedScamTexts();
+  return scamTexts.length ? [...cache, ...scamTexts] : cache;
 }
 
 export function getGuide(slug: string): Guide | undefined {
