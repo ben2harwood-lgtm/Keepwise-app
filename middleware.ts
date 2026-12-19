@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
-import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
@@ -12,10 +13,23 @@ import { workerPath } from "./lib/pwa/config";
 export function middleware(request: NextRequest) {
   // Keep the retirement script reachable on rollback, including in R0.
   if (request.nextUrl.pathname === workerPath) return NextResponse.next();
-  // The store apps never sell (lib/store-app.ts): buying routes don't exist for them, including Next's
-  // client-side navigations, which come through here too.
+  // Block purchases before any release or preview exceptions, including client-side navigations.
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
-  if (storeAppPath && isStoreApp(request.headers.get("user-agent"))) return notFound();
+  const storeApp = isStoreApp(request.headers.get("user-agent"));
+  const response = storeAppPath && storeApp ? notFound() : releaseResponse(request);
+  // Keep both variants of buying routes and all store app refusals out of shared caches.
+  if (storeAppPath || (storeApp && response.status === 404)) {
+    response.headers.append("Vary", "User-Agent");
+    response.headers.set("Cache-Control", "no-store");
+  }
+  return response;
+}
+
+function releaseResponse(request: NextRequest) {
+  // Wider preview can show the unavailable page. Circle itself still requires a named local tester.
+  if (request.nextUrl.pathname === "/circle") {
+    return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
+  }
   // Preview build (lib/preview.ts): everything is served, nothing is indexed.
   if (isPreviewSite()) {
     if (request.nextUrl.pathname === "/robots.txt") {
@@ -23,18 +37,18 @@ export function middleware(request: NextRequest) {
     }
     const response = NextResponse.next();
     response.headers.set("x-robots-tag", PREVIEW_ROBOTS_HEADER);
-    if (storeAppPath) response.headers.set("Vary", "User-Agent");
     return response;
   }
   // R0 (lib/release.ts): only the free pages, whatever else is set.
-  if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
+  const path = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  if (!accountPathAllowed(path, process.env.LAUNCH_ALL)) return notFound();
+  if (isFreeSiteOnly() && !isFreeSitePath(path) &&
+      !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();
     // The study build is for invited families only: never indexed.
     if (study) response.headers.set("X-Robots-Tag", "noindex, nofollow");
-    // The same URL answers browsers and the store apps differently: caches must keep them apart.
-    if (storeAppPath) response.headers.set("Vary", "User-Agent");
     return response;
   }
   // Household sharing paused (lib/sync/switch.ts): the route stays reachable so people can still leave; it refuses anything else.

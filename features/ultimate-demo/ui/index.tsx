@@ -1,7 +1,6 @@
 import React from "react";
 import { getCapabilities } from "../../_shell";
 import { publicFacts } from "../../../lib/first-phone/plan";
-import { isLaunchPath } from "../../../lib/launch";
 import { getAvailability } from "../availability";
 import Demo from "./demo";
 
@@ -22,12 +21,12 @@ export function Availability({ entries }: { entries: ReturnType<typeof getAvaila
 
 export default function UltimateDemoScreen() {
   const preview = process.env.LAUNCH_ALL === "1";
-  const manifests = getCapabilities(preview);
+  const entries = getAvailability(getCapabilities(preview), { preview });
   const home = "/library/x/household-home";
   return <>
     <Demo facts={publicFacts} />
-    {(preview || isLaunchPath(home)) && manifests.some(({ id, slug }) => id === "KW001" && slug === "household-home") &&
+    {entries.capabilities.some(({ id, href }) => id === "KW001" && href === home) &&
       <p><a href={home}>Open the family plan</a></p>}
-    <Availability entries={getAvailability(manifests, { preview })} />
+    <Availability entries={entries} />
   </>;
 }

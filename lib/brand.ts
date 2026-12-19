@@ -11,8 +11,8 @@ export const brand = {
   descriptor: process.env.NEXT_PUBLIC_BRAND_DESCRIPTOR ?? "For parents",
   /** Brand line. */
   tagline: "Know what to check, set and say.",
-  /** Contact + support address (placeholder until domain is chosen). */
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "hello@example.com",
+  /** Public contact only. Seller readiness requires an explicit build setting. */
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "hello@keepwise.uk",
   /** Canonical site URL (placeholder until domain is chosen). */
   url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
 } as const;

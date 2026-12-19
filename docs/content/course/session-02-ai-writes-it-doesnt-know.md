@@ -16,9 +16,38 @@ a cost.
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 2A.1, 2B.1 and 2C.1.
+
+**A · Adult, read this example**
+
+> A chatbot says our old programme lists a duck first. I open it and see a moth at the top of the list. I write on our poster, “Our programme lists the moth first.”
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+The chatbot also names the puppet maker. I’ve left a gap on the poster. Where could we check the name?
+
+- Look at the maker’s name on the puppet’s tag
+- Ask the same chatbot to repeat the name
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “Look at the maker’s name on the puppet’s tag” The tag names the maker. We can use that name and say where we found it.
+- A · Try again — “Ask the same chatbot to repeat the name” It might repeat the same guess. What came with the puppet itself?
+- B · Adult, ask once. Which record could settle the score after the match?
+- C · Adult, ask once. What would you need in writing before relying on that price?
+
+On A, hand over to the child for “The quiz sheet”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 
