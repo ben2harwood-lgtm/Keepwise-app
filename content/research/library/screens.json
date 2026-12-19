@@ -126,6 +126,90 @@
       "doi": "10.1001/jamapediatrics.2019.3176"
     },
     {
+      "id": "clinton-2019-paper-versus-screen-reading-review",
+      "title": "Reading from paper compared to screens: A systematic review and meta‐analysis",
+      "publisher": "Journal of Research in Reading",
+      "published": "2019-05",
+      "url": "https://doi.org/10.1111/1467-9817.12269",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of randomised experiments comparing paper and screen reading.",
+      "topics": [
+        "attention-and-learning"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2019,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Reading from screens lowered understanding of information texts, and readers judged their own understanding less accurately.",
+      "authors": "Clinton V",
+      "venue": "Journal of Research in Reading",
+      "caveats": [
+        "Small effects.",
+        "Mixed ages."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "clinton-2019-paper-versus-screen-reading-review-1",
+          "statement": "Reading from screens had a negative effect on reading performance compared with paper, possibly limited to information texts rather than stories.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Readers in 33 randomised studies",
+          "geography": "International",
+          "period": "Studies from 2008 to 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Research in Reading, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Randomised studies, moderate in number."
+        },
+        {
+          "id": "clinton-2019-paper-versus-screen-reading-review-2",
+          "statement": "Readers judged their own performance more accurately on paper than on screens.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Readers in 33 randomised studies",
+          "geography": "International",
+          "period": "Studies from 2008 to 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Research in Reading, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Fewer studies measured this."
+        }
+      ],
+      "lastSearch": "Studies from 2008 to 2018",
+      "sample": {
+        "n": 33,
+        "unit": "randomised studies"
+      },
+      "doi": "10.1111/1467-9817.12269"
+    },
+    {
       "id": "beyens-2018-screen-media-adhd-four-decades",
       "title": "Screen media use and ADHD-related behaviors: Four decades of research",
       "publisher": "Proceedings of the National Academy of Sciences",
@@ -205,6 +289,90 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1073/pnas.1611611114"
+    },
+    {
+      "id": "delgado-2018-paper-versus-screen-reading-meta",
+      "title": "Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension",
+      "publisher": "Educational Research Review",
+      "published": "2018-11",
+      "url": "https://doi.org/10.1016/j.edurev.2018.09.003",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis comparing understanding of the same texts read on paper or screens.",
+      "topics": [
+        "attention-and-learning"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2018,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "People understood information texts better on paper than on screens, especially when short of time.",
+      "authors": "Delgado P, Vargas C, Ackerman R, Salmerón L",
+      "venue": "Educational Research Review",
+      "caveats": [
+        "Small average effect.",
+        "Mixed ages."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "delgado-2018-paper-versus-screen-reading-meta-1",
+          "statement": "Reading on paper gave a small comprehension advantage over reading on digital devices.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "171,055 participants in 54 studies comparing paper and screen reading",
+          "geography": "International",
+          "period": "Studies from 2000 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Educational Research Review, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large meta-analysis with consistent results across designs."
+        },
+        {
+          "id": "delgado-2018-paper-versus-screen-reading-meta-2",
+          "statement": "The paper advantage was larger when reading was timed, held for information texts but not stories, and grew over the years.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "171,055 participants in 54 studies comparing paper and screen reading",
+          "geography": "International",
+          "period": "Studies from 2000 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Educational Research Review, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Moderator analyses."
+        }
+      ],
+      "lastSearch": "Studies from 2000 to 2017",
+      "sample": {
+        "n": 54,
+        "unit": "studies"
+      },
+      "doi": "10.1016/j.edurev.2018.09.003"
     },
     {
       "id": "ra-2018-digital-media-adhd",
@@ -329,6 +497,166 @@
       "doi": "10.1086/691462"
     },
     {
+      "id": "kushlev-2016-phone-notifications-inattention",
+      "title": "\"Silence Your Phones\"",
+      "publisher": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
+      "published": "2016-05-07",
+      "url": "https://doi.org/10.1145/2858036.2858359",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Each person spent one week with alerts on and phone nearby, and one week with alerts off and phone away.",
+      "topics": [
+        "attention-and-learning",
+        "healthy-habits",
+        "parents-own-use"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2016,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Adults felt less focused and more restless in a week with phone alerts on than in a week with them off.",
+      "authors": "Kushlev K, Proulx J, Dunn EW",
+      "venue": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Adults, not children.",
+        "Self-reported outcomes."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kushlev-2016-phone-notifications-inattention-1",
+          "statement": "Participants reported higher inattention and hyperactivity when phone alerts were on than when they were off.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "221 adults from the general population",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small experiment with self-reported symptoms."
+        },
+        {
+          "id": "kushlev-2016-phone-notifications-inattention-2",
+          "statement": "Higher inattention in turn predicted lower productivity and wellbeing.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "221 adults from the general population",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2016",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same study."
+        }
+      ],
+      "sample": {
+        "n": 221,
+        "unit": "adults"
+      },
+      "doi": "10.1145/2858036.2858359"
+    },
+    {
+      "id": "mueller-2014-laptop-versus-longhand-notes",
+      "title": "The Pen Is Mightier Than the Keyboard",
+      "publisher": "Psychological Science",
+      "published": "2014-06",
+      "url": "https://doi.org/10.1177/0956797614524581",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared students taking lecture notes on laptops or by hand, then tested understanding.",
+      "topics": [
+        "attention-and-learning",
+        "phones-in-schools"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2014,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Students who took notes on laptops understood less than those who wrote by hand, because they copied word for word.",
+      "authors": "Mueller PA, Oppenheimer DM",
+      "venue": "Psychological Science",
+      "caveats": [
+        "University students.",
+        "Lab lectures."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mueller-2014-laptop-versus-longhand-notes-1",
+          "statement": "Students who took notes on laptops performed worse on conceptual questions than those who took notes by hand.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Students in three experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2014-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Three lab studies; replications have been mixed."
+        },
+        {
+          "id": "mueller-2014-laptop-versus-longhand-notes-2",
+          "statement": "Laptop note-takers tended to transcribe lectures verbatim rather than put ideas in their own words.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Students in three experiments",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Science, 2014-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same studies."
+        }
+      ],
+      "doi": "10.1177/0956797614524581"
+    },
+    {
       "id": "nikkelen-2014-media-adhd",
       "title": "Media use and ADHD-related behaviors in children and adolescents: A meta-analysis.",
       "publisher": "Developmental Psychology",
@@ -386,6 +714,116 @@
       ],
       "lastSearch": "Studies to 2014",
       "doi": "10.1037/a0037318"
+    },
+    {
+      "id": "ophir-2009-media-multitaskers-control",
+      "title": "Cognitive control in media multitaskers",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2009-09-15",
+      "url": "https://doi.org/10.1073/pnas.0903620106",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared heavy and light media multitaskers on standard tests of attention and task switching.",
+      "topics": [
+        "attention-and-learning"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2009,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People who juggled lots of media at once were more easily distracted and worse at switching tasks.",
+      "authors": "Ophir E, Nass C, Wagner AD",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Compares groups; cannot show cause.",
+        "Small samples."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ophir-2009-media-multitaskers-control-1",
+          "statement": "Heavy media multitaskers were more susceptible to distraction and performed worse on a test of task switching.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Heavy and light media multitaskers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2009",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2009-09-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Small lab groups; later studies have been mixed."
+        }
+      ],
+      "doi": "10.1073/pnas.0903620106"
+    },
+    {
+      "id": "mark-2008-cost-of-interruptions",
+      "title": "The cost of interrupted work",
+      "publisher": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "published": "2008-04-06",
+      "url": "https://doi.org/10.1145/1357054.1357072",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Lab experiment interrupting people during a task.",
+      "topics": [
+        "attention-and-learning"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2008,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "People made up for interruptions by working faster, but felt more stressed and frustrated.",
+      "authors": "Mark G, Gudith D, Klocke U",
+      "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Adults.",
+        "Lab task."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "mark-2008-cost-of-interruptions-1",
+          "statement": "People completed interrupted tasks in less time with no loss of quality, but reported more stress, frustration, time pressure and effort.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Adults doing a task in a lab",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 2008-04-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One lab experiment with adults."
+        }
+      ],
+      "doi": "10.1145/1357054.1357072"
     },
     {
       "id": "brushe-2024-parent-child-talk",
@@ -1426,6 +1864,65 @@
       "doi": "10.1177/1745691620927666"
     },
     {
+      "id": "przybylski-2019-violent-games-registered-report",
+      "title": "Violent video game engagement is not associated with adolescents' aggressive behaviour: evidence from a registered report",
+      "publisher": "Royal Society Open Science",
+      "published": "2019-02",
+      "url": "https://doi.org/10.1098/rsos.171474",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "A preregistered study linking officially rated violent game play with carers' reports of aggressive behaviour.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "cross-sectional",
+      "country": "United Kingdom",
+      "headline": "Teenagers who played violent games were no more aggressive, by their carers' accounts, in a preregistered study.",
+      "authors": "Przybylski AK, Weinstein N",
+      "venue": "Royal Society Open Science",
+      "caveats": [
+        "A single point in time.",
+        "Aggression reported by carers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "przybylski-2019-violent-games-registered-report-1",
+          "statement": "Recent violent game play was not related to carer-rated aggressive behaviour, with no tipping point, following a preregistered analysis plan.",
+          "question": "Is gaming good or bad for children?",
+          "population": "1,004 British 14 and 15 year olds and an equal number of their carers",
+          "geography": "United Kingdom",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Royal Society Open Science, 2019-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Preregistered and large, but a single snapshot."
+        }
+      ],
+      "sample": {
+        "n": 1004,
+        "unit": "teenagers aged 14 and 15"
+      },
+      "doi": "10.1098/rsos.171474"
+    },
+    {
       "id": "bediou-2018-action-games",
       "title": "Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.",
       "publisher": "Psychological Bulletin",
@@ -1634,6 +2131,69 @@
       "keyClaim": "przybylski-2017-gaming-disorder-clinical-relevance-2"
     },
     {
+      "id": "ferguson-2015-video-games-children-meta",
+      "title": "Do Angry Birds Make for Angry Children? A Meta-Analysis of Video Game Influences on Children’s and Adolescents’ Aggression, Mental Health, Prosocial Behavior, and Academic Performance",
+      "publisher": "Perspectives on Psychological Science",
+      "published": "2015-09",
+      "url": "https://doi.org/10.1177/1745691615592234",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis of the effects of video games, violent and non-violent, on children's aggression, mental health, kindness and schoolwork.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Video games had minimal effects on children's aggression, mood, kindness, attention or schoolwork.",
+      "authors": "Ferguson CJ",
+      "venue": "Perspectives on Psychological Science",
+      "caveats": [
+        "Not about problem gaming.",
+        "Researchers still disagree on this question."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "ferguson-2015-video-games-children-meta-1",
+          "statement": "Effects of video games on aggression, prosocial behaviour, school performance, depressive symptoms and attention problems were all minimal.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Children and teenagers in 101 studies",
+          "geography": "International",
+          "period": "Published 2015",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Perspectives on Psychological Science, 2015-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Many studies, but publication bias remains a problem for aggression research."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 101,
+        "unit": "studies"
+      },
+      "doi": "10.1177/1745691615592234"
+    },
+    {
       "id": "granic-2014-benefits-of-games",
       "title": "The benefits of playing video games.",
       "publisher": "American Psychologist",
@@ -1754,6 +2314,64 @@
       ],
       "doi": "10.1542/peds.2013-4021",
       "keyClaim": "przybylski-2014-gaming-adjustment-1"
+    },
+    {
+      "id": "anderson-2010-violent-games-aggression-meta",
+      "title": "Violent video game effects on aggression, empathy, and prosocial behavior in Eastern and Western countries: A meta-analytic review.",
+      "publisher": "Psychological Bulletin",
+      "published": "2010",
+      "url": "https://doi.org/10.1037/a0018251",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis of violent video games and aggression, empathy and helping, with quality criteria and cultural comparisons.",
+      "topics": [
+        "gaming"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2010,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "An influential review concluded violent games raise aggression, though later reviews found much smaller effects.",
+      "authors": "Anderson CA, Shibuya A, Ihori N, Swing EL, Bushman BJ, Sakamoto A et al.",
+      "venue": "Psychological Bulletin",
+      "caveats": [
+        "Disputed by later work.",
+        "Effect sizes in the field are debated."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "anderson-2010-violent-games-aggression-meta-1",
+          "statement": "The authors concluded that violent video game exposure is a causal risk factor for increased aggressive behaviour and thoughts and for decreased empathy and prosocial behaviour.",
+          "question": "Is gaming good or bad for children?",
+          "population": "Studies from Eastern and Western countries, including experiments and long-term studies",
+          "geography": "International",
+          "period": "Published 2010",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Bulletin, 2010",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large meta-analysis, but other meta-analyses, such as Ferguson 2015, found minimal effects."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1037/a0018251"
     },
     {
       "id": "mavc-2025-school-programmes-screen-time-meta",

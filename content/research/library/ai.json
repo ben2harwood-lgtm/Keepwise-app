@@ -259,6 +259,94 @@
       "doi": "10.1287/orsc.2023.18441"
     },
     {
+      "id": "dell-acqua-2023-jagged-frontier-ai-work",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+      "publisher": "Elsevier BV",
+      "published": "2023",
+      "url": "https://doi.org/10.2139/ssrn.4573321",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Preregistered experiment randomly giving workers no AI, GPT-4, or GPT-4 with prompting training, across 18 tasks and one harder task.",
+      "topics": [
+        "ai-and-future-skills"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "AI helped workers do more, faster and better on tasks it was good at, but made them worse on a task beyond its reach.",
+      "authors": "Dell'Acqua F, McFowland III E, Mollick ER, Lifshitz-Assaf H, Kellogg K, Rajendran S et al.",
+      "venue": "Elsevier BV",
+      "caveats": [
+        "A working paper, not yet peer reviewed.",
+        "Adults at one consulting firm."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "dell-acqua-2023-jagged-frontier-ai-work-1",
+          "statement": "On tasks within the AI's abilities, workers using AI completed 12.2% more tasks and worked 25.1% faster, with better quality.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "758 management consultants doing realistic work tasks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Elsevier BV, 2023",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "758 consultants on 18 tasks",
+          "figure": {
+            "value": 12.2,
+            "unit": "%",
+            "of": "more tasks completed with AI"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One firm's staff; a working paper."
+        },
+        {
+          "id": "dell-acqua-2023-jagged-frontier-ai-work-2",
+          "statement": "On a complex task outside the AI's abilities, workers using AI were 19% less likely to produce correct answers than those without AI.",
+          "question": "Which skills will still matter when AI can do so much?",
+          "population": "758 management consultants doing realistic work tasks",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Elsevier BV, 2023",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Consultants on one complex task",
+          "certainty": "limited",
+          "certaintyWhy": "One task; a working paper."
+        }
+      ],
+      "sample": {
+        "n": 758,
+        "unit": "consultants"
+      },
+      "doi": "10.2139/ssrn.4573321",
+      "keyClaim": "dell-acqua-2023-jagged-frontier-ai-work-1"
+    },
+    {
       "id": "noy-2023-chatgpt-productivity",
       "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
       "publisher": "Science",
@@ -780,6 +868,91 @@
         "unit": "parents and teenagers interviewed"
       },
       "doi": "10.1109/sp61157.2025.00090"
+    },
+    {
+      "id": "dahl-2024-ai-legal-hallucinations",
+      "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+      "publisher": "Journal of Legal Analysis",
+      "published": "2024-01-01",
+      "url": "https://doi.org/10.1093/jla/laae003",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested chatbots systematically on legal facts across courts, places and time periods.",
+      "topics": [
+        "ai-chatbots",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Chatbots got legal facts wrong more often than not, and often went along with users' wrong assumptions.",
+      "authors": "Dahl M, Magesh V, Suzgun M, Ho DE",
+      "venue": "Journal of Legal Analysis",
+      "caveats": [
+        "Legal questions only.",
+        "Models change quickly."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "dahl-2024-ai-legal-hallucinations-1",
+          "statement": "The AI models tested made up legal facts at least 58% of the time.",
+          "question": "How are children using AI chatbots?",
+          "population": "Public AI chatbots, including ChatGPT 4, asked questions about real court cases",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Legal Analysis, 2024-01-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Questions about real cases put to public AI models",
+          "figure": {
+            "value": 58,
+            "unit": "%",
+            "of": "minimum rate of made-up legal answers"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "One domain and the models of the time; newer models may differ."
+        },
+        {
+          "id": "dahl-2024-ai-legal-hallucinations-2",
+          "statement": "The models struggled to predict their own mistakes and often accepted users' incorrect assumptions without challenge.",
+          "question": "How are children using AI chatbots?",
+          "population": "Public AI chatbots, including ChatGPT 4, asked questions about real court cases",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Legal Analysis, 2024-01-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same tests."
+        }
+      ],
+      "doi": "10.1093/jla/laae003",
+      "keyClaim": "dahl-2024-ai-legal-hallucinations-1"
     },
     {
       "id": "bhatt-2026-conversational-ai-development",
@@ -4729,6 +4902,85 @@
       "doi": "10.1016/j.isci.2021.103364"
     },
     {
+      "id": "pennycook-2021-accuracy-prompts-misinformation",
+      "title": "Shifting attention to accuracy can reduce misinformation online",
+      "publisher": "Nature",
+      "published": "2021-04-22",
+      "url": "https://doi.org/10.1038/s41586-021-03344-2",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tested whether quietly prompting people to think about accuracy changed what news they shared.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "ai-literacy"
+      ],
+      "ages": [
+        "parents",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "A gentle nudge to think about accuracy improved the quality of news people went on to share.",
+      "authors": "Pennycook G, Epstein Z, Mosleh M, Arechar AA, Eckles D, Rand DG",
+      "venue": "Nature",
+      "caveats": [
+        "Adults.",
+        "Effects measured on sharing, not belief."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "pennycook-2021-accuracy-prompts-misinformation-1",
+          "statement": "Whether a headline was true had little effect on whether people intended to share it, even though it strongly affected whether they judged it accurate.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in four survey experiments and a field experiment on Twitter",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature, 2021-04-22",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Several experiments with consistent results."
+        },
+        {
+          "id": "pennycook-2021-accuracy-prompts-misinformation-2",
+          "statement": "Subtly shifting attention to accuracy increased the quality of news people later shared, including in a field experiment on Twitter.",
+          "question": "Can children tell what is real online?",
+          "population": "Adults in four survey experiments and a field experiment on Twitter",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature, 2021-04-22",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Survey and field experiments; adults."
+        }
+      ],
+      "doi": "10.1038/s41586-021-03344-2",
+      "pmid": "33731933"
+    },
+    {
       "id": "guess-2020-media-literacy-tips",
       "title": "A digital media literacy intervention increases discernment between mainstream and false news in the United States and India",
       "publisher": "Proceedings of the National Academy of Sciences",
@@ -4902,6 +5154,87 @@
         }
       ],
       "doi": "10.1080/00933104.2017.1416320"
+    },
+    {
+      "id": "vosoughi-2018-false-news-spreads-faster",
+      "title": "The spread of true and false news online",
+      "publisher": "Science",
+      "published": "2018-03-09",
+      "url": "https://doi.org/10.1126/science.aap9559",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Traced how verified true and false stories spread through the network.",
+      "topics": [
+        "deepfakes-and-misinformation",
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "False news reached more people, and spread faster, than true news.",
+      "authors": "Vosoughi S, Roy D, Aral S",
+      "venue": "Science",
+      "caveats": [
+        "One platform.",
+        "Data end in 2017."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vosoughi-2018-false-news-spreads-faster-1",
+          "statement": "False news reached more people than the truth and spread faster; the top false stories reached up to 100,000 people, while true ones rarely passed 1,000.",
+          "question": "Can children tell what is real online?",
+          "population": "About 126,000 rumours shared by about three million people on Twitter",
+          "geography": "Not stated in the abstract",
+          "period": "2006 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2018-03-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A very large dataset, but one platform before 2018."
+        },
+        {
+          "id": "vosoughi-2018-false-news-spreads-faster-2",
+          "statement": "The novelty of false stories and people's emotional reactions may explain the difference.",
+          "question": "Can children tell what is real online?",
+          "population": "About 126,000 rumours shared by about three million people on Twitter",
+          "geography": "Not stated in the abstract",
+          "period": "2006 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2018-03-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors' suggested explanation."
+        }
+      ],
+      "sample": {
+        "n": 126000,
+        "unit": "rumours"
+      },
+      "doi": "10.1126/science.aap9559"
     }
   ]
 }

@@ -4259,6 +4259,27 @@
       "evidence": "allcott-2020-facebook-deactivation | Allcott H, Braghieri L, Eichmeyer S, Gentzkow M (2020). The Welfare Effects of Social Media. American Economic Review. doi:10.1257/aer.20190658 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1667",
+      "wording": "An influential review concluded violent games raise aggression, though later reviews found much smaller effects.",
+      "lines": [
+        "The authors concluded that violent video game exposure is a causal risk factor for increased aggressive behaviour and thoughts and for decreased empathy and prosocial behaviour.",
+        "Disputed by later work.",
+        "Effect sizes in the field are debated."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "anderson-2010-violent-games-aggression-meta | Anderson CA, Shibuya A, Ihori N, Swing EL, Bushman BJ, Sakamoto A et al. (2010). Violent video game effects on aggression, empathy, and prosocial behavior in Eastern and Western countries: A meta-analytic review.. Psychological Bulletin. doi:10.1037/a0018251 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1362",
       "wording": "Most primary-age children overestimated how intelligent voice assistants are and did not understand what happens to their data.",
       "lines": [
@@ -4299,6 +4320,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "b-ttger-2024-smartphone-bans-review | Böttger T, Zierer K (2024). To Ban or Not to Ban? A Rapid Review on the Impact of Smartphone Bans in Schools on Social Well-Being and Academic Performance. Education Sciences. doi:10.3390/educsci14080906 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1668",
+      "wording": "Researchers mapped how one misogynistic online community's view of the world built support for violence.",
+      "lines": [
+        "Support for violence in the community grew out of the particular structure of its worldview, its social categories and its stories about cause.",
+        "One community.",
+        "Describes beliefs, not who acts on them."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "baele-2021-incel-violent-worldview | Baele SJ, Brace L, Coan TG (2021). From “Incel” to “Saint”: Analyzing the violent worldview behind the 2018 Toronto attack. Terrorism and Political Violence. doi:10.1080/09546553.2019.1638256 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1425",
@@ -4513,6 +4555,28 @@
       "evidence": "bick-2026-what-work-genai-does | Bick A, Blandin A, Deming D, Schumacher T (2026). What Work Does Generative AI Do?. National Bureau of Economic Research. doi:10.3386/w35677 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1651",
+      "wording": "Most apps contained third-party trackers, and apps aimed at children were among the worst.",
+      "lines": [
+        "Most apps contained third-party tracking, with a few dominant trackers covering a large share.",
+        "News apps and apps targeted at children appeared to be among the worst for the number of trackers.",
+        "Android only.",
+        "Before newer privacy rules for children's apps."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "binns-2018-app-third-party-tracking | Binns R, Lyngs U, Van Kleek M, Zhao J, Libert T, Shadbolt N (2018). Third Party Tracking in the Mobile Ecosystem. Proceedings of the 10th ACM Conference on Web Science. doi:10.1145/3201064.3201089 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1564",
       "wording": "People judged online harassment as more deserved when the target had done wrong, but seeing someone step in reduced that.",
       "lines": [
@@ -4675,6 +4739,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "booker-2018-social-media-wellbeing-age-trends-uk | Booker CL, Kelly YJ, Sacker A (2018). Gender differences in the associations between age trends of social media interaction and well-being among 10-15 year olds in the UK. BMC Public Health. doi:10.1186/s12889-018-5220-4 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1652",
+      "wording": "Posts using moral and emotional language spread much further, mostly among people who already agreed.",
+      "lines": [
+        "Moral-emotional language in political messages substantially increased how widely they spread, mainly within like-minded groups.",
+        "One platform.",
+        "Adult political posts."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "brady-2017-moral-emotion-spread | Brady WJ, Wills JA, Jost JT, Tucker JA, Van Bavel JJ (2017). Emotion shapes the diffusion of moralized content in social networks. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1618923114 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1344",
@@ -5064,6 +5149,28 @@
       "evidence": "chen-2019-adolescent-doxing | Chen M, Cheung ASY, Chan KL (2019). Doxing: What Adolescents Look for and Their Intentions. International Journal of Environmental Research and Public Health. doi:10.3390/ijerph16020218 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1669",
+      "wording": "Viewing of extremist YouTube channels was concentrated in a small group who subscribed to them, not driven by recommendations.",
+      "lines": [
+        "Exposure to alternative and extremist channel videos was heavily concentrated among a small group of people with high prior resentment, who often subscribed to the channels.",
+        "Non-subscribers rarely saw or followed recommendations to these channels, suggesting the algorithm was not sending people down rabbit holes in 2020.",
+        "Adults.",
+        "One year of data."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "chen-2023-youtube-subscriptions-extremist-channels | Chen AY, Nyhan B, Reifler J, Robertson RE, Wilson C (2023). Subscriptions and external links help drive resentful users to alternative and extremist YouTube channels. Science Advances. doi:10.1126/sciadv.add8080 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1540",
       "wording": "An early, influential study found that each extra daily hour of television at ages one and three went with a higher chance of attention problems at seven.",
       "lines": [
@@ -5162,6 +5269,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "clark-2025-therapy-bots-distressed-teens#fig1 | Clark A (2025). The Ability of AI Therapy Bots to Set Limits With Distressed Adolescents: Simulation-Based Comparison Study. JMIR Mental Health. doi:10.2196/78414 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1670",
+      "wording": "Reading from screens lowered understanding of information texts, and readers judged their own understanding less accurately.",
+      "lines": [
+        "Reading from screens had a negative effect on reading performance compared with paper, possibly limited to information texts rather than stories.",
+        "Readers judged their own performance more accurately on paper than on screens.",
+        "Small effects.",
+        "Mixed ages."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "clinton-2019-paper-versus-screen-reading-review | Clinton V (2019). Reading from paper compared to screens: A systematic review and meta‐analysis. Journal of Research in Reading. doi:10.1111/1467-9817.12269 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1345",
@@ -5348,6 +5477,43 @@
       "evidence": "cunningham-2021-social-media-depression-meta | Cunningham S, Hudson CC, Harkness K (2021). Social Media and Depression Symptoms: a Meta-Analysis. Research on Child and Adolescent Psychopathology. doi:10.1007/s10802-020-00715-7 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1653",
+      "wording": "Chatbots got legal facts wrong more often than not, and often went along with users' wrong assumptions.",
+      "lines": [
+        "The models struggled to predict their own mistakes and often accepted users' incorrect assumptions without challenge.",
+        "Legal questions only.",
+        "Models change quickly."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dahl-2024-ai-legal-hallucinations | Dahl M, Magesh V, Suzgun M, Ho DE (2024). Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis. doi:10.1093/jla/laae003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1654",
+      "wording": "The AI models tested made up legal facts at least 58% of the time.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dahl-2024-ai-legal-hallucinations#fig1 | Dahl M, Magesh V, Suzgun M, Ho DE (2024). Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis. doi:10.1093/jla/laae003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1592",
       "wording": "Students tended to rely on AI help rather than learn from it: when the help was taken away, their work slipped.",
       "lines": [
@@ -5451,6 +5617,80 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "de-2026-ai-companions-loneliness | De Freitas J, Oğuz-Uğuralp Z, Uğuralp AK, Puntoni S (2026). AI Companions Reduce Loneliness. Journal of Consumer Research. doi:10.1093/jcr/ucaf040 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1671",
+      "wording": "People understood information texts better on paper than on screens, especially when short of time.",
+      "lines": [
+        "Reading on paper gave a small comprehension advantage over reading on digital devices.",
+        "The paper advantage was larger when reading was timed, held for information texts but not stories, and grew over the years.",
+        "Small average effect.",
+        "Mixed ages."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "delgado-2018-paper-versus-screen-reading-meta | Delgado P, Vargas C, Ackerman R, Salmerón L (2018). Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension. Educational Research Review. doi:10.1016/j.edurev.2018.09.003 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1672",
+      "wording": "AI helped workers do more, faster and better on tasks it was good at, but made them worse on a task beyond its reach.",
+      "lines": [
+        "A working paper, not yet peer reviewed.",
+        "Adults at one consulting firm."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dell-acqua-2023-jagged-frontier-ai-work | Dell'Acqua F, McFowland III E, Mollick ER, Lifshitz-Assaf H, Kellogg K, Rajendran S et al. (2023). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Elsevier BV. doi:10.2139/ssrn.4573321 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1673",
+      "wording": "On tasks within the AI's abilities, workers using AI completed 12.2% more tasks and worked 25.1% faster, with better quality.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dell-acqua-2023-jagged-frontier-ai-work#fig1 | Dell'Acqua F, McFowland III E, Mollick ER, Lifshitz-Assaf H, Kellogg K, Rajendran S et al. (2023). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Elsevier BV. doi:10.2139/ssrn.4573321 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1674",
+      "wording": "On a complex task outside the AI's abilities, workers using AI were 19% less likely to produce correct answers than those without AI.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "dell-acqua-2023-jagged-frontier-ai-work#fig2 | Dell'Acqua F, McFowland III E, Mollick ER, Lifshitz-Assaf H, Kellogg K, Rajendran S et al. (2023). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Elsevier BV. doi:10.2139/ssrn.4573321 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1541",
@@ -5786,6 +6026,27 @@
       "evidence": "fassi-2024-clinical-samples#fig1 | Fassi L, Thomas K, Parry DA, Leyland-Craggs A, Ford TJ, Orben A (2024). Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples. JAMA Pediatrics. doi:10.1001/jamapediatrics.2024.2078 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1675",
+      "wording": "Video games had minimal effects on children's aggression, mood, kindness, attention or schoolwork.",
+      "lines": [
+        "Effects of video games on aggression, prosocial behaviour, school performance, depressive symptoms and attention problems were all minimal.",
+        "Not about problem gaming.",
+        "Researchers still disagree on this question."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ferguson-2015-video-games-children-meta | Ferguson CJ (2015). Do Angry Birds Make for Angry Children? A Meta-Analysis of Video Game Influences on Children’s and Adolescents’ Aggression, Mental Health, Prosocial Behavior, and Academic Performance. Perspectives on Psychological Science. doi:10.1177/1745691615592234 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1308",
       "wording": "A re-analysis found the links between violent games and aggressive behaviour were negligible, and warned the earlier statement overstated them.",
       "lines": [
@@ -6091,6 +6352,28 @@
       "evidence": "girouard-hallam-2022-voice-assistant-trust | Girouard-Hallam LN, Danovitch JH (2022). Children’s trust in and learning from voice assistants.. Developmental Psychology. doi:10.1037/dev0001318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1676",
+      "wording": "Political news on Facebook was highly segregated, and most fact-checked false stories sat in one corner of it.",
+      "lines": [
+        "Ideological segregation was high and increased from potential exposure, to what feeds showed, to what users engaged with.",
+        "Most misinformation flagged by fact-checkers sat in a homogeneous corner of the news ecosystem consumed mainly by one political audience.",
+        "Adults.",
+        "Uses the platform's own fact-check labels."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "gonz-lez-bail-n-2023-facebook-news-segregation | González-Bailón S, Lazer D, Barberá P, Zhang M, Allcott H, Brown T et al. (2023). Asymmetric ideological segregation in exposure to political news on Facebook. Science. doi:10.1126/science.ade7138 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1556",
       "wording": "Teenagers who bought loot boxes were more likely to be gambling online six months later.",
       "lines": [
@@ -6255,6 +6538,28 @@
       "evidence": "guess-2020-media-literacy-tips#fig1 | Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al. (2020). A digital media literacy intervention increases discernment between mainstream and false news in the United States and India. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.1920498117 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1677",
+      "wording": "Removing reshared posts cut people's exposure to political news, including from untrustworthy sources, but did not change their views.",
+      "lines": [
+        "Removing reshares substantially reduced exposure to political news, including from untrustworthy sources, and reduced clicks and reactions.",
+        "It did not significantly affect political polarisation or individual political attitudes, though news knowledge fell.",
+        "Adults during one election.",
+        "Run with the platform's cooperation."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "guess-2023-facebook-reshares-removed | Guess AM, Malhotra N, Pan J, Barberá P, Allcott H, Brown T et al. (2023). Reshares on social media amplify political news but do not detectably affect beliefs or opinions. Science. doi:10.1126/science.add8424 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1542",
       "wording": "Switching adults to a time-ordered feed cut time on the apps sharply, but did not change their political attitudes over three months.",
       "lines": [
@@ -6313,6 +6618,81 @@
       "evidence": "hale-2015-screen-sleep-review#fig1 | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1655",
+      "wording": "Around one in four young people reported cyberbullying, and it was consistently linked with depression.",
+      "lines": [
+        "Across studies there was a consistent link between cyberbullying and depression; links with other mental health problems were inconsistent.",
+        "Young people most often responded passively, with a widespread lack of awareness or confidence that anything could be done.",
+        "Results not pooled.",
+        "Over half the studies were from the United States."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hamm-2015-cyberbullying-prevalence-review | Hamm MP, Newton AS, Chisholm A, Shulhan J, Milne A, Sundar P et al. (2015). Prevalence and Effect of Cyberbullying on Children and Young People. JAMA Pediatrics. doi:10.1001/jamapediatrics.2015.0944 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1656",
+      "wording": "The median reported prevalence of cyberbullying across studies was 23.0%.",
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hamm-2015-cyberbullying-prevalence-review#fig1 | Hamm MP, Newton AS, Chisholm A, Shulhan J, Milne A, Sundar P et al. (2015). Prevalence and Effect of Cyberbullying on Children and Young People. JAMA Pediatrics. doi:10.1001/jamapediatrics.2015.0944 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1657",
+      "wording": "YouTube's recommendations rarely came from problematic channels, but over a third of test accounts still met them.",
+      "lines": [
+        "YouTube recommended content that matched users' politics, and recommendations did not become meaningfully more extreme deeper in a viewing trail.",
+        "Automated accounts, not real users.",
+        "Political content; not designed around children."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "haroon-2023-youtube-recommendation-audit | Haroon M, Wojcieszak M, Chhabra A, Liu X, Mohapatra P, Shafiq Z (2023). Auditing YouTube’s recommendation system for ideologically congenial, extreme, and problematic recommendations. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2213020120 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1658",
+      "wording": "Recommendations from problematic channels were at most 2.5% of the total, yet were encountered by over 36.1% of the test accounts.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "haroon-2023-youtube-recommendation-audit#fig1 | Haroon M, Wojcieszak M, Chhabra A, Liu X, Mohapatra P, Shafiq Z (2023). Auditing YouTube’s recommendation system for ideologically congenial, extreme, and problematic recommendations. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2213020120 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1557",
       "wording": "Misogynist influencer content appealed to boys by playing on their fears about money and status, and was often treated as humour.",
       "lines": [
@@ -6333,6 +6713,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "haslop-2024-teen-boys-misogynist-influencer | Haslop C, Ringrose J, Cambazoglu I, Milne B (2024). Mainstreaming the Manosphere’s Misogyny Through Affective Homosocial Currencies: Exploring How Teen Boys Navigate the Andrew Tate Effect. Social Media + Society. doi:10.1177/20563051241228811 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1659",
+      "wording": "How much hateful material young people saw online varied by country, and laws against hate speech may help explain why.",
+      "lines": [
+        "Exposure varied significantly between countries even after allowing for individual habits, and the data best fitted the idea that anti-hate-speech laws offer some protection against exposure.",
+        "Only four countries.",
+        "Snapshot surveys."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hawdon-2017-online-hate-four-nations | Hawdon J, Oksanen A, Räsänen P (2017). Exposure to Online Hate in Four Nations: A Cross-National Consideration. Deviant Behavior. doi:10.1080/01639625.2016.1196985 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1483",
@@ -6552,6 +6953,28 @@
       "evidence": "holland-2016-sns-body-image-review | Holland G, Tiggemann M (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. Body Image. doi:10.1016/j.bodyim.2016.02.008 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1660",
+      "wording": "Viewing of far-right videos on YouTube stayed small, and there was little sign the recommendation algorithm was pushing people towards it.",
+      "lines": [
+        "The far-right viewing community was small and not growing over the period, while an anti-woke community was growing.",
+        "The study found little evidence that YouTube's recommendation algorithm was driving attention to this content.",
+        "Adults, not children.",
+        "One platform, before short videos took off."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "hosseinmardi-2021-youtube-radical-content-consumption | Hosseinmardi H, Ghasemian A, Clauset A, Mobius M, Rothschild DM, Watts DJ (2021). Examining the consumption of radical content on YouTube. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2101967118 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1634",
       "wording": "Young children showed better self-control after playing an educational app than after watching a cartoon.",
       "lines": [
@@ -6614,6 +7037,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hunt-2018-no-more-fomo | Hunt MG, Marx R, Lipson C, Young J (2018). No More FOMO: Limiting Social Media Decreases Loneliness and Depression. Journal of Social and Clinical Psychology. doi:10.1521/jscp.2018.37.10.751 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1678",
+      "wording": "Twitter's algorithm amplified some political content more than others.",
+      "lines": [
+        "A massive-scale experiment found the algorithmic feed amplified political content, with the political right receiving higher amplification than the left.",
+        "Adults.",
+        "Run by the platform's own researchers."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "husz-r-2022-twitter-algorithmic-amplification | Huszár F, Ktena SI, O’Brien C, Belli L, Schlaikjer A, Hardt M (2022). Algorithmic amplification of politics on Twitter. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2025334119 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1311",
@@ -6752,6 +7196,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "jakesch-2023-ai-language-heuristics | Jakesch M, Hancock JT, Naaman M (2023). Human heuristics for AI-generated language are flawed. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2208839120 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1661",
+      "wording": "Older adults with weaker thinking skills, lower wellbeing and lower literacy were more open to scams.",
+      "lines": [
+        "Older age and lower cognitive function, psychological wellbeing and literacy were markers of greater susceptibility to scams.",
+        "Self-reported susceptibility, not actual losses.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "james-2014-older-adults-scam-susceptibility | James BD, Boyle PA, Bennett DA (2014). Correlates of Susceptibility to Scams in Older Adults Without Dementia. Journal of Elder Abuse & Neglect. doi:10.1080/08946566.2013.821809 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1312",
@@ -7246,6 +7711,28 @@
       "evidence": "kurian-2025-empathy-gap | Kurian N (2025). ‘No, Alexa, no!’: designing child-safe AI and protecting children from the risks of the ‘empathy gap’ in large language models. Learning, Media and Technology. doi:10.1080/17439884.2024.2367052 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1679",
+      "wording": "Adults felt less focused and more restless in a week with phone alerts on than in a week with them off.",
+      "lines": [
+        "Participants reported higher inattention and hyperactivity when phone alerts were on than when they were off.",
+        "Higher inattention in turn predicted lower productivity and wellbeing.",
+        "Adults, not children.",
+        "Self-reported outcomes."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kushlev-2016-phone-notifications-inattention | Kushlev K, Proulx J, Dunn EW (2016). \"Silence Your Phones\". Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems. doi:10.1145/2858036.2858359 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1414",
       "wording": "Young people with emotional problems or a taste for risk see more harmful content online, and good family relationships seem to protect them.",
       "lines": [
@@ -7373,6 +7860,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "laun-2025-chatbots-education-meta | Laun M, Wolff F (2025). Chatbots in education: Hype or help? A meta-analysis. Learning and Individual Differences. doi:10.1016/j.lindif.2025.102646 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1662",
+      "wording": "Parents' Instagram photos of children look like old family albums, but there are far more of them, covering everyday life.",
+      "lines": [
+        "Family photos on Instagram were still dominated by idealised images of the happy family and the cute child, while frequent sharing created a more mundane record of daily life.",
+        "The authors noted a tension between parents using social media to show good parenting and managing their child's identity.",
+        "Public hashtagged photos only.",
+        "Does not ask parents or children."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "le-2017-instagram-family-snapshot | Le Moignan E, Lawson S, Rowland DA, Mahoney J, Briggs P (2017). Has Instagram Fundamentally Altered the 'Family Snapshot'?. Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3025453.3025928 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1439",
@@ -7560,6 +8069,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "liu-2016-screen-time-depression-dose-response | Liu M, Wu L, Yao S (2016). Dose–response association of screen time-based sedentary behaviour in children and adolescents and depression: a meta-analysis of observational studies. British Journal of Sports Medicine. doi:10.1136/bjsports-2015-095084 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1680",
+      "wording": "Parents preferred talking and shared use over filters, but only limits on chatting with others online went with fewer risks.",
+      "lines": [
+        "Parents favoured active co-use and rules over technical restrictions such as filters or monitoring software.",
+        "Restricting online peer-to-peer contact was linked with less risk, while other strategies, including co-use, were not.",
+        "Before smartphones were common.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "livingstone-2008-parental-mediation-internet | Livingstone S, Helsper EJ (2008). Parental Mediation of Children's Internet Use. Journal of Broadcasting & Electronic Media. doi:10.1080/08838150802437396 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1608",
@@ -7938,6 +8469,27 @@
       "evidence": "marciano-2020-cyberbullying-longitudinal-meta | Marciano L, Schulz PJ, Camerini AL (2020). Cyberbullying Perpetration and Victimization in Youth: A Meta-Analysis of Longitudinal Studies. Journal of Computer-Mediated Communication. doi:10.1093/jcmc/zmz031 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1681",
+      "wording": "People made up for interruptions by working faster, but felt more stressed and frustrated.",
+      "lines": [
+        "People completed interrupted tasks in less time with no loss of quality, but reported more stress, frustration, time pressure and effort.",
+        "Adults.",
+        "Lab task."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mark-2008-cost-of-interruptions | Mark G, Gudith D, Klocke U (2008). The cost of interrupted work. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems. doi:10.1145/1357054.1357072 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1321",
       "wording": "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep.",
       "lines": [
@@ -8238,6 +8790,28 @@
       "evidence": "modecki-2014-bullying-prevalence-contexts | Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC (2014). Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2014.06.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1682",
+      "wording": "Students who took notes on laptops understood less than those who wrote by hand, because they copied word for word.",
+      "lines": [
+        "Students who took notes on laptops performed worse on conceptual questions than those who took notes by hand.",
+        "Laptop note-takers tended to transcribe lectures verbatim rather than put ideas in their own words.",
+        "University students.",
+        "Lab lectures."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "mueller-2014-laptop-versus-longhand-notes | Mueller PA, Oppenheimer DM (2014). The Pen Is Mightier Than the Keyboard. Psychological Science. doi:10.1177/0956797614524581 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1637",
       "wording": "Toddlers learned from live video chat with a responsive adult, but not from the same person on pre-recorded video.",
       "lines": [
@@ -8472,6 +9046,28 @@
       "evidence": "nikkelen-2014-media-adhd | Nikkelen SWC, Valkenburg PM, Huizinga M, Bushman BJ (2014). Media use and ADHD-related behaviors in children and adolescents: A meta-analysis.. Developmental Psychology. doi:10.1037/a0037318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1683",
+      "wording": "Parents guide young children online with co-use, talk and rules, plus supervision and technical safety steps.",
+      "lines": [
+        "Parents used five strategies: co-use, active mediation, restrictive mediation, supervision and technical safety guidance.",
+        "Parents used more mediation when they expected the internet to have effects, particularly negative ones.",
+        "One country.",
+        "Self-reported by parents."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nikken-2014-parental-mediation-young-children | Nikken P, Jansz J (2014). Developing scales to measure parental mediation of young children's internet use. Learning, Media and Technology. doi:10.1080/17439884.2013.782038 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1446",
       "wording": "Scam messages work by targeting particular psychological weak spots, such as time pressure that pushes people to act before thinking.",
       "lines": [
@@ -8527,6 +9123,49 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "noy-2023-chatgpt-productivity#fig1 | Noy S, Zhang W (2023). Experimental evidence on the productivity effects of generative artificial intelligence. Science. doi:10.1126/science.adh2586 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1684",
+      "wording": "Most of what people saw on Facebook came from like-minded sources, but cutting it back did not change their attitudes.",
+      "lines": [
+        "Content from like-minded sources made up the majority of what US adults saw on Facebook, though political news was a small fraction.",
+        "Reducing like-minded content by about a third lowered exposure to uncivil language but had no measurable effect on eight attitude measures.",
+        "Adults only.",
+        "One election period."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nyhan-2023-facebook-like-minded-sources | Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P, Chen AY et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature. doi:10.1038/s41586-023-06297-w Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1685",
+      "wording": "Online incel communities were built around beliefs that cast women as the enemy and men as oppressed, with a strand favouring violence.",
+      "lines": [
+        "The communities were structured around five themes, including women as naturally evil, male oppression, legitimising masculinity and violence.",
+        "Two forums only.",
+        "Adult posters; ages not known."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "o-malley-2022-incel-subculture-posts | O’Malley RL, Holt K, Holt TJ (2022). An Exploration of the Involuntary Celibate (Incel) Subculture Online. Journal of Interpersonal Violence. doi:10.1177/0886260520959625 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1356",
@@ -8677,6 +9316,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "ofcom-2025-children-media-literacy#fig3 | Ofcom (2025). Children's Media Literacy Report 2025 (Children and parents: media use and attitudes). Ofcom. https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025 Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1686",
+      "wording": "People who juggled lots of media at once were more easily distracted and worse at switching tasks.",
+      "lines": [
+        "Heavy media multitaskers were more susceptible to distraction and performed worse on a test of task switching.",
+        "Compares groups; cannot show cause.",
+        "Small samples."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ophir-2009-media-multitaskers-control | Ophir E, Nass C, Wagner AD (2009). Cognitive control in media multitaskers. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.0903620106 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1547",
@@ -8901,6 +9561,28 @@
       "evidence": "paulich-2021-abcd-screen-time | Paulich KN, Ross JM, Lessem JM, Hewitt JK (2021). Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study. PLOS ONE. doi:10.1371/journal.pone.0256591 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1687",
+      "wording": "A gentle nudge to think about accuracy improved the quality of news people went on to share.",
+      "lines": [
+        "Whether a headline was true had little effect on whether people intended to share it, even though it strongly affected whether they judged it accurate.",
+        "Subtly shifting attention to accuracy increased the quality of news people later shared, including in a field experiment on Twitter.",
+        "Adults.",
+        "Effects measured on sharing, not belief."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "pennycook-2021-accuracy-prompts-misinformation | Pennycook G, Epstein Z, Mosleh M, Arechar AA, Eckles D, Rand DG (2021). Shifting attention to accuracy can reduce misinformation online. Nature. doi:10.1038/s41586-021-03344-2 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1326",
       "wording": "When teenagers stopped using screens after nine at night, they fell asleep earlier, slept longer and were more alert the next day.",
       "lines": [
@@ -8972,6 +9654,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "pew-2025-teens-social-media-ai-chatbots#fig2 | Faverio M, Sidoti O (Pew Research Center) (2025). Teens, Social Media and AI Chatbots 2025. Pew Research Center. https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1688",
+      "wording": "School programmes modestly reduced both cyberbullying and being cyberbullied.",
+      "lines": [
+        "Programmes significantly reduced cyberbullying perpetration and victimisation, with small effects.",
+        "Small effects.",
+        "Few clear differences between programme types."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "polanin-2022-cyberbullying-programmes-meta | Polanin JR, Espelage DL, Grotpeter JK, Ingram K, Michaelson L, Spinney E et al. (2022). A Systematic Review and Meta-analysis of Interventions to Decrease Cyberbullying Perpetration and Victimization. Prevention Science. doi:10.1007/s11121-021-01259-y Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1561",
@@ -9183,6 +9886,27 @@
       "evidence": "przybylski-2017-goldilocks | Przybylski AK, Weinstein N (2017). A Large-Scale Test of the Goldilocks Hypothesis. Psychological Science. doi:10.1177/0956797616678438 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1689",
+      "wording": "Teenagers who played violent games were no more aggressive, by their carers' accounts, in a preregistered study.",
+      "lines": [
+        "Recent violent game play was not related to carer-rated aggressive behaviour, with no tipping point, following a preregistered analysis plan.",
+        "A single point in time.",
+        "Aggression reported by carers."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "przybylski-2019-violent-games-registered-report | Przybylski AK, Weinstein N (2019). Violent video game engagement is not associated with adolescents' aggressive behaviour: evidence from a registered report. Royal Society Open Science. doi:10.1098/rsos.171474 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1330",
       "wording": "Teenagers who used many digital media activities very often were a little more likely to develop ADHD symptoms over two years.",
       "lines": [
@@ -9312,6 +10036,42 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "radesky-2022-manipulative-design-apps#fig1 | Radesky J, Hiniker A, McLaren C, Akgun E, Schaller A, Weeks HM et al. (2022). Prevalence and Characteristics of Manipulative Design in Mobile Applications Used by Children. JAMA Network Open. doi:10.1001/jamanetworkopen.2022.17641 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1663",
+      "wording": "Posts attacking the other side were much more likely to be shared, more than emotional language alone.",
+      "lines": [
+        "Adult political content.",
+        "Shows what spreads, not why."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "rathje-2021-out-group-animosity-engagement | Rathje S, Van Bavel JJ, van der Linden S (2021). Out-group animosity drives engagement on social media. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2024292118 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1664",
+      "wording": "Posts about political opponents were substantially more likely to be shared, an effect much stronger than emotional language.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "rathje-2021-out-group-animosity-engagement#fig1 | Rathje S, Van Bavel JJ, van der Linden S (2021). Out-group animosity drives engagement on social media. Proceedings of the National Academy of Sciences. doi:10.1073/pnas.2024292118 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1419",
@@ -10476,6 +11236,28 @@
       "evidence": "vaccari-2020-deepfakes-uncertainty-trust | Vaccari C, Chadwick A (2020). Deepfakes and Disinformation: Exploring the Impact of Synthetic Political Video on Deception, Uncertainty, and Trust in News. Social Media + Society. doi:10.1177/2056305120903408 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1665",
+      "wording": "Chatting online with existing friends went with closer friendships, but chatting mainly with strangers did not.",
+      "lines": [
+        "Online communication was linked with closer friendships, but only for young people who mainly talked with existing friends rather than strangers.",
+        "Socially anxious young people went online to talk less often, but valued the internet more for sharing personal things.",
+        "Before social media apps.",
+        "Cannot show cause."
+      ],
+      "sources": [
+        "content/research/library/wellbeing.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "valkenburg-2007-online-communication-friend-closeness | Valkenburg PM, Peter J (2007). Preadolescents' and adolescents' online communication and their closeness to friends.. Developmental Psychology. doi:10.1037/0012-1649.43.2.267 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1628",
       "wording": "For most teenagers social media had little or no effect on self-esteem, but a small minority were helped and a slightly larger minority harmed.",
       "lines": [
@@ -10597,6 +11379,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "viner-2019-our-futures-social-media | Viner RM, Gireesh A, Stiglic N, Hudson LD, Goddings AL, Ward JL et al. (2019). Roles of cyberbullying, sleep, and physical activity in mediating the effects of social media use on mental health and wellbeing among young people in England: a secondary analysis of longitudinal data. The Lancet Child & Adolescent Health. doi:10.1016/S2352-4642(19)30186-5 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1666",
+      "wording": "False news reached more people, and spread faster, than true news.",
+      "lines": [
+        "False news reached more people than the truth and spread faster; the top false stories reached up to 100,000 people, while true ones rarely passed 1,000.",
+        "The novelty of false stories and people's emotional reactions may explain the difference.",
+        "One platform.",
+        "Data end in 2017."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "vosoughi-2018-false-news-spreads-faster | Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science. doi:10.1126/science.aap9559 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1361",

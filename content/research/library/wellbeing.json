@@ -383,6 +383,87 @@
       "doi": "10.1016/j.chb.2014.05.036"
     },
     {
+      "id": "valkenburg-2007-online-communication-friend-closeness",
+      "title": "Preadolescents' and adolescents' online communication and their closeness to friends.",
+      "publisher": "Developmental Psychology",
+      "published": "2007",
+      "url": "https://doi.org/10.1037/0012-1649.43.2.267",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Survey of online chat, closeness to friends and social anxiety.",
+      "topics": [
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2007,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Chatting online with existing friends went with closer friendships, but chatting mainly with strangers did not.",
+      "authors": "Valkenburg PM, Peter J",
+      "venue": "Developmental Psychology",
+      "caveats": [
+        "Before social media apps.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "valkenburg-2007-online-communication-friend-closeness-1",
+          "statement": "Online communication was linked with closer friendships, but only for young people who mainly talked with existing friends rather than strangers.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "794 preteens and teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Psychology, 2007",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey from the instant messaging era."
+        },
+        {
+          "id": "valkenburg-2007-online-communication-friend-closeness-2",
+          "statement": "Socially anxious young people went online to talk less often, but valued the internet more for sharing personal things.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "794 preteens and teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Psychology, 2007",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 794,
+        "unit": "preteens and teenagers"
+      },
+      "doi": "10.1037/0012-1649.43.2.267"
+    },
+    {
       "id": "champion-2023-health4life-trial",
       "title": "Health4Life eHealth intervention to modify multiple lifestyle risk behaviours among adolescent students in Australia: a cluster-randomised controlled trial",
       "publisher": "The Lancet Digital Health",

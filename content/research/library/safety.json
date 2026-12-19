@@ -86,6 +86,69 @@
       "keyClaim": "li-2024-bullying-cyberbullying-meta-1"
     },
     {
+      "id": "polanin-2022-cyberbullying-programmes-meta",
+      "title": "A Systematic Review and Meta-analysis of Interventions to Decrease Cyberbullying Perpetration and Victimization",
+      "publisher": "Prevention Science",
+      "published": "2022-04",
+      "url": "https://doi.org/10.1007/s11121-021-01259-y",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of programmes to reduce cyberbullying, including unpublished studies.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "School programmes modestly reduced both cyberbullying and being cyberbullied.",
+      "authors": "Polanin JR, Espelage DL, Grotpeter JK, Ingram K, Michaelson L, Spinney E et al.",
+      "venue": "Prevention Science",
+      "caveats": [
+        "Small effects.",
+        "Few clear differences between programme types."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "polanin-2022-cyberbullying-programmes-meta-1",
+          "statement": "Programmes significantly reduced cyberbullying perpetration and victimisation, with small effects.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "45,371 school-age participants in 50 studies",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Prevention Science, 2022-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large, transparent meta-analysis including unpublished studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 50,
+        "unit": "studies"
+      },
+      "doi": "10.1007/s11121-021-01259-y",
+      "pmid": "34159506"
+    },
+    {
       "id": "fraguas-2021-anti-bullying-rcts",
       "title": "Assessment of School Anti-Bullying Interventions",
       "publisher": "JAMA Pediatrics",
@@ -372,6 +435,116 @@
         "unit": "students at 22 schools"
       },
       "doi": "10.3390/ijerph16040580"
+    },
+    {
+      "id": "hamm-2015-cyberbullying-prevalence-review",
+      "title": "Prevalence and Effect of Cyberbullying on Children and Young People",
+      "publisher": "JAMA Pediatrics",
+      "published": "2015-08-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.0944",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies on cyberbullying through social media and health, described rather than pooled.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Around one in four young people reported cyberbullying, and it was consistently linked with depression.",
+      "authors": "Hamm MP, Newton AS, Chisholm A, Shulhan J, Milne A, Sundar P et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "Results not pooled.",
+        "Over half the studies were from the United States."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-1",
+          "statement": "The median reported prevalence of cyberbullying across studies was 23.0%.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "36 studies of children and teenagers",
+          "figure": {
+            "value": 23.0,
+            "unit": "%",
+            "of": "median reported prevalence of cyberbullying"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "Many studies, but definitions and measures varied widely."
+        },
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-2",
+          "statement": "Across studies there was a consistent link between cyberbullying and depression; links with other mental health problems were inconsistent.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review of mostly snapshot studies."
+        },
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-3",
+          "statement": "Young people most often responded passively, with a widespread lack of awareness or confidence that anything could be done.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Drawn from a subset of studies."
+        }
+      ],
+      "lastSearch": "Studies from 2000 to 2014",
+      "sample": {
+        "n": 36,
+        "unit": "studies"
+      },
+      "doi": "10.1001/jamapediatrics.2015.0944",
+      "keyClaim": "hamm-2015-cyberbullying-prevalence-review-1"
     },
     {
       "id": "kowalski-2014-cyberbullying-meta",
@@ -914,6 +1087,64 @@
         }
       ],
       "doi": "10.1787/9b8f222e-en"
+    },
+    {
+      "id": "hawdon-2017-online-hate-four-nations",
+      "title": "Exposure to Online Hate in Four Nations: A Cross-National Consideration",
+      "publisher": "Deviant Behavior",
+      "published": "2017-03-04",
+      "url": "https://doi.org/10.1080/01639625.2016.1196985",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Surveys comparing who saw hateful material online, within and between countries.",
+      "topics": [
+        "harmful-content",
+        "extremism-and-misogyny",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "How much hateful material young people saw online varied by country, and laws against hate speech may help explain why.",
+      "authors": "Hawdon J, Oksanen A, Räsänen P",
+      "venue": "Deviant Behavior",
+      "caveats": [
+        "Only four countries.",
+        "Snapshot surveys."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hawdon-2017-online-hate-four-nations-1",
+          "statement": "Exposure varied significantly between countries even after allowing for individual habits, and the data best fitted the idea that anti-hate-speech laws offer some protection against exposure.",
+          "question": "How often do children see harmful content, and what does it do?",
+          "population": "Young people and young adults in four countries",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Deviant Behavior, 2017-03-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Four countries; the law explanation is the best fit, not proven."
+        }
+      ],
+      "doi": "10.1080/01639625.2016.1196985"
     },
     {
       "id": "evans-2023-livestream-food-marketing",
@@ -1527,6 +1758,86 @@
         "unit": "children aged 6 to 10"
       },
       "doi": "10.1145/3290605.3300336"
+    },
+    {
+      "id": "binns-2018-app-third-party-tracking",
+      "title": "Third Party Tracking in the Mobile Ecosystem",
+      "publisher": "Proceedings of the 10th ACM Conference on Web Science",
+      "published": "2018-05-15",
+      "url": "https://doi.org/10.1145/3201064.3201089",
+      "kind": "study",
+      "where": "United States and United Kingdom",
+      "method": "Automated analysis of which third-party trackers each app contained.",
+      "topics": [
+        "privacy-and-data"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States and United Kingdom",
+      "headline": "Most apps contained third-party trackers, and apps aimed at children were among the worst.",
+      "authors": "Binns R, Lyngs U, Van Kleek M, Zhao J, Libert T, Shadbolt N",
+      "venue": "Proceedings of the 10th ACM Conference on Web Science",
+      "caveats": [
+        "Android only.",
+        "Before newer privacy rules for children's apps."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "binns-2018-app-third-party-tracking-1",
+          "statement": "Most apps contained third-party tracking, with a few dominant trackers covering a large share.",
+          "question": "What happens to children's data online?",
+          "population": "959,000 apps from the US and UK Google Play stores",
+          "geography": "United States and United Kingdom",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 10th ACM Conference on Web Science, 2018-05-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A very large automated scan, but of one app store in 2017 to 2018."
+        },
+        {
+          "id": "binns-2018-app-third-party-tracking-2",
+          "statement": "News apps and apps targeted at children appeared to be among the worst for the number of trackers.",
+          "question": "What happens to children's data online?",
+          "population": "959,000 apps from the US and UK Google Play stores",
+          "geography": "United States and United Kingdom",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 10th ACM Conference on Web Science, 2018-05-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Same scan."
+        }
+      ],
+      "sample": {
+        "n": 959000,
+        "unit": "apps"
+      },
+      "doi": "10.1145/3201064.3201089"
     },
     {
       "id": "reyes-2018-childrens-apps-tracking",

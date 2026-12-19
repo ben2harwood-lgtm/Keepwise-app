@@ -539,6 +539,172 @@
       "doi": "10.1145/2998181.2998352"
     },
     {
+      "id": "nikken-2014-parental-mediation-young-children",
+      "title": "Developing scales to measure parental mediation of young children's internet use",
+      "publisher": "Learning, Media and Technology",
+      "published": "2014-04-03",
+      "url": "https://doi.org/10.1080/17439884.2013.782038",
+      "kind": "survey",
+      "where": "Netherlands",
+      "method": "Internet survey of how parents guide young children's internet use.",
+      "topics": [
+        "parental-controls",
+        "family-media-plans"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "parents"
+      ],
+      "year": 2014,
+      "design": "survey",
+      "country": "Netherlands",
+      "headline": "Parents guide young children online with co-use, talk and rules, plus supervision and technical safety steps.",
+      "authors": "Nikken P, Jansz J",
+      "venue": "Learning, Media and Technology",
+      "caveats": [
+        "One country.",
+        "Self-reported by parents."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nikken-2014-parental-mediation-young-children-1",
+          "statement": "Parents used five strategies: co-use, active mediation, restrictive mediation, supervision and technical safety guidance.",
+          "question": "Do parental controls work?",
+          "population": "792 Dutch parents of children aged 2 to 12",
+          "geography": "Netherlands",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Learning, Media and Technology, 2014-04-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One national online survey."
+        },
+        {
+          "id": "nikken-2014-parental-mediation-young-children-2",
+          "statement": "Parents used more mediation when they expected the internet to have effects, particularly negative ones.",
+          "question": "Do parental controls work?",
+          "population": "792 Dutch parents of children aged 2 to 12",
+          "geography": "Netherlands",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Learning, Media and Technology, 2014-04-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 792,
+        "unit": "parents of children aged 2 to 12"
+      },
+      "doi": "10.1080/17439884.2013.782038"
+    },
+    {
+      "id": "livingstone-2008-parental-mediation-internet",
+      "title": "Parental Mediation of Children's Internet Use",
+      "publisher": "Journal of Broadcasting & Electronic Media",
+      "published": "2008-11-07",
+      "url": "https://doi.org/10.1080/08838150802437396",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Survey of the strategies parents used to guide teenagers online and the risks teenagers met.",
+      "topics": [
+        "parental-controls",
+        "talking-with-children"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2008,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "Parents preferred talking and shared use over filters, but only limits on chatting with others online went with fewer risks.",
+      "authors": "Livingstone S, Helsper EJ",
+      "venue": "Journal of Broadcasting & Electronic Media",
+      "caveats": [
+        "Before smartphones were common.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "livingstone-2008-parental-mediation-internet-1",
+          "statement": "Parents favoured active co-use and rules over technical restrictions such as filters or monitoring software.",
+          "question": "Do parental controls work?",
+          "population": "A national survey of 1,511 children and 906 parents",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Broadcasting & Electronic Media, 2008-11-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One national survey from 2008."
+        },
+        {
+          "id": "livingstone-2008-parental-mediation-internet-2",
+          "statement": "Restricting online peer-to-peer contact was linked with less risk, while other strategies, including co-use, were not.",
+          "question": "Do parental controls work?",
+          "population": "A national survey of 1,511 children and 906 parents",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2008",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Broadcasting & Electronic Media, 2008-11-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey; cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 1511,
+        "unit": "children and teenagers"
+      },
+      "doi": "10.1080/08838150802437396"
+    },
+    {
       "id": "mcdaniel-2018-technoference-behaviour",
       "title": "Technoference: Parent Distraction With Technology and Associations With Child Behavior Problems",
       "publisher": "Child Development",
@@ -597,6 +763,87 @@
         "unit": "families"
       },
       "doi": "10.1111/cdev.12822"
+    },
+    {
+      "id": "le-2017-instagram-family-snapshot",
+      "title": "Has Instagram Fundamentally Altered the 'Family Snapshot'?",
+      "publisher": "Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems",
+      "published": "2017-05-02",
+      "url": "https://doi.org/10.1145/3025453.3025928",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Qualitative visual analysis of how parents present their families on Instagram.",
+      "topics": [
+        "parents-own-use",
+        "privacy-and-data"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Parents' Instagram photos of children look like old family albums, but there are far more of them, covering everyday life.",
+      "authors": "Le Moignan E, Lawson S, Rowland DA, Mahoney J, Briggs P",
+      "venue": "Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Public hashtagged photos only.",
+        "Does not ask parents or children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "le-2017-instagram-family-snapshot-1",
+          "statement": "Family photos on Instagram were still dominated by idealised images of the happy family and the cute child, while frequent sharing created a more mundane record of daily life.",
+          "question": "Does our own phone use affect our children?",
+          "population": "4,000 Instagram photos collected through parenting and child hashtags",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems, 2017-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A qualitative analysis of public hashtagged photos."
+        },
+        {
+          "id": "le-2017-instagram-family-snapshot-2",
+          "statement": "The authors noted a tension between parents using social media to show good parenting and managing their child's identity.",
+          "question": "Does our own phone use affect our children?",
+          "population": "4,000 Instagram photos collected through parenting and child hashtags",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems, 2017-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors' interpretation."
+        }
+      ],
+      "sample": {
+        "n": 4000,
+        "unit": "Instagram photos"
+      },
+      "doi": "10.1145/3025453.3025928"
     },
     {
       "id": "radesky-2014-caregiver-phones-meals",

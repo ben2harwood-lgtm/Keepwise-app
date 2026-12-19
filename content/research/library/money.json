@@ -1253,6 +1253,66 @@
         "unit": "adult participants"
       },
       "doi": "10.1108/JFC-10-2017-0095"
+    },
+    {
+      "id": "james-2014-older-adults-scam-susceptibility",
+      "title": "Correlates of Susceptibility to Scams in Older Adults Without Dementia",
+      "publisher": "Journal of Elder Abuse & Neglect",
+      "published": "2014-03-15",
+      "url": "https://doi.org/10.1080/08946566.2013.821809",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Linked a short self-report measure of scam susceptibility with age, thinking skills, wellbeing, support and literacy.",
+      "topics": [
+        "scams",
+        "older-relatives"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2014,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Older adults with weaker thinking skills, lower wellbeing and lower literacy were more open to scams.",
+      "authors": "James BD, Boyle PA, Bennett DA",
+      "venue": "Journal of Elder Abuse & Neglect",
+      "caveats": [
+        "Self-reported susceptibility, not actual losses.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "james-2014-older-adults-scam-susceptibility-1",
+          "statement": "Older age and lower cognitive function, psychological wellbeing and literacy were markers of greater susceptibility to scams.",
+          "question": "How big is fraud, and what helps people avoid it?",
+          "population": "639 older adults without dementia living in the community",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2014-03-15",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot study using a self-report measure."
+        }
+      ],
+      "sample": {
+        "n": 639,
+        "unit": "older adults without dementia"
+      },
+      "doi": "10.1080/08946566.2013.821809"
     }
   ]
 }

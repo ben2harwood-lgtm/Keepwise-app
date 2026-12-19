@@ -63,6 +63,244 @@
       "doi": "10.3390/soc15110301"
     },
     {
+      "id": "chen-2023-youtube-subscriptions-extremist-channels",
+      "title": "Subscriptions and external links help drive resentful users to alternative and extremist YouTube channels",
+      "publisher": "Science Advances",
+      "published": "2023-09",
+      "url": "https://doi.org/10.1126/sciadv.add8080",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Paired survey answers with real YouTube viewing data.",
+      "topics": [
+        "algorithms-and-feeds",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Viewing of extremist YouTube channels was concentrated in a small group who subscribed to them, not driven by recommendations.",
+      "authors": "Chen AY, Nyhan B, Reifler J, Robertson RE, Wilson C",
+      "venue": "Science Advances",
+      "caveats": [
+        "Adults.",
+        "One year of data."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "chen-2023-youtube-subscriptions-extremist-channels-1",
+          "statement": "Exposure to alternative and extremist channel videos was heavily concentrated among a small group of people with high prior resentment, who often subscribed to the channels.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "1,181 adults from a representative sample who shared their browsing data",
+          "geography": "Not stated in the abstract",
+          "period": "2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science Advances, 2023-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Real viewing data, but one year and adults only."
+        },
+        {
+          "id": "chen-2023-youtube-subscriptions-extremist-channels-2",
+          "statement": "Non-subscribers rarely saw or followed recommendations to these channels, suggesting the algorithm was not sending people down rabbit holes in 2020.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "1,181 adults from a representative sample who shared their browsing data",
+          "geography": "Not stated in the abstract",
+          "period": "2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science Advances, 2023-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Possibly reflects platform changes in 2019."
+        }
+      ],
+      "sample": {
+        "n": 1181,
+        "unit": "adults"
+      },
+      "doi": "10.1126/sciadv.add8080"
+    },
+    {
+      "id": "gonz-lez-bail-n-2023-facebook-news-segregation",
+      "title": "Asymmetric ideological segregation in exposure to political news on Facebook",
+      "publisher": "Science",
+      "published": "2023-07-28",
+      "url": "https://doi.org/10.1126/science.ade7138",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared the political news users could have seen, what their feeds showed and what they engaged with.",
+      "topics": [
+        "algorithms-and-feeds",
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Political news on Facebook was highly segregated, and most fact-checked false stories sat in one corner of it.",
+      "authors": "González-Bailón S, Lazer D, Barberá P, Zhang M, Allcott H, Brown T et al.",
+      "venue": "Science",
+      "caveats": [
+        "Adults.",
+        "Uses the platform's own fact-check labels."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "gonz-lez-bail-n-2023-facebook-news-segregation-1",
+          "statement": "Ideological segregation was high and increased from potential exposure, to what feeds showed, to what users engaged with.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Aggregated data on 208 million US Facebook users",
+          "geography": "United States",
+          "period": "2020 US election",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Platform-wide data, but one election and adults only."
+        },
+        {
+          "id": "gonz-lez-bail-n-2023-facebook-news-segregation-2",
+          "statement": "Most misinformation flagged by fact-checkers sat in a homogeneous corner of the news ecosystem consumed mainly by one political audience.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Aggregated data on 208 million US Facebook users",
+          "geography": "United States",
+          "period": "2020 US election",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Same data."
+        }
+      ],
+      "sample": {
+        "n": 208000000,
+        "unit": "Facebook users"
+      },
+      "doi": "10.1126/science.ade7138"
+    },
+    {
+      "id": "guess-2023-facebook-reshares-removed",
+      "title": "Reshares on social media amplify political news but do not detectably affect beliefs or opinions",
+      "publisher": "Science",
+      "published": "2023-07-28",
+      "url": "https://doi.org/10.1126/science.add8424",
+      "kind": "study",
+      "where": "United States",
+      "method": "Randomly removed reshared posts from users' feeds for three months.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Removing reshared posts cut people's exposure to political news, including from untrustworthy sources, but did not change their views.",
+      "authors": "Guess AM, Malhotra N, Pan J, Barberá P, Allcott H, Brown T et al.",
+      "venue": "Science",
+      "caveats": [
+        "Adults during one election.",
+        "Run with the platform's cooperation."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "guess-2023-facebook-reshares-removed-1",
+          "statement": "Removing reshares substantially reduced exposure to political news, including from untrustworthy sources, and reduced clicks and reactions.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Consenting US Facebook users during the 2020 election",
+          "geography": "United States",
+          "period": "3 months in 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large randomised trial on the real platform."
+        },
+        {
+          "id": "guess-2023-facebook-reshares-removed-2",
+          "statement": "It did not significantly affect political polarisation or individual political attitudes, though news knowledge fell.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Consenting US Facebook users during the 2020 election",
+          "geography": "United States",
+          "period": "3 months in 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Science, 2023-07-28",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Randomised, but one election and adults only."
+        }
+      ],
+      "doi": "10.1126/science.add8424"
+    },
+    {
       "id": "guess-2023-feed-algorithm-experiment",
       "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
       "publisher": "Science",
@@ -137,6 +375,417 @@
         }
       ],
       "doi": "10.1126/science.abp9364"
+    },
+    {
+      "id": "haroon-2023-youtube-recommendation-audit",
+      "title": "Auditing YouTube’s recommendation system for ideologically congenial, extreme, and problematic recommendations",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2023-12-12",
+      "url": "https://doi.org/10.1073/pnas.2213020120",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "An audit that used 100,000 automated accounts to watch video trails and record what YouTube recommended next.",
+      "topics": [
+        "algorithms-and-feeds",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "YouTube's recommendations rarely came from problematic channels, but over a third of test accounts still met them.",
+      "authors": "Haroon M, Wojcieszak M, Chhabra A, Liu X, Mohapatra P, Shafiq Z",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Automated accounts, not real users.",
+        "Political content; not designed around children."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "haroon-2023-youtube-recommendation-audit-1",
+          "statement": "YouTube recommended content that matched users' politics, and recommendations did not become meaningfully more extreme deeper in a viewing trail.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Automated 'sock puppet' accounts set up with different political leanings",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2023-12-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large controlled audit, but of automated accounts, not real viewers."
+        },
+        {
+          "id": "haroon-2023-youtube-recommendation-audit-2",
+          "statement": "Recommendations from problematic channels were at most 2.5% of the total, yet were encountered by over 36.1% of the test accounts.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Automated 'sock puppet' accounts set up with different political leanings",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2023-12-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "100,000 automated test accounts",
+          "figure": {
+            "value": 36.1,
+            "unit": "%",
+            "of": "of test accounts met problematic recommendations"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "A large controlled audit of one platform."
+        }
+      ],
+      "sample": {
+        "n": 100000,
+        "unit": "automated test accounts"
+      },
+      "doi": "10.1073/pnas.2213020120",
+      "keyClaim": "haroon-2023-youtube-recommendation-audit-2"
+    },
+    {
+      "id": "nyhan-2023-facebook-like-minded-sources",
+      "title": "Like-minded sources on Facebook are prevalent but not polarizing",
+      "publisher": "Nature",
+      "published": "2023-08-03",
+      "url": "https://doi.org/10.1038/s41586-023-06297-w",
+      "kind": "study",
+      "where": "United States",
+      "method": "Measured how much content came from like-minded sources, then reduced it by about a third for some users.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "United States",
+      "headline": "Most of what people saw on Facebook came from like-minded sources, but cutting it back did not change their attitudes.",
+      "authors": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P, Chen AY et al.",
+      "venue": "Nature",
+      "caveats": [
+        "Adults only.",
+        "One election period."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nyhan-2023-facebook-like-minded-sources-1",
+          "statement": "Content from like-minded sources made up the majority of what US adults saw on Facebook, though political news was a small fraction.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "All active adult US Facebook users, plus 23,377 in a field experiment",
+          "geography": "United States",
+          "period": "2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature, 2023-08-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "Data on the whole active adult user base."
+        },
+        {
+          "id": "nyhan-2023-facebook-like-minded-sources-2",
+          "statement": "Reducing like-minded content by about a third lowered exposure to uncivil language but had no measurable effect on eight attitude measures.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "All active adult US Facebook users, plus 23,377 in a field experiment",
+          "geography": "United States",
+          "period": "2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Nature, 2023-08-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large randomised experiment over one election period."
+        }
+      ],
+      "sample": {
+        "n": 23377,
+        "unit": "Facebook users"
+      },
+      "doi": "10.1038/s41586-023-06297-w"
+    },
+    {
+      "id": "husz-r-2022-twitter-algorithmic-amplification",
+      "title": "Algorithmic amplification of politics on Twitter",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2022-01-05",
+      "url": "https://doi.org/10.1073/pnas.2025334119",
+      "kind": "study",
+      "where": "International",
+      "method": "Compared users randomly kept on a time-ordered feed with users on the algorithmic feed.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "International",
+      "headline": "Twitter's algorithm amplified some political content more than others.",
+      "authors": "Huszár F, Ktena SI, O’Brien C, Belli L, Schlaikjer A, Hardt M",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Adults.",
+        "Run by the platform's own researchers."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "husz-r-2022-twitter-algorithmic-amplification-1",
+          "statement": "A massive-scale experiment found the algorithmic feed amplified political content, with the political right receiving higher amplification than the left.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Millions of Twitter users, with political parties in seven countries",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2022-01-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Very large randomised comparison run by the platform."
+        }
+      ],
+      "doi": "10.1073/pnas.2025334119"
+    },
+    {
+      "id": "hosseinmardi-2021-youtube-radical-content-consumption",
+      "title": "Examining the consumption of radical content on YouTube",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2021-08-10",
+      "url": "https://doi.org/10.1073/pnas.2101967118",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Tracked how users moved between communities of news videos over four years.",
+      "topics": [
+        "algorithms-and-feeds",
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2021,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Viewing of far-right videos on YouTube stayed small, and there was little sign the recommendation algorithm was pushing people towards it.",
+      "authors": "Hosseinmardi H, Ghasemian A, Clauset A, Mobius M, Rothschild DM, Watts DJ",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Adults, not children.",
+        "One platform, before short videos took off."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hosseinmardi-2021-youtube-radical-content-consumption-1",
+          "statement": "The far-right viewing community was small and not growing over the period, while an anti-woke community was growing.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "A large dataset of YouTube users' viewing histories across the political spectrum",
+          "geography": "Not stated in the abstract",
+          "period": "2016 to 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2021-08-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Viewing data from one platform; adults, not children."
+        },
+        {
+          "id": "hosseinmardi-2021-youtube-radical-content-consumption-2",
+          "statement": "The study found little evidence that YouTube's recommendation algorithm was driving attention to this content.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "A large dataset of YouTube users' viewing histories across the political spectrum",
+          "geography": "Not stated in the abstract",
+          "period": "2016 to 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2021-08-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Observed viewing, not a test of the algorithm itself."
+        }
+      ],
+      "doi": "10.1073/pnas.2101967118"
+    },
+    {
+      "id": "rathje-2021-out-group-animosity-engagement",
+      "title": "Out-group animosity drives engagement on social media",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2021-06-29",
+      "url": "https://doi.org/10.1073/pnas.2024292118",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed which political posts were shared most.",
+      "topics": [
+        "algorithms-and-feeds"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2021,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Posts attacking the other side were much more likely to be shared, more than emotional language alone.",
+      "authors": "Rathje S, Van Bavel JJ, van der Linden S",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "Adult political content.",
+        "Shows what spreads, not why."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "rathje-2021-out-group-animosity-engagement-1",
+          "statement": "Posts about political opponents were substantially more likely to be shared, an effect much stronger than emotional language.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "Political posts on Facebook and Twitter",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2021-06-29",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Observational analysis of political posts."
+        }
+      ],
+      "doi": "10.1073/pnas.2024292118"
+    },
+    {
+      "id": "brady-2017-moral-emotion-spread",
+      "title": "Emotion shapes the diffusion of moralized content in social networks",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "published": "2017-07-11",
+      "url": "https://doi.org/10.1073/pnas.1618923114",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed which political messages were shared most, by the kind of language they used.",
+      "topics": [
+        "algorithms-and-feeds",
+        "deepfakes-and-misinformation"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Posts using moral and emotional language spread much further, mostly among people who already agreed.",
+      "authors": "Brady WJ, Wills JA, Jost JT, Tucker JA, Van Bavel JJ",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "caveats": [
+        "One platform.",
+        "Adult political posts."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "brady-2017-moral-emotion-spread-1",
+          "statement": "Moral-emotional language in political messages substantially increased how widely they spread, mainly within like-minded groups.",
+          "question": "What do recommendation feeds show children, and why?",
+          "population": "A large sample of Twitter posts about gun control, same-sex marriage and climate change",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2017-07-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One platform and three topics; observational."
+        }
+      ],
+      "doi": "10.1073/pnas.1618923114"
     },
     {
       "id": "sherman-2016-power-of-the-like",
@@ -816,6 +1465,120 @@
         }
       ],
       "doi": "10.1177/20563051241228811"
+    },
+    {
+      "id": "o-malley-2022-incel-subculture-posts",
+      "title": "An Exploration of the Involuntary Celibate (Incel) Subculture Online",
+      "publisher": "Journal of Interpersonal Violence",
+      "published": "2022-04",
+      "url": "https://doi.org/10.1177/0886260520959625",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Inductive qualitative analysis of the norms, values and beliefs in the posts.",
+      "topics": [
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Online incel communities were built around beliefs that cast women as the enemy and men as oppressed, with a strand favouring violence.",
+      "authors": "O’Malley RL, Holt K, Holt TJ",
+      "venue": "Journal of Interpersonal Violence",
+      "caveats": [
+        "Two forums only.",
+        "Adult posters; ages not known."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "o-malley-2022-incel-subculture-posts-1",
+          "statement": "The communities were structured around five themes, including women as naturally evil, male oppression, legitimising masculinity and violence.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "Over 8,000 posts in two online incel communities",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Interpersonal Violence, 2022-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A qualitative analysis of two forums."
+        }
+      ],
+      "sample": {
+        "n": 8000,
+        "unit": "forum posts"
+      },
+      "doi": "10.1177/0886260520959625"
+    },
+    {
+      "id": "baele-2021-incel-violent-worldview",
+      "title": "From “Incel” to “Saint”: Analyzing the violent worldview behind the 2018 Toronto attack",
+      "publisher": "Terrorism and Political Violence",
+      "published": "2021-11-17",
+      "url": "https://doi.org/10.1080/09546553.2019.1638256",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Qualitative and quantitative content analysis of the community's worldview.",
+      "topics": [
+        "extremism-and-misogyny"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2021,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Researchers mapped how one misogynistic online community's view of the world built support for violence.",
+      "authors": "Baele SJ, Brace L, Coan TG",
+      "venue": "Terrorism and Political Violence",
+      "caveats": [
+        "One community.",
+        "Describes beliefs, not who acts on them."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "baele-2021-incel-violent-worldview-1",
+          "statement": "Support for violence in the community grew out of the particular structure of its worldview, its social categories and its stories about cause.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "Posts from a misogynistic online community linked to acts of violence",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Terrorism and Political Violence, 2021-11-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Content analysis of one community."
+        }
+      ],
+      "doi": "10.1080/09546553.2019.1638256"
     },
     {
       "id": "ribeiro-2020-youtube-radicalisation-audit",
