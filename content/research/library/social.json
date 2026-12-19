@@ -659,6 +659,84 @@
       "pmid": "25615425"
     },
     {
+      "id": "haslop-2024-teen-boys-misogynist-influencer",
+      "title": "Mainstreaming the Manosphere’s Misogyny Through Affective Homosocial Currencies: Exploring How Teen Boys Navigate the Andrew Tate Effect",
+      "publisher": "Social Media + Society",
+      "published": "2024-01",
+      "url": "https://doi.org/10.1177/20563051241228811",
+      "kind": "study",
+      "where": "United Kingdom",
+      "method": "Analysed a prominent misogynist influencer's videos and held a small focus group study with London schoolboys.",
+      "topics": [
+        "extremism-and-misogyny",
+        "influencers"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "qualitative",
+      "country": "United Kingdom",
+      "headline": "Misogynist influencer content appealed to boys by playing on their fears about money and status, and was often treated as humour.",
+      "authors": "Haslop C, Ringrose J, Cambazoglu I, Milne B",
+      "venue": "Social Media + Society",
+      "caveats": [
+        "Small focus group in London.",
+        "Describes appeal, not how many boys are affected."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "haslop-2024-teen-boys-misogynist-influencer-1",
+          "statement": "The content mainstreamed misogynistic ideas by tapping into boys' worries about their economic futures, offering dating and money advice.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "Boys aged 13 to 14 in London, plus analysis of an influencer's videos",
+          "geography": "United Kingdom",
+          "period": "Summer 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Media + Society, 2024-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small qualitative study in one city."
+        },
+        {
+          "id": "haslop-2024-teen-boys-misogynist-influencer-2",
+          "statement": "The researchers suggest offering boys alternatives rather than simply attacking the influencer's messages, which can feed his rebel image.",
+          "question": "Are children being pulled towards extreme or hateful content?",
+          "population": "Boys aged 13 to 14 in London, plus analysis of an influencer's videos",
+          "geography": "United Kingdom",
+          "period": "Summer 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Media + Society, 2024-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A recommendation from a small study."
+        }
+      ],
+      "doi": "10.1177/20563051241228811"
+    },
+    {
       "id": "ribeiro-2020-youtube-radicalisation-audit",
       "title": "Auditing radicalization pathways on YouTube",
       "publisher": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
@@ -770,6 +848,71 @@
         }
       ],
       "doi": "10.4119/ijcv-3106"
+    },
+    {
+      "id": "powell-2024-influencers-health-outcomes",
+      "title": "The impact of social media influencers on health outcomes: Systematic review",
+      "publisher": "Social Science & Medicine",
+      "published": "2024-01",
+      "url": "https://doi.org/10.1016/j.socscimed.2023.116472",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of experiments testing the effect of social media influencers on health behaviour.",
+      "topics": [
+        "influencers",
+        "body-image",
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Influencers promoting unhealthy food made children eat more straight away, while influencers promoting vegetables had no effect.",
+      "authors": "Powell J, Pring T",
+      "venue": "Social Science & Medicine",
+      "caveats": [
+        "Few studies, mostly short-term.",
+        "Lab settings may differ from real feeds."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "powell-2024-influencers-health-outcomes-1",
+          "statement": "Influencer marketing of unhealthy foods increased children's immediate food intake, but influencer promotion of vegetables did not change it.",
+          "question": "How do influencers and online ads affect children?",
+          "population": "Children and young people in 12 experimental studies",
+          "geography": "International",
+          "period": "Search to January 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Science & Medicine, 2024-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only 12 studies, mostly short lab experiments."
+        }
+      ],
+      "lastSearch": "Search to January 2023",
+      "sample": {
+        "n": 12,
+        "unit": "studies"
+      },
+      "doi": "10.1016/j.socscimed.2023.116472"
     },
     {
       "id": "coates-2019-influencer-snacks",

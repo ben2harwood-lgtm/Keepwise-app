@@ -4153,6 +4153,27 @@
       "evidence": "ahmmad-2025-filter-bubbles-youth | Ahmmad M, Shahzad K, Iqbal A, Latif M (2025). Trap of Social Media Algorithms: A Systematic Review of Research on Filter Bubbles, Echo Chambers, and Their Impact on Youth. Societies. doi:10.3390/soc15110301 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1555",
+      "wording": "Testing of parental control tools found widespread security and privacy flaws that could leak family data or let an attacker take over.",
+      "lines": [
+        "Security and privacy problems were widespread across the parental control tools tested, including ways private information could leak or an attacker could take control.",
+        "Products tested in 2020 may have changed.",
+        "A technical audit, not a study of families."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "ali-2020-parental-control-security-risks | Ali S, Elgharabawy M, Duchaussoy Q, Mannan M, Youssef A (2020). Betrayed by the Guardian: Security and Privacy Risks of Parental Control Solutions. Annual Computer Security Applications Conference. doi:10.1145/3427228.3427287 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1539",
       "wording": "After hands-on lessons, middle schoolers understood that AI-made media can look believable without being true.",
       "lines": [
@@ -5587,6 +5608,27 @@
       "evidence": "girouard-hallam-2022-voice-assistant-trust | Girouard-Hallam LN, Danovitch JH (2022). Children’s trust in and learning from voice assistants.. Developmental Psychology. doi:10.1037/dev0001318 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1556",
+      "wording": "Teenagers who bought loot boxes were more likely to be gambling online six months later.",
+      "lines": [
+        "Buying loot boxes was common and stable over six months, and was linked with online gambling six months later.",
+        "Only six months of follow-up.",
+        "Links with clinical gambling disorder need more study."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "gonz-lez-cabrera-2023-loot-boxes-prospective | González-Cabrera J, Basterra-González A, Ortega-Barón J, Caba-Machado V, Díaz-López A, Pontes HM et al. (2023). Loot box purchases and their relationship with internet gaming disorder and online gambling disorder in adolescents: A prospective study. Computers in Human Behavior. doi:10.1016/j.chb.2023.107685 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1437",
       "wording": "Pupils at schools with strict phone policies used phones less during the school day, but their overall use and wellbeing were no different.",
       "lines": [
@@ -5765,6 +5807,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hale-2015-screen-sleep-review#fig1 | Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews. doi:10.1016/j.smrv.2014.07.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1557",
+      "wording": "Misogynist influencer content appealed to boys by playing on their fears about money and status, and was often treated as humour.",
+      "lines": [
+        "The content mainstreamed misogynistic ideas by tapping into boys' worries about their economic futures, offering dating and money advice.",
+        "The researchers suggest offering boys alternatives rather than simply attacking the influencer's messages, which can feed his rebel image.",
+        "Small focus group in London.",
+        "Describes appeal, not how many boys are affected."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "haslop-2024-teen-boys-misogynist-influencer | Haslop C, Ringrose J, Cambazoglu I, Milne B (2024). Mainstreaming the Manosphere’s Misogyny Through Affective Homosocial Currencies: Exploring How Teen Boys Navigate the Andrew Tate Effect. Social Media + Society. doi:10.1177/20563051241228811 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1483",
@@ -6143,6 +6207,27 @@
       "evidence": "k-bis-2021-fooled-twice | Köbis NC, Doležalová B, Soraperra I (2021). Fooled twice: People cannot detect deepfakes but think they can. iScience. doi:10.1016/j.isci.2021.103364 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1558",
+      "wording": "Across Europe, parents have shifted from setting rules and restrictions towards talking with children and guiding their internet use.",
+      "lines": [
+        "Between 2010 and 2018, active guidance from parents rose in several European countries, while restrictive rules declined.",
+        "Based on children's reports of their parents' behaviour.",
+        "Differences between countries remain large."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kalmus-2022-parental-mediation-trends-europe | Kalmus V, Sukk M, Soo K (2022). Towards more active parenting: Trends in parental mediation of children’s internet use in European countries. Children & Society. doi:10.1111/chso.12553 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1314",
       "wording": "When Sesame Street first aired, preschoolers who could receive it later did better at school, a sign that good educational TV can help.",
       "lines": [
@@ -6363,6 +6448,43 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "kreps-2022-ai-generated-news | Kreps S, McCain RM, Brundage M (2022). All the News That’s Fit to Fabricate: AI-Generated Text as a Tool of Media Misinformation. Journal of Experimental Political Science. doi:10.1017/XPS.2020.37 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1559",
+      "wording": "Nearly half of young gamers had engaged with loot boxes, and those who bought or sold loot box items were more likely to show gambling problems.",
+      "lines": [
+        "Young people who bought or sold loot box items were more likely to be at-risk or problem gamblers.",
+        "One snapshot survey.",
+        "Cannot show which came first."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kristiansen-2020-loot-boxes-adolescent-gamers | Kristiansen S, Severin MC (2020). Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey. Addictive Behaviors. doi:10.1016/j.addbeh.2019.106254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1560",
+      "wording": "45.6% of young people who played games in the past year had engaged with loot boxes.",
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "kristiansen-2020-loot-boxes-adolescent-gamers#fig1 | Kristiansen S, Severin MC (2020). Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey. Addictive Behaviors. doi:10.1016/j.addbeh.2019.106254 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1378",
@@ -7717,6 +7839,27 @@
       "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1561",
+      "wording": "Influencers promoting unhealthy food made children eat more straight away, while influencers promoting vegetables had no effect.",
+      "lines": [
+        "Influencer marketing of unhealthy foods increased children's immediate food intake, but influencer promotion of vegetables did not change it.",
+        "Few studies, mostly short-term.",
+        "Lab settings may differ from real feeds."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "powell-2024-influencers-health-outcomes | Powell J, Pring T (2024). The impact of social media influencers on health outcomes: Systematic review. Social Science & Medicine. doi:10.1016/j.socscimed.2023.116472 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1469",
       "wording": "Most teens see online challenges as fun or low-risk, and very few say they have joined one they thought was very dangerous.",
       "lines": [
@@ -8167,6 +8310,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "shannon-2022-problematic-social-media-meta | Shannon H, Bush K, Villeneuve PJ, Hellemans KG, Guimond S (2022). Problematic Social Media Use in Adolescents and Young Adults: Systematic Review and Meta-analysis. JMIR Mental Health. doi:10.2196/33450 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1562",
+      "wording": "Older adults are disproportionately targeted by fraudsters, and isolation, trust and changes in thinking make some more vulnerable.",
+      "lines": [
+        "Factors linked with fraud victimisation in older adults include cognitive decline, emotional and motivational changes, being very trusting, social isolation and lack of information about fraud.",
+        "Fraud against older adults is widely under-reported.",
+        "A narrative review without pooled numbers.",
+        "Little of the research was about online scams specifically."
+      ],
+      "sources": [
+        "content/research/library/money.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "shao-2019-older-adults-fraud-review | Shao J, Zhang Q, Ren Y, Li X, Lin T (2019). Why are older adults victims of fraud? Current knowledge and prospects regarding older adults’ vulnerability to fraud. Journal of Elder Abuse & Neglect. doi:10.1080/08946566.2019.1625842 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1535",

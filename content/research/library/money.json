@@ -2,6 +2,66 @@
   "$comment": "Research hub records, theme 'money'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
   "sources": [
     {
+      "id": "gonz-lez-cabrera-2023-loot-boxes-prospective",
+      "title": "Loot box purchases and their relationship with internet gaming disorder and online gambling disorder in adolescents: A prospective study",
+      "publisher": "Computers in Human Behavior",
+      "published": "2023-06",
+      "url": "https://doi.org/10.1016/j.chb.2023.107685",
+      "kind": "study",
+      "where": "Spain",
+      "method": "Followed adolescents for six months to see whether buying loot boxes predicted later online gambling.",
+      "topics": [
+        "gambling-and-loot-boxes"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "longitudinal",
+      "country": "Spain",
+      "headline": "Teenagers who bought loot boxes were more likely to be gambling online six months later.",
+      "authors": "González-Cabrera J, Basterra-González A, Ortega-Barón J, Caba-Machado V, Díaz-López A, Pontes HM et al.",
+      "venue": "Computers in Human Behavior",
+      "caveats": [
+        "Only six months of follow-up.",
+        "Links with clinical gambling disorder need more study."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "gonz-lez-cabrera-2023-loot-boxes-prospective-1",
+          "statement": "Buying loot boxes was common and stable over six months, and was linked with online gambling six months later.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "Spanish adolescents surveyed twice, six months apart",
+          "geography": "Spain",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2023-06",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One six-month study in one country; links to gambling disorder were unclear."
+        }
+      ],
+      "sample": {
+        "n": 2213,
+        "unit": "adolescents aged 11 to 17"
+      },
+      "doi": "10.1016/j.chb.2023.107685"
+    },
+    {
       "id": "spicer-2022-loot-boxes-review",
       "title": "Loot boxes, problem gambling and problem video gaming: A systematic review and meta-synthesis",
       "publisher": "New Media & Society",
@@ -116,6 +176,94 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.1080/14459795.2021.1914705"
+    },
+    {
+      "id": "kristiansen-2020-loot-boxes-adolescent-gamers",
+      "title": "Loot box engagement and problem gambling among adolescent gamers: Findings from a national survey",
+      "publisher": "Addictive Behaviors",
+      "published": "2020-04",
+      "url": "https://doi.org/10.1016/j.addbeh.2019.106254",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "National survey of loot box use and problem gambling among young gamers.",
+      "topics": [
+        "gambling-and-loot-boxes",
+        "in-app-spending"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Nearly half of young gamers had engaged with loot boxes, and those who bought or sold loot box items were more likely to show gambling problems.",
+      "authors": "Kristiansen S, Severin MC",
+      "venue": "Addictive Behaviors",
+      "caveats": [
+        "One snapshot survey.",
+        "Cannot show which came first."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kristiansen-2020-loot-boxes-adolescent-gamers-1",
+          "statement": "45.6% of young people who played games in the past year had engaged with loot boxes.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "A representative national sample of 12 to 16 year olds",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Addictive Behaviors, 2020-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Gamers among 1,137 young people aged 12 to 16",
+          "figure": {
+            "value": 45.6,
+            "unit": "%",
+            "of": "of young gamers engaged with loot boxes"
+          }
+        },
+        {
+          "id": "kristiansen-2020-loot-boxes-adolescent-gamers-2",
+          "statement": "Young people who bought or sold loot box items were more likely to be at-risk or problem gamblers.",
+          "question": "Are loot boxes and gambling-style games a risk?",
+          "population": "A representative national sample of 12 to 16 year olds",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Addictive Behaviors, 2020-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey; it cannot show whether loot boxes lead to gambling problems."
+        }
+      ],
+      "sample": {
+        "n": 1137,
+        "unit": "young people aged 12 to 16"
+      },
+      "doi": "10.1016/j.addbeh.2019.106254",
+      "pmid": "31881408",
+      "keyClaim": "kristiansen-2020-loot-boxes-adolescent-gamers-1"
     },
     {
       "id": "zendle-2019-adolescents-loot-boxes",
@@ -525,6 +673,84 @@
       ],
       "lastSearch": "Not stated in the abstract",
       "doi": "10.3389/fpsyg.2022.912242"
+    },
+    {
+      "id": "shao-2019-older-adults-fraud-review",
+      "title": "Why are older adults victims of fraud? Current knowledge and prospects regarding older adults’ vulnerability to fraud",
+      "publisher": "Journal of Elder Abuse & Neglect",
+      "published": "2019-05-27",
+      "url": "https://doi.org/10.1080/08946566.2019.1625842",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Review of research on why older adults fall victim to fraud.",
+      "topics": [
+        "older-relatives",
+        "scams"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Older adults are disproportionately targeted by fraudsters, and isolation, trust and changes in thinking make some more vulnerable.",
+      "authors": "Shao J, Zhang Q, Ren Y, Li X, Lin T",
+      "venue": "Journal of Elder Abuse & Neglect",
+      "caveats": [
+        "A narrative review without pooled numbers.",
+        "Little of the research was about online scams specifically."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "shao-2019-older-adults-fraud-review-1",
+          "statement": "Factors linked with fraud victimisation in older adults include cognitive decline, emotional and motivational changes, being very trusting, social isolation and lack of information about fraud.",
+          "question": "What helps older relatives avoid scams?",
+          "population": "Older adults in fraud research",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2019-05-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review, not a pooled analysis."
+        },
+        {
+          "id": "shao-2019-older-adults-fraud-review-2",
+          "statement": "Fraud against older adults is widely under-reported.",
+          "question": "What helps older relatives avoid scams?",
+          "population": "Older adults in fraud research",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Elder Abuse & Neglect, 2019-05-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Drawn from the studies reviewed."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1080/08946566.2019.1625842"
     },
     {
       "id": "burnes-2017-older-adult-fraud-prevalence",
