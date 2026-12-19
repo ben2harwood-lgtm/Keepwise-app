@@ -1,3 +1,89 @@
+/* Red-team 18 Dec (L2): the child threatened or blackmailed steps, tap-to-call numbers and the situation list. */
+.crisis {
+  padding: var(--kw-space-5, 24px) 0;
+}
+
+.crisisTitle {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.crisisLede {
+  margin: 0 0 12px;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.5em;
+  line-height: 1.6;
+}
+
+.steps > li {
+  margin: 0 0 12px;
+  padding-left: 4px;
+}
+
+/* At least 44px tall to tap, without changing the line spacing of the sentence around it. */
+.tel {
+  display: inline-block;
+  min-width: 44px;
+  margin: -10px 0;
+  padding: 10px 2px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.crisis a,
+.jump a {
+  display: inline-block;
+  min-height: 44px;
+  margin: -10px 0;
+  padding: 10px 0;
+}
+
+.crisis a:focus-visible,
+.jump a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* The tap area reaches into the lines above and below; keep the focus ring tight around the number. */
+.tel:focus-visible,
+.crisis a.tel:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+}
+
+.newTab {
+  font-weight: 400;
+}
+
+.jump {
+  padding-bottom: var(--kw-space-4, 16px);
+}
+
+.jumpTitle {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.jump ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.jump li {
+  margin: 0;
+}
+
+.jump a {
+  margin: 0;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
 @media print {
   /* The global print rules hide the emergency band and footer on other pages. */
   div.urgent,
@@ -55,6 +141,17 @@
     color: black !important;
     font: inherit;
     letter-spacing: normal;
+  }
+
+  .jump {
+    display: none !important;
+  }
+
+  .tel,
+  .crisis a {
+    display: inline;
+    margin: 0;
+    padding: 0;
   }
 
   .sheet a[href^="https://"]::after {

@@ -134,12 +134,12 @@ describe("the first hour after a scam", () => {
   });
   it("keeps the under-18 image exception next to the evidence advice", () => {
     expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
-    expect(text.indexOf("Never screenshot")).toBeLessThan(text.indexOf("Screenshot the messages"));
+    expect(text.indexOf("Never screenshot")).toBeLessThan(text.indexOf("screenshot the messages"));
   });
   it("doesn't prompt copying in the preview, step list or heading before the warning", () => {
     const before = text.split("Never screenshot")[0];
     expect(`${metadata.description} ${before}`).not.toMatch(/keep (the )?evidence|screenshot|save (the )?messages/i);
-    expect(text).toMatch(/Only if no image is visible: Screenshot the messages/);
+    expect(text).toMatch(/Only if no image is visible, and never an image of anyone under 18: screenshot the messages/);
   });
   it("also warns people who jump straight to reporting", () => {
     const report = html.split('id="report"')[1].split("</section>")[0];

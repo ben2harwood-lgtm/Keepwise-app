@@ -48,7 +48,10 @@ function checkPositioning(html: string, styles = sheet) {
     expect(servedPath(path)).toBe(path);
     if (path.startsWith("/guides/")) expect(getGuide(path.slice("/guides/".length))?.body.trim()).toBeTruthy();
   }
-  expect(main.querySelector(".kw-home-urgent").getAttribute("href")).toBe("/first-hour");
+  const urgent = main.querySelector(".kw-home-urgent");
+  expect(urgent.text).toMatch(/^\s*Something has happened/);
+  expect(urgent.querySelectorAll("a").map((a: { getAttribute(name: string): string }) => a.getAttribute("href")))
+    .toEqual(["/emergency#child-threatened", "/first-hour"]);
   expect(main.querySelector('a[href="/emergency"]').text).toMatch(/emergency signpost/i);
   expect(servedPath("/emergency")).toBe("/emergency");
   const hidden = hiddenSelectors(styles);
