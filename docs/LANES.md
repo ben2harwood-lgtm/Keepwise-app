@@ -74,10 +74,20 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `astra/kw-programme-travel` | Team 11 Programmes and academy | Codex | 1 | Travelling with devices. Closed draft for educator, safeguarding and Ben review. No catalogue or progress changes. |
+| `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
+| `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
+| `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |
+| `astra/kw-store-t2d` (PR 302) | Team 2 / Gate and release | Codex | 2 | Keep account and email referrers on-site while preserving form POST origins |
+| `astra/kw-store-t2a` | Team 2 Money, account and legal | Codex | 2 | PR 305 keeps scheduled erasure independent of the member receipt signing key |
+| `astra/kw-ui-member-polish` | Team 2 / Style | Codex | 1 | Liquid Glass layout for account, plan, pricing, checkout and gift. Visuals only |
+| `astra/kw-kw168-crosswalk-test` | Team 8 Content / Team 11 Programmes and academy | Codex | 1 | KW168 curriculum crosswalk coverage, guidance dates and endorsement checks |
+| `astra/kw-offline-first-hour` | Team 6 Free tools / Team 13 Store apps / Team 8 Content | Codex | 1 | PR 227 checks emergency wording across formats and records [existing differences](launch/EMERGENCY-WORDING-MISMATCHES.md) for Ben. No public copy changes |
+| `astra/kw-g8b` | Team 2 Money, account and legal | Codex | 2 | G8 gift confirmation, release and cancellation, launch record |
 | `astra/kw-db-ci` | Team 1 Gate and release | Astra | 1 | Run the database suite in CI and fail on missing, skipped or failing cases |
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
 | `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
 | `astra/kw-capacity` | Team 12 Notices and email | Codex | 2 | Rehearse 300 simultaneous renewals, deadline alerts and recovery offline |
+| `astra/kw-ui-coverage-audit` | Team 7 Style | Codex | 1 | [Liquid Glass source coverage](design/UI-COVERAGE.md) and raw colour regression tests for reviewed pages |
 | `astra/kw-lr-register` | Team 8 Content | Codex | 1 | Complete the [Learning Review register](content/course/learning-review-register.md) with reasons, deferred session adaptations and a genuine-case balance review |
 | `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
 | `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
@@ -88,6 +98,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-copy-first` | Teams 6, 8 and 11 | Codex | 2 | Follow-up to #107. Put the image warning before copying advice across web, scripts and cards. Check Academy scoring, print and offline wording. Exact copy and independent safeguarding review pending. |
 | `astra/kw-radar` | Team 12 Notices and email | Codex | 1 | Hide weekly radar sign-up until an editor, the next issue and cover are confirmed. Separate notices review required. |
 | `astra/kw-rel-list` | Build thread / Gate and release | Astra | 1 | Match the R0 release card to the free routes and check the list for drift |
+| `astra/kw-ui-household-polish` | Household / Library / Request check | Codex | 2 | Liquid Glass styling for household planning, library and checker screens. Separate review required. |
 | `astra/kw-doorways` | Team 7 Style / Team 6 Free tools | Codex | 1 | Link directly to tablet, Windows and lost phone guides from home and signpost phone recovery before the scam steps |
 | `astra/kw-closed-links` | Team 8 Content | Astra | 1 | Remove prompts to read closed playbooks in platform guides and verify all ten destinations stay closed |
 | `astra/kw-catalogue` | Team 8 Content | Codex | 1 | Show guide evidence in the free catalogue, separate dated sources from further reading and clarify WhatsApp reader ages |

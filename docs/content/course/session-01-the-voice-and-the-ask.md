@@ -18,6 +18,35 @@ them" is no longer evidence. The tell is the ask, not the voice.
 **The four tells** (same words in every session): a **threat** or trouble, a **deadline**, a **secret** ("don't
 tell", "don't call"), and an **ask** (money, a code, a password, a picture). Even one tell means slow down and check.
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 1A.1, 1B.1 and 1C.1.
+
+**A · Adult, read this example**
+
+> A voice note sounds like my cousin. It asks for a photo of my door key. I leave the message alone and ring my cousin on the number I already had. She says she never asked. The photo stays with me.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?
+
+- The number at the end of the message
+- The dog walker’s number in our address book
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
+- A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private.
+- B · Adult, ask once. What would you do if the first person you rang didn’t answer?
+- C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
+
+On A, hand over to the child for “A message on the tablet”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How every case works
 
 1. **Decide first, before any hint.** Read only the scene and choices. Cover the rest on paper. All calls are pretend.
