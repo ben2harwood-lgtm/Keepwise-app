@@ -4094,6 +4094,8 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The checks change scope or the guides gain access to account data."
+    },
+    {
       "id": "CLM-3214",
       "wording": "Epic has separate controls for voice chat, friend requests and real-money payments.",
       "sources": [
@@ -4120,6 +4122,8 @@
       "owner": "Team 11 Programmes and academy",
       "status": "pending-ben",
       "withdrawWhen": "Epic changes which payments require approval or either supporting record expires or is withdrawn."
+    },
+    {
       "id": "CLM-3216",
       "wording": "A family plan for roaming, hotel Wi-Fi and managing without a phone abroad.",
       "sources": [
