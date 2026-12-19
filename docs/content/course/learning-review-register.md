@@ -60,7 +60,7 @@ include the underlying activity. Review each change against the first unaided ch
 | 7 | 7, 8, 29 | 7C.4 | Let older teens order the school interview and the edited clip, then identify any pressure to share. | Review the source sequence first so the prompt does not give away which version came first. |
 | 8 | 6, 32 | 8B.5 | Bring back the same fictional Mum from 1B.1 with an ordinary update to contrast with the code request. | Both existing cases ask for a code. Check that the new request actually changes the decision. |
 | 9 | 12, 32 | 9B.3 | Pair the supper text with the login request in 9B.6 and ask what else would help if unsure. | Check that the pairing leaves both choices open and the family can answer privately. |
-| 10 | 19, 24, 32 | 10A.9 | Vary where the ordinary greeting occurs among the image and unfamiliar request cases. Try a different order on paper too. | Review the mixed round across all routes for position clues before changing the scripts or answer keys. |
+| 10 | 19, 24, 32 | 10A.5 | Done in the rebuilt capstone: genuine cases now sit in the middle of the round, and every case has three or more options with the right one in varied positions. | Re-check the mixed round on paper for position clues after any change to the order. |
 
 ## Genuine-case balance
 
@@ -71,13 +71,11 @@ The separate week-later scene on route A is outside this count.
 
 | Route | Genuine cases | Finding |
 | --- | --- | --- |
-| A | 10A.9 | Only Grandad’s praise can be accepted as given (1 of 9). It comes last. |
-| B | 10B.6, 10B.9 | The independently corroborated storm and the routine training update both count (2 of 9). Only this route has an earlier genuine case. |
-| C | 10C.9 | Only the routine shift change qualifies (1 of 9). The council screenshot still needs checking. |
+| A | 10A.5, 10A.7 | The swim club notice and the trip summary that matches its letter both count (2 of 9). Neither is last. |
+| B | 10B.5 | Only the drama teacher’s room change counts (1 of 9). It sits in the middle. |
+| C | 10C.5 | Only the routine shift swap qualifies (1 of 9). It sits in the middle. |
 
-All three routes end with a genuine message. A learner could guess from the position or reject
-almost everything. At the next review, try an earlier genuine case on A and C and vary the final
-decision across routes. Ask what evidence mattered before giving feedback. Keep the counts out of
+No route now ends on a genuine message, so a learner can't guess from the position. B and C have only one genuine case each; at the next review, consider a second one. Ask what evidence mattered before giving feedback. Keep the counts out of
 learner prompts.
 
 **Unseen assessment.** The [assessment plan](assessment.md) lists 9 risky and 9 genuine cards per

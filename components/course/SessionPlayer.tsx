@@ -49,7 +49,7 @@ function localVoice(synth: SpeechSynthesis) {
 function roles(route: Route | typeof SAMPLE, step: Step) {
   if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
   if (step.kind === "read" || step.kind === "end") return "Read together or silently.";
-  if (step.kind === "say") return "Young player, try your line aloud or in your head. Adult, give them time.";
+  if (step.kind === "say" || step.kind === "plan") return "Young player, try your line aloud or in your head. Adult, give them time.";
   if (route.decisionCue) return route.decisionCue;
   if (route.id === "together") return "Adult, read without hints. Child, choose first.";
   if (route.id === "alongside") return "Young player, choose first. Adult, listen before you share your idea.";
@@ -70,6 +70,10 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
   if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
   if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (step.kind === "plan") {
+    parts.push(step.prompt, ...step.routines.map((r, i) => `${i + 1}. ${r.when}, then I`));
+    if (revealed) parts.push(...step.routines.map((r, i) => `${i + 1}. ${r.example}`));
+  }
   if (step.kind === "order" || step.kind === "sort") {
     parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
   } else if (feedback && consequenceOrDraft) {
@@ -319,7 +323,7 @@ export function SessionPlayer({
     (step?.kind === "contacts" || (step?.kind === "choice" && !!step.message));
   const paperSection = round ? "#mixed-review" : route === SAMPLE ? "#sample" : "";
   const controls = course && (
-    <div className={styles.controls}>
+    <div className={`${styles.controls} ${step?.kind === "plan" ? styles.noPrint : ""}`}>
       {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       <a href="#for-adults">Adult notes</a>
       <a href={paperHref + paperSection}>Paper</a>
@@ -440,7 +444,7 @@ export function SessionPlayer({
   return (
     <section className={styles.panel} aria-labelledby="session-step">
       {controls}
-      <div className={styles.topline}>
+      <div className={`${styles.topline} ${step.kind === "plan" ? styles.noPrint : ""}`}>
         <p className={styles.progress}>
           {round?.title ?? route.name} · Step {index + 1} of {total}
         </p>
@@ -478,7 +482,7 @@ export function SessionPlayer({
         </div>
       </div>
       {!round && (
-        <div className={styles.bar} aria-hidden="true">
+        <div className={`${styles.bar} ${step.kind === "plan" ? styles.noPrint : ""}`} aria-hidden="true">
           <span style={{ width: `${((index + 1) / total) * 100}%` }} />
         </div>
       )}
@@ -486,7 +490,7 @@ export function SessionPlayer({
       <h2 id="session-step" ref={heading} tabIndex={-1} className={styles.stepTitle}>
         {step.title}
       </h2>
-      {course && <p id={inPhone ? "phone-practice" : undefined} className={styles.context}>{PRACTICE}</p>}
+      {course && <p id={inPhone ? "phone-practice" : undefined} className={`${styles.context} ${step.kind === "plan" ? styles.noPrint : ""}`}>{PRACTICE}</p>}
       {practice && saveFailed && <p role="status">We couldn’t confirm that this browser saved the case number. You can still play.</p>}
       {cue && <p className={styles.text}>{cue}</p>}
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
@@ -624,6 +628,8 @@ function StepBody({
     );
   }
 
+  if (step.kind === "plan") return <PlanStep step={step} revealed={revealed} onReveal={onReveal} onNext={onNext} />;
+
   if (step.kind === "order" || step.kind === "sort") {
     return <ArrangeStep step={step} draft={draft} feedback={picked?.option} onNext={onNext}
       change={next => { onPick(null); onDraft(next); }}
@@ -719,6 +725,40 @@ function StepBody({
             Continue
           </button>
         )}
+      </div>
+    </>
+  );
+}
+
+/**
+ * The family plan. Whatever is typed here lives in this component's memory only: it is not saved or sent, and it
+ * is gone when the step changes or the page closes. Printing uses the browser's own print.
+ */
+function PlanStep({ step, revealed, onReveal, onNext }: {
+  step: Extract<Step, { kind: "plan" }>; revealed: boolean; onReveal: () => void; onNext: () => void;
+}) {
+  const [names, setNames] = useState("");
+  const [words, setWords] = useState<string[]>(() => step.routines.map(() => ""));
+  return (
+    <>
+      <p className={styles.text}>{step.prompt}</p>
+      <p className={`${styles.text} ${styles.noPrint}`}>Typing is optional. What you type stays on this page. It isn&apos;t saved or sent, and it&apos;s gone when you close the page or move on. If you print or save a PDF, that copy stays on this device.</p>
+      <label className={styles.text} htmlFor="plan-names">Family first names for the top of the sheet (optional)</label>
+      <input id="plan-names" className={styles.planInput} value={names} maxLength={120} autoComplete="off" onChange={(e) => setNames(e.target.value)} />
+      <ol className={styles.plan}>
+        {step.routines.map((routine, i) => (
+          <li key={routine.when}>
+            <label htmlFor={`plan-${i}`}><strong>{routine.when}, then I</strong></label>
+            <input id={`plan-${i}`} className={styles.planInput} value={words[i]} maxLength={160} autoComplete="off"
+              onChange={(e) => setWords(words.map((w, j) => (j === i ? e.target.value : w)))} />
+            {revealed && <span className={styles.planExample}>{routine.example}</span>}
+          </li>
+        ))}
+      </ol>
+      <div className={`${styles.actions} ${styles.noPrint}`}>
+        {!revealed && <button type="button" className="button button-secondary" onClick={onReveal}>Show examples</button>}
+        <button type="button" className="button button-secondary" onClick={() => window.print()}>Print our routines</button>
+        <button type="button" className="button button-primary" onClick={onNext}>Continue</button>
       </div>
     </>
   );

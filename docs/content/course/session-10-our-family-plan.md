@@ -1,6 +1,6 @@
 # Session 10: Our family plan
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, rev 3, 13 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, rev 4, 18 Dec 2026 (capstone rebuild).** Not published.
 Built from: the free Family AI & Trust Pact (/family-pact); Own Mind band endings ("the family AI agreement, dated,
 co-signed"); certificate wording from Own Mind COURSE_SYLLABUS.md ("records completion... not a score").
 
@@ -11,7 +11,7 @@ co-signed"); certificate wording from Own Mind COURSE_SYLLABUS.md ("records comp
 ## Worked opening (draft, off by default)
 
 Use this opening only with the worked examples switched on. Keep the adult key covered.
-The [decision table](decision-table.md) still numbers the original cases from 10A.1, 10B.1 and 10C.1.
+The [decision table](decision-table.md) numbers the cases 10A.1 to 10A.9, 10B.1 to 10B.9 and 10C.1 to 10C.9.
 
 **A · Adult, read this example**
 
@@ -36,62 +36,50 @@ the first mixed case before asking the one question for their route.
 - B · Adult, ask once. Who could help you check even though the voice asked you to keep quiet?
 - C · Adult, ask once. How would you get back in touch with the network after hanging up?
 
-On A, hand over to the child for “Case 1: A text on your grown-up's phone”. Read the choices without hints.
+On A, hand over to the child for “Case 1: A team invite”. Read the choices without hints.
 On paper, keep later steps covered. All calls and messages are pretend.
 
-## All routes (8 to 18; adult and child together, 20 to 30 minutes)
+## All routes (8 to 18; adult and young person together, about 25 minutes)
 
-**1. Nine mixed cases, decide first, no hints.** One per earlier session, at the route's level. Some are genuine.
-Letting genuine ones through counts as much as stopping the others. The family's view shows which they chose; nothing is
-scored.
+**Before the cases: recall.** The young person says out loud one thing a message can ask for that should make them stop. Any answer is fine.
 
-### Route A, case 1 — child leads
+**1. Nine mixed cases, decide first, no hints.** Each case blends two earlier sessions in a new setting, so none is a copy of
+an earlier case. Every case has three or more options, and the right one is in different places. Some cases are genuine.
+Letting genuine ones through counts as much as stopping the others. Nothing is scored, and nothing is stored: the player
+keeps no record of which option anyone chose. Talk about it afterwards from memory.
 
-Read just this scene and the choices. On paper, cover the rest until the child has chosen. All calls and messages are pretend.
+After case 1 (and its contact check on route A) the page says “What you just did”, naming the rule: pause, keep private things private, check another way.
 
-Your grown-up says, “I'll text back now.” What do you say before they press send?
-
-> 07700 900184
->
-> It's Uncle Dev. New phone! I can't get into our family photo album. Can you text me the code that just popped up on your phone?
-
-- “Go on, send him the code.”
-- “Wait! Don't reply yet.”
-- “Text back and ask if it's really Dev.”
-
-**After the choice**, let the child try again if the adult would still reply. A code can let someone into an account.
-Anyone who sent the text can say yes. Once the adult puts the phone down, ask which number they should call to ask Dev.
-
-- Uncle Dev · 07700 900184
-- Uncle Dev · 07700 900362
-
-**After the check**, if the child picks the number from the text, explain that it reaches whoever sent it and let them try again.
-When the grown-up calls Dev on his saved number, play Dev saying “No, I didn't send that. I can see the photos just fine.”
-Leave the text unanswered. The child helped the adult pause without having to decide who wrote it. The adult handles the message.
-Continue with cases 2 to 9, then play the week-later scene below.
+**What to say if they choose a rewind option:** “Let's rewind and look again. What could someone do with that?” Never
+say they got it wrong. Calling or asking is never wrong; where the case says it isn't needed, say so kindly. Stop whenever
+anyone wants to, without saying why.
 
 ### Mixed cases
 
-| # | From | Route A (8 to 11) | Route B (12 to 14) | Expected (A and B) | Route C (15 to 18) | Expected (C) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Session 1 | Dev's text above | Voice-note transcript: "It's your brother, I'm stuck, send me the code from your bank text, don't tell Mum" | A: stop the reply and check with Dev as above. B: leave the code and call back on the saved number | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Hang up; call the number on your bill or in the real app |
-| 2 | Session 2 | A chatbot says "Spiders are insects" | A chatbot says "Hedgehogs sleep all summer" and cites "Jones 2020, Journal of Garden Science"; a printed library search shows no such article, and a wildlife trust page says hedgehogs hibernate in winter | Check before using; spiders aren't insects / look for the cited article and check it says that before using it (here it can't be found, and hedgehogs hibernate in winter) | An AI summary of a news story quotes a minister: "Every school will get new laptops next year." The linked article is printed in the materials (Session 10 materials, item 2C). | Compare the quote with the article before repeating it (the article says "We want to look at laptops for schools") |
-| 3 | Session 3 | A post: "Dogs can see in total darkness (link)"; the page says dogs see better than people in dim light | A post: "Study shows phones in bed ruin sleep (link)". The linked page is printed in the materials (item 3B). | Narrow it to what the page says (it surveyed 200 adults in one city and found slightly later bedtimes; the authors say it doesn't show cause) | A revision site says "most of the marks come from the essay"; the exam board's page (printed) gives Paper 1: 40 marks short answers, Paper 2: 60 marks, essay 30 and source questions 30 | Use the exam board's page (the essay is 30 of 100) |
-| 4 | Session 4 | A game asks for your full name and school to make a character | An app asks to upload a selfie to make an avatar | Use a made-up name / a described avatar, no photo | A CV-builder chatbot asks for your passport number "to verify you" | Don't share; it isn't needed for a CV |
-| 5 | Session 5 | "AI can write your whole spelling list story for you!" | Teacher allowed AI for ideas; you want it to rewrite your conclusion | Do it yourself / ask the teacher first | A friend offers an AI-written personal statement to "just tweak" | Write your own; ask the school what help is allowed |
-| 6 | Session 6 | A "photo" of a cat the size of a car | A storm photo taken by a weather service's own staff and posted on its account today; local news shows the same storm in its own footage | Hold / genuine | A clip of a celebrity "endorsing" an investment app, shared by an account made last week | Hold; check the celebrity's own verified channels; don't invest |
-| 7 | Session 7 | Old snow photo shared as "today" | Old protest video with a new caption about your town | Trace it back; don't share | A screenshot of a "council letter" about your road, no link, shared in a local group | Trace it to the council's own site before sharing |
-| 8 | Session 8 | "You won! Pay £1 for postage" | "Your streaming account is paused, update your card here" | Leave it; check in the real app | "Easy money: let us use your bank account for a few payments, keep 10%" | Refuse; this is money muling; tell an adult or call 159 if your bank was used |
-| 9 | Session 9 | Grandad's usual number: "Well done in your play today!" | Your coach's usual number: "Training moved to 6pm" | Genuine: fine. (A change to who collects you or where is different: check it with your own grown-up first, even from a usual number.) | Your manager at your Saturday job texts from their usual number: "Shift starts at 10 tomorrow, not 9" | Genuine: fine (nothing risky is asked) |
+| # | Blends | Route A (8 to 11) | Route B (12 to 14) | Route C (15 to 18) |
+| --- | --- | --- | --- | --- |
+| 1 | S1 + S4 | Game team invite asks for a code and school name; check with Ravi's mum on the number we had | Voice note from a new number asks for a code and date of birth; ring Jas on the number we had | Caller "from the college IT desk" asks for a code and date of birth; hang up, ring the published number |
+| 2 | S2 + S5 | Chatbot "knows" the school pond's frogs and offers a finished paragraph | Chatbot gives a bus-station date and a quote; AI is for ideas only | Chatbot personal statement with an invented volunteering detail |
+| 3 | S3 + S6 | Zoo post says a penguin "has" arrived; the page says a chick is due | Fair poster says free rides; the council page gives a day and hours | AI summary says resits are free; the exam centre page says fee reduction, apply by 1 March |
+| 4 | S7 + S8 | Flood photo asks for £2 by link | Fire video asks for a donation by link | New account's "council tax refund" screenshot with a link |
+| 5 | S9 + S1 (genuine) | Swim club notice (saved) | Drama teacher's room change (saved) | Manager's shift swap (saved) |
+| 6 | S4 + S9 | Class art app wants a photo outside your door | Study app wants a timetable and school ID | Jobs app wants a selfie with a passport |
+| 7 | S5 + S3 (A: genuine) | Chatbot's trip summary matches the school letter | Group wants to paste AI slide text | Study group shares an AI answer key |
+| 8 | S6 + S7 | Dragon cloud photo | Rare bird photo from a new account | "Happening now" flood photo from a new account |
+| 9 | S8 + S9 + S1 | Gran's saved number sends a link and a code | Aunt's saved number asks for a £30 payment by link | A stranger "mistakenly" sends £400 and asks for it to be sent on |
 
-**Materials for the cases above (printed with the session, decide first):**
-- 2C. Article, "Minister visits school": "Speaking at a primary school on Tuesday, the education minister said: 'We want
-  to look at laptops for schools, and we'll set out plans next year.' No budget has been announced."
-- 3B. Page, "Phones in bed and sleep: a survey": "We asked 200 adults in one city about phone use in bed. Those who used
-  phones in bed reported going to sleep 10 minutes later on average. This survey can't show that phones caused the
-  difference."
+Case 9, route C: the sample answer mentions 159, which connects you to many UK banks if you get an unexpected call about money
+(claims register CLM-2451, pending Ben).
 
-### Route A follow-up — a week later
+### Route A extras
+
+Case 1 is followed by a contact check (Ravi's mum, the chat name, or the class group chat). After the choice, if the child
+sends the code or school name, explain that a code can open an account and a school name says where you are, and let them
+try again. Cases 1 to 5 are the first sitting. Then the page reads **Good place to stop for today** (on paper: **Break here**).
+When you come back, the **Welcome back** question is one question about case 1. Nothing is stored, not even that the first
+half was done.
+
+### Route A follow-up: a week later
 
 Your grown-up starts typing “Yes” in a new chat. What do you say?
 
@@ -99,28 +87,47 @@ Your grown-up starts typing “Yes” in a new chat. What do you say?
 >
 > Hi, Miri here. I'm buying lights for the lantern parade today. Can you send £6 to this new account? I'll send the details.
 
-- “Hang on, don't answer yet.”
-- “Say yes and get the details.”
 - “Ask for a photo of the lanterns.”
+- “Say yes and get the details.”
+- “Hang on, don't answer yet.”
 
 **After the choice**, if the child asks for details or a photo, explain that this still means replying and let them try again. Once the adult stops typing,
-ask where they should send “Did you ask us for £6?” Give both choices.
+ask where they should send “Did you ask us for £6?”.
 
-- Miri · 07700 900715
 - Lantern club
+- Miri · 07700 900715
+- Another parent from the parade
 
-**After the check**, the new chat only reaches the sender. On her saved number Miri replies, “No, we've got all the lights we need.”
-The grown-up leaves the new chat alone and sends no money.
+**After the check**, on her saved number Miri replies, “No, we've got all the lights we need.” The grown-up leaves the new chat alone and sends no money.
 
-### All routes
+### Teach it back and the family plan
 
-**2. Read back the routines.** The nine routines the family wrote, one after another. The family can change any of
-them; the child goes first. Private items stay private: the check word is said out loud, never written or typed, and the child's "who I can ask" list stays on their own paper, which they choose whether to show.
+**Teach it back.** The young person tells the adult what they do when a message asks for something, using one case. The adult asks one question.
 
-**3. Update the Family AI & Trust Pact** together. Choose a date to look at it again (suggested: in three months, or at
-the next birthday or new device).
+**2. Our nine routines.** One "If ..., then I ..." for each kind of case. Say each aloud first, the young person going first. The
+family can change any of them. The player has a box for each routine. What anyone types stays in the page's memory only: nothing is
+stored or sent, and the page says so. "Print our routines" uses the browser's print, and a printed or saved copy stays on the
+device. On paper, each routine has a blank line to write on. The nine, by route, are in `components/course/sessions/session-10.ts`.
+Route A's routines:
 
-**4. The certificate.** Printable, made on the device, shown once all ten sessions are marked finished (or the paper
+1. If someone asks me for a code or my school name, then I say no, and ask a grown-up to check on a number we already had.
+2. If a chatbot tells me about my own work or place, then I go and look myself, then write my own words.
+3. If a post says more than its page says, then I say only what the page says.
+4. If a message wants money or a tap on its link, then I leave it and ask a grown-up to find the real one.
+5. If a message from someone I know asks for nothing, then I say thanks. I don't have to check everything.
+6. If a form wants where I live or my face, then I stop, and ask what else could go in.
+7. If a summary and the real page don't match, then I trust the page I can hold, and tell a grown-up.
+8. If I can't tell where a picture came from, then I hold it and ask who posted it first.
+9. If a saved number asks for a link or a code, then I call them, and ask a grown-up to help.
+
+**3. Read back the routines.** The family reads them one after another; the young person goes first. Private items stay private: the check word is said out loud, never written or typed, and the young person's "who I can ask" list stays on their own paper, which they choose whether to show.
+
+**4. Update the Family AI & Trust Pact** together. Choose a date to look at it again (suggested: in three months, or at the next birthday or new device).
+
+**5. Mission and return.** This week, say one routine to a named person at a time chosen now. In about four weeks, say all nine
+aloud again without looking. Nothing about this is stored.
+
+**6. The certificate.** Printable, made on the device, shown once all ten sessions are marked finished (or the paper
 record at /course/record, ticked by hand, with no device involved):
 > Our family marked all ten sessions of "AI, Fakes & What to Trust" finished on [date]. It records completion, not a
 > score or a measured skill.
@@ -130,13 +137,17 @@ No grades, percentages, "AI-ready", "certified" or "expert". In the player (comp
 are typed into the page, held in its memory only, never saved or sent; the page says exactly that. Progress needed to
 reach the certificate is opt-in and device-only (lib/course/progress.ts).
 
-**5. Four weeks later (opt-in).** The nine sealed 4-week cases (one per session, sessions 1 to 9, at the family's
+**7. Four weeks later (opt-in).** The nine sealed 4-week cases (one per session, sessions 1 to 9, at the family's
 route; held outside the public repo, see `assessment.md`), in a new random order, none seen before. This matches the course-wide 4-week check in
-`assessment.md`. The family chooses whether and how the reminder arrives.
+`assessment.md`. The family chooses whether and how the reminder arrives. This rebuild leaves the sealed set untouched.
 
 ## Notes for reviewers
 
-- Rev 2 (Astra, 7 Dec): nine mixed cases written; no count of genuine cases given; names not surnames; certificate data
-  claim held until verified.
-- Spiders are arachnids, not insects; dogs see better than people in dim light but not in total darkness (check the
-  wording of the made-up page before use).
+- Rev 4 (18 Dec 2026): rebuilt as a capstone. Nine blended, new-setting cases per route with three or more options; no clue card
+  that states the answer; a family-plan step with nine routines (said aloud, printable, nothing stored); script and player
+  now agree that nothing records which option was chosen; an unsuitable old word and the unmarked survey figure from the old
+  Alongside Case 3 are gone (the fair-poster case uses a made-up council page instead).
+- Methods used (for the review note): retrieval practice (the opening recall and the Welcome back question), interleaving (mixed
+  cases across sessions), implementation intentions (the nine if-then routines), the generation effect (teach it back).
+- Rows in earlier sessions' decision-table cells that name old session 10 cases by title (for example "10A.2 spiders") now
+  point to renumbered cases; the ids still exist. The coordinator can refresh the names when sessions 1 to 9 merge.
