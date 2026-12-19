@@ -110,7 +110,7 @@ export default function FirstHourPage() {
               Call the number on the back of your card, or call <span className={styles.number}>159</span>.
             </p>
             <p>
-              159 connects you to your own bank and covers most UK current accounts. Scammers can&apos;t fake it. The sooner the bank knows, the more it may be able to do.
+              159 connects you to your own bank and covers most UK current accounts. Dial 159 yourself, or use the number on the back of your card. Never use a number a caller gives you. The sooner the bank knows, the more it may be able to do.
             </p>
             <ul>
               <li>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</li>

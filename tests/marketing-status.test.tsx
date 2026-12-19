@@ -37,7 +37,7 @@ describe("feature status labels", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     vi.stubEnv("KEEPWISE_PREVIEW", "");
     for (const html of detailPages()) {
-      expect(html).not.toMatch(/Scam radar|Check a message|Family AI and Trust Pact|AI, Fakes and What to Trust|Seven moments/);
+      expect(html).not.toMatch(/Scam radar|Check a message|Family AI and Trust Pact|AI, Fakes and What to Trust|Six moments/);
       expect(html).toContain('href="/first-hour"');
       expect(html).toContain('href="/code-word"');
       expect(html).toContain("Available now");

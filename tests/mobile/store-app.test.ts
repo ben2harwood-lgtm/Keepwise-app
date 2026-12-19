@@ -61,7 +61,8 @@ describe("store apps never reach the buying routes", () => {
   });
 
   it("middleware leaves browsers and the app's other pages alone", () => {
-    const browser = middleware(new NextRequest("https://keepwise.uk/pricing", { headers: { "user-agent": SAFARI_UA } }));
+    // /pricing is held off the launch list until checkout opens, so the browser check uses the checkout page.
+    const browser = middleware(new NextRequest("https://keepwise.uk/checkout/system", { headers: { "user-agent": SAFARI_UA } }));
     expect(browser.status).not.toBe(404);
     if (browser.status === 200) expect(browser.headers.get("vary")).toBe("User-Agent");
     const guide = middleware(new NextRequest("https://keepwise.uk/emergency", { headers: { "user-agent": APP_UA } }));
@@ -77,7 +78,8 @@ describe("store apps never reach the buying routes", () => {
     try {
       for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout"]) {
         const response = middleware(new NextRequest(`https://keepwise.uk${path}`, { headers: { "user-agent": ua } }));
-        expect(response.status, path).toBe(status);
+        // /pricing answers 404 to everyone while it is held off the launch list (checkout not open).
+        expect(response.status, path).toBe(path === "/pricing" ? 404 : status);
         expect(response.headers.get("vary"), path).toBe("User-Agent");
         expect(response.headers.get("cache-control"), path).toBe("no-store");
       }

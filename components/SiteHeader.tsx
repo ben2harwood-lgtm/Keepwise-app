@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { brand } from "../lib/brand";
-import { salesShown, servedPath } from "../lib/release";
+import { pricingShown, salesShown, servedPath } from "../lib/release";
 
 /**
  * Global header. Nav links only to pages on the launch list (lib/launch.ts), so nothing 404s. The descriptor + wordmark read from the configurable brand
@@ -15,7 +15,7 @@ function NavigationLinks() {
     <>
       <Link href="/">Home</Link>
       <Link href="/what-you-get">What you get</Link>
-      {sales && <Link href="/pricing" data-kw-buy="">Pricing</Link>}
+      {pricingShown() && <Link href="/pricing" data-kw-buy="">Pricing</Link>}
       {sales && <Link href="/library">Library</Link>}
       <Link href="/checklist">Free checklist</Link>
       {sales && <Link href="/account">Your account</Link>}

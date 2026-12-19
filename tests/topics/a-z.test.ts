@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AREAS } from "../../lib/topics/areas";
 import { getPlatformEntries } from "../../lib/topics/platforms";
+import { getGuides } from "../../lib/guides";
 import { compareKeys, getAZEntries, groupByLetter, letterFor, sortKey } from "../../lib/topics/a-z";
 
 describe("A to Z index (KW-AG-103)", () => {
@@ -14,9 +15,18 @@ describe("A to Z index (KW-AG-103)", () => {
     for (const p of platforms) expect(entries.some((e) => e.href === `/apps/${p.slug}` && e.label === p.name), p.slug).toBe(true);
   });
 
-  it("lists the items of every area except apps, which come from the guides", () => {
+  it("lists an area item only where it opens its own page (apps come from the guides)", () => {
+    const guideSlugs = new Set(getGuides().map((g) => g.slug));
     for (const a of AREAS.filter((x) => x.slug !== "apps-games-and-social")) {
-      for (const item of a.items) expect(entries.some((e) => e.label === item), `${a.slug}: ${item}`).toBe(true);
+      for (const item of a.items) {
+        const entry = entries.find((e) => e.label === item);
+        if (a.links?.[item]) expect(entry?.href, `${a.slug}: ${item}`).toBe(a.links[item]);
+        else if (entry) expect(guideSlugs.has(entry.href.replace(/^\/guides\//, "")), `${a.slug}: ${item}`).toBe(true);
+      }
+    }
+    // Red-team 18 Dec 2026: these led to a topic page with nothing on them.
+    for (const bare of ["Doxxing", "Online challenges", "Livestreaming", "Dark patterns", "Crypto and investment scams"]) {
+      expect(entries.some((e) => e.label === bare), bare).toBe(false);
     }
   });
 
@@ -28,19 +38,21 @@ describe("A to Z index (KW-AG-103)", () => {
     expect(screenTime?.area).toBe("Devices and home network");
   });
 
-  it("links only to real area and platform pages", () => {
+  it("links only to real area, platform and guide pages, or an area's own item link", () => {
+    const guideSlugs = new Set(getGuides().map((g) => g.slug));
+    const itemLinks = new Set(AREAS.flatMap((a) => Object.values(a.links ?? {})));
     for (const e of entries) {
-      const m = /^\/(topics|apps)\/([a-z0-9-]+)$/.exec(e.href);
+      if (itemLinks.has(e.href)) continue;
+      const m = /^\/(topics|apps|guides)\/([a-z0-9-]+)$/.exec(e.href);
       expect(m, e.href).not.toBeNull();
-      expect((m![1] === "topics" ? areaSlugs : platformSlugs).has(m![2]), e.href).toBe(true);
+      expect((m![1] === "topics" ? areaSlugs : m![1] === "apps" ? platformSlugs : guideSlugs).has(m![2]), e.href).toBe(true);
     }
   });
 
   it("is sorted, ignoring case, quote marks and a leading A or The", () => {
     const keys = entries.map((e) => sortKey(e.label));
     expect(keys).toEqual([...keys].sort(compareKeys));
-    const ages = entries.filter((e) => e.label.startsWith("Ages")).map((e) => e.label);
-    expect(ages).toEqual(["Ages 5 to 10", "Ages 11 to 12", "Ages 13 to 14", "Ages 15 to 16", "Ages 17 to 18"]);
+    expect(compareKeys("Ages 5 to 10", "Ages 11 to 12")).toBeLessThan(0);
     expect(sortKey("A first phone")).toBe("first phone");
     expect(sortKey("The callback routine")).toBe("callback routine");
     expect(sortKey("“Hi mum” and parcel texts")).toBe("hi mum” and parcel texts");

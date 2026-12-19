@@ -184,13 +184,15 @@ async function eraseBuyer(tokens: Set<string>) {
 
 it("walks sample → annual Family checkout → confirmed household plan → renewal, refund and revoked sessions", async () => {
   const { rows, tokens, visit } = sessions();
-  for (const path of ["/sample", "/pricing", "/checkout/system", "/library/household", "/library/first-phone"]) {
+  for (const path of ["/sample", "/checkout/system", "/library/household", "/library/first-phone"]) {
     expect(servedPath(path)).toBe(path);
   }
+  // /pricing is held off the launch list until checkout opens (red-team 18 Dec 2026).
+  expect(servedPath("/pricing")).toBeUndefined();
   expect(liveCheckoutAllowed("live")).toBe(false);
   expect(servedPath("/request-check")).toBeUndefined();
   expect(await visit("unknown")).toBeNull();
-  expect(render(<Sample />)).toContain('href="/pricing"');
+  expect(render(<Sample />)).not.toContain('href="/pricing"');
   expect(render(await Pricing())).toContain('href="/checkout/system"');
   expect(isClosedCheckoutPage(render(await Checkout({ params: Promise.resolve({ tier: "system" }) })))).toBe(true);
 

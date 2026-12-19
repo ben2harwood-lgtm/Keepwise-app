@@ -11,20 +11,20 @@ import { servedPath, showMembershipToday } from "../../components/marketing/serv
 import { showStatus } from "../../components/marketing/product";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
-import { salesShown } from "../../lib/release";
+import { pricingShown } from "../../lib/release";
 
 export const metadata: Metadata = {
   ...searchMetadata("/what-you-get"),
   title: "Everything you get",
   description:
-    salesShown()
+    pricingShown()
       ? "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned."
       : "Free tools and guides for scams, AI, apps, games, devices, screen time and privacy.",
 };
 
 /** /what-you-get: the whole package, by pillar. Team 7 (Style). Feature list: components/marketing/product.ts. */
 export default function WhatYouGetPage() {
-  const sales = salesShown();
+  const sales = pricingShown();
   return (
     <>
       <SiteHeader descriptor="Everything you get" />

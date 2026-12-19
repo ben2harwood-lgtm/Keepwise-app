@@ -26,7 +26,8 @@ it.each(["r0", "r1"])("matches the %s sample and catalogue to the routes actuall
   const sample = renderToStaticMarkup(<SamplePage />);
   expect(sample).toContain("Fictional example");
   expect(sample).toContain('href="/start"');
-  expect(sample.includes('href="/pricing"')).toBe(release === "r1");
+  // No membership link on either release while /pricing is held off the launch list (checkout not open).
+  expect(sample).not.toContain('href="/pricing"');
 });
 
 it("keeps member capability links closed on R0 even with an open route fixture", () => {

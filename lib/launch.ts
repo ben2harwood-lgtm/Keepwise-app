@@ -11,7 +11,8 @@ export const CODE_WORD_JOIN = "/code-word/join";
  */
 export const LAUNCH_PATHS = [
   ...(CODE_WORD_SHARE ? [CODE_WORD_JOIN] as const : []),
-  "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift",
+  // "/pricing" is held off this list until checkout opens (red-team review, 18 Dec 2026); see pricingShown() in lib/release.ts.
+  "/", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/whats-changing",
   "/emergency", "/first-hour", "/code-word", "/topics", "/apps", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
@@ -19,7 +20,7 @@ export const LAUNCH_PATHS = [
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", CODE_WORD_JOIN, "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", CODE_WORD_JOIN, "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
 
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
+import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { SkipLink } from "@/components/SkipLink";
 
 export const metadata: Metadata = {
   title: {
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Four questions, an instant first-phone plan, and step-by-step set-up linked to Apple's and Google's own instructions. Not monitoring software.",
   metadataBase: new URL(brand.url),
+  ...SHARE_METADATA,
   // Only individual free pages can opt in through searchMetadata.
   robots: { index: false, follow: false },
 };
@@ -31,6 +34,7 @@ export default function RootLayout({
         }} />
       </head>
       <body>
+        <SkipLink />
         <PreviewBanner />
         {children}
         <Analytics />

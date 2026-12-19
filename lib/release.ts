@@ -27,6 +27,16 @@ export function salesShown(release: string | undefined = process.env.KEEPWISE_RE
   return !isFreeSiteOnly(release);
 }
 
+/**
+ * True when the price and links to /pricing may be shown: sales are not R0-only AND /pricing is on the launch list
+ * (or LAUNCH_ALL=1). /pricing stays off the launch list until checkout opens (red-team review, 18 Dec 2026), so
+ * public pages neither link to it nor show the price. Putting /pricing back on the list in lib/launch.ts turns
+ * both back on together. Checkout code is untouched.
+ */
+export function pricingShown(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
+  return salesShown(release) && shouldServe("/pricing", process.env.LAUNCH_ALL);
+}
+
 /** True for the free pages (exact match, trailing slash ignored), the free page families and root static files. */
 export function isFreeSitePath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;

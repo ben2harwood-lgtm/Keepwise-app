@@ -393,7 +393,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).not.toMatch(/Refund this payment|Paid:|account\/receipt/);
     }
     expect(locked).toContain('href="/account"');
-    expect(locked).toContain('href="/checkout/system"');
+    // No buy link while /pricing is held off the launch list (checkout not open); see tests/redteam-copy.test.tsx.
+    expect(locked).not.toContain('href="/checkout/system"');
     await expect(receiptForPurchase()).rejects.toThrow(/404/);
   });
 

@@ -125,6 +125,7 @@ describe("KW-A9 checkout page: no second checkout, and refusals land on plain wo
   });
   it("a refused start says nothing was charged, keeps the continue button and the way back", async () => {
     configure();
+    vi.stubEnv("LAUNCH_ALL", "1"); // checkout open: /pricing back on the launch list, so "Back to pricing" shows
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) }));
     expect(text(html)).toContain("We could not start checkout just now. Nothing was charged.");
     expect(html).toContain('action="/api/billing/checkout"'); expect(html).toContain('href="/pricing"');

@@ -392,7 +392,9 @@ it("renders one native phone menu containing every shared launch link", () => {
   const html = renderToStaticMarkup(<SiteHeader />);
   const menu = html.match(/<details.*?<\/details>/s)?.[0] ?? "";
   expect(menu).toContain("<summary>Menu</summary>");
-  for (const label of ["Home", "Pricing", "Library", "Free checklist", "Your account", "Emergency", "Start your check"]) expect(menu).toContain(`>${label}</a>`);
+  for (const label of ["Home", "Library", "Free checklist", "Your account", "Emergency", "Start your check"]) expect(menu).toContain(`>${label}</a>`);
+  // Pricing is held off the launch list until checkout opens (lib/release.ts pricingShown).
+  expect(menu).not.toContain(">Pricing</a>");
   expect(html.match(/<nav /g)).toHaveLength(1);
 });
 

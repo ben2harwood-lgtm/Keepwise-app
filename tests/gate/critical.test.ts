@@ -58,7 +58,10 @@ it.each(["r0", "r1"])("walks the %s sitemap and checks the right exclusions", re
   expect(open).toEqual(expect.arrayContaining([...sitemapPaths(release === "r1"), "/plan"]));
   expect(closed).toEqual(expect.arrayContaining(["/course", "/library/academy", "/family-pact"]));
   expect(open.filter(path => closed.includes(path))).toEqual([]);
-  expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/pricing", "/checkout/system", "/sign-in"]));
+  expect(release === "r0" ? closed : open).toEqual(expect.arrayContaining(["/checkout/system", "/sign-in"]));
+  // Held until checkout opens, on both releases.
+  expect(closed).toContain("/pricing");
+  expect(open).not.toContain("/pricing");
   expect(open).not.toContain("/request-check");
 });
 

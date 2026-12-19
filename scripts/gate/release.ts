@@ -15,13 +15,16 @@ export function releaseWalk(release: string | undefined, env: Record<string, str
   const routes: string[] = publicRoutes(prerendered);
   const open = routes.filter(path => !free || isFreeSitePath(path));
   for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(!free)]) assert(open.includes(path), "Missing " + path);
-  for (const path of ["/pricing", "/checkout/system", "/sign-in"]) {
+  // /pricing is held off the launch list until checkout opens (red-team 18 Dec 2026); it walks open again once listed.
+  const pricingListed = isLaunchPath("/pricing");
+  for (const path of [...(pricingListed ? ["/pricing"] : []), "/checkout/system", "/sign-in"]) {
     assert(routes.includes(path), "Missing " + path);
     assert.equal(open.includes(path), !free, path);
   }
+  assert(pricingListed || !open.includes("/pricing"), "/pricing is held but walks open");
 
   const closed = new Set(["/family-pact", "/course", "/library/academy", "/library/playbooks/grooming",
-    "/checkout/stay-current", "/api/events", "/admin"]);
+    "/checkout/stay-current", "/api/events", "/admin", ...(pricingListed ? [] : ["/pricing"])]);
   if (free) {
     for (const path of [...routes, ...LAUNCH_PATHS, "/auth/request"]) {
       if (!isFreeSitePath(path)) closed.add(path);

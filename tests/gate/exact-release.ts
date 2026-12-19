@@ -53,7 +53,8 @@ it.each(open)("checks the rendered public page %s", async path => {
       (!free && isLaunchPath(target) && (isMemberRoute(target) || target.startsWith("/api/")));
     expect(auditPage(path, body, base, served, free)).toEqual([]);
     if (path === "/checkout/system") expect(isClosedCheckoutPage(body.toString())).toBe(true);
-    if (path === "/") expect(await page.locator('a[href="/pricing"]').count() > 0).toBe(!free);
+    // /pricing is held off the launch list until checkout opens (PR 331), so home links to it only once it is listed.
+    if (path === "/") expect(await page.locator('a[href="/pricing"]').count() > 0).toBe(!free && isLaunchPath("/pricing"));
     await accessibility(page);
   } finally {
     await page.close();

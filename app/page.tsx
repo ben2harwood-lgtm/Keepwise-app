@@ -9,7 +9,7 @@ import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
 import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
-import { salesShown } from "../lib/release";
+import { pricingShown } from "../lib/release";
 import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
@@ -86,17 +86,18 @@ function FakeTextExample() {
 }
 
 export default function HomePage() {
-  const sales = salesShown();
+  // Price and buy links stay hidden until /pricing is back on the launch list (checkout open).
+  const sales = pricingShown();
   const about = servedPath("/about");
   return (
     <>
-      <SiteHeader descriptor="For families" />
+      <SiteHeader />
       <main className="kw-home">
         {/* First screen: what is changing, plus urgent help that is always visible */}
         <div className="kw-home-hero kw-home-hero--short">
           <div className="kw-home-hero__aurora" aria-hidden="true" />
           <div className="container">
-            <p className="kw-home-label">{brand.name} for families</p>
+            <p className="kw-home-label">{brand.name} {brand.descriptor.toLowerCase()}</p>
             <h1 id="kw-home-title" className="kw-home-title kw-home-title--wide">What&apos;s changing in your family?</h1>
             <p className="kw-home-lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
             <nav className="kw-home-more" aria-label="Device guides">

@@ -136,6 +136,14 @@
 }
 
 @media print {
+  /* Red-team 18 Dec: a printed /plan carries the plan only, not its buttons or the buy box. */
+  .screen :global(.fp-plan) :global(.button),
+  .screen :global(.fp-plan) button,
+  .screen :global(.fp-plan) input,
+  .screen :global(.fp-plan) :global(.buy-box),
+  .screen :global(.fp-plan) :global([data-kw-buy]) {
+    display: none !important;
+  }
   .screen, .screen * {
     background: transparent !important;
     color: inherit !important;

@@ -177,14 +177,19 @@ describe("KW-A1 membership offer", () => {
   });
 
   it("home and pricing carry the offer, the boundary line and both links", () => {
-    expect(text(homeHtml)).toContain(offer.headline);
-    expect(text(homeHtml)).toContain(offer.priceLine);
-    expect(text(homeHtml)).toContain(offer.refund);
-    expect(text(homeHtml)).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month.`);
-    expect(text(homeHtml)).toContain("renews automatically at the same price unless you cancel");
+    // The price and buy links show only once /pricing is back on the launch list (LAUNCH_ALL stands in for that).
+    expect(text(homeHtml)).not.toContain(offer.priceLine);
+    expect(homeHtml).not.toContain('href="/checkout/system"');
+    vi.stubEnv("LAUNCH_ALL", "1");
+    const openHome = renderToStaticMarkup(HomePage());
+    expect(text(openHome)).toContain(offer.headline);
+    expect(text(openHome)).toContain(offer.priceLine);
+    expect(text(openHome)).toContain(offer.refund);
+    expect(text(openHome)).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month.`);
+    expect(text(openHome)).toContain("renews automatically at the same price unless you cancel");
     vi.stubEnv("PLUS_ON_SALE", "1");
     expect(text(renderToStaticMarkup(HomePage()))).toContain("KeepWise Family Plus costs £199 a year.");
-    for (const html of [homeHtml, pricingHtml]) {
+    for (const html of [openHome, pricingHtml]) {
       const t = text(html);
       expect(t).toContain("Prevention planning, not emergency help");
       expect(html).toContain("https://www.nspcc.org.uk/");
@@ -192,13 +197,13 @@ describe("KW-A1 membership offer", () => {
       expect(html).toContain('href="/emergency"');
       expect(html).toContain('href="/checkout/system"');
     }
-    expect(homeHtml).toContain('href="/start"');
-    expect(text(homeHtml)).toContain("Answer the questions first, free");
+    expect(openHome).toContain('href="/start"');
+    expect(text(openHome)).toContain("Answer the questions first, free");
     // the boundary sits in the same box as every buy button
-    expect(homeHtml.match(/data-buy-box/g)).toHaveLength(2);
-    expect(homeHtml.match(/data-boundary/g)).toHaveLength(2);
+    expect(openHome.match(/data-buy-box/g)).toHaveLength(2);
+    expect(openHome.match(/data-boundary/g)).toHaveLength(2);
     for (const line of [...offer.youGet, offer.data, offer.isnt, offer.alsoIncluded]) {
-      expect(text(homeHtml)).toContain(line);
+      expect(text(openHome)).toContain(line);
     }
   });
 
@@ -240,7 +245,8 @@ describe("KW-A1 membership offer", () => {
     for (const file of ["components/SiteHeader.tsx", "components/SiteFooter.tsx"]) {
       const hrefs = [...readFileSync(join(ROOT, file), "utf8").matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
       expect(hrefs.length).toBeGreaterThan(0);
-      for (const h of hrefs) expect(isLaunchPath(h), `${file} -> ${h}`).toBe(true);
+      // The header's Pricing link is the one exception: it renders only when pricingShown() (checkout open).
+      for (const h of hrefs) expect(isLaunchPath(h) || (h === "/pricing" && /pricingShown\(\) && <Link href="\/pricing"/.test(readFileSync(join(ROOT, file), "utf8"))), `${file} -> ${h}`).toBe(true);
     }
     expect(homeHtml).toContain(">Start your check</a>");
   });
@@ -249,14 +255,16 @@ describe("KW-A1 membership offer", () => {
 describe("KW-A1 launch list", () => {
   it("serves listed paths and what sits under prefixes", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
+    for (const p of ["/", "/start", "/checkout/system", "/sign-in", "/auth/callback",
       "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
       "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",
       "/library/courses", "/library/tools", "/library/practice", "/library/platforms/tiktok", "/library/household", "/library/whats-changing", "/how-it-works", "/what-you-get"]) {
       expect(isLaunchPath(p), p).toBe(true);
       expect(shouldServe(p, undefined), p).toBe(true);
     }
-    expect(LAUNCH_PATHS).toContain("/pricing");
+    // Held until checkout opens (red-team 18 Dec 2026).
+    expect(LAUNCH_PATHS).not.toContain("/pricing");
+    expect(shouldServe("/pricing", undefined)).toBe(false);
   });
 
   it("refuses switched-off pages, and LAUNCH_ALL=1 turns them back on", () => {

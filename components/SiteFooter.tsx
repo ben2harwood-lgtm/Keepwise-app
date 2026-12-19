@@ -2,6 +2,7 @@ import React from "react";
 import { TrustFooter, type CompanySurface } from "./trust/TrustFooter";
 import Link from "next/link";
 import { brand } from "../lib/brand";
+import { servedPath } from "../lib/release";
 
 /**
  * Global footer. GUARDRAIL (spec §2 / §7.7): the emergency signpost is linked
@@ -30,6 +31,7 @@ export function SiteFooter({ note, companySurface }: {
           {" / "}
           <Link href="/topics">Topics</Link>
           {" / "}
+          {servedPath("/trust") && <><Link href="/trust">How we check our advice</Link>{" / "}</>}
           <Link href="/emergency">Emergency signpost</Link>
           {" / "}
           <Link href="/privacy">Privacy</Link>

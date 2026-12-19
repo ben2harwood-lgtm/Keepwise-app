@@ -56,7 +56,9 @@ describe("R0 free-only release (lib/release.ts)", () => {
 
   it("leaves the ordinary launch list alone when not r0", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "");
-    for (const path of ["/pricing", "/checkout/system", "/account", "/library"]) expect(status(path), path).toBe(200);
+    for (const path of ["/checkout/system", "/account", "/library"]) expect(status(path), path).toBe(200);
+    // /pricing is held off the launch list until checkout opens (red-team 18 Dec 2026).
+    expect(status("/pricing")).toBe(404);
   });
 
   it("free pages link only to free pages and show no price or buy link", async () => {
@@ -79,8 +81,10 @@ describe("R0 free-only release (lib/release.ts)", () => {
     expect(canAccessLibrary).not.toHaveBeenCalled();
   });
 
-  it("still shows the buy link and price when sales are not closed", () => {
+  it("still shows the buy link and price when sales are not closed and /pricing is listed", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "");
+    expect(renderToStaticMarkup(HomePage())).not.toContain("The price");
+    vi.stubEnv("LAUNCH_ALL", "1"); // stands in for /pricing back on the launch list
     const home = renderToStaticMarkup(HomePage());
     expect(home).toContain("data-buy");
     expect(home).toContain("The price");
