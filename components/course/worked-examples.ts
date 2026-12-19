@@ -126,7 +126,7 @@ const openings: Record<number, Opening> = {
 };
 
 export function courseRoutes(number: number, routes: readonly Route[]): readonly Route[] {
-  if (process.env.KEEPWISE_COURSE_WORKED_EXAMPLES !== "1") return routes;
+  if (!(process.env.KEEPWISE_COURSE_WORKED_EXAMPLES === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1")) return routes;
   const opening = openings[number];
   return routes.map(route => {
     if (route.id === "together") {

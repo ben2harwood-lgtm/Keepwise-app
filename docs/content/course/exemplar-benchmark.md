@@ -58,17 +58,18 @@ and says so; with the flags off the course scores lower on 6, 7, 9 and 10.
 | 3 | Discernment | 5 | 6 | 9 | Every route now has a case where no check is needed. The four-week sealed set is 7 risky to 2 genuine for two routes; the next sealed set should be closer to even. |
 | 4 | Expert moves | 6 | 6 | 8 | Lateral reading added for 12 to 18 in sessions 3 and 7. A real search surface (not cards) would make it 9. |
 | 5 | Learner as maker | 5 | 7 | 8 | Trickster case added in session 6 for 12 to 18. Together has role swap in session 1 only. |
-| 6 | Feedback and consequences | 7 (off) | 8 (off) | 8 (off) | Consequence scenes and hints are built but behind `COURSE_CONSEQUENCES` and `NEXT_PUBLIC_COURSE_HINTS`. |
-| 7 | Retrieval and spacing | 5 | 8 | 8 | Real return depends on `COURSE_TRY_ANOTHER` and `COURSE_MIXED_REVIEW`, both off, and on the KW152 update. |
+| 6 | Feedback and consequences | 7 (off) | 8 (off) | 8 | On in preview and study builds through `NEXT_PUBLIC_COURSE_FULL` ([features](../../../components/course/features.md)). Observed use. |
+| 7 | Retrieval and spacing | 5 | 8 | 9 | Mixed review now on in preview and study. Try-another stays off until the KW152 update. |
 | 8 | Behaviour change | 6 | 9 | 9 | Observed use. |
-| 9 | Variety and surfaces | 5 | 5 | 6 | Tap-the-phrase, order and sort exist only in sessions 3, 6 and 8, and only when switched on. |
-| 10 | Right size | 5 | 7 (off) | 7 (off) | Two-part split for 8 to 11 is behind `COURSE_TWO_PART`. Timings need a stopwatch run. |
+| 9 | Variety and surfaces | 5 | 5 | 8 | Tap the phrase, order and sort now in sessions 2 to 9 (on in preview and study). A real search surface for lateral reading would add more. |
+| 10 | Right size | 5 | 7 (off) | 8 | Two sittings for 8 to 11 on in preview and study. Sessions are now 13 to 19 steps, so timings need a stopwatch run. |
 | 11 | Inclusion | 6 | 7 | 7 | Screen-reader and dyslexia checks by real users; easy-read version. |
 | 12 | Safeguarding and calm | 8 | 9 | 9 | Outside safeguarding read is Ben's call. |
 | 13 | Curriculum coherence | 6 | 6 | 8 | Map added below. Online bullying and self-image sit in the Academy, not the course. |
 | 14 | Evidence of impact | 2 | 2 | 2 | Pilot and observed family testing. |
 
-Design average (1 to 13): today 6.0, rebuild 7.2, this PR 8.0, assuming the built features are switched on.
+Design average (1 to 13): today 6.0, rebuild 7.2, this PR 8.3. The built features are on in the preview and study builds;
+the live site does not set the switch and the course stays off the launch lists.
 The path to 10 is in section 6.
 
 ## 4. Curriculum map: Education for a Connected World strands
@@ -109,9 +110,9 @@ week-later case. Rows are in the [decision table](decision-table.md) with suffix
 ## 6. The path to 10
 
 1. Ben approves the wording on the rebuild PRs and this one. Neon reviews (Tier 2).
-2. Switch on the built features for the course in this order, with the KW152 update before try-another:
-   consequences, hints, worked examples, interactions, mixed review, two-part, try-another.
-3. Add an interaction of a different shape (phrase, order or sort) to every session, not only 3, 6 and 8.
+2. Done in this PR for preview and study: consequences, hints, worked examples, interactions, mixed review and two sittings,
+   under one switch. Try-another waits for the KW152 update.
+3. Done in this PR: tap the phrase, order and sort in sessions 2 to 9.
 4. Put the four tells on a card in every session's opening.
 5. Stopwatch run of each route; split any 8 to 11 sitting over 12 minutes.
 6. Real-user screen-reader and dyslexia checks; easy-read version of session 1.

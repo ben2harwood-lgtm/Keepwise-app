@@ -98,6 +98,6 @@ const rounds: Record<number, Case[]> = {
 };
 
 export function mixedReview(number: number): MixedReview | undefined {
-  if (process.env.COURSE_MIXED_REVIEW !== "1" || !rounds[number]) return;
+  if (!(process.env.COURSE_MIXED_REVIEW === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1") || !rounds[number]) return;
   return { title: "Try five mixed cases", cases: rounds[number] };
 }

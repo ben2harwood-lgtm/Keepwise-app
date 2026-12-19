@@ -22,7 +22,7 @@ const extras = (steps: readonly Step[]) => {
 };
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#(?:39|x27);/g, "'").replace(/\s+/g, " ");
 
-for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includes(s.number))) {
+for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 7, 8, 9].includes(s.number))) {
   describe(`session ${number} extra practice`, () => {
     const routes = SESSION_ROUTES[id].routes;
     const paper = (enabled: boolean) => renderToStaticMarkup(
@@ -38,8 +38,8 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [3, 6, 8].includ
       expect(response.status).toBe(404);
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
-      // The 159 line in session 8 (CLM-2451, pending-ben) is the one new claim the session itself carries.
-      const own = (list: string[]) => list.filter((line) => !line.includes("CLM-2451"));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, CLM-2800); everything else must match the practice notice.
+      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800)\b/.test(line));
       expect(own(checkRenderedClaims(path, text(draft), claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);

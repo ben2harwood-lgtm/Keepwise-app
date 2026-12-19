@@ -13,7 +13,7 @@ export const RECAP_TITLE = "Welcome back";
 export const FIRST_ROUTINE = "Pause, and call back on a number you already have.";
 
 export function twoPartEnabled() {
-  return process.env.COURSE_TWO_PART === "1";
+  return process.env.COURSE_TWO_PART === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
 }
 
 function pause(): Step {

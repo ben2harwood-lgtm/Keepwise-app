@@ -8632,6 +8632,261 @@
       "owner": "KW-EDU-S4",
       "status": "pending-ben",
       "withdrawWhen": "The practice round or its wording changes."
+    },
+    {
+      "id": "CLM-2851",
+      "wording": "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-writes-it-doesnt-know",
+        "/course/ai-writes-it-doesnt-know/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2852",
+      "wording": "A chatbot gives you a fact and names a book. How would you put it on your poster?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-writes-it-doesnt-know",
+        "/course/ai-writes-it-doesnt-know/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Ordering task including the steps, hint, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2853",
+      "wording": "Three messages arrive while you do your homework. What would you do with each one?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-writes-it-doesnt-know",
+        "/course/ai-writes-it-doesnt-know/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Sorting task including the messages, reasons, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2854",
+      "wording": "A new quiz app wants you to start. Which words ask for something that never goes in?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/what-never-goes-in",
+        "/course/what-never-goes-in/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2855",
+      "wording": "A story app asks for a photo of your face to make a character. What do you do?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/what-never-goes-in",
+        "/course/what-never-goes-in/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Ordering task including the steps, hint, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2856",
+      "wording": "Three things pop up while you use a chatbot for fun. What would you do with each one?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/what-never-goes-in",
+        "/course/what-never-goes-in/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Sorting task including the messages, reasons, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2857",
+      "wording": "Which words on the sheet tell you what help is allowed?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-and-schoolwork",
+        "/course/ai-and-schoolwork/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2858",
+      "wording": "You want help with a school task. How do you find out what is allowed?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-and-schoolwork",
+        "/course/ai-and-schoolwork/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Ordering task including the steps, hint, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2859",
+      "wording": "Your group is making a poster about rivers. What would you do with each message?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/ai-and-schoolwork",
+        "/course/ai-and-schoolwork/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Sorting task including the messages, reasons, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2860",
+      "wording": "Which words show this message has been passed along before it reached you?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2861",
+      "wording": "A video says it shows snow in your town today. How would you check before you share it?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Ordering task including the steps, hint, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2862",
+      "wording": "Three posts appear in the class chat. What would you do with each one?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/who-posted-it-first",
+        "/course/who-posted-it-first/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Sorting task including the messages, reasons, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2863",
+      "wording": "Which words try to stop you asking anyone for help?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2864",
+      "wording": "A message worries you and you can’t tell if it’s real. What do you do?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Ordering task including the steps, hint, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-2865",
+      "wording": "What would you do with each of these?",
+      "sources": [
+        "components/course/sessions/interactions.ts"
+      ],
+      "surfaces": [
+        "/course/when-you-cant-tell",
+        "/course/when-you-cant-tell/paper"
+      ],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Off by default; on in preview and study builds with NEXT_PUBLIC_COURSE_FULL.",
+      "scope": "Sorting task including the messages, reasons, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
     }
   ]
 }

@@ -3,7 +3,7 @@ import type { Route } from "./types";
 
 /** Server-side switch shared by the player payload and the printable key. */
 export function consequencesEnabled() {
-  return process.env.KEEPWISE_COURSE_CONSEQUENCES === "1";
+  return process.env.KEEPWISE_COURSE_CONSEQUENCES === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
 }
 
 /** Embeds a session's steps as inert JSON for SessionPlayer to read when a route is chosen. */
