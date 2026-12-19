@@ -475,6 +475,60 @@
       "pmid": "33745076"
     },
     {
+      "id": "oecd-2021-children-digital-risks",
+      "title": "Children in the digital environment",
+      "publisher": "OECD Digital Economy Papers",
+      "published": "2021-01-08",
+      "url": "https://doi.org/10.1787/9b8f222e-en",
+      "kind": "policy",
+      "where": "International",
+      "method": "An OECD report that updates its 2011 typology of the risks children face online.",
+      "topics": [
+        "harmful-content",
+        "privacy-and-data",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2021,
+      "design": "report",
+      "country": "International",
+      "headline": "The OECD updated its map of children's online risks to reflect how the digital world has changed since the early twenty-tens.",
+      "authors": "OECD",
+      "venue": "OECD Digital Economy Papers",
+      "caveats": [
+        "A framework for policy makers, not a measure of how often risks happen."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "oecd-2021-children-digital-risks-1",
+          "statement": "The updated typology sorts children's online risks into four categories, and identifies risks that cut across all of them.",
+          "question": "How often do children see harmful content, and what does it do?",
+          "population": "Children in OECD countries",
+          "geography": "International",
+          "period": "Published January 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, OECD Digital Economy Papers, 2021-01-08",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.1787/9b8f222e-en"
+    },
+    {
       "id": "cabeza-ram-rez-2021-game-streaming-youth",
       "title": "Video Game Streaming in Young People and Teenagers: Uptake, User Groups, Dangers, and Opportunities",
       "publisher": "Healthcare",
@@ -533,6 +587,96 @@
         "unit": "young people aged 14 to 24"
       },
       "doi": "10.3390/healthcare9020192"
+    },
+    {
+      "id": "praesidio-2021-online-challenges-and-hoaxes",
+      "title": "Exploring effective prevention education responses to dangerous online challenges",
+      "publisher": "Praesidio Safeguarding",
+      "published": "2021-11-17",
+      "url": "https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA",
+      "kind": "survey",
+      "where": "Ten countries including the UK and US",
+      "method": "A survey of more than ten thousand teens, parents and teachers, commissioned and paid for by TikTok and reviewed by a panel of youth experts.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "Ten countries including the UK and US",
+      "headline": "Most teens see online challenges as fun or low-risk, and very few say they have joined one they thought was very dangerous.",
+      "authors": "Hilton Z (Praesidio Safeguarding)",
+      "venue": "Praesidio Safeguarding, commissioned by TikTok",
+      "caveats": [
+        "The research was commissioned and paid for by TikTok; we read the company's summary, not the full report.",
+        "Teens rated how dangerous challenges were themselves, so the most risky ones may be under-reported."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "praesidio-2021-online-challenges-and-hoaxes-1",
+          "statement": "Just 0.3% of teens said they had taken part in a challenge they rated as very dangerous.",
+          "question": "Are online challenges a real risk?",
+          "population": "Teens, parents and teachers in ten countries",
+          "geography": "Ten countries including the UK and US",
+          "period": "Published November 2021",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Praesidio Safeguarding, commissioned by TikTok, 2021-11-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "Teens surveyed in ten countries",
+          "figure": {
+            "value": 0.3,
+            "unit": "%",
+            "of": "joined a challenge they rated very dangerous"
+          }
+        },
+        {
+          "id": "praesidio-2021-online-challenges-and-hoaxes-2",
+          "statement": "46% of teens said they wanted good information on risks more widely.",
+          "question": "Are online challenges a real risk?",
+          "population": "Teens, parents and teachers in ten countries",
+          "geography": "Ten countries including the UK and US",
+          "period": "Published November 2021",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Praesidio Safeguarding, commissioned by TikTok, 2021-11-17",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "Teens surveyed in ten countries",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "wanted better information on risks"
+          }
+        }
+      ],
+      "sample": {
+        "n": 10000,
+        "unit": "teens, parents and teachers (more than)"
+      },
+      "keyClaim": "praesidio-2021-online-challenges-and-hoaxes-1"
     },
     {
       "id": "colnago-2018-two-factor-adoption",

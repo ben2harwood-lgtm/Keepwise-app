@@ -2,6 +2,80 @@
   "$comment": "Research hub records, theme 'parenting'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
   "sources": [
     {
+      "id": "aap-2026-digital-ecosystems-policy",
+      "title": "Digital Ecosystems, Children, and Adolescents: Policy Statement",
+      "publisher": "Pediatrics",
+      "published": "2026-02-01",
+      "url": "https://doi.org/10.1542/peds.2025-075320",
+      "kind": "official-advice",
+      "where": "United States",
+      "method": "Policy statement from the American Academy of Pediatrics, replacing its earlier advice on media use.",
+      "topics": [
+        "family-media-plans",
+        "screen-time-5-12",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2026,
+      "design": "guidance",
+      "country": "United States",
+      "headline": "The American Academy of Pediatrics now says screen limits alone are not enough: how apps are designed, and who profits from attention, matter too.",
+      "authors": "Munzer T, Parga-Belinkie J, Milkovich LM, Tomopoulos S, Ajumobi T, Cross C et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "This is professional advice drawn from research, not a new study.",
+        "Written for the US; UK advice differs in places."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "aap-2026-digital-ecosystems-policy-1",
+          "statement": "Apps designed for engagement and profit tend to encourage long use that can push out movement and sleep.",
+          "question": "Do family rules and later first phones help?",
+          "population": "Children and adolescents",
+          "geography": "United States",
+          "period": "Published February 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2026-02-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "aap-2026-digital-ecosystems-policy-2",
+          "statement": "Children's media use cannot be judged only through screen limits; caregivers, industry design and wider policy all play a part.",
+          "question": "Do family rules and later first phones help?",
+          "population": "Children and adolescents",
+          "geography": "United States",
+          "period": "Published February 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2026-02-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.1542/peds.2025-075320"
+    },
+    {
       "id": "thiagarajan-2025-first-smartphone-age",
       "title": "Protecting the Developing Mind in a Digital Age: A Global Policy Imperative",
       "publisher": "Journal of Human Development and Capabilities",

@@ -686,6 +686,176 @@
       "keyClaim": "fassi-2024-clinical-samples-1"
     },
     {
+      "id": "nasem-2024-social-media-adolescent-health",
+      "title": "Social Media and Adolescent Health",
+      "publisher": "National Academies Press",
+      "published": "2024-03-25",
+      "url": "https://doi.org/10.17226/27396",
+      "kind": "policy",
+      "where": "United States",
+      "method": "A committee of the US National Academies reviewed the research on social media and adolescent health and made recommendations.",
+      "topics": [
+        "social-media-mental-health",
+        "law-and-regulation"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "report",
+      "country": "United States",
+      "headline": "A major US scientific review of social media and teenage health focused its recommendations on platform design, transparency and media literacy.",
+      "authors": "National Academies of Sciences, Engineering, and Medicine",
+      "venue": "National Academies Press",
+      "caveats": [
+        "We read the summary only, not the full report.",
+        "Written about the US."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "nasem-2024-social-media-adolescent-health-1",
+          "statement": "The committee made recommendations on platform design, transparency and accountability, digital media literacy, online harassment and support for researchers.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US adolescents",
+          "geography": "United States",
+          "period": "Published March 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, National Academies Press, 2024-03-25",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "doi": "10.17226/27396"
+    },
+    {
+      "id": "us-surgeon-general-2023-social-media-advisory",
+      "title": "Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory",
+      "publisher": "US Department of Health and Human Services",
+      "published": "2023-05-23",
+      "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html",
+      "kind": "official-advice",
+      "where": "United States",
+      "method": "A public health advisory from the US Surgeon General summarising research on social media use and young people's mental health.",
+      "topics": [
+        "social-media-mental-health",
+        "screen-time-teens",
+        "body-image"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2023,
+      "design": "guidance",
+      "country": "United States",
+      "headline": "The US Surgeon General warned that there is not yet enough evidence to say social media is harmless for young people's mental health.",
+      "authors": "Office of the US Surgeon General",
+      "venue": "US Department of Health and Human Services",
+      "caveats": [
+        "An advisory summarises other people's research rather than adding new data.",
+        "Most of the evidence it cites is observational."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-1",
+          "statement": "Up to 95% of US 13 to 17 year olds use a social media platform, and about a third say they use it almost constantly.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 13 to 17",
+          "figure": {
+            "value": 95,
+            "unit": "%",
+            "of": "use a social media platform"
+          }
+        },
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-2",
+          "statement": "Teenagers who spent more than 3 hours a day on social media faced double the risk of depression and anxiety symptoms.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US teenagers aged 12 to 15 in the cited cohort study",
+          "figure": {
+            "value": 3,
+            "unit": "hours",
+            "of": "a day on social media"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "This comes from one large cohort study cited in the advisory; it shows a link, not cause."
+        },
+        {
+          "id": "us-surgeon-general-2023-social-media-advisory-3",
+          "statement": "46% of 13 to 17 year olds said social media makes them feel worse about their bodies.",
+          "question": "Does social media harm teenagers' mental health?",
+          "population": "US young people, mainly 13 to 17",
+          "geography": "United States",
+          "period": "Advisory issued May 2023",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, US Department of Health and Human Services, 2023-05-23",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "US young people aged 13 to 17 surveyed",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "feel worse about their bodies"
+          }
+        }
+      ],
+      "keyClaim": "us-surgeon-general-2023-social-media-advisory-1"
+    },
+    {
       "id": "braghieri-2022-facebook-rollout",
       "title": "Social Media and Mental Health",
       "publisher": "American Economic Review",

@@ -396,6 +396,113 @@
       "keyClaim": "mcbain-2026-chatbot-advice-1"
     },
     {
+      "id": "internet-matters-2025-me-myself-and-ai",
+      "title": "Me, Myself and AI: Understanding and safeguarding children's use of AI chatbots",
+      "publisher": "Internet Matters",
+      "published": "2025-07-12",
+      "url": "https://www.internetmatters.org/hub/research/me-myself-and-ai-chatbot-research/",
+      "kind": "survey",
+      "where": "United Kingdom",
+      "method": "A UK survey of children and parents, with user testing of AI chatbots, by the charity Internet Matters.",
+      "topics": [
+        "ai-chatbots",
+        "ai-companions",
+        "ai-in-schoolwork"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "United Kingdom",
+      "headline": "Most UK children have now used an AI chatbot, for schoolwork, advice and company, and many trust what it tells them.",
+      "authors": "Internet Matters",
+      "venue": "Internet Matters",
+      "caveats": [
+        "The full method and sample size were not read; figures come from the charity's summary page.",
+        "A survey describes what children say they do; it does not show effects."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-1",
+          "statement": "42% of children who use AI chatbots use them for schoolwork.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 9 to 17 who use AI chatbots",
+          "figure": {
+            "value": 42,
+            "unit": "%",
+            "of": "use chatbots for schoolwork"
+          }
+        },
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-2",
+          "statement": "23% of children who use AI chatbots have used them to ask for advice.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "UK children aged 9 to 17 who use AI chatbots",
+          "figure": {
+            "value": 23,
+            "unit": "%",
+            "of": "use chatbots for advice"
+          }
+        },
+        {
+          "id": "internet-matters-2025-me-myself-and-ai-3",
+          "statement": "Half of vulnerable children who use chatbots said talking to one feels like talking to a friend.",
+          "question": "How are children using AI chatbots?",
+          "population": "UK children aged 9 to 17",
+          "geography": "United Kingdom",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Internet Matters, 2025-07-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        }
+      ],
+      "keyClaim": "internet-matters-2025-me-myself-and-ai-1"
+    },
+    {
       "id": "yu-2025-parent-teen-genai-safety",
       "title": "Exploring Parent-Child Perceptions on Safety in Generative AI: Concerns, Mitigation Strategies, and Design Implications",
       "publisher": "2025 IEEE Symposium on Security and Privacy (SP)",
@@ -656,6 +763,77 @@
         "unit": "adult participants"
       },
       "doi": "10.48550/arxiv.2503.17473"
+    },
+    {
+      "id": "common-sense-2025-teens-ai-companions",
+      "title": "Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions",
+      "publisher": "Common Sense Media",
+      "published": "2025-07-16",
+      "url": "https://about.commonsensemedia.org/research/reports/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions",
+      "kind": "survey",
+      "where": "Not stated on the summary page",
+      "method": "A survey of teenagers about AI companions by Common Sense Media, a children's media charity.",
+      "topics": [
+        "ai-companions"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "survey",
+      "country": "Not stated on the summary page",
+      "headline": "Most teenagers in this survey had tried an AI companion, and a sizeable minority had turned to one instead of a person for a serious conversation.",
+      "authors": "Common Sense Media",
+      "venue": "Common Sense Media",
+      "caveats": [
+        "The sample size and country were not stated on the summary page we read.",
+        "Common Sense Media campaigns on this issue and advises that no one under 18 use AI companions."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "common-sense-2025-teens-ai-companions-1",
+          "statement": "Nearly three in four teens said they had used an AI companion, and about half used them regularly.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Teenagers",
+          "geography": "Not stated on the summary page",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Common Sense Media, 2025-07-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "common-sense-2025-teens-ai-companions-2",
+          "statement": "About a third of teens had chosen an AI companion over a person for a serious conversation, and about a quarter had shared personal information with one.",
+          "question": "What happens when children treat an AI as a friend?",
+          "population": "Teenagers",
+          "geography": "Not stated on the summary page",
+          "period": "Published July 2025",
+          "locator": "Summary page",
+          "sourceVersion": "Published page, Common Sense Media, 2025-07-16",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null
+        }
+      ]
     },
     {
       "id": "kurian-2025-empathy-gap",

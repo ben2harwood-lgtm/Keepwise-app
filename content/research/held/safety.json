@@ -217,6 +217,92 @@
       "doi": "10.1177/17455057261485065"
     },
     {
+      "id": "thurman-2021-pornography-platforms-vpn",
+      "title": "The regulation of internet pornography: What a survey of under‐18s tells us about the necessity for and potential efficacy of emerging legislative approaches",
+      "publisher": "Policy & Internet",
+      "published": "2021-09",
+      "url": "https://doi.org/10.1002/poi3.250",
+      "kind": "survey",
+      "where": "United Kingdom",
+      "method": "A survey of 16 and 17 year olds in the UK about where they had seen pornography and whether they used tools that hide their location.",
+      "topics": [
+        "pornography",
+        "age-checks"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "United Kingdom",
+      "headline": "Older teenagers had seen pornography on social media more often than on dedicated sites, and many already used tools that get round country-level age checks.",
+      "authors": "Thurman N, Obster F",
+      "venue": "Policy & Internet",
+      "caveats": [
+        "One UK survey of older teenagers only.",
+        "Using a VPN does not show it was used to get round age checks."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "thurman-2021-pornography-platforms-vpn-1",
+          "statement": "63% had seen pornography on social media platforms, compared with 47% on pornographic websites.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "16 and 17 year olds in the UK",
+          "geography": "United Kingdom",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Policy & Internet, 2021-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "16 and 17 year olds surveyed in the UK",
+          "figure": {
+            "value": 63,
+            "unit": "%",
+            "of": "had seen it on social media"
+          }
+        },
+        {
+          "id": "thurman-2021-pornography-platforms-vpn-2",
+          "statement": "46% of 16 and 17 year olds had used a virtual private network or Tor browser.",
+          "question": "When do children first see pornography, and what does it do?",
+          "population": "16 and 17 year olds in the UK",
+          "geography": "United Kingdom",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Policy & Internet, 2021-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "16 and 17 year olds surveyed in the UK",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "had used a VPN or Tor"
+          }
+        }
+      ],
+      "doi": "10.1002/poi3.250",
+      "keyClaim": "thurman-2021-pornography-platforms-vpn-1"
+    },
+    {
       "id": "peter-2016-adolescents-pornography-review",
       "title": "Adolescents and Pornography: A Review of 20 Years of Research",
       "publisher": "The Journal of Sex Research",

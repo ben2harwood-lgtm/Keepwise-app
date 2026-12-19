@@ -4068,6 +4068,28 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
+      "id": "CLM-1430",
+      "wording": "The American Academy of Pediatrics now says screen limits alone are not enough: how apps are designed, and who profits from attention, matter too.",
+      "lines": [
+        "Apps designed for engagement and profit tend to encourage long use that can push out movement and sleep.",
+        "Children's media use cannot be judged only through screen limits; caregivers, industry design and wider policy all play a part.",
+        "This is professional advice drawn from research, not a new study.",
+        "Written for the US; UK advice differs in places."
+      ],
+      "sources": [
+        "content/research/library/parenting.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "aap-2026-digital-ecosystems-policy | Munzer T, Parga-Belinkie J, Milkovich LM, Tomopoulos S, Ajumobi T, Cross C et al. (2026). Digital Ecosystems, Children, and Adolescents: Policy Statement. Pediatrics. doi:10.1542/peds.2025-075320 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1423",
       "wording": "School smartphone bans had no average effect, but reduced bullying and helped girls, especially those from disadvantaged backgrounds.",
       "lines": [
@@ -4673,6 +4695,28 @@
       "evidence": "colnago-2018-two-factor-adoption | Colnago J, Devlin S, Oates M, Swoopes C, Bauer L, Cranor L et al. (2018). “It's not actually that horrible”. Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems. doi:10.1145/3173574.3174030 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1461",
+      "wording": "Most teenagers in this survey had tried an AI companion, and a sizeable minority had turned to one instead of a person for a serious conversation.",
+      "lines": [
+        "Nearly three in four teens said they had used an AI companion, and about half used them regularly.",
+        "About a third of teens had chosen an AI companion over a person for a serious conversation, and about a quarter had shared personal information with one.",
+        "The sample size and country were not stated on the summary page we read.",
+        "Common Sense Media campaigns on this issue and advises that no one under 18 use AI companions."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "common-sense-2025-teens-ai-companions | Common Sense Media (2025). Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions. Common Sense Media. https://about.commonsensemedia.org/research/reports/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1346",
       "wording": "Children under twelve find it hard to recognise sponsored influencer content as advertising, and research on its effects is still scarce.",
       "lines": [
@@ -4777,6 +4821,27 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "eirich-2022-behaviour-problems | Eirich R, McArthur BA, Anhorn C, McGuinness C, Christakis DA, Madigan S (2022). Association of Screen Time With Internalizing and Externalizing Behavior Problems in Children 12 Years or Younger. JAMA Psychiatry. doi:10.1001/jamapsychiatry.2022.0155 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1462",
+      "wording": "The largest European survey of children online maps their access, skills, risks and opportunities across nineteen countries.",
+      "lines": [
+        "The survey asked children aged 9 to 16 about their internet access, online activities, digital skills, risks and opportunities.",
+        "We read the summary only; country results vary widely.",
+        "Data were collected in 2017 to 2019, before the pandemic and before AI chatbots."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "eu-kids-online-2020-survey | Šmahel D, Macháčková H, Mascheroni G, Dědková L, Staksrud E, Ólafsson K et al. (2020). EU Kids Online 2020: survey results from 19 countries. EU Kids Online, London School of Economics and Political Science. doi:10.21953/lse.47fdeqj01ofo Existence checked via openalex on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1432",
@@ -5333,6 +5398,59 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "hutton-2020-brain-white-matter | Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK (2020). Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children. JAMA Pediatrics. doi:10.1001/jamapediatrics.2019.3869 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1463",
+      "wording": "Most UK children have now used an AI chatbot, for schoolwork, advice and company, and many trust what it tells them.",
+      "lines": [
+        "Half of vulnerable children who use chatbots said talking to one feels like talking to a friend.",
+        "The full method and sample size were not read; figures come from the charity's summary page.",
+        "A survey describes what children say they do; it does not show effects."
+      ],
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "internet-matters-2025-me-myself-and-ai | Internet Matters (2025). Me, Myself and AI: Understanding and safeguarding children's use of AI chatbots. Internet Matters. https://www.internetmatters.org/hub/research/me-myself-and-ai-chatbot-research/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1464",
+      "wording": "42% of children who use AI chatbots use them for schoolwork.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "internet-matters-2025-me-myself-and-ai#fig1 | Internet Matters (2025). Me, Myself and AI: Understanding and safeguarding children's use of AI chatbots. Internet Matters. https://www.internetmatters.org/hub/research/me-myself-and-ai-chatbot-research/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1465",
+      "wording": "23% of children who use AI chatbots have used them to ask for advice.",
+      "sources": [
+        "content/research/library/ai.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "internet-matters-2025-me-myself-and-ai#fig2 | Internet Matters (2025). Me, Myself and AI: Understanding and safeguarding children's use of AI chatbots. Internet Matters. https://www.internetmatters.org/hub/research/me-myself-and-ai-chatbot-research/ Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1354",
@@ -6143,6 +6261,27 @@
       "evidence": "modecki-2014-bullying-prevalence-contexts | Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC (2014). Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying. Journal of Adolescent Health. doi:10.1016/j.jadohealth.2014.06.007 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1466",
+      "wording": "A major US scientific review of social media and teenage health focused its recommendations on platform design, transparency and media literacy.",
+      "lines": [
+        "The committee made recommendations on platform design, transparency and accountability, digital media literacy, online harassment and support for researchers.",
+        "We read the summary only, not the full report.",
+        "Written about the US."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "nasem-2024-social-media-adolescent-health | National Academies of Sciences, Engineering, and Medicine (2024). Social Media and Adolescent Health. National Academies Press. doi:10.17226/27396 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1384",
       "wording": "AI literacy has four parts: knowing and understanding AI, using it, evaluating and creating with it, and its ethics.",
       "lines": [
@@ -6284,6 +6423,46 @@
       "evidence": "odgers-2020-annual-research-review | Odgers CL, Jensen MR (2020). Annual Research Review: Adolescent mental health in the digital age: facts, fears, and future directions. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.13190 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1467",
+      "wording": "The OECD updated its map of children's online risks to reflect how the digital world has changed since the early twenty-tens.",
+      "lines": [
+        "The updated typology sorts children's online risks into four categories, and identifies risks that cut across all of them.",
+        "A framework for policy makers, not a measure of how often risks happen."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "oecd-2021-children-digital-risks | OECD (2021). Children in the digital environment. OECD Digital Economy Papers. doi:10.1787/9b8f222e-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1468",
+      "wording": "The OECD says children need both shielding from online risks and the skills to use digital media well, with families, schools and companies all involved.",
+      "lines": [
+        "The OECD calls for a whole-of-society approach that keeps children from harm and helps them benefit from digital media, while also tackling problems offline.",
+        "A policy report that summarises data; we read the summary only."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "oecd-2025-hows-life-children-digital-age | OECD (2025). How's Life for Children in the Digital Age?. OECD Publishing. doi:10.1787/0854b900-en Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
       "lines": [
@@ -6403,6 +6582,58 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "perrault-2019-screens-off-9pm | Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al. (2019). Reducing the use of screen electronic devices in the evening is associated with improved sleep and daytime vigilance in adolescents. Sleep. doi:10.1093/sleep/zsz125 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1469",
+      "wording": "Most teens see online challenges as fun or low-risk, and very few say they have joined one they thought was very dangerous.",
+      "lines": [
+        "The research was commissioned and paid for by TikTok; we read the company's summary, not the full report.",
+        "Teens rated how dangerous challenges were themselves, so the most risky ones may be under-reported."
+      ],
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "praesidio-2021-online-challenges-and-hoaxes | Hilton Z (Praesidio Safeguarding) (2021). Exploring effective prevention education responses to dangerous online challenges. Praesidio Safeguarding, commissioned by TikTok. https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1470",
+      "wording": "Just 0.3% of teens said they had taken part in a challenge they rated as very dangerous.",
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "praesidio-2021-online-challenges-and-hoaxes#fig1 | Hilton Z (Praesidio Safeguarding) (2021). Exploring effective prevention education responses to dangerous online challenges. Praesidio Safeguarding, commissioned by TikTok. https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1471",
+      "wording": "46% of teens said they wanted good information on risks more widely.",
+      "sources": [
+        "content/research/library/safety.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "praesidio-2021-online-challenges-and-hoaxes#fig2 | Hilton Z (Praesidio Safeguarding) (2021). Exploring effective prevention education responses to dangerous online challenges. Praesidio Safeguarding, commissioned by TikTok. https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1327",
@@ -7046,6 +7277,59 @@
       "evidence": "uhls-2014-screen-free-camp | Uhls YT, Michikyan M, Morris J, Garcia D, Small GW, Zgourou E et al. (2014). Five days at outdoor education camp without screens improves preteen skills with nonverbal emotion cues. Computers in Human Behavior. doi:10.1016/j.chb.2014.05.036 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-1472",
+      "wording": "The US Surgeon General warned that there is not yet enough evidence to say social media is harmless for young people's mental health.",
+      "lines": [
+        "Teenagers who spent more than 3 hours a day on social media faced double the risk of depression and anxiety symptoms.",
+        "An advisory summarises other people's research rather than adding new data.",
+        "Most of the evidence it cites is observational."
+      ],
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "us-surgeon-general-2023-social-media-advisory | Office of the US Surgeon General (2023). Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory. US Department of Health and Human Services. https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1473",
+      "wording": "Up to 95% of US 13 to 17 year olds use a social media platform, and about a third say they use it almost constantly.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "us-surgeon-general-2023-social-media-advisory#fig1 | Office of the US Surgeon General (2023). Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory. US Department of Health and Human Services. https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1474",
+      "wording": "46% of 13 to 17 year olds said social media makes them feel worse about their bodies.",
+      "sources": [
+        "content/research/library/social.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "us-surgeon-general-2023-social-media-advisory#fig2 | Office of the US Surgeon General (2023). Social Media and Youth Mental Health: The U.S. Surgeon General's Advisory. US Department of Health and Human Services. https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
+    },
+    {
       "id": "CLM-1360",
       "wording": "A review of reviews found most researchers describe the link between social media and teenage mental health as weak or inconsistent, while a few call it substantial.",
       "lines": [
@@ -7107,6 +7391,28 @@
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
       "evidence": "vuorre-2022-gaming-telemetry | Vuorre M, Johannes N, Magnusson K, Przybylski AK (2022). Time spent playing video games is unlikely to impact well-being. Royal Society Open Science. doi:10.1098/rsos.220411 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
+    },
+    {
+      "id": "CLM-1475",
+      "wording": "The World Health Organization advises no sedentary screen time for babies, and as little as possible for toddlers and preschoolers.",
+      "lines": [
+        "For babies under one year old, the World Health Organization says sedentary screen time is not recommended.",
+        "For children aged two to four, it advises no more than 1 hour of sedentary screen time a day, and says less is better.",
+        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study.",
+        "It covers sitting-still screen time, not video calls or active play with technology."
+      ],
+      "sources": [
+        "content/research/library/screens.json"
+      ],
+      "surfaces": [
+        "/research"
+      ],
+      "kind": "sources",
+      "scope": "Research hub summary of one source, as shown on /research. Not medical, legal or financial advice.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
+      "evidence": "who-2019-under-5-activity-sleep-screens | World Health Organization (2019). To grow up healthy, children need to sit less and play more. World Health Organization. https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more Existence checked via publisher-page on 2026-12-19; findings checked against the summary page by Claude. Ben has not checked them yet."
     },
     {
       "id": "CLM-1388",
