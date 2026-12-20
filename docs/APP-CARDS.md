@@ -62,13 +62,14 @@ source record). If a setting cannot be traced to such a source, leave it out.
 
 ## Source watcher
 
-`scripts/appcards-watch.mjs` hashes each source's readable text (the trust watcher's `pageText`, so digits,
-scripts and tags are ignored) into `content/appcards/watch-state.json`.
+`scripts/appcards-watch.mjs` hashes each source's readable text into `content/appcards/watch-state.json`.
+It keeps numbers such as age thresholds and time limits while filtering scripts, tags, common dates and
+labelled counters. Add `--dry` to any command to preview it without writing state.
 
 ```
 node scripts/appcards-watch.mjs --fixtures DIR [--dry]   offline, DIR/manifest.json maps URL to a saved page
 node scripts/appcards-watch.mjs --live [--dry]           network. Never run by CI or tests
-node scripts/appcards-watch.mjs --confirm URL            after a person rechecks the cards that use URL
+node scripts/appcards-watch.mjs --confirm URL [--dry]    after a person rechecks the cards that use URL
 ```
 
 The first fetch sets the baseline. A different hash later withdraws every card that uses the source until

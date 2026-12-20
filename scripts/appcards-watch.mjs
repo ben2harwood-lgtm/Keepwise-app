@@ -7,23 +7,41 @@
  *
  *   node scripts/appcards-watch.mjs --fixtures DIR [--dry]   offline: DIR/manifest.json maps URL -> saved HTML file
  *   node scripts/appcards-watch.mjs --live [--dry]           fetches each source. NEVER run by CI or tests
- *   node scripts/appcards-watch.mjs --confirm URL            a person rechecked the cards using URL: accept its text
+ *   node scripts/appcards-watch.mjs --confirm URL [--dry]    a person rechecked the cards using URL: accept its text
  *
- * Text is reduced with the trust watcher's pageText (scripts/sources/watch.mjs), so digits, tags and scripts
- * are ignored, then hashed with SHA-256. Fetch failures are reported and change nothing.
+ * Keep policy numbers when hashing readable text. Fetch failures are reported and change nothing.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isWatchableUrl, pageText } from "./sources/watch.mjs";
+import { isWatchableUrl, MAX_TEXT_CHARS, stripBlocks } from "./sources/watch.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const CARDS_DIR = "content/appcards/cards";
 export const STATE = "content/appcards/watch-state.json";
 
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+const DATE = new RegExp(String.raw`\b(?:\d{1,2} ${MONTH}|${MONTH} \d{1,2}),? \d{4}\b`, "g");
+
 export function textHash(html) {
-  return createHash("sha256").update(pageText(String(html))).digest("hex");
+  // The shared pageText drops every digit. Only discard recognisable dates and counters here.
+  const text = stripBlocks(String(html).slice(0, MAX_TEXT_CHARS))
+    .replace(/<[^<>]*>/g, " ")
+    .replace(/&#(\d+|x[\da-f]+);/gi, (_, code) => {
+      const n = Number(`0${code}`);
+      return n >= 48 && n <= 57 ? String.fromCharCode(n) : " ";
+    })
+    .replace(/&[a-z#0-9]+;/gi, " ")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(DATE, " ")
+    .replace(/\b(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})\b/g, " ")
+    .replace(/\b\d+(?:,\d{3}){0,4} (?=(?:views?|likes?|comments?)\b(?!:)|people found this helpful\b)/g, "")
+    .replace(/\b(views?|likes?|comments?): *\d[\d,]*/g, "$1")
+    .replace(/[^\p{L}\d]+/gu, " ")
+    .trim();
+  return createHash("sha256").update(text).digest("hex");
 }
 
 export function loadCards(root = ROOT) {
@@ -103,8 +121,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const write = (state) => writeFileSync(join(ROOT, STATE), `${JSON.stringify(state, null, 2)}\n`);
   const dry = args.includes("--dry");
   if (args[0] === "--confirm") {
-    write(confirmSource(readState(ROOT), args[1], today));
-    console.log(`Confirmed ${args[1]}. Cards using it show again if they are within their expiry date.`);
+    const state = confirmSource(readState(ROOT), args[1], today);
+    if (dry) {
+      console.log(`Would confirm ${args[1]}. No changes written.`);
+    } else {
+      write(state);
+      console.log(`Confirmed ${args[1]}. Cards using it show again if they are within their expiry date.`);
+    }
   } else if (args.includes("--live") || args.includes("--fixtures")) {
     const at = args.indexOf("--fixtures");
     const fetchPage = args.includes("--live") ? liveFetch : fixtureFetcher(resolve(args[at + 1] ?? ""));

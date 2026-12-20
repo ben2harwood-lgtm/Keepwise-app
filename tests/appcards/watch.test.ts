@@ -1,13 +1,13 @@
 // KW-APPCARDS source watcher, offline only. The fixtures under tests/appcards/fixtures are synthetic pages written
 // for these tests, not copies of any app maker's page. --live is never run here or in CI.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { confirmSource, fixtureFetcher, loadCards, recordFetch, runWatch, sourceUrls, textHash } from "../../scripts/appcards-watch.mjs";
 import { appCards } from "../../lib/appcards/cards";
-import { cardStatus, type WatchState } from "../../lib/appcards/trust";
+import { cardStatus, sourceNote, type WatchState } from "../../lib/appcards/trust";
 
 const ROOT = join(__dirname, "..", "..");
 const FIX = join(__dirname, "fixtures");
@@ -22,9 +22,28 @@ function fixtureDir(files: Record<string, string>) {
 }
 
 describe("app cards watcher", () => {
-  it("ignores scripts, digits and dates but not wording", () => {
+  it("ignores scripts, dates and view counters but not wording", () => {
     expect(textHash(page("a.html"))).toBe(textHash(page("a-redated.html")));
+    expect(textHash("Updated 2026-12-12 · 999 views")).toBe(textHash("Updated 2027-01-03 · 1,234 views"));
+    expect(textHash("December 12, 2026 · Views: 500")).toBe(textHash("January 3, 2027 · Views: 510"));
     expect(textHash(page("a.html"))).not.toBe(textHash(page("a-changed.html")));
+  });
+
+  it.each([
+    ["Direct messages are disabled for children under 16", "Direct messages are disabled for children under 13"],
+    ["A 60-minute daily limit", "A 30-minute daily limit"],
+    ["For ages 5 to 8", "For ages 5 to 9"],
+    ["Quiet after 10pm", "Quiet after 9pm"],
+    ["<p>Under 16</p><p>Views: 500</p>", "<p>Under 13</p><p>Views: 500</p>"],
+    ["Under &#49;&#54;", "Under &#49;&#51;"],
+  ])("withdraws the card when only a policy number changes in %s", (before, after) => {
+    const card = appCards[0];
+    const source = card.sources[0];
+    const first = recordFetch({ sources: {} }, source.url, before, "2026-12-18");
+    const next = recordFetch(first.state, source.url, after, "2026-12-19");
+    expect(next.changed).toBe(true);
+    expect(cardStatus(card, next.state, "2026-12-19")).toEqual({ state: "withdrawn", reasons: ["source-changed"] });
+    expect(sourceNote(source, next.state)).toEqual({ kind: "read", date: source.accessed });
   });
 
   it("records a baseline, flags a change, and clears it only on confirm", () => {
@@ -69,6 +88,32 @@ describe("app cards watcher", () => {
     const out = execFileSync(process.execPath, [join(ROOT, "scripts/appcards-watch.mjs"), "--fixtures", dir, "--dry"], { encoding: "utf8" });
     expect(out).toContain(`${urls.length} unchanged, 0 changed, 0 failed.`);
     expect(readFileSync(join(ROOT, "content/appcards/watch-state.json"), "utf8")).toBe(before);
+  });
+
+  it("previews --confirm without writing, then confirms only without --dry", () => {
+    // The CLI resolves state relative to its script, so use an isolated copy.
+    const root = mkdtempSync(join(tmpdir(), "appcards-confirm-"));
+    try {
+      mkdirSync(join(root, "scripts/sources"), { recursive: true });
+      mkdirSync(join(root, "content/appcards"), { recursive: true });
+      for (const file of ["scripts/appcards-watch.mjs", "scripts/sources/watch.mjs"]) {
+        copyFileSync(join(ROOT, file), join(root, file));
+      }
+      const url = "https://example.org/a";
+      const path = join(root, "content/appcards/watch-state.json");
+      const before = JSON.stringify({ sources: { [url]: { baseline: "old", current: "new", fetchedOn: "2026-12-18" } } });
+      writeFileSync(path, before);
+      const args = [join(root, "scripts/appcards-watch.mjs"), "--confirm", url];
+      const preview = execFileSync(process.execPath, [...args, "--dry"], { encoding: "utf8" });
+      expect(readFileSync(path, "utf8")).toBe(before);
+      expect(preview).toContain(`Would confirm ${url}`);
+      execFileSync(process.execPath, args);
+      expect(JSON.parse(readFileSync(path, "utf8")).sources[url]).toMatchObject({
+        baseline: "new", current: "new", confirmedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("is never run live by CI", () => {
