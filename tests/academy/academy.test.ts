@@ -134,6 +134,17 @@ describe("academy tracks", () => {
     expect(answers).not.toMatch(/screenshot|save|keep|copy|forward/i);
   });
 
+  it("gives partial credit for asking but still refuses the payments job even with a convincing explanation", () => {
+    const { track, activity } = findActivity("15-16", "easy-money")!;
+    const offer = activityRoute(track, activity).steps.find((s) => s.title === "A friend’s offer");
+    if (offer?.kind !== "choice") throw new Error("Missing payments job choice");
+
+    const ask = offer.options.find((o) => o.label.startsWith("Ask your friend"));
+    expect(ask?.outcome).toBe("stay");
+    expect(ask?.feedback).toContain("Even if your friend’s explanation sounds convincing, say no.");
+    expect(ask?.feedback).toContain("Don’t share your account details or use your account to receive and pass on their money.");
+  });
+
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
     const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
     for (const t of TRACKS) for (const a of t.activities) {

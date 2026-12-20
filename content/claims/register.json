@@ -7898,6 +7898,22 @@
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2455",
+      "wording": "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy"
+      ],
+      "kind": "sources",
+      "evidence": "Applies the activity’s rule to stop if a job asks you to pass money on. See CLM-2450 for the money mule guidance behind this scenario.",
+      "scope": "Ages 15 to 16 academy activity “Easy money job offers”, feedback for asking a friend about the payments job.",
+      "owner": "KW-EDU-K2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
     }
   ]
 }

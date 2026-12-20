@@ -443,7 +443,7 @@ const AGES_15_16: Activity[] = [{
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
     { kind: "choice", title: "A friend’s offer", lead: "The rule “don’t pay first” doesn’t fit this one, because nobody asks you to pay. Your friend says they earn £50 a week from a “payments job”. They message you.", message: { from: "Your friend (made up)", text: "My boss needs more accounts. Let them pay into yours as well. You get £20 each time, just give me your sort code and number." }, options: [
-      hmm("Ask your friend who the money belongs to, and what the account is for, before you decide", "A fair question to ask. Add one step: if they can’t say, don’t share your details."),
+      hmm("Ask your friend who the money belongs to, and what the account is for, before you decide", "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money."),
       miss1516("Share only your sort code and account number, and keep your card to yourself", "Not quite. Those two numbers are what lets money be paid in. Look at what the account will be used for."),
       miss1516("Try it once with a small amount", "Not quite. One payment is enough for your account to be used. Look for the question that matters: whose money is it?"),
       ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and may be against the law."),
