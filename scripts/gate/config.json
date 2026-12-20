@@ -26,6 +26,8 @@
     "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
     "/library/academy/[track]": ["/library/academy/8-10", "/library/academy/adults"],
     "/library/academy/[track]/[activity]": ["/library/academy/8-10/ask-before-you-tap", "/library/academy/15-16/easy-money"],
+    "/library/advanced/[track]": ["/library/advanced/teens"],
+    "/library/advanced/[track]/[session]": ["/library/advanced/teens/group-chat-screenshots"],
     "/library/age/[band]": ["/library/age/11-12"],
     "/library/courses/[slug]": ["/library/courses/their-first-phone"],
     "/library/platforms/[slug]": ["/library/platforms/roblox"],
@@ -48,7 +50,9 @@
   },
   "darkRoutes": {
     "$comment": "Pages built dark behind a default-off flag: they answer 404 even in the gate's LAUNCH_ALL=1 build. The gate checks only that each answers 404 in every view. Each needs a reason naming the flag, and must not be on the launch list (lib/launch.ts). A listed route that serves a page, or is on the launch list, fails: take it off when it is released. A key ending in / covers only the pages below it. Tier 1, unlike notYetGated.",
-    "/member-example": "Member example page: closed by approvedForRelease = false in app/member-example/page.tsx until Ben releases it, and not on the launch list."
+    "/member-example": "Member example page: closed by approvedForRelease = false in app/member-example/page.tsx until Ben releases it, and not on the launch list.",
+    "/library/advanced": "The advanced library landing page is built dark behind ADVANCED_LIBRARY_PREVIEW (off by default; it returns 404 until Ben releases it), so there is nothing to check yet.",
+    "/library/advanced/": "Advanced library tracks are built dark behind ADVANCED_LIBRARY_PREVIEW (off by default; the pages return 404 until Ben releases them), so there is nothing to check yet."
   },
   "gateSelfCheck": {
     "$comment": "A change to the gate itself touches no page, so it checks these instead (no worse than base), to prove the gate still runs, member sign-in included.",

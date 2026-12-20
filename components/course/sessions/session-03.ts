@@ -49,6 +49,8 @@ const WEEK_LATER: Step[] = [
     lead: "Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?",
     message: { from: "Garden group post", text: "Every seed in the club garden grew! See the gardeners’ notebook." },
     options: [
+      hmm("“Write ‘Most seeds grew!’”", "‘Most’ is still a number you haven't seen. Does the notebook count them?",
+        ["Readers picture most pots full.", "Find where the notebook says how many."]),
       hmm("“Write ‘Every seed grew!’”", "Does the notebook cover the whole garden?",
         ["Readers might think every pot was full.", "Leave a gap and look for the pot’s colour."]),
       ok("“Leave space for the headline.”", "You can choose the words once you know what the gardeners counted.",
@@ -103,6 +105,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("No. It says months", "Yes. The page is about snails resting, but it doesn't say 10 years. The post made the number bigger.",
             ["The class changes the caption.", "It now says how long the snail can rest."]),
+          hmm("It doesn't say, but it could still be true", "The page says months. A post's number needs a page that backs it, and this one doesn't.",
+            ["The poster says years and nobody can show where it came from.", "Use the page's own words."]),
           hmm("Yes", "Read it again together. Find the words about how long.",
             ["Your poster could say years.", "Point to the word after the number."]),
         ],
@@ -116,6 +120,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("It matches", "Yes. Good sources often do. You can believe this one.",
             ["Both cards point to Friday.", "You can mark sports day together."]),
+          hmm("Ask the school to say it again", "Asking is never wrong. Here you don't need to: the calendar already says the same, and matching sources are a good sign.",
+            ["Someone at school says yes, Friday.", "You can mark sports day now."]),
           hmm("It's a trick", "Checking is good, and this one checks out. The calendar says the same.",
             ["You might miss sports day.", "Check the two days side by side."]),
         ],
@@ -306,6 +312,8 @@ export const ROUTES: readonly Route[] = [
             ["A reader might expect exam data.", "Replace the claim with what pupils reported."]),
           ok("Doesn't back the exam claim", "Yes. It measured belonging, not results, so the exam claim goes. If belonging fits your essay, that's a different sentence: \"In one study, pupils reported feeling more part of the school after uniform was introduced.\"",
             ["The exam claim comes out of the draft.", "You can consider the finding about belonging separately."]),
+          hmm("Backs it a bit: it says pupils felt better", "Feeling better isn't exam results. Look at what [1] measured.",
+            ["The draft leans on feelings to claim results.", "Say what the study measured, and nothing more."]),
         ],
       },
       {
@@ -328,6 +336,8 @@ export const ROUTES: readonly Route[] = [
         title: "\"Uniform reduces bullying, according to Ofsted\" [3]",
         cards: [REF_3],
         options: [
+          hmm("Backs part of it, so keep the sentence", "Both topics are in the article, but nothing joins them. Each part needs its own sentence.",
+            ["The essay joins two facts the article keeps apart.", "Say each thing on its own."]),
           no("Backs it: both are in the article", "Being in the same article isn't the same as one causing the other.",
             ["Readers might infer a link the author never made.", "Separate the two topics."]),
           ok("Doesn't back it", "Yes. The article mentions both but never links them. Drop it.",

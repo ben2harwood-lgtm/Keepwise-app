@@ -12,7 +12,8 @@
       "MIS-03-B-OBJ"
     ],
     "behaviours": [
-      "Compare a fictional caption with dated evidence and keep unknowns visible."
+      "Compare a fictional caption with dated evidence and keep unknowns visible.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -26,7 +27,9 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the dates tell you about the clip? What is one thing you will check before the next share?"
         ]
       }
     ],
@@ -114,9 +117,14 @@
       "id": "conclusion",
       "instruction": "Use three lines on paper. Caption, Evidence, Conclusion. Decide before comparing. The clip was already published on 12 June and the log ties it to the 10 June rehearsal. The 19 June closure remains unknown from these records. Name a current venue notice as your next check.",
       "alternative": "Say the same three lines aloud, with ‘unknown’ for current status if you lack coverage."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend or family member who shares videos with you. Say their name aloud; do not write it down. Pick one time: the next time they share a clip. Tell them your plan: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A paper or spoken evidence worksheet separating the supported filming context from the unresolved closure claim.",
+  "expectedOutput": "A paper or spoken evidence worksheet separating the supported filming context from the unresolved closure claim. One if-then plan told to a named person at a set time.",
   "safeStop": "Leave gaps visible when there is no dated source for a claim. Stop before forwarding the original example or drawing conclusions about a real post.",
   "evidence": "read-reflect",
   "checkId": null,
