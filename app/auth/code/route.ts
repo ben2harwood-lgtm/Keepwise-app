@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../lib/db";
 import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
+import { isReviewerCode, isReviewerEmail, reserveReviewerAttempt, reviewerAccessToken, reviewerRightCode } from "../../../lib/auth/reviewer";
 import {
   appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
   readSignInCode, safeReturnPath, sameOriginPost, validEmail,
@@ -45,11 +46,23 @@ export async function POST(request: NextRequest) {
     const client = getAuthClient();
     const db = getDb();
     if (!client || !db) return back("unavailable");
-    const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
-    // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
-    if (error) return back(isTemporaryAuthFailure(error) ? "unavailable" : "code-invalid");
+    let token: string | undefined;
+    if (isReviewerEmail(email)) {
+      // The store-review account (lib/auth/reviewer.ts): a fixed code from server settings, a real provider session,
+      // and a lockout after five wrong codes. Locked, wrong and unknown all look the same from outside.
+      const attempt = await reserveReviewerAttempt(db);
+      if (attempt === null || !isReviewerCode(email, code)) return back("code-invalid");
+      token = (await reviewerAccessToken(client, db, email)) ?? undefined;
+      if (!token) return back("unavailable");
+      await reviewerRightCode(db, attempt);
+    } else {
+      const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
+      // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
+      if (error) return back(isTemporaryAuthFailure(error) ? "unavailable" : "code-invalid");
+      token = data.session?.access_token;
+    }
     providerAcceptedOtp = true;
-    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin));
+    const result = await completeSignIn(client, db, token, email, new URL(next, origin));
     return typeof result === "string" ? back(result, true) : result;
   } catch { return back("unavailable", providerAcceptedOtp); }
 }
