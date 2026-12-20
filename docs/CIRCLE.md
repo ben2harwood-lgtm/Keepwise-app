@@ -32,15 +32,18 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
   only if that adult switched reminders on for themselves (off by default). The email names no practice, plan, adult or
   household. `lib/circle/reminders.ts` uses the existing `EmailSender` and runs inside Team 12's daily notices run
   (`POST /api/ops/notices`, mode `send` only, not the confirmations or cancellations runs). It goes after every
-  notice and only uses what is left of the daily cap (`DEFAULT_DAILY_CAP`); anything over the cap is released for the next
-  day. It never runs while `CIRCLE_PHASE2` is off and never in production (`circle2Enabled()`). Each email carries the
+  notice and only uses what is left of the daily cap (`DEFAULT_DAILY_CAP`); anything over the cap is released for a later run
+  that UK day. It never runs while `CIRCLE_PHASE2` is off and never in production (`circle2Enabled()`). Each email carries the
   same signed one-click unsubscribe as the opt-in notices (`List-Unsubscribe` header and a "Stop Circle reminders" link,
   kind `circle` in `lib/notices/tokens.ts`); it switches only that adult's Circle reminders off. Without
   `NOTICES_TOKEN_SECRET` no reminder is sent, the same rule as the opt-in notices. Each send is claimed in the notices'
   send ledger (`notice_sends`, kind `circle_drill`, via `kw_circle2_reminder_claim`) and finished with `kwn_finish`, as the
   notices' own sends are: an accepted send is written to `notice_deliveries`, which the daily cap counts, so later runs
   that day (confirmation retries, the payment webhook's quick runs) see Circle sends. A provider refusal is recorded as
-  failed and an unanswered send as unknown, then released for the next run under the same ledger row.
+  failed and an unanswered send as unknown, then released for a retry under the same ledger row that UK day.
+  Each scheduled date has its own random reminder ID. The ledger and provider reuse it for retries. A batch claim
+  expires after 15 minutes. A later run can reclaim it with a new lease token, and a recorded success blocks resending.
+  On the due date only the due-day reminder is eligible, even if the previous day's run was interrupted.
 - **"I checked this".** Any adult records a fixed check name with today's UK date. Only they see their check-ins.
 - **Leaving.** Any adult leaves at once. Nothing records who left or why; others see only the counts change. The payer
   can remove an adult or end the Circle for everyone. Ending asks first ("End this Circle?", then "Yes, end it" or
@@ -53,7 +56,7 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
 | `kw_circle2_groups` | payer account reference, paid window start and end, shared action keys |
 | `kw_circle2_members` | account reference, circle, seat 1–8, household 1–4, own task keys, reminders on/off, joined time |
 | `kw_circle2_invites` | SHA-256 digest of the link token, circle, seat, household, expiry |
-| `kw_circle2_drills` | adult reference, practice key, date, reminder state (none, claimed, sent) |
+| `kw_circle2_drills` | adult reference, practice key, date, latest reminder date, ID, state (none, claimed, sent), lease token and claim time |
 | `kw_circle2_checkins` | adult reference, check key, UK date |
 
 No free text, names, emails, child details, messages, photos, locations or device data. Check constraints refuse any key
@@ -61,7 +64,7 @@ not on the fixed lists in `lib/circle/phase2.ts`. The reminder run reads the adu
 only; it is not copied into Circle tables.
 
 Outside the Circle tables, each reminder sent leaves one row in Team 12's send ledger (`notice_sends`, kind
-`circle_drill`, key `circle-drill:<practice id>`, the adult's account reference, attempts and times) and, once accepted,
+`circle_drill`, key `circle-drill:<reminder id>`, the adult's account reference, attempts and times) and, once accepted,
 a `notice_deliveries` row (provider id and times). This is what lets the daily cap count Circle sends. It holds no email,
 practice name, plan or household, stays after the practice or the Circle is deleted (deleting it would undercount that
 day's sends), and cascades on account erasure like every notice. It does show the service that the account received a
@@ -118,10 +121,11 @@ Circle reminder; see the DPIA note.
 - [ ] Visibility: adults see shared plan and own data only; payer sees seats, never check-ins (tests-db, view tests).
 - [ ] Fixed keys only, dates inside the paid period, no free text (tests-db/circle2.test.ts, tests/circle2.test.ts).
 - [ ] Exceptions: remove, leave, payer ends, grace then dark, refund, erasure (payer and adult), re-invite at cap.
-- [ ] Reminders: only opted-in adults, once each, none in grace, nothing about the plan in the email, sent only from the
+- [ ] Reminders: only opted-in adults, once per practice on each of the two UK dates, none in grace, nothing about the plan in the email, sent only from the
       daily send run with the switch on, inside the cap, with a working one-click unsubscribe (tests/circle2.test.ts).
 - [ ] Reminder sends recorded in `notice_sends`/`notice_deliveries` and counted by the daily cap on later runs that day,
-      failures recorded as failed or unknown and retried under the same row (tests-db/circle2.test.ts).
+      failures recorded as failed or unknown and retried under the same row, abandoned claims recoverable after
+      15 minutes (tests-db/circle2.test.ts).
 - [ ] Start offered only to an adult the database would accept; a one-off buyer is refused with a clear message
       (tests-db/circle2.test.ts, tests/circle2.test.ts, tests/circle2-view.test.tsx).
 - [ ] Ending the Circle needs a second, labelled "Yes, end it" (tests/circle2-view.test.tsx).

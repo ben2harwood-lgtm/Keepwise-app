@@ -14,7 +14,7 @@ import { circle2Enabled } from "./entitlement";
 
 export const drillReminderSubject = "A Circle practice is due";
 
-export function drillReminder(to: string, drill: string, origin: string, unsubscribe: string): EmailMessage {
+export function drillReminder(to: string, reminderId: string, origin: string, unsubscribe: string): EmailMessage {
   const page = `${origin}/circle`;
   const lines = [
     "Something in your KeepWise Circle is due today or tomorrow.",
@@ -25,7 +25,7 @@ export function drillReminder(to: string, drill: string, origin: string, unsubsc
     `<p><a href="${unsubscribe}">Stop Circle reminders</a></p>`;
   return { to, subject: drillReminderSubject,
     text: `${lines.join("\n\n")}\n\nOpen your Circle page: ${page}\n\nStop Circle reminders: ${unsubscribe}\n`, html,
-    idempotencyKey: `circle-drill-${drill}` };
+    idempotencyKey: `circle-drill-${reminderId}` };
 }
 
 export type ReminderReport = { due: number; sent: number; failed: number; capped?: number; skipped?: "off" | "sender" | "unsubscribe" | "cap" };
@@ -48,20 +48,21 @@ export async function sendDrillReminders(db: SupabaseClient, sender: EmailSender
   const { data, error } = await db.rpc("kw_circle2_due_reminders");
   if (error || !Array.isArray(data)) throw Error("circle_reminders_unavailable");
   const report: ReminderReport = { due: data.length, sent: 0, failed: 0 };
-  for (const row of data as { drill: string; member: string; email: string }[]) {
+  for (const row of data as { lease: string; reminder_id: string; member: string; email: string }[]) {
     const query = unsubscribeQuery(row.member, "circle", env);
     let sent = false;
     if (budget > 0 && query) {
-      // The ledger row for this practice. None: already recorded as sent on an earlier run, so never send it again.
-      const { data: claim, error: claimError } = await db.rpc("kw_circle2_reminder_claim", { p_drill: row.drill });
+      // Only the current lease may claim or finish this reminder. The provider key stays
+      // the same on retries, even after a lease expires, and changes on the next UK date.
+      const { data: claim, error: claimError } = await db.rpc("kw_circle2_reminder_claim", { p_drill: row.lease });
       if (claimError) {
         // No ledger row, no send: released for a later run, so the cap can never miss it.
         report.failed++;
-        await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: false });
+        await db.rpc("kw_circle2_reminder_done", { p_drill: row.lease, p_sent: false });
         continue;
       }
       if (typeof claim !== "string") {
-        await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: true });
+        await db.rpc("kw_circle2_reminder_done", { p_drill: row.lease, p_sent: true });
         continue;
       }
       budget--;
@@ -69,7 +70,7 @@ export async function sendDrillReminders(db: SupabaseClient, sender: EmailSender
       let provider: string | null = null;
       let delivered = false;
       try {
-        const result = await sender.send({ ...drillReminder(row.email, row.drill, origin, `${origin}/emails/unsubscribe?${query}`),
+        const result = await sender.send({ ...drillReminder(row.email, row.reminder_id, origin, `${origin}/emails/unsubscribe?${query}`),
           headers: optInHeaders(origin, row.member, "circle", env) });
         outcome = "sent"; provider = result.id; delivered = result.delivered === true;
         sent = true;
@@ -86,7 +87,7 @@ export async function sendDrillReminders(db: SupabaseClient, sender: EmailSender
       }
       if (sent) report.sent++; else report.failed++;
     } else report.capped = (report.capped ?? 0) + 1;
-    await db.rpc("kw_circle2_reminder_done", { p_drill: row.drill, p_sent: sent });
+    await db.rpc("kw_circle2_reminder_done", { p_drill: row.lease, p_sent: sent });
   }
   return report;
 }

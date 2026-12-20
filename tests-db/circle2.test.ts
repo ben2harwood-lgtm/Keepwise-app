@@ -4,7 +4,9 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
-import { startStack } from "../scripts/local-stack/stack.mjs";
+import { createClient } from "@supabase/supabase-js";
+import { KEYS } from "../scripts/local-stack/config.mjs";
+import type { startStack } from "../scripts/local-stack/stack.mjs";
 import { preparePlan } from "../lib/circle/plan";
 import { sendDrillReminders } from "../lib/circle/reminders";
 import { DEFAULT_DAILY_CAP, remainingBudget } from "../lib/notices/job";
@@ -13,6 +15,8 @@ import { SendFailed, type EmailSender } from "../lib/notices/provider";
 let stack: Awaited<ReturnType<typeof startStack>>;
 beforeAll(async () => {
   vi.stubEnv("CIRCLE_TEST_ADULTS", "adult@example.test");
+  // The stand-in reads the Circle RPC allow-list at import time.
+  const { startStack } = await import("../scripts/local-stack/stack.mjs");
   const pgPort = await new Promise<number>((resolve, reject) => {
     const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
       const { port } = probe.address() as AddressInfo;
@@ -38,8 +42,8 @@ async function adult(paying = false) {
     // An open own window, including the confirmation and start request required by kws_subscription_window.
     await stack.sql(`with i as (
       insert into billing_intents(user_id,auth_subject,tier,plan,price_id,amount_pence,period_start,period_end,session_id,paid_at,payment_id)
-      select id,auth_subject,'system','family-year','price_madeup',9900,now()-interval '2 days',
-        now()-interval '2 days'+interval '1 year','cs_test_' || replace(id::text,'-',''),now()-interval '2 days','pi_' || replace(id::text,'-','')
+      select id,auth_subject,'system','family-year','price_madeup',9900,now()-interval '20 days',
+        now()-interval '20 days'+interval '1 year','cs_test_' || replace(id::text,'-',''),now()-interval '20 days','pi_' || replace(id::text,'-','')
       from users where id=$1 returning *
     ), s as (
       insert into billing_subscriptions(user_id,intent_id,provider_subscription,plan,status,access_starts,current_period_end,status_at)
@@ -55,6 +59,13 @@ async function adult(paying = false) {
       select $1,'purchase_confirmation_copy',invoice_id,'sent',1,now(),now(),now(),'test' from p`, [user.id]);
   }
   return { id: user.id as string, subject, email };
+}
+// A natural expiry ends at the paid invoice boundary. Move both together to exercise grace.
+async function expirePeriod(payer: string, ago = "1 hour") {
+  await stack.sql(`with ended as (
+    update billing_subscriptions set ended_at=now()-$2::interval,current_period_end=now()-$2::interval,status='canceled'
+    where user_id=$1 returning id, ended_at
+  ) update billing_payments p set period_end=e.ended_at from ended e where p.subscription_id=e.id`, [payer, ago]);
 }
 async function call(actor: string, action: string, args: Record<string, unknown> = {}): Promise<View> {
   return (await stack.sql("select kw_circle2($1,$2,$3) as result", [actor, action, args])).rows[0].result;
@@ -274,17 +285,28 @@ describe("Circle phase 2 database", () => {
   it("gives 14 days of read-only grace after the paid period ends, then deletes the Circle", async () => {
     const { payer, members: [a] } = await circle([2]);
     await call(a.id, "checkin", { name: "code-word" });
-    await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour',status='canceled' where user_id=$1", [payer.id]);
+    await expirePeriod(payer.id);
     const grace = await call(a.id, "state");
     expect(grace).toMatchObject({ phase: "grace", closes: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), checkins: [{ name: "code-word" }] });
     expect((await call(a.id, "checkin", { name: "bank-alerts" })).status).toBe("denied");
     expect((await call(payer.id, "invite", { hash: digest(), household: "2" })).status).toBe("denied");
     expect((await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukDay(1) })).status).toBe("denied");
     expect((await call(a.id, "reminders", { on: false })).phase).toBe("grace");
-    await stack.sql("update billing_subscriptions set ended_at=now()-interval '15 days' where user_id=$1", [payer.id]);
+    await expirePeriod(payer.id, "15 days");
     expect(await call(a.id, "state")).toEqual({ status: "none" });
     expect(await call(payer.id, "state")).toEqual({ status: "none" });
     expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+  });
+
+  it("deletes everyone's plan immediately when the payer ends early without a refund", async () => {
+    const { payer, members: [a] } = await circle();
+    await call(payer.id, "plan", { shared: ["phrase"] });
+    await call(a.id, "checkin", { name: "code-word" });
+    await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour',status='canceled' where user_id=$1", [payer.id]);
+    expect(await call(a.id, "state")).toEqual({ status: "none" });
+    expect(await call(payer.id, "state")).toEqual({ status: "none" });
+    expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    expect((await stack.sql("select id from kw_circle2_groups where payer=$1", [payer.id])).rows).toEqual([]);
   });
 
   it("ends at once on a refund", async () => {
@@ -337,7 +359,7 @@ describe("Circle phase 2 database", () => {
       await call(payer.id, "drill", { seat: String(who.seat), kind: "callback", due: ukDay(1) });
       await call(payer.id, "drill", { seat: String(who.seat), kind: "code-word", due: ukDay(5) });
     }
-    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders()")).rows as { drill: string; member: string; email: string; due: string }[];
+    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders()")).rows as { drill: string; lease: string; member: string; email: string; due: string }[];
     expect(await due()).toEqual([]);
     await call(a.id, "reminders", { on: true });
     const first = await due();
@@ -345,15 +367,73 @@ describe("Circle phase 2 database", () => {
     // The account reference signs that adult's one-click unsubscribe link, and switching off stops the next run.
     expect(first.map(r => r.member)).toEqual([a.id, a.id]);
     expect(await due()).toEqual([]);
-    await stack.sql("select kw_circle2_reminder_done($1,true)", [first[0].drill]);
-    await stack.sql("select kw_circle2_reminder_done($1,false)", [first[1].drill]);
+    await stack.sql("select kw_circle2_reminder_done($1,true)", [first[0].lease]);
+    await stack.sql("select kw_circle2_reminder_done($1,false)", [first[1].lease]);
     expect((await due()).map(r => r.drill)).toEqual([first[1].drill]);
     await call(a.id, "reminders", { on: false });
     await stack.sql("update kw_circle2_drills set reminder='none'");
     expect(await due()).toEqual([]);
     await call(b.id, "reminders", { on: true });
-    await stack.sql("update billing_subscriptions set ended_at=now()-interval '1 hour' where user_id=$1", [payer.id]);
+    await expirePeriod(payer.id);
+    expect((await call(b.id, "state")).phase).toBe("grace");
     expect(await due()).toEqual([]);
+  });
+
+  it("recovers abandoned batch and ledger claims without letting a stale worker finish the replacement", async () => {
+    const { payer } = await circle([]);
+    await call(payer.id, "drill", { self: "true", kind: "pause", due: ukToday() });
+    await call(payer.id, "reminders", { on: true });
+    const due = async () => (await stack.sql("select * from kw_circle2_due_reminders() where member=$1", [payer.id])).rows;
+    const claim = async (lease: string) => (await stack.sql("select kw_circle2_reminder_claim($1) as id", [lease])).rows[0].id;
+    const expire = () => stack.sql("update kw_circle2_drills set reminder_claimed_at=now()-interval '16 minutes' where member=$1", [payer.id]);
+    const [first] = await due();
+    expect(await due()).toEqual([]);
+    await expire();
+    // A slow batch may resume after expiry but before another run takes the row.
+    expect(await claim(first.lease)).toBeNull();
+    await stack.sql("select kw_circle2_reminder_done($1,true)", [first.lease]);
+    const [second] = await due();
+    expect(second.lease).not.toBe(first.lease);
+    expect(second.reminder_id).toBe(first.reminder_id);
+    expect(await claim(first.lease)).toBeNull();
+    await stack.sql("select kw_circle2_reminder_done($1,true)", [first.lease]);
+    const send = await claim(second.lease);
+    expect(send).toEqual(expect.any(String));
+    expect(await due()).toEqual([]);
+    await expire();
+    const [third] = await due();
+    expect(third.reminder_id).toBe(first.reminder_id);
+    expect(await claim(third.lease)).toBe(send);
+    await stack.sql("select kwn_finish($1,'sent',$2,now())", [send, randomUUID()]);
+    // Crash after ledger success but before releasing the drill must not generate another send.
+    await expire();
+    const [fourth] = await due();
+    expect(await claim(fourth.lease)).toBeNull();
+    await call(payer.id, "leave");
+  });
+
+  it("sends once per UK date for the same practice through the local service and counts both deliveries", async () => {
+    vi.stubEnv("CIRCLE_PHASE2", "1");
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const { payer } = await circle([]);
+    await call(payer.id, "drill", { self: "true", kind: "pause", due: ukDay(1) });
+    await call(payer.id, "reminders", { on: true });
+    const keys: string[] = [];
+    const sender: EmailSender = { name: "outbox", async send(message) {
+      keys.push(message.idempotencyKey);
+      return { id: randomUUID() };
+    } };
+    const run = () => sendDrillReminders(db, sender, "http://localhost:3997", { env: { NOTICES_TOKEN_SECRET: "s".repeat(40) } });
+    expect(await run()).toEqual({ due: 1, sent: 1, failed: 0 });
+    expect(await run()).toEqual({ due: 0, sent: 0, failed: 0 });
+    // Advance the fixture a UK calendar day without waiting or changing the database clock.
+    await stack.sql("update kw_circle2_drills set due=due-1, reminder_on=reminder_on-1 where member=$1", [payer.id]);
+    expect(await run()).toEqual({ due: 1, sent: 1, failed: 0 });
+    expect(await run()).toEqual({ due: 0, sent: 0, failed: 0 });
+    expect(new Set(keys).size).toBe(2);
+    const { rows } = await stack.sql(`select n.key from notice_sends n join notice_deliveries d on d.send_id=n.id
+      where n.kind='circle_drill' and n.user_id=$1 and n.state='sent'`, [payer.id]);
+    expect(rows.map((row: { key: string }) => row.key).sort()).toEqual(keys.map(k => k.replace("drill-", "drill:")).sort());
   });
 
   it("counts each reminder send in the notices' delivery ledger, so later runs that day see it under the cap", async () => {

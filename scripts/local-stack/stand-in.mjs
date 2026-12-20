@@ -278,6 +278,11 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
+    // The Circle reminder claim is a nullable scalar UUID, not a record.
+    if (!fn.many && fn.returns === "uuid") {
+      const scalar = await asRole(role, `select ${call} as body`, values);
+      return { status: 200, body: scalar.rows[0].body };
+    }
     // Like PostgREST: return JSON and boolean scalars directly. row_to_json requires a record.
     if (!fn.many && ["jsonb", "json", "boolean"].includes(fn.returns)) {
       const scalar = await asRole(role, `select (${call})::text as body`, values);

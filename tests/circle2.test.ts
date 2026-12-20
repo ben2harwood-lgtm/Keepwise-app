@@ -260,11 +260,28 @@ describe("drill reminders", () => {
     expect(s.send).not.toHaveBeenCalled();
   });
 
+  it("uses the latest lease for each attempt and one provider key per scheduled reminder", async () => {
+    const drill = crypto.randomUUID(), before = crypto.randomUUID(), onDay = crypto.randomUUID();
+    const s = sender();
+    s.send.mockRejectedValueOnce(new Error("no reply"));
+    for (const reminder_id of [before, before, onDay]) {
+      const lease = crypto.randomUUID();
+      mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
+        ? { data: [{ drill, reminder_id, lease, member: adult.id, email: adult.email }] }
+        : { data: name === "kw_circle2_reminder_claim" ? crypto.randomUUID() : null });
+      await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin, { env: secret });
+      expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_claim", { p_drill: lease });
+      expect(mocks.rpc).toHaveBeenLastCalledWith("kw_circle2_reminder_done", { p_drill: lease, p_sent: s.send.mock.calls.length > 1 });
+    }
+    expect(s.send.mock.calls.map(([message]) => (message as EmailMessage).idempotencyKey))
+      .toEqual([`circle-drill-${before}`, `circle-drill-${before}`, `circle-drill-${onDay}`]);
+  });
+
   it("send each claimed reminder once with a one-click unsubscribe, release failures and anything over the cap", async () => {
     const drills = [crypto.randomUUID(), crypto.randomUUID(), crypto.randomUUID()];
     const ledger = new Map(drills.map(drill => [drill, crypto.randomUUID()]));
     mocks.rpc.mockImplementation(async (name: string, args?: { p_drill?: string }) => name === "kw_circle2_due_reminders"
-      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
+      ? { data: drills.map(drill => ({ drill, lease: drill, reminder_id: drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
       : name === "kw_circle2_reminder_claim" ? { data: ledger.get(args!.p_drill!), error: null } : { data: null, error: null });
     const s = sender();
     s.send.mockResolvedValueOnce({ id: "1", delivered: true }).mockRejectedValueOnce(new Error("down"));
@@ -305,7 +322,7 @@ describe("drill reminders", () => {
     const drills = [crypto.randomUUID(), crypto.randomUUID()];
     const send = crypto.randomUUID();
     mocks.rpc.mockImplementation(async (name: string, args?: { p_drill?: string }) => name === "kw_circle2_due_reminders"
-      ? { data: drills.map(drill => ({ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
+      ? { data: drills.map(drill => ({ drill, lease: drill, reminder_id: drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" })) }
       : name === "kw_circle2_reminder_claim" ? { data: args!.p_drill === drills[0] ? send : null, error: null } : { data: null, error: null });
     const s = sender();
     s.send.mockRejectedValueOnce(new provider.SendFailed("status_422", false));
@@ -326,7 +343,7 @@ describe("drill reminders", () => {
     const spy = vi.spyOn(provider, "senderFromEnv").mockReturnValue(s);
     const drill = crypto.randomUUID();
     mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
-      ? { data: [{ drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }], error: null }
+      ? { data: [{ drill, lease: drill, reminder_id: drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }], error: null }
       : name === "kw_circle2_reminder_claim" ? { data: crypto.randomUUID(), error: null } : { data: [], error: null });
     const run = async (mode: string) => (await dailyRun(new Request(`${origin}/api/ops/notices`, { method: "POST",
       headers: { Authorization: `Bearer ${job}` }, body: JSON.stringify({ mode }) }))).json();

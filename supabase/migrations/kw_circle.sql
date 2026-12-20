@@ -116,6 +116,22 @@ create table if not exists public.kw_circle2_drills (
   reminder text not null default 'none' check (reminder in ('none','claimed','sent')),
   unique (member, kind, due)
 );
+-- A practice has at most one reminder per UK date. Keep that day's key across attempts,
+-- but give each worker a fresh lease. Earlier days' outcomes stay in notice_sends.
+alter table public.kw_circle2_drills
+  add column if not exists reminder_on date,
+  add column if not exists reminder_id uuid,
+  add column if not exists reminder_lease uuid,
+  add column if not exists reminder_claimed_at timestamptz;
+create unique index if not exists kw_circle2_drill_lease on public.kw_circle2_drills(reminder_lease)
+  where reminder_lease is not null;
+-- Preserve the original provider and ledger key for any pre-upgrade attempt on its UK date.
+update public.kw_circle2_drills d
+  set reminder_on = (n.claimed_at at time zone 'Europe/London')::date, reminder_id = d.id,
+      reminder_claimed_at = n.claimed_at
+  from public.notice_sends n
+  where d.reminder_on is null and n.kind = 'circle_drill' and n.key = 'circle-drill:' || d.id;
+
 create table if not exists public.kw_circle2_checkins (
   member uuid not null references public.kw_circle2_members(member) on delete cascade,
   name text not null check (name in ('code-word','callback-number','phone-updates','email-sign-in','bank-alerts')),
@@ -159,7 +175,12 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare today date := (now() at time zone 'Europe/London')::date;
 begin
   delete from kw_circle2_groups g where not exists (select 1 from kws_subscription_window(g.payer) w
-    where w.access_starts = g.window_start and w.access_starts <= now());
+    where w.access_starts = g.window_start and w.access_starts <= now())
+    -- The window is capped at ended_at. Only a paid invoice extending past that
+    -- effective end distinguishes an early termination from a natural expiry.
+    or exists (select 1 from billing_subscriptions s join billing_payments p on p.subscription_id = s.id
+      where s.user_id = g.payer and s.access_starts = g.window_start and s.ended_at <= now()
+        and not p.refunded and p.period_end > s.ended_at);
   update kw_circle2_groups g set window_end = w.access_ends
     from (select x.id, (select s.access_ends from kws_subscription_window(x.payer) s) as access_ends
           from kw_circle2_groups x) w
@@ -369,11 +390,11 @@ begin
   return kw_circle2_view(p_actor) || extra;
 end $$;
 
--- Optional drill reminders, only for adults who switched them on, never during grace. A claimed
--- reminder is not sent twice; a failed send is released for the next run.
--- The adult's account reference is returned only to sign their one-click unsubscribe link (kind "circle").
+-- One UK day's lease cannot suppress the next day's reminder. Reclaim an abandoned
+-- batch after the notices job's 15-minute lease, even if no ledger call was made.
 drop function if exists public.kw_circle2_due_reminders();
-create or replace function public.kw_circle2_due_reminders() returns table(drill uuid, member uuid, email text, due date)
+create function public.kw_circle2_due_reminders()
+returns table(drill uuid, member uuid, email text, due date, reminder_id uuid, lease uuid)
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare today date := (now() at time zone 'Europe/London')::date;
 begin
@@ -381,19 +402,22 @@ begin
   perform kw_circle2_purge();
   return query
     with claimed as (
-      update kw_circle2_drills d set reminder = 'claimed'
+      update kw_circle2_drills d set reminder = 'claimed', reminder_on = today,
+        reminder_id = case when d.reminder_on = today then d.reminder_id else gen_random_uuid() end,
+        reminder_lease = gen_random_uuid(), reminder_claimed_at = now()
         from kw_circle2_members m join kw_circle2_groups g on g.id = m.circle
         where d.member = m.member and m.reminders_on and g.window_end > now()
-          and d.reminder = 'none' and d.due between today and today + 1
-        returning d.id, d.member, d.due)
-    select c.id, c.member, u.email, c.due from claimed c join users u on u.id = c.member order by c.due, c.id;
+          and d.due between today and today + 1
+          and (d.reminder_on is distinct from today or d.reminder = 'none'
+            or (d.reminder = 'claimed' and d.reminder_claimed_at <= now() - interval '15 minutes'))
+        returning d.id, d.member, d.due, d.reminder_id, d.reminder_lease)
+    select c.id, c.member, u.email, c.due, c.reminder_id, c.reminder_lease
+      from claimed c join users u on u.id = c.member order by c.due, c.id;
 end $$;
 
--- Each reminder send goes in Team 12's send ledger like a notice: claimed here in notice_sends (kind circle_drill, one row
--- per practice), then finished with kwn_finish, which writes notice_deliveries when the provider accepts it. The daily cap
--- (lib/notices/job.ts remainingBudget) counts notice_deliveries, so every later run that day sees Circle sends.
--- Returns null when that practice's reminder is already recorded as sent (never send it twice) or is not claimed.
--- The row holds the adult's account reference and the practice's random id only, and cascades on account erasure.
+-- One ledger row per reminder date. kwn_finish records acceptance in notice_deliveries
+-- for the daily cap. Both RPCs take the leased drill token as p_drill, so a delayed
+-- worker cannot start a send or release a replacement worker's claim.
 alter table public.notice_sends drop constraint if exists notice_sends_kind_check;
 alter table public.notice_sends add constraint notice_sends_kind_check
   check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
@@ -402,10 +426,14 @@ create or replace function public.kw_circle2_reminder_claim(p_drill uuid) return
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare d kw_circle2_drills; send uuid;
 begin
-  select * into d from kw_circle2_drills where id = p_drill and reminder = 'claimed';
+  select * into d from kw_circle2_drills
+    where reminder_lease = p_drill and reminder = 'claimed'
+      and reminder_on = (now() at time zone 'Europe/London')::date
+      and reminder_claimed_at > now() - interval '15 minutes'
+    for update;
   if not found then return null; end if;
   insert into notice_sends as n (user_id, kind, key, state, claimed_at, first_claimed_at)
-    values (d.member, 'circle_drill', 'circle-drill:' || d.id, 'claimed', now(), now())
+    values (d.member, 'circle_drill', 'circle-drill:' || d.reminder_id, 'claimed', now(), now())
   on conflict (kind, key) do update set state = 'claimed', attempts = least(n.attempts + 1, 10), claimed_at = now(),
     sent_at = null, provider_id = null, ambiguous = n.ambiguous or n.state <> 'failed'
     where n.state <> 'sent' and n.user_id = d.member
@@ -415,8 +443,9 @@ end $$;
 
 create or replace function public.kw_circle2_reminder_done(p_drill uuid, p_sent boolean) returns void
 language sql security definer set search_path = public, pg_temp as $$
-  update kw_circle2_drills set reminder = case when p_sent then 'sent' else 'none' end
-    where id = p_drill and reminder = 'claimed';
+  update kw_circle2_drills set reminder = case when p_sent then 'sent' else 'none' end, reminder_lease = null
+    where reminder_lease = p_drill and reminder = 'claimed'
+      and reminder_claimed_at > now() - interval '15 minutes';
 $$;
 
 revoke all on function public.kw_circle2_caps(), public.kw_circle2_purge(), public.kw_circle2_keys(jsonb, text[]),
