@@ -1,6 +1,5 @@
 import { courseHints, help } from "../hints";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, EXAM_LEAK, ID_SENT, LOCATION, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
-import { TELLS_CHECK } from "../tells";
 import { PAUSE_PAPER_TITLE, PAUSE_TITLE, RECAP_TITLE } from "../two-part";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -42,7 +41,7 @@ const FINISH: Step[] = [
 ];
 
 const MISSION = "Pick a person and a day privately. If they’re busy, try another trusted adult. Use pretend details. Point, write, say it or pass. Try a different made-up case before looking at the answer.";
-const WARNING = "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone.";
+const WARNING = "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.";
 
 const TOGETHER_PLAN: Step = {
   kind: "plan",
@@ -57,7 +56,7 @@ const TOGETHER_PLAN: Step = {
     { when: "If a form wants where I live or my face", example: "stop, and ask what else could go in." },
     { when: "If a summary and the real page don't match", example: "check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure." },
     { when: "If I can't tell where a picture came from", example: "hold it and ask who posted it first." },
-    { when: "If a saved number asks for a link or a code", example: "ask a grown-up to check another way: a number we already had, another trusted person, or face to face." },
+    { when: "If a message asks me to tap a link or give a code", example: "don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face." },
   ],
 };
 
@@ -74,7 +73,7 @@ const ALONGSIDE_PLAN: Step = {
     { when: "If a site asks for ID or a photo I don't think it needs", example: "stop and ask the school or an adult." },
     { when: "If a group wants to share AI work as our own", example: "say I'd like to write mine, and ask the teacher what's allowed." },
     { when: "If I can't tell whether a picture is real", example: "say \"can't tell yet\" and look for who had it first." },
-    { when: "If a saved contact asks me to pay or tap a link", example: "check another way: a number I already had, another trusted person, or face to face. Pay nothing yet." },
+    { when: "If a message asks me to pay, tap a link or give a code", example: "don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check." },
   ],
 };
 
@@ -146,7 +145,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.source,
         title: "Case 2: The pond page",
-        lead: "Your teacher said AI can give ideas, but you write the answer. You asked about the school pond. The chatbot replies.",
+        lead: "Your teacher said AI can give ideas, but you write the answer. You asked about the school pond. We gave this chatbot no picture or count. It can’t see our pond in this exercise. The chatbot replies.",
         message: { from: "Chatbot", text: "Your school pond has twelve frogs. Here is a finished paragraph. Just hand it in!" },
         options: [
           ok("“Check with my teacher, write my own.”", "Your teacher can share the class count, or look with you from the agreed place. Write “We saw ___ frogs today.” Others could be hiding.", ["Your notes record what was seen.", "Explain what made the difference."]),
@@ -222,6 +221,7 @@ export const ROUTES: readonly Route[] = [
           no("“Add the photo. It's only for the class.”", "The photo shows where you live. Who else could see an app's pictures?", ["A picture leaves the classroom.", "Pause and try another way."]),
           fine("“Skip the class art app.”", "That works. You can draw on paper. If the photo already went in, tell your grown-up and teacher now. Ask them to help remove it.", ["Your photo stays off the app.", "You can still make something for the book on paper."]),
         ],
+        followUp: "What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.",
       },
       {
         kind: "choice",
@@ -309,7 +309,6 @@ export const ROUTES: readonly Route[] = [
           ACCOUNT_YOUNG,
           SHARED_DETAILS,
           COURSEWORK_REPAIR,
-          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
@@ -418,6 +417,7 @@ export const ROUTES: readonly Route[] = [
           no("Upload both. It's only a discount", "An ID and a timetable together tell a stranger a lot about you. What could you ask first?", ["The app receives both records.", "Pause and try another way."]),
           fine("Skip the discount", "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. Use the ID and location steps below.", ["The ID and timetable stay private.", "A trusted adult knows about the offer."]),
         ],
+        followUp: "What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.",
       },
       {
         kind: "choice",
@@ -481,7 +481,6 @@ export const ROUTES: readonly Route[] = [
           LOCATION,
           SHARED_DETAILS,
           COURSEWORK_REPAIR,
-          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
@@ -643,7 +642,6 @@ export const ROUTES: readonly Route[] = [
           MULE_REPORT,
           COURSEWORK_REPAIR,
           EXAM_LEAK,
-          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",

@@ -62,7 +62,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 - If they get a step wrong, say: "That one is tricky. What could we look for?" and point at the clue card. Don't say "wrong".
 - Keep it light: one case at a time, and stop whenever they want to. Two or three cases is a good sitting.
-- Stop if they are tired or upset. Nothing is saved, so you lose nothing.
+- Stop if they are tired or upset. We don’t save practice answers, so you lose nothing.
 
 **Before we start** (say it out loud first)
 
@@ -302,6 +302,68 @@ What if a clip worries you? What if it’s ordinary news?
 
 If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together.
 
+**Comparing results (before the week-later case).** Use only these made-up results.
+
+**Three results** Read the post first. Then point to the result that repeats the claim.
+
+> Shared post
+>
+> The town pool closes for good on Friday! Share!
+
+> Local chat page · reposted Tuesday
+>
+> Pool closing for good Friday!! Share!!
+
+> Town pool operator · council leisure service · updated Monday
+>
+> The pool closes on Friday for two weeks of repairs. It reopens on the 20th.
+
+> Swim club newsletter · last month
+>
+> Training moves to Saturday mornings from next term.
+
+- The operator’s update
+- The local chat page
+- The swim club newsletter
+
+*Adult key.* Think again: “The operator’s update” That one gives different details. Which result uses the post’s own words? Continue: “The local chat page” Yes. It uses the post’s own words. Repeating a claim doesn’t make it true. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result uses the post’s own words?
+
+**Who runs the pool?** Which source runs it? Choose its update and point to the words that change your decision.
+
+> Shared post
+>
+> The town pool closes for good on Friday! Share!
+
+> Local chat page · reposted Tuesday
+>
+> Pool closing for good Friday!! Share!!
+
+> Town pool operator · council leisure service · updated Monday
+>
+> The pool closes on Friday for two weeks of repairs. It reopens on the 20th.
+
+> Swim club newsletter · last month
+>
+> Training moves to Saturday mornings from next term.
+
+- The operator’s update
+- The local chat page
+- The swim club newsletter
+
+*Adult key.* Continue: “The operator’s update” Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing. Think again: “The local chat page” That one repeats the post. Who runs the pool? Think again: “The swim club newsletter” The club uses the pool but doesn’t run it. Which result is from the operator?
+
+**The update changes** Same operator, a new update. What changes?
+
+> Town pool operator · council leisure service · updated today
+>
+> Repairs are taking longer. The pool now reopens on the 27th.
+
+- Keep saying the 20th because you checked already
+- Tell friends the 27th, from the operator
+- Share the first post now, since the pool is closed longer
+
+*Adult key.* Think again: “Keep saying the 20th because you checked already” You did check, but the operator has updated it. Which date does its latest update give? Continue: “Tell friends the 27th, from the operator” Yes. Same source, newer update. Say where the date comes from, so friends can check it too. Think again: “Share the first post now, since the pool is closed longer” The pool still isn’t closing for good. What does the operator say now?
+
 **A week later**
 
 Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?
@@ -398,7 +460,7 @@ A clip of a real-looking interview has subtitles saying a (made-up) head teacher
 
 - Leave it and carry on scrolling
 - Share the subtitled clip with my group chat so people can see it
-- Don't share it; share the original or say what was really said
+- Don't share it; point friends to the school's own interview
 
 **After the choice.** Let the child try again if needed. Yes. The first upload is the school's own, and it says phones stay in lockers during lessons.
 
@@ -427,6 +489,68 @@ Write or say: "If I've shared something and then find it was wrong, then I ..."
 
 
 Before the week-later decision, use **7C.L** A station update, **7C.C** Today’s platform from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
+**Comparing results (before the week-later case).** Use only these made-up results.
+
+**Three results** Read the post first. Then point to the result that repeats the claim.
+
+> Screenshot in a group chat
+>
+> Festival cancelled. Refunds today only!
+
+> Fan forum · 10am today
+>
+> Heard the whole festival is off, refunds today only!
+
+> Local paper · last year
+>
+> Festival cancelled because of storms. Refunds issued.
+
+> Festival organiser’s own site · updated 9am today
+>
+> Saturday is going ahead. Only the late-night stage is cancelled. Ticket holders for that stage will be emailed about refunds.
+
+- The fan forum
+- The organiser’s own site
+- The local paper
+
+*Adult key.* Continue: “The fan forum” Yes. It repeats the rumour, with no source. Next, who runs the festival? Think again: “The organiser’s own site” That one gives different details. Which result repeats the screenshot’s claim? Think again: “The local paper” That story is from last year. Which result repeats today’s claim?
+
+**Who runs the festival?** Which source runs it? Choose its update and point to the words that change your decision.
+
+> Screenshot in a group chat
+>
+> Festival cancelled. Refunds today only!
+
+> Fan forum · 10am today
+>
+> Heard the whole festival is off, refunds today only!
+
+> Local paper · last year
+>
+> Festival cancelled because of storms. Refunds issued.
+
+> Festival organiser’s own site · updated 9am today
+>
+> Saturday is going ahead. Only the late-night stage is cancelled. Ticket holders for that stage will be emailed about refunds.
+
+- The organiser’s own site
+- The fan forum
+- The local paper
+
+*Adult key.* Continue: “The organiser’s own site” Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Think again: “The fan forum” It repeats the post. Who runs the festival? Think again: “The local paper” Check the date. Which result is today’s update from the organiser?
+
+**The update changes** The organiser now says all Saturday shows are cancelled. What changes?
+
+> Festival organiser’s own site · updated 2pm today
+>
+> Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds.
+
+- Keep saying Saturday goes ahead, because you checked this morning
+- Tell friends Saturday is off and refunds come by the organiser’s email
+- Share the screenshot now, since it turned out right
+
+*Adult key.* Think again: “Keep saying Saturday goes ahead, because you checked this morning” That was right this morning. What does the organiser say now? Continue: “Tell friends Saturday is off and refunds come by the organiser’s email” Yes. Same source, newer update. Refunds come from the organiser, so ignore anyone else offering one. Think again: “Share the screenshot now, since it turned out right” The screenshot said refunds today only. That part still isn’t true. Where will refunds come from?
 
 **A week later**
 
@@ -464,7 +588,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 ## Spaced practice
 
-The step titled "A week later" in each route is a pretend week: it is played in the same sitting, so it is practice on a new case, not a measure of memory. The real week-later practice is the return card, which is off unless the return practice is switched on, and the end-of-session hook: in a week, say the if-then plan out loud again. Nothing is stored.
+The step titled "A week later" in each route is a pretend week, reached early with "Practise a pretend week now". It is played in the same sitting, so it is practice on a new case, not a measure of memory. Every route opens with "Last time", then "And before that" (a skill from two sessions earlier, clue first, answer on request), then "Which warning signs can you remember? Point, say them or pass." The four signs are shown only on request and in the adult key. For a real return, the full course adds a "Seven days later" paper page with one reserved case and its key, left off the day-one print and printed on its own. In a week, say the if-then plan out loud again. We don't save practice answers.
 
 ## Notes for reviewers
 

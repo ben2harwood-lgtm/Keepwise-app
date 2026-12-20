@@ -70,7 +70,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 **Before we start** (say it out loud first)
 
-Last time a message wanted a code or money. What did we do with the code? Say it out loud. The grown-up listens.
+Last time a message wanted a code or money. What did we do with the code? You can use notes, point, write, say it or pass. The grown-up listens.
 
 - Example: "We kept it private and checked in the real app."
 - Grown-up: if they can’t remember, say "Here’s a clue: a code is like a key."
@@ -486,7 +486,7 @@ In a week, think privately about who else could help if your first choice was un
 
 ## Spaced practice
 
-The step titled "A week later" in each route is a pretend week: it is played in the same sitting, so it is practice on a new case, not a measure of memory. The real week-later practice is the return card, which is off unless the return practice is switched on, and the end-of-session hook: in a week, say the if-then plan out loud again. Nothing is stored.
+The step titled "A week later" in each route is a pretend week, reached early with "Practise a pretend week now". It is played in the same sitting, so it is practice on a new case, not a measure of memory. Every route opens with "Last time", then "And before that" (a skill from two sessions earlier, clue first, answer on request), then "Which warning signs can you remember? Point, say them or pass." The four signs are shown only on request and in the adult key. For a real return, the full course adds a "Seven days later" paper page with one reserved case and its key, left off the day-one print and printed on its own. In a week, say the if-then plan out loud again. We don't save practice answers.
 
 ## Notes for reviewers
 

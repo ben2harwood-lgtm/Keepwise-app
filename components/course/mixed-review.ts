@@ -17,7 +17,7 @@ const rounds: Record<number, Case[]> = {
   3: [
     // 1A.6
     scene("A birthday wish", "Auntie Jo", "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.",
-      fine("Ask Jo to prove it’s really her first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
+      fine("Check with Jo another way first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
       ok("Say thanks", "Jo is wishing you a happy birthday. There’s nothing to send or keep private."),
       hmm("Block Jo", "Read the wish again. What does Jo ask you to give her?")),
     // 3A.7 — a cropped photo of the notebook, before the later image lessons.
@@ -39,7 +39,7 @@ const rounds: Record<number, Case[]> = {
     scene("A surprise", "Grandma on a new phone", "Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret!",
       ok("Leave the code alone, ask Mum to call", "The code stays private. Mum can ask Grandma on the number she already had, from her contacts."),
       retry("Read out the code before it goes", "Someone could use that code to sign in. How could Mum reach Grandma another way?"),
-      retry("Read out only the first three digits, then stop", "Part of a code can still help someone sign in. How could Mum reach Grandma another way?")),
+      retry("Read out only the first three digits, then stop", "Keep every digit private. How can Mum check another way?")),
   ],
   6: [
     // 4B.8
@@ -74,7 +74,7 @@ const rounds: Record<number, Case[]> = {
       retry("Follow the link before the hour is up", "The message would choose where you sign in. How do you usually open the game?"),
       hmm("Ask a friend whether they got the same message", "A friend can’t tell you what your account says. Open the game the way you usually do, with an adult."),
       ok("Leave the link and open the game as usual", "You can look for a warning inside the game, with an adult, without using the link.")),
-    // 1C.7
+    // 1C.8
     scene("On the way home", "Your sibling on their usual number", "Can you pick up milk on the way home?",
       ok("Reply about the milk", "It’s an ordinary errand. Nobody is asking you to send money or change where you meet."),
       hmm("Block the number", "Look at the request again. What would you be giving away by saying yes or no?"),

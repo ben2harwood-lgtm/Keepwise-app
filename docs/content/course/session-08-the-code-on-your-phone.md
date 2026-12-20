@@ -205,7 +205,7 @@ You’re due to commentate on a school match. A sign-in code arrives while you�
 
 > Broadcast crew message
 >
-> We’re testing the microphones. Send over the code on your phone so we can add you to the stream.
+> We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line.
 
 - Keep the code and check the setup
 - Ask for a picture of the microphones first
@@ -446,7 +446,7 @@ If someone offers me a cut to pass money through my account, I don’t move it. 
 
 Write or say: "If a message wants my login, a code, or my bank account, then I ..."
 
-If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help.
+If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help. Even if I already moved it, I tell my bank now. I tell police on 101 and report the recruiter in the app.
 
 **A week later**
 
@@ -486,7 +486,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 ## Spaced practice
 
-The step titled "A week later" in each route is a pretend week: it is played in the same sitting, so it is practice on a new case, not a measure of memory. The real week-later practice is the return card, which is off unless the return practice is switched on, and the end-of-session hook: in a week, say the if-then plan out loud again. Nothing is stored.
+The step titled "A week later" in each route is a pretend week, reached early with "Practise a pretend week now". It is played in the same sitting, so it is practice on a new case, not a measure of memory. Every route opens with "Last time", then "And before that" (a skill from two sessions earlier, clue first, answer on request), then "Which warning signs can you remember? Point, say them or pass." The four signs are shown only on request and in the adult key. For a real return, the full course adds a "Seven days later" paper page with one reserved case and its key, left off the day-one print and printed on its own. In a week, say the if-then plan out loud again. We don't save practice answers.
 
 ## Notes for reviewers
 

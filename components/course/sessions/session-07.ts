@@ -1,5 +1,4 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { TELLS_CHECK } from "../tells";
 import { CORRECT, PRESSURE } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
@@ -152,7 +151,6 @@ export const ROUTES: readonly Route[] = [
           "Before I share something surprising, I check when it first appeared.",
           PRESSURE,
           CORRECT,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -231,11 +229,11 @@ export const ROUTES: readonly Route[] = [
           { from: "Original caption", text: "Queue for a concert in a different city." },
         ],
         options: [
-          hmm("A fake video", "This copy is at least four years old. Its caption names another city. We haven’t checked the place or whether the video changed.",
+          hmm("A fake video", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it.",
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
           ok("Old video, new story", "Yes. An older video with a new caption. Sharing it could worry a lot of people.",
-            ["The concert footage keeps its original story.", "The local warning stops here."]),
-          no("Old video, but share it in case it helps", "This copy is at least four years old. Its caption names another city. We haven’t checked the place or whether the video changed. Sharing it as new would worry people.",
+            ["The old clip isn’t passed on as new.", "The local warning stops here."]),
+          no("Old video, but share it in case it helps", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new would worry people.",
             ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
         ],
       },
@@ -310,7 +308,6 @@ export const ROUTES: readonly Route[] = [
           "A new caption on old footage is an easy trick to pull.",
           PRESSURE,
           CORRECT,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -379,7 +376,7 @@ export const ROUTES: readonly Route[] = [
             ["The clip goes no further from you.", "The full interview is there if friends ask."]),
           no("Share the subtitled clip with my group chat so people can see it", "The subtitles don't match what was said.",
             ["A classroom rule might sound like a wider ban.", "Compare the subtitles with the full interview."]),
-          ok("Don't share it; share the original or say what was really said", "Yes. The first upload is the school's own, and it says phones stay in lockers during lessons.",
+          ok("Don't share it; point friends to the school's own interview", "Yes. The first upload is the school's own, and it says phones stay in lockers during lessons. Point friends to it or explain the locker rule. Don't upload a copy.",
             ["Your group hears the rule in context.", "They can check the original wording."]),
         ],
       },
@@ -440,7 +437,6 @@ export const ROUTES: readonly Route[] = [
         body: [
           CORRECT,
           PRESSURE,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],

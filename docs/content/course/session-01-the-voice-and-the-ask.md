@@ -122,7 +122,7 @@ the greeting together is fine too.
 **7. Teach it back.** Using notes if they want, the child teaches the grown-up the four things to look out for and the one
 thing we do. The grown-up asks one question: “What would you do if I got a message like that?” A pause is fine.
 
-**8. Your if-then plan.** Say out loud: “If a message asks for money, a code or a password, then I leave it alone and call
+**8. Your if-then plan.** Say it, point, write or pass: “If a message asks for money, a code or a password, then I leave it alone and call
 back on a number I already have.” The grown-up says it back.
 
 **9. Make the card.** Use pretend contacts only. Leave out real names, numbers and your check word.
@@ -175,9 +175,9 @@ to an account. The check is a channel you already have."
   me set up the photo app on Sunday?" (Expected: reply normally. A code word is never wrong, but nothing here needs proving.)
 
 **6. Teach it back.** The young person teaches the adult how they would check a message that asks for a code, as if the
-adult were a friend who had just got one. No notes. The adult asks one question: “What if they say there’s no time?”
+adult were a friend who had just got one. You can use notes, point, write, say it or pass. The adult asks one question: “What if they say there’s no time?”
 
-**7. Your if-then plan.** Say out loud: “If someone asks for money, a code or a password and says to hurry, then I stop and
+**7. Your if-then plan.** Say it, point, write or pass: “If someone asks for money, a code or a password and says to hurry, then I stop and
 call them back on a number I already have.”
 
 **8. Make the card.** As Route A, step 9. The teen writes the rule in their own words on the paper card.
@@ -220,6 +220,8 @@ After the choice, explain that the number on the card is independent of the call
 The bank's own app, or 159 for participating banks after an unexpected financial call, are other options (claim CLM-2451, which is registered with the 15 to 16 track). Have the teen say their first sentence
 before offering an example.
 
+**Four things to look out for.** After the first sentence and before the swap, read together: “A cloned voice or a copied profile can sound right. What tells you to be careful is what the message asks you to do. Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.” Show the four cards: trouble, a deadline, a secret, an ask.
+
 **3. Swap roles: the teen guides the adult.** The adult takes a call from "the teen's school" saying the teen is hurt
 and a payment is needed now for a taxi to hospital, and starts to go along with it. The teen guides the adult through:
 hang up, call the school's number from its website or the saved contact, and call the teen.
@@ -233,9 +235,9 @@ hang up, call the school's number from its website or the saved contact, and cal
 | Your phone has had Sam saved as 07700 900462 for years, and the text comes from 07700 900462: "Can you pick up milk on the way home?" | Reply normally | A number you already had, no tells |
 
 **5. Teach it back.** The teen explains to the adult why knowing a detail about you, like four card digits, doesn't prove who
-is calling, and what they check instead. No notes. The adult asks: “Who would you call first if money had already moved?”
+is calling, and what they check instead. You can use notes, point, write, say it or pass. The adult asks: “Who would you call first if money had already moved?”
 
-**6. Your if-then plan.** Say out loud: “If a call, text or voicemail asks me to move money, share a code or pay in a hurry,
+**6. Your if-then plan.** Say it, point, write or pass: “If a call, text or voicemail asks me to move money, share a code or pay in a hurry,
 then I hang up and call the number on my card.”
 
 **7. Make the card.** As Route A, step 9.

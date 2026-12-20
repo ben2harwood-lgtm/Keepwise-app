@@ -105,9 +105,9 @@ Reveal: "The source corrects the chatbot. We use what the source says."
 
 **Write it down:** "Before I put an AI fact in my work, I ____" · "A good place to check is ____".
 
-**Teach it back.** Tell your grown-up what we do before we use a fact from a chatbot, and how we found the real source today. No peeking. The grown-up asks one question: "What did we do when we couldn't find the book?" A pause is fine.
+**Teach it back.** Tell your grown-up what we do before we use a fact from a chatbot, and how we found the real source today. You can use notes, point, write, say it or pass. The grown-up asks one question: "What did we do when we couldn't find the book?" A pause is fine.
 
-**Your if-then plan.** Say out loud: "If a chatbot gives me a fact and a book or a page number, then I look for the book before I use the fact."
+**Your if-then plan.** Say it, point, write or pass: "If a chatbot gives me a fact and a book or a page number, then I look for the book before I use the fact."
 
 **Ending screen:** "Rule two: find it before you use it."
 Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.
@@ -172,9 +172,9 @@ destroyed" and corrects the architect (Wren, not Newton). The date and the baker
 **Write it down:** "When an AI gives me a fact for school, I ____ before I use it" · "If I can't find it anywhere, I
 ____".
 
-**Teach it back.** Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet, using the Apollo or Great Fire case. No notes. The adult asks: "What do you do with something nobody has found?"
+**Teach it back.** Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet, using the Apollo or Great Fire case. You can use notes, point, write, say it or pass. The adult asks: "What do you do with something nobody has found?"
 
-**Your if-then plan.** Say out loud: "If an AI gives me a quote, then I look for the quote in the original before I use it."
+**Your if-then plan.** Say it, point, write or pass: "If an AI gives me a quote, then I look for the quote in the original before I use it."
 
 **Ending screen:** "Find it before you use it."
 Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.
@@ -183,7 +183,7 @@ Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare 
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-**Before we start (recall from session 1).** A caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it out loud. The adult listens.
+**Before we start (recall from session 1).** A caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? You can use notes, point, write, say it or pass. The adult listens.
 
 **Costing a print run**
 
@@ -226,12 +226,12 @@ sentence they'd actually put in the essay.
 | "Blue light is the main cause" | Hold | Nothing provided supports "main cause" |
 | Teen's own sentence | e.g. "Guidance suggests a regular bedtime and keeping screens out of the bedroom." | Backed by the page provided |
 
-**Teach it back.** The teen explains to the adult why a reference that looks real still has to be found and read, using the sleep essay. No notes. The adult asks: "What would you write instead?"
+**Teach it back.** The teen explains to the adult why a reference that looks real still has to be found and read, using the sleep essay. You can use notes, point, write, say it or pass. The adult asks: "What would you write instead?"
 
 **Show the adult:** the teen shows the adult how to check one AI-provided reference in under two minutes, on the
 adult's own example if they have one.
 
-**Your if-then plan.** Say out loud: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
+**Your if-then plan.** Say it, point, write or pass: "If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out."
 
 **Write it down:** "My rule for citations from AI: ____".
 
@@ -258,7 +258,7 @@ You’re helping make a radio show. Your grown-up is about to read this out. Wha
 
 **After the choice.** Let the child try again if needed. You have time to find out what the guide actually says.
 
-**Who can read you the guide?** Choose a call for your grown-up to make.
+**Who can read you the guide?** The script suggests Guide orders. Choose a call for your grown-up to make.
 
 Already in the phone before today: Moss Hall desk and Town newsletter editor.
 

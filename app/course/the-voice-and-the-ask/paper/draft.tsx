@@ -6,6 +6,7 @@ import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
 import { PaperSession } from "../../../../components/course/PaperSession";
 import { ROUTES } from "../../../../components/course/session-01";
+import { SevenDayPaper } from "../../../../components/course/SevenDayPaper";
 import styles from "../../../../components/course/PaperSession.module.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function PaperSessionPage() {
                 <p className={styles.cardRule}>A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.</p>
                 <p className={styles.cardRule}>If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone or a clear line. No answer, or someone else might have that phone? Check face to face or ask another trusted person.</p>
                 <p className={styles.cardRule}>We can check even if someone gets cross.</p>
-                <p className={styles.cardRule}>Someone controlling your device? Disconnect it and borrow a phone. Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult.</p>
+                <p className={styles.cardRule}>Someone can see or control your screen? Disconnect it and borrow a phone. Could they see or use your banking, or did you share bank details, approve a payment or send money? Call your bank or payment provider now on the number on your card or statement. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult.</p>
                 <p className={styles.cardRule}>Already acted in another way? Tell a trusted adult now. Gift card photo or code? Contact the seller now, and the card brand too if different. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? Use a different device you trust, open the service yourself and start its account recovery now, even if there’s no alert.</p>
                 <p className={styles.cardRule}>Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
@@ -36,6 +37,7 @@ export default function PaperSessionPage() {
                 <p className={styles.line}>Pretend contact ____________________</p>
               </div>
             </section>
+            <SevenDayPaper number={1} />
         </PaperSession>
       </main>
       <SiteFooter />

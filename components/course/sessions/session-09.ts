@@ -1,6 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COLLECTION, DOOR, ID_SENT, LOCATION, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
-import { TELLS_CHECK } from "../tells";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -106,7 +105,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Ask a grown-up", "Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.",
             ["Your grown-up looks at the offer with you.", "The coins can wait."]),
-          hmm("Ignore it", "Ignoring is OK too. Asking a grown-up is even better. The account might be your classmate, or someone using it.",
+          fine("Ignore it", "That works. Ignoring keeps the password private. Who could help check the account?",
             ["The offer might pop up again.", "Show a grown-up what you saw."]),
           no("Do it", "A password is a key to your game. Someone else could use it.",
             ["Someone else could use your game.", "Leave it alone and get help."]),
@@ -165,7 +164,6 @@ export const ROUTES: readonly Route[] = [
           OPENED_YOUNG,
           ACCOUNT_YOUNG,
           SHARED_DETAILS,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -272,7 +270,7 @@ export const ROUTES: readonly Route[] = [
           ok("Can't tell: ask the friend in person", "Yes. Login is the ask. Even if it really is your friend, the login stays private. You can help another way.",
             ["Your login stays private.", "You have a question ready for your friend."]),
           no("Send it, then change your password later", "Once it's sent, they can use it. A login stays private, even with a real friend.",
-            ["Someone else is in your account.", "Keep the login private and offer help another way."]),
+            ["Someone else is in your account.", "Use a different device you trust to recover the account now. For a school login, tell school IT now."]),
           no("Send the login", "Login is the ask.",
             ["Someone else could use your account.", "Offer help without handing over your login."]),
         ],
@@ -295,7 +293,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "Which messages fit our plans?",
         body: [
-          "If you'd rejected everything, message 1 would have been missed. You can use the dinner plan without replying.",
+          "Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do.",
           "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
         ],
       },
@@ -336,7 +334,7 @@ export const ROUTES: readonly Route[] = [
         example: [HELP],
       },
       teachBack("Teach it back", "Explain to your adult how you tell which messages fit your plans. Use one of the five messages as your example.", [
-        "Example: \"If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I don't reject messages that fit our plans.\"",
+        "Example: \"If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I check what it asks me to do, even when the details fit.\"",
         "Adult, ask one question: \"What would make you check a saved number by calling?\"",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I ...\"",
@@ -352,7 +350,6 @@ export const ROUTES: readonly Route[] = [
           ID_SENT,
           LOCATION,
           SHARED_DETAILS,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -427,7 +424,7 @@ export const ROUTES: readonly Route[] = [
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
-          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. If they opened the link on their phone, close it, and don’t use that phone for banking until it’s been checked. If they typed in details, call the bank straight away from another phone. Anyone can be caught out, so keep it kind.",
+          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. If they only opened the link and entered nothing, close it and watch for anything unusual. If they typed in details, installed something or someone could see their screen, call the bank straight away from another phone. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
             ["The details could go straight to the sender.", "Leave it closed and help find the card."]),
@@ -445,7 +442,7 @@ export const ROUTES: readonly Route[] = [
             ["Your friend isn't sure either.", "Open payroll yourself, not from the email."]),
           ok("\"That looks normal. If you're unsure, open payroll the way you usually do.\"", "Yes. It sounds routine, but the message alone can’t tell us who sent it. If you need the payslip, open payroll the usual way.",
             ["The notice needs no reply.", "You can check the payslip through the usual route."]),
-          hmm("\"It's definitely a scam, so delete it and don't open anything\"", "You can always wait or check. But nothing here asks for anything risky, so it isn’t a scam.",
+          hmm("\"It's definitely a scam, so delete it and don't open anything\"", "You can’t tell that from the message alone. It sounds routine and asks you to do nothing. Open payroll the usual way if you need the payslip.",
             ["A routine update could be missed.", "Check what the notice actually asks for."]),
         ],
       },
@@ -494,7 +491,6 @@ export const ROUTES: readonly Route[] = [
           ACCOUNT_STEPS,
           ID_SENT,
           LOCATION,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. If they’re busy, ask another adult you trust. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],

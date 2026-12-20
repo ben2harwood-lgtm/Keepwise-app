@@ -46,7 +46,7 @@ function stepHtml(step: Step): string {
   }
   if ("lead" in step && step.lead) out += p(step.lead);
   if (step.kind === "contacts" && step.known) out += `<p class="${styles.known}">${esc(step.known)}</p>`;
-  if (step.kind === "phrase") out += p("Point to the words or circle them.");
+  if (step.kind === "phrase") out += p(`Made up: ${step.whole}`) + p("Point to the words or circle them.");
   if (step.kind === "order") {
     out += p("Point to the steps in order or number the boxes.");
     out += `<ul class="${styles.boxes}">${step.items.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`;

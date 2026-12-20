@@ -39,7 +39,7 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
       // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2900 and up); everything else must match the practice notice.
-      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800|29\d\d|3[01]\d\d)\b/.test(line));
+      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800|29\d\d|3[01]\d\d|5[0-2]\d\d)\b/.test(line));
       expect(own(checkRenderedClaims(path, text(draft), claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);

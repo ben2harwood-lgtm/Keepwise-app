@@ -1,5 +1,4 @@
 import { TOOL_CHECK } from "./recovery";
-import { sevenDayEnabled } from "./returns";
 import { hmm, ok, type Message, type Option, type Step } from "./types";
 
 type Card = Extract<Step, { kind: "choice" }> & { message: Message };
@@ -137,12 +136,6 @@ for (const id of ["what-never-goes-in", "ai-and-schoolwork"]) {
 // Server pages pass only the current session’s cards. No public client flag or new route.
 export function returnPracticeEnabled() {
   return process.env.KEEPWISE_COURSE_TRY_ANOTHER === "1";
-}
-
-/** A different case for a real seven-day return, on paper only. Nothing is stored (Astra advice review round 5, finding 17). */
-export function sevenDayCardsFor(id: string) {
-  if (!sevenDayEnabled() || !Object.prototype.hasOwnProperty.call(pools, id)) return undefined;
-  return pools[id];
 }
 
 export function returnCardsFor(id: string) {

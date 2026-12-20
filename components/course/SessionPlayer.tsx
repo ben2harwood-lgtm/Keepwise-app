@@ -24,6 +24,8 @@ type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 /** The step is complete: the model answer or a careful choice that also works. */
+/** Recovery follow-ups (“What if you’d already…”) show on every risky miss too (Astra round 6, finding 1). */
+const isRecovery = (text: string) => text.startsWith("What if");
 const done = (picked: Picked) => picked?.option.outcome === "next" || picked?.option.outcome === "fine";
 
 export function stepFeedback(step: Step, picked: Picked, misses: number) {
@@ -63,14 +65,16 @@ export function roles(route: Route | typeof SAMPLE, step: Step) {
 export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[]): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
-  if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
+  if (step.kind === "read" && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
   if (step.kind === "read" && step.tells) parts.push(...TELLS.map((t) => `${t.name}: ${t.note}.`));
   if (step.kind === "choice") {
+    // The post comes before the results to check, as on screen and paper (Astra round 6, addendum 1).
     if (step.lead) parts.push(step.lead);
     if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
+    if (step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
     parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
-  if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
+  if (step.kind === "phrase") parts.push(step.lead, `Made up. ${step.whole}`, "Choices:", ...step.options.map((o) => o.label));
   if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (step.kind === "plan") {
@@ -128,8 +132,9 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean,
     return cancel;
   }, [step, picked, revealed, draft]);
 
-  function play(text: string) {
-    if (!step) return;
+  /** Lesson readings need a step. Help readings can start before a route is chosen (Astra round 6, finding 3). */
+  function play(text: string, help = false) {
+    if (!step && !help) return;
     cancel();
     const synth = window.speechSynthesis;
     const voice = localVoice(synth);
@@ -323,7 +328,7 @@ export function SessionPlayer({
       {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       {later !== undefined && later > 0 && (
         <button type="button" className={styles.textButton}
-          onClick={() => chooseRoute(route, later)}>Start week-later practice</button>
+          onClick={() => chooseRoute(route, later)}>Practise a pretend week now</button>
       )}
       <a href="#help-now">Help now</a>
       <a href="#for-adults">Adult notes</a>
@@ -407,14 +412,24 @@ export function SessionPlayer({
           <p>
             <Disclosure numberClass={styles.nowrap} />
           </p>
-          <HelpStrip className={styles.help} />
+          <HelpStrip className={styles.help} onHear={reading.available ? (text) => reading.play(text, true) : undefined} />
           {reading.available && (
-            <p>
-              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech())}>
+            <p role="group" aria-label="Read Help now with this device">
+              <button type="button" ref={reading.button} className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
                 Read Help now
               </button>
+              {reading.active && (
+                <>
+                  {" "}
+                  <button type="button" className={styles.textButton} onClick={reading.togglePause}>
+                    {reading.paused ? "Resume" : "Pause"}
+                  </button>{" "}
+                  <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+                </>
+              )}
             </p>
           )}
+          {reading.failed && <p role="status">Voice unavailable. You can keep reading on screen.</p>}
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"
@@ -452,7 +467,7 @@ export function SessionPlayer({
       stepSpeech(step, revealed, feedback, consequenceOrDraft),
       endReview?.title,
       step.kind === "contacts" && done(picked) && step.after?.join(" "),
-      (step.kind === "choice" || step.kind === "contacts") && done(picked) && step.followUp,
+      (step.kind === "choice" || step.kind === "contacts") && step.followUp && (done(picked) || (picked?.option.outcome === "retry" && isRecovery(step.followUp))) && step.followUp,
     ].filter(Boolean).join(" "));
   };
 
@@ -469,7 +484,7 @@ export function SessionPlayer({
               <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
                 {reading.active ? "Replay" : "Read aloud"}
               </button>
-              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech())}>
+              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
                 Read Help now
               </button>
               {reading.active && (
@@ -710,6 +725,7 @@ export function StepBody({
       ) : (
         <>
           {step.kind === "choice" && step.message && <MessageCard message={step.message} />}
+          {step.kind === "phrase" && <MessageCard message={{ from: "Made-up message", text: step.whole }} />}
           {choices}
         </>
       )}
@@ -731,7 +747,7 @@ export function StepBody({
                 ))}
               </ul>
             )}
-            {resolved && "followUp" in step && step.followUp && <p>{step.followUp}</p>}
+            {"followUp" in step && step.followUp && (resolved || (picked?.option.outcome === "retry" && isRecovery(step.followUp))) && <p>{step.followUp}</p>}
           </div>
         )}
       </div>

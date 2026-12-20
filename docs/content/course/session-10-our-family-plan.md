@@ -146,17 +146,41 @@ You’ve started a weekend job. A message arrives from an unknown number.
 **Teach it back.** The young person tells the adult what they do when a message asks for something, using one case. The adult asks one question.
 
 **2. Our nine routines.** Use pretend examples. Leave out names, contact details, codes, your check word and anything that worries you. You can say your plan or point. Anyone who gets a printout or saved file may see it. Print blank routines only.
-Route A's routines:
+Route Together's routines:
 
 1. If someone asks me for a code or my school name, then I don’t reply, and ask a grown-up to check on a number we already had.
-2. If a chatbot tells me about my own work or place, then I ask the teacher or check the record together, then write my own words.
+2. If a chatbot tells me about my own work or place, then I check with my teacher or a book, then write my own words.
 3. If a post says more than its page says, then I say only what the page says.
 4. If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
-5. If it matches our plan and needs nothing private, I can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.
+5. If it matches our plan and needs nothing private, then I can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.
 6. If a form wants where I live or my face, then I stop, and ask what else could go in.
 7. If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
 8. If I can't tell where a picture came from, then I hold it and ask who posted it first.
-9. If a saved number asks for a link or a code, then I don’t reply. I ask a grown-up to check another way. If someone else might have the phone, we ask another trusted person or check face to face.
+9. If a message asks me to tap a link or give a code, then I don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person or check face to face.
+
+Route Alongside's routines:
+
+1. If a call or voice note asks for a code or my date of birth, then I send nothing. Hang up, and ring the person on a trusted number from another phone or a clear line. No answer? Check face to face or ask another trusted person.
+2. If an AI answer sounds sure but I can't find where it came from, then I look for the real record first, then write my own words.
+3. If a poster says more than the page behind it, then I pass on only what the page says.
+4. If a clip comes with a link to give money, then I leave the link and tell a trusted adult if I’m worried.
+5. If it matches our plan and needs nothing private, then I can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff.
+6. If a site asks for ID or a photo I don't think it needs, then I stop and ask the school or an adult.
+7. If a group wants to share AI work as our own, then I say I'd like to write mine, and ask the teacher what's allowed.
+8. If I can't tell whether a picture is real, then I say "can't tell yet" and look for who had it first.
+9. If a message asks me to pay, tap a link or give a code, then I don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check.
+
+Route Hard cases's routines:
+
+1. If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone or once the line is clear.
+2. If an AI answer adds details I can't trace, then I cut them, and write only what I can show.
+3. If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.
+4. If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.
+5. If it matches our plan and needs nothing private, then I can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.
+6. If a site wants ID I can't see a need for, then I pause, look up the company, and ask an adult.
+7. If a shared answer key would stand in for my own work, then I leave it unread and ask my teacher what's allowed.
+8. If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.
+9. If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.
 
 **3. Read back the routines.** Anyone can pass. Leave private details out.
 

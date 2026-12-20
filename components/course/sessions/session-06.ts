@@ -4,7 +4,7 @@ import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 6: Real, changed or can't tell yet. Script: docs/content/course/session-06-real-changed-or-cant-tell-yet.md */
-const WALL = "Put it on the wall";
+const WALL = "On the wall once permission is confirmed";
 const STICKER = "Wall plus a made sticker";
 const TRAY = "Leave it in the tray";
 
@@ -136,7 +136,7 @@ export const ROUTES: readonly Route[] = [
             ["The mountain waits in the tray.", "You can read the park page again."]),
           hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
             ["The sticker would tell visitors something we don't know.", "Read the park page again."]),
-          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check we can use it, and how to credit it. We still don’t know what was changed.",
+          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns the original and the edit, whether we can show them here and how to credit them. We still don’t know what was changed.",
             ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the credit they agree."]),
         ],
       },
@@ -461,7 +461,7 @@ export const ROUTES: readonly Route[] = [
         ...help.image,
         title: "A week later",
         lead: "You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?",
-        message: { from: "Rehearsal file from Esme", text: "Here’s your solo from Tuesday, straight from the camera." },
+        message: { from: "Rehearsal file from Esme", text: "Here’s your solo from Tuesday, straight from the camera. Filename: solo-tuesday-original." },
         options: [
           ok("Hold the upload until I know the playback speed", "You can compare the clip with the recording before the deadline.",
             ["Your submission stays open.", "You can check the timing against the original."]),

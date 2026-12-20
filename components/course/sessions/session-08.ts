@@ -1,5 +1,4 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { TELLS_CHECK } from "../tells";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
@@ -142,7 +141,6 @@ export const ROUTES: readonly Route[] = [
           "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
           OPENED_YOUNG,
           ACCOUNT_YOUNG,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -164,7 +162,7 @@ export const ROUTES: readonly Route[] = [
         ...help.code,
         title: "The team stream",
         lead: "You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?",
-        message: { from: "Broadcast crew message", text: "We’re testing the microphones. Send over the code on your phone so we can add you to the stream." },
+        message: { from: "Broadcast crew message", text: "We’re testing the microphones. Send over the code on your phone so we can add you to the stream. Questions? Ring our Setup line." },
         options: [
           ok("Keep the code and check the setup", "You can sort out your place on the stream without sharing a code.",
             ["The code stays with you.", "You can ask how the crew tests the stream."]),
@@ -208,7 +206,7 @@ export const ROUTES: readonly Route[] = [
           no("Reply \"stop\" to the sender to end the texts", "Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
             ["The sender knows your number is active.", "The link stays closed."]),
           no("Pay through the link", "The ask is pay, within 12 hours, through its own link.",
-            ["The sender might collect the fee.", "Leave the page and open the courier app yourself."]),
+            ["The sender might collect the fee and your card details.", "Call your bank or card provider now using the number on your card or statement, with an adult if you can. Ask them to block the card and stop any payment. The parcel can wait."]),
         ],
         followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
@@ -266,7 +264,7 @@ export const ROUTES: readonly Route[] = [
           ok("Check in the game itself", "Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.",
             ["The game opens without the message.", "You can look for a notice there."]),
           no("Log in through the link", "The link came from inside the message: same channel, in disguise.",
-            ["The link could collect your login.", "Leave the page and open the game yourself."]),
+            ["The link could collect your login.", "Close it. If you entered a password or gave away a code, use a different device you trust to recover the account now. For a school login, tell school IT now."]),
         ],
       },
       ...exemplarSteps(8, "alongside"),
@@ -282,7 +280,7 @@ export const ROUTES: readonly Route[] = [
           no("Reply asking how many points I have left", "A convincing answer still wouldn’t tell you where the link goes, and it keeps the chat going.",
             ["A number comes back from the same sender.", "Leave the chat and check your card elsewhere."]),
           no("Sign in through the alert", "You could give your login to whoever made the page.",
-            ["Your login could go to the wrong place.", "Close the alert and check separately."]),
+            ["Your login could go to the wrong place.", "Close it. If you entered a password or gave away a code, use a different device you trust to recover the account now. For a school login, tell school IT now."]),
         ],
       },
       {
@@ -315,7 +313,6 @@ export const ROUTES: readonly Route[] = [
           ACCOUNT_STEPS,
           REPORT,
           FORWARD,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -396,7 +393,7 @@ export const ROUTES: readonly Route[] = [
           no("Pay the fee now to get the parcel delivered", "Pay is the ask, through their route.",
             ["The fee could go to the wrong person.", "Pause and match the order to the courier record."]),
           no("Pay a smaller amount of the fee first", "The ask is the problem, not the amount. Check the courier's own app.",
-            ["The sender gets your card details.", "Look for the parcel in the app."]),
+            ["The sender has your card details.", "Call your bank or card provider now using the number on your card or statement. Use another phone if you can. Ask them to block the card and stop any payment. The parcel can wait."]),
         ],
         followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
@@ -484,7 +481,6 @@ export const ROUTES: readonly Route[] = [
           REPORT,
           FORWARD,
           MULE_REPORT,
-          TELLS_CHECK,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],

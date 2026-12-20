@@ -212,7 +212,7 @@ export const ROUTES: readonly Route[] = [
           fine("Ask first", "That works. The teacher agreed to this practice, so you could also go ahead.",
             ["Your revision might stall while you wait.", "Check that this is just for practice."]),
           fine("No", "That works. You can leave the tool closed. The teacher did agree to this practice if you want it.",
-            ["You might miss a chance to compare versions.", "Try it on a practice paragraph."]),
+            ["Your draft stays as it is.", "You can compare versions another time if you want."]),
         ],
       },
       {
@@ -224,8 +224,8 @@ export const ROUTES: readonly Route[] = [
             ["Your paragraph stays as you wrote it.", "You can check the rule about rewrites."]),
           hmm("Yes", "Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?",
             ["The rewrite could go beyond the permission given.", "Keep the ideas and draft it yourself."]),
-          hmm("No", "Some AI use is allowed here. Ask what's covered.",
-            ["You could miss help the teacher allows.", "Ask where ideas end and rewriting starts."]),
+          fine("I’ll write it myself", "That works. What permission would you need if you changed your mind?",
+            ["Your paragraph stays yours.", "You know what to ask if you want help later."]),
         ],
       },
       {
@@ -250,8 +250,8 @@ export const ROUTES: readonly Route[] = [
             ["A teammate’s words might change without their agreement.", "Put the original back and ask the group."]),
           ok("Check the rules, then ask the group", "Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.",
             ["Everyone gets a say.", "You can agree which parts to leave alone."]),
-          hmm("No", "It might be fine. Check the task rules and ask the group.",
-            ["The group might miss a useful suggestion.", "Discuss it before deciding."]),
+          fine("I’ll write it myself", "That works. What permission would you need if you changed your mind?",
+            ["Your part stays in your own words.", "The group can still decide about AI together."]),
         ],
       },
       {

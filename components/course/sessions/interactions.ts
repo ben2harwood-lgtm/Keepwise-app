@@ -30,7 +30,7 @@ const code = ["Leave the message.", "Find the number you already had for the des
 const practice: Partial<Record<number, Step[]>> = {
   2: [
     {
-      kind: "phrase", title: "The tallest tree", lead: "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
+      kind: "phrase", title: "The tallest tree", whole: "The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.", lead: "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
       options: [
         ok("according to page 3 of the park guide.", "A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact."),
         hmm("The tallest tree in the park", "That’s what the answer is about. Which words make it sound like someone looked it up?"),
@@ -55,7 +55,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   3: [
     {
-      kind: "phrase", title: "The banner team", lead: "A friend wants you to share this. Which words set a deadline for posting it?",
+      kind: "phrase", title: "The banner team", whole: "The club notes say every banner gets a prize. Post it before the bell!", lead: "A friend wants you to share this. Which words set a deadline for posting it?",
       options: [
         hmm("The club notes say", "That names a source. Which words give you less time to read it?"),
         hmm("every banner gets a prize.", "That’s the claim to check. Which words put you under pressure?"),
@@ -80,7 +80,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   4: [
     {
-      kind: "phrase", title: "The quiz app", lead: "A new quiz app wants you to start. Which words ask for something that never goes in?",
+      kind: "phrase", title: "The quiz app", whole: "Make your own quiz! Choose a colour for your quiz. Type your home address to start.", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in?",
       options: [
         hmm("Make your own quiz!", "That tells you what the app does. Which words ask for something about you?"),
         hmm("Choose a colour for your quiz.", "A colour says nothing about you. Which words do?"),
@@ -89,7 +89,7 @@ const practice: Partial<Record<number, Step[]>> = {
     },
     {
       kind: "order", title: "A story app wants your photo",
-      lead: "A story app asks for a photo of your face to make a character. What do you do?",
+      lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?",
       items: [photo[1], photo[2], photo[0]], answer: photo,
       hint: "What does the character really need?",
       feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
@@ -105,7 +105,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   5: [
     {
-      kind: "phrase", title: "The homework sheet", lead: "Which words on the sheet tell you what help is allowed?",
+      kind: "phrase", title: "The homework sheet", whole: "Write a story about winter. Use the class app to practise. Hand it in on Friday.", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. Which words on the sheet tell you what help is allowed?",
       options: [
         hmm("Write a story about winter.", "That’s the task. Which words say what help you can use?"),
         ok("Use the class app to practise.", "Those words name the help. Use that app, and do the thinking yourself."),
@@ -114,23 +114,23 @@ const practice: Partial<Record<number, Step[]>> = {
     },
     {
       kind: "order", title: "Can I use AI for this?",
-      lead: "You want help with a school task. How do you find out what is allowed?",
+      lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. You want help with a school task. How do you find out what is allowed?",
       items: [rules[2], rules[0], rules[1]], answer: rules,
       hint: "Start with what you already have in front of you: the task.",
       feedback: "The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.",
     },
     {
-      kind: "sort", title: "Group project chat", lead: "Your group is making a poster about rivers. What would you do with each message?",
+      kind: "sort", title: "Group project chat", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. Your group is making a poster about rivers. What would you do with each message?",
       messages: [
-        { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "The teacher picked the app. Go ahead and practise." },
+        { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
-        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Show a trusted adult and report the offer in the app. If you paid, call your bank or payment provider now. Tell the teacher if you used the work." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Paid or shared payment details? Call your bank or payment provider now. Show a trusted adult and report the offer in the app. Used the work? Tell the teacher now." },
       ],
     },
   ],
   6: [
     {
-      kind: "phrase", title: "A picture for the show", lead: "Someone sends a picture for your display. Which words push you to share quickly?",
+      kind: "phrase", title: "A picture for the show", whole: "Look at these lights. It’s our stage. Share it this second!", lead: "Someone sends a picture for your display. Which words push you to share quickly?",
       options: [
         hmm("Look at these lights.", "That tells you where to look. Which words rush the decision?"),
         ok("Share it this second!", "That leaves no time to ask who took the picture. Hold it while you check."),
@@ -155,7 +155,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   7: [
     {
-      kind: "phrase", title: "The forwarded post", lead: "Which words show this message has been passed along before it reached you?",
+      kind: "phrase", title: "The forwarded post", whole: "Forwarded many times. School is shut tomorrow! Tell everyone!", lead: "Which words show this message has been passed along before it reached you?",
       options: [
         hmm("School is shut tomorrow!", "That’s the claim. Which words show it has travelled?"),
         hmm("Tell everyone!", "That asks you to pass it on. Which words show it has already been passed around?"),
@@ -180,7 +180,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   8: [
     {
-      kind: "phrase", title: "The rehearsal room", lead: "A message about a room booking arrives. Which words try to rush you?",
+      kind: "phrase", title: "The rehearsal room", whole: "To keep the room, send your sign-in code. The booking closes in a minute!", lead: "A message about a room booking arrives. Which words try to rush you?",
       options: [
         hmm("To keep the room,", "That says what you might lose. Which part sets a time limit?"),
         ok("The booking closes in a minute!", "The deadline pushes you to act. Keep the code private and check with the desk on a number you already have."),
@@ -205,7 +205,7 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   9: [
     {
-      kind: "phrase", title: "A worrying message", lead: "Which words try to stop you asking anyone for help?",
+      kind: "phrase", title: "A worrying message", whole: "Your game account will close unless you sign in here, and don’t tell anyone.", lead: "Which words try to stop you asking anyone for help?",
       options: [
         hmm("Your game account will close", "That’s the worry it wants you to feel. Which words keep you from asking?"),
         ok("and don’t tell anyone.", "A secret is a tell. That’s the moment to ask someone you trust."),

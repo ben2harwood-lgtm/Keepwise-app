@@ -48,3 +48,22 @@ export function PrintSession({ separateKeys = false }: { separateKeys?: boolean 
     </>
   );
 }
+
+/** Prints only the seven-day page, with its key, so it can be kept aside (Astra round 6, addendum 2). */
+export function PrintLater() {
+  return (
+    <button
+      type="button"
+      className="button button-secondary"
+      onClick={() => {
+        const root = document.documentElement;
+        root.setAttribute("data-print-later", "");
+        window.addEventListener("afterprint", () => root.removeAttribute("data-print-later"), { once: true });
+        document.querySelectorAll("#seven-days, #seven-days details").forEach((el) => el.setAttribute("open", ""));
+        window.print();
+      }}
+    >
+      Print the seven-day page
+    </button>
+  );
+}

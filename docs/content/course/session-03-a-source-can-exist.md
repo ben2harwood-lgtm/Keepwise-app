@@ -49,7 +49,7 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
-**Before we start (recall from session 2).** Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it out loud. The grown-up listens. If they can't remember, say "Here's a clue: we didn't use it until we'd found it."
+**Before we start (recall from session 2).** Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? You can use notes, point, write, say it or pass. The grown-up listens. If they can't remember, say "Here's a clue: we didn't use it until we'd found it."
 
 **A notice for the swap table**
 
@@ -91,7 +91,7 @@ The calendar card says "Sports day: this Friday." Reveal: "This one matches. Goo
 
 **Write it down:** "When something has a link, I ____".
 
-**Teach it back.** Tell your grown-up what we do when something has a link, and show them how we checked the snail post. No peeking. The grown-up asks: "What did the page really say?"
+**Teach it back.** Tell your grown-up what we do when something has a link, and show them how we checked the snail post. You can use notes, point, write, say it or pass. The grown-up asks: "What did the page really say?"
 
 If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
 
@@ -150,9 +150,9 @@ trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trai
 
 **Write it down:** "Instead of opening the link, I find ____" · "If the source says less than the claim, I ____".
 
-**Teach it back.** Teach the adult the difference between narrowing a claim and dropping it, using Source A and Source B. No notes. The adult asks: "How do you know when nothing is left?"
+**Teach it back.** Teach the adult the difference between narrowing a claim and dropping it, using Source A and Source B. You can use notes, point, write, say it or pass. The adult asks: "How do you know when nothing is left?"
 
-**Your if-then plan.** Say out loud: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it."
+**Your if-then plan.** Say it, point, write or pass: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it."
 
 **Mission this week.** Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.
 
@@ -160,7 +160,7 @@ trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trai
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-**Before we start (recall from session 2).** An AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it out loud. The adult listens.
+**Before we start (recall from session 2).** An AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? You can use notes, point, write, say it or pass. The adult listens.
 
 **The tools allowance**
 
@@ -205,9 +205,9 @@ paragraph using only what the sources carry.
 | Most parents support uniform [2] | Backs a narrower claim | "In one survey of 40 parents at one school, 28 preferred uniform." (The year isn't given, so drop "2019", and the survey doesn't speak for most parents everywhere) |
 | Uniform reduces bullying, per the Standards Board [3] | Doesn't back it | Drop: the article mentions both but never links them |
 
-**Teach it back.** The teen explains to the adult, in one sentence each, why [3] doesn't count even though both topics are in the article. No notes. The adult asks: "What would the article need to say?"
+**Teach it back.** The teen explains to the adult, in one sentence each, why [3] doesn't count even though both topics are in the article. You can use notes, point, write, say it or pass. The adult asks: "What would the article need to say?"
 
-**Your if-then plan.** Say out loud: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them."
+**Your if-then plan.** Say it, point, write or pass: "If a reference mentions two things but never links them, then I write each on its own, and I don't join them."
 
 **Write it down:** "My check before a reference goes in my coursework: ____".
 

@@ -22,7 +22,7 @@ function pause(): Step {
     title: PAUSE_TITLE,
     paperTitle: PAUSE_PAPER_TITLE,
     body: [
-      "You can stop here and finish later today or another day. Nothing is saved, so there is nothing to lose.",
+      "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
       "When you come back, the second half starts with one question about the first half.",
     ],
   };

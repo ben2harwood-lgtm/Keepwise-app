@@ -17,34 +17,46 @@ export const HELP_URGENT = [
 ] as const;
 
 export const HELP_SECTIONS = [
-  { heading: "Someone has control", lines: [
-    "If someone can control your device, disconnect it from the internet now. Borrow a phone or get help in person.",
+  { heading: "Someone can see or control my screen", lines: [
+    "Someone can see or control your screen? Disconnect that device from the internet. Borrow another phone or get help in person.",
   ] },
-  { heading: "Money or bank details", lines: [
-    "Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can.",
-    "Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult.",
-    "Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
-  ] },
-  { heading: "A link or download", lines: [
-    "Opened a suspicious link? Close it. If you typed a password, use another device you trust to get the account back now.",
-    "Don’t bank on that device until it’s been checked. On a phone, contact your mobile provider. On a work device, tell IT now.",
-    "Leave downloaded files closed. Get help checking the device and run a full scan if you have antivirus.",
+  { heading: "Money", lines: [
+    "Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan.",
+    "Ask them to stop the payment and block any card at risk. Use another phone if you can.",
+    "Gift card photo or code sent? Tell a trusted adult now.",
+    "Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
   ] },
   { heading: "My account", lines: [
-    "Shared a sign-in code or password? Tell school or work IT now if it’s their device or login. For anything else, use a different device you trust and the service’s own recovery page now, even if you see no alert.",
-    "If your email may be at risk, secure it first. Check filters and remove forwarding rules you didn’t set. Change the password and any others you reused, using different passwords.",
-    "Sign out all devices and apps, turn on two-step verification and update your devices. Check purchases and bank activity. Tell your bank immediately about anything unfamiliar, and warn contacts another way.",
+    "Shared a password or sign-in code? Tell school or work IT now if it’s their login. For anything else, use another device you trust and the service’s own recovery page now, even if you see no alert.",
+    "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
+    "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
     "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
-    "Keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way.",
-    "Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform and send the link and any reply. Under 13? Ask a parent or guardian to submit it. You may get no reply. Don’t wait for this if there’s abuse or danger.",
+  ] },
+  { heading: "A link", lines: [
+    "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unexpected activity.",
+    "Downloaded a file? Leave it closed.",
+    "Installed something or think someone has access? Don’t bank on that device until it’s checked.",
+    "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+  ] },
+  { heading: "My photo or ID", lines: [
+    "Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.",
+    "Ask the organiser or service to help remove it. Copies may remain.",
+    "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
   ] },
   { heading: "Report it", lines: [
     "For a crime happening now, contact local police straight away. If it isn’t an emergency, call 101. Don’t wait for an online report.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
     "Asked to receive money and pass it on for someone? Tell police on 101 and report the account too.",
+    "For impersonation or bullying only: keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way.",
+    "Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform. Send the link and any reply.",
+    "Under 13? Ask a parent or guardian to submit it.",
+    "You may get no reply. Don’t wait for this if there’s abuse or danger.",
     "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
-    "SMS? Forward it free to 7726. A suspicious mobile caller? Text their number to 7726. Scam email? Forward it to report@phishing.gov.uk.",
-    "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.",
+    "SMS? Forward it free to 7726.",
+    "A suspicious mobile caller? Text their number to 7726.",
+    "Scam email? Forward it to report@phishing.gov.uk.",
+    "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
+    "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
   ] },
 ] as const;
@@ -78,7 +90,15 @@ export function helpSpeech(): string {
   ].join(" ");
 }
 
-export function HelpStrip({ id, className, headingClass }: { id?: string; className?: string; headingClass?: string }) {
+/** One section of Help now, for “Hear this section”. */
+export function helpSectionSpeech(index: number): string {
+  const section = HELP_SECTIONS[index];
+  return section ? [`${section.heading}.`, ...section.lines].join(" ") : "";
+}
+
+export const HEAR_SECTION = "Hear this section";
+
+export function HelpStrip({ id, className, headingClass, onHear }: { id?: string; className?: string; headingClass?: string; onHear?: (text: string) => void }) {
   return (
     <aside id={id} className={className} aria-labelledby={id ? `${id}-title` : undefined}>
       <h2 id={id ? `${id}-title` : undefined} className={headingClass}>Help now</h2>
@@ -88,6 +108,7 @@ export function HelpStrip({ id, className, headingClass }: { id?: string; classN
         <React.Fragment key={section.heading}>
           <p><strong>{section.heading}</strong></p>
           {section.lines.map(line => <p key={line}>{line}</p>)}
+          {onHear && <p><button type="button" onClick={() => onHear(helpSectionSpeech(HELP_SECTIONS.indexOf(section)))}>{HEAR_SECTION}<span className="visually-hidden">: {section.heading}</span></button></p>}
         </React.Fragment>
       ))}
       <p>{PRETEND_NUMBERS}</p>

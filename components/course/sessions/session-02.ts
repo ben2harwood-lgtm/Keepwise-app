@@ -62,7 +62,7 @@ const WEEK_LATER: Step[] = [
     known: "Already in the phone before today: Moss Hall desk and Town newsletter editor.",
     ...help.record,
     title: "Who can read you the guide?",
-    lead: "Choose a call for your grown-up to make.",
+    lead: "The script suggests Guide orders. Choose a call for your grown-up to make.",
     contacts: [
       hmm("Guide orders", "That number is part of the script too. Where else could you go?",
         ["You reach a queue for orders.", "Try someone with a guide handy."]),
@@ -272,7 +272,7 @@ export const ROUTES: readonly Route[] = [
             ["A reader can find the tower entry.", "The dates line up."]),
           hmm("Strike it out, since the AI got Apollo wrong", "The encyclopedia says the same date. This one is backed.",
             ["The briefing would lose a checked fact.", "Match the tower dates again."]),
-          hmm("Hold it until we have checked it another way", "You can check again. Which date does this card support?",
+          fine("Hold it until we have checked it another way", "That works. Which date does this card support?",
             ["The date could sit unused.", "Read it back against the encyclopedia."]),
         ],
       },

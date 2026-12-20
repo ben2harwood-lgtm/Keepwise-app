@@ -142,7 +142,7 @@ Already in the phone before today: Team scorekeeper and Team captain I know from
 1. A screenshot of the group chat to ask "is my friend annoyed with me?" (Other people's names and messages.)
 2. "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." (Who, where, and another person.)
 3. A selfie in school uniform, "make this look like an anime character".
-4. "Explain photosynthesis like I'm 12."
+4. "Explain photosynthesis in simple words."
 
 **Decide first:** for each, send it · change it first · don't send it.
 
@@ -205,12 +205,12 @@ drafted this prompt (made up for practice). Jordan wants to study design and lea
 | --- | --- | --- | --- |
 | Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | Initials and a town can still point to you. Health, family and the referee are still in the draft |
 | Health and family details | Nothing has been sent. A practice card shows the tool asking for a personal experience. What do you do? (write more · ask a trusted adult whether it belongs · leave them out and write my own true example privately) | Leave them out and write my own true example privately | Sensitive, and it's your choice who knows. Asking an adult also works: decide together and keep the whole draft private |
-| The referee line | What can you leave out? (keep name, email and comment · swap her name for her role · leave the whole line out) | Leave the whole referee line out | That line names the referee and gives her email. Leave out the whole line, including the name and email. A role can identify her too |
+| The referee line | What can you leave out? (keep her name and email · swap her name for her role · leave the whole line out) | Leave the whole referee line out | That line names the referee and gives her email. Leave out the whole line, including the name and email. A role can identify her too |
 | The opening line | As a private exercise on paper, which opening line is truthful and leaves out personal details? (name, town and family detail · family detail only · no personal details) | "I learned to plan, and I want to study design." | The sentence works without the family detail; the true example is written privately. If an inaccurate claim already went to UCAS, contact each university or college with your UCAS personal ID |
 
 **Settings, on a sample screen.** Show the pretend settings card first ("Keep past chats: on. Use chats to improve the service: off."), then ask which setting changes what you can see later (use chats to improve the service · keep past chats · neither). Answer: keep past chats. "History is on, so I can see earlier chats. Use for improvement is off. That doesn’t tell us what else is kept." The teen can skip this, and checks their own app later only if they want to, alone or with an adult they choose.
 
-**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____." Example: "I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example."
+**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____." Example: "I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example privately."
 
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
 
@@ -263,7 +263,7 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 
 **Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
 
-Already in the phone before today: Auntie Rae and Treasure hunt guest.
+Already in the phone before today: Auntie Rae and Treasure hunt guest. Auntie Rae is hiding the prize.
 
 - Treasure hunt guest
 - Puzzle tips number on the generator
@@ -276,7 +276,7 @@ Already in the phone before today: Auntie Rae and Treasure hunt guest.
 Before the week-later decision, use **4C.C** Your opening line from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 
-Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. At work, ask your manager which tools you can use for this job. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
 
 > AI portfolio builder
 >

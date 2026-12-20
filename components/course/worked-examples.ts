@@ -39,8 +39,8 @@ const openings: Record<number, Opening> = {
     model: "My draft says every kite gets a ribbon. I read the rules again. They say every handmade kite. I put the word handmade back in.",
     lead: "I’ve found the fair notice. It says each stall gets a chair. Two friends share one stall. What can I promise them?",
     options: [
-      retry("A chair each", "That counts people. Find the word after “each” on the notice and try again.", ["Two people expect separate chairs.", "Pause and try another way."]),
       ok("One chair for the stall", "The notice counts stalls. We can ask the organiser if there’s a spare chair.", ["The pair plan to share.", "Explain what made the difference."]),
+      retry("A chair each", "That counts people. Find the word after “each” on the notice and try again.", ["Two people expect separate chairs.", "Pause and try another way."]),
       hmm("Say it depends and tell them to bring their own chairs", "That’s possible, but the notice already tells us what to promise. What does it count: stalls or people?", ["The team brings extra chairs.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. How would you explain the guest limit to the rest of the band?",
@@ -50,9 +50,9 @@ const openings: Record<number, Opening> = {
     model: "I’d like a drawing of a dragon. My sketch has my address on the back. I keep it here and describe a green dragon with spotty wings instead.",
     lead: "We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?",
     options: [
+      ok("A made-up shop with a stripy roof", "The stripes give us a design without telling anyone where we live.", ["The shop stays imaginary.", "Explain what made the difference."]),
       retry("Our street name and house number", "Those details point to our home. What could we invent for the picture?", ["Your address leaves the page.", "Pause and try another way."]),
       hmm("A drawing of our own street with the house number left off", "Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?", ["Neighbours could recognise the street.", "Try the decision again."]),
-      ok("A made-up shop with a stripy roof", "The stripes give us a design without telling anyone where we live.", ["The shop stays imaginary.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. What could you describe without copying the chat?",
     "hard-cases": "Adult, ask once. How could you arrange a swap while keeping the rota at work?",
@@ -72,8 +72,8 @@ const openings: Record<number, Opening> = {
     model: "A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.",
     lead: "A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?",
     options: [
-      retry("Zoom in to see if the bubbles look real", "Even a tidy edit can look real. Who could show us the picture before any changes?", ["A closer view still leaves doubts.", "Pause and try another way."]),
       ok("Ask the photographer to show the original picture", "The original shows an empty playground. We can label the bubbles as an edit.", ["The original gives you a comparison.", "Explain what made the difference."]),
+      retry("Zoom in to see if the bubbles look real", "Even a tidy edit can look real. Who could show us the picture before any changes?", ["A closer view still leaves doubts.", "Pause and try another way."]),
       hmm("Ask the newsletter readers whether they saw bubbles that day", "Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?", ["Readers disagree.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. What would you tell someone who thinks the mural is finished?",

@@ -6,6 +6,7 @@ import { mixedReview } from "../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { CoursePath } from "../../components/course/CoursePath";
 import { PhoneSurface } from "../../components/course/PhoneSurface";
+import { HelpStrip } from "../../components/course/help";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
@@ -86,6 +87,7 @@ function mount(component: () => ReactElement, hash = "", done = {}, browser = {}
         const StepBody = body.type as React.FunctionComponent;
         controls.push(...elements(StepBody(body.props)));
       }
+      for (const strip of controls.filter(el => el.type === HelpStrip)) controls.push(...elements(HelpStrip(strip.props as Parameters<typeof HelpStrip>[0])));
       const phone = controls.find(el => el.type === PhoneSurface);
       if (phone) controls.push(...elements(PhoneSurface(phone.props)));
       const button = controls.find((el) => el.type === "button" && renderToStaticMarkup(el).includes(label));
@@ -230,6 +232,19 @@ describe("Together role swap", () => {
     expect(getUserMedia).not.toHaveBeenCalled();
     expect(record).not.toHaveBeenCalled();
     expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+});
+
+describe("opening Help now speech (Astra round 6, finding 3)", () => {
+  it("reads the whole box and single sections before any route is chosen", () => {
+    const { page, speech } = withSpeech();
+    page.click("Read Help now");
+    expect(speech.speak).toHaveBeenCalledOnce();
+    expect(speech.speak.mock.calls[0][0].text).toContain("keepwise dot UK slash emergency");
+    page.click("Stop");
+    expect(speech.cancel).toHaveBeenCalled();
+    page.click(": Money</span>");
+    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. Could they see or use your banking/);
   });
 });
 
@@ -1034,7 +1049,7 @@ describe("draft navigation without saved answers", () => {
     expect(page.html()).toContain("Welcome back");
     page.click("Stop");
     page.click("Together");
-    page.click("Start week-later practice");
+    page.click("Practise a pretend week now");
     expect(page.html()).toContain("Lantern club");
     expect(page.storage.setItem).not.toHaveBeenCalled();
   });
@@ -1049,7 +1064,8 @@ describe("draft navigation without saved answers", () => {
     const data = elements(tree).find(el => el.props.id === "session-data")!.props.routes;
     vi.stubGlobal("document", { getElementById: () => ({textContent: JSON.stringify(data)}) });
     page.click("Together");
-    page.click("Continue without an example");
+    // Last time, then session 8 and the warning signs (Astra round 6, addendum 17).
+    for (let i = 0; i < 3; i++) page.click("Continue without an example");
     expect(page.html()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/);
     page.click("Stop");
     expect(page.html()).toContain("Before you start");

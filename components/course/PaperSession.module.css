@@ -218,6 +218,16 @@ details[open] > .summary {
   .answers {
     display: none !important;
   }
+  /* The seven-day case stays off the day-one print and prints on its own (Astra round 6, addendum 2). */
+  :global(html:not([data-print-later])) .later {
+    display: none !important;
+  }
+  :global(html[data-print-later]) .page *:not(.later, .later *, :has(.later)) {
+    display: none !important;
+  }
+  :global(html[data-print-later]) .later .answers {
+    display: block !important;
+  }
   :global(html[data-print-key]) .answers {
     display: block !important;
   }

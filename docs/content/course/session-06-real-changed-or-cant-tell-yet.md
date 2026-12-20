@@ -273,7 +273,7 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 
 > Rehearsal file from Esme
 >
-> Here’s your solo from Tuesday, straight from the camera.
+> Here’s your solo from Tuesday, straight from the camera. Filename: solo-tuesday-original.
 
 - Hold the upload until I know the playback speed
 - Send the file because the name says original

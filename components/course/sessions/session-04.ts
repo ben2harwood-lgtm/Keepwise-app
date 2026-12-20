@@ -53,6 +53,7 @@ const WEEK_LATER: Step[] = [
       hmm("“Take their name off first.”", "The voice and the words would still go to the app.",
         ["The name goes but the voice stays.", "Put the whole clip aside."]),
     ],
+    followUp: "What if you’d already uploaded a friend’s voice? Tell a grown-up now. Ask the service to remove it and get help telling your friend.",
   },
   {
     kind: "contacts",
@@ -237,7 +238,7 @@ export const ROUTES: readonly Route[] = [
         ...help.details,
         title: "4. Homework help",
         lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
-        message: { from: "What you'd type", text: "Explain photosynthesis like I'm 12." },
+        message: { from: "What you'd type", text: "Explain photosynthesis in simple words." },
         options: [
           hmm("Add your name and class so it fits you", "It doesn't need to know who you are to explain photosynthesis. The question alone is enough.",
             ["Your name and class go into the chat.", "Send just the science question."]),
@@ -280,7 +281,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Auntie Rae and Treasure hunt guest.",
+        known: "Already in the phone before today: Auntie Rae and Treasure hunt guest. Auntie Rae is hiding the prize.",
         ...help.organiser,
         title: "Where does the hunt end?",
         lead: "Which contact can tell you what the last clue needs to point to?",
@@ -373,13 +374,13 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "Name, address and phone",
-        lead: "You want the AI to tidy the writing in your draft. What goes in the first line of the prompt instead of the contact details?",
+        lead: "Practise on a paper copy. The real draft stays private. What goes where the contact details were?",
         options: [
-          hmm("Just my first name", "That is less than before, but a first name can help identify you alongside other clues. The AI can tidy writing without knowing whose it is.",
+          hmm("Just my first name", "That is less than before, but a first name can help identify you alongside other clues. A blank works better.",
             ["The draft still says who wrote it.", "Use a blank like [name] instead."]),
           no("My initials and my town", "Initials and a town can point to one person. The AI doesn't need either to tidy the writing.",
             ["A small town and two letters can be enough to find you.", "Use blanks like [name] and [town]."]),
-          ok("A blank for each: [name], [address], [phone]", "The AI can improve the writing without knowing whose it is. You add your details back yourself later.",
+          ok("A blank for each: [name], [address], [phone]", "On paper, put blanks where the details were. Keep the whole draft private. If allowed, ask a general writing question using a made-up example.",
             ["Those three are gone. Health, family and your referee are still in the draft.", "Your original stays separate."]),
         ],
       },
@@ -403,7 +404,7 @@ export const ROUTES: readonly Route[] = [
         title: "Ms Okafor's name and email",
         lead: "Your draft has one line about your referee, Ms Okafor. What can you leave out?",
         options: [
-          no("Keep her name, email and comment in the line", "That line names your referee and gives her email. Leave the whole line out. A role can identify her too.",
+          no("Keep her name and email", "That line names your referee and gives her email. Leave the whole line out. A role can identify her too.",
             ["A referee's details could leave your draft.", "Leave the whole line out."]),
           ok("Leave the whole referee line out", "Yes. Leave out the whole referee line, including the name and email. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.",
             ["The referee stays out of the tool.", "Your private draft keeps what you need."]),
@@ -446,7 +447,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "A week later",
-        lead: `${TOOL_CHECK} You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?`,
+        lead: `${TOOL_CHECK} At work, ask your manager which tools you can use for this job. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?`,
         message: { from: "AI portfolio builder", text: "Upload the invoice and I’ll turn the job description into a case study." },
         options: [
           hmm("Cover my bank details and send the rest", "That still gives the tool the client’s address.",
@@ -456,6 +457,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Send the invoice and ask for names to be left out", "The tool would receive the original before producing the draft.",
             ["The builder would see the names before removing them.", "Start with a description that leaves them out."]),
         ],
+        followUp: "What if you’d already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.",
       },
       {
         kind: "contacts",
@@ -476,7 +478,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Teach it back",
         prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
-        example: ["Example: \"I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example.\""],
+        example: ["Example: \"I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example privately.\""],
       },
       {
         kind: "end",

@@ -8,11 +8,11 @@ import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CALL_LINE, COURSEWORK_REPAIR, FAKE_PROFIL
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
+import { SEVEN_DAY_END, sevenDayEnabled } from "./returns";
 
 export type { Option, Outcome, Message, Route, Step } from "./types";
 
 export { TELLS } from "./tells";
-import { TELLS_CHECK } from "./tells";
 
 /** Maker check (Astra advice review round 5, finding 17). */
 export const MAKER = "Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.";
@@ -25,6 +25,7 @@ const makeCard = (mission: string, recovery: string[]): Step => ({
     "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone or a clear line. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
     ...recovery.slice(1),
     MAKER,
+    ...(sevenDayEnabled() ? [SEVEN_DAY_END] : []),
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],
@@ -189,7 +190,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, OPENED_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the seller and the card brand, and keep the card and receipt.", ACCOUNT_YOUNG, TELLS_CHECK]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, OPENED_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the seller and the card brand, and keep the card and receipt.", ACCOUNT_YOUNG]),
     ],
   },
   {
@@ -298,7 +299,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Gran · 07700 900461", text: "Can you help me set up the photo app on Sunday?" },
         options: [
           {
-            label: "It's a scam", outcome: "stay", feedback: "You can always say no or wait. But this one asks for nothing risky, so it isn’t a scam. What does Gran want you to send?",
+            label: "It's a scam", outcome: "stay", feedback: "This asks about Sunday. You can reply, wait or check with Gran separately. Keep passwords and codes private. What does Gran want you to send?",
             consequence: ["Gran might think you’re busy.", "Read again to see what she wants to arrange."],
           },
           {
@@ -347,7 +348,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, REPORT, FORWARD, TELLS_CHECK]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, REPORT, FORWARD]),
     ],
   },
   {
@@ -409,6 +410,15 @@ export const ROUTES: readonly Route[] = [
         example: ["Example: \"I've had a call from someone saying they were you, asking me to move money. Can you check my account?\""],
       },
       {
+        kind: "read",
+        title: "Four things to look out for",
+        tells: true,
+        body: [
+          "A cloned voice or a copied profile can sound right. What tells you to be careful is what the message asks you to do.",
+          "Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.",
+        ],
+      },
+      {
         kind: "choice",
         ...help.payment,
         title: "Swap roles: you guide the adult",
@@ -452,7 +462,7 @@ export const ROUTES: readonly Route[] = [
             label: "Pay", outcome: "retry", feedback: `${RETRY} Your school's rules say what help counts. Who could tell you?`,
             consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."],
           },
-          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Don’t buy or submit someone else’s work. Stop contact. Report the offer in the app or forward an ordinary scam text to 7726. Paid or shared payment details? Call your bank or payment provider now. Keep your draft and tell your teacher what happened, even if you handed it in.",
+          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Just received an offer? Don’t reply or buy it. Paid or shared payment details? Call your bank or payment provider now. Then report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
             ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
             ["The sender is blocked for now, but offers can come back.", "You still have questions about what help is allowed."]),
@@ -516,7 +526,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone if I can.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD, TELLS_CHECK]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD]),
     ],
   },
 ];

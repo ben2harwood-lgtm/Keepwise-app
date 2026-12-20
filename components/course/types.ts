@@ -27,7 +27,7 @@ export const SORT_ACTIONS = ["Go ahead", "Check first", "Leave alone"] as const;
 export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
 
 export type Step =
-  | { kind: "phrase"; title: string; lead: string; options: Option[] }
+  | { kind: "phrase"; title: string; /** The whole made-up message, shown before its parts. */ whole: string; lead: string; options: Option[] }
   | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
   | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
   | { kind: "read"; title: string; /** Shown instead of the title on paper. */ paperTitle?: string; body: string[]; tells?: boolean; cards?: Message[] }
