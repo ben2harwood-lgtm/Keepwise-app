@@ -1,4 +1,6 @@
 import { expect, it, vi } from "vitest";
+import { firstRenewalDate, keyInfo } from "../lib/checkout";
+import { followingRenewal } from "../lib/notices/templates";
 import { plans, expectedPence, isPlan } from "../lib/pricing";
 import { annualComparison, annualSaving, paymentTerms, planPrices, plusBenefits } from "../lib/offer";
 import { startNowWording, START_NOW_VERSIONS } from "../lib/checkout";
@@ -85,4 +87,20 @@ it("creates missing test prices, reuses them, and refuses a mismatched lookup or
   expect(fetcher.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(3);
   prices.get("keepwise_plus_yearly_19900").unit_amount = 9900;
   await expect(setupTestPrices("sk_test_fixture", fetcher)).rejects.toThrow("Check test price");
+});
+
+it.each([
+  ["2027-01-31T12:00Z", "28 February 2027", "2027-03-31T12:00:00.000Z"],
+  ["2028-01-31T12:00Z", "29 February 2028", "2028-03-31T12:00:00.000Z"],
+  ["2027-03-15T23:30Z", "16 April 2027", "2027-05-15T23:30:00.000Z"],
+  ["2027-10-15T23:30Z", "15 November 2027", "2027-12-15T23:30:00.000Z"],
+  ["2027-08-30T23:30Z", "1 October 2027", "2027-10-30T23:30:00.000Z"],
+])("monthly checkout and reminders use the same billing calendar for %s", (instant, first, second) => {
+  const start = new Date(instant);
+  expect(firstRenewalDate(start, "month")).toBe(first);
+  const info = keyInfo(start, "family-month").join(" ");
+  expect(info).toContain(first);
+  expect(info).toContain("If a month is shorter, we use its last day");
+  expect(info).not.toContain("before midnight tonight");
+  expect(followingRenewal(followingRenewal(start, true), true, start).toISOString()).toBe(second);
 });
