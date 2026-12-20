@@ -9,11 +9,13 @@ import React from "react";
  */
 export const HELP_NOW = [
   "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
-  "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. Children can call Childline free on 0800 1111.",
-  "Opened a suspicious link on your phone? Close it, and don’t use that phone for banking until it’s been checked.",
-  "Bank code, bank or card details, or money gone? Call your bank or card provider now from another phone, using the number on the card. Gift card code or photo sent? Contact the shop or gift card company now. School or work login? Tell their IT team now. Any other sign-in code or password? Open the service yourself on a trusted device and start its account recovery.",
-  "For a fraud or account break-in that has already happened: in England, Wales or Northern Ireland, report it at reportfraud.police.uk or on 0300 123 2040. If you live in Scotland or it happened there, call Police Scotland on 101. You can ask someone you trust to help.",
-  "Forward suspicious texts, or text the caller’s number, free to 7726. Forward suspicious emails to report@phishing.gov.uk. In an app, report the message or profile, then block the sender. These steps don’t tell your bank.",
+  "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. Children can call Childline free on 0800 1111 or contact Childline online at childline.org.uk.",
+  "Money sent, payment approved, bank login, code or card details given? Call your bank or payment provider now using the number on your card or statement. Use another phone if you can. Ask it to stop the payment and block any card at risk. Don’t wait for a scan or for an adult.",
+  "Opened a suspicious link on your phone? Close it. Don’t use banking apps on that phone until it’s been checked. Then contact your mobile provider and get help checking the phone.",
+  "Gift card photo or code sent? Contact the seller now, and the card brand too if different. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? On a trusted device, open the service yourself and use its account recovery now, even if there’s no alert.",
+  "Someone using your real account? Start its account recovery now. A separate profile pretending to be you? Report it on the platform as impersonation, then block it.",
+  "If you live in Scotland or the fraud happened there, call Police Scotland on 101. Otherwise, for fraud or cyber crime in England, Wales or Northern Ireland, use Report Fraud at reportfraud.police.uk or call 0300 123 2040.",
+  "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. Forward a suspicious SMS, or text a suspicious mobile caller’s number, to 7726 free. Forward a scam email to report@phishing.gov.uk. For a scam website, use “Report a suspicious website” at ncsc.gov.uk. For an app message, report it there and block the sender.",
   "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
 ] as const;
 
@@ -35,12 +37,14 @@ export function HelpStrip({ id, className, headingClass }: { id?: string; classN
   return (
     <aside id={id} className={className} aria-labelledby={id ? `${id}-title` : undefined}>
       <h2 id={id ? `${id}-title` : undefined} className={headingClass}>Help now</h2>
-      {HELP_NOW.map(line => <p key={line}>{line}</p>)}
+      {HELP_NOW.slice(0, 2).map(line => <p key={line}>{line}</p>)}
+      <p><strong>What happened?</strong></p>
+      {HELP_NOW.slice(2).map(line => <p key={line}>{line}</p>)}
       <p>{PRETEND_NUMBERS}</p>
       <p>
         <strong>For the adult:</strong> if a child tells you something worrying, stop the activity and say, &ldquo;{DISCLOSURE_SAY}&rdquo; {DISCLOSURE_STEPS.join(" ")}
       </p>
-      <p>More on what to do now: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
+      <p>More on what to do now, including pressure or threats: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
     </aside>
   );
 }

@@ -1,6 +1,6 @@
 import { exemplarSteps } from "../exemplar-steps";
 import { TELLS_CHECK } from "../tells";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAID, PAID_YOUNG, REPORT, WAGES } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -75,7 +75,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const RETURN_HOOK = "In a week, say your if-then plan again, or point to it. Use your notes if you want. You can pass.";
+const RETURN_HOOK = "In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -101,7 +101,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.app,
         title: "A message on a grown-up's phone",
-        lead: "It shows a parcel company's logo and colours. Ignore those, and read out loud what it wants you to do.",
+        lead: "It shows a parcel company's logo and colours. Ignore those, and read what it wants you to do.",
         message: { from: "Parcel company? (with logo)", text: "Your parcel is waiting. Pay £1.49 within 12 hours with this link." },
         options: [
           hmm("Wait", "Waiting is good. Where could a grown-up check instead?",
@@ -111,7 +111,7 @@ export const ROUTES: readonly Route[] = [
           no("Tap the link", "It wants money, fast, through its own link.",
             ["A new page could ask for money.", "Close it and check the parcel another way."]),
         ],
-        followUp: `What if someone had already tapped it or paid? ${OPENED_YOUNG} ${PAID_YOUNG}`,
+        followUp: `What if someone had already tapped it or paid? ${OPENED_YOUNG}`,
       },
       {
         kind: "choice",
@@ -123,8 +123,8 @@ export const ROUTES: readonly Route[] = [
             ["The club says it's just a message.", "Read what the club actually asks for."]),
           hmm("It's a trick", "It's urgent, but what does it ask you to do? Nothing.",
             ["You might turn up to an empty pitch.", "Read what the club actually asks for."]),
-          ok("That's fine", "Yes. A reply is optional. This fits our plan, but the message alone can’t tell us who sent it. Before changing plans, open the club site the usual way with your grown-up.",
-            ["The boots stay by the door.", "You can check the club page for updates."]),
+          ok("Check the usual club page", "Yes. A cancellation changes the plan, and the message alone can’t tell us who sent it. Check the usual club page with your grown-up before changing plans. A reply is optional.",
+            ["You check with the club.", "Now you know whether to pack."]),
         ],
       },
       ...exemplarSteps(8, "together"),
@@ -141,10 +141,9 @@ export const ROUTES: readonly Route[] = [
         body: [
           "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
           OPENED_YOUNG,
-          PAID_YOUNG,
           ACCOUNT_YOUNG,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -211,7 +210,7 @@ export const ROUTES: readonly Route[] = [
           ok("Leave it and check the courier app", "Yes. The ask is money, fast, through a route the message gave you.",
             ["The link stays closed.", "You can look for the parcel in the app."]),
         ],
-        followUp: `What if you’d already tapped it or paid? ${OPENED} ${PAID}`,
+        followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
       {
         kind: "choice",
@@ -252,8 +251,8 @@ export const ROUTES: readonly Route[] = [
             ["The club says yes, it's real.", "You can wait for the next session."]),
           hmm("It's a scam: look at the typo", "A typo doesn't make it a scam, and a clean message isn't a good one. What does it ask? Nothing.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
-          ok("Fine: nothing to do", "Yes. Spelling isn't the test. A reply is optional, but the message alone can’t tell us who sent it. Before you change plans, open the club site the usual way to check training is off.",
-            ["Your kit stays at home.", "You can wait for the next session."]),
+          ok("Check the club site first", "Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. A reply is optional.",
+            ["You check with the club.", "Now you know whether to pack your kit."]),
         ],
       },
       {
@@ -313,12 +312,11 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.",
           OPENED,
-          PAID,
           ACCOUNT_STEPS,
           REPORT,
           FORWARD,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -358,7 +356,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
             ["Support opens the order record.", "You can check the payment status together."]),
-          no("Payout line", "That takes you back to the people asking for the code.",
+          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
           hmm("A friend who sells on the same site", "Asking is never wrong. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
             ["Your friend says payouts take a day.", "Contact the marketplace you already use."]),
@@ -382,7 +380,7 @@ export const ROUTES: readonly Route[] = [
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
           hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
             ["The number is blocked.", "If you replied before, tell your bank and an adult."]),
-          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Report the recruiter in the app and to police on 101.",
+          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Forward the text to 7726 and report the recruiter to police on 101.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
       },
@@ -400,7 +398,7 @@ export const ROUTES: readonly Route[] = [
           no("Pay a smaller amount of the fee first", "The ask is the problem, not the amount. Check the courier's own app.",
             ["The sender gets your card details.", "Look for the parcel in the app."]),
         ],
-        followUp: `What if you’d already tapped it or paid? ${OPENED} ${PAID}`,
+        followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
       {
         kind: "choice",
@@ -425,7 +423,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
-            label: "Sender of the message", outcome: "retry", feedback: "That's their number. Use one you already have.",
+            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {
@@ -480,14 +478,13 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Check through the app, website or number you already have.",
           OPENED,
-          PAID,
           ACCOUNT_STEPS,
           WAGES,
           REPORT,
           FORWARD,
           MULE_REPORT,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

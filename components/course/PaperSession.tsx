@@ -20,6 +20,7 @@ function choices(step: Step): Option[] {
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const p = (text: string) => `<p>${esc(text)}</p>`;
+export const KEY_NOTE = "Adult, keep this separate answer sheet covered until the first choice. Read the matching feedback. They can point, try again or stop.";
 const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
@@ -71,7 +72,8 @@ function answerHtml(step: Step, showScenes: boolean): string {
     const entries = options.map(option => {
       const scene = showScenes && option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
       const next = option.outcome === "next" ? reason + after + p("Continue")
-        : option.outcome === "fine" ? after + p("Continue") : p("Rewind and try again");
+        : option.outcome === "fine" ? p("This also works. Ask for their reason before you continue.") + reason + after + p("Continue")
+        : p("Rewind and try again");
       return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
     });
     return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul>${followUp}</li>`;
@@ -88,6 +90,7 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
       <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: steps.map(stepHtml).join("") }} />
       <details className={styles.answers}>
         <summary className={styles.summary}>Answers for the adult · {title}</summary>
+        <p>{KEY_NOTE}</p>
         {steps.some(step => "hints" in step && step.hints?.length) && <p>{hintInstructions}</p>}
         {steps.map((step) => choices(step).length > 0 && (
           <section key={step.title}>
@@ -95,7 +98,8 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
             {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
               <p key={option.label}><strong>{option.label}</strong> · {option.feedback}
-                {option.outcome === "next" && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
+                {(option.outcome === "next" || option.outcome === "fine") && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
+                {" "}{option.outcome === "retry" || option.outcome === "stay" ? "Try again." : "Continue."}
               </p>
             ))}
           </section>
@@ -119,7 +123,7 @@ function routeHtml(route: Route): string {
   const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
   const foldKey = showScenes || route.separateKey || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
   const title = esc(`Answers for the adult: ${route.name}`);
-  const answers = `${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
+  const answers = `${p(KEY_NOTE)}${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
 ${p(`\u201cRewind\u201d is never a telling-off: say \u201c${RETRY}\u201d`)}`;
   const key = foldKey
     ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
@@ -157,7 +161,7 @@ export function PaperSession({
               {separateKeys
                 ? "Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check."
                 : "Then check the answers at the end of the route."}{" "}
-              Print the questions only. Keep the adult key on screen.
+              Print the questions, and print the adult answer sheet separately if you have no second screen.
             </p>
             <div className={styles.noPrint}>
               <PrintSession separateKeys={separateKeys} />
@@ -195,8 +199,8 @@ export function PaperSession({
           {tells ? (
             <details className={styles.block}>
               <summary className={[styles.summary, styles.noPrint].join(" ")}>After the cases</summary>
-              <h2 className={[styles.h2, styles.noPrint].join(" ")}>Four things to look out for</h2>
-              <ul className={[styles.tells, styles.noPrint].join(" ")}>
+              <h2 className={styles.h2}>Four things to look out for</h2>
+              <ul className={styles.tells}>
                 {TELLS.map((tell) => (
                   <li key={tell.name}>
                     <strong>{tell.name}:</strong> {tell.note}

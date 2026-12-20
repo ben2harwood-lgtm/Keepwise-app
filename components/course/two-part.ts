@@ -10,7 +10,7 @@ export const PAUSE_TITLE = "Good place to stop for today";
 export const PAUSE_PAPER_TITLE = "Break here";
 export const RECAP_TITLE = "Welcome back";
 
-export const FIRST_ROUTINE = "Pause, and call back on a number you already have.";
+export const FIRST_ROUTINE = "Pause, and check another way: a trusted number you already have, or face to face.";
 
 export function twoPartEnabled() {
   return process.env.COURSE_TWO_PART === "1" || process.env.NEXT_PUBLIC_COURSE_FULL === "1";
@@ -32,7 +32,7 @@ function recap(routine: string): Step {
   return {
     kind: "say",
     title: RECAP_TITLE,
-    prompt: "One question before we carry on. Say out loud the rule from the first half, in your own words. One go is enough.",
+    prompt: "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
     example: [`Example: “${routine}”`],
   };
 }

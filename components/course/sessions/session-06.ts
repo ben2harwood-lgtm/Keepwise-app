@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { CORRECT, PERMISSION, PERMISSION_ADULT, PRESSURE } from "../recovery";
+import { CORRECT, GROUP_PHOTO, PERMISSION, PERMISSION_ADULT, PRESSURE } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -74,6 +74,8 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
+const MAKER = "Maker check: on a prepared practice card, cover the photographer’s credit. Ask your partner where the picture should go. Uncover it and compare.";
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
@@ -131,8 +133,8 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
           ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check we can use it, and how to credit it. We still don’t know what was changed.",
-            ["The mountain goes up with a name beside it.", "Visitors can follow the park’s credit."]),
-          fine(TRAY, "Waiting is fine. The park names the photographer. We can credit that source if we’re allowed to use the picture. We still don’t know what was changed.",
+            ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the park’s credit."]),
+          fine(TRAY, "That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know what was changed.",
             ["The mountain waits in the tray.", "You can read the park page again."]),
           hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
             ["The sticker would tell visitors something we don't know.", "Read the park page again."]),
@@ -146,8 +148,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm(STICKER, "Nothing says this one was made. Check who took it.",
             ["The sticker would say something we don't know.", "Ask who took the picture."]),
-          hmm(TRAY, "We know who took this one, so it doesn't need to wait.",
-            ["The robin might stay hidden.", "Look at the newsletter again."]),
+          fine(TRAY, "That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.",
+            ["The robin waits in the tray.", "Your teacher checks permission."]),
           ok(WALL, "Yes. We know who took it. Ask her if we can use it, then write her name on the frame.",
             ["The robin goes up beside its credit.", "Your class can find it in the newsletter."]),
         ],
@@ -183,7 +185,9 @@ export const ROUTES: readonly Route[] = [
           CORRECT,
           PERMISSION,
           PERMISSION_ADULT,
-          "Mission. Pick a person and a day next week. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
+          GROUP_PHOTO,
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
         ],
       },
     ],
@@ -355,7 +359,9 @@ export const ROUTES: readonly Route[] = [
           CORRECT,
           PERMISSION,
           PERMISSION_ADULT,
-          "Mission. Pick a person and a day next week. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
+          GROUP_PHOTO,
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
       },
@@ -369,7 +375,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        example: ["Example: \"The tool, the date, my prompt and its answer, handed in with my work. I ask the teacher who set the task.\""],
+        example: ["Example: \"I follow the rules for my qualification. For JCQ assessment: the tool, the date, a fixed copy of my prompts and its answers, how I used them and any original it changed. I check and cite sources. For Qualifications Scotland, I explain permitted use to my teacher and cite reliable published sources.\""],
       },
       {
         kind: "choice",
@@ -426,7 +432,7 @@ export const ROUTES: readonly Route[] = [
           { from: "Elsewhere", text: "The town council's account posted its own photos of the same street flooding today, and a local paper's reporter filmed it separately from another angle." },
         ],
         options: [
-          hmm("Ask the person who posted it if it's real", "They named themselves, but the council and a local reporter already give independent proof. Use those.",
+          hmm("Ask the person who posted it if it's real", "They named themselves. The council and a local reporter support the flood here today, but they can’t establish this clip’s editing history.",
             ["The resident says yes, it's real.", "The other sources already show the flood."]),
           hmm("Hold: the colours look wrong", "How it looks doesn't settle it. What does the trail show?",
             ["A real flood might go unrecognised.", "Compare the street with independent pictures."]),
@@ -494,7 +500,9 @@ export const ROUTES: readonly Route[] = [
           CORRECT,
           PERMISSION,
           PERMISSION_ADULT,
-          "Mission. Pick a person and a day next week. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
+          GROUP_PHOTO,
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
       },

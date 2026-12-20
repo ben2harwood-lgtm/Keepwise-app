@@ -100,20 +100,20 @@ export default function FirstHourPage() {
             <p className={styles.doFirst}>Hang up, stop replying, and don&apos;t send any more money.</p>
             <ul>
               <li>Don&apos;t argue or tell them you know. Just stop.</li>
-              <li>If they call back pretending to be your bank, the police or a lawyer, hang up. Real ones will never ask you to move money to keep it safe.</li>
-              <li>If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.</li>
+              <li>If a caller tells you to move your money to a new account, hang up. Check with your bank independently, using the number on your card or statement.</li>
+              <li>If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now, and borrow a phone or get help in person.</li>
+              <li>Opened a link from the message on your phone? Close it. Don&apos;t use banking apps on that phone until it&apos;s been checked.</li>
             </ul>
           </Step>
 
           <Step n={2} id="bank" title="Call your bank">
             <p className={styles.doFirst}>
-              Call the number on the back of your card, or call <span className={styles.number}>159</span>.
+              Money sent, payment approved, bank login, code or card details given? Call your bank or payment provider now using the number on your card or statement. Don&apos;t wait for a scan or for anyone else.
             </p>
             <p>
-              159 connects you to your own bank and covers most UK current accounts. Scammers can&apos;t fake it. The sooner the bank knows, the more it may be able to do.
+              Use another phone if you can. If you only have this one, ring someone you know first to check the line is clear. You can also dial <span className={styles.number}>159</span> yourself if your bank and phone provider take part. Call charges vary. A call that comes to you can still be fake, even if it says it&apos;s from 159 or your bank. The sooner the bank knows, the more it may be able to do.
             </p>
             <ul>
-              <li>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</li>
               <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
               <li>Write down the date, the time, who you spoke to and any reference number.</li>
               <li>Paid by card on a website? Call your card provider in the same way.</li>
@@ -121,12 +121,14 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={3} id="secure" title="Secure your accounts">
-            <p className={styles.doFirst}>If you gave a password or a code, change it now, starting with your email.</p>
+            <p className={styles.doFirst}>Gave a password or a sign-in code? On a trusted device, open the service yourself and start its account recovery now, even if there&apos;s no alert.</p>
             <ul>
-              <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
-              <li>Turn on 2-step verification wherever you can.</li>
-              <li>If you installed an app because someone asked you to, remove it. Don&apos;t use online banking on that device until it has been checked.</li>
-              <li>If you gave card details, freeze the card in your banking app or ask the bank to cancel it.</li>
+              <li>Your email can reset everything else. If it may be compromised, secure it first: check its filters and remove forwarding rules you didn&apos;t set before you reset other accounts.</li>
+              <li>Choose a new, unique password and change it anywhere you used it again. Sign out other devices and apps.</li>
+              <li>Turn on 2-step verification wherever you can. Update your devices.</li>
+              <li>Opened a link, downloaded or installed anything? Leave downloaded files closed and remove any app someone asked you to install. Don&apos;t use banking on that device until it has been checked. If it was your phone, contact your mobile provider. Run a full scan if you have antivirus.</li>
+              <li>Gave card details? Your bank comes first (step 2). Ask it to block the card.</li>
+              <li>A school or work login? Tell their IT team now.</li>
             </ul>
           </Step>
 

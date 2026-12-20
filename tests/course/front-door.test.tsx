@@ -645,7 +645,7 @@ describe("returning for the second sitting", () => {
     vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
     page.click("Start part two");
     expect(page.html()).toContain(RECAP_TITLE);
-    expect(page.html()).toContain("Say out loud the rule from the first half");
+    expect(page.html()).toContain("Say, point to or write the rule from the first half");
     page.click("Show an example");
     page.click("Continue");
     expect(page.html()).toContain(`Together · Step ${recap + 2} of ${steps.length}`);
@@ -918,7 +918,7 @@ describe("optional mixed review in the course player", () => {
           expect(before).not.toContain(option.feedback);
           page.click(option.label);
           expect(page.html()).toContain(option.feedback);
-          if (option !== correct) expect(page.html()).not.toContain(">Continue<");
+          if (option !== correct && option.outcome !== "fine") expect(page.html()).not.toContain(">Continue<");
         }
         page.click("Continue");
       }
@@ -957,24 +957,22 @@ describe("Try another message", () => {
     } as unknown as Storage;
   }
 
-  it("waits for a saved finish on return, migrates on a click and rotates across visits", () => {
+  it("waits for a saved finish on return, rotates in memory and never writes a card number (C12)", () => {
     const storage = device({ version: 1, done });
     expect(visit(storage, false).html()).not.toContain("Try another message");
+    const page = visit(storage);
+    expect(page.html()).toContain("We don’t save which card you tried or how you answered.");
+    expect(page.html()).not.toContain("Request");
     for (const n of [1, 2, 3, 1]) {
-      const page = visit(storage);
-      expect(page.html()).toContain("case number");
-      expect(page.html()).not.toContain("Request");
-      const before = storage.getItem("keepwise:course:v1");
-      page.html();
-      expect(storage.getItem("keepwise:course:v1")).toBe(before);
       page.click("Try another message");
       expect(page.html()).toContain("Request " + n);
       expect(page.html()).not.toContain("Only after choosing");
       page.click("Check");
       expect(page.html()).toContain("Only after choosing");
-      expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual({ version: 2, done, cases: { [id]: n } });
+      page.click("Stop");
     }
-    expect(storage.setItem).toHaveBeenCalledTimes(4);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual({ version: 1, done });
   });
 
   it("offers practice after playing without requiring storage", () => {
@@ -999,27 +997,26 @@ describe("Try another message", () => {
     expect(storage.setItem).not.toHaveBeenCalled();
   });
 
-  it("keeps playing in memory when a write is refused and leaves the old record intact", () => {
+  it("ignores an older saved card number and leaves the stored record untouched", () => {
     const record = { version: 2, done, cases: { [id]: 1 } };
     const storage = device(record);
-    storage.setItem = () => { throw new Error("QuotaExceededError"); };
     const page = visit(storage);
     page.click("Try another message");
-    expect(page.html()).toContain("couldn’t confirm that this browser saved the case number");
-    expect(page.html()).toContain("Request 2");
+    expect(page.html()).toContain("Request 1");
     page.click("Skip this step");
     expect(page.html()).not.toContain("Only after choosing");
     page.click("Try another message");
-    expect(page.html()).toContain("Request 3");
+    expect(page.html()).toContain("Request 2");
+    expect(storage.setItem).not.toHaveBeenCalled();
     expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual(record);
   });
 
-  it("discloses the extra field only when enabled and forgets the entire record", () => {
+  it("never discloses a card number field and forgets the entire record", () => {
     const storage = device({ version: 2, done, cases: { [id]: 2 } });
     const browser = { localStorage: storage };
-    expect(mount(CoursePath, "", {}, browser).html()).not.toContain("case number");
-    const page = mount(() => CoursePath({ returnPractice: true }), "", {}, browser);
-    expect(page.html()).toContain("case number");
+    const page = mount(CoursePath, "", {}, browser);
+    expect(page.html()).not.toContain("case number");
+    expect(page.html()).toContain("Kept in this browser only: which sessions are finished, and the day.");
     page.click("Forget progress on this device");
     expect(storage.getItem("keepwise:course:v1")).toBeNull();
     expect(visit(storage).html()).not.toContain("Try another message");

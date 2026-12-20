@@ -92,7 +92,7 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
     },
     {
-      kind: "sort", title: "Before you type", lead: "We’re pretending. Before using a real tool, check its age rules, the permissions it needs and what your teacher allows for this task. A grown-up leads it for younger children. You can always work without it. Three things pop up. What would you do with each one?",
+      kind: "sort", title: "Before you type", lead: "Pretend only. Don’t open a tool. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. You can work on paper. Three things pop up. What would you do with each one?",
       messages: [
         { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },
@@ -217,11 +217,11 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "Your grown-up opens the game app the usual way. The account is fine.",
     },
     {
-      kind: "sort", title: "Three messages", lead: "What would you do with each of these?",
+      kind: "sort", title: "Four messages", lead: "What would you do with each of these?",
       messages: [
         { text: "Grandma, about the lunch you planned together: “See you at Sunday lunch!”", action: "Go ahead", why: "You can say ‘Looking forward to it’ or leave it for later." },
         { text: "A new number: “It’s Dad, new phone. Send me the code that just came.”", action: "Leave alone", why: "Never send the code. Check on Dad separately." },
-        { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "A change to who collects you needs a check. Stay with your teacher and show them. They check with your parent or carer. Don’t go with anyone until they have." },
+        { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan." },
         { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Leave alone", why: "Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult." },
       ],
     },

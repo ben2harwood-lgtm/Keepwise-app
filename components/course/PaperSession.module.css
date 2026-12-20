@@ -213,6 +213,12 @@ details[open] > .summary {
   .answers {
     display: none !important;
   }
+  :global(html[data-print-key]) .answers {
+    display: block !important;
+  }
+  :global(html[data-print-key]) .steps {
+    display: none !important;
+  }
   :global(body):has(.page) *:not(:has(.page), .page, .page *) {
     display: none !important;
   }

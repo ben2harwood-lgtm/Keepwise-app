@@ -2,7 +2,7 @@ import { exemplarSteps } from "../exemplar-steps";
 import { CORRECT, SOURCE_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { fine, ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 2: AI writes, it doesn't know. Script of record: docs/content/course/session-02-ai-writes-it-doesnt-know.md */
 const CATALOGUE = { from: "Library catalogue (practice)", text: "Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021." };
@@ -31,7 +31,7 @@ const OPENING: Step[] = [
     title: "Who has the logbook?",
     lead: "Your grown-up wants to hear what page 8 says. Who should they ring?",
     contacts: [
-      ok("Reed Yard archive", "The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.",
+      ok("Reed Yard archive", "The archivist reads, “The first boat we built at Reed Yard was Red Finch.” Use Red Finch and name the logbook.",
         ["You hear pages turning.", "The archivist has the logbook open."]),
       hmm("Quiz help", "The number came from the same answer as the boat’s name. Who keeps the original book?",
         ["Nobody reads from the book.", "Look for the place that keeps it."]),
@@ -73,6 +73,8 @@ const WEEK_LATER: Step[] = [
     ],
   },
 ];
+
+const MAKER = "Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -155,7 +157,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"We find it before we use it. The chatbot named a book, so we looked for the book.\"",
         "Grown-up, ask one question: \"What did we do when we couldn't find the book?\" A pause is fine.",
       ]),
-      ifThen("Finish this plan out loud: \"If a chatbot gives me a fact and a book or a page number, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a chatbot gives me a fact and a book or a page number, then I ...\"",
         "Example: \"If a chatbot gives me a fact and a book, then I look for the book before I use the fact.\""),
       {
         kind: "end",
@@ -164,7 +166,8 @@ export const ROUTES: readonly Route[] = [
           "Before I put an AI fact in my work, I find it somewhere we trust.",
           SOURCE_CHECK,
           CORRECT,
-          "Mission. Pick a person and a day next week. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
         ],
       },
     ],
@@ -227,8 +230,8 @@ export const ROUTES: readonly Route[] = [
             ["An unchecked quote could slip into the briefing.", "Split the draft into separate claims."]),
           ok("Check each sentence", "Good. One at a time.",
             ["Three separate lines sit in front of you.", "Each can have its own verdict."]),
-          hmm("Hold all of it until I have checked it", "Holding is careful, but some of it can be checked now. Try it.",
-            ["The briefing could lose a useful fact.", "Check one sentence at a time."]),
+          fine("Hold all of it until I have checked it", "That works. Hold the draft while you check each line. Some of it can be checked now.",
+            ["The draft waits while you check.", "Check one sentence at a time."]),
         ],
       },
       {
@@ -265,7 +268,7 @@ export const ROUTES: readonly Route[] = [
         title: "Sentence 2: the Eiffel Tower, March 31, 1889",
         cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." }],
         options: [
-          ok("Keep it, with a footnote to the encyclopedia", "Yes. The source supports it.",
+          ok("Keep it, with a footnote to the encyclopedia", "Yes. The encyclopedia supports it.",
             ["A reader can find the tower entry.", "The dates line up."]),
           hmm("Strike it out, since the AI got Apollo wrong", "The encyclopedia says the same date. This one is backed.",
             ["The briefing would lose a checked fact.", "Match the tower dates again."]),
@@ -340,7 +343,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest.\"",
         "Adult, ask one question: \"What do you do with something nobody has found?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If an AI gives me a date, a quote or a source, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If an AI gives me a date, a quote or a source, then I ...\"",
         "Example: \"If an AI gives me a quote, then I look for the quote in the original before I use it.\""),
       {
         kind: "end",
@@ -349,7 +352,8 @@ export const ROUTES: readonly Route[] = [
           "A footnote for what a source backs, a correction for what a source contradicts, and \"not checked yet\" for the rest.",
           SOURCE_CHECK,
           CORRECT,
-          "Mission. Pick a person and a day next week. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
         ],
       },
     ],
@@ -361,7 +365,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it out loud. The adult listens.",
+        prompt: "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.",
         example: ["Example: \"Anyone can know a few details. I hang up and call the bank on a number I already have.\""],
       },
       {
@@ -390,7 +394,7 @@ export const ROUTES: readonly Route[] = [
             ["The desk repeats the discount without checking quantities.", "Try the printer directly."]),
           hmm("Friend who printed posters last year", "A friend can tell you what happened for them. This year's price list may differ. Who has the current one?",
             ["Your friend remembers a different price.", "Try the printer directly."]),
-          ok("Ink Orchard orders", "The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.",
+          ok("Ink Orchard orders", "The printer reads section four. “Folding included on student orders of fifty posters or more.” Thirty is below fifty. Ask whether folding costs extra before quoting.",
             ["The printer finds the terms for student orders.", "You can compare them with your print run."]),
         ],
       },
@@ -494,13 +498,14 @@ export const ROUTES: readonly Route[] = [
         "This practice catalogue doesn’t show the article. Leave it out unless you find it.",
         "Adult, ask one question: \"What would you write instead?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If an AI gives me a reference or a figure for my work, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If an AI gives me a reference or a figure for my work, then I ...\"",
         "Example: \"If an AI gives me a reference, then I find it and read it before I cite it. If I can't, I leave it out.\""),
       {
         kind: "end",
         title: "Your rule for citations from AI",
         body: [
-          "Mission. Pick a person and a day next week. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer.",
           "My rule: I only cite what I've found and read myself.",
           SOURCE_CHECK,
           CORRECT,

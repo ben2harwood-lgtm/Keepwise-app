@@ -50,7 +50,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       options: [
         hmm("Ask Pat to ring first", "What would you be giving away by answering this question?"),
         ok("Reply with my favourite design", "This time Pat only asks which shirt you like."),
-        fine("Wait until team practice to choose", "That works. Nothing private is asked and there’s no rush. Replying now would be fine too."),
+        fine("Wait until team practice to choose", "That works. You can wait or choose a shirt now. What was different about the gift card?"),
       ],
     },
     {

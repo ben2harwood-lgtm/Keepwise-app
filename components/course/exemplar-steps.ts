@@ -77,7 +77,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       options: [
         hmm("Institute • About our work", "The institute describes its aims. What could confirm who paid?", ["The page lists its aims.", "There are no accounts here."]),
         hmm("Education news • Study lamp report", "The report quotes the institute alone.", ["The quotation matches.", "Find an independent record."]),
-        ok("Research directory • Institute profile", "The seller funded the institute. That doesn’t show teenagers need the lamp. This is a fictional advert.", ["Linked accounts list the lamp seller’s grant.", "The grant says nothing about results."]),
+        ok("Research directory • Institute profile", "The seller gave the institute a grant. We still need to check who paid for this study. The grant doesn’t show teenagers need the lamp. This is a fictional advert.", ["Linked accounts list the lamp seller’s grant.", "The grant says nothing about results."]),
       ],
       followUp: "What does the grant change about how you’d use the advert? What would you still need to know?",
     }],

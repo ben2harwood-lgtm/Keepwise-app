@@ -25,10 +25,11 @@ export default function PaperSessionPage() {
               <h2 id="card-title" className={styles.h2}>Blank callback card</h2>
               <p>Use pretend contacts only. Leave out real names, numbers and your check word.</p>
               <div className={styles.card}>
+                <p className={styles.cardRule}>A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.</p>
                 <p className={styles.cardRule}>If a message or call asks for money, a code, a password or a picture: pause, and call back on a number we already have.</p>
                 <p className={styles.cardRule}>We can check even if someone gets cross.</p>
-                <p className={styles.cardRule}>If someone threatens us or pressures us for a photo, we don’t call back, pay or send more. We tell an adult we trust now.</p>
-                <p className={styles.cardRule}>Already paid or shared a code? Call the bank or the app’s help now, then report it.</p>
+                <p className={styles.cardRule}>Already acted? Tell a trusted adult now. Bank details, bank code or money sent? Call your bank now. Gift card photo or code? Contact the seller now, and the card brand too if different. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? On a trusted device, open the service yourself and use its account recovery now, even if there’s no alert.</p>
+                <p className={styles.cardRule}>Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>

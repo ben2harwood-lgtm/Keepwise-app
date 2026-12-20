@@ -6,4 +6,4 @@ export const TELLS = [
 ] as const;
 
 /** Spaced practice with a new case (Astra round 2, item 21). */
-export const TELLS_CHECK = "Try a new made-up message. Which fits here, if any: trouble, a deadline, a secret or an ask?";
+export const TELLS_CHECK = "Trouble · a deadline · a secret · an ask. Try a new made-up message. Which, if any, fits?";

@@ -1,4 +1,5 @@
 import React from "react";
+import { TOOL_CHECK } from "../../../../components/course/recovery";
 import { courseRoutes } from "../../../../components/course/worked-examples";
 import { twoPartRoutes } from "../../../../components/course/two-part";
 import type { Metadata } from "next";
@@ -40,7 +41,8 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
           {cards && (
             <details id="return-cards" className={styles.block}>
               <summary className={styles.summary}><h2 className={styles.h2}>Try another message</h2></summary>
-              <p>Cut out the cards. Keep the adult answers separate. Next time, pick a different card and read it aloud or silently. Let the youngest player point or say what they would do first.</p>
+              <p>Keep the help sheet with the cards. Pick a different card next time. Read it aloud or silently. The youngest player can point, answer or pass. Adult, open the separate answer key after they choose.</p>
+              {(id === "what-never-goes-in" || id === "ai-and-schoolwork") && <p>{TOOL_CHECK}</p>}
               {cards.map(({ message, options }, i) => (
                 <section key={message.from} className={styles.card}>
                   <h3 className={styles.h3}>Session {meta.number} · Card {i + 1} · {message.from} (made up)</h3>

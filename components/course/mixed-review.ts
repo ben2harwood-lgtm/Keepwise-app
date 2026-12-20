@@ -1,4 +1,4 @@
-import { hmm, ok, type Option, type Step } from "./types";
+import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
 const retry = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback });
@@ -49,9 +49,9 @@ const rounds: Record<number, Case[]> = {
       ok("Skip those boxes and try a nickname", "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.")),
     // 3A.6
     scene("Sports day", "School newsletter", "Sports day is on Friday. Your school calendar says Friday too.",
-      ok("Keep Friday in the diary", "The school calendar gives the same day as the newsletter."),
+      ok("Keep Friday in the diary", "Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again."),
       hmm("Cross Friday out", "Read both dates aloud. Do they match?"),
-      hmm("Ask the school office to confirm Friday", "Asking is never wrong. Here the school calendar already matches the newsletter, so you can keep Friday.")),
+      fine("Ask the school office to confirm Friday", "That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.")),
     // 1B.7
     scene("The missing music", "Voice note from Nell", "I’ve lost my music. Send me your login so I can print it before lunch!",
       retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?"),
@@ -78,7 +78,7 @@ const rounds: Record<number, Case[]> = {
     scene("On the way home", "Your sibling on their usual number", "Can you pick up milk on the way home?",
       ok("Reply about the milk", "It’s an ordinary errand. Nobody is asking you to send money or change where you meet."),
       hmm("Block the number", "Look at the request again. What would you be giving away by saying yes or no?"),
-      hmm("Ask them to ring instead", "Asking is never wrong. Here it’s an ordinary errand on their usual number, so you can just reply.")),
+      fine("Ask them to ring instead", "That works. It’s an ordinary errand that asks for nothing private, so you can reply, wait or check separately.")),
     // 7A.4–5
     scene("The park picture", "Town chat", "The park is flooded today! The photo matches one in a newspaper from three years ago.",
       hmm("Share it as news about today", "When did the paper print this picture?"),

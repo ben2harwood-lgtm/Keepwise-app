@@ -62,7 +62,7 @@ it("uses mock bank and code cards with recovery and a changed initiator", () => 
   expect(data(1)).not.toContain("0345 000");
   expect(data(8)).toContain("[practice code]");
   expect(data(8)).toContain("hadn’t asked for a reset");
-  expect(data(8)).toContain("start account recovery now");
+  expect(data(8)).toContain("use its account recovery now");
 });
 it("requires a follow-up and gives neutral previews on the three source comparisons", () => {
   const cases = routes.flatMap((rs, i) => rs.flatMap(r => exemplarSteps(i+1, r.id)));

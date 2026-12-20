@@ -1,7 +1,7 @@
 "use client";
 
 import { Disclosure } from "./Disclosure";
-import { HelpStrip } from "./help";
+import { HELP_NOW, HelpStrip } from "./help";
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
@@ -10,7 +10,7 @@ import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, t
 import { PhoneSurface } from "./PhoneSurface";
 import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
-import { readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
+import { readCourseProgress } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
 /**
@@ -221,7 +221,6 @@ export function SessionPlayer({
   const [route, setRoute] = useState<(Route & { practice?: boolean }) | typeof SAMPLE | null>(null);
   const [finished, setFinished] = useState(false);
   const [lastCard, setLastCard] = useState<number>();
-  const [saveFailed, setSaveFailed] = useState(false);
   const course = routes.length > 1;
   const offersSample = course && sessionId === "the-voice-and-the-ask";
   const [preferred, setPreferred] = useState<RouteSummary>();
@@ -292,17 +291,9 @@ export function SessionPlayer({
 
   function tryAnother() {
     if (!returnCards?.length) return;
-    // Re-read on the click so a forgotten record cannot be recreated from the page's state.
-    const progress = readCourseProgress();
-    const previous = (saveFailed ? lastCard : progress?.cases?.[sessionId]) ?? lastCard ?? 0;
-    const number = previous % returnCards.length + 1;
+    // Rotates in memory only: the card number is never saved (Astra round 3, finding 20; standard C12).
+    const number = (lastCard ?? 0) % returnCards.length + 1;
     setLastCard(number);
-    if (progress?.done[sessionId]) {
-      const cases = { ...progress.cases, [sessionId]: number };
-      setSaveFailed(!writeCourseProgress({ version: 2, done: progress.done, cases }));
-    } else {
-      setSaveFailed(false);
-    }
     chooseRoute({
       ...TOGETHER, name: "Another message", how: "", practice: true,
       steps: [returnCards[number - 1], {
@@ -314,7 +305,7 @@ export function SessionPlayer({
   const practiceOffer = returnCards && finished && !changing && (
     <div className={styles.track}>
       <p id="practice-note" className={styles.text}>
-        If this session is marked finished in this browser, we’ll try to save the new case number here when you choose another message. Someone else using this browser could tell which case you tried. We don’t save your answers.
+        While this page is open, you can try a different message. We don’t save which card you tried or how you answered.
       </p>
       <button type="button" className="button button-secondary" aria-describedby="practice-note" onClick={tryAnother}>
         Try another message
@@ -471,6 +462,9 @@ export function SessionPlayer({
               <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
                 {reading.active ? "Replay" : "Read aloud"}
               </button>
+              <button type="button" className={styles.textButton} onClick={() => reading.play(HELP_NOW.join(" "))}>
+                Read Help now
+              </button>
               {reading.active && (
                 <>
                   <button type="button" className={styles.textButton} onClick={reading.togglePause}>
@@ -508,7 +502,6 @@ export function SessionPlayer({
         {step.title}
       </h2>
       {course && <p id={inPhone ? "phone-practice" : undefined} className={`${styles.context} ${step.kind === "plan" ? styles.noPrint : ""}`}>{PRACTICE}</p>}
-      {practice && saveFailed && <p role="status">We couldn’t confirm that this browser saved the case number. You can still play.</p>}
       {cue && <p className={styles.text}>{cue}</p>}
       {!inPhone && reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 

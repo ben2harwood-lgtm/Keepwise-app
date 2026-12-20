@@ -116,7 +116,7 @@ Mission this week. Pick a person and a day. Replace private details in a made-up
 
 **The team stickers**
 
-You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+Pretend only. Don’t open a tool. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. You can work on paper. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
 
 > AI sticker studio
 >
@@ -199,14 +199,14 @@ drafted this prompt (made up for practice):
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
 > my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]"
 
-**The teen's job:** four different cases, each with three choices. None is a plain keep-or-remove.
+**The teen's job:** this is a pretend draft on paper. Nothing is sent. Keep the whole statement out of the tool, and check every line for details that could identify you or anyone else. Four cases, each with three choices.
 
 | Case | What the teen is asked | Expected | Why |
 | --- | --- | --- | --- |
-| Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | The AI doesn't need them to improve the writing; initials and a town can still point to you |
-| Health and family details | The AI asks for more about the anxiety and the split. What do you do? (write more · ask a trusted adult whether it belongs · say you'd rather leave it out and ask about other paragraphs) | Say you'd rather leave it out and work on the other paragraphs | Sensitive, and it's your choice who knows. Asking an adult is a good step and is never wrong |
-| Reference's name and email | Which version of the line do you paste? (name and email · name only · "my head of year") | "My head of year said my project showed leadership." | Someone else's details |
-| The statement text | Which opening line do you paste? (name, town and family detail · family detail only · a blank for the place) | "I learned to plan, and I want to study design." | The sentence works without the family detail; the true example is written privately |
+| Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | Initials and a town can still point to you. Health, family and the referee are still in the draft |
+| Health and family details | Nothing has been sent. A practice card shows the tool asking for a personal experience. What do you do? (write more · ask a trusted adult whether it belongs · leave them out and write my own true example privately) | Leave them out and write my own true example privately | Sensitive, and it's your choice who knows. Asking an adult also works: decide together and keep the whole draft private |
+| The referee line | What can you leave out? (keep name, email and comment · swap her name for her role · leave the whole line out) | Leave the whole referee line out | A role can still identify someone, and the comment is hers |
+| The opening line | As a private exercise on paper, which opening line is truthful and leaves out personal details? (name, town and family detail · family detail only · no personal details) | "I learned to plan, and I want to study design." | The sentence works without the family detail; the true example is written privately. If an inaccurate claim already went to UCAS, contact each university or college with your UCAS personal ID |
 
 **Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
 "use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if

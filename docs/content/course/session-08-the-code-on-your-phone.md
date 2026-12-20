@@ -446,7 +446,7 @@ If someone offers me a cut to pass money through my account, I don’t move it. 
 
 Write or say: "If a message wants my login, a code, or my bank account, then I ..."
 
-If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
+If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help.
 
 **A week later**
 

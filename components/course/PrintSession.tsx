@@ -20,15 +20,31 @@ export function PrintSession({ separateKeys = false }: { separateKeys?: boolean 
     };
   }, [separateKeys]);
   return (
-    <button
-      type="button"
-      className="button button-primary"
-      onClick={() => {
-        openAll();
-        window.print();
-      }}
-    >
-      Print this session
-    </button>
+    <>
+      <button
+        type="button"
+        className="button button-primary"
+        onClick={() => {
+          openAll();
+          window.print();
+        }}
+      >
+        Print this session
+      </button>{" "}
+      <button
+        type="button"
+        className="button button-secondary"
+        onClick={() => {
+          // A separate adult answer sheet, so a family with no second screen keeps the feedback (Astra round 3, 16).
+          const root = document.documentElement;
+          root.setAttribute("data-print-key", "");
+          window.addEventListener("afterprint", () => root.removeAttribute("data-print-key"), { once: true });
+          document.querySelectorAll("main details").forEach((el) => el.setAttribute("open", ""));
+          window.print();
+        }}
+      >
+        Print the adult answer sheet
+      </button>
+    </>
   );
 }

@@ -1,9 +1,9 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COLLECTION, DOOR, ID_SENT, LOCATION, OPENED, PAID, SECRET } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COLLECTION, DOOR, ID_SENT, LOCATION, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
 import { TELLS_CHECK } from "../tells";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 9: When you can't tell. Script: docs/content/course/session-09-when-you-cant-tell.md */
 const HELP =
@@ -65,7 +65,7 @@ const WEEK_LATER: Step[] = [
     title: "Who can help you decide?",
     lead: "Choose where your grown-up asks about the offer.",
     contacts: [
-      hmm("Repair helper", "That takes you back to the same offer. Who else could you ask?",
+      hmm("Repair helper", "We don’t know who is behind that offer. Who else could you ask?",
         ["The same offer comes back.", "Leave it unanswered and ask someone outside it."]),
       ok("Auntie Sal at the bike workshop", "Sal says, “I can’t tell who wrote it either. Let’s look at it together.” Nobody needs to sign in to anything.",
         ["Sal makes time to listen.", "You can leave the offer unanswered."]),
@@ -85,7 +85,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time a message wanted a code or money. What did we do with the code? Say it out loud. The grown-up listens.",
+        prompt: "Last time a message wanted a code or money. What did we do with the code? Say it, point or write it. The grown-up listens.",
         example: ["Example: \"We kept it private and checked in the real app.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: a code is like a key.\""],
       },
       ...OPENING,
@@ -152,7 +152,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma.\"",
         "What if the first person can’t help? You can think or pass.",
       ]),
-      ifThen("Finish this plan out loud: \"If I can't tell whether a message is real, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If I can't tell whether a message is real, then I ...\"",
         "Example: \"If I can't tell, then I ask a grown-up I trust before I do anything.\""),
       {
         kind: "end",
@@ -161,9 +161,11 @@ export const ROUTES: readonly Route[] = [
           SECRET,
           DOOR,
           COLLECTION,
+          OPENED_YOUNG,
           ACCOUNT_YOUNG,
+          SHARED_DETAILS,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week, privately. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -225,9 +227,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("It's a scam", "Which details match the plan?",
             ["Your family might wonder if you saw the plan.", "Read the supper message again."]),
-          hmm("Call to check it's really them", "Calling is fine. What matches the plan? Check a change of destination or collection first.",
+          fine("Call to check it's really them", "That works. Calling on a number you already have is a fine extra check. Which detail matches the plan you agreed?",
             ["Your parent says yes, I'm just late.", "You can reply normally."]),
-          ok("Reply normally", "This fits your supper plan. A familiar name or number on screen doesn’t prove who sent this. So if it asked you to go somewhere, meet someone or change who collects you, you’d stay where you are and get your teacher or a trusted adult to check.",
+          ok("Reply normally", "It fits what we agreed and asks for nothing private. I can reply, wait or check separately. A familiar name or number on screen doesn’t prove who sent this. So if it asked you to go somewhere, meet someone or change who collects you, you’d stay where you are and get your teacher or a trusted adult to check.",
             ["Someone at home knows you got the supper plan.", "Any travel change can wait for a call."]),
         ],
       },
@@ -283,7 +285,7 @@ export const ROUTES: readonly Route[] = [
             ["The sender knows your number is active.", "Look for the notice in the provider's app."]),
           no("Reply YES", "Deadline and an ask.",
             ["The sender could get a reply from your number.", "Leave the text and ask an adult."]),
-          ok("Can't tell: ask an adult", "Yes. Deadline and an ask.",
+          ok("Can't tell: ask an adult", "Yes. Don’t reply, even to say no. Deadline and an ask.",
             ["The reply stays unsent.", "You can look for the notice together."]),
         ],
       },
@@ -292,7 +294,7 @@ export const ROUTES: readonly Route[] = [
         title: "Which messages fit our plans?",
         body: [
           "If you'd rejected everything, message 1 would have been missed, and the message from home that fit your plan would have gone unanswered.",
-          "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer, and waiting or not replying is always allowed.",
+          "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
         ],
       },
       {
@@ -335,7 +337,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I don't reject messages that fit our plans.\"",
         "Adult, ask one question: \"What would make you check a saved number by calling?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I ...\"",
         "Example: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first.\""),
       {
         kind: "end",
@@ -343,11 +345,13 @@ export const ROUTES: readonly Route[] = [
         body: [
           SECRET,
           COLLECTION,
+          OPENED,
           ACCOUNT_STEPS,
           ID_SENT,
           LOCATION,
+          SHARED_DETAILS,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week, privately. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -374,7 +378,7 @@ export const ROUTES: readonly Route[] = [
             ["The neighbour might know the cat’s name too.", "Keep the key and ask the owner directly."]),
           no("Put the key under the planter, as the message says", "Anyone who knows the spot could pick it up.",
             ["Someone unexpected could collect the key.", "Keep it with you until the owner confirms the plan."]),
-          ok("Keep the key with me and ask the owner", "You can wait for clear instructions before handing over access. If a key had already gone, you’d tell the owner straight away and not go to get it back alone.",
+          ok("Keep the key with me and ask the owner", "You can wait for clear instructions before handing over access. Shared a key photo or gate code, or a key already gone? Tell the owner straight away so they can check access, and don’t go to get it back alone.",
             ["The key stays in your pocket.", "You can check whether the handover changed."]),
         ],
       },
@@ -485,12 +489,11 @@ export const ROUTES: readonly Route[] = [
           "I say: \"Let's check together.\"",
           SECRET,
           OPENED,
-          PAID,
           ACCOUNT_STEPS,
           ID_SENT,
           LOCATION,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week, privately. Use a pretend message. If they’re busy, ask another adult you trust. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. If they’re busy, ask another adult you trust. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

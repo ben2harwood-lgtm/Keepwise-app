@@ -4,10 +4,10 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, FAKE_PROFILE, FORWARD, OPENED, OPENED_YOUNG, PAID, PAID_YOUNG, PRESSURE, REPORT, WAGES } from "./recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CALL_LINE, COURSEWORK_REPAIR, FAKE_PROFILE, FORWARD, OPENED, OPENED_YOUNG, PRESSURE, REPORT, WAGES } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
-import { RETRY, hmm, no, ok, type Route, type Step } from "./types";
+import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
 
 export type { Option, Outcome, Message, Route, Step } from "./types";
 
@@ -18,8 +18,9 @@ const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
   title: "Make your callback card",
   body: [
-    "Your rule: pause, and call back on a number you already have. You can check even if the caller gets cross.",
-    ...recovery,
+    recovery[0],
+    "Your rule: pause, and call back on a number you already have, not one the message gives. If someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+    ...recovery.slice(1),
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],
@@ -54,7 +55,7 @@ const WEEK_LATER: Step[] = [
     contacts: [
       ok("Kit · 07700 900411", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
         ["Kit picks up at the other end.", "You ask about the fabric."]),
-      no("Kit · 07700 900412", "We don’t know who would answer. Don’t reply or use redial. How else could you reach Kit?",
+      no("Kit · 07700 900412", "We don’t know who would answer. Don’t reply or use redial. Show a grown-up and let them make the check. How else could you reach Kit?",
         ["The caller asks for the picture again.", "Hang up and find Kit in the contacts."]),
       hmm("Costume shop · 01632 960043", "The shop can tell you about the voucher, but only Kit knows whether Kit sent the note. Which number would reach Kit?",
         ["The shop confirms the voucher is valid.", "You still don’t know who sent the note."]),
@@ -127,7 +128,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "What will you say?",
-        prompt: "Grandma picks up. Child, say out loud what you'll say first. The grown-up listens.",
+        prompt: "Grandma picks up. Child, say or point to what you'll say first. The grown-up listens.",
         example: [
           "Example: \"Hi Grandma, did you just send me a message?\"",
           "Grown-up, play Grandma: \"No, love, I haven't got a new phone!\"",
@@ -169,7 +170,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.",
         message: { from: "Auntie Jo", text: "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo." },
         options: [
-          hmm("Ask Jo for a code word to prove it's her", "Checking is never wrong. Here there's nothing to prove, because the message asks for nothing. Say thanks.",
+          fine("Check with Jo another way first", "That works. You can check another way, or just say thanks. Keep family words and codes out of the chat.",
             ["Jo laughs and says it's just a birthday wish.", "You can say thanks together."]),
           hmm("It's a trick", "It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?",
             ["Jo might think you missed her wish.", "Read it again. Does Jo want anything from you?"]),
@@ -182,9 +183,9 @@ export const ROUTES: readonly Route[] = [
         "Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and call back on a number we already have.",
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       ]),
-      ifThen("Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED_YOUNG, PAID_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the shop.", ACCOUNT_YOUNG, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, OPENED_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the shop.", ACCOUNT_YOUNG, TELLS_CHECK]),
     ],
   },
   {
@@ -240,7 +241,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
           },
           {
-            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had.",
+            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
             consequence: ["Another stranger could answer.", "End the call and find a number you recognise."],
           },
         ],
@@ -248,7 +249,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Say your first sentence",
-        prompt: "Before you see ours, say out loud what you'd say first when they pick up. The adult listens.",
+        prompt: "Before you see ours, say or point to what you'd say first when they pick up. The adult listens.",
         example: [
           "Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\"",
           "Adult, if Mum was called, play Mum: \"What? No, I'm at work, I'm fine!\"",
@@ -297,11 +298,11 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Gran might think you’re busy.", "Read again to see what she wants to arrange."],
           },
           {
-            label: "Reply normally", outcome: "next", feedback: "Yes. It came from the number you already had for Gran, and it asks for nothing risky. Plenty of messages are just ordinary.",
+            label: "Reply normally", outcome: "next", feedback: "Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.",
             consequence: ["Gran can plan for Sunday.", "You’ve arranged a time to help."],
           },
           {
-            label: "Ask Gran for a code word first", outcome: "fine", feedback: "That works. Checking is never wrong, and a normal reply would be fine too: it asks for nothing risky. A family word is a check, not a key: codes and passwords stay private even if someone knows it.",
+            label: "Wait and ask Gran in person", outcome: "fine", feedback: "That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.",
             consequence: ["Gran laughs and says it’s only about Sunday.", "You can plan the photo app together."],
           },
         ],
@@ -340,9 +341,9 @@ export const ROUTES: readonly Route[] = [
         "Example: \"I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have.\"",
         "Adult, ask one question: \"What if they say there's no time?\" Let them answer in their own words.",
       ]),
-      ifThen("Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED, PAID, ACCOUNT_STEPS, REPORT, FORWARD, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, REPORT, FORWARD, TELLS_CHECK]),
     ],
   },
   {
@@ -400,7 +401,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Say your first sentence",
-        prompt: "Before you see ours, say out loud what you'd tell the bank first. The adult listens.",
+        prompt: "Before you see ours, say or point to what you'd tell the bank first. The adult listens.",
         example: ["Example: \"I've had a call from someone saying they were you, asking me to move money. Can you check my account?\""],
       },
       {
@@ -443,14 +444,14 @@ export const ROUTES: readonly Route[] = [
         title: "On your own: case 2",
         message: { from: "Unknown", text: "I'll write your English coursework for you, £40, no one will know." },
         options: [
-          ok("Ignore it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Already paid or gave payment details? Use Help now.",
+          ok("Ignore it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Don’t buy or submit someone else’s work. Stop contact and report the offer in the app. Paid or shared payment details? Use Help now. Tell your teacher what happened, even if you handed it in.",
             ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           {
             label: "Pay", outcome: "retry", feedback: `${RETRY} Your school's rules say what help counts. Who could tell you?`,
             consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."],
           },
           hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
-            ["The messages stop.", "You still have questions about what help is allowed."]),
+            ["The sender is blocked for now, but offers can come back.", "You still have questions about what help is allowed."]),
         ],
       },
       {
@@ -465,11 +466,11 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Someone might still be waiting for milk.", "Read the request again and look at what it asks."],
           },
           {
-            label: "Reply normally", outcome: "next", feedback: "Yes. It came from the number you already had for Sam, and it asks for nothing risky.",
+            label: "Reply normally", outcome: "next", feedback: "Yes. It fits what you know and asks for nothing private. You can reply, wait or check separately.",
             consequence: ["The milk makes it onto the shopping list.", "The errand is sorted."],
           },
           {
-            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "stay", feedback: "Asking is never wrong, but nothing here needs proving. Sam's usual number and an everyday request: just reply.",
+            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "stay", feedback: "Asking is never wrong. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.",
             consequence: ["Sam sends back a thumbs up.", "You can get the milk."],
           },
         ],
@@ -499,7 +500,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Sol · 07700 900451", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
             ["Sol pulls up the order.", "You can trace the payment together."]),
-          no("Sol · 07700 900452", "That only takes you back to the caller.",
+          no("Sol · 07700 900452", "We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
             ["The caller repeats the demand for cash.", "End the call and use your usual work contact."]),
           hmm("Deli desk · 01632 960045", "Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
             ["The desk says they haven’t seen the delivery note.", "Look for Sol in your contacts."]),
@@ -509,9 +510,9 @@ export const ROUTES: readonly Route[] = [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
         "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, from another phone using the number on the card.",
       ]),
-      ifThen("Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone if I can.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED, PAID, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD, TELLS_CHECK]),
     ],
   },
 ];

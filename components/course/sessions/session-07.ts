@@ -73,7 +73,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const RETURN_HOOK = "In a week, say your if-then plan again, or point to it. Use your notes if you want. You can pass.";
+const RETURN_HOOK = "In a week, try your if-then plan on a new made-up message. Use your notes. Say it, point, write or pass.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -143,7 +143,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"We looked for when the photo first appeared. It was in the paper three years ago.\"",
         "Grown-up, ask one question: \"What would you have told the group?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If something surprising comes and I want to share it, then I ...\"",
         "Example: \"If something surprising comes, then I check when it first appeared before I share it.\""),
       {
         kind: "end",
@@ -153,7 +153,7 @@ export const ROUTES: readonly Route[] = [
           PRESSURE,
           CORRECT,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -214,8 +214,8 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Group chat", text: "Huge queue at Hexley station RIGHT NOW. (with a video)" },
         lead: "Decide first. Then follow the trail.",
         options: [
-          hmm("Ignore it", "Ignoring it is fine for you. If friends are worried, the trail helps them.",
-            ["The group might still change plans.", "Trace the clip before deciding."]),
+          fine("Ignore it", "That works. You can scroll past. If you pass anything on, check the original first.",
+            ["The clip goes no further from you.", "If friends ask, you can trace it then."]),
           no("Forward it", "Someone might change trains over an old clip. Hold it and find where the video first appeared.",
             ["Someone might change trains over an old clip.", "Hold it and find the earliest upload."]),
           ok("Trace it back first", "Good. Here's the trail.",
@@ -231,7 +231,7 @@ export const ROUTES: readonly Route[] = [
           { from: "Original caption", text: "Queue for a concert in a different city." },
         ],
         options: [
-          hmm("A fake video", "The first upload is four years old and from another city. The caption is new. That’s what we can show.",
+          hmm("A fake video", "The earlier caption names another city. We know the video is old. The new caption is what changed.",
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
           ok("Old video, new story", "Yes. An older video with a new caption. Sharing it could worry a lot of people.",
             ["The concert footage keeps its original story.", "The local warning stops here."]),
@@ -261,8 +261,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Share it so others know", "Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.",
             ["The post spreads wider than the outlet's own.", "You can show where the news came from."]),
-          fine("Hold it", "That works. You don’t need to share it. The outlet reports a fire engine. Its website repeats the same report. We don’t know who saw it, but a named local outlet’s own report is reasonable to believe for now.",
-            ["You might miss a current local report.", "Compare the post with the news site."]),
+          fine("Hold it", "That works. You leave it unshared. How many separate reports have you seen? One. You can take note without passing it on.",
+            ["You leave it unshared.", "You can take note without passing it on."]),
           ok("Fine to believe, no need to forward", "Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.",
             ["The street matches the report on the news site.", "You can show where the news came from."]),
         ],
@@ -297,7 +297,7 @@ export const ROUTES: readonly Route[] = [
             ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.", [
+      teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say, point to or write your steps before you see ours.", [
         "Example: \"Find the first time it appeared, read what it said then, and check where it was.\"",
         "Adult, ask one question: \"What would change your mind?\"",
       ]),
@@ -311,7 +311,7 @@ export const ROUTES: readonly Route[] = [
           PRESSURE,
           CORRECT,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -375,8 +375,8 @@ export const ROUTES: readonly Route[] = [
           { from: "The school's full interview, own captions", text: "\"Phones stay in lockers during lessons.\"" },
         ],
         options: [
-          hmm("Leave it and carry on scrolling", "That's fine, and if friends are sharing it, you could help with the original.",
-            ["The misleading version might stand unchallenged.", "Point people to the full interview."]),
+          fine("Leave it and carry on scrolling", "That works. You can scroll past. If you pass anything on, check the original first. If friends are sharing it, you could point them to the full interview.",
+            ["The clip goes no further from you.", "The full interview is there if friends ask."]),
           no("Share the subtitled clip with my group chat so people can see it", "The subtitles don't match what was said.",
             ["A classroom rule might sound like a wider ban.", "Compare the subtitles with the full interview."]),
           ok("Don't share it; share the original or say what was really said", "Yes. The first upload is the school's own, and it says phones stay in lockers during lessons.",
@@ -429,11 +429,11 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.", [
-        "Example: \"Find the first post and its date. If I shared something wrong, I correct it where I posted it, or take it down and tell the same people what’s right.\"",
+        "Example: \"Find the first post and its date. If I shared something wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source.\"",
         "Adult, ask one question: \"What would you check first?\"",
       ]),
       ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
-        "Example: \"If I find I shared something wrong, then I correct it where I posted it, or take it down and tell the same people what’s right, the same day.\""),
+        "Example: \"If I find I shared something wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source.\""),
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",
@@ -441,7 +441,7 @@ export const ROUTES: readonly Route[] = [
           CORRECT,
           PRESSURE,
           TELLS_CHECK,
-          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

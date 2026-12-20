@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { COURSEWORK_REPAIR, TOOL_CHECK } from "../recovery";
+import { COURSEWORK_REPAIR, PAID_OFFER, TOOL_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -71,6 +71,8 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
+const MAKER = "Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.";
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
@@ -123,14 +125,14 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.practice,
         title: "3. \"What does 'habitat' mean? Explain it simply.\"",
-        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
+        lead: "Your teacher allows simple word explanations in this class tool, and your adult agrees. Try your own example and check it with your teacher.",
         options: [
           ok("OK to ask AI", "Yes. That's the helper explaining.",
             ["You picture an animal’s home.", "You can give your own example."]),
-          hmm("Ask a grown-up first", "Asking is never wrong. Here you can go ahead: the AI explains a word and you do the thinking.",
+          fine("Ask a grown-up first", "That works. Asking is never wrong. Your teacher allows simple word explanations here, so you could also go ahead.",
             ["Your grown-up asks for an example.", "Try naming a place an animal lives."]),
-          hmm("Not OK", "Explaining a word helps you learn. This one is fine.",
-            ["The word might still puzzle you.", "Ask for a simple meaning and try an example."]),
+          fine("Not OK", "That works. You can look the word up in a book or ask your teacher instead. This use is allowed too.",
+            ["You find the meaning another way.", "You can give your own example."]),
         ],
       },
       ...exemplarSteps(5, "together"),
@@ -146,7 +148,8 @@ export const ROUTES: readonly Route[] = [
         title: "Try first, then ask the helper, then do it yourself",
         body: [
           COURSEWORK_REPAIR,
-          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If I'm not sure whether AI is allowed, then I ask my teacher before I use it.",
         ],
       },
@@ -160,7 +163,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "What did you change in last time’s pretend prompt? Why?",
-        example: ["Example: \"I left the team chat out and sketched my own idea. A blank like [name] works too.\""],
+        example: ["Example: \"I kept the whole chat out and invented a new example.\""],
       },
       {
         kind: "choice",
@@ -232,9 +235,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Yes", "This work is meant to show what you can do alone.",
             ["The marker might see the tool’s work.", "Return to your own draft."]),
-          fine("Ask first", "That works. Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so keep going on your own draft while you wait.",
+          fine("Ask first", "That works. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure. Keep writing your own draft without AI.",
             ["Your own draft carries on while you wait.", "Write down your question for the teacher."]),
-          ok("No, unless the teacher says otherwise", "Yes. Work alone. Ask if the rules are unclear, and carry on with your own draft meanwhile.",
+          ok("No", "Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.",
             ["Your draft shows your own thinking.", "The marker can follow your reasoning."]),
         ],
       },
@@ -321,7 +324,8 @@ export const ROUTES: readonly Route[] = [
           "Ask: \"For this task, may I use AI to do this one thing?\"",
           "Write down your school's AI rule in your own words, or who you'll ask and when.",
           COURSEWORK_REPAIR,
-          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.",
         ],
       },
@@ -422,12 +426,12 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Pay", "The work must be yours.",
             ["A stranger’s work could end up under your name.", "Leave the offer and start from your notes."]),
-          ok("Don't", "Yes. The work must be yours, and buying it counts as malpractice. Ask your teacher what help you can get.",
+          ok("Don't", "Yes. JCQ rules require the work you hand in to be your own. Ask your teacher what help you can get.",
             ["Your work stays yours to explain.", "You can seek help within the course rules."]),
           no("Message the seller to ask what it covers", "Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
             ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
-        followUp: "What if you’d already paid? Stop contact. If you paid or gave payment details, use Help now. If any of it went into your work, tell your teacher now.",
+        followUp: `What if you’d already paid? ${PAID_OFFER}`,
       },
       ...exemplarSteps(5, "hard-cases"),
       {
@@ -473,7 +477,8 @@ export const ROUTES: readonly Route[] = [
           "My rule: for coursework I ask first. For work covered by JCQ, for allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
           "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
-          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If a coursework task doesn't mention AI, then I ask the teacher before I use it.",
         ],
       },

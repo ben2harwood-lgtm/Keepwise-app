@@ -2,7 +2,7 @@ import { exemplarSteps } from "../exemplar-steps";
 import { CORRECT, SOURCE_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { fine, ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 3: A source can exist and still not back the claim. Script: docs/content/course/session-03-a-source-can-exist.md */
 const SRC_A = { from: "Source A (made-up study summary)", text: "The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more." };
@@ -80,6 +80,8 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
+const MAKER = "Maker check: on our pretend poster, cover ‘10 to 12 only’. What might a visitor think? Put it back and point to the council line.";
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
@@ -88,7 +90,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it out loud. The grown-up listens.",
+        prompt: "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.",
         example: ["Example: \"We found it before we used it. We looked for the book.\"", "Grown-up: if they can't remember, say \"Here's a clue: we didn't use it until we'd found it.\""],
       },
       ...OPENING,
@@ -133,9 +135,9 @@ export const ROUTES: readonly Route[] = [
         message: { from: "School newsletter", text: "Sports day is on Friday (see the school calendar)." },
         cards: [{ from: "School calendar", text: "Sports day: this Friday." }],
         options: [
-          ok("It matches", "Yes. Good sources often do. You can believe this one.",
+          ok("It matches", "Yes. Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again.",
             ["Both cards point to Friday.", "You can mark sports day together."]),
-          hmm("Ask the school to say it again", "Asking is never wrong. Here you don't need to: the calendar already says the same, and matching sources are a good sign.",
+          fine("Ask the school to say it again", "That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.",
             ["Someone at school says yes, Friday.", "You can mark sports day now."]),
           hmm("It's a trick", "Checking is good, and this one checks out. The calendar says the same.",
             ["You might miss sports day.", "Check the two days side by side."]),
@@ -146,7 +148,7 @@ export const ROUTES: readonly Route[] = [
         "The snail card said months, not years. We found it without using the link.",
         "Grown-up, ask one question: \"What did the page really say?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If a post says 'a study shows' and has a link, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a post says 'a study shows' and has a link, then I ...\"",
         "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
@@ -155,7 +157,8 @@ export const ROUTES: readonly Route[] = [
           "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.",
           SOURCE_CHECK,
           CORRECT,
-          "Mission. Pick a person and a day next week. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
         ],
       },
     ],
@@ -217,7 +220,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Use it as written, since it's a real study", "Find the words about exam results in Source A.",
             ["Your homework could report grades the summary doesn’t mention.", "Go back to what pupils said."]),
           ok("Report what pupils said about reading", "Drop the grade claim: this summary gives no exam results. Separately, you can report what it does say: in an eight-week trial with 120 pupils, pupils said they enjoyed reading more.",
-            ["The sentence now matches the question pupils answered.", "A reader can trace it to the trial."]),
+            ["The sentence now matches what the summary reports.", "A reader can trace it to the trial."]),
           hmm("Drop it completely, because the grade claim is wrong", "Source A backs a different finding: pupils enjoying reading. You can report that on its own.",
             ["A useful finding might disappear.", "Keep the part about enjoying reading."]),
         ],
@@ -239,7 +242,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Say it the right way",
-        prompt: "Fill this in out loud for Source B: \"This source is about ____, but the claim says ____.\"",
+        prompt: "Fill this in for Source B. Say it, point or write it: \"This source is about ____, but the claim says ____.\"",
         example: ["Example: \"This source is about screens and sleep, but the claim says phones cause bad grades.\""],
       },
       {
@@ -292,7 +295,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"I drop both claims about grades. Source A says pupils enjoyed reading more. That’s a different finding. Source B talks about screens and sleep. For a narrower claim, try the dog example: how many dogs did the summary cover?\"",
         "Adult, ask one question: \"How do you know when nothing is left?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If a source is on the same topic but doesn't say what the claim says, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a source is on the same topic but doesn't say what the claim says, then I ...\"",
         "Example: \"If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it.\" If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
@@ -301,7 +304,8 @@ export const ROUTES: readonly Route[] = [
           "Narrow the claim to what the source says. If nothing's left, drop it.",
           SOURCE_CHECK,
           CORRECT,
-          "Mission. Pick a person and a day next week. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
         ],
       },
     ],
@@ -313,7 +317,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it out loud. The adult listens.",
+        prompt: "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.",
         example: ["Example: \"I find it and read it. If I can't find it, I leave it out.\""],
       },
       {
@@ -438,7 +442,7 @@ export const ROUTES: readonly Route[] = [
         "Example: \"Being in the same article isn't the same as one thing causing the other. The article never links them.\"",
         "Adult, ask one question: \"What would the article need to say?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If a reference mentions two things but never links them, then I ...\"",
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a reference mentions two things but never links them, then I ...\"",
         "Example: \"If a reference mentions two things but never links them, then I write each on its own, and I don't join them.\" If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
@@ -447,7 +451,8 @@ export const ROUTES: readonly Route[] = [
           "I read the part of the source that matters, and write only what it actually says.",
           SOURCE_CHECK,
           CORRECT,
-          "Mission. Pick a person and a day next week. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
+          MAKER,
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing. Try a different made-up case before looking at the answer.",
         ],
       },
     ],

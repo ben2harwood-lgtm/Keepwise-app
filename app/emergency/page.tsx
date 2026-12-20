@@ -125,14 +125,22 @@ export default function EmergencyPage() {
               <p>
                 You can also report to{" "}
                 <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. CEOP
-                is for online child sexual abuse and grooming — for bullying, fake
-                accounts or hacking, use the platform and Report Harmful Content
-                (below).
+                is for online child sexual abuse and grooming. For bullying or a
+                fake profile, use the platform and Report Harmful Content (below).
+                For a hacked account, start the service&apos;s own account recovery
+                now.
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
+              <p>
+                <strong>Do this first:</strong> if money moved, or you gave bank
+                or card details, call your bank now using the number on your card
+                or statement, from another phone if you can. Opened a link on your
+                phone? Don&apos;t use banking apps on that phone until it&apos;s
+                been checked.
+              </p>
               <p>
                 <a href="https://www.reportfraud.police.uk/">
                   Report Fraud (formerly Action Fraud)
@@ -141,17 +149,16 @@ export default function EmergencyPage() {
                 Police Scotland on 101.
               </p>
               <p>
-                If money moved through a bank account, contact the bank
-                immediately.
-              </p>
-              <p>
                 <Link href="/first-hour">What to do in the first hour after a scam</Link>
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>Harmful content or abuse on a platform</h3>
-              <p>Bullying, fake accounts, hacking, or harmful material.</p>
+              <p>Bullying, fake profiles or harmful material. Someone using your
+                real account is a hacked account: start the service&apos;s account
+                recovery now. Report Harmful Content doesn&apos;t handle hacked
+                accounts.</p>
               <p>
                 Report it to the platform first. If that doesn&apos;t resolve it,
                 use{" "}
