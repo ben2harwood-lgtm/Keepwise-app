@@ -12,7 +12,8 @@
       "MIS-11-A.record-what-is-unknown"
     ],
     "behaviours": [
-      "Record the observed offer, at least one unknown and an independent next check."
+      "Record the observed offer, at least one unknown and an independent next check.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,7 +30,9 @@
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
-          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did you see and what was unknown? What would you do if the seller pushed you?"
         ],
         "region": "GB"
       }
@@ -111,9 +114,14 @@
       "id": "revisit",
       "instruction": "If useful, come back another day and try the three headings on a fictional ticket advert delivered by a different route.",
       "alternative": "Skip the repeat and keep the three headings as a private reminder."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend or family member who also buys second-hand. Say their name aloud; do not write it down. Pick one time: before the next time either of you pays a seller. Tell them your plan: “If a seller asks for a separate bank transfer, then I pause and use the marketplace's own route before I pay.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "Three lines showing the facts available, a remaining unknown and a next check or a decision to stop.",
+  "expectedOutput": "Three lines showing the facts available, a remaining unknown and a next check or a decision to stop. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop before contacting anyone, opening a payment page or adding real seller details. The mission can end with a question still open.",
   "evidence": "read-reflect",
   "checkId": null,

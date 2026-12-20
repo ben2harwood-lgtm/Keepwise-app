@@ -225,6 +225,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Yes", "Yes. It's yours, for fun.",
             ["You hear another way to tell the story.", "You choose which voice you prefer."]),
+          hmm("Yes, and hand it in as your own work", "Handing it in as yours when it isn't is the problem. Ask your teacher what's allowed.",
+            ["You hear another way to tell the story.", "Ask your teacher before it goes in any work."]),
           hmm("No", "Nobody marks this. It's your choice.",
             ["You might miss a fun experiment.", "Try a variation and keep your original too."]),
         ],
@@ -235,6 +237,8 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "A classmate", text: "Just put the whole essay through a paraphrasing tool, no one can tell." },
         options: [
+          hmm("Use it on just one paragraph", "The rule isn't about how much. If the work is meant to be yours, ask first.",
+            ["One paragraph hides your own thinking too.", "Ask the teacher what's allowed."]),
           no("Do it", "The rule isn't about being caught.",
             ["The rewrite could hide who made the argument.", "Go back to your notes and explain it aloud."]),
           ok("Ask the teacher; if it's meant to be yours, it needs to be yours", "Yes.",
@@ -373,6 +377,8 @@ export const ROUTES: readonly Route[] = [
             ["A stranger’s work could end up under your name.", "Leave the offer and start from your notes."]),
           ok("Don't", "Yes. The work must be yours; it's malpractice.",
             ["Your work stays yours to explain.", "You can seek help within the course rules."]),
+          hmm("Ask what it covers first", "Asking keeps the chat going. The work must be yours, so leave the offer.",
+            ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
       },
       {

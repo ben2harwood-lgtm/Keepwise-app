@@ -12,14 +12,15 @@ async function readPurchases(db: SupabaseClient, adult: AccessUser) {
   const identity = await db.from("users").select("id,auth_subject").eq("id", adult.id).single();
   if (identity.error || identity.data?.id !== adult.id || !identity.data.auth_subject) throw new Error("account_unavailable");
   const subject = identity.data.auth_subject;
-  const result = await db.from("billing_intents").select("id,user_id,auth_subject,tier,amount_pence,currency,paid_at,period_end,refunded,session_id,retired_at")
+  const result = await db.from("billing_intents").select("id,user_id,auth_subject,tier,amount_pence,currency,paid_at,period_end,refunded,session_id,payment_id,retired_at")
     .eq("user_id", adult.id);
   if (result.error || !result.data || result.data.some(row => row.user_id !== adult.id || row.auth_subject !== subject)) {
     throw new Error("account_unavailable");
   }
   const purchases: AccountPurchase[] = result.data.filter(row => !row.retired_at).map(row => ({ id: row.id, tier: row.tier, amount_pence: row.amount_pence,
     currency: row.currency, paid_at: row.paid_at, period_end: row.period_end, refunded: row.refunded, session_id: row.session_id }));
-  return { subject, purchases };
+  const paymentIds = new Map(result.data.map(row => [row.id, row.payment_id]));
+  return { subject, purchases, paymentIds };
 }
 
 export async function accountPurchases(db: SupabaseClient, adult: AccessUser): Promise<AccountPurchase[]> {
@@ -28,7 +29,7 @@ export async function accountPurchases(db: SupabaseClient, adult: AccessUser): P
 
 /** Include past memberships too. Household access never establishes ownership of a checkout. */
 export async function accountExport(db: SupabaseClient, adult: AccessUser) {
-  const { subject, purchases } = await readPurchases(db, adult);
+  const { subject, purchases, paymentIds } = await readPurchases(db, adult);
   const subs = await db.from("billing_subscriptions")
     .select("id,user_id,auth_subject,intent_id,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at")
     .eq("user_id", adult.id);
@@ -50,14 +51,19 @@ export async function accountExport(db: SupabaseClient, adult: AccessUser) {
     if (result.error || !Array.isArray(result.data) || result.data.some(p => p.subscription_id !== sub.id)) {
       throw new Error("account_unavailable");
     }
-    payments.push(...result.data);
-    // Match the receipt when the checkout's calendar-year estimate differs from the paid period.
-    const first = result.data.find(p => !p.renewal);
-    if (first) {
-      purchase.paid_at = first.paid_at;
-      purchase.period_end = first.period_end;
-      purchase.refunded = first.refunded;
+    // A binding can precede the first payment. Once paid, kws_apply_event records both sides together.
+    const paymentId = paymentIds.get(purchase.id);
+    if (!result.data.length && !purchase.paid_at && !paymentId && !purchase.refunded) continue;
+    const initial = result.data.filter(p => !p.renewal);
+    const first = initial[0];
+    if (initial.length !== 1 || !purchase.paid_at || !paymentId || first.payment_id !== paymentId ||
+        first.amount_pence !== purchase.amount_pence || first.refunded !== purchase.refunded) {
+      throw new Error("account_unavailable");
     }
+    // Match the receipt when the checkout's calendar-year estimate differs from the paid period.
+    purchase.paid_at = first.paid_at;
+    purchase.period_end = first.period_end;
+    payments.push(...result.data);
   }
   payments.sort((a, b) => Date.parse(b.paid_at) - Date.parse(a.paid_at));
 

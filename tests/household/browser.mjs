@@ -21,12 +21,13 @@ const { outputFiles } = await build({
   stdin: { resolveDir: root, contents: `
     import React from "react";
     import { createRoot } from "react-dom/client";
+    import { BrowserGate } from "./components/household/BrowserBoundary";
     import { HouseholdApp } from "./components/household/HouseholdApp";
     import { HouseholdWithSlices } from "./features/household-data/ui/household-with-slices";
     import { apps, pairings, steps } from "./lib/first-phone/facts";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
-    createRoot(document.querySelector("main")).render(React.createElement(React.Fragment, null,
+    createRoot(document.querySelector("main")).render(React.createElement(BrowserGate, { checkAction: window.testSession },
       React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
       React.createElement(HouseholdWithSlices, { schema: baseSchema, facts: { apps, pairings, steps }, courses: [], tools: [] })));
   ` },
@@ -42,7 +43,10 @@ try {
   for (const [name, viewport, scheme] of [["phone", { width: 375, height: 800 }, "light"], ["desktop", { width: 1280, height: 900 }, "dark"]]) {
     const context = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: shots ? 2 : 1 });
     const outside = [];
-    await context.route("**/*", (route) => route.request().url() === `${origin}/`
+    let adult = "a";
+    const session = () => adult && ({ owner: adult, backup: btoa(adult.repeat(32)), expires: Date.now() + 3600000 });
+    await context.exposeFunction("testSession", session);
+    await context.route("**/*", (route) => [`${origin}/`, `${origin}/sign-in?signed_out=1`].includes(route.request().url())
       ? route.fulfill({ contentType: "text/html", body: html })
       : (outside.push(route.request().url()), route.abort()));
     const page = await context.newPage();
@@ -65,7 +69,8 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
-    const who = page.getByRole("heading", { name: "Who would you like to start with?" });
+    const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
+    const who = firstRun(page);
     await who.waitFor();
     await checkQuestion("person");
     await shot("1-who");
@@ -305,6 +310,18 @@ try {
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
+    const download = async () => {
+      const event = page.waitForEvent("download");
+      await page.getByRole("button", { name: "Download household JSON" }).click();
+      const file = await event;
+      return readFileSync(await file.path());
+    };
+    const restore = (buffer) => page.locator('input[type="file"]').setInputFiles({
+      name: "household-choices.json", mimeType: "application/json", buffer,
+    });
+    const retained = await download();
+    assert.ok(!retained.includes("household-map"));
+
     // Agreeing and printing a rule leave the phone check open.
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
     const bedtimeKey = "bedtime:p3";
@@ -349,9 +366,9 @@ try {
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
     assert.ok(await clearAll.evaluate((button) => button === document.activeElement));
     await clearAll.click();
-    const download = page.waitForEvent("download");
+    const dialogDownload = page.waitForEvent("download");
     await dialog.getByRole("button", { name: "Download first" }).click();
-    const backup = await (await download).path();
+    const backup = await (await dialogDownload).path();
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
     await dialog.getByRole("button", { name: "Confirm clear everything" }).click();
     await who.waitFor();
@@ -367,6 +384,70 @@ try {
     await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
 
+    await restore(retained);
+    await page.getByRole("button", { name: "Replace saved choices" }).click();
+    await page.getByText("Household choices restored in this browser.").waitFor();
+    assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")))["household-map"], after);
+
+    // Leave a preview open, then follow the sign-out redirect, go back as B, reload and restart.
+    await restore(retained);
+    await page.getByRole("heading", { name: "Preview household download" }).waitFor();
+    await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "a"));
+    adult = null;
+    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
+    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((key) =>
+      key.startsWith("member:") || /first-phone|course/.test(key))), []);
+    assert.deepEqual(await page.evaluate(() => caches.keys()), []);
+    adult = "b";
+    await page.goBack();
+    await who.waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Preview household download" }).count(), 0);
+    // Chromium automation can disable the back-forward cache. Exercise its persisted events too.
+    assert.equal(await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      return document.documentElement.hidden;
+    }), true);
+    await Promise.all([
+      page.waitForEvent("load"),
+      page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))),
+    ]);
+    await who.waitFor();
+    await page.reload();
+    await who.waitFor();
+    await restore(retained);
+    await page.getByText(/Choose a household download made with this account/).waitFor();
+    assert.equal(await page.getByRole("button", { name: "Replace saved choices" }).count(), 0);
+    await restore(await download());
+    await page.getByText("No choices from additional tools.").waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+
+    const restarted = await browser.newContext({ storageState: await context.storageState({ indexedDB: true }) });
+    await restarted.exposeFunction("testSession", session);
+    await restarted.route("**/*", (route) => route.request().url() === `${origin}/`
+      ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+    const fresh = await restarted.newPage();
+    await fresh.goto(`${origin}/`);
+    await firstRun(fresh).waitFor();
+    await restarted.close();
+
+    // A direct account switch, then a first sign-in with anonymous choices.
+    await page.evaluate(() => localStorage.setItem("member:slices:v2", "previous"));
+    adult = "c";
+    await page.reload();
+    await who.waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+    adult = null;
+    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
+    await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "anonymous"));
+    adult = "d";
+    await page.reload();
+    await page.getByRole("button", { name: "Use my saved choices" }).waitFor();
+    assert.equal(await who.count(), 0);
+    await page.getByRole("button", { name: "Use my saved choices" }).click();
+    await who.waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("keepwise:course:v1")), "anonymous");
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
     await context.close();
