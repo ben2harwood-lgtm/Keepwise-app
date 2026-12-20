@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { circleEnabled } from "./lib/circle/entitlement";
-import { advancedLibraryEnabled } from "./lib/academy/advanced-switch";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
@@ -26,14 +25,21 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
+/** KW-ADVLIB is dark: same rule as advancedLibraryEnabled (lib/academy/advanced.ts), kept here so the page's notFound()
+ * cannot be turned into a 200 by the streamed /library template. LAUNCH_ALL does not open it. */
+function advancedLibraryDark(path: string) {
+  if (path !== "/library/advanced" && !path.startsWith("/library/advanced/")) return false;
+  const env = process.env;
+  return !(env.ADVANCED_LIBRARY_PREVIEW === "1" && (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
+    !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW));
+}
+
 function releaseResponse(request: NextRequest) {
+  if (advancedLibraryDark(request.nextUrl.pathname)) return notFound();
   // Wider preview can show the unavailable page. Circle itself still requires a named local tester.
   if (request.nextUrl.pathname === "/circle") {
     return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
   }
-  // The advanced library is dark (lib/academy/advanced.ts). Its pages call notFound(), but a streamed page has already
-  // sent 200 by then, so refuse it here with a real 404 unless the local preview flag is on.
-  if (/^\/library\/advanced(\/|$)/.test(request.nextUrl.pathname) && !advancedLibraryEnabled()) return notFound();
   // Preview build (lib/preview.ts): everything is served, nothing is indexed.
   if (isPreviewSite()) {
     if (request.nextUrl.pathname === "/robots.txt") {

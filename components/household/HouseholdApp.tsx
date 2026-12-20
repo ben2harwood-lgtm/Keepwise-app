@@ -9,11 +9,12 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { householdDisplay, useLocalDay } from "./display";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
-import { OUTSIDE_VIEWER, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
+import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
+import { FirstPhoneStart } from "./FirstPhoneStart";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
 import { ChildCard } from "./ChildCard";
@@ -75,6 +76,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     setCleared(null);
     return update((member) => {
       if (member.version !== 2) return member;
+      // Another tab may have created the map since the first-run preview was shown.
+      if (display.view !== "map" && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
     });
@@ -120,6 +123,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     if (firstRunView) setDrafting(true);
     else if (!rechecking) setDrafting(false);
   }, [firstRunView, rechecking]);
+  function start(made: HouseholdMap) {
+    if (display.view === "empty" && save(made)) setJustMade(true);
+  }
 
   return <div className={styles.root} data-household>
     {card && <ChildCard key={closed || !active ? "closed" : card.child.k ?? card.child.id}
@@ -173,8 +179,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         </div>
       </section>
       : null}
-    {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView}>
-      <FirstRun today={today} onDone={(made) => { if (display.view === "empty" && save(made)) setJustMade(true); }} />
+    {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.root} aria-busy={!member.ready || !loaded}>
+      {firstRunView && display.view === "empty" && <FirstPhoneStart schema={schema} today={today} onDone={start} />}
+      <FirstRun today={today} onDone={start} />
     </div>}
     <p role="status" aria-live="polite" className={styles.small}>
       {display.view === "error" ? null : cleared ?? (message !== "Saved in this browser only." ? message

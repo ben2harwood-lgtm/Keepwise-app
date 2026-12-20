@@ -15,6 +15,7 @@ import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
 import { Routines } from "./Routines";
+import { AgreementLines } from "./FirstPhoneStart";
 import { RelativeView } from "./RelativeView";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
@@ -261,6 +262,7 @@ function ActionCard({ map, action, today, save }: ActionProps) {
     <ActionState map={map} action={action} today={today} />
     <p style={{ margin: 0 }}>{action.why}</p>
     {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+    {action.key.startsWith("agreement:") && <AgreementLines />}
     {action.key.startsWith("bedtime:") && <BedtimeRule map={map} action={action} save={save} />}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
@@ -310,8 +312,10 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
         </span>
         <ActionState map={map} action={a} today={today} />
       </span>
+      {a.key.startsWith("agreement:") && <AgreementLines />}
       {a.key.startsWith("bedtime:") && <BedtimeRule map={map} action={a} save={save} />}
       <span className={styles.noPrint}>
+        {a.key.startsWith("bedtime:") && a.status !== "done" && <OwnerSelect map={map} action={a} today={today} save={save} />}
         {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
         {a.status === "later" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, a.key, null))}>Bring back</button>}
         {a.status !== "later" && <CompleteButton map={map} action={a} today={today} save={save} secondary />}

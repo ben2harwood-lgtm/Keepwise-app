@@ -96,6 +96,8 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
   },
 };
 
+export const AGREEMENT_DAYS = 30;
+
 const PRACTICE_TITLE = "We practised the callback together";
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
@@ -166,7 +168,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       why: "Trying a made-up call together makes it easier to pause when a real one comes.",
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
-        "Practise hanging up. Call back using a number you already know.",
+        "Practise hanging up. Call back on a number you already know.",
       ],
     });
     if (person.devices.some((d) => d === "landline" || isMobile(d))) actions.push({
@@ -195,6 +197,14 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   }
 
   if (person.role === "child") {
+    // Only a parent's explicit transfer creates this mark. It belongs to the child, not the phone.
+    const agreement = `agreement:${person.id}`;
+    if (map.marks[agreement]) actions.push({
+      key: agreement, v: 1, pillar: "grow", people, weight: 95, review: AGREEMENT_DAYS, minutes: 5,
+      title: `${Label}’s first-phone agreement`,
+      why: "A month on, does the agreement still work for both of you?",
+      steps: ["Look at the last app you considered together.", "Talk through what you would check next time."],
+    });
     const hasAi = person.ai.length > 0;
     actions.push({
       key: `pact:${person.id}`, v: 1, pillar: "grow", people, weight: hasAi ? 82 : 52, review: 180, minutes: 15,
@@ -353,6 +363,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     practised: PRACTICE_TITLE,
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
     firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
+    agreement: `Review the first-phone agreement with ${who}`,
     pact: `Make the Family AI and Trust Pact with ${who}`,
     ai: `Look at ${whose} AI tools together`,
     school: `Check what ${whose} school allows for AI and homework`,

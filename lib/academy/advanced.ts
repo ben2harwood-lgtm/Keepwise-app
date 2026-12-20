@@ -11,7 +11,8 @@
  * family chooses is stored or sent: the player keeps answers in memory only and no progress is saved.
  */
 import type { Option, Route, Step } from "../../components/course/types";
-import { advancedLibraryEnabled } from "./advanced-switch";
+import { isPreviewSite } from "../preview";
+import { isFreeSiteOnly } from "../release";
 import { TEENS } from "../../content/academy-advanced/teens";
 import { AI_AT_WORK } from "../../content/academy-advanced/ai-at-work";
 import { GRANDPARENT } from "../../content/academy-advanced/grandparent";
@@ -46,7 +47,11 @@ export interface AdvancedTrack {
 
 type Env = Record<string, string | undefined>;
 
-export { advancedLibraryEnabled };
+export function advancedLibraryEnabled(env: Env = process.env): boolean {
+  return env.ADVANCED_LIBRARY_PREVIEW === "1" &&
+    (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
+    !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW);
+}
 
 export const ADVANCED_TRACKS: readonly AdvancedTrack[] = [TEENS, AI_AT_WORK, GRANDPARENT];
 
