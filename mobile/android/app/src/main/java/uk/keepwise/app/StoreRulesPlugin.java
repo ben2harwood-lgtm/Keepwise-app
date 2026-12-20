@@ -110,8 +110,11 @@ public class StoreRulesPlugin extends Plugin {
 
     void resume() {
         away = false;
+        boolean wasUnlocked = session.unlocked;
         session.resume(SystemClock.elapsedRealtime());
-        if (!session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
+        // Only a session that has just re-locked can have protected pages in its history. A session that was never
+        // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
+        if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
         if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
     }
 
