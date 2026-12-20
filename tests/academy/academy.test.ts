@@ -110,6 +110,18 @@ describe("academy tracks", () => {
     }
   });
 
+  it("keeps the original bike photo’s location and has Mia share a checked retake", () => {
+    const { activity } = findActivity("13-14", "what-your-photo-carries")!;
+    const bike = activity.practice.find((s) => s.kind === "choice" && s.lead?.includes("7 Oak Road"));
+    if (bike?.kind !== "choice") throw new Error("Missing bike caption choice");
+
+    expect(bike.lead).toMatch(/setting off.*first photo still has its saved location.*retakes.*checks.*no saved location.*posts the new photo/i);
+    const yes = bike.options.find((o) => o.label.startsWith("Yes."));
+    expect(yes?.outcome).toBe("retry");
+    expect(yes?.feedback).toContain("The new photo has no saved location.");
+    expect(bike.options.find((o) => o.outcome === "next")?.label).toContain("The caption and the sign");
+  });
+
   it("asks for a retry for a screenshot of J and accepts telling a grown-up without a copy", () => {
     const { track, activity } = findActivity("11-12", "first-group-chat")!;
     const { steps } = activityRoute(track, activity);

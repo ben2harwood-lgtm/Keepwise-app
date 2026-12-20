@@ -11,8 +11,8 @@
  * date (family media plan guidance: fit the plan to the family and revise it). Same copy rules as tracks.ts:
  * calm and specific, no fear as the lever, no statistics, no held topics (G2: no AI companions). The two AI
  * activities are for adults only: the draft lessons are written for adults aged 18 or over. Facts about photos,
- * billing routes, NCSC advice and ChatGPT settings are in the claims register (CLM-2950 to CLM-2958) with the
- * page and the date it was read. Menus move between versions, so each platform step says “search the setting name”.
+ * billing routes, NCSC advice and ChatGPT settings are in the claims register (CLM-2950 to CLM-2960).
+ * Menus move between versions, so each platform step says “search the setting name”.
  */
 import { hmm, no, ok, type Step } from "../../components/course/types";
 import type { Activity } from "./tracks";
@@ -39,8 +39,8 @@ export const L3_13_14: Activity[] = [{
       "A phone camera can save where a photo was taken along with the photo.",
       "Apps are not all the same. Some may take that saved place out when you post and some may not, so you can’t count on it. The rule: check the picture, the words and the saved place, then choose who sees it.",
     ] },
-    { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s place setting off. Then she posts the bike photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has turning the setting off fixed it?", options: [
-      no("Yes. The saved place is off, so the photo doesn’t say where it is", "That fixes one place. The caption and the sign still say where it is. Read the three places again and find the two that are left."),
+    { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?", options: [
+      no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. The caption and the sign still say where it is. Read the three places again and find the two that are left."),
       ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can change the words, crop out the sign or choose a smaller group."),
       hmm("Crop out the sign and post it", "Cropping fixes the sign. The caption still has the address on it. What would you change in the words?"),
     ] },

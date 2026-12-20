@@ -7962,6 +7962,38 @@
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2959",
+      "wording": "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "content/guides/what-a-photo-gives-away.mdx, section 2, distinguishes new photos from existing ones. In this fictional example Mia checks the retake before sharing it.",
+      "scope": "Ages 13 to 14, “What your photo carries”. Changing the camera setting leaves the first photo’s saved location in place.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2960",
+      "wording": "The new photo has no saved location.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "In the fictional case in CLM-2959, Mia checks the new photo before posting it. The caption and the visible sign remain separate clues.",
+      "scope": "Ages 13 to 14, “What your photo carries”. Retry feedback about the checked retake.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
     }
   ]
 }
