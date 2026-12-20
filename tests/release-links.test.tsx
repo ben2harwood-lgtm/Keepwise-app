@@ -262,6 +262,17 @@ describe("school services stay on hold", () => {
   });
 });
 
+it("r0m keeps member links and hides Pricing in both desktop and mobile navigation", () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+  const header = parsePage(renderToStaticMarkup(<SiteHeader />));
+  for (const selector of ["nav", "details"]) {
+    const menu = header.querySelector(selector);
+    expect(menu.querySelector('a[href="/library"]')?.text, selector).toBe("Library");
+    expect(menu.querySelector('a[href="/account"]')?.text, selector).toBe("Your account");
+    expect(menu.querySelector('a[href="/pricing"]'), selector).toBeNull();
+  }
+});
+
 it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
