@@ -38,7 +38,7 @@
     }
   ],
   "uncertainty": "Whether social media causes poorer mental health, or whether struggling teenagers use it more, is still unknown.",
-  "implication": "Notice what your teenager sees and does online, and how they're sleeping and feeling, as well as how long they spend. If you're worried about their mood for more than a couple of weeks, talk to them and to their GP.",
+  "implication": "Notice what your teenager sees and does online, and how they're sleeping and feeling, as well as how long they spend. If you're worried about their mood, talk to them and book a GP appointment. The NHS says it's important to get help early.",
   "evidence": [
     {
       "claims": [
@@ -94,7 +94,11 @@
     {
       "href": "/trust/evidence/phones-out-of-bedrooms-at-night",
       "label": "Trust centre card on phones at night"
-    }
+    },
+     {
+      "href": "https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/children-depressed-signs/",
+      "label": "NHS: signs your child may be depressed"
+     }
   ],
   "underpinsGuides": true,
   "checkedOn": "2026-12-11",
