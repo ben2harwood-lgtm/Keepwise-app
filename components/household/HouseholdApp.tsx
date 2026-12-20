@@ -110,6 +110,17 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     else setCleared("Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.");
   }
 
+  // The first questions show only when no other state applies. While sharing is rechecked (another tab, coming
+  // back to this one), an answer in progress stays in memory, hidden, so the questions don't restart (Codex, PR 352).
+  const firstRunView = display.view !== "error" && display.view !== "starting" && !unknownHere
+    && display.view !== "waiting" && display.view !== "choose" && display.view !== "map" && display.view !== "cleared";
+  const rechecking = unknownHere && !loaded;
+  const [drafting, setDrafting] = useState(false);
+  useEffect(() => {
+    if (firstRunView) setDrafting(true);
+    else if (!rechecking) setDrafting(false);
+  }, [firstRunView, rechecking]);
+
   return <div className={styles.root} data-household>
     {card && <ChildCard key={closed || !active ? "closed" : card.child.k ?? card.child.id}
       map={!closed && active && display.view === "map" ? display.map : null}
@@ -161,9 +172,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
         </div>
       </section>
-      : <div>
-        <FirstRun today={today} onDone={(made) => { if (display.view === "empty" && save(made)) setJustMade(true); }} />
-      </div>}
+      : null}
+    {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView}>
+      <FirstRun today={today} onDone={(made) => { if (display.view === "empty" && save(made)) setJustMade(true); }} />
+    </div>}
     <p role="status" aria-live="polite" className={styles.small}>
       {display.view === "error" ? null : cleared ?? (message !== "Saved in this browser only." ? message
         : clearedHere ? "Saved here only: sharing is paused on this browser because the plan was being cleared."
