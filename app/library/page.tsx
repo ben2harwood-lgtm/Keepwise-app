@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AGE_BANDS, byType } from "@/lib/content";
@@ -136,6 +137,17 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
  * Show the same membership status as the plan, including the legacy one-off renewal window.
  * The refund request shows only during the promised UK refund window (KW-REFUND-REQ).
  */
+/** Decorative line icons for the member areas (stroke drawn in dashboard.module.css). */
+const AREA_ICONS: Record<string, ReactNode> = {
+  rhythm: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  devices: <><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></>,
+  ai: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />,
+  money: <><circle cx="12" cy="12" r="9" /><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v1.5M12 17v1.5" /></>,
+  growing: <path d="M5 19c0-6 3-10 9-11M14 8c0 4 2 6 5 6M14 8c-1 4-4 6-9 6" />,
+  household: <path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5" />,
+  help: <><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16v.5" /></>,
+};
+
 async function MemberHome() {
   const user = await getCurrentUser();
   const notice = await renewalNotice(user);
@@ -144,7 +156,7 @@ async function MemberHome() {
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
-          <h1 className="page-title">Your family dashboard</h1>
+          <h1 className={`page-title ${styles.title}`}>Your family dashboard</h1>
           {servedPath("/account") && <Link href="/account">Your account</Link>}
         </div>
         {notice}
@@ -160,10 +172,11 @@ async function MemberHome() {
             {MEMBER_AREAS.map(({ id, title, text, links }) => {
               const [primary, ...others] = links.filter(link => servedPath(link.href));
               if (!primary) return null;
-              return <article className={`card ${styles.action}`} key={id} aria-labelledby={`area-${id}`}>
+              return <article className={`kw-glass ${styles.action} ${styles.area}`} key={id} aria-labelledby={`area-${id}`}>
+                <span className={styles.icon} aria-hidden="true"><svg viewBox="0 0 24 24">{AREA_ICONS[id]}</svg></span>
                 <h3 id={`area-${id}`}>{title}</h3>
                 <p>{text}</p>
-                <Link href={primary.href}>{primary.label}</Link>
+                <Link className={styles.primary} href={primary.href}>{primary.label}<span aria-hidden="true">→</span></Link>
                 {others.length > 0 && <details>
                   <summary>More · {title}</summary>
                   <ul>{others.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
@@ -227,7 +240,7 @@ function LibrarySection({
 }
 
 function EveningJourneys() {
-  return <section className={`card ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
+  return <section className={`kw-glass ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
     <ul>

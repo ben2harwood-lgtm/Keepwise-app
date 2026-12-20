@@ -156,3 +156,36 @@
   .dashboard > :global(.container) { padding-inline: var(--kw-space-2); }
   .action, .featured { min-width: 0; padding: var(--kw-space-2); }
 }
+
+/* Member home, Version B layer: serif title, glass area cards with line icons. Tokens only. */
+.title {
+  font-family: var(--kw-font-display);
+  font-weight: 400;
+  font-size: var(--kw-text-display-xl);
+  line-height: var(--kw-leading-tight);
+  letter-spacing: var(--kw-tracking-display);
+}
+.area { gap: var(--kw-space-2); transition: transform var(--kw-duration) var(--kw-ease), border-color var(--kw-duration) var(--kw-ease); }
+.area:hover { transform: translateY(-2px); border-color: var(--kw-color-border-strong); }
+.area h3 { font-size: var(--kw-text-title-3); }
+.area p { color: var(--kw-color-text-muted); }
+.area .primary { margin-top: auto; text-decoration: none; }
+.area .primary:hover { text-decoration: underline; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--kw-space-2);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-accent-soft);
+}
+.icon svg { width: 22px; height: 22px; fill: none; stroke: var(--kw-color-highlight); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.evening h2 { font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-2); }
+.areasTitle { font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-1); }
+.area :global(details) { color: var(--kw-color-text-muted); }
+@media (prefers-reduced-motion: reduce) { .area { transition: none; } .area:hover { transform: none; } }
+.area .primary { gap: var(--kw-space-1); }
+/* A lone last card spans the row, so the grid never ends on a hole. */
+.area:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
