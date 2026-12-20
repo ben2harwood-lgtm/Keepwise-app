@@ -598,7 +598,7 @@ textarea.input {
 
 /* ---------- Return hook, recall prompt, facilitator note and easy-read (education-rigour F1) ---------- */
 
-.easyRead {
+.easyRead .panelBody {
   font-size: 1.375rem;
   line-height: 1.9;
 }

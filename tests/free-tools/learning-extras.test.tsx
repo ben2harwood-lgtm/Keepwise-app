@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import CodeWordPage from "../../app/code-word/page";
 import FamilyPactPage from "../../app/family-pact/page";
 import FirstHourPage from "../../app/first-hour/page";
+import styles from "../../components/free-tools/FreeTools.module.css";
+import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
 const pages = {
   "/first-hour": renderToStaticMarkup(<FirstHourPage />),
@@ -15,6 +17,14 @@ const pages = {
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 
 describe.each(Object.entries(pages))("%s learning extras", (_route, html) => {
+  it("applies the larger type and line spacing to the body containing the instructions", () => {
+    const instructions = parsePage(html).querySelector(`#easy-read.${styles.easyRead} .${styles.panelBody} li`);
+    expect(instructions).toBeTruthy();
+    const css = readFileSync(join(__dirname, "../../components/free-tools/FreeTools.module.css"), "utf8");
+    const body = css.match(/\.easyRead\s+\.panelBody\s*\{([^}]+)\}/)?.[1] ?? "";
+    expect(body).toMatch(/font-size:\s*1\.375rem;/);
+    expect(body).toMatch(/line-height:\s*1\.9;/);
+  });
   it("has a return hook with if-then checks, an easy-read version and an adult note", () => {
     const t = text(html);
     expect(t).toContain("Look again in a month");
@@ -34,6 +44,16 @@ describe.each(Object.entries(pages))("%s learning extras", (_route, html) => {
 });
 
 describe("first hour keeps its order in the easy-read version", () => {
+  const steps = parsePage(pages["/first-hour"]).querySelectorAll("#easy-read h3 + ul").map(
+    (list: { text: string }) => list.text.replace(/\s+/g, " "),
+  );
+  it("warns landline callers before either bank number", () => {
+    expect(steps[1]).toMatch(/landline.*use a different phone or wait five minutes.*scammer may still be on the line.*Call the number on the back of your card.*Or call 159/);
+  });
+  it("disconnects a compromised device and protects replacement passwords", () => {
+    expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*turn off Wi-Fi and mobile data.*now/);
+    expect(steps[2]).toMatch(/installed an app.*remove it.*Do not use online banking on that device until it has been checked.*another device you trust.*Change your email password first.*Then your bank password/);
+  });
   it("goes stop, bank, passwords, evidence, report", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
     const order = ["1. Stop", "2. Call your bank", "3. Change your passwords", "4. Write down what happened", "5. Report it"].map((h) => easy.indexOf(h));

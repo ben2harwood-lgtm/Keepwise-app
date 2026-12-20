@@ -7874,6 +7874,102 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3053",
+      "wording": "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, turn off Wi-Fi and mobile data on that device now.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Step 1 disconnects a device after remote access. The easy-read instruction also covers an app installed at the caller's request, as described in step 3.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3054",
+      "wording": "If the call was on a landline, use a different phone or wait five minutes before you call. The scammer may still be on the line.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Step 2 gives the same five-minute wait or different phone safeguard and explains why.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3055",
+      "wording": "If you installed an app they asked you to use, remove it.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Step 3 tells the reader to remove the app they were asked to install.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3056",
+      "wording": "If they controlled your device or you installed their app, do both of these things.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Steps 1 and 3 cover remote control and apps installed at the caller's request.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3057",
+      "wording": "Do not use online banking on that device until it has been checked.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Step 3 advises against online banking on the affected device until it has been checked.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-3058",
+      "wording": "Use another device you trust to change your passwords.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Steps 1 and 3 cover compromised devices. The lost phone section uses another trusted device for account recovery. This applies that precaution to password changes.",
+      "scope": "Easy-read first-hour instructions on screen and in print.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     }
   ]
 }
