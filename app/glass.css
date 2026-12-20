@@ -575,12 +575,12 @@ a:hover > .kw-arrow {
   padding-top: clamp(40px, 6vw, 88px);
 }
 
-.kw-b-hero__copy {
+.kw-b-hero__intro {
   min-width: 0;
 }
 
 .kw-b-hero__title {
-  max-width: 15ch;
+  max-width: 11ch;
   margin: 0;
   color: var(--kw-deep-text);
   font-size: var(--kw-text-hero);
@@ -593,55 +593,76 @@ a:hover > .kw-arrow {
 }
 
 .kw-b-hero__lede {
-  max-width: 40ch;
-  margin: var(--kw-space-5) 0 var(--kw-space-6);
+  max-width: 34ch;
+  margin: var(--kw-space-5) 0 var(--kw-space-5);
   color: var(--kw-deep-text-muted);
   font-size: var(--kw-text-body-lg);
   line-height: 1.5;
 }
 
-.kw-b-hero__entries {
+.kw-b-hero .kw-b-choose__guides a {
+  color: var(--kw-deep-text);
+}
+
+/* ---------- The AI-age lead (light field) ---------- */
+
+.kw-b-lead {
+  padding: clamp(72px, 9vw, 140px) 0;
+}
+
+.kw-b-lead__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--kw-space-6) clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.kw-b-lead .kw-b-sub {
+  margin: 0 0 var(--kw-space-6);
+}
+
+.kw-b-lead__entries {
   display: grid;
   gap: var(--kw-space-4);
-  max-width: 520px;
   margin-bottom: var(--kw-space-5);
   padding: var(--kw-space-5);
 }
 
-.kw-b-hero__question {
+.kw-b-lead__question {
   margin: 0 0 var(--kw-space-3);
-  color: var(--kw-deep-text);
+  color: var(--kw-color-text-strong);
   font: 700 var(--kw-text-body) / 1.35 var(--kw-font-text);
-  letter-spacing: var(--kw-tracking-body);
 }
 
-.kw-b-hero__pair {
+.kw-b-lead__pair {
   display: flex;
   flex-wrap: wrap;
   gap: var(--kw-space-2);
 }
 
-.kw-b-hero .buy-box .hero-actions {
+.kw-b-lead .buy-box .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--kw-space-3);
-  margin: 0;
+  margin: var(--kw-space-4) 0;
 }
 
-.kw-b-hero .buy-box .fine,
-.kw-b-hero .buy-box p:not(.hero-actions) {
-  max-width: 52ch;
-  color: var(--kw-deep-text-muted);
+.kw-b-lead .buy-box .fine,
+.kw-b-lead .buy-box p:not(.hero-actions) {
+  max-width: 56ch;
+  color: var(--kw-color-text-muted);
   font-size: var(--kw-text-caption);
   line-height: 1.55;
 }
 
-.kw-b-hero .buy-box a:not(.button) {
-  color: var(--kw-deep-text);
+.kw-b-lead__more {
+  margin: var(--kw-space-4) 0 0;
 }
 
-.kw-b-hero__more {
-  margin: var(--kw-space-4) 0 0;
+@media (max-width: 900px) {
+  .kw-b-lead__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* The fictional text, set on the photo like the B "stage": a dark app screen, tilted. */
@@ -721,12 +742,9 @@ a:hover > .kw-arrow {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* On one column the photo would land behind the choices: the phone sits on plain emerald instead. */
   .kw-b-hero__photo {
-    inset: auto 0 0 0;
-    width: 100%;
-    height: 620px;
-    -webkit-mask-image: var(--kw-mask-fade-y);
-    mask-image: var(--kw-mask-fade-y);
+    display: none;
   }
 }
 
@@ -749,7 +767,7 @@ a:hover > .kw-arrow {
 }
 
 .kw-b-choose {
-  padding-top: clamp(64px, 7vw, 112px);
+  padding-top: clamp(40px, 5vw, 72px);
 }
 
 .kw-b-hero .kw-b-door {

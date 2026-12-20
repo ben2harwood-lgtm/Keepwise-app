@@ -92,24 +92,62 @@ export default function HomePage() {
     <>
       <SiteHeader descriptor="For families" />
       <main className="kw-home">
-        {/* First screen (Version B): the AI-age hero on deep emerald, the fictional text on a real table */}
+        {/* First screen (Version B): what is changing, the fictional text on a real table, and urgent help */}
         <div className="kw-home-hero kw-deep kw-deep--under-header kw-b-hero">
           <div className="kw-b-hero__photo" aria-hidden="true" />
           <div className="container kw-b-hero__grid">
-            <div className="kw-b-hero__copy">
-              <p className="kw-kicker">Family safety for the AI age</p>
+            <div className="kw-b-hero__intro">
+              <p className="kw-kicker">{brand.name} for families</p>
               <h1 id="kw-home-title" className="kw-b-hero__title">
-                AI can now fake a voice, a face and a text <em>from your child.</em>
+                What&apos;s changing <em>in your family?</em>
               </h1>
-              <p className="kw-b-hero__lede">
+              <p className="kw-b-hero__lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
+              <nav className="kw-b-choose__guides" aria-label="Device guides">
+                <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account?</Link>
+                <Link href="/guides/tablets" prefetch={false}>Set up an iPad or Fire tablet</Link>
+                <Link href="/guides/windows-pc" prefetch={false}>Set up a Windows laptop or PC</Link>
+              </nav>
+            </div>
+            <FakeTextExample />
+          </div>
+          <section className="container kw-b-choose" aria-labelledby="kw-home-title">
+            <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
+              <span className="kw-home-urgent__label">Something has happened</span>
+              <span className="kw-home-urgent__text">Think you’ve been scammed? Official numbers first. Free, no account.</span>
+              <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
+            </Link>
+            <div className="kw-home-doors kw-b-doors">
+              {choices.map((c) => (
+                <Link key={c.label} href={c.href} prefetch={false} className="kw-glass kw-glass--lift kw-b-door">
+                  <span className="kw-b-door__label">{c.label}</span>
+                  <span className="kw-b-door__title">{c.title}</span>
+                  <span className="kw-b-door__body">{c.body}</span>
+                  <span className="kw-b-door__cta">{c.cta} <span className="kw-arrow" aria-hidden="true">→</span></span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* The AI-age lead and the offer, on a light field */}
+        <section className="kw-field kw-b-lead" aria-labelledby="kw-about-title">
+          <div className="container kw-b-lead__grid">
+            <div>
+              <p className="kw-kicker">Family safety for the AI age</p>
+              <h2 id="kw-about-title" className="kw-b-h2">
+                AI can now fake a voice, a face and a text <em>from your child.</em>
+              </h2>
+            </div>
+            <div className="kw-home-hero__copy">
+              <p className="kw-home-lede kw-b-sub">
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
               </p>
               {showHomeEntries() && (
-                <div className="kw-glass kw-b-hero__entries">
+                <div className="kw-glass kw-b-lead__entries">
                   <div role="group" aria-labelledby="first-phone-question">
-                    <h2 id="first-phone-question" className="kw-b-hero__question">{firstPhoneQuestion}</h2>
-                    <div className="kw-b-hero__pair">
+                    <h3 id="first-phone-question" className="kw-b-lead__question">{firstPhoneQuestion}</h3>
+                    <div className="kw-b-lead__pair">
                       <Link className="button button-secondary" href="/first-phone#iphone" prefetch={false}>iPhone</Link>
                       <Link className="button button-secondary" href="/first-phone#android" prefetch={false}>Android</Link>
                     </div>
@@ -121,53 +159,18 @@ export default function HomePage() {
               )}
               <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               {servedPath("/everything-we-cover") && (
-                <p className="kw-b-hero__more">
+                <p className="kw-b-lead__more">
                   <Link className="kw-link" href="/everything-we-cover" prefetch={false}>
                     Everything we cover, A to Z <span className="kw-arrow" aria-hidden="true">→</span>
                   </Link>
                 </p>
               )}
             </div>
-            <FakeTextExample />
           </div>
-          {/* What is changing, plus urgent help, on the same first screen (12 Dec plan) */}
-          <div className="container kw-b-choose">
-            <div className="kw-b-choose__head">
-              <div>
-                <p className="kw-kicker">{brand.name} for families</p>
-                <h2 id="kw-choose-title" className="kw-b-h2">What&apos;s changing in your family?</h2>
-              </div>
-              <div>
-                <p className="kw-b-sub">Choose one. You will leave with something useful tonight, free and with no account.</p>
-                <nav className="kw-b-choose__guides" aria-label="Device guides">
-                  <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account?</Link>
-                  <Link href="/guides/tablets" prefetch={false}>Set up an iPad or Fire tablet</Link>
-                  <Link href="/guides/windows-pc" prefetch={false}>Set up a Windows laptop or PC</Link>
-                </nav>
-              </div>
-            </div>
-            <section aria-labelledby="kw-choose-title">
-              <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
-                <span className="kw-home-urgent__label">Something has happened</span>
-                <span className="kw-home-urgent__text">Think you’ve been scammed? Official numbers first. Free, no account.</span>
-                <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
-              </Link>
-              <div className="kw-b-doors">
-                {choices.map((c) => (
-                  <Link key={c.label} href={c.href} prefetch={false} className="kw-glass kw-glass--lift kw-b-door">
-                    <span className="kw-b-door__label">{c.label}</span>
-                    <span className="kw-b-door__title">{c.title}</span>
-                    <span className="kw-b-door__body">{c.body}</span>
-                    <span className="kw-b-door__cta">{c.cta} <span className="kw-arrow" aria-hidden="true">→</span></span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          </div>
-        </div>
+        </section>
 
         {/* Why now (fear-led, claims register only) */}
-        <WhyNow tone="light" />
+        <WhyNow />
 
         {/* The whole package */}
         <section className="kw-home-section kw-field--learn" aria-labelledby="kw-offer-title">
