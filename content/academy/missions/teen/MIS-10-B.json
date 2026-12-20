@@ -12,7 +12,8 @@
       "offer-company-without-sharing"
     ],
     "behaviours": [
-      "One listening line and one alternative source of support without repeating the poll."
+      "One listening line and one alternative source of support without repeating the poll.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -37,7 +38,9 @@
         "region": "GB",
         "limits": [
           "Examples for ages 14–17. Bands are coarse labels for editorial review.",
-          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If they get stuck, say 'Good try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What line felt natural to say? Who is a second adult you could suggest?"
         ]
       }
     ],
@@ -122,9 +125,14 @@
       "id": "backup",
       "instruction": "Offer ‘Would you like me to listen or help you think about another person to ask?’ Choose a second role for the fictional person if the first is busy.",
       "alternative": "End after the first line, keeping the backup open."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend you trust. Say their name aloud; do not write it down. Pick one time: the next time you see them. Tell them your plan: “If a friend tells me they are hurt, then I say, 'I am glad you asked. I can sit with you.'” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One listening line and one alternative source of support without repeating the poll.",
+  "expectedOutput": "One listening line and one alternative source of support without repeating the poll. One if-then plan told to a named person at a set time.",
   "safeStop": "The neutral case and stopping are available at each step. Leave images and messages outside the entire rehearsal.",
   "evidence": "read-reflect",
   "checkId": null,
