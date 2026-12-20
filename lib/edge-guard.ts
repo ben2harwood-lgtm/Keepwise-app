@@ -1,6 +1,6 @@
 /** Edge guards for middleware.ts: a per-IP request limit on /api and /auth, and a 405 for unsupported HTTP methods.
  * The limit is a best-effort sliding window held in the memory of each Worker instance (no new binding or paid service),
- * so it blunts rapid scripted bursts rather than giving an exact global count. Payment-provider webhooks and health
+ * so it blunts rapid scripted bursts rather than giving an exact global count. Billing and email webhooks and health
  * checks are never limited. */
 
 const WINDOW_MS = 60_000;
@@ -13,8 +13,9 @@ const hits = new Map<string, number[]>();
 export function isLimitedPath(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (!(path === "/api" || path.startsWith("/api/") || path === "/auth" || path.startsWith("/auth/"))) return false;
-  // Never limited: the payment provider's webhook (it retries and signs its own requests) and health checks.
+  // The webhook handlers verify provider signatures. Delivery batches can exceed the interactive limit.
   if (path === "/api/billing/webhook" || path.startsWith("/api/billing/webhook/")) return false;
+  if (path === "/api/notices/events") return false;
   if (path === "/api/health" || path === "/api/healthz" || path === "/api/ops/health") return false;
   return true;
 }

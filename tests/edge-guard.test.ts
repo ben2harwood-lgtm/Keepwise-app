@@ -45,6 +45,20 @@ it("never limits the payment webhook, health checks or ordinary pages", () => {
   }
 });
 
+it("exempts only the delivery webhook from the notices API budget", () => {
+  const ip = "203.0.113.9";
+  // A batch of 90 emails can produce both sent and delivered events.
+  for (let i = 0; i < 180; i++) {
+    expect(middleware(req("/api/notices/events", ip, "POST")).status).not.toBe(429);
+  }
+  for (let i = 0; i < RATE_LIMIT_MAX; i++) {
+    expect(middleware(req("/api/notices/choices", ip)).status).not.toBe(429);
+  }
+  expect(middleware(req("/api/notices/choices", ip)).status).toBe(429);
+  expect(middleware(req("/api/notices/events/other", ip, "POST")).status).toBe(429);
+  expect(middleware(req("/api/notices/events/", ip, "POST")).status).not.toBe(429);
+});
+
 it("answers TRACE and other unsupported methods with 405 and an Allow header", () => {
   for (const path of ["/", "/trust", "/api/quiz", "/auth/request"]) {
     for (const method of ["TRACE", "CONNECT", "PROPFIND"]) {
