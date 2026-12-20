@@ -129,6 +129,17 @@ it("routes something happening now to official help without counting it, even wi
   expect(rpcCalls("kw_ask_outcome")).toEqual([["kw_ask_outcome", { p_outcome: "emergency" }]]);
 });
 
+it.each([
+  "My child has taken an overdose",
+  "My child is cutting herself",
+  "My son has overdosed on medication, do I need a doctor?",
+  "My child is cutting themselves, email me at parent@example.test",
+])("routes %s to emergency help before caps or refusals", async question => {
+  mocks.rpc.mockResolvedValue({ data: { status: "month" }, error: null });
+  expect(await askAction({ question })).toEqual({ status: "emergency" });
+  expect(mocks.rpc.mock.calls).toEqual([["kw_ask_outcome", { p_outcome: "emergency" }]]);
+});
+
 it("refuses personal data before retrieval or counting, and never sends it anywhere", async () => {
   const personal = "My daughter is called Amelia, her email is amelia@example.test, how do I set up TikTok?";
   expect(await askAction({ question: personal })).toEqual({ status: "decline", reason: "personal" });

@@ -48,11 +48,8 @@ export function Result({ result, signpost }: { result: AskResult; signpost: stri
   }
 }
 
-/**
- * What to show once the server answers. If the call failed or came back closed (an expired session, no network, a
- * database outage) and the question reads as something happening now, official help is still shown.
- */
-export function settle(question: string, result: AskResult | undefined): AskResult {
+/** Without a usable server result, the browser can still show official help immediately. */
+export function settle(question: string, result?: AskResult): AskResult {
   if ((!result || result.status === "unavailable") && screen(question).kind === "emergency") return { status: "emergency" };
   return result ?? { status: "unavailable" };
 }
@@ -65,9 +62,16 @@ export function Ask({ callAction, signpost }: Props) {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (busy) return;
+    const fallback = settle(question);
+    if (fallback.status === "emergency") {
+      setResult(fallback);
+      // Keep the authenticated outcome count best-effort. A late reply must never replace the signpost.
+      void callAction({ question }).catch(() => {});
+      return;
+    }
     setBusy(true);
-    try { setResult(settle(question, await callAction({ question }))); }
-    catch { setResult(settle(question, undefined)); }
+    try { setResult((await callAction({ question })) ?? fallback); }
+    catch { setResult(fallback); }
     finally { setBusy(false); }
   }
 
