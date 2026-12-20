@@ -145,6 +145,18 @@ describe("academy tracks", () => {
     expect(ask?.feedback).toContain("Don’t share your account details or use your account to receive and pass on their money.");
   });
 
+  it("checks the paid order for app sales and bank receipt only for direct transfers", () => {
+    const { activity } = findActivity("15-16", "buying-and-selling")!;
+    const { steps } = activity.mission;
+    expect(steps).toContain("If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.");
+    expect(steps.filter((step) => /bank|own account/i.test(step))).toEqual([
+      "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
+    ]);
+    const example = activity.practice.find((step) => step.kind === "say")?.example.join(" ");
+    expect(example).toContain("I only sell through the app");
+    expect(example).not.toMatch(/bank|own account/i);
+  });
+
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
     const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
     for (const t of TRACKS) for (const a of t.activities) {

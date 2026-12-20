@@ -7914,6 +7914,54 @@
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2456",
+      "wording": "If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy"
+      ],
+      "kind": "sources",
+      "evidence": "Check the order in the marketplace itself. The review cites Vinted Help, www.vinted.co.uk/help/235-when-will-seller-receive-payment, for the distinction between the buyer paying and the seller receiving funds.",
+      "scope": "Ages 15 to 16 academy activity “Buying and selling online”, mission for an in-app sale.",
+      "owner": "KW-EDU-K2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2457",
+      "wording": "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy"
+      ],
+      "kind": "sources",
+      "evidence": "Applies the face-to-face bike exercise’s check in the seller’s own bank app when the buyer pays by direct transfer.",
+      "scope": "Ages 15 to 16 academy activity “Buying and selling online”, mission for a direct bank transfer.",
+      "owner": "KW-EDU-K2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2458",
+      "wording": "Example: “If someone wants to move the chat or the payment off the app, then I say I only sell through the app.”",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy"
+      ],
+      "kind": "sources",
+      "evidence": "Repeats the refusal in the activity’s first choice. See CLM-2454 for the context on in-app checkout.",
+      "scope": "Ages 15 to 16 academy activity “Buying and selling online”, spoken example for refusing an off-app deal.",
+      "owner": "KW-EDU-K2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
     }
   ]
 }
