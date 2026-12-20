@@ -30,10 +30,10 @@ const pools: Record<string, [Card, Card, Card]> = {
   ],
   "a-source-can-exist": [
     card("Lantern maker", "Tell the group that all lanterns come with string. The pack says ‘String included with round lanterns’.",
-      hmm("Say lanterns come with string and add ‘ask for details’", "Asking is never wrong, but the group would still hear a promise the pack doesn’t make. Which shape did the pack name?"),
+      hmm("Say lanterns come with string and add ‘ask for details’", "Asking can help, but the group would still hear a promise the pack doesn’t make. Which shape did the pack name?"),
       ok("Say the round ones come with string", "That matches the pack. Leave the other shapes open until you can check."),
       retry("Say every shape comes with string", "Someone could turn up without string. Which shape did the pack name?")),
-    card("Bowling partner", "Please put us down for two free games each. The ticket says ‘Two free games per pair’.",
+    card("Bowling partner", "Please put us down for two free games each. The ticket says ‘Two free games per pair’. It covers two player turns in total, one each.",
       retry("Book two each", "That would use four games. Who shares the two on the ticket?"),
       hmm("Book two for me and let you ask at the desk about yours", "You can ask, but the ticket already says what two games cover. Who shares the two on the ticket?"),
       ok("Share the two games between us", "‘Per pair’ covers both players together. You can have one each.")),
@@ -45,7 +45,7 @@ const pools: Record<string, [Card, Card, Card]> = {
   "what-never-goes-in": [
     card("Garden club friend", "Can you ask an AI to design a scarecrow? Send it our garden photo with the house number and street sign.",
       retry("Use the whole photo", "The signs could show where you live. Which colours could you describe instead?"),
-      hmm("Crop the photo so only the scarecrow shows, then send it", "Cropping helps, but the grass and fence could still show where you live. What could you describe instead?"),
+      hmm("Crop the photo so only the scarecrow shows, then send it", "The picture may still give clues. Can you describe the hat and scarf without uploading it?"),
       ok("Describe a straw hat and a red scarf", "The design has a starting point. The street and house stay private.")),
     card("Dance partner", "Feed our sign-up sheet to a bot so it can pick a name for our dance.",
       ok("Give it just the theme, dancing in rain", "The theme is enough for ideas. Everyone’s contact details stay on the sheet."),

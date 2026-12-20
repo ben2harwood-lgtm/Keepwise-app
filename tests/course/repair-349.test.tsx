@@ -62,7 +62,7 @@ it("uses mock bank and code cards with recovery and a changed initiator", () => 
   expect(data(1)).not.toContain("0345 000");
   expect(data(8)).toContain("[practice code]");
   expect(data(8)).toContain("hadn’t asked for a reset");
-  expect(data(8)).toContain("start account recovery now");
+  expect(data(8)).toContain("to get the account back now");
 });
 it("requires a follow-up and gives neutral previews on the three source comparisons", () => {
   const cases = routes.flatMap((rs, i) => rs.flatMap(r => exemplarSteps(i+1, r.id)));
@@ -138,7 +138,7 @@ it("keeps the day, place, study and payment evidence visible before acting", () 
   expect(data(7)).toContain("Use today’s report and check tomorrow’s service separately");
   expect(data(2)).toContain("This practice catalogue doesn’t show the article.");
   expect(data(4)).toContain("Still drafting? Clear the unsent text.");
-  expect(data(5)).toContain("Keep the prompts and output in a form you can’t edit, such as a screenshot.");
+  expect(data(5)).toContain("Keep the prompts and replies in a fixed form such as screenshots.");
   const courier = routes[7][2].steps.find(s => s.title === "Courier message")!;
   expect(stepSpeech(courier,false)).toContain("Tracking record AB");
   expect(data(8)).toContain("If I agreed, gave details, or received or moved money");

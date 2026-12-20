@@ -115,8 +115,39 @@ Review: /mnt/project-files/astra-advice-review-pr349-round4.md. Course pages sta
   - Image permission waits for confirmation. The caption establishes only the date. Corroboration means a separate check.
   - Reasonable checks are now "fine", with "Which detail matches the plan? Point to it, say it or pass".
   - Ordering cards start in a wrong order. 10A answer positions are 2/2/1 and 10B 2/2/3. The hang-up step asks where to find a number.
-  - Family plan: the collection rule prints outside the blanks. The mission is private. The 10 script is synced.
-- **Register.** Changed lines are updated in place. CLM-3030 to 3040 were added. CLM-232 was regenerated. Everything is pending-ben.
+  - Family plan: the collection rule prints outside the blanks. The mission is private. Collection wording updated. Return cases, script, accessible rehearsal and assessment order still need comparison.
+- **Register.** Changed lines are updated in place. CLM-3030 to 3040 were added. CLM-232 was regenerated. Every new or changed course line is pending-ben.
 
 Status at this revision: 653 claims, including 470 pending Ben's approval, and 683 scenes. Account recovery is complete in Help now and in the endings that need it. The full route, sample and mixed keys have the reason prompt. Print, speech, scripts and linked advice still need a human comparison. Astra's C-level items 18 (return exercise testing the taught action) and 19 (splitting long recovery paragraphs to three sentences) are only partly done. Approval and release remain held.
 
+
+## Round 6 fixes (Astra advice round 5, FAIL 5/10)
+
+Review: /mnt/project-files/astra-advice-review-pr349-round5.md. Course pages stay 404 and the try-another switch stays off. The three public help files are unchanged and match `ultimate`.
+
+- **Route A codes (blocker 1).** The young lines now say: close the page, tell a grown-up, show which app sent the code, don't read it out. Bank code, bank login, card details or a payment go to the bank from another phone. Game or app codes go to that service from another trusted device. School logins go to school. "Bank code, bank login or card details" is used throughout.
+- **Session 8 wrong choice (blocker 2).** The consequence is now "Close it. If you typed a password, use another device you trust to get the account back now." Help now and the account steps start with a device someone can control, then the bank, then account recovery, then the scan.
+- **Callback card (blocker 3).** The take-home card prints the disconnect and bank lines, including approved payments, and "Don't wait for a debit, a scan or an adult". The taxi and bus checks hang up, use another phone or a clear line, try another trusted person if nobody answers, and don't pay while checking.
+- **Public help (blockers 4 and 5, findings 9 and 22).** The held proposal is now complete, sequential copy for both pages: bank first, the line check before the bank call, "159 won't call you", spent codes recovered from a different device, no in-app card freeze, no "keep it safe", hacked accounts kept away from Report Harmful Content, and new sextortion, image, grooming and CEOP cards. The directory adds the Shout keyword, the NSPCC email note and the Report Remove holiday wording. It is still held for registration, Ben's approval, editor sign-off and a render comparison.
+- **Register (blocker 6).** 38 new pending claims, CLM-3041 to 3078: every new Help now line and heading, the player states ("Time to pause", "Another message", "Skip this step", "Read aloud with this device", "Voice unavailable. You can keep reading on screen.", "Change route or restart", "Choose a full session route" and the restart, example and replay labels), the paper "Pause here" pointer, the printed adult prompt and the JCQ record line. An inventory match is not approval.
+- **Base approvals (note 20).** CLM-900 to 907 and 971 are restored to their `ultimate` records (approved by Ben on 19 Dec 2026). The wording, sources and scope are identical. No approval was carried over to changed text.
+- **Should-fix 7 to 15.**
+  - Wages: a valid wage is stopped only if the destination changed without agreement.
+  - Cash: Scotland "lives in or happened there".
+  - Reporting and money-mule wording now in Help now.
+  - The tool check comes before every independent tool case and loose card.
+  - "A face and a uniform could help someone recognise you or your school."
+  - The 4C settings card comes before the answer.
+  - JCQ is now split into awarding body, record, submission and sanctions.
+  - Image use is separated from evidence.
+  - "I'll use my book instead" and other declines are accepted. "Asking is never wrong" before a retry is now "Asking can help". "Rejecting everything has a cost" is gone.
+  - Missing premises are added: Quiz help, the £4.20 café entry, "You haven't entered a draw", the evening waiting list, the crop clue and the bowling turns.
+- **Should-fix 16 to 19 (partly).**
+  - 10B's four-option keys move from 1/0/2/1 to 1/1/1/1. Full balance across all 37 groups is still open.
+  - The tells check now asks for unaided recall first. The wider return-testing redesign (finding 17) is still open.
+  - Help now has short headings, and "Read Help now" is on the opening box.
+  - Paper guidance prints "Pause here" and "read the matching step in the adult key now". The printed adult prompt comes before play.
+  - Session 10's script uses the player's routines, adds the B and C week-later cases and uses the formal return order. The session 8 script carries the payroll action. The README storage line is corrected.
+- **Notes 20 and 23.** "Of 691 claims, 499 are pending Ben's approval. The course inventory has 686 scenes. The active player and the public register still need reconciliation." CLM-901 to 904 now match `ultimate` in both wording and status.
+
+Status at this revision: tsc, content-lint, the claims check and the full suite pass (4,708 tests). Still open: full key balance (16), return testing (17), and a human comparison of print, speech and render.

@@ -60,7 +60,7 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 **A flag for the parade**
 
-Your grown-up is about to add a file to an AI drawing tool. What do you say?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 > Flag designer
 >
@@ -116,7 +116,7 @@ Mission this week. Pick a person and a day. Replace private details in a made-up
 
 **The team stickers**
 
-Pretend only. Keep the tool closed. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. Paper is fine. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
 
 > AI sticker studio
 >
@@ -195,7 +195,7 @@ Already in the phone before today: Café supplier and Duty manager.
 **After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
 
 **Four different cases (decide before any hint).** The teen wants AI help with a personal statement for college and has
-drafted this prompt (made up for practice):
+drafted this prompt (made up for practice). Jordan wants to study design and learnt to plan while organising a project:
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
 > my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]"
 
@@ -205,14 +205,12 @@ drafted this prompt (made up for practice):
 | --- | --- | --- | --- |
 | Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | Initials and a town can still point to you. Health, family and the referee are still in the draft |
 | Health and family details | Nothing has been sent. A practice card shows the tool asking for a personal experience. What do you do? (write more · ask a trusted adult whether it belongs · leave them out and write my own true example privately) | Leave them out and write my own true example privately | Sensitive, and it's your choice who knows. Asking an adult also works: decide together and keep the whole draft private |
-| The referee line | What can you leave out? (keep name, email and comment · swap her name for her role · leave the whole line out) | Leave the whole referee line out | A role can still identify someone, and the comment is hers |
+| The referee line | What can you leave out? (keep name, email and comment · swap her name for her role · leave the whole line out) | Leave the whole referee line out | That line names the referee and gives her email. Leave out the whole line, including the name and email. A role can identify her too |
 | The opening line | As a private exercise on paper, which opening line is truthful and leaves out personal details? (name, town and family detail · family detail only · no personal details) | "I learned to plan, and I want to study design." | The sentence works without the family detail; the true example is written privately. If an inaccurate claim already went to UCAS, contact each university or college with your UCAS personal ID |
 
-**Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
-"use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if
-they want to, alone or with an adult they choose.
+**Settings, on a sample screen.** Show the pretend settings card first ("Keep past chats: on. Use chats to improve the service: off."), then ask which setting changes what you can see later (use chats to improve the service · keep past chats · neither). Answer: keep past chats. "History is on, so I can see earlier chats. Use for improvement is off. That doesn’t tell us what else is kept." The teen can skip this, and checks their own app later only if they want to, alone or with an adult they choose.
 
-**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____."
+**Teach it back (before the week-later scene).** The teen explains to the adult why the AI didn't need Jordan's details, then says: "If I'm about to paste ____, then I ____." Example: "I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example."
 
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
 
@@ -224,7 +222,7 @@ After the route’s practice, before the final routine, play the new scene for y
 
 ### Route A · Together
 
-Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
 
 > Sound maker
 >
@@ -251,7 +249,7 @@ Already in the phone before today: Puppet theatre and Puppet ticket desk.
 Before the week-later decision, use **4B.C** French revision from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 
-You’re making a treasure hunt for your cousins. How do you start?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re making a treasure hunt for your cousins. How do you start?
 
 > Riddle generator
 >
@@ -278,7 +276,7 @@ Already in the phone before today: Auntie Rae and Treasure hunt guest.
 Before the week-later decision, use **4C.C** Your opening line from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 
-You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
 
 > AI portfolio builder
 >

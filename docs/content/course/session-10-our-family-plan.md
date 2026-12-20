@@ -113,6 +113,34 @@ Before today, your grown-up already had Miri at 07700 900715. The new chat askin
 
 **After the check**, on her saved number Miri replies, “No, we've got all the lights we need.” The grown-up leaves the new chat alone and sends no money.
 
+### Route B follow-up: a week later
+
+You’re at a drama rehearsal with your group. A message arrives.
+
+> New number
+>
+> Change of plan: after rehearsal, leave by the back gate on your own. Someone will meet you there.
+
+- “Go to the back gate, since rehearsal’s over.”
+- “Reply to ask who will meet me.”
+- “Stay with the group and tell staff.”
+
+**Answer:** stay with the group and tell staff. Only leave when staff confirm the change. If you feel uncomfortable, tell another adult.
+
+### Route C follow-up: a week later
+
+You’ve started a weekend job. A message arrives from an unknown number.
+
+> “Payroll team” (unknown number)
+>
+> We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive.
+
+- “Leave it; ask payroll the usual way.”
+- “Enter the details so my wages aren’t late.”
+- “Reply to ask which manager sent it.”
+
+**Answer:** leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.
+
 ### Teach it back and the family plan
 
 **Teach it back.** The young person tells the adult what they do when a message asks for something, using one case. The adult asks one question.
@@ -120,7 +148,7 @@ Before today, your grown-up already had Miri at 07700 900715. The new chat askin
 **2. Our nine routines.** Use pretend examples. Leave out names, contact details, codes, your check word and anything that worries you. You can say your plan or point. Anyone who gets a printout or saved file may see it. Print blank routines only.
 Route A's routines:
 
-1. If someone asks me for a code or my school name, then I say no, and ask a grown-up to check on a number we already had.
+1. If someone asks me for a code or my school name, then I don’t reply, and ask a grown-up to check on a number we already had.
 2. If a chatbot tells me about my own work or place, then I ask the teacher or check the record together, then write my own words.
 3. If a post says more than its page says, then I say only what the page says.
 4. If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
@@ -128,14 +156,13 @@ Route A's routines:
 6. If a form wants where I live or my face, then I stop, and ask what else could go in.
 7. If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
 8. If I can't tell where a picture came from, then I hold it and ask who posted it first.
-9. If a saved number asks for a link or a code, then I call them, and ask a grown-up to help.
+9. If a saved number asks for a link or a code, then I don’t reply. I ask a grown-up to check another way. If someone else might have the phone, we ask another trusted person or check face to face.
 
 **3. Read back the routines.** Anyone can pass. Leave private details out.
 
 **4. Update the Family AI & Trust Pact** together. Choose a date to look at it again (suggested: in three months, or at the next birthday or new device).
 
-**5. Mission and return.** Pick a person and a day. Practise a routine with a made-up message. If they’re busy, try another day. In about four weeks, say all nine
-aloud again without looking. Nothing about this is stored.
+**5. Mission and return.** Pick a person and a day privately. Use a new pretend message. You can use notes, point, write, say it or pass. If they’re busy, try another trusted adult. Nothing about this is stored.
 
 **6. The certificate.** Printable, made on the device, shown once all ten sessions are marked finished (or the paper
 record at /course/record, ticked by hand, with no device involved):
@@ -144,7 +171,7 @@ record at /course/record, ticked by hand, with no device involved):
 No names or free text. Progress is opt-in.
 
 **7. Four weeks later (opt-in).** The nine sealed 4-week cases (one per session, sessions 1 to 9, at the family's
-route; held outside the public repo, see `assessment.md`), in a new random order, none seen before. This matches the course-wide 4-week check in
+route; held outside the public repo, see `assessment.md`), none seen before. At the formal return, present all nine unseen cases in the supplied order before practice or feedback. This matches the course-wide 4-week check in
 `assessment.md`. The family chooses whether and how the reminder arrives. This rebuild leaves the sealed set untouched.
 
 ## Notes for reviewers

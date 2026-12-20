@@ -10,7 +10,7 @@ const OPENING: Step[] = [
     kind: "choice",
     ...help.rules,
     title: "The map project",
-    lead: "Your grown-up is about to open an AI tool for your map project. What do you say?",
+    lead: `${TOOL_CHECK} Your grown-up is about to open an AI tool for your map project. What do you say?`,
     message: { from: "Homework group", text: "We can get AI to write all the labels for our maps. Everyone’s doing it." },
     options: [
       hmm("“Let it write the labels.”", "Do you know what help the teacher agreed to?",
@@ -43,7 +43,7 @@ const WEEK_LATER: Step[] = [
     kind: "choice",
     ...help.rules,
     title: "A week later",
-    lead: "Your grown-up has an idea for your music homework. What do you say?",
+    lead: `${TOOL_CHECK} Your grown-up has an idea for your music homework. What do you say?`,
     message: { from: "A suggestion at home", text: "How about we get AI to quiz us on the names of the instruments?" },
     options: [
       ok("“Let’s find out if that’s allowed.”", "The rule for a quiz might be different from the rule for written work.",
@@ -115,7 +115,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("OK to ask AI", "Yes. You did the writing. Check each suggestion and make your own changes.",
             ["Two words stand out.", "You try spelling them again yourself."]),
-          hmm("Ask a grown-up first", "Asking is never wrong. Here the teacher has already allowed spelling clues, and you did the writing, so you can go ahead.",
+          fine("Ask a grown-up first", "That works. The teacher has already allowed spelling clues, and you did the writing, so you could also go ahead.",
             ["Your grown-up wonders who will make the changes.", "Show how you would fix one word."]),
           hmm("Not OK", "You wrote it yourself. Finding your own spelling mistakes helps you learn.",
             ["Two slips might stay in the story.", "Ask for clues and fix them yourself."]),
@@ -129,9 +129,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("OK to ask AI", "Yes. That's the helper explaining.",
             ["You picture an animal’s home.", "You can give your own example."]),
-          fine("Ask a grown-up first", "That works. Asking is never wrong. Your teacher allows simple word explanations here, so you could also go ahead.",
+          fine("Ask a grown-up first", "That works. Your teacher allows simple word explanations here, so you could also go ahead.",
             ["Your grown-up asks for an example.", "Try naming a place an animal lives."]),
-          fine("Not OK", "That works. You can look the word up in a book or ask your teacher instead. This use is allowed too.",
+          fine("I’ll use my book instead", "That works. What did the teacher allow? You can leave the tool closed.",
             ["You find the meaning another way.", "You can give your own example."]),
         ],
       },
@@ -169,7 +169,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.rules,
         title: "The missing verse",
-        lead: "You’ve written most of a poem for English. What do you do with this suggestion?",
+        lead: `${TOOL_CHECK} You’ve written most of a poem for English. What do you do with this suggestion?`,
         message: { from: "Writing group chat", text: "Let AI finish the last verse. We’re allowed help with rhymes, remember?" },
         options: [
           hmm("Use a generated verse and credit the tool", "Giving credit doesn’t settle whether the verse has to be yours.",
@@ -209,9 +209,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Yes", "Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.",
             ["You have two versions to compare.", "You can explain which change helps."]),
-          hmm("Ask first", "Asking is never wrong. Here you can go ahead, because the teacher agreed to this practice.",
+          fine("Ask first", "That works. The teacher agreed to this practice, so you could also go ahead.",
             ["Your revision might stall while you wait.", "Check that this is just for practice."]),
-          hmm("No", "Check which help the teacher agreed for this practice.",
+          fine("No", "That works. You can leave the tool closed. The teacher did agree to this practice if you want it.",
             ["You might miss a chance to compare versions.", "Try it on a practice paragraph."]),
         ],
       },
@@ -285,7 +285,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.rules,
         title: "A week later",
-        lead: "Your partner wants to practise for a French speaking task. How do you respond?",
+        lead: `${TOOL_CHECK} Your partner wants to practise for a French speaking task. How do you respond?`,
         message: { from: "Revision partner", text: "Could we get the school’s AI tutor to ask us surprise questions on hobbies?" },
         options: [
           ok("Check the practice rules before we start", "You can still practise together while you find out.",
@@ -345,7 +345,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.rules,
         title: "The assessed prototype",
-        lead: "Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?",
+        lead: `${TOOL_CHECK} Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?`,
         message: { from: "Studio group", text: "Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning." },
         options: [
           hmm("Submit the generated evaluation with a credit", "A credit won’t show that you made the judgements being assessed.",
@@ -376,8 +376,9 @@ export const ROUTES: readonly Route[] = [
         title: "The rules for coursework",
         paperTitle: "The rules for coursework",
         body: [
-          "Check the awarding body and the rules for this task. Where JCQ rules apply (GCSE, A level and other JCQ qualifications), hand in your own work. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
-          "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. Identify any AI text you used directly. Check and cite the original sources. If AI changed your work, keep your original too. Follow your centre’s instructions.",
+          "Ask your teacher which awarding body and rules cover this task. Where JCQ rules apply, submit only your own work. (Read on jcq.org.uk on 20 Dec 2026. Rules change, so check your school's current rules.)",
+          "If AI help is allowed, name the tool and date. Keep the prompts and replies in a fixed form such as screenshots. Explain how you used them.",
+          "Submit that record with your work, including your original if the tool changed it. Identify any AI wording you used. Check and cite the original sources.",
           "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and Qualifications Scotland’s rules.",
         ],
       },
@@ -388,9 +389,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine", "Yes. Practice, allowed by the person in charge. Answer the first question without help, then check yourself.",
             ["A practice question is ready.", "You can answer it without help."]),
-          hmm("Ask first", "Asking is never wrong. Here the teacher has already said it's fine, so you can go ahead and note it.",
+          fine("Ask first", "That works. The teacher has already said it's fine, so you could also go ahead and note it.",
             ["You might delay a useful practice round.", "Look back at the permission already given."]),
-          hmm("Don't", "This one is allowed.",
+          fine("Don't", "That works. You can leave the tool closed. This one is allowed if you want it.",
             ["A chance to test your recall could pass.", "Try answering one permitted question."]),
         ],
       },
@@ -439,7 +440,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.rules,
         title: "A week later",
-        lead: "Your college is grading a live business pitch. You have one evening to rehearse. What do you do?",
+        lead: `${TOOL_CHECK} Your college is grading a live business pitch. You have one evening to rehearse. What do you do?`,
         message: { from: "Pitch partner", text: "The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?" },
         options: [
           hmm("Let it rewrite the cost slide first", "The figures and the argument are part of your pitch.",
@@ -475,8 +476,8 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Before using AI on coursework",
         body: [
-          "My rule: for coursework I ask first and check the awarding body and the rules for this task. Where JCQ rules apply, for allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
-          "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Use reliable published sources. Don’t list the chatbot as a source.",
+          "My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
+          "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",

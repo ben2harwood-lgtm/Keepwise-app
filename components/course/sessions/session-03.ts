@@ -39,7 +39,7 @@ const OPENING: Step[] = [
     contacts: [
       hmm("The person who posted in the chat", "They’ve told you what they think it means. Who wrote the list?",
         ["The same words come back in the chat.", "Try the person running the table."]),
-      hmm("A parent who went last year", "Asking is never wrong, and they may remember. This year's list may differ. Who wrote it?",
+      hmm("A parent who went last year", "Asking can help, and they may remember. This year's list may differ. Who wrote it?",
         ["They remember a different list.", "Try the person running the table."]),
       ok("Swap organiser", "The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.",
         ["The organiser unfolds the list.", "You can hear which toys are on it."]),
@@ -432,7 +432,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Seller who went to last year’s event", "Their booking may have had different terms.",
             ["Last year’s deal might have changed.", "Check this year’s confirmation with the organiser."]),
-          hmm("Stall next door", "Asking is never wrong. A neighbour has their own pitch terms. Who holds yours?",
+          hmm("Stall next door", "Asking can help. A neighbour has their own pitch terms. Who holds yours?",
             ["The neighbour has a different pitch.", "Check this year’s confirmation with the organiser."]),
           ok("Night market bookings", "They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.",
             ["The team finds your pitch details.", "You can ask which terms apply indoors."]),

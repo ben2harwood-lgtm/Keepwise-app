@@ -39,7 +39,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
           outcome: "retry",
           feedback: "You can’t tell who would answer that number. Which number did you have before today?",
         },
-        hmm("A teammate who also got a message", "Asking is never wrong. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?"),
+        hmm("A teammate who also got a message", "Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?"),
       ],
     },
     {
@@ -48,7 +48,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       title: "What about this one?",
       message: { from: "Pat in the usual team chat", text: "For next season, would you like stripes or plain shirts?" },
       options: [
-        hmm("Ask Pat to ring first", "What would you be giving away by answering this question?"),
+        fine("Ask Pat to ring first", "That works. You can reply, wait or check separately. What would you be giving away by answering?"),
         ok("Reply with my favourite design", "This time Pat only asks which shirt you like."),
         fine("Wait until team practice to choose", "That works. You can wait or choose a shirt now. What was different about the gift card?"),
       ],

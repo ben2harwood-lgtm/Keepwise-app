@@ -408,6 +408,13 @@ export function SessionPlayer({
             <Disclosure numberClass={styles.nowrap} />
           </p>
           <HelpStrip className={styles.help} />
+          {reading.available && (
+            <p>
+              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech())}>
+                Read Help now
+              </button>
+            </p>
+          )}
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"

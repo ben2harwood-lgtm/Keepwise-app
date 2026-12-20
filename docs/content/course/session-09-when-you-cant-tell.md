@@ -452,7 +452,7 @@ Write or say: "If someone asks me whether a message is real and I can't tell, th
 
 **A week later**
 
-Pretend a week has passed. You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide?
+Pretend a week has passed. You’ve paid a deposit for a daytime course. You asked to join the evening waiting list, but your new shift clashes with the first evening class. What do you decide?
 
 > Workshop waiting list
 >

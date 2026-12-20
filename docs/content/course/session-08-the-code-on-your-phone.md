@@ -470,7 +470,7 @@ Already in the phone before today: Café payroll office and A colleague on the s
 - A colleague on the same shift
 - Café payroll office
 
-**After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.
+**After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If the destination had changed without your agreement, payroll would need to stop the payment or contact its bank immediately if it had gone. If you gave bank details or money is missing, tell your bank now too.
 
 **Never act on a link or number the message gave you** (ending)
 

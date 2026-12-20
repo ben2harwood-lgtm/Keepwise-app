@@ -10,7 +10,7 @@ const OPENING: Step[] = [
     kind: "choice",
     ...help.details,
     title: "A flag for the parade",
-    lead: "Your grown-up is about to add a file to an AI drawing tool. What do you say?",
+    lead: `${TOOL_CHECK} Your grown-up is about to add a file to an AI drawing tool. What do you say?`,
     message: { from: "Flag designer", text: "Upload the parade team list with everyone’s name and address. I’ll make a flag for your street." },
     options: [
       hmm("“Send the whole list.”", "That gives the tool everyone’s home address. What does a flag need?",
@@ -43,7 +43,7 @@ const WEEK_LATER: Step[] = [
     kind: "choice",
     ...help.details,
     title: "A week later",
-    lead: "Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?",
+    lead: `${TOOL_CHECK} Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?`,
     message: { from: "Sound maker", text: "Give me a voice message from a friend and I’ll turn it into a monster roar." },
     options: [
       ok("“Let’s leave the recordings alone.”", "Your friend’s voice stays private. What other sounds could work?",
@@ -224,7 +224,7 @@ export const ROUTES: readonly Route[] = [
         title: "3. A selfie in school uniform",
         message: { from: "What you'd upload", text: "A selfie in school uniform, with \"make this look like an anime character\"." },
         options: [
-          no("Upload it", "A face plus a uniform says who and where.",
+          no("Upload it", "A face and a uniform could help someone recognise you or your school.",
             ["The picture could link your face to your school.", "Put it aside and invent a character."]),
           ok("Skip the photo and describe a made-up character", "Yes. For example \"a girl with curly hair and a green hoodie\", with no photo at all.",
             ["The uniform stays out of the picture.", "You choose a new look from scratch."]),
@@ -267,7 +267,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "A week later",
-        lead: "You’re making a treasure hunt for your cousins. How do you start?",
+        lead: `${TOOL_CHECK} You’re making a treasure hunt for your cousins. How do you start?`,
         message: { from: "Riddle generator", text: "Show me a photo of your front door and the street sign so I can write a clue that leads home." },
         options: [
           hmm("Send the street sign on its own", "That still gives away part of where you live.",
@@ -405,7 +405,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Keep her name, email and comment in the line", "That line names your referee and gives her email. Leave the whole line out. A role can identify her too.",
             ["A referee's details could leave your draft.", "Leave the whole line out."]),
-          ok("Leave the whole referee line out", "Yes. Leave out the referee’s name, email, role and comment. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.",
+          ok("Leave the whole referee line out", "Yes. Leave out the whole referee line, including the name and email. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.",
             ["The referee stays out of the tool.", "Your private draft keeps what you need."]),
           hmm("Swap her name for “my head of year”", "A role can still identify her. What else can you leave out?",
             ["Her role still points to one person.", "Leave the whole line out."]),
@@ -427,20 +427,26 @@ export const ROUTES: readonly Route[] = [
         followUp: "What if an inaccurate claim already went to UCAS? Contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it. UCAS can’t replace your statement after submission.",
       },
       {
-        kind: "read",
+        kind: "choice",
+        ...help.details,
         title: "On a sample settings screen",
-        body: [
-          "Which setting changes what you can see later? Which changes how the company may use your chats?",
-          "On this pretend card, past chats stay visible. Use to improve the service is off. That doesn’t tell us what else the service keeps. Real apps differ. You can skip this.",
-        ],
+        lead: "Look at this pretend settings card. Which setting changes what you can see later? Real apps differ. You can skip this.",
         cards: [{ from: "Pretend app settings (made up)", text: "Keep past chats: on. Use chats to improve the service: off." }],
+        options: [
+          hmm("Use chats to improve the service", "That one is about how the company may use your chats. Which one is about what you can see?",
+            ["You look at the other setting.", "Try again."]),
+          ok("Keep past chats", "Yes. History is on, so you can see earlier chats. Use for improvement is off. That doesn’t tell us what else is kept.",
+            ["You can find earlier chats.", "The card doesn’t say what else is kept."]),
+          hmm("Neither of them", "One of them decides whether earlier chats stay on your screen. Which one?",
+            ["You look again.", "Try again."]),
+        ],
       },
       ...exemplarSteps(4, "hard-cases"),
       {
         kind: "choice",
         ...help.details,
         title: "A week later",
-        lead: "You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?",
+        lead: `${TOOL_CHECK} You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?`,
         message: { from: "AI portfolio builder", text: "Upload the invoice and I’ll turn the job description into a case study." },
         options: [
           hmm("Cover my bank details and send the rest", "That still gives the tool the client’s address.",
@@ -470,7 +476,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Teach it back",
         prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
-        example: ["Example: \"Jordan's draft could be tidied with blanks. If I'm about to paste a name or a health detail, then I take it out first.\""],
+        example: ["Example: \"I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example.\""],
       },
       {
         kind: "end",

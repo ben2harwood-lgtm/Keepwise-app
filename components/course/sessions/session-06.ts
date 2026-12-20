@@ -224,7 +224,7 @@ export const ROUTES: readonly Route[] = [
         title: "How was the picture made?",
         lead: "Who do you ask about the roof?",
         contacts: [
-          ok("Zali", "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it. Zali may not own the photo underneath, so ask where it came from.",
+          ok("Zali", "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.",
             ["Zali opens the original picture.", "You can ask about the octopus."]),
           hmm("Fan who reposted the picture", "They saw a copy. Who made the image?",
             ["The fan only has a copy.", "Go back to the person who made it."]),

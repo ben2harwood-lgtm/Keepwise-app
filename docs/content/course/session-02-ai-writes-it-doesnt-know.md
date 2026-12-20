@@ -69,7 +69,7 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 
 **After the choice.** Let the child try again if needed. There’s room to fill it in later. Where could you find the words in the logbook?
 
-**Who has the logbook?** Your grown-up wants to hear what page 8 says. Who should they ring?
+**Who has the logbook?** The chatbot also suggests Quiz help. Your grown-up wants to hear what page 8 says. Who should they ring?
 
 Already in the phone before today: Town library information desk and Reed Yard archive.
 

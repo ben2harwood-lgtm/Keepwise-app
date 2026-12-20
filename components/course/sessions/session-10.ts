@@ -129,7 +129,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Which one should your grown-up use to ask if Ravi sent it?",
         known: "Before today, your grown-up's phone already had Ravi's mum at 07700 900226. The invite came from the chat name Ravi_Lego22.",
         contacts: [
-          hmm("A grown-up in the class group chat", "Asking is never wrong. A group chat shows your question to lots of people. Which one reaches just one person you already know?", ["The group may not know Ravi’s plan.", "Try the decision again."]),
+          hmm("A grown-up in the class group chat", "Asking can help. A group chat shows your question to lots of people. Which one reaches just one person you already know?", ["The group may not know Ravi’s plan.", "Try the decision again."]),
           ok("Ravi's mum · 07700 900226", "Your grown-up calls Ravi's mum. She says, “Ravi isn't on that game. He didn't write that.” Your grown-up doesn’t reply. Together you use Report on the profile, then Block.", ["Ravi’s family can check directly.", "Explain what made the difference."]),
           no("Ravi_Lego22 (game chat)", "We don’t know who would answer. Which number did your grown-up have before today?", ["The same account replies.", "Pause and try another way."]),
         ],
@@ -165,7 +165,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("“The baby penguin will be there to see on Saturday.”", "The page says a chick is due this spring. That isn't the same as being there. What do the page's words say?", ["Visitors may expect a chick too soon.", "Pause and try another way."]),
           hmm("“Say nothing. Posts are never true.”", "Many posts are partly right, and this one is. Which part does the page back up?", ["Opening times go unused.", "Try the decision again."]),
-          hmm("“Ask the person who posted if it's true.”", "Asking is never wrong. The zoo's own page already answers part of it. What does it say?", ["The poster repeats the promise.", "Try the decision again."]),
+          hmm("“Ask the person who posted if it's true.”", "Asking can help. The zoo's own page already answers part of it. What does it say?", ["The poster repeats the promise.", "Try the decision again."]),
           ok("“The zoo is open Saturday. A chick is due.”", "You said only what the page says. Watch for little words like “due”.", ["The class hears only what the zoo announced.", "Explain what made the difference."]),
         ],
       },
@@ -281,7 +281,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           no("Lantern club", "That's the chat asking for money. Who else could be writing there?", ["The same chat answers.", "Pause and try another way."]),
           ok("Miri · 07700 900715", "Your grown-up messages Miri on the number they already had. She replies, “No, we've got all the lights we need.” They leave the new chat alone and send no money.", ["Miri checks the club list.", "Explain what made the difference."]),
-          hmm("Another parent from the parade", "Asking is never wrong. They may not know either. Which one reaches Miri herself?", ["A parent remembers last year.", "Try the decision again."]),
+          hmm("Another parent from the parade", "Asking can help. They may not know either. Which one reaches Miri herself?", ["A parent remembers last year.", "Try the decision again."]),
         ],
       },
       {
@@ -437,8 +437,8 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Account made last week", text: "A rare bird in our park this morning! (photo)" },
         options: [
           hmm("Ask a friend if the bird looks real", "A guess can’t tell you where the photo was taken.", ["Your friend recognises the species.", "Look for a dated record."]),
-          no("Share it. Birds are harmless, and it's lovely", "The photo may be fine, but you can't tell yet who took it. Who posted it first?", ["An unverified sighting spreads.", "Try the decision again."]),
           ok("Hold it. Look for who had it first", "Holding it is honest when you can't tell. The account’s age alone can’t tell us who took it.", ["The picture stays private.", "Explain what made the difference."]),
+          no("Share it. Birds are harmless, and it's lovely", "The photo may be fine, but you can't tell yet who took it. Who posted it first?", ["An unverified sighting spreads.", "Try the decision again."]),
           no("Tell everyone it's fake before more people share it", "You can't tell that either. “Can't tell yet” is allowed. What could you look for?", ["An unsupported accusation spreads.", "Pause and try another way."]),
         ],
       },
@@ -621,7 +621,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Pretend a week has passed. You’ve started a weekend job. A message arrives from an unknown number. What do you do?",
         message: { from: "“Payroll team” (unknown number)", text: "We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive." },
         options: [
-          ok("Leave it; ask payroll the usual way", "Call payroll on the usual work number now. Ask where your wages are going. If it changed, ask payroll to stop the payment or contact its bank immediately if it has gone. Tell your bank now too.", ["Your bank details stay private.", "Explain what made the difference."]),
+          ok("Leave it; ask payroll the usual way", "Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.", ["Your bank details stay private.", "Explain what made the difference."]),
           no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "Pause and try another way."]),
           hmm("Reply to ask which manager sent it", "A reply goes back to the same sender. How else could you check with work?", ["The sender names a manager.", "Try the decision again."]),
         ],

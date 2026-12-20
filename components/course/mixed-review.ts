@@ -17,7 +17,7 @@ const rounds: Record<number, Case[]> = {
   3: [
     // 1A.6
     scene("A birthday wish", "Auntie Jo", "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.",
-      hmm("Ask Jo to prove it’s really her first", "Asking is never wrong. Here the wish doesn’t ask for anything, so you can just say thanks."),
+      fine("Ask Jo to prove it’s really her first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
       ok("Say thanks", "Jo is wishing you a happy birthday. There’s nothing to send or keep private."),
       hmm("Block Jo", "Read the wish again. What does Jo ask you to give her?")),
     // 3A.7 — a cropped photo of the notebook, before the later image lessons.
@@ -29,7 +29,7 @@ const rounds: Record<number, Case[]> = {
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
       retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?"),
-      ok("Ask Mum to call the number she had", "Mum can check the bus fare with her child on the number she already had, before sending anything.")),
+      ok("Ask Mum to call the number she had", "Mum can check on the number she already had, from another phone or a clear line, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help me set up the photo app on Sunday?",
       hmm("Refuse because she mentioned an app", "Is Gran asking for a password or a time to meet?"),

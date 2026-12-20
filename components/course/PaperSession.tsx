@@ -21,7 +21,9 @@ const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const p = (text: string) => `<p>${esc(text)}</p>`;
 export const KEY_NOTE = "Adult, keep this separate answer sheet covered until the first choice. Read the matching feedback. Each numbered item matches the same number on the question sheet. Where the question sheet says “Adult: read this step from the answer sheet”, read that teaching point aloud before the next case. They can point, pass, ask for an example, try again or stop.";
-export const READ_FROM_KEY = "Adult: read this step from the answer sheet now. You can point, pass, ask for an example or stop.";
+export const READ_FROM_KEY = "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.";
+export const PAUSE_HERE = "Pause here";
+export const TRICKY_PROMPT = "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”";
 export const READ_TOGETHER = "Read this together before the next case:";
 export const FINE_NOTE = "This also works. Ask for their reason before you continue.";
 const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
@@ -34,7 +36,7 @@ function stepHtml(step: Step): string {
   // carries the full teaching point at the same number (Astra advice review round 4, blocker 5).
   // On screen the guidance shows in place; on paper it is replaced by a pointer to the same number in the key.
   const heading = `<h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
-  const pointer = guidance ? `<li class="${styles.step} ${styles.printOnly}">${heading}${p(READ_FROM_KEY)}</li>` : "";
+  const pointer = guidance ? `<li class="${styles.step} ${styles.printOnly}"><h3 class="${styles.h3}">${PAUSE_HERE}</h3>${p(READ_FROM_KEY)}</li>` : "";
   let out = `${pointer}<li class="${styles.step}${guidance ? " " + styles.noPrint : ""}">${heading}`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} You can pass or ask for an example.`);
@@ -170,7 +172,7 @@ export function PaperSession({
               Every case from all three routes. Open your route, cover the next step and let the youngest player decide first.{" "}
               {separateKeys
                 ? "Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check."
-                : "Then check the answers at the end of the route."}{" "}
+                : "After each choice, read the matching step in the adult key now."}{" "}
               Print the questions, and print the adult answer sheet separately if you have no second screen.
             </p>
             <div className={styles.noPrint}>
@@ -189,6 +191,7 @@ export function PaperSession({
           </section>
 
           <p>You can stop, skip, point, speak, think or pass. All cases are pretend.</p>
+          <p>{TRICKY_PROMPT}</p>
           <HelpStrip id="help-now" className={styles.help} headingClass={styles.h2} />
           {number === 1 && <PaperSample />}
 

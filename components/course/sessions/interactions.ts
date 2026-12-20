@@ -95,7 +95,7 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
     },
     {
-      kind: "sort", title: "Before you type", lead: "Pretend only. Keep the tool closed. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. Paper is fine. Three things pop up. What would you do with each one?",
+      kind: "sort", title: "Before you type", lead: "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?",
       messages: [
         { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },
@@ -124,7 +124,7 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "The teacher picked the app. Go ahead and practise." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
-        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply. Show the message to an adult." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Show a trusted adult and report the offer in the app. If you paid, call your bank or payment provider now. Tell the teacher if you used the work." },
       ],
     },
   ],

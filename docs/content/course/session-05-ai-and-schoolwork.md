@@ -59,7 +59,7 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 **The map project**
 
-Your grown-up is about to open an AI tool for your map project. What do you say?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up is about to open an AI tool for your map project. What do you say?
 
 > Homework group
 >
@@ -107,7 +107,7 @@ Mission this week. Pick a person and a day. Role-play asking what help a made-up
 
 **The missing verse**
 
-You’ve written most of a poem for English. What do you do with this suggestion?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. You’ve written most of a poem for English. What do you do with this suggestion?
 
 > Writing group chat
 >
@@ -155,7 +155,7 @@ the learning happened. Then the plan: "If I'm not sure AI is allowed for a task,
 
 Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.
 
-**If the answer for Room 3 is "ask first":** say "Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so carry on with your own draft while you wait."
+**If the answer for Room 3 is "ask first":** say "Asking can help. For work meant to show what you can do alone the answer is usually no, so carry on with your own draft while you wait."
 
 ---
 
@@ -167,7 +167,7 @@ Mission this week. Pick a person and a day. Role-play asking what help a made-up
 
 **The assessed prototype**
 
-Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?
 
 > Studio group
 >
@@ -227,7 +227,7 @@ After the route’s practice, before the final routine, play the new scene for y
 Before the week-later decision, use **5A.C** The times tables app from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 
-Your grown-up has an idea for your music homework. What do you say?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your grown-up has an idea for your music homework. What do you say?
 
 > A suggestion at home
 >
@@ -251,7 +251,7 @@ Already in the phone before today: Music teacher and Choir organiser.
 
 ### Route B · Alongside
 
-Your partner wants to practise for a French speaking task. How do you respond?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your partner wants to practise for a French speaking task. How do you respond?
 
 > Revision partner
 >
@@ -278,7 +278,7 @@ Already in the phone before today: Languages teacher and Language club helper.
 Before the week-later decision, use **5C.C** Spelling and grammar from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 
-Your college is grading a live business pitch. You have one evening to rehearse. What do you do?
+Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Your college is grading a live business pitch. You have one evening to rehearse. What do you do?
 
 > Pitch partner
 >

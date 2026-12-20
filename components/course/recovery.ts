@@ -8,28 +8,28 @@
  */
 
 /** A suspicious link was opened (8 to 11). */
-export const OPENED_YOUNG = "Tapped a link? Close it and tell a grown-up now. If you paid, approved a payment or gave card details or a code, ask them to call the bank now. Don’t open the bank app on that phone.";
+export const OPENED_YOUNG = "Tapped a link? Close the page. Tell a grown-up you trust now. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.";
 
 /** A suspicious link was opened (12 to 18 and adults). Comes before any bank-app instruction. */
-export const OPENED = "If someone can control the device, disconnect it from the internet now. Borrow a phone or get help in person. Approved a payment, sent money or shared a bank code, login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a scan or for an adult. Opened a suspicious link? Close it. Don’t bank on that device until it’s been checked. On a phone, contact your mobile provider. On a work device, tell IT now. Leave downloaded files closed. Get help checking the device and run a full scan if you have antivirus. If you typed a password, start recovery from another trusted device.";
+export const OPENED = "If someone can control your device, disconnect it from the internet now. Borrow a phone or get help in person. Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Opened a suspicious link? Close it. If you typed a password, use another device you trust to get the account back now. Don’t bank on that device until it’s been checked. On a phone, contact your mobile provider. On a work device, tell IT now. Leave downloaded files closed. Get help checking the device and run a full scan if you have antivirus. Shared a sign-in code or password? Tell school or work IT now if it’s their device or login. For anything else, use a different device you trust and the service’s own recovery page now, even if you see no alert.";
 
 /** Codes and logins (8 to 14). */
-export const ACCOUNT_YOUNG = "Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now. I show them which game, school or app sent the code, and we get help from that service together.";
+export const ACCOUNT_YOUNG = "Never share a login or sign-in code, even with a real friend. If I already shared one, I tell a grown-up I trust now and show them which game, school or app sent it. Bank code or bank login? They call the bank now. Game or app code? We get help from that service on another device we trust. School login? We tell school now.";
 
 /** Codes and logins (12 to 18 and adults), split by what escaped. */
-export const ACCOUNT_STEPS = "Tell someone you trust now. Bank code, bank login, card details, payment approved or money sent? Call your bank or payment provider now. School or work login? Tell their IT team now. For another sign-in code or password, use a different device you trust. Open that service yourself and start account recovery now, even if there’s no alert. Get my account back. Locked out? Use the provider’s recovery page. If someone may have access to your email, secure that first. Check filters and remove forwarding rules you didn’t set. Change the password and any others you reused. Use different passwords. Sign out all devices and apps, turn on two-step verification and update your devices. Check purchases and bank activity. Tell your bank immediately about anything unfamiliar. Warn contacts another way.";
+export const ACCOUNT_STEPS = "If someone can control your device, disconnect it from the internet now. Borrow a phone or get help in person. Tell someone you trust now. Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Shared a sign-in code or password? Tell school or work IT now if it’s their device or login. For anything else, use a different device you trust and the service’s own recovery page now, even if you see no alert. If your email may be at risk, secure it first. Check filters and remove forwarding rules you didn’t set. Change the password and any others you reused, using different passwords. Sign out all devices and apps, turn on two-step verification and update your devices. Check purchases and bank activity. Tell your bank immediately about anything unfamiliar, and warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.";
 
 /** Money already gone (8 to 11). */
-export const PAID_YOUNG = "Already paid, approved a payment, or shared card details or a code? Tell a grown-up now. Ask them to call the bank now, not on the phone that got the message.";
+export const PAID_YOUNG = "Bank code, bank login, card details or payment made or agreed? Tell a grown-up you trust now. Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device.";
 
 /** Money already gone (12 to 18). */
-export const PAID = "Approved a payment, sent money or shared a bank code, login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a scan or for an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud.";
+export const PAID = "Approved a payment, sent money or shared a bank code, bank login or card details? Call your bank or payment provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.";
 
 /** Where to report: live crime first, then fraud by nation. */
-export const REPORT = "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101. If the crime is happening now, contact local police straight away. For a non-emergency call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.";
+export const REPORT = "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, contact local police straight away. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.";
 
 /** Forwarding suspicious messages. */
-export const FORWARD = "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. SMS? Forward it free to 7726. A suspicious mobile caller? Text their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender. These steps don’t tell your bank.";
+export const FORWARD = "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious mobile caller? Text their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.";
 
 /**
  * Secret chats, meetings, private photos and threats. Signpost wording only: detailed harms stay on /emergency
@@ -48,7 +48,7 @@ export const DATA_SENT_YOUNG = "If I already typed it in, I stop and tell my gro
 export const DATA_SENT = "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.";
 
 /** Putting schoolwork right (all ages). */
-export const COURSEWORK_REPAIR = "Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell the teacher now, even if you handed it in, and ask how to put it right.";
+export const COURSEWORK_REPAIR = "Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself.";
 
 /** Answer keys and exam leaks (12 to 18, England). */
 export const EXAM_LEAK = "Don’t share an answer key. If you think exam questions have leaked, don’t pass them on. Tell the exams officer immediately, or the exam board if quicker.";
@@ -67,19 +67,19 @@ export const DOOR = "At home, keep the door locked and let your grown-up check. 
 
 /** Money muling (National Crime Agency). The course makes no finding about anyone's liability. */
 export const MULE_PLAN = "If someone wants to pass money through my account, I stop contact and don’t agree to receive money. If money arrives, I don’t spend, withdraw or send it on, even “back”. If I agreed, gave details, or received or moved money, I tell my bank now, including any pressure, and let the bank investigate. I tell someone I trust.";
-export const MULE_REPORT = "If someone is in danger, call 999. Asked to move money for someone? Tell police on 101 too, and report the account where it contacted you.";
+export const MULE_REPORT = "If someone is in danger, call 999. Asked to receive money and pass it on for someone? Tell police on 101 and report the account where it contacted you.";
 
 /** Wages, cash and posted items. */
-export const WAGES = "Entered bank details on a payroll message? Call payroll on the usual work number now. Ask where your wages are going. If it changed, ask payroll to stop the payment or contact its bank immediately if it has gone. Tell your bank now too. Cash handed over? Tell the manager now, keep any receipt and report the fraud. Item posted? Ask the marketplace and the delivery company now whether they can stop it.";
+export const WAGES = "Entered bank details on a payroll message? Call payroll on the usual work number now and ask where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too. Cash handed over? Tell the manager now and keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud. Item posted? Ask the delivery company now whether it can stop the parcel.";
 
 /** A fake profile that stays up. */
-export const FAKE_PROFILE = "If someone has taken over your account, start the service’s account recovery now. A separate profile pretending to be you? Report impersonation on the platform. Keep the profile address, username, date and reply. Block it and warn friends another way. Still unresolved after at least 48 hours? Check supported platforms at reportharmfulcontent.com. Under 13? Ask a parent or guardian to submit it. Capacity is limited. Don’t wait for a reply if there’s abuse or danger.";
+export const FAKE_PROFILE = "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform. Keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way. Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform and send the link and any reply. Under 13? Ask a parent or guardian to submit it. You may get no reply. Don’t wait for this if there’s abuse or danger.";
 
 /** A source check beyond matching words (Full Fact toolkit). */
 export const SOURCE_CHECK = "Who wrote it? How do they know? Is it up to date for our question? Point to the words we can use. If it really matters, look for a separate reliable check.";
 
 /** Before any real AI tool (DfE). */
-export const TOOL_CHECK = "Pretend only. Keep the tool closed. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. Paper is fine.";
+export const TOOL_CHECK = "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.";
 
 /** Permission to use a picture or film. */
 export const PERMISSION = "Ask the teacher or organiser to check permission for this use, including the original photo or film. Check how to credit the maker. Make sure everyone shown agrees, and follow the school or club’s photo rules. If unsure, leave it out.";
@@ -97,7 +97,7 @@ export const SHARED_DETAILS = "Shared a team list, school name, birthday, addres
 export const ROOM_ACCESS = "Already let someone in? Stop chatting. Ask a trusted adult and the host to remove them, check access and report any pressure.";
 
 /** An ordinary group picture shared without agreement (NSPCC). */
-export const GROUP_PHOTO = "Shared an ordinary group picture without agreement? Ask the organiser to help take it down and ask the people you sent it to not to pass it on. Copies may remain.";
+export const GROUP_PHOTO = "Shared an ordinary group picture without agreement? Take down your copy. Ask the organiser to help report other copies and ask recipients not to pass it on. Copies may remain.";
 
 /** A key photo or gate code shared. */
 export const KEY_SHARED = "Shared a key photo or gate code? Tell the person responsible for the door or gate straight away so they can check access.";

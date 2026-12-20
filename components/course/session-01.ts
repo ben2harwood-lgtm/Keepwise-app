@@ -19,7 +19,7 @@ const makeCard = (mission: string, recovery: string[]): Step => ({
   title: "Make your callback card",
   body: [
     recovery[0],
-    "Your rule: pause, and call back on a number you already have, not one the message gives. If someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+    "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone or a clear line. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
     ...recovery.slice(1),
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
@@ -241,7 +241,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
           },
           {
-            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             consequence: ["Another stranger could answer.", "End the call and find a number you recognise."],
           },
         ],
@@ -294,7 +294,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Gran · 07700 900461", text: "Can you help me set up the photo app on Sunday?" },
         options: [
           {
-            label: "It's a scam", outcome: "stay", feedback: "Careful is good, but this one asks for nothing risky. Rejecting everything has a cost too. What does Gran want you to send?",
+            label: "It's a scam", outcome: "stay", feedback: "You can always say no or wait. But this one asks for nothing risky, so it isn’t a scam. What does Gran want you to send?",
             consequence: ["Gran might think you’re busy.", "Read again to see what she wants to arrange."],
           },
           {
@@ -419,7 +419,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["A familiar name might convince you too soon.", "End the call and check with school."],
           },
           {
-            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. The number from the school's website or the saved contact, then your own phone.",
+            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. Otherwise call someone you know first to check the line is clear. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
             consequence: ["The school can check where I am.", "You can compare that with what I tell you."],
           },
         ],
@@ -470,7 +470,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The milk makes it onto the shopping list.", "The errand is sorted."],
           },
           {
-            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "stay", feedback: "Asking is never wrong. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.",
+            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "fine", feedback: "That works. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.",
             consequence: ["Sam sends back a thumbs up.", "You can get the milk."],
           },
         ],
@@ -489,7 +489,7 @@ export const ROUTES: readonly Route[] = [
           ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for.",
             ["The till stays closed.", "You can check the delivery records before paying."]),
         ],
-        followUp: "What if the cash had already gone? Tell the manager now on the usual number, keep any note or receipt, and report the fraud to Report Fraud, or to Police Scotland on 101 if you live in Scotland.",
+        followUp: "Keep the cash in the till. Already paid? Tell the manager now on the usual number and keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
       },
       {
         kind: "contacts",
@@ -500,7 +500,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Sol · 07700 900451", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
             ["Sol pulls up the order.", "You can trace the payment together."]),
-          no("Sol · 07700 900452", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+          no("Sol · 07700 900452", "We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             ["The caller repeats the demand for cash.", "End the call and use your usual work contact."]),
           hmm("Deli desk · 01632 960045", "Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
             ["The desk says they haven’t seen the delivery note.", "Look for Sol in your contacts."]),
