@@ -8,7 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import type { startStack } from "../scripts/local-stack/stack.mjs";
 import { preparePlan } from "../lib/circle/plan";
-import { sendDrillReminders } from "../lib/circle/reminders";
+import { sendDrillReminders, stopCircleReminders } from "../lib/circle/reminders";
 import { DEFAULT_DAILY_CAP, remainingBudget } from "../lib/notices/job";
 import { SendFailed, type EmailSender } from "../lib/notices/provider";
 
@@ -411,6 +411,30 @@ describe("Circle phase 2 database", () => {
     await expirePeriod(payer.id);
     expect((await call(b.id, "state")).phase).toBe("grace");
     expect(await due()).toEqual([]);
+  });
+
+  it("skips every queued reminder for an adult who unsubscribes during a batch", async () => {
+    vi.stubEnv("CIRCLE_PHASE2", "1");
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const { payer, members: [a, b] } = await circle([2, 3]);
+    for (const who of [a, b]) await call(who.id, "reminders", { on: true });
+    // Today's practice is processed first, after all three leases have been issued.
+    await call(payer.id, "drill", { seat: String(a.seat), kind: "pause", due: ukToday() });
+    for (const kind of ["callback", "pause"]) {
+      await call(payer.id, "drill", { seat: String(b.seat), kind, due: ukDay(1) });
+    }
+    const recipients: string[] = [];
+    const sender: EmailSender = { name: "outbox", async send(message) {
+      recipients.push(message.to);
+      if (message.to === a.email) await stopCircleReminders(db, b.id);
+      return { id: randomUUID() };
+    } };
+    const report = await sendDrillReminders(db, sender, "http://localhost:3997", { env: { NOTICES_TOKEN_SECRET: "s".repeat(40) } });
+    expect(report).toEqual({ due: 3, sent: 1, failed: 0 });
+    expect(recipients).toEqual([a.email]);
+    expect((await call(a.id, "state")).reminders).toBe(true);
+    expect((await call(b.id, "state")).reminders).toBe(false);
+    expect((await stack.sql("select id from notice_sends where user_id=$1 and kind='circle_drill'", [b.id])).rows).toEqual([]);
   });
 
   it("recovers abandoned batch and ledger claims without letting a stale worker finish the replacement", async () => {

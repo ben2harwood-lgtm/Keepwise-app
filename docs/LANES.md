@@ -73,7 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
-| `claude/kw-circle2` (PR 311) | Circle phase 2 | Codex (repair 2 of 2) | 2 | Delete on early termination or refunded renewal, clear expired phase 1 pairs before eligibility checks, separate both UK reminder dates and recover interrupted sends. Independent review required |
+| `claude/kw-circle2` (PR 311) | Circle phase 2 | Codex (separate follow-up after repair 2 of 2) | 2 | Revoke queued reminders on opt-out. Retain coverage for early termination, refunded renewals, expired phase 1 pairs, both UK reminder dates and interrupted sends. Independent review required |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

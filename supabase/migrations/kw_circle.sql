@@ -385,6 +385,12 @@ begin
     elsif p_action = 'reminders' then
       if not joined or jsonb_typeof(p_args->'on') is distinct from 'boolean' then return denied; end if;
       update kw_circle2_members set reminders_on = (p_args->>'on')::boolean where member = p_actor;
+      if not (p_args->>'on')::boolean then
+        -- Revoke queued sends in the same transaction as opt-out. Keep the retry
+        -- window and daily key in case a send was already in flight.
+        update kw_circle2_drills set reminder_lease = null
+          where member = p_actor and reminder = 'claimed';
+      end if;
     elsif p_action = 'checkin' or p_action = 'uncheck' then
       if not joined or coalesce(p_args->>'name', '') not in ('code-word','callback-number','phone-updates','email-sign-in','bank-alerts')
         then return denied; end if;
