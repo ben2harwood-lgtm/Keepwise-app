@@ -9,7 +9,7 @@
       "url": "https://doi.org/10.1007/s00787-022-02130-3",
       "kind": "research-review",
       "where": "International",
-      "method": "Systematic review of studies that followed children over time to see whether digital media and ADHD symptoms affect each other.",
+      "method": "Systematic review of studies following children over time, distinguishing time on screens from problems managing use.",
       "topics": [
         "attention-and-learning",
         "healthy-habits"
@@ -23,12 +23,11 @@
       "year": 2024,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Digital media and attention problems seem to feed each other: children with ADHD symptoms are drawn to heavy use, and heavy use may worsen symptoms.",
+      "headline": "In some studies, ADHD symptoms came before problems managing screen use. In others the order was reversed.",
       "authors": "Thorell LB, Burén J, Ström Wiman J, Sandberg D, Nutley SB",
       "venue": "European Child & Adolescent Psychiatry",
       "caveats": [
-        "The mechanisms, such as effects through sleep, are not yet understood.",
-        "Studies used different measures of media use."
+        "The studies used different measures of screen use. The order of events alone cannot establish cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -38,12 +37,12 @@
       "claims": [
         {
           "id": "thorell-2024-adhd-longitudinal-review-1",
-          "statement": "The review found support for two-way links between digital media use and ADHD symptoms, more consistently for problematic use than for screen time.",
+          "statement": "In some studies, ADHD symptoms came before problems managing screen use. In others the order was reversed.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
           "population": "Children and adolescents in longitudinal studies",
           "geography": "International",
-          "period": "Studies to 2022",
-          "locator": "Abstract",
+          "period": "2011–June 2021",
+          "locator": "Eligibility criteria and results for studies testing both directions",
           "sourceVersion": "Version of record, European Child & Adolescent Psychiatry, 2024-08",
           "checks": [
             {
@@ -55,10 +54,10 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Longitudinal studies help, but how the links work is not yet clear."
+          "certaintyWhy": "Only three of ten studies testing both directions found links both ways."
         }
       ],
-      "lastSearch": "Studies to 2022",
+      "lastSearch": "2011–June 2021",
       "doi": "10.1007/s00787-022-02130-3"
     },
     {
@@ -75,6 +74,7 @@
         "screen-time-5-12"
       ],
       "ages": [
+        "0-4",
         "5-7",
         "8-10",
         "11-13",
@@ -83,12 +83,11 @@
       "year": 2019,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Overall screen time was not linked with school results, but more television and gaming were linked with slightly lower grades.",
+      "headline": "The researchers found no clear link with overall screen time. More TV and gaming were linked to slightly lower school scores.",
       "authors": "Adelantado-Renau M, Moliner-Urdiales D, Cavero-Redondo I, Beltran-Valls MR, Martínez-Vizcaíno V, Álvarez-Bueno C",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "All 58 studies were cross-sectional.",
-        "Different screen activities had different links, so totals hide the detail."
+        "The review covered 480,479 people aged four to eighteen. Only 30 studies with 106,653 participants contributed to the pooled results. Each measured use and school performance at one point."
       ],
       "verified": {
         "exists": "crossref",
@@ -98,12 +97,12 @@
       "claims": [
         {
           "id": "adelantado-renau-2019-academic-performance-1",
-          "statement": "Total screen media time was not linked with academic performance, but television viewing and video gaming were each linked with lower composite scores.",
+          "statement": "The researchers found no clear link with overall screen time. More TV and gaming were linked to slightly lower school scores.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Children and teenagers aged 4 to 18 in 58 studies",
+          "population": "106,653 participants in the 30 studies pooled",
           "geography": "International",
-          "period": "Studies available in 2019",
-          "locator": "Abstract",
+          "period": "Through September 2018",
+          "locator": "Abstract, Data Sources and Results",
           "sourceVersion": "Version of record, JAMA Pediatrics, 2019-11-01",
           "checks": [
             {
@@ -118,10 +117,10 @@
           "certaintyWhy": "All the studies were snapshots, and results differed by activity."
         }
       ],
-      "lastSearch": "Not stated in the abstract",
+      "lastSearch": "Through September 2018",
       "sample": {
         "n": 480479,
-        "unit": "participants in 58 studies"
+        "unit": "people aged 4 to 18 across 58 studies, including 106,653 in the 30 pooled studies"
       },
       "doi": "10.1001/jamapediatrics.2019.3176"
     },
@@ -146,7 +145,7 @@
       "year": 2019,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Reading from screens lowered understanding of information texts, and readers judged their own understanding less accurately.",
+      "headline": "Readers understood information texts slightly better on paper on average. In the smaller set of studies that asked them to predict their marks, they also judged their performance more accurately on paper.",
       "authors": "Clinton V",
       "venue": "Journal of Research in Reading",
       "caveats": [
@@ -161,7 +160,7 @@
       "claims": [
         {
           "id": "clinton-2019-paper-versus-screen-reading-review-1",
-          "statement": "Reading from screens had a negative effect on reading performance compared with paper, possibly limited to information texts rather than stories.",
+          "statement": "Readers understood information texts slightly better on paper on average.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
           "population": "Readers in 33 randomised studies",
           "geography": "International",
@@ -178,13 +177,13 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Randomised studies, moderate in number."
+          "certaintyWhy": "Results differed between information texts and stories."
         },
         {
           "id": "clinton-2019-paper-versus-screen-reading-review-2",
-          "statement": "Readers judged their own performance more accurately on paper than on screens.",
+          "statement": "In 11 studies involving 698 readers, readers predicted their marks more accurately on paper.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Readers in 33 randomised studies",
+          "population": "698 readers in 11 studies measuring self-assessment",
           "geography": "International",
           "period": "Studies from 2008 to 2018",
           "locator": "Abstract",
@@ -199,7 +198,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Fewer studies measured this."
+          "certaintyWhy": "Only 11 studies measured how accurately readers predicted their marks."
         }
       ],
       "lastSearch": "Studies from 2008 to 2018",
@@ -231,7 +230,7 @@
       "year": 2018,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Four decades of research find only a small link between screen use and attention problems, and it varies from child to child.",
+      "headline": "The review found a small link between screen use and behaviours associated with ADHD. Few studies tested why the link might differ between children.",
       "authors": "Beyens I, Valkenburg PM, Piotrowski JT",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
@@ -246,28 +245,7 @@
       "claims": [
         {
           "id": "beyens-2018-screen-media-adhd-four-decades-1",
-          "statement": "The evidence suggests a statistically small relationship between screen media use and ADHD-related behaviours.",
-          "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Children and adolescents across four decades of research",
-          "geography": "International",
-          "period": "Published 2018",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2018-10-02",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Many studies, but few can show cause."
-        },
-        {
-          "id": "beyens-2018-screen-media-adhd-four-decades-2",
-          "statement": "Individual differences, such as gender and a tendency to aggression, may change how strong the link is.",
+          "statement": "The review found a small link between screen use and behaviours associated with ADHD.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
           "population": "Children and adolescents across four decades of research",
           "geography": "International",
@@ -284,7 +262,28 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Fewer studies tested this."
+          "certaintyWhy": "The studies measured attention differently and few could show cause."
+        },
+        {
+          "id": "beyens-2018-screen-media-adhd-four-decades-2",
+          "statement": "Few studies tested why the link might differ between children.",
+          "question": "Do screens affect attention, ADHD symptoms and school results?",
+          "population": "Children and adolescents across four decades of research",
+          "geography": "International",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2018-10-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "There was little evidence about differences between children."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -382,7 +381,7 @@
       "url": "https://doi.org/10.1001/jama.2018.8931",
       "kind": "study",
       "where": "United States",
-      "method": "Followed teenagers without ADHD symptoms for two years and tracked how often they used 14 digital media activities.",
+      "method": "Los Angeles pupils below the ADHD symptom cut-off reported symptoms and frequency of use for 14 digital media activities over two years.",
       "topics": [
         "attention-and-learning"
       ],
@@ -392,12 +391,12 @@
       "year": 2018,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "Teenagers who used many digital media activities very often were a little more likely to develop ADHD symptoms over two years.",
+      "headline": "Los Angeles pupils who frequently used more kinds of digital media had slightly higher odds of later reaching the cut-off for ADHD symptoms.",
       "authors": "Ra CK, Cho J, Stone MD, De La Cerda J, Goldenson NI, Moroney E et al.",
       "venue": "JAMA",
       "caveats": [
-        "Symptoms were self-reported, not diagnosed.",
-        "The association was modest and may not be causal."
+        "Pupils reported both their media use and symptoms. Reaching the cut-off does not establish an ADHD diagnosis.",
+        "The adjusted odds ratio was 1.10, compared with 1.11 before adjustment. The study cannot establish cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -407,12 +406,12 @@
       "claims": [
         {
           "id": "ra-2018-digital-media-adhd-1",
-          "statement": "Each additional high-frequency digital media activity was linked with about 10% higher odds of later ADHD symptoms.",
+          "statement": "Among Los Angeles pupils below the ADHD symptom cut-off at the start, each extra activity they used frequently was linked to about 10% higher odds of later reaching it.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Los Angeles high-school students without ADHD symptoms at the start",
+          "population": "2,587 Los Angeles high-school pupils below the ADHD symptom cut-off at baseline",
           "geography": "United States",
           "period": "Two years",
-          "locator": "Abstract",
+          "locator": "Results, adjusted and unadjusted odds ratios (https://pmc.ncbi.nlm.nih.gov/articles/PMC6553065/)",
           "sourceVersion": "Version of record, JAMA, 2018-07-17",
           "checks": [
             {
@@ -423,7 +422,7 @@
             }
           ],
           "ben": null,
-          "denominator": "Odds of ADHD symptoms among 2,587 teenagers without symptoms at baseline",
+          "denominator": "2,587 pupils below the ADHD symptom cut-off at baseline",
           "figure": {
             "value": 10,
             "unit": "%",
@@ -459,12 +458,11 @@
       "year": 2017,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "Simply having your own smartphone nearby, even switched off, reduced available thinking capacity in these experiments.",
+      "headline": "In two experiments, students scored lower on some thinking tasks when their phone was on the desk than when it was in another room. Other studies have had mixed results.",
       "authors": "Ward AF, Duke K, Gneezy A, Bos MW",
       "venue": "Journal of the Association for Consumer Research",
       "caveats": [
-        "Adults, not children.",
-        "Only two experiments, so the size of the effect is uncertain."
+        "A later synthesis of 33 studies found no reliable overall effect."
       ],
       "verified": {
         "exists": "crossref",
@@ -474,12 +472,12 @@
       "claims": [
         {
           "id": "ward-2017-brain-drain-phone-presence-1",
-          "statement": "The mere presence of one's own smartphone reduced available cognitive capacity, most for people most dependent on their phones.",
+          "statement": "In two experiments, students scored lower on some thinking tasks when their phone was on the desk than when it was in another room. Other studies have had mixed results.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Adults in two experiments",
+          "population": "Students in two experiments",
           "geography": "Not stated in the abstract",
           "period": "Published 2017",
-          "locator": "Abstract",
+          "locator": "Abstract and later synthesis (https://tmb.apaopen.org/pub/7np97zr5/download/pdf#page=9)",
           "sourceVersion": "Version of record, Journal of the Association for Consumer Research, 2017-04-01",
           "checks": [
             {
@@ -491,19 +489,19 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Two experiments with adults; the effect has not been tested in children here."
+          "certaintyWhy": "These experiments with students cannot tell us how children would perform."
         }
       ],
       "doi": "10.1086/691462"
     },
     {
       "id": "kushlev-2016-phone-notifications-inattention",
-      "title": "\"Silence Your Phones\"",
+      "title": "\"Silence Your Phones\": Smartphone Notifications Increase Inattention and Hyperactivity Symptoms",
       "publisher": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
       "published": "2016-05-07",
       "url": "https://doi.org/10.1145/2858036.2858359",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Canada",
       "method": "Each person spent one week with alerts on and phone nearby, and one week with alerts off and phone away.",
       "topics": [
         "attention-and-learning",
@@ -515,13 +513,12 @@
       ],
       "year": 2016,
       "design": "rct",
-      "country": "Not stated in the abstract",
-      "headline": "Adults felt less focused and more restless in a week with phone alerts on than in a week with them off.",
+      "country": "Canada",
+      "headline": "Students reported more restlessness and trouble concentrating during a week with alerts on and phones nearby than with alerts off and phones put away.",
       "authors": "Kushlev K, Proulx J, Dunn EW",
       "venue": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
-        "Adults, not children.",
-        "Self-reported outcomes."
+        "The students reported their own symptoms. The study did not test children."
       ],
       "verified": {
         "exists": "crossref",
@@ -531,12 +528,12 @@
       "claims": [
         {
           "id": "kushlev-2016-phone-notifications-inattention-1",
-          "statement": "Participants reported higher inattention and hyperactivity when phone alerts were on than when they were off.",
+          "statement": "Students reported more restlessness and trouble concentrating during a week with alerts on and phones nearby than with alerts off and phones put away.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "221 adults from the general population",
-          "geography": "Not stated in the abstract",
-          "period": "Published 2016",
-          "locator": "Abstract",
+          "population": "221 students from a Canadian university participant pool",
+          "geography": "Canada",
+          "period": "Two weeks",
+          "locator": "Methods, university recruitment and phone conditions https://static1.squarespace.com/static/57a40c19414fb54f51f8095f/t/685db0ed92b83242071d9055/1750970605979/2016%2BKushlevetal.%2BSilence%2BYour%2BPhones.pdf#page=1",
           "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
           "checks": [
             {
@@ -548,16 +545,16 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A small experiment with self-reported symptoms."
+          "certaintyWhy": "Both alerts and access changed, so the study cannot isolate the effect of alerts."
         },
         {
           "id": "kushlev-2016-phone-notifications-inattention-2",
-          "statement": "Higher inattention in turn predicted lower productivity and wellbeing.",
+          "statement": "Students who reported more difficulty concentrating also reported lower productivity and wellbeing.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "221 adults from the general population",
-          "geography": "Not stated in the abstract",
-          "period": "Published 2016",
-          "locator": "Abstract",
+          "population": "221 students from a Canadian university participant pool",
+          "geography": "Canada",
+          "period": "Two weeks",
+          "locator": "Results, self-reported productivity and wellbeing",
           "sourceVersion": "Version of record, Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016-05-07",
           "checks": [
             {
@@ -569,12 +566,12 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same study."
+          "certaintyWhy": "Students rated their own concentration, productivity and wellbeing."
         }
       ],
       "sample": {
         "n": 221,
-        "unit": "adults"
+        "unit": "university students"
       },
       "doi": "10.1145/2858036.2858359"
     },
@@ -592,18 +589,16 @@
         "phones-in-schools"
       ],
       "ages": [
-        "14-17",
         "parents"
       ],
       "year": 2014,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "Students who took notes on laptops understood less than those who wrote by hand, because they copied word for word.",
+      "headline": "University students using laptops copied more words directly. In these experiments they sometimes scored lower on questions about ideas. A later replication found no clear advantage for handwritten notes.",
       "authors": "Mueller PA, Oppenheimer DM",
       "venue": "Psychological Science",
       "caveats": [
-        "University students.",
-        "Lab lectures."
+        "The authors corrected data and analysis errors in 2018. These experiments used university lectures."
       ],
       "verified": {
         "exists": "crossref",
@@ -613,13 +608,13 @@
       "claims": [
         {
           "id": "mueller-2014-laptop-versus-longhand-notes-1",
-          "statement": "Students who took notes on laptops performed worse on conceptual questions than those who took notes by hand.",
+          "statement": "University students using laptops sometimes scored lower on questions about ideas than those writing by hand.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Students in three experiments",
+          "population": "University students in three experiments",
           "geography": "Not stated in the abstract",
           "period": "Published 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Psychological Science, 2014-06",
+          "locator": "Conceptual questions and later replication https://pubmed.ncbi.nlm.nih.gov/33539228/",
+          "sourceVersion": "Psychological Science, 2014, with the 2018 corrigendum on data and analysis errors https://doi.org/10.1177/0956797618781773",
           "checks": [
             {
               "by": "claude",
@@ -630,17 +625,17 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Three lab studies; replications have been mixed."
+          "certaintyWhy": "The results varied and may not apply to schoolchildren."
         },
         {
           "id": "mueller-2014-laptop-versus-longhand-notes-2",
-          "statement": "Laptop note-takers tended to transcribe lectures verbatim rather than put ideas in their own words.",
+          "statement": "University students using laptops copied more words directly.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Students in three experiments",
+          "population": "University students in three experiments",
           "geography": "Not stated in the abstract",
           "period": "Published 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Psychological Science, 2014-06",
+          "locator": "Comparison of students’ notes with lecture transcripts",
+          "sourceVersion": "Psychological Science, 2014, with the 2018 corrigendum on data and analysis errors https://doi.org/10.1177/0956797618781773",
           "checks": [
             {
               "by": "claude",
@@ -651,7 +646,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same studies."
+          "certaintyWhy": "Copying more words does not explain why scores differed."
         }
       ],
       "doi": "10.1177/0956797614524581"
@@ -681,8 +676,8 @@
       "authors": "Nikkelen SWC, Valkenburg PM, Huizinga M, Bushman BJ",
       "venue": "Developmental Psychology",
       "caveats": [
-        "Mostly observational, so direction is unclear.",
-        "Predates smartphones and short-video apps."
+        "Most studies were observational, so the direction of the link is unclear.",
+        "The review mainly reflects older forms of media. It cannot tell us about today’s short-video feeds."
       ],
       "verified": {
         "exists": "crossref",
@@ -696,8 +691,8 @@
           "question": "Do screens affect attention, ADHD symptoms and school results?",
           "population": "Children and adolescents in 45 studies",
           "geography": "International",
-          "period": "Studies to 2014",
-          "locator": "Abstract",
+          "period": "September 2013",
+          "locator": "Methods, database search and pooled results https://research.vu.nl/ws/portalfiles/portal/1252660/Nikkelen%20etal%20ADHD%202014.pdf#page=4",
           "sourceVersion": "Version of record, Developmental Psychology, 2014-09",
           "checks": [
             {
@@ -708,11 +703,11 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
+          "certainty": "limited",
           "certaintyWhy": "A small link from mostly observational studies."
         }
       ],
-      "lastSearch": "Studies to 2014",
+      "lastSearch": "September 2013",
       "doi": "10.1037/a0037318"
     },
     {
@@ -722,7 +717,7 @@
       "published": "2009-09-15",
       "url": "https://doi.org/10.1073/pnas.0903620106",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "United States",
       "method": "Compared heavy and light media multitaskers on standard tests of attention and task switching.",
       "topics": [
         "attention-and-learning"
@@ -732,13 +727,13 @@
       ],
       "year": 2009,
       "design": "experiment",
-      "country": "Not stated in the abstract",
+      "country": "United States",
       "headline": "People who juggled lots of media at once were more easily distracted and worse at switching tasks.",
       "authors": "Ophir E, Nass C, Wagner AD",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
-        "Compares groups; cannot show cause.",
-        "Small samples."
+        "The researchers compared small groups of US university students selected from a questionnaire. Other studies have had mixed results.",
+        "The comparison cannot show cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -750,10 +745,10 @@
           "id": "ophir-2009-media-multitaskers-control-1",
           "statement": "Heavy media multitaskers were more susceptible to distraction and performed worse on a test of task switching.",
           "question": "Do screens affect attention, ADHD symptoms and school results?",
-          "population": "Heavy and light media multitaskers",
-          "geography": "Not stated in the abstract",
+          "population": "US university students selected by questionnaire for heavy or light media multitasking",
+          "geography": "United States",
           "period": "Published 2009",
-          "locator": "Abstract",
+          "locator": "Group selection and attention tests. Replication work https://pubmed.ncbi.nlm.nih.gov/28840547/",
           "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2009-09-15",
           "checks": [
             {
@@ -844,12 +839,13 @@
       "year": 2024,
       "design": "longitudinal",
       "country": "Australia",
-      "headline": "When screens were on at home, toddlers heard fewer words and had fewer back-and-forth conversations with their parents.",
+      "headline": "At age three, each extra minute of screen time recorded was linked with about seven fewer adult words over the day, fewer sounds from the child and fewer turns in conversation.",
       "authors": "Brushe ME, Haag DG, Melhuish EC, Reilly S, Gregory T",
       "venue": "JAMA Pediatrics",
       "caveats": [
         "One sample of 220 Australian families.",
-        "Recordings picked up screen sound, so silent phone use by parents was not counted."
+        "Recordings picked up screen sound, so silent phone use by parents was not counted.",
+        "The estimate was 6.6 fewer adult words over the day (95% confidence interval from 1.5 to 11.7 fewer). It does not count words lost each time a screen came on."
       ],
       "verified": {
         "exists": "crossref",
@@ -859,7 +855,7 @@
       "claims": [
         {
           "id": "brushe-2024-parent-child-talk-1",
-          "statement": "At 36 months, each extra minute of screen time was linked with 6.6 fewer adult words heard by the child, along with fewer child vocalisations and conversational turns.",
+          "statement": "At age three, each extra minute of screen time recorded was linked with about seven fewer adult words over the day, fewer sounds from the child and fewer turns in conversation.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "Australian families recorded at home every 6 months from 12 to 36 months",
           "geography": "Australia",
@@ -875,11 +871,6 @@
             }
           ],
           "ben": null,
-          "figure": {
-            "value": 6.6,
-            "unit": "x",
-            "of": "fewer adult words per extra minute of screen time"
-          },
           "certainty": "limited",
           "certaintyWhy": "Objective all-day recordings, but one cohort of 220 families."
         }
@@ -888,8 +879,7 @@
         "n": 220,
         "unit": "families"
       },
-      "doi": "10.1001/jamapediatrics.2023.6790",
-      "keyClaim": "brushe-2024-parent-child-talk-1"
+      "doi": "10.1001/jamapediatrics.2023.6790"
     },
     {
       "id": "konrad-2021-mother-child-phone-interruption",
@@ -898,8 +888,8 @@
       "published": "2021-03-29",
       "url": "https://doi.org/10.3389/fpsyg.2021.616656",
       "kind": "study",
-      "where": "Not stated in the abstract",
-      "method": "Randomly interrupted mothers' play with their toddler by a smartphone task, a paper task, or no interruption.",
+      "where": "Germany",
+      "method": "Researchers compared uninterrupted play with a two-minute break to complete a questionnaire by phone or on paper.",
       "topics": [
         "early-language-and-technoference",
         "parents-own-use"
@@ -910,12 +900,12 @@
       ],
       "year": 2021,
       "design": "experiment",
-      "country": "Not stated in the abstract",
-      "headline": "Any interruption, phone or paper, made mothers less responsive to their toddlers, and toddlers tried harder to get attention.",
+      "country": "Germany",
+      "headline": "During a short questionnaire on a phone or on paper, mothers responded less to their toddlers, who made more positive bids for attention.",
       "authors": "Konrad C, Hillmann M, Rispler J, Niehaus L, Neuhoff L, Barr R",
       "venue": "Frontiers in Psychology",
       "caveats": [
-        "Small lab study.",
+        "The children were aged 20–22 months. The interruption lasted two minutes.",
         "The phone and paper interruptions had similar effects."
       ],
       "verified": {
@@ -926,12 +916,12 @@
       "claims": [
         {
           "id": "konrad-2021-mother-child-phone-interruption-1",
-          "statement": "Mothers were less responsive and taught less during both phone and paper interruptions, and toddlers made more bids for attention.",
+          "statement": "During a short questionnaire on a phone or on paper, mothers responded less to their toddlers, who made more positive bids for attention.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
-          "population": "Mothers and their 20 to 22 month old children",
-          "geography": "Not stated in the abstract",
+          "population": "Mothers and children aged 20–22 months",
+          "geography": "Germany",
           "period": "Published 2021",
-          "locator": "Abstract",
+          "locator": "Methods and results https://pmc.ncbi.nlm.nih.gov/articles/PMC8039320/",
           "sourceVersion": "Version of record, Frontiers in Psychology, 2021-03-29",
           "checks": [
             {
@@ -955,7 +945,7 @@
       "published": "2021-02",
       "url": "https://doi.org/10.1016/j.infbeh.2020.101513",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Germany",
       "method": "Parents showed toddlers new actions, with or without text-message interruptions, then toddlers were tested on copying them.",
       "topics": [
         "early-language-and-technoference",
@@ -967,13 +957,12 @@
       ],
       "year": 2021,
       "design": "experiment",
-      "country": "Not stated in the abstract",
-      "headline": "Toddlers still learned from parents despite short texting interruptions, but parents who relied heavily on their phones had toddlers who learned less.",
+      "country": "Germany",
+      "headline": "Babies could still copy actions after a brief texting interruption. Babies whose mothers reported relying more on their phones copied fewer actions overall.",
       "authors": "Konrad C, Berger-Hanke M, Hassel G, Barr R",
       "venue": "Infant Behavior and Development",
       "caveats": [
-        "Short lab interruptions.",
-        "Phone reliance was self-reported."
+        "The texting break was brief. The comparison of mothers’ reported phone reliance was observational and cannot establish cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -983,12 +972,12 @@
       "claims": [
         {
           "id": "konrad-2021-texting-imitation-learning-1",
-          "statement": "Toddlers learned the actions even with texting interruptions, but heavier maternal reliance on the smartphone was linked with poorer learning overall.",
+          "statement": "Babies could still copy actions after a brief texting interruption. Babies whose mothers reported relying more on their phones copied fewer actions overall.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
-          "population": "19-month-old toddlers and their parents",
-          "geography": "Not stated in the abstract",
+          "population": "90 babies aged 18–20 months and their mothers",
+          "geography": "Germany",
           "period": "Published 2021",
-          "locator": "Abstract",
+          "locator": "Methods and results https://elp.georgetown.edu/wp-content/uploads/2021/06/Konrad-et-al-2021.pdf#page=3",
           "sourceVersion": "Version of record, Infant Behavior and Development, 2021-02",
           "checks": [
             {
@@ -1004,7 +993,11 @@
         }
       ],
       "doi": "10.1016/j.infbeh.2020.101513",
-      "pmid": "33338985"
+      "pmid": "33338985",
+      "sample": {
+        "n": 90,
+        "unit": "babies aged 18–20 months"
+      }
     },
     {
       "id": "stockdale-2020-phone-still-face-infants",
@@ -1026,12 +1019,13 @@
       "year": 2020,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "When parents turned to their phones mid-play, babies became distressed and often did not fully settle when play resumed.",
+      "headline": "In a lab game, babies often became upset when parents stopped responding to look at a phone. Some were still upset when play resumed.",
       "authors": "Stockdale LA, Porter CL, Coyne SM, Essig LW, Booth M, Keenan‐Kroff S et al.",
       "venue": "Infancy",
       "caveats": [
         "A lab task, not everyday family life.",
-        "Does not show long-term effects."
+        "Does not show long-term effects.",
+        "The test cannot separate the phone from the pause in interaction."
       ],
       "verified": {
         "exists": "crossref",
@@ -1041,7 +1035,7 @@
       "claims": [
         {
           "id": "stockdale-2020-phone-still-face-infants-1",
-          "statement": "Babies showed more distress and less positive emotion while their parent was absorbed in a phone, and often did not return to their earlier mood afterwards.",
+          "statement": "In a lab game, babies often became upset when parents stopped responding to look at a phone. Some were still upset when play resumed.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "Babies and their parents in a lab task",
           "geography": "Not stated in the abstract",
@@ -1074,7 +1068,7 @@
       "published": "2020-06-01",
       "url": "https://doi.org/10.1089/cyber.2019.0512",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Sweden",
       "method": "Online questionnaire on family device interruptions and children's behaviour.",
       "topics": [
         "early-language-and-technoference",
@@ -1082,12 +1076,13 @@
       ],
       "ages": [
         "0-4",
+        "5-7",
         "parents"
       ],
       "year": 2020,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "Young children whose parents said their own device use often interrupted family time showed more behaviour problems.",
+      "country": "Sweden",
+      "headline": "In a Swedish survey, parents who reported more interruptions from their own devices also reported more behaviour difficulties in their four- and five-year-olds.",
       "authors": "Sundqvist A, Heimann M, Koch FS",
       "venue": "Cyberpsychology, Behavior, and Social Networking",
       "caveats": [
@@ -1102,10 +1097,10 @@
       "claims": [
         {
           "id": "sundqvist-2020-family-technoference-behaviour-1",
-          "statement": "More technoference caused by parents' own device use was linked with more behaviour problems in their 4 to 5 year olds.",
+          "statement": "In a Swedish survey, parents who reported more interruptions from their own devices also reported more behaviour difficulties in their four- and five-year-olds.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "Parents of 4 to 5 year olds",
-          "geography": "Not stated in the abstract",
+          "geography": "Sweden",
           "period": "Published 2020",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Cyberpsychology, Behavior, and Social Networking, 2020-06-01",
@@ -1148,12 +1143,13 @@
       "year": 2009,
       "design": "longitudinal",
       "country": "Not stated in the abstract",
-      "headline": "Every hour of TV audible at home meant fewer adult words, fewer baby sounds and fewer back-and-forth conversations.",
+      "headline": "In recordings of children aged two months to four years, more audible TV went with fewer adult words, child sounds and turns in conversation.",
       "authors": "Christakis DA, Gilkerson J, Richards JA, Zimmerman FJ, Garrison MM, Xu D et al.",
       "venue": "Archives of Pediatrics & Adolescent Medicine",
       "caveats": [
         "Observational.",
-        "Recorded television sound only, not other screens."
+        "Recorded television sound only, not other screens.",
+        "Five authors worked at the LENA Foundation, which developed the recording system."
       ],
       "verified": {
         "exists": "crossref",
@@ -1163,12 +1159,12 @@
       "claims": [
         {
           "id": "christakis-2009-audible-tv-conversational-turns-1",
-          "statement": "Each hour of audible television was linked with fewer child vocalisations and conversational turns, and fewer words from adults.",
+          "statement": "In recordings of children aged two months to four years, more audible TV went with fewer adult words, child sounds and turns in conversation.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "Young children wearing audio recorders on random days for up to two years",
           "geography": "Not stated in the abstract",
           "period": "Published 2009",
-          "locator": "Abstract",
+          "locator": "Abstract and author affiliations",
           "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2009-06-01",
           "checks": [
             {
@@ -1179,8 +1175,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Objective audio recordings over many days, though observational."
+          "certainty": "limited",
+          "certaintyWhy": "Recordings from one group of families cannot show what caused the differences."
         }
       ],
       "sample": {
@@ -1329,12 +1325,13 @@
       "year": 2007,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "Toddlers learned new words best from a live adult sharing their attention, and much less from television.",
+      "headline": "Toddlers learned words best when an adult named what they were looking at in person. The youngest struggled to learn them from a children’s TV clip.",
       "authors": "Krcmar M, Grela B, Lin K",
       "venue": "Media Psychology",
       "caveats": [
         "Small sample.",
-        "Single session."
+        "Single session.",
+        "The researchers also tested a speaker on screen. The results cannot be applied to all TV."
       ],
       "verified": {
         "exists": "crossref",
@@ -1344,7 +1341,7 @@
       "claims": [
         {
           "id": "krcmar-2007-toddlers-vocabulary-from-tv-1",
-          "statement": "Toddlers were most successful at learning new words when a live adult named the object while they were paying attention, and significantly less successful from television.",
+          "statement": "Toddlers learned words best when an adult named what they were looking at in person. The youngest struggled to learn them from a children’s TV clip.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "48 toddlers aged 15 to 24 months",
           "geography": "Not stated in the abstract",
@@ -1389,7 +1386,7 @@
       "year": 2003,
       "design": "experiment",
       "country": "United States",
-      "headline": "Babies learned the sounds of a new language from a live person, but not from the same person on video.",
+      "headline": "In a small US experiment, nine-month-olds were better at telling Mandarin sounds apart after live sessions than the comparison group. The researchers found no improvement after recordings.",
       "authors": "Kuhl PK, Tsao FM, Liu HM",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
@@ -1404,7 +1401,7 @@
       "claims": [
         {
           "id": "kuhl-2003-infants-learn-from-live-not-recorded-1",
-          "statement": "Live exposure to Mandarin reversed the usual decline in telling apart its sounds, while recorded exposure without interaction had no effect.",
+          "statement": "In a small US experiment, nine-month-olds were better at telling Mandarin sounds apart after live sessions than the comparison group. The researchers found no improvement after recordings.",
           "question": "Do screens and our own phones affect how young children learn to talk?",
           "population": "9-month-old American babies",
           "geography": "United States",
@@ -1420,8 +1417,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A classic, well-controlled experiment; small groups."
+          "certainty": "limited",
+          "certaintyWhy": "The experiment tested small groups of babies on one set of speech sounds."
         }
       ],
       "doi": "10.1073/pnas.1532872100"
@@ -1446,12 +1443,13 @@
       "year": 2022,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "The link between violent games and later aggression appeared strongest in early adolescence, peaking around fourteen.",
+      "headline": "The small link between violent games and later aggression appeared strongest in studies of early teenagers.",
       "authors": "Burkhardt J, Lenhard W",
       "venue": "Media Psychology",
       "caveats": [
         "The effect shrank once earlier aggression was accounted for.",
-        "Findings are disputed by other meta-analyses."
+        "Findings are disputed by other meta-analyses.",
+        "The age comparison was between samples. It cannot identify a threshold for one child."
       ],
       "verified": {
         "exists": "crossref",
@@ -1461,12 +1459,12 @@
       "claims": [
         {
           "id": "burkhardt-2022-violent-games-age-1",
-          "statement": "Violent game play was linked with later physical aggression, and the effect peaked around age 14.",
+          "statement": "The small link between violent games and later aggression appeared strongest in studies of early teenagers.",
           "question": "Is gaming good or bad for children?",
           "population": "Participants in 21 longitudinal studies",
           "geography": "International",
-          "period": "Studies to 2021",
-          "locator": "Abstract",
+          "period": "August 2020",
+          "locator": "Methods, last database search and analysis by age",
           "sourceVersion": "Version of record, Media Psychology, 2022-05-04",
           "checks": [
             {
@@ -1481,7 +1479,7 @@
           "certaintyWhy": "Longitudinal studies, but effect sizes are disputed across research groups."
         }
       ],
-      "lastSearch": "Studies to 2021",
+      "lastSearch": "August 2020",
       "sample": {
         "n": 15836,
         "unit": "participants in 21 studies"
@@ -1496,7 +1494,7 @@
       "url": "https://doi.org/10.1001/jamanetworkopen.2022.35721",
       "kind": "study",
       "where": "United States",
-      "method": "Compared children who gamed 21 or more hours a week with non-gamers on brain-scan tasks of attention and memory.",
+      "method": "Compared children reporting at least 21 hours of gaming a week with those reporting none on tests of stopping a response and remembering information, and on parent reports.",
       "topics": [
         "gaming",
         "attention-and-learning"
@@ -1507,12 +1505,12 @@
       "year": 2022,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "Nine- and ten-year-olds who gamed a lot did slightly better on attention and memory tasks, but also had more attention and mood problems reported.",
+      "headline": "Children who reported gaming at least twenty-one hours a week scored slightly better on tests of stopping a response and remembering information than those reporting no gaming. Parents also reported more attention difficulties and symptoms of depression in that group.",
       "authors": "Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP",
       "venue": "JAMA Network Open",
       "caveats": [
-        "A snapshot, not a trial.",
-        "The differences in task performance were very small."
+        "The combined sample was 2,217 children. The test of stopping a response involved 1,807 children and the memory test involved 2,078.",
+        "Neither difference proves cause. The journal retracted and replaced the original article in April 2023. These results come from the replacement."
       ],
       "verified": {
         "exists": "crossref",
@@ -1522,13 +1520,13 @@
       "claims": [
         {
           "id": "chaarani-2022-gaming-cognition-1",
-          "statement": "Children who gamed 21 or more hours a week performed slightly better on attention and working memory tasks than non-gamers, with very small differences.",
+          "statement": "Children who reported gaming at least twenty-one hours a week scored slightly better on tests of stopping a response and remembering information than those reporting no gaming.",
           "question": "Is gaming good or bad for children?",
-          "population": "US 9 and 10 year olds in the ABCD Study",
+          "population": "US children aged 9–10 in the ABCD Study, 1,807 tested on stopping a response and 2,078 on remembering information",
           "geography": "United States",
           "period": "ABCD baseline",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Network Open, 2022-10-24",
+          "locator": "Replacement, task performance results",
+          "sourceVersion": "JAMA Network Open, 2022, retracted and replaced on 10 April 2023 https://pmc.ncbi.nlm.nih.gov/articles/PMC12360715/",
           "checks": [
             {
               "by": "claude",
@@ -1539,17 +1537,18 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A snapshot comparison of two groups."
+          "certaintyWhy": "These were small differences in a snapshot comparison. Neither result proves cause.",
+          "denominator": "1,807 for stopping a response and 2,078 for remembering information, from 2,217 children overall"
         },
         {
           "id": "chaarani-2022-gaming-cognition-2",
-          "statement": "The heavy gamers also had higher parent-reported attention problems and depression scores.",
+          "statement": "Parents reported more attention difficulties and symptoms of depression among children reporting at least twenty-one hours of gaming a week than among those reporting none.",
           "question": "Is gaming good or bad for children?",
-          "population": "US 9 and 10 year olds in the ABCD Study",
+          "population": "Parents of US children aged 9–10 in the ABCD Study gaming comparison",
           "geography": "United States",
           "period": "ABCD baseline",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Network Open, 2022-10-24",
+          "locator": "Replacement, parent-reported attention and depression scores",
+          "sourceVersion": "JAMA Network Open, 2022, retracted and replaced on 10 April 2023 https://pmc.ncbi.nlm.nih.gov/articles/PMC12360715/",
           "checks": [
             {
               "by": "claude",
@@ -1565,9 +1564,10 @@
       ],
       "sample": {
         "n": 2217,
-        "unit": "children aged 9 to 10"
+        "unit": "children aged 9 to 10 across both tests"
       },
-      "doi": "10.1001/jamanetworkopen.2022.35721"
+      "doi": "10.1001/jamanetworkopen.2022.35721",
+      "updated": "2023-04-10"
     },
     {
       "id": "gao-2022-gaming-disorder-prevalence",
@@ -1588,12 +1588,12 @@
       "year": 2022,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "A minority of teenagers show signs of gaming disorder, and it goes with stress, family problems, bullying and low mood.",
+      "headline": "Estimates of internet gaming disorder among teenagers varied widely between studies.",
       "authors": "Gao YX, Wang JY, Dong GH",
       "venue": "Journal of Psychiatric Research",
       "caveats": [
-        "Screening questionnaires overestimate compared with clinical diagnosis.",
-        "Results varied a lot between studies and countries."
+        "The total includes young adults. The adolescent sample size was unavailable in the summary.",
+        "These links do not show what caused the difficulties."
       ],
       "verified": {
         "exists": "crossref",
@@ -1603,12 +1603,12 @@
       "claims": [
         {
           "id": "gao-2022-gaming-disorder-prevalence-1",
-          "statement": "An estimated 8.8% of adolescents met criteria for internet gaming disorder.",
+          "statement": "Across the adolescent samples, an estimated 8.8% met the studies’ criteria for internet gaming disorder. Results varied widely and a questionnaire cannot diagnose a child.",
           "question": "Is gaming good or bad for children?",
-          "population": "Adolescents and young adults in 33 countries",
+          "population": "Adolescents in the adolescent samples only",
           "geography": "International",
           "period": "Studies to May 2021",
-          "locator": "Abstract",
+          "locator": "Abstract, adolescent prevalence estimate. Adolescent-only denominator unverified, so the estimate is held from charts.",
           "sourceVersion": "Version of record, Journal of Psychiatric Research, 2022-10",
           "checks": [
             {
@@ -1619,16 +1619,13 @@
             }
           ],
           "ben": null,
-          "denominator": "Adolescents in 155 reports from 33 countries",
-          "figure": {
-            "value": 8.8,
-            "unit": "%",
-            "of": "of adolescents met gaming disorder criteria"
-          }
+          "denominator": "Adolescent samples only. Subgroup size unverified.",
+          "certainty": "mixed",
+          "certaintyWhy": "The estimate of 8.8% covers adolescent samples only. Results varied widely and a questionnaire cannot diagnose a child."
         },
         {
           "id": "gao-2022-gaming-disorder-prevalence-2",
-          "statement": "Stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression were among the linked risk factors.",
+          "statement": "Internet gaming disorder was linked with stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression.",
           "question": "Is gaming good or bad for children?",
           "population": "Adolescents and young adults in 33 countries",
           "geography": "International",
@@ -1644,18 +1641,17 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Consistent across many studies, but most were surveys using screening questionnaires."
+          "certainty": "limited",
+          "certaintyWhy": "Most studies used questionnaires and cannot show which came first."
         }
       ],
       "lastSearch": "Studies to May 2021",
       "sample": {
         "n": 407620,
-        "unit": "participants in 155 reports"
+        "unit": "adolescents and young adults in 155 reports across the whole review"
       },
       "doi": "10.1016/j.jpsychires.2022.06.049",
-      "pmid": "35926424",
-      "keyClaim": "gao-2022-gaming-disorder-prevalence-1"
+      "pmid": "35926424"
     },
     {
       "id": "pasqualotto-2022-video-game-reading",
@@ -1671,17 +1667,19 @@
         "attention-and-learning"
       ],
       "ages": [
-        "8-10"
+        "8-10",
+        "11-13"
       ],
       "year": 2022,
       "design": "rct",
       "country": "Not stated in the abstract",
-      "headline": "A specially designed action video game improved children's reading, attention and planning, and the reading gains lasted six months.",
+      "headline": "Children aged eight to twelve who played a training game improved their reading in Italian. The gains were still there six months later.",
       "authors": "Pasqualotto A, Altarelli I, De Angeli A, Menestrina Z, Bavelier D, Venuti P",
       "venue": "Nature Human Behaviour",
       "caveats": [
-        "A purpose-built training game, not the games most children play.",
-        "One trial in one country."
+        "This trial tested one specially designed game. A correction addressed a duplicated plot.",
+        "Three authors filed a patent covering parts of the game. One helped found Akili Interactive and served on its scientific board.",
+        "These commercial interests do not establish who funded the trial."
       ],
       "verified": {
         "exists": "crossref",
@@ -1691,13 +1689,13 @@
       "claims": [
         {
           "id": "pasqualotto-2022-video-game-reading-1",
-          "statement": "Children who played the training game improved in reading, attention and planning, and the reading gains were still there six months later.",
+          "statement": "Children aged 8–12 who played the training game improved in reading in Italian, attention and planning. The reading gains were still there six months later.",
           "question": "Is gaming good or bad for children?",
-          "population": "Typically reading primary school children",
+          "population": "Children aged 8–12 reading in Italian",
           "geography": "Not stated in the abstract",
           "period": "Published 2022",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Nature Human Behaviour, 2022-01-17",
+          "locator": "Reading outcomes at six months and competing interests",
+          "sourceVersion": "Nature Human Behaviour, 2022, with correction to duplicated plot https://doi.org/10.1038/s41562-022-01380-0",
           "checks": [
             {
               "by": "claude",
@@ -1713,7 +1711,7 @@
       ],
       "sample": {
         "n": 151,
-        "unit": "children"
+        "unit": "children aged 8–12"
       },
       "doi": "10.1038/s41562-021-01254-x",
       "pmid": "35039655"
@@ -1731,18 +1729,16 @@
         "gaming"
       ],
       "ages": [
-        "parents",
-        "14-17"
+        "parents"
       ],
       "year": 2022,
       "design": "longitudinal",
       "country": "International",
-      "headline": "Using real play data instead of guesses, researchers found little sign that time spent gaming affects wellbeing, though why people play may matter.",
+      "headline": "Over six weeks, adults’ recorded gaming time showed little link to changes in how they said they felt.",
       "authors": "Vuorre M, Johannes N, Magnusson K, Przybylski AK",
       "venue": "Royal Society Open Science",
       "caveats": [
-        "Players were adults, not children.",
-        "Six weeks of data, from players who agreed to take part."
+        "Seven publishers supplied play records. The study relied on volunteers and their own reports of wellbeing."
       ],
       "verified": {
         "exists": "crossref",
@@ -1752,7 +1748,7 @@
       "claims": [
         {
           "id": "vuorre-2022-gaming-telemetry-1",
-          "statement": "There was little to no evidence of a causal link between time spent playing and wellbeing; players' motivations seemed to matter more.",
+          "statement": "Over six weeks, adults’ recorded gaming time showed little link to changes in how they said they felt.",
           "question": "Is gaming good or bad for children?",
           "population": "Adult players of seven games from seven publishers",
           "geography": "International",
@@ -1768,13 +1764,13 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Objective play data, but adults only and six weeks."
+          "certainty": "limited",
+          "certaintyWhy": "Six weeks of data from adult volunteers tell us little about children."
         }
       ],
       "sample": {
         "n": 38935,
-        "unit": "players"
+        "unit": "adult players"
       },
       "doi": "10.1098/rsos.220411"
     },
@@ -1791,18 +1787,17 @@
         "gaming"
       ],
       "ages": [
-        "parents",
-        "14-17"
+        "parents"
       ],
       "year": 2021,
       "design": "cross-sectional",
       "country": "International",
-      "headline": "In two popular games, more play time went with slightly better mood, not worse.",
+      "headline": "Across two games, adult players who spent more time playing reported slightly higher wellbeing.",
       "authors": "Johannes N, Vuorre M, Przybylski AK",
       "venue": "Royal Society Open Science",
       "caveats": [
-        "Adults only, two games.",
-        "A snapshot, so it cannot show cause."
+        "Electronic Arts and Nintendo of America provided technical help and play data. Adult players in two games reported their own wellbeing.",
+        "This was support in kind. A single snapshot cannot show cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -1812,7 +1807,7 @@
       "claims": [
         {
           "id": "johannes-2021-gaming-wellbeing-1",
-          "statement": "Play time had a small positive link with players' day-to-day wellbeing.",
+          "statement": "Play time had a small positive link with adult players’ reported wellbeing.",
           "question": "Is gaming good or bad for children?",
           "population": "Adult players of two popular games",
           "geography": "International",
@@ -1856,11 +1851,11 @@
       "design": "meta-analysis",
       "country": "International",
       "headline": "A small minority of people meet criteria for gaming disorder, and estimates vary a lot depending on the questionnaire used.",
-      "authors": "Stevens MW, Dorstyn D, Delfabbro PH, King DL",
+      "authors": "Stevens MWR, Dorstyn D, Delfabbro PH, King DL",
       "venue": "Australian & New Zealand Journal of Psychiatry",
       "caveats": [
-        "The questionnaire used explained most of the difference between studies.",
-        "Teenage samples and lower cut-offs gave higher estimates."
+        "The corrected analysis excluded two ineligible studies.",
+        "Different questionnaires and cut-offs gave different estimates."
       ],
       "verified": {
         "exists": "crossref",
@@ -1870,13 +1865,13 @@
       "claims": [
         {
           "id": "stevens-2021-gaming-disorder-prevalence-1",
-          "statement": "Worldwide, about 3.05% of people met criteria for gaming disorder, or 1.96% in the best-sampled studies.",
+          "statement": "Across the studies, an estimated 2.96% met the criteria used for gaming disorder. Estimates varied widely with the questionnaire.",
           "question": "Is gaming good or bad for children?",
           "population": "General population samples worldwide",
           "geography": "International",
-          "period": "Studies available in 2020",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Australian & New Zealand Journal of Psychiatry, 2021-06",
+          "period": "2009–2019",
+          "locator": "Corrigendum, corrected pooled prevalence",
+          "sourceVersion": "Australian & New Zealand Journal of Psychiatry, 2021. Corrected analysis after two ineligible studies were removed https://doi.org/10.1177/00048674221137011",
           "checks": [
             {
               "by": "claude",
@@ -1888,22 +1883,22 @@
           "ben": null,
           "denominator": "People in general-population samples worldwide",
           "figure": {
-            "value": 3.05,
+            "value": 2.96,
             "unit": "%",
-            "of": "of people"
+            "of": "met the studies’ criteria for gaming disorder"
           },
           "certainty": "mixed",
-          "certaintyWhy": "Estimates varied enormously, mostly because of which screening tool was used."
+          "certaintyWhy": "Studies used different questionnaires and cut-offs, so the estimates varied widely."
         },
         {
           "id": "stevens-2021-gaming-disorder-prevalence-2",
-          "statement": "Gaming disorder was about two and a half times as common in males as in females.",
+          "statement": "The estimate for males was about 2.3 times that for females.",
           "question": "Is gaming good or bad for children?",
           "population": "General population samples worldwide",
           "geography": "International",
-          "period": "Studies available in 2020",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Australian & New Zealand Journal of Psychiatry, 2021-06",
+          "period": "2009–2019",
+          "locator": "Corrigendum, corrected male-to-female ratio",
+          "sourceVersion": "Australian & New Zealand Journal of Psychiatry, 2021. Corrected analysis after two ineligible studies were removed https://doi.org/10.1177/00048674221137011",
           "checks": [
             {
               "by": "claude",
@@ -1913,8 +1908,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Consistent direction, but based on varied questionnaires."
+          "certainty": "limited",
+          "certaintyWhy": "The estimated ratio depends on the questionnaires used."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -1929,7 +1924,7 @@
       "url": "https://doi.org/10.1177/1745691620927666",
       "kind": "research-review",
       "where": "International",
-      "method": "Re-ran the meta-analysis behind a 2015 American Psychological Association statement on violent games.",
+      "method": "Reassessment of the studies behind the American Psychological Association’s 2015 report on violent media.",
       "topics": [
         "gaming"
       ],
@@ -1941,12 +1936,12 @@
       "year": 2020,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "A re-analysis found the links between violent games and aggressive behaviour were negligible, and warned the earlier statement overstated them.",
+      "headline": "The authors reassessed the studies behind the APA report and questioned which studies had been included.",
       "authors": "Ferguson CJ, Copenhaver A, Markey P",
       "venue": "Perspectives on Psychological Science",
       "caveats": [
-        "This is a contested area with strong disagreement between research groups.",
-        "Re-analyses depend on which studies are included."
+        "The authors had difficulty reproducing the original dataset. The findings depend on which studies were included.",
+        "Research groups disagree about the size of these links."
       ],
       "verified": {
         "exists": "crossref",
@@ -1960,7 +1955,7 @@
           "question": "Is gaming good or bad for children?",
           "population": "Studies in the American Psychological Association's 2015 task-force review",
           "geography": "International",
-          "period": "Studies to 2015",
+          "period": "2015 APA report",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Perspectives on Psychological Science, 2020-11",
           "checks": [
@@ -1973,10 +1968,10 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Researchers disagree sharply on this question; this is one side of the debate."
+          "certaintyWhy": "The authors found very small links with aggressive behaviour. Other reviews have reported larger links."
         }
       ],
-      "lastSearch": "Studies to 2015",
+      "lastSearch": "Not stated",
       "doi": "10.1177/1745691620927666"
     },
     {
@@ -1987,7 +1982,7 @@
       "url": "https://doi.org/10.1098/rsos.171474",
       "kind": "study",
       "where": "United Kingdom",
-      "method": "A preregistered study linking officially rated violent game play with carers' reports of aggressive behaviour.",
+      "method": "Preregistered comparison of violence ratings for games teenagers said they played with carers’ reports of aggressive behaviour.",
       "topics": [
         "gaming"
       ],
@@ -1997,7 +1992,7 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "United Kingdom",
-      "headline": "Teenagers who played violent games were no more aggressive, by their carers' accounts, in a preregistered study.",
+      "headline": "In this UK survey, researchers found no clear link between the violence ratings of games teenagers said they played and aggression reported by carers.",
       "authors": "Przybylski AK, Weinstein N",
       "venue": "Royal Society Open Science",
       "caveats": [
@@ -2012,7 +2007,7 @@
       "claims": [
         {
           "id": "przybylski-2019-violent-games-registered-report-1",
-          "statement": "Recent violent game play was not related to carer-rated aggressive behaviour, with no tipping point, following a preregistered analysis plan.",
+          "statement": "In this UK survey, researchers found no clear link between the violence ratings of games teenagers said they played and aggression reported by carers.",
           "question": "Is gaming good or bad for children?",
           "population": "1,004 British 14 and 15 year olds and an equal number of their carers",
           "geography": "United Kingdom",
@@ -2028,8 +2023,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Preregistered and large, but a single snapshot."
+          "certainty": "limited",
+          "certaintyWhy": "This survey measured both at one point in time."
         }
       ],
       "sample": {
@@ -2058,12 +2053,13 @@
       "year": 2018,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Playing action video games improves some attention and spatial skills, though published studies probably overstate the effect.",
+      "headline": "Mostly young adults trained on action games made small gains on some attention and spatial tests compared with people trained on other games.",
       "authors": "Bediou B, Adams DM, Mayer RE, Tipton E, Green CS, Bavelier D",
       "venue": "Psychological Bulletin",
       "caveats": [
-        "Mostly young adults, not children.",
-        "The authors estimate published effects are about 30% larger than the full literature."
+        "The average training difference was about 0.34 standard deviations. Most participants were young adults.",
+        "The authors estimate published effects are about 30% larger than the full literature.",
+        "A correction addressed overlap between groups of participants and checked how this affected the results."
       ],
       "verified": {
         "exists": "crossref",
@@ -2073,13 +2069,13 @@
       "claims": [
         {
           "id": "bediou-2018-action-games-1",
-          "statement": "Action video game training improved thinking skills by about a third of a standard deviation compared with other games, mainly attention and spatial skills.",
+          "statement": "Compared with training on other games, action game training was linked to gains of about 0.34 standard deviations on average, mainly on attention and spatial tests.",
           "question": "Is gaming good or bad for children?",
           "population": "Mostly young adults in action video game studies",
           "geography": "International",
-          "period": "Studies available in 2017",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Psychological Bulletin, 2018-01",
+          "period": "Studies from 2000 to 2015",
+          "locator": "Training comparisons and publication bias analysis, with corrected sensitivity checks",
+          "sourceVersion": "Psychological Bulletin, 2018, with correction on overlapping participants and sensitivity checks https://doi.org/10.1037/bul0000168",
           "checks": [
             {
               "by": "claude",
@@ -2089,8 +2085,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Includes trials, but publication bias may inflate effects by about 30%."
+          "certainty": "limited",
+          "certaintyWhy": "Publication bias may overstate gains and few participants were children."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -2104,7 +2100,7 @@
       "url": "https://doi.org/10.1073/pnas.1611617114",
       "kind": "research-review",
       "where": "International",
-      "method": "Pooled every long-term study of violent game play and later physical aggression, allowing for earlier aggression.",
+      "method": "Pooled 24 longitudinal studies of violent game play and later physical aggression, allowing for earlier aggression.",
       "topics": [
         "gaming"
       ],
@@ -2120,8 +2116,8 @@
       "authors": "Prescott AT, Sargent JD, Hull JG",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
-        "The effect is small.",
-        "Other meta-analyses, using different methods, find negligible effects on aggressive behaviour."
+        "The researchers combined 24 studies in which the average ages ranged from nine to nineteen. The small link remained after accounting for earlier aggression.",
+        "Other reviews using different methods found much smaller links."
       ],
       "verified": {
         "exists": "crossref",
@@ -2131,9 +2127,9 @@
       "claims": [
         {
           "id": "prescott-2018-violent-games-aggression-1",
-          "statement": "Violent video game play was linked with a small increase in later physical aggression, after allowing for earlier aggression.",
+          "statement": "The researchers combined 24 studies in which the average ages ranged from nine to nineteen. The small link with later physical aggression remained after accounting for earlier aggression.",
           "question": "Is gaming good or bad for children?",
-          "population": "Young people aged 9 to 19 in 24 studies followed over time",
+          "population": "Participants in 24 studies with average ages ranging from 9 to 19",
           "geography": "International",
           "period": "Studies to 2017",
           "locator": "Abstract",
@@ -2249,24 +2245,22 @@
       "published": "2017-03-01",
       "url": "https://doi.org/10.1176/appi.ajp.2016.16020224",
       "kind": "survey",
-      "where": "International",
-      "method": "Four pre-registered surveys estimating how many people meet criteria for internet gaming disorder and how it affects health.",
+      "where": "United States, United Kingdom, Canada and Germany",
+      "method": "Four preregistered surveys of adults using questionnaires on symptoms of internet gaming disorder.",
       "topics": [
         "gaming"
       ],
       "ages": [
-        "14-17",
         "parents"
       ],
       "year": 2017,
       "design": "survey",
-      "country": "International",
-      "headline": "Most gamers show no signs of gaming disorder, and only a very small share of people may qualify for a diagnosis.",
+      "country": "United States, United Kingdom, Canada and Germany",
+      "headline": "Most adult players reported no symptoms. A small minority of adults might have met the proposed criteria for internet gaming disorder.",
       "authors": "Przybylski AK, Weinstein N, Murayama K",
       "venue": "American Journal of Psychiatry",
       "caveats": [
-        "Survey-based estimates.",
-        "Links to health outcomes were mixed."
+        "Questionnaires did not establish clinical diagnoses. Links to health outcomes were mixed."
       ],
       "verified": {
         "exists": "crossref",
@@ -2276,12 +2270,12 @@
       "claims": [
         {
           "id": "przybylski-2017-gaming-disorder-clinical-relevance-1",
-          "statement": "More than two out of three people who played games reported no symptoms of internet gaming disorder.",
+          "statement": "Most adult players reported no symptoms of internet gaming disorder.",
           "question": "Is gaming good or bad for children?",
-          "population": "Large international samples in four pre-registered surveys",
-          "geography": "International",
+          "population": "Adult players in four surveys",
+          "geography": "United States, United Kingdom, Canada and Germany",
           "period": "Published 2017",
-          "locator": "Abstract",
+          "locator": "Methods, four adult surveys https://motivationsciencelab.com/wp-content/uploads/2022/02/Przybylski_etal_2017_InternetGamingDisorder.pdf#page=2",
           "sourceVersion": "Version of record, American Journal of Psychiatry, 2017-03-01",
           "checks": [
             {
@@ -2292,17 +2286,17 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Large pre-registered surveys."
+          "certainty": "limited",
+          "certaintyWhy": "These surveys involved adults and cannot tell us how common symptoms are in children."
         },
         {
           "id": "przybylski-2017-gaming-disorder-clinical-relevance-2",
-          "statement": "Between 0.3% and 1.0% of the general population might qualify for a diagnosis of internet gaming disorder.",
+          "statement": "Across these surveys, about 0.3% to 1% of adults might have met the proposed criteria for internet gaming disorder.",
           "question": "Is gaming good or bad for children?",
-          "population": "Large international samples in four pre-registered surveys",
-          "geography": "International",
+          "population": "Adults in four surveys",
+          "geography": "United States, United Kingdom, Canada and Germany",
           "period": "Published 2017",
-          "locator": "Abstract",
+          "locator": "Survey results for the proposed internet gaming disorder criteria",
           "sourceVersion": "Version of record, American Journal of Psychiatry, 2017-03-01",
           "checks": [
             {
@@ -2313,22 +2307,16 @@
             }
           ],
           "ben": null,
-          "denominator": "General population across four surveys",
-          "figure": {
-            "value": 1.0,
-            "unit": "%",
-            "of": "might qualify for gaming disorder at most"
-          },
-          "certainty": "mixed",
-          "certaintyWhy": "Estimates depend on how the criteria are applied."
+          "denominator": "Adults across four surveys",
+          "certainty": "limited",
+          "certaintyWhy": "The questionnaires did not establish clinical diagnoses or assess children."
         }
       ],
       "sample": {
         "n": 18932,
-        "unit": "participants in four surveys"
+        "unit": "adults in four surveys"
       },
-      "doi": "10.1176/appi.ajp.2016.16020224",
-      "keyClaim": "przybylski-2017-gaming-disorder-clinical-relevance-2"
+      "doi": "10.1176/appi.ajp.2016.16020224"
     },
     {
       "id": "ferguson-2015-video-games-children-meta",
@@ -2338,7 +2326,7 @@
       "url": "https://doi.org/10.1177/1745691615592234",
       "kind": "research-review",
       "where": "International",
-      "method": "Meta-analysis of the effects of video games, violent and non-violent, on children's aggression, mental health, kindness and schoolwork.",
+      "method": "Meta-analysis of links between gaming and children’s behaviour, mood, attention and school results.",
       "topics": [
         "gaming"
       ],
@@ -2351,7 +2339,7 @@
       "year": 2015,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Video games had minimal effects on children's aggression, mood, kindness, attention or schoolwork.",
+      "headline": "Across these studies, gaming had very small links with children’s aggression, helping others, mood, attention and school results.",
       "authors": "Ferguson CJ",
       "venue": "Perspectives on Psychological Science",
       "caveats": [
@@ -2366,7 +2354,7 @@
       "claims": [
         {
           "id": "ferguson-2015-video-games-children-meta-1",
-          "statement": "Effects of video games on aggression, prosocial behaviour, school performance, depressive symptoms and attention problems were all minimal.",
+          "statement": "Across these studies, gaming had very small links with children’s aggression, helping others, mood, attention and school results.",
           "question": "Is gaming good or bad for children?",
           "population": "Children and teenagers in 101 studies",
           "geography": "International",
@@ -2383,7 +2371,7 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Many studies, but publication bias remains a problem for aggression research."
+          "certaintyWhy": "Reviews disagree about the size of the links, and publication bias may affect the findings."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -2411,9 +2399,9 @@
         "14-17"
       ],
       "year": 2014,
-      "design": "systematic-review",
+      "design": "report",
       "country": "International",
-      "headline": "A widely cited review argued that video games can bring thinking, emotional and social benefits, and called for more testing of them.",
+      "headline": "The authors suggested that some games could help children practise thinking and social skills. They called for studies to test these ideas.",
       "authors": "Granic I, Lobel A, Engels RCME",
       "venue": "American Psychologist",
       "caveats": [
@@ -2428,7 +2416,7 @@
       "claims": [
         {
           "id": "granic-2014-benefits-of-games-1",
-          "statement": "The authors found a small but growing body of research suggesting cognitive, motivational, emotional and social benefits from playing video games.",
+          "statement": "The authors suggested that some games could help children practise thinking and social skills. They called for studies to test these ideas.",
           "question": "Is gaming good or bad for children?",
           "population": "Children and adolescents in research on gaming",
           "geography": "International",
@@ -2445,7 +2433,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A narrative review, not a systematic one; benefits need testing in trials."
+          "certaintyWhy": "The authors chose studies for a narrative review. Their ideas still need testing."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -2531,8 +2519,7 @@
       "authors": "Przybylski AK",
       "venue": "Pediatrics",
       "caveats": [
-        "Self-reported gaming time.",
-        "A snapshot; it cannot show cause."
+        "The children reported both their play and how they were getting on. A single survey cannot show cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -2559,17 +2546,11 @@
           ],
           "ben": null,
           "denominator": "Variation in psychosocial adjustment among UK 10 to 15 year olds",
-          "figure": {
-            "value": 1.6,
-            "unit": "%",
-            "of": "of differences between children, at most"
-          },
           "certainty": "limited",
-          "certaintyWhy": "A national snapshot; effects were tiny."
+          "certaintyWhy": "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children. This was a single survey."
         }
       ],
-      "doi": "10.1542/peds.2013-4021",
-      "keyClaim": "przybylski-2014-gaming-adjustment-1"
+      "doi": "10.1542/peds.2013-4021"
     },
     {
       "id": "anderson-2010-violent-games-aggression-meta",
@@ -2591,12 +2572,11 @@
       "year": 2010,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "An influential review concluded violent games raise aggression, though later reviews found much smaller effects.",
+      "headline": "This review linked violent games with more aggressive thoughts and behaviour and less helping. Other reviews found much smaller links.",
       "authors": "Anderson CA, Shibuya A, Ihori N, Swing EL, Bushman BJ, Sakamoto A et al.",
       "venue": "Psychological Bulletin",
       "caveats": [
-        "Disputed by later work.",
-        "Effect sizes in the field are debated."
+        "Short experiments measured immediate responses. Longer observational studies cannot establish that playing caused lasting changes."
       ],
       "verified": {
         "exists": "crossref",
@@ -2606,7 +2586,7 @@
       "claims": [
         {
           "id": "anderson-2010-violent-games-aggression-meta-1",
-          "statement": "The authors concluded that violent video game exposure is a causal risk factor for increased aggressive behaviour and thoughts and for decreased empathy and prosocial behaviour.",
+          "statement": "This review linked violent games with more aggressive thoughts and behaviour and less helping. Other reviews found much smaller links.",
           "question": "Is gaming good or bad for children?",
           "population": "Studies from Eastern and Western countries, including experiments and long-term studies",
           "geography": "International",
@@ -2623,7 +2603,7 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "A large meta-analysis, but other meta-analyses, such as Ferguson 2015, found minimal effects."
+          "certaintyWhy": "Other reviews, including Ferguson’s in 2015, found much smaller links."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -2652,7 +2632,7 @@
       "year": 2025,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "School programmes helped reduce addiction-like technology use, but they barely changed how much time children spent on screens.",
+      "headline": "School programmes showed larger reductions in use that interfered with daily life than in total screen time.",
       "authors": "Žmavc M, Horvat J, Židan M, Selak Š",
       "venue": "Journal of Behavioral Addictions",
       "caveats": [
@@ -2667,7 +2647,7 @@
       "claims": [
         {
           "id": "mavc-2025-school-programmes-screen-time-meta-1",
-          "statement": "School programmes greatly reduced problematic technology use but had only a small effect on screen time.",
+          "statement": "School programmes showed larger reductions in use that interfered with daily life than in total screen time.",
           "question": "What does screen time do to primary-age children?",
           "population": "Children and teenagers aged 6 to 19 in 34 studies",
           "geography": "International",
@@ -2684,11 +2664,11 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Many studies, but the authors found publication bias, so the effects may be overstated."
+          "certaintyWhy": "Results varied by programme and publication bias may have made the reductions look larger."
         },
         {
           "id": "mavc-2025-school-programmes-screen-time-meta-2",
-          "statement": "Programmes led by outside specialists, that involved parents, or that ran for three months or more tended to work better.",
+          "statement": "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting at least three months showed slightly larger reductions in screen time.",
           "question": "What does screen time do to primary-age children?",
           "population": "Children and teenagers aged 6 to 19 in 34 studies",
           "geography": "International",
@@ -2705,7 +2685,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Comparisons between types of programme are less certain."
+          "certaintyWhy": "Comparisons between programmes cannot isolate which features helped."
         }
       ],
       "lastSearch": "Studies published 2013 to 2023",
@@ -2720,10 +2700,10 @@
       "title": "Children's Media Literacy Report 2025 (Children and parents: media use and attitudes)",
       "publisher": "Ofcom",
       "published": "2025-05-07",
-      "url": "https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/children-and-parents-media-use-and-attitudes-report-2025",
+      "url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/children/childrens-media-use-and-attitudes-report-2025/childrens-media-literacy-report-2025.pdf",
       "kind": "statistics",
       "where": "United Kingdom",
-      "method": "Ofcom's annual UK survey of children's and parents' media use, attitudes and understanding.",
+      "method": "Ofcom’s 2024 UK survey of children and parents, published in 2025.",
       "topics": [
         "screen-time-5-12",
         "age-checks",
@@ -2742,12 +2722,11 @@
       "year": 2025,
       "design": "official-statistics",
       "country": "United Kingdom",
-      "headline": "UK children are online almost universally, many under-thirteens already have social media profiles, and half of older children have used AI.",
+      "headline": "Ofcom’s survey asked UK families about social media profiles, AI and worrying experiences online.",
       "authors": "Ofcom",
-      "venue": "Ofcom",
+      "venue": "Ofcom, 2024 survey",
       "caveats": [
-        "Survey answers from children and parents, which may under-report.",
-        "We read the report's summary findings, not every table."
+        "Survey answers may miss experiences children or parents did not report. The age groups differ between questions."
       ],
       "verified": {
         "exists": "publisher-page",
@@ -2757,13 +2736,13 @@
       "claims": [
         {
           "id": "ofcom-2025-children-media-literacy-1",
-          "statement": "40% of UK children under 13 have a profile on a social media service.",
+          "statement": "40% of UK children aged three to twelve had a social media profile. 50% of UK children aged eight to seventeen said they had used AI. 33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
           "question": "What does screen time do to primary-age children?",
-          "population": "UK children aged 3 to 17 and their parents",
+          "population": "UK children aged 3–12 for profiles and UK children aged 8–17 for AI and worrying content",
           "geography": "United Kingdom",
-          "period": "Published May 2025",
-          "locator": "Summary page",
-          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "period": "2024 survey",
+          "locator": "Social media profiles, ages 3–12. Use of artificial intelligence, ages 8–17. Seeing worrying or nasty content in the previous 12 months, ages 8–17",
+          "sourceVersion": "Ofcom, Children’s Media Literacy Report 2025, 2024 survey (PDF)",
           "checks": [
             {
               "by": "claude",
@@ -2773,22 +2752,22 @@
             }
           ],
           "ben": null,
-          "denominator": "UK children aged 3 to 12",
+          "denominator": "UK children aged 3–12 for profiles and UK children aged 8–17 for AI and worrying content",
           "figure": {
             "value": 40,
             "unit": "%",
-            "of": "of under-13s have a social media profile"
+            "of": "of UK children aged 3 to 12 had a social media profile"
           }
         },
         {
           "id": "ofcom-2025-children-media-literacy-2",
-          "statement": "50% of UK 8 to 17 year olds say they have used AI, up from 46% the year before.",
+          "statement": "50% of UK children aged eight to seventeen said they had used AI.",
           "question": "What does screen time do to primary-age children?",
-          "population": "UK children aged 3 to 17 and their parents",
+          "population": "UK children aged 8 to 17",
           "geography": "United Kingdom",
-          "period": "Published May 2025",
-          "locator": "Summary page",
-          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "period": "2024 survey",
+          "locator": "Use of artificial intelligence, ages 8–17",
+          "sourceVersion": "Ofcom, Children’s Media Literacy Report 2025, 2024 survey (PDF)",
           "checks": [
             {
               "by": "claude",
@@ -2802,18 +2781,18 @@
           "figure": {
             "value": 50,
             "unit": "%",
-            "of": "of 8 to 17 year olds have used AI"
+            "of": "of UK children aged 8 to 17 reported using AI"
           }
         },
         {
           "id": "ofcom-2025-children-media-literacy-3",
-          "statement": "33% of 8 to 17 year olds saw something worrying or nasty online in the past 12 months.",
+          "statement": "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
           "question": "What does screen time do to primary-age children?",
-          "population": "UK children aged 3 to 17 and their parents",
+          "population": "UK children aged 8 to 17",
           "geography": "United Kingdom",
-          "period": "Published May 2025",
-          "locator": "Summary page",
-          "sourceVersion": "Published page, Ofcom, 2025-05-07",
+          "period": "2024 survey",
+          "locator": "Seeing worrying or nasty content in the previous 12 months, ages 8–17",
+          "sourceVersion": "Ofcom, Children’s Media Literacy Report 2025, 2024 survey (PDF)",
           "checks": [
             {
               "by": "claude",
@@ -2827,7 +2806,7 @@
           "figure": {
             "value": 33,
             "unit": "%",
-            "of": "saw something worrying or nasty online"
+            "of": "of UK children aged 8 to 17 reported seeing worrying or nasty content in the past 12 months"
           }
         }
       ],
@@ -2841,7 +2820,7 @@
       "url": "https://doi.org/10.1186/s12889-024-20102-x",
       "kind": "study",
       "where": "United States",
-      "method": "Tested whether children's total screen time predicted parent-reported mental health symptoms two years later.",
+      "method": "Compared screen time reported by children at nine or ten with caregiver symptom checklists at one- and two-year follow-up.",
       "topics": [
         "screen-time-5-12",
         "gaming"
@@ -2853,12 +2832,12 @@
       "year": 2024,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "Children with more screen time at age nine or ten had slightly more depressive, behaviour and attention symptoms two years later.",
+      "headline": "Children who reported more screen time at nine or ten had slightly higher symptom scores over the next two years.",
       "authors": "Nagata JM, Al-Shoaibi AAA, Leong AW, Zamora G, Testa A, Ganson KT et al.",
       "venue": "BMC Public Health",
       "caveats": [
-        "The effects were small.",
-        "Screen time was reported by the children."
+        "Caregivers completed symptom checklists after one and two years. Children reported their own screen time.",
+        "The checklists covered attention difficulties and physical complaints as well as mood and behaviour."
       ],
       "verified": {
         "exists": "crossref",
@@ -2868,12 +2847,12 @@
       "claims": [
         {
           "id": "nagata-2024-screen-time-mental-health-abcd-1",
-          "statement": "Higher total screen time was linked with more mental health symptoms two years later, most strongly for depressive, conduct and attention symptoms.",
+          "statement": "Children who reported more screen time at nine or ten had slightly higher symptom scores over the next two years.",
           "question": "What does screen time do to primary-age children?",
           "population": "US children aged 9 to 10 followed for two years",
           "geography": "United States",
           "period": "2016 to 2020",
-          "locator": "Abstract",
+          "locator": "Models at one and two years https://bmcpublichealth.biomedcentral.com/counter/pdf/10.1186/s12889-024-20102-x.pdf#page=5",
           "sourceVersion": "Version of record, BMC Public Health, 2024-10-07",
           "checks": [
             {
@@ -2884,8 +2863,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A large national cohort, but the effects were small and other family factors may play a part."
+          "certainty": "limited",
+          "certaintyWhy": "The differences were small and other factors could explain them in this cohort."
         },
         {
           "id": "nagata-2024-screen-time-mental-health-abcd-2",
@@ -2894,7 +2873,7 @@
           "population": "US children aged 9 to 10 followed for two years",
           "geography": "United States",
           "period": "2016 to 2020",
-          "locator": "Abstract",
+          "locator": "Results by screen activity",
           "sourceVersion": "Version of record, BMC Public Health, 2024-10-07",
           "checks": [
             {
@@ -2937,12 +2916,12 @@
       "year": 2022,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "More screen time in children up to twelve goes with slightly more behaviour and emotional problems, but the link is small.",
+      "headline": "Across the studies, children up to twelve who spent longer on screens had slightly more behaviour and emotional problems on average.",
       "authors": "Eirich R, McArthur BA, Anhorn C, McGuinness C, Christakis DA, Madigan S",
       "venue": "JAMA Psychiatry",
       "caveats": [
-        "The link is small, and studies varied a great deal.",
-        "It cannot tell whether screens cause problems or children with problems are given more screens."
+        "The average links were small and varied widely between studies. They cannot tell us what will happen for one child.",
+        "The correlations were 0.11 for outward behaviour problems and 0.07 for emotional symptoms. Variation between studies was high (I² about 88%). These results cannot show cause."
       ],
       "verified": {
         "exists": "crossref",
@@ -2952,7 +2931,7 @@
       "claims": [
         {
           "id": "eirich-2022-behaviour-problems-1",
-          "statement": "More screen time had a small but significant link with more acting-out behaviour problems and, more weakly, with more anxious or low-mood problems.",
+          "statement": "The average correlations with screen time were 0.11 for outward behaviour problems and 0.07 for emotional symptoms.",
           "question": "What does screen time do to primary-age children?",
           "population": "Children aged 12 and under in 87 studies",
           "geography": "International",
@@ -2969,7 +2948,7 @@
           ],
           "ben": null,
           "certainty": "strong",
-          "certaintyWhy": "A large meta-analysis with a consistent small link; studies varied a lot and cannot show cause."
+          "certaintyWhy": "The evidence supports a small average link across 87 studies. Individual results varied widely."
         }
       ],
       "lastSearch": "Studies published 1960 to May 2021",
@@ -3000,12 +2979,12 @@
       "year": 2022,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "Children who gamed more showed slightly bigger gains in intelligence scores over two years, after allowing for genes and family background.",
+      "headline": "Children who spent more time gaming showed slightly bigger gains in intelligence test scores over two years.",
       "authors": "Sauce B, Liebherr M, Judd N, Klingberg T",
       "venue": "Scientific Reports",
       "caveats": [
-        "Screen time was self-reported.",
-        "The positive effect of watching videos was not robust to a different measure of family background."
+        "The researchers found no clear link between time socialising online and changes in test scores.",
+        "Children reported their own screen time. The link with watching videos weakened when the researchers measured family background differently."
       ],
       "verified": {
         "exists": "crossref",
@@ -3015,9 +2994,9 @@
       "claims": [
         {
           "id": "sauce-2022-digital-media-intelligence-1",
-          "statement": "Over two years, more time gaming was linked with a small positive change in intelligence scores, while time socialising online showed no effect.",
+          "statement": "More time gaming was linked with slightly bigger gains in test scores over two years. The researchers found no clear link between time socialising online and changes in test scores.",
           "question": "What does screen time do to primary-age children?",
-          "population": "US children aged 9 to 10 followed for two years (ABCD Study)",
+          "population": "5,169 US children aged 9–10 at the start and followed for two years in the ABCD Study",
           "geography": "United States",
           "period": "Two-year follow-up",
           "locator": "Abstract",
@@ -3032,12 +3011,13 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One cohort using genetic controls; the video-watching result did not survive a further check."
+          "certaintyWhy": "Allowing for measured genetic and family differences cannot rule out other explanations.",
+          "denominator": "5,169 children followed for two years, from 9,855 at baseline"
         }
       ],
       "sample": {
-        "n": 9855,
-        "unit": "children"
+        "n": 5169,
+        "unit": "children followed for two years from 9,855 at the start"
       },
       "doi": "10.1038/s41598-022-11341-2"
     },
@@ -3065,7 +3045,7 @@
       "year": 2022,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Screen time rose for every age group during the pandemic, and primary-age children saw the biggest jump.",
+      "headline": "In this review, primary-age children had the biggest average increase in screen time during the pandemic.",
       "authors": "Trott M, Driscoll R, Iraldo E, Pardhan S",
       "venue": "eClinicalMedicine",
       "caveats": [
@@ -3080,9 +3060,9 @@
       "claims": [
         {
           "id": "trott-2022-pandemic-screen-time-meta-1",
-          "statement": "Primary-age children aged 6 to 10 reported the largest rise in total screen time, about 1.4 hours a day.",
+          "statement": "For children aged 6–10, the pooled increase in screen time during the pandemic was about 1.4 hours a day.",
           "question": "What does screen time do to primary-age children?",
-          "population": "Children and adults in 89 studies",
+          "population": "Children aged 6–10 in the pooled studies",
           "geography": "International",
           "period": "Studies to December 2021",
           "locator": "Abstract",
@@ -3100,16 +3080,16 @@
           "figure": {
             "value": 1.4,
             "unit": "hours",
-            "of": "a day more screen time"
+            "of": "more screen time a day for children aged 6–10"
           },
           "certainty": "mixed",
-          "certaintyWhy": "A large meta-analysis, but most studies were snapshot surveys."
+          "certaintyWhy": "Madigan’s review found the largest rise at ages 12–18. The reviews grouped ages differently and included different studies."
         }
       ],
       "lastSearch": "Studies to December 2021",
       "sample": {
         "n": 204734,
-        "unit": "participants in 89 studies"
+        "unit": "children and adults across 89 studies"
       },
       "doi": "10.1016/j.eclinm.2022.101452",
       "keyClaim": "trott-2022-pandemic-screen-time-meta-1"
@@ -3195,12 +3175,13 @@
       "year": 2020,
       "design": "longitudinal",
       "country": "Ireland",
-      "headline": "Getting a phone earlier made no overall difference to Irish children's wellbeing at thirteen, but girls who got one earlier did slightly less well.",
+      "headline": "Irish researchers found no clear overall link between earlier phone ownership and wellbeing at thirteen. Girls who got phones earlier scored slightly lower on behaviour and how they viewed their school ability.",
       "authors": "Dempsey S, Lyons S, McCoy S",
       "venue": "Journal of Children and Media",
       "caveats": [
         "Observational, so cause is not shown.",
-        "Phones then were less capable than today's smartphones."
+        "Phones then were less capable than today's smartphones.",
+        "Children and carers completed questionnaires."
       ],
       "verified": {
         "exists": "crossref",
@@ -3210,7 +3191,7 @@
       "claims": [
         {
           "id": "dempsey-2020-early-phone-ownership-ireland-1",
-          "statement": "There were no general links between early phone ownership and wellbeing at 13, and none for boys.",
+          "statement": "Irish researchers found no clear overall link between earlier phone ownership and wellbeing at thirteen.",
           "question": "What does screen time do to primary-age children?",
           "population": "A national sample of one in eight Irish children, followed from age 9 to 13",
           "geography": "Ireland",
@@ -3231,7 +3212,7 @@
         },
         {
           "id": "dempsey-2020-early-phone-ownership-ireland-2",
-          "statement": "Girls who received phones earlier had poorer behavioural adjustment and academic self-concept at 13.",
+          "statement": "Girls who got phones earlier scored slightly lower on behaviour and how they viewed their school ability.",
           "question": "What does screen time do to primary-age children?",
           "population": "A national sample of one in eight Irish children, followed from age 9 to 13",
           "geography": "Ireland",
@@ -3257,7 +3238,7 @@
       "id": "eu-kids-online-2020-survey",
       "title": "EU Kids Online 2020: survey results from 19 countries",
       "publisher": "EU Kids Online",
-      "published": "2020-01-01",
+      "published": "2020",
       "url": "https://doi.org/10.21953/lse.47fdeqj01ofo",
       "kind": "survey",
       "where": "19 European countries",
@@ -3274,12 +3255,12 @@
       "year": 2020,
       "design": "survey",
       "country": "19 European countries",
-      "headline": "The largest European survey of children online maps their access, skills, risks and opportunities across nineteen countries.",
+      "headline": "Children aged nine to sixteen in nineteen European countries described how they used the internet and what they encountered.",
       "authors": "Šmahel D, Macháčková H, Mascheroni G, Dědková L, Staksrud E, Ólafsson K et al.",
       "venue": "EU Kids Online, London School of Economics and Political Science",
       "caveats": [
-        "We read the summary only; country results vary widely.",
-        "Data were collected in 2017 to 2019, before the pandemic and before AI chatbots."
+        "Children reported their own experiences. Results varied between countries.",
+        "The survey took place between 2017 and 2019."
       ],
       "verified": {
         "exists": "openalex",
@@ -3295,7 +3276,7 @@
           "geography": "19 European countries",
           "period": "Autumn 2017 to summer 2019",
           "locator": "Abstract",
-          "sourceVersion": "Version of record, EU Kids Online, London School of Economics and Political Science, 2020-01-01",
+          "sourceVersion": "EU Kids Online, London School of Economics and Political Science, 2020. https://www.lse.ac.uk/media-and-communications/assets/documents/research/eu-kids-online/reports/EU-Kids-Online-2020-March2020.pdf",
           "checks": [
             {
               "by": "claude",
@@ -3319,9 +3300,9 @@
       "publisher": "International Journal of Environmental Research and Public Health",
       "published": "2020-05-22",
       "url": "https://doi.org/10.3390/ijerph17103661",
-      "kind": "charity-report",
-      "where": "Not stated in the abstract",
-      "method": "A critical review of how screen time is defined and measured.",
+      "kind": "research-review",
+      "where": "No study sample",
+      "method": "Commentary on how researchers define and measure screen time.",
       "topics": [
         "screen-time-5-12",
         "screen-time-teens"
@@ -3331,9 +3312,9 @@
       ],
       "year": 2020,
       "design": "report",
-      "country": "Not stated in the abstract",
-      "headline": "Researchers argued 'screen time' is poorly defined and measured, and that what children do on screens matters more.",
-      "authors": "K. Kaye L, Orben A, A. Ellis D, C. Hunter S, Houghton S",
+      "country": "No study sample",
+      "headline": "The authors argue that counting hours alone misses what people do on screens and how they use them.",
+      "authors": "Kaye LK, Orben A, Ellis DA, Hunter SC, Houghton S",
       "venue": "International Journal of Environmental Research and Public Health",
       "caveats": [
         "A commentary, not new data.",
@@ -3347,10 +3328,10 @@
       "claims": [
         {
           "id": "k-2020-screen-time-mayhem-1",
-          "statement": "The authors argue screen time research suffers from poor definitions, non-standard mostly self-report measures and too little long-term evidence for causal effects.",
+          "statement": "The authors argue that counting hours alone misses what people do on screens and how they use them.",
           "question": "What does screen time do to primary-age children?",
           "population": "The research literature on screen time",
-          "geography": "Not stated in the abstract",
+          "geography": "No study sample",
           "period": "Published 2020",
           "locator": "Abstract",
           "sourceVersion": "Version of record, International Journal of Environmental Research and Public Health, 2020-05-22",
@@ -3364,10 +3345,11 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A critical commentary."
+          "certaintyWhy": "The authors discuss how to measure screen use. They did not test which activities matter more."
         }
       ],
-      "doi": "10.3390/ijerph17103661"
+      "doi": "10.3390/ijerph17103661",
+      "lastSearch": "Not stated. This is a commentary."
     },
     {
       "id": "twenge-2018-screen-time-wellbeing",
@@ -3383,6 +3365,7 @@
         "screen-time-teens"
       ],
       "ages": [
+        "0-4",
         "5-7",
         "8-10",
         "11-13",
@@ -3391,12 +3374,12 @@
       "year": 2018,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "In a large US survey, children with more daily screen time beyond about an hour had lower wellbeing, with the biggest gaps among teenagers.",
+      "headline": "In this US survey, carers of teenagers aged fourteen to seventeen who used screens for at least seven hours a day reported a previous depression diagnosis about twice as often as carers reporting about an hour.",
       "authors": "Twenge JM, Campbell WK",
       "venue": "Preventive Medicine Reports",
       "caveats": [
-        "A single survey snapshot; it cannot show cause.",
-        "Other analyses of similar US data find the links are much smaller once analysis choices are tested."
+        "The wider study covered ages 2–17. The depression comparison covered only ages 14–17 and relied on carers recalling a previous diagnosis.",
+        "The comparison does not set a daily limit."
       ],
       "verified": {
         "exists": "crossref",
@@ -3406,9 +3389,9 @@
       "claims": [
         {
           "id": "twenge-2018-screen-time-wellbeing-1",
-          "statement": "Teenagers who used screens 7 or more hours a day were more than twice as likely to have ever been diagnosed with depression as those using screens about an hour a day.",
+          "statement": "In this US survey, carers of teenagers aged fourteen to seventeen who used screens for at least seven hours a day reported a previous depression diagnosis about twice as often as carers reporting about an hour.",
           "question": "What does screen time do to primary-age children?",
-          "population": "US national sample of 2 to 17 year olds",
+          "population": "Carers of US teenagers aged 14–17 reporting at least seven hours or about one hour of screen use per day",
           "geography": "United States",
           "period": "2016",
           "locator": "Abstract",
@@ -3423,7 +3406,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A one-off survey; other researchers analysing similar data found much smaller effects."
+          "certaintyWhy": "This one-time survey cannot show cause or predict future illness. Ask how your teenager has been feeling and listen before making changes."
         }
       ],
       "sample": {
@@ -3507,7 +3490,7 @@
       "year": 2025,
       "design": "survey",
       "country": "United States",
-      "headline": "About a third of US teenagers are on at least one big social media platform almost constantly, and two thirds have used an AI chatbot.",
+      "headline": "About a third of US teens said they used at least one of five platforms almost constantly. Nearly two thirds said they had used an AI chatbot.",
       "authors": "Faverio M, Sidoti O (Pew Research Center)",
       "venue": "Pew Research Center",
       "caveats": [
@@ -3522,7 +3505,7 @@
       "claims": [
         {
           "id": "pew-2025-teens-social-media-ai-chatbots-1",
-          "statement": "36% of US teens say they use at least one of five major platforms almost constantly.",
+          "statement": "36% of US teens aged 13–17 said they used at least one of five platforms almost constantly.",
           "question": "How much screen time is too much for a teenager?",
           "population": "US teens aged 13 to 17",
           "geography": "United States",
@@ -3542,12 +3525,14 @@
           "figure": {
             "value": 36,
             "unit": "%",
-            "of": "use a major platform almost constantly"
-          }
+            "of": "of US teens aged 13–17 reported using a platform almost constantly"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "These figures rely on US teenagers describing their own habits."
         },
         {
           "id": "pew-2025-teens-social-media-ai-chatbots-2",
-          "statement": "64% of US teens have used an AI chatbot, and about three in ten use one daily.",
+          "statement": "64% of US teens aged 13–17 said they had used an AI chatbot and about three in ten reported daily use.",
           "question": "How much screen time is too much for a teenager?",
           "population": "US teens aged 13 to 17",
           "geography": "United States",
@@ -3567,8 +3552,10 @@
           "figure": {
             "value": 64,
             "unit": "%",
-            "of": "have used an AI chatbot"
-          }
+            "of": "of US teens aged 13–17 reported using an AI chatbot"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Teenagers reported their own chatbot use."
         }
       ],
       "sample": {
@@ -3591,6 +3578,7 @@
         "screen-time-5-12"
       ],
       "ages": [
+        "0-4",
         "5-7",
         "8-10",
         "11-13",
@@ -3599,12 +3587,12 @@
       "year": 2022,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Children's daily screen time rose by about half during the pandemic, with the biggest jump among teenagers.",
+      "headline": "Screen time rose during the pandemic. In this review the biggest rise was among twelve- to eighteen-year-olds.",
       "authors": "Madigan S, Eirich R, Pador P, McArthur BA, Neville RD",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Many studies asked families to remember earlier screen time.",
-        "It shows the size of the rise, not its effects."
+        "When families recalled earlier use, the estimated rise was 116 minutes a day. Studies following families over time estimated 65 minutes.",
+        "This review found the largest rise at ages 12–18. Trott’s review found it at ages 6–10, using different age groups and a different set of studies."
       ],
       "verified": {
         "exists": "crossref",
@@ -3614,7 +3602,7 @@
       "claims": [
         {
           "id": "madigan-2022-pandemic-screen-time-1",
-          "statement": "Daily screen time rose by about 84 minutes during the pandemic, a 52% increase on the pre-pandemic average.",
+          "statement": "Screen time rose during the pandemic. The estimated average rise was 84 minutes a day, with a 90% confidence interval of 51 to 116 minutes.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Children and teenagers in 46 studies",
           "geography": "International",
@@ -3630,14 +3618,14 @@
             }
           ],
           "ben": null,
-          "denominator": "Pre-pandemic average daily screen time of 162 minutes, across 46 studies",
+          "denominator": "Children and teenagers in 46 studies comparing daily screen time before and during the pandemic",
           "figure": {
-            "value": 52,
-            "unit": "%",
-            "of": "increase in daily screen time"
+            "value": 84,
+            "unit": "minutes",
+            "of": "more screen time per day during the pandemic"
           },
           "certainty": "strong",
-          "certaintyWhy": "Consistent across 46 studies, though many relied on recall."
+          "certaintyWhy": "The evidence supports a rise. The size varied with how families recorded their screen time."
         }
       ],
       "lastSearch": "Studies to March 2022",
@@ -3673,7 +3661,8 @@
       "venue": "Nature Human Behaviour",
       "caveats": [
         "Measures total technology use, not what teenagers do online.",
-        "Average effects can hide larger effects for some young people."
+        "Average effects can hide larger effects for some young people.",
+        "These surveys relied on estimates of technology use. The small average link cannot tell us what happens when one teenager changes their habits."
       ],
       "verified": {
         "exists": "crossref",
@@ -3700,13 +3689,8 @@
           ],
           "ben": null,
           "denominator": "Variation in adolescent wellbeing across three datasets",
-          "figure": {
-            "value": 0.4,
-            "unit": "%",
-            "of": "of the variation in wellbeing"
-          },
           "certainty": "strong",
-          "certaintyWhy": "Very large samples and a robust method; it measures a link at one time, not cause."
+          "certaintyWhy": "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing. The small average link held across these three datasets."
         }
       ],
       "sample": {
@@ -3714,8 +3698,7 @@
         "unit": "adolescents"
       },
       "doi": "10.1038/s41562-018-0506-1",
-      "pmid": "30944443",
-      "keyClaim": "orben-2019-specification-curve-1"
+      "pmid": "30944443"
     },
     {
       "id": "orben-2019-time-use-diaries",
@@ -3725,7 +3708,7 @@
       "url": "https://doi.org/10.1177/0956797619830329",
       "kind": "study",
       "where": "Ireland, UK and United States",
-      "method": "Used time-use diaries, which are more accurate than guesses, to measure screen time across the day and before bed.",
+      "method": "Compared adolescents’ time diaries with their reports of wellbeing, including screen use before bed.",
       "topics": [
         "screen-time-teens",
         "sleep-and-screens"
@@ -3737,12 +3720,12 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "Ireland, UK and United States",
-      "headline": "When screen time was measured with diaries instead of guesses, there was little sign that it harmed teenagers' wellbeing, even before bed.",
+      "headline": "Across three surveys using time diaries, researchers found little evidence of a substantial link between screen use and lower wellbeing, even before bed.",
       "authors": "Orben A, Przybylski AK",
       "venue": "Psychological Science",
       "caveats": [
-        "Still observational.",
-        "Diaries capture time, not what young people were doing or seeing."
+        "Diaries capture time but may miss what young people were doing or seeing.",
+        "A correction clarified how the Irish and US surveys measured use."
       ],
       "verified": {
         "exists": "crossref",
@@ -3752,13 +3735,13 @@
       "claims": [
         {
           "id": "orben-2019-time-use-diaries-1",
-          "statement": "There was little evidence of substantial negative links between digital screen engagement, including before bedtime, and adolescent wellbeing.",
+          "statement": "Across three surveys using time diaries, researchers found little evidence of a substantial link between screen use and lower wellbeing, even before bed.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Adolescents in national surveys from three countries",
           "geography": "Ireland, UK and United States",
           "period": "Time-use diary surveys",
           "locator": "Abstract",
-          "sourceVersion": "Version of record, Psychological Science, 2019-05",
+          "sourceVersion": "Psychological Science, 2019, with corrigendum to descriptions of the Irish and US measures https://pubmed.ncbi.nlm.nih.gov/31251697/",
           "checks": [
             {
               "by": "claude",
@@ -3768,8 +3751,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Better measurement than most studies, but other reviews do find small links, especially for sleep."
+          "certainty": "limited",
+          "certaintyWhy": "The diaries were self-reports. These surveys cannot show whether screen use caused harm."
         }
       ],
       "sample": {
@@ -3801,7 +3784,7 @@
       "year": 2019,
       "design": "umbrella-review",
       "country": "International",
-      "headline": "A review of reviews found the strongest evidence links more screen time with weight gain, poorer diet and depressive symptoms, and little to set a safe daily limit.",
+      "headline": "The reviews linked longer screen time with higher body fat and more symptoms of depression but found little evidence for a single daily limit.",
       "authors": "Stiglic N, Viner RM",
       "venue": "BMJ Open",
       "caveats": [
@@ -3816,7 +3799,7 @@
       "claims": [
         {
           "id": "stiglic-2019-review-of-reviews-1",
-          "statement": "There was moderately strong evidence linking higher screen time with obesity and with higher depressive symptoms.",
+          "statement": "Longer screen time was linked with higher body fat and more symptoms of depression.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Children and young people in 13 systematic reviews",
           "geography": "International",
@@ -3832,7 +3815,7 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
+          "certainty": "limited",
           "certaintyWhy": "Only one of the 13 reviews was high quality, and most underlying studies were observational."
         },
         {
@@ -3872,7 +3855,7 @@
       "url": "https://doi.org/10.1177/0956797616678438",
       "kind": "study",
       "where": "England",
-      "method": "A pre-registered analysis of how wellbeing changed with different amounts of screen time on weekdays and weekends.",
+      "method": "Preregistered comparison of screen time and wellbeing on weekdays and weekends in one survey.",
       "topics": [
         "screen-time-teens"
       ],
@@ -3882,7 +3865,7 @@
       "year": 2017,
       "design": "cross-sectional",
       "country": "England",
-      "headline": "For English teenagers, moderate screen use was not linked with lower wellbeing; only heavier use was.",
+      "headline": "Among fifteen-year-olds in England, moderate screen use was not linked to lower wellbeing. Heavier use was, but the pattern varied by activity.",
       "authors": "Przybylski AK, Weinstein N",
       "venue": "Psychological Science",
       "caveats": [
@@ -3897,7 +3880,7 @@
       "claims": [
         {
           "id": "przybylski-2017-goldilocks-1",
-          "statement": "The link between screen time and wellbeing followed a curve: moderate use was not harmful and may help, while higher use was linked with lower wellbeing.",
+          "statement": "Among fifteen-year-olds in England, moderate screen use was not linked to lower wellbeing. Heavier use was, but the pattern varied by activity.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Representative sample of English 15-year-olds",
           "geography": "England",
@@ -3913,8 +3896,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A very large pre-registered study, but a single snapshot that cannot show cause."
+          "certainty": "limited",
+          "certaintyWhy": "Teenagers reported their own screen time in a single survey, so it cannot establish cause."
         }
       ],
       "sample": {
@@ -3931,7 +3914,7 @@
       "url": "https://doi.org/10.1136/bjsports-2015-095084",
       "kind": "research-review",
       "where": "International",
-      "method": "Pooled studies on screen time and depression, testing how risk changes with hours of use.",
+      "method": "Pooled observational studies of screen time and depression and fitted a curve for the odds at different amounts of use.",
       "topics": [
         "screen-time-teens",
         "screen-time-5-12",
@@ -3945,12 +3928,12 @@
       "year": 2016,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Depression risk rose with heavy screen time, but around an hour a day went with the lowest risk, lower than none at all.",
+      "headline": "In mainly one-off surveys, heavier use was linked with slightly higher odds of depression. The lowest estimated odds were around an hour a day, but this cannot set a target for a child.",
       "authors": "Liu M, Wu L, Yao S",
       "venue": "British Journal of Sports Medicine",
       "caveats": [
-        "Mostly snapshot studies.",
-        "Data before smartphones were universal."
+        "The overall odds ratio was 1.12. The model estimated an odds ratio of 0.88 for about an hour a day compared with no use.",
+        "Neither comparison shows that screen time prevents depression."
       ],
       "verified": {
         "exists": "crossref",
@@ -3960,7 +3943,7 @@
       "claims": [
         {
           "id": "liu-2016-screen-time-depression-dose-response-1",
-          "statement": "Higher screen time was linked with a slightly higher risk of depression overall.",
+          "statement": "In mainly one-off surveys, heavier use was linked with slightly higher odds of depression.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Children and adolescents in 16 observational studies",
           "geography": "International",
@@ -3981,7 +3964,7 @@
         },
         {
           "id": "liu-2016-screen-time-depression-dose-response-2",
-          "statement": "The link was not a straight line: risk was lowest at about 1 hour a day, lower than for no screen time.",
+          "statement": "The lowest estimated odds were around an hour a day, but this cannot set a target for a child.",
           "question": "How much screen time is too much for a teenager?",
           "population": "Children and adolescents in 16 observational studies",
           "geography": "International",
@@ -3998,11 +3981,6 @@
           ],
           "ben": null,
           "denominator": "Children and adolescents in pooled studies",
-          "figure": {
-            "value": 1,
-            "unit": "hours",
-            "of": "a day with the lowest risk"
-          },
           "certainty": "limited",
           "certaintyWhy": "A dose-response estimate from observational data."
         }
@@ -4012,8 +3990,7 @@
         "n": 127714,
         "unit": "participants in 16 studies"
       },
-      "doi": "10.1136/bjsports-2015-095084",
-      "keyClaim": "liu-2016-screen-time-depression-dose-response-2"
+      "doi": "10.1136/bjsports-2015-095084"
     },
     {
       "id": "mallawaarachchi-2024-screen-use-contexts",
@@ -4030,17 +4007,17 @@
         "parents-own-use"
       ],
       "ages": [
-        "0-4"
+        "0-4",
+        "5-7"
       ],
       "year": 2024,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "For young children, how screens are used matters as well as how long: watching with an adult helps, while background TV and parents' phones during routines go with poorer outcomes.",
+      "headline": "Young children who shared screen activities with an adult tended to score slightly higher on thinking tests. Background TV went with lower scores.",
       "authors": "Mallawaarachchi S, Burley J, Mavilidi M, Howard SJ, Straker L, Kervin L et al.",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Most included studies were observational.",
-        "Effects were small to moderate, so screen context is one factor among many."
+        "These studies cannot establish whether watching together caused the difference in scores."
       ],
       "verified": {
         "exists": "crossref",
@@ -4050,9 +4027,9 @@
       "claims": [
         {
           "id": "mallawaarachchi-2024-screen-use-contexts-1",
-          "statement": "Watching or playing together with a caregiver was linked with better thinking and learning skills in under-6s.",
+          "statement": "Shared screen activities with an adult were linked with slightly higher thinking scores in young children. Background TV was linked with lower scores.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children under 6 in 100 studies",
+          "population": "Children under six in eight studies of shared use and in studies of background TV",
           "geography": "International",
           "period": "Studies to December 2023",
           "locator": "Abstract",
@@ -4066,14 +4043,14 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A small to moderate link from observational studies; fewer studies looked at co-use."
+          "certainty": "limited",
+          "certaintyWhy": "The review covered 100 studies and pooled 64 observational studies. Only eight contributed to the shared-use estimate."
         },
         {
           "id": "mallawaarachchi-2024-screen-use-contexts-2",
-          "statement": "Background television, content made for older viewers, and caregivers using screens during daily routines were each linked with poorer outcomes.",
+          "statement": "Material unsuitable for the child’s age and caregivers using screens during routines were linked with poorer social and emotional outcomes.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children under 6 in 100 studies",
+          "population": "Children under six in studies of content and caregiver use",
           "geography": "International",
           "period": "Studies to December 2023",
           "locator": "Abstract",
@@ -4087,8 +4064,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Small links, from studies that cannot rule out other family differences."
+          "certainty": "limited",
+          "certaintyWhy": "Other family differences could explain these small links."
         }
       ],
       "lastSearch": "Studies to December 2023",
@@ -4118,7 +4095,7 @@
       "year": 2024,
       "design": "longitudinal",
       "country": "France",
-      "headline": "In a French national cohort, having the TV on during family meals mattered more for young children's language than total screen time.",
+      "headline": "At age two, TV during meals was linked with slightly lower vocabulary scores and later development scores. Links with total screen time varied by test.",
       "authors": "Yang S, Saïd M, Peyre H, Ramus F, Taine M, Law EC et al.",
       "venue": "Journal of Child Psychology and Psychiatry",
       "caveats": [
@@ -4133,7 +4110,7 @@
       "claims": [
         {
           "id": "yang-2024-elfe-screens-cognition-1",
-          "statement": "Having the TV on during family meals at age two was linked with lower vocabulary at two and lower development scores at three and a half, whereas total screen time was not linked with later scores once earlier ability was allowed for.",
+          "statement": "TV during meals at two was linked with slightly lower vocabulary scores at two and development scores at three and a half.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in the French national ELFE birth cohort, ages two to five and a half",
           "geography": "France",
@@ -4149,12 +4126,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A large national cohort with careful adjustment, though screen use was parent-reported."
+          "certainty": "limited",
+          "certaintyWhy": "Parents reported screen use and differences between families may affect scores."
         },
         {
           "id": "yang-2024-elfe-screens-cognition-2",
-          "statement": "Overall links between screen time and cognition were weak after allowing for family background and lifestyle.",
+          "statement": "Researchers found no clear link between total screen time at three and a half and development scores at five and a half.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in the French national ELFE birth cohort, ages two to five and a half",
           "geography": "France",
@@ -4170,8 +4147,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Large sample; observational."
+          "certainty": "limited",
+          "certaintyWhy": "This comparison concerns one test at one follow-up age."
         }
       ],
       "sample": {
@@ -4194,17 +4171,17 @@
         "attention-and-learning"
       ],
       "ages": [
-        "0-4"
+        "0-4",
+        "5-7"
       ],
       "year": 2023,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Across fifteen studies, overall screen time in preschoolers was not clearly linked with self-control and working memory.",
+      "headline": "Across these studies of children up to six, total screen time had no clear overall link with skills such as remembering instructions and controlling impulses.",
       "authors": "Bustamante JC, Fernández-Castilla B, Alcaraz-Iborra M",
       "venue": "Computers in Human Behavior",
       "caveats": [
-        "Only 15 studies were available.",
-        "Total screen time is a blunt measure; content and context may matter more."
+        "The overall result cannot tell us about each skill or screen activity separately."
       ],
       "verified": {
         "exists": "crossref",
@@ -4214,7 +4191,7 @@
       "claims": [
         {
           "id": "bustamante-2023-executive-function-1",
-          "statement": "Overall screen time was not significantly linked with executive function in children under 6.",
+          "statement": "Across these studies of children up to six, total screen time had no clear overall link with skills such as remembering instructions and controlling impulses.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children aged 0 to 6 in 15 studies",
           "geography": "International",
@@ -4230,8 +4207,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Few studies, and total time ignores what children watched, which other reviews find matters more."
+          "certainty": "limited",
+          "certaintyWhy": "The 15 studies used different measures of screen time and thinking skills."
         }
       ],
       "lastSearch": "Studies to January 2023",
@@ -4249,7 +4226,7 @@
       "url": "https://doi.org/10.1001/jamapediatrics.2023.3057",
       "kind": "study",
       "where": "Japan",
-      "method": "Measured screen time at age one and checked five areas of development at ages two and four.",
+      "method": "Parents reported screen time at one and completed developmental screening questionnaires at two and four.",
       "topics": [
         "screen-time-under-5"
       ],
@@ -4259,12 +4236,12 @@
       "year": 2023,
       "design": "longitudinal",
       "country": "Japan",
-      "headline": "One-year-olds with more daily screen time were more likely to show delays in communication and problem-solving at ages two and four.",
+      "headline": "Children with the most reported screen time at one were more likely to score below the cut-off for communication and problem-solving at two and four.",
       "authors": "Takahashi I, Obara T, Ishikuro M, Murakami K, Ueno F, Noda A et al.",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Development was measured with a parent-completed questionnaire, not a clinical assessment.",
-        "Only a small group had the highest screen time, and the study cannot prove cause."
+        "At four, the link with problem-solving was clear only for the highest group, who had at least four hours of screen time a day at one.",
+        "Parents reported screen use and completed screening questionnaires. A low score alone does not establish a diagnosis."
       ],
       "verified": {
         "exists": "crossref",
@@ -4274,7 +4251,7 @@
       "claims": [
         {
           "id": "takahashi-2023-screen-time-age-one-1",
-          "statement": "Children with 4 or more hours of screen time a day at age one were more likely to have a communication delay at age two than children with under an hour.",
+          "statement": "Children with the most reported screen time at one were more likely to score below the cut-off for communication and problem-solving at two and four.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in two Japanese regions, screen time at age 1",
           "geography": "Japan",
@@ -4318,12 +4295,11 @@
       "year": 2023,
       "design": "longitudinal",
       "country": "Japan",
-      "headline": "In a very large Japanese cohort, more TV and DVD time at ages one and two came before slightly lower developmental scores a year later.",
+      "headline": "More TV and DVD viewing came before slightly lower development scores. Only communication showed a link in the other direction.",
       "authors": "Yamamoto M, Mezawa H, Sakurai K, Mori C, Japan Environment and Children’s Study Group, Kamijima M et al.",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "Development was reported by mothers, not assessed by clinicians.",
-        "Television and DVDs only, not tablets or phones."
+        "Families reported both measures. The study covered television and DVDs only."
       ],
       "verified": {
         "exists": "crossref",
@@ -4349,12 +4325,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A very large national cohort testing both directions, though the effects were small and parent-reported."
+          "certainty": "limited",
+          "certaintyWhy": "Families reported both viewing and development in one cohort. The differences were small."
         },
         {
           "id": "yamamoto-2023-japan-tv-dvd-development-2",
-          "statement": "Children with weaker communication skills also went on to watch more TV and DVDs, so the link runs both ways.",
+          "statement": "Lower communication scores also came before more TV and DVD viewing. This reverse pattern was not found for development as a whole.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in a national Japanese birth cohort, ages one to three",
           "geography": "Japan",
@@ -4370,8 +4346,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Same cohort; shows why simple snapshots can mislead."
+          "certainty": "limited",
+          "certaintyWhy": "The reverse link appeared for communication in one cohort and cannot establish cause."
         }
       ],
       "sample": {
@@ -4581,12 +4557,13 @@
       "year": 2020,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Well-designed interactive apps can help young children learn early skills, especially maths.",
+      "headline": "Some studies found that children using interactive apps improved their early maths skills. The studies mainly involved young children and varied in quality.",
       "authors": "Griffith SF, Hagan MB, Heymann P, Heflin BH, Bagner DM",
       "venue": "Pediatrics",
       "caveats": [
         "Risk of bias was unclear in many studies.",
-        "Studies differed a lot in design."
+        "Studies differed a lot in design.",
+        "The average age in each study was under six. Some children could be older."
       ],
       "verified": {
         "exists": "crossref",
@@ -4596,9 +4573,9 @@
       "claims": [
         {
           "id": "griffith-2020-apps-learning-review-1",
-          "statement": "Interactive apps showed learning benefits for early academic skills, particularly early maths, in typically developing children.",
+          "statement": "Some studies found that children using interactive apps improved their early maths skills. The studies mainly involved young children and varied in quality.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children under 6 in 35 controlled studies",
+          "population": "Children in 35 controlled studies with a mean age under six",
           "geography": "International",
           "period": "Published 2020",
           "locator": "Abstract",
@@ -4627,7 +4604,7 @@
       "id": "hutton-2020-brain-white-matter",
       "title": "Associations Between Screen-Based Media Use and Brain White Matter Integrity in Preschool-Aged Children",
       "publisher": "JAMA Pediatrics",
-      "published": "2020-01-06",
+      "published": "2020-01",
       "url": "https://doi.org/10.1001/jamapediatrics.2019.3869",
       "kind": "study",
       "where": "United States",
@@ -4636,12 +4613,13 @@
         "screen-time-under-5"
       ],
       "ages": [
-        "0-4"
+        "0-4",
+        "5-7"
       ],
       "year": 2020,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "A small brain-scan study found preschoolers with more screen use had less developed brain pathways for language and early reading.",
+      "headline": "In a small US study, children with higher scores on a family screen-use questionnaire also had differences on brain scans. One scan cannot show how a child’s brain is developing.",
       "authors": "Hutton JS, Dudley J, Horowitz-Kraus T, DeWitt T, Holland SK",
       "venue": "JAMA Pediatrics",
       "caveats": [
@@ -4656,13 +4634,13 @@
       "claims": [
         {
           "id": "hutton-2020-brain-white-matter-1",
-          "statement": "Higher screen use scores were linked with lower integrity of brain white matter tracts that support language and early literacy.",
+          "statement": "In a small US study, children with higher scores on a family screen-use questionnaire also had differences on brain scans. One scan cannot show how a child’s brain is developing.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children aged 3 to 5 in one US city",
           "geography": "United States",
           "period": "2017 to 2018",
           "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2020-01-06",
+          "sourceVersion": "JAMA Pediatrics, January 2020 print issue. Correction to open access only https://doi.org/10.1001/jamapediatrics.2020.0529",
           "checks": [
             {
               "by": "claude",
@@ -4701,12 +4679,12 @@
       "year": 2020,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "In babies and toddlers, more screen time goes with poorer sleep, but the quality of the evidence is very low.",
+      "headline": "The link between screen time and poorer sleep was clearer for babies and toddlers than for preschoolers.",
       "authors": "Janssen X, Martin A, Hughes AR, Hill CM, Kotronoulas G, Hesketh KR",
       "venue": "Sleep Medicine Reviews",
       "caveats": [
-        "The reviewers rated the quality of evidence as very low.",
-        "No high-quality experiments yet test whether cutting screens improves under-5s' sleep."
+        "This review searched up to March 2019. The pooled link was clearer for babies and toddlers than for preschoolers. Findings about physical activity and sleep varied.",
+        "A later trial in toddlers was a pilot and cannot settle the question."
       ],
       "verified": {
         "exists": "crossref",
@@ -4716,12 +4694,12 @@
       "claims": [
         {
           "id": "janssen-2020-under-5-sleep-1",
-          "statement": "Screen time was linked with poorer sleep in infants and toddlers, with the clearest evidence for evening screen time.",
+          "statement": "The pooled link between screen time and poorer sleep was clearer for babies and toddlers than for preschoolers.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Infants, toddlers and preschoolers in 31 papers",
           "geography": "International",
-          "period": "Studies available in 2019",
-          "locator": "Abstract",
+          "period": "Through March 2019",
+          "locator": "Pooled results by age. Later pilot trial https://pubmed.ncbi.nlm.nih.gov/39432278/",
           "sourceVersion": "Version of record, Sleep Medicine Reviews, 2020-02",
           "checks": [
             {
@@ -4737,12 +4715,12 @@
         },
         {
           "id": "janssen-2020-under-5-sleep-2",
-          "statement": "Physical activity and outdoor play were linked with better sleep in toddlers and preschoolers.",
+          "statement": "Findings about physical activity and sleep varied.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Infants, toddlers and preschoolers in 31 papers",
           "geography": "International",
-          "period": "Studies available in 2019",
-          "locator": "Abstract",
+          "period": "Through March 2019",
+          "locator": "Physical activity and sleep results",
           "sourceVersion": "Version of record, Sleep Medicine Reviews, 2020-02",
           "checks": [
             {
@@ -4757,7 +4735,7 @@
           "certaintyWhy": "Results for movement were mixed and mostly observational."
         }
       ],
-      "lastSearch": "Not stated in the abstract",
+      "lastSearch": "Through March 2019",
       "sample": {
         "n": 31,
         "unit": "studies"
@@ -4780,17 +4758,19 @@
       "ages": [
         "0-4",
         "5-7",
-        "8-10"
+        "8-10",
+        "11-13"
       ],
       "year": 2020,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "More screen time and background TV go with weaker language skills, but educational programmes and watching together go with stronger ones.",
+      "headline": "More screen time was weakly linked with lower language scores. A smaller group of studies found a similar link for background TV.",
       "authors": "Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA",
       "venue": "JAMA Pediatrics",
       "caveats": [
         "Most studies measured screen use and language at the same time, so we cannot tell which drives which.",
-        "Families who limit screens may differ in other ways that help language."
+        "Families who limit screens may differ in other ways that help language.",
+        "A correction reversed figure labels. The directions reported in the text stand."
       ],
       "verified": {
         "exists": "crossref",
@@ -4800,13 +4780,13 @@
       "claims": [
         {
           "id": "madigan-2020-screen-use-language-1",
-          "statement": "More hours of screen use and more background television were linked with weaker language skills.",
+          "statement": "More screen time was weakly linked with lower language scores in 38 studies.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children aged 12 and under in 42 studies",
+          "population": "Children aged 12 and under in 38 studies of screen time",
           "geography": "International",
           "period": "Studies published 1960 to March 2019",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2020-07-01",
+          "locator": "Results for duration of screen use",
+          "sourceVersion": "JAMA Pediatrics, 2020, with 2022 correction to reversed figure labels https://doi.org/10.1001/jamapediatrics.2022.0738",
           "checks": [
             {
               "by": "claude",
@@ -4817,17 +4797,17 @@
           ],
           "ben": null,
           "certainty": "strong",
-          "certaintyWhy": "A consistent link across 42 studies, but they are mostly observational, so cause is not shown."
+          "certaintyWhy": "The 38 studies of screen time support a weak average link. They cannot show cause."
         },
         {
           "id": "madigan-2020-screen-use-language-2",
-          "statement": "Educational programmes, watching together with an adult, and starting screens later were each linked with stronger language skills.",
+          "statement": "Five studies found a weak link between background TV and lower language scores. Educational programmes, watching together with an adult, and starting screens later were each linked with stronger language skills.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children aged 12 and under in 42 studies",
+          "population": "Children aged 12 and under in five studies of background TV and separate studies of content, shared use and starting age",
           "geography": "International",
           "period": "Studies published 1960 to March 2019",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2020-07-01",
+          "locator": "Results for background television, programme type, shared use and starting age",
+          "sourceVersion": "JAMA Pediatrics, 2020, with 2022 correction to reversed figure labels https://doi.org/10.1001/jamapediatrics.2022.0738",
           "checks": [
             {
               "by": "claude",
@@ -4837,8 +4817,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Fewer studies looked at the quality of screen use, so these links are less certain."
+          "certainty": "limited",
+          "certaintyWhy": "Only five studies contributed to the estimate for background TV. Fewer studies looked at the quality of screen use than at duration."
         }
       ],
       "lastSearch": "Studies published 1960 to March 2019",
@@ -4855,8 +4835,8 @@
       "published": "2020-07-01",
       "url": "https://doi.org/10.1542/peds.2019-3518",
       "kind": "study",
-      "where": "Not stated in the abstract",
-      "method": "Measured young children's phone and tablet use directly with tracking apps and battery screenshots, and compared with parents' estimates.",
+      "where": "United States",
+      "method": "Measured phone and tablet use for one week using tracking apps and battery screenshots, then compared it with parent estimates for unshared devices.",
       "topics": [
         "screen-time-under-5",
         "parental-controls"
@@ -4868,13 +4848,12 @@
       ],
       "year": 2020,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "When young children's tablet and phone use was measured directly, most parents' estimates were wrong, some too high and some too low.",
+      "country": "United States",
+      "headline": "In a US study, parents often estimated either too much or too little time on an unshared device.",
       "authors": "Radesky JS, Weeks HM, Ball R, Schaller A, Yeo S, Durnez J et al.",
       "venue": "Pediatrics",
       "caveats": [
-        "English-speaking families who volunteered.",
-        "Baseline data from one study."
+        "Of 346 families recruited, 121 children had an unshared device and 115 parents had comparable reports."
       ],
       "verified": {
         "exists": "crossref",
@@ -4884,12 +4863,12 @@
       "claims": [
         {
           "id": "radesky-2020-young-children-device-sampling-1",
-          "statement": "Children with their own device used it for an average of 115.3 minutes a day.",
+          "statement": "Over one week, 121 children aged three to five with an unshared device averaged 115.3 minutes of use per day.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Parents of children aged 3 to 5",
-          "geography": "Not stated in the abstract",
-          "period": "Published 2020",
-          "locator": "Abstract",
+          "population": "121 children aged 3–5 with an unshared device",
+          "geography": "United States",
+          "period": "One week of measurement",
+          "locator": "Unshared device use https://pmc.ncbi.nlm.nih.gov/articles/PMC7329252/",
           "sourceVersion": "Version of record, Pediatrics, 2020-07-01",
           "checks": [
             {
@@ -4900,21 +4879,23 @@
             }
           ],
           "ben": null,
-          "denominator": "121 children aged 3 to 5 with their own device",
+          "denominator": "121 children aged 3–5 with an unshared device",
           "figure": {
             "value": 115.3,
             "unit": "minutes",
-            "of": "a day on their own device"
-          }
+            "of": "a day on an unshared device among 121 children"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "The families volunteered and spoke English, so the average may differ in other families."
         },
         {
           "id": "radesky-2020-young-children-device-sampling-2",
-          "statement": "Most parents misjudged their child's use: 35.7% underestimated it and 34.8% overestimated it.",
+          "statement": "Among 115 parents with complete data for an unshared device, 35.7% estimated too little time and 34.8% too much.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Parents of children aged 3 to 5",
-          "geography": "Not stated in the abstract",
-          "period": "Published 2020",
-          "locator": "Abstract",
+          "population": "115 parents with complete data for an unshared device",
+          "geography": "United States",
+          "period": "One week of measurement",
+          "locator": "Complete-case comparison of parent reports and device measurements https://pmc.ncbi.nlm.nih.gov/articles/PMC7329252/",
           "sourceVersion": "Version of record, Pediatrics, 2020-07-01",
           "checks": [
             {
@@ -4925,17 +4906,19 @@
             }
           ],
           "ben": null,
-          "denominator": "Parents of 3 to 5 year olds in the study",
+          "denominator": "115 parents with complete data for an unshared device",
           "figure": {
             "value": 35.7,
             "unit": "%",
-            "of": "of parents underestimated use"
-          }
+            "of": "of 115 parents underestimated use of an unshared device"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Only 115 parents had comparable reports, limiting how far the findings apply."
         }
       ],
       "sample": {
         "n": 346,
-        "unit": "parents of 3 to 5 year olds"
+        "unit": "families recruited, including 121 children with an unshared device"
       },
       "doi": "10.1542/peds.2019-3518",
       "keyClaim": "radesky-2020-young-children-device-sampling-1"
@@ -5014,12 +4997,13 @@
       "year": 2019,
       "design": "longitudinal",
       "country": "Canada",
-      "headline": "Toddlers who had more screen time went on to score lower on a standard developmental check a year or two later, not the other way round.",
+      "headline": "More screen time at two and three came before slightly lower development scores at three and five. This study found no clear link in the reverse direction.",
       "authors": "Madigan S, Browne D, Racine N, Mori C, Tough S",
       "venue": "JAMA Pediatrics",
       "caveats": [
         "Mothers reported both screen time and development, which can blur both.",
-        "The links were small, and it is still an observational study, so other family factors may play a part."
+        "The links were small, and it is still an observational study, so other family factors may play a part.",
+        "The corrected estimates were −0.06 at 36 months and −0.08 at 60 months."
       ],
       "verified": {
         "exists": "crossref",
@@ -5029,13 +5013,13 @@
       "claims": [
         {
           "id": "madigan-2019-screen-time-development-1",
-          "statement": "Higher screen time at two and three years old came before poorer scores on a developmental screening test at three and five, after allowing for stable differences between children.",
+          "statement": "More screen time at two and three came before slightly lower developmental screening scores at three and five respectively. This study found no clear link in the reverse direction.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in Calgary followed at 2, 3 and 5 years",
           "geography": "Canada",
           "period": "2011 to 2016",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2019-03-01",
+          "locator": "Corrected results at 36 and 60 months",
+          "sourceVersion": "JAMA Pediatrics, 2019, with correction to the abstract, results and figure https://doi.org/10.1001/jamapediatrics.2019.0515",
           "checks": [
             {
               "by": "claude",
@@ -5063,7 +5047,7 @@
       "url": "https://doi.org/10.1371/journal.pone.0213995",
       "kind": "study",
       "where": "Canada",
-      "method": "Compared parent-reported screen time at three and five with behaviour checklists at age five.",
+      "method": "Compared parent reports of screen use and inattention at age five within the CHILD cohort. Parents also reported screen use at three.",
       "topics": [
         "screen-time-under-5",
         "attention-and-learning"
@@ -5075,12 +5059,12 @@
       "year": 2019,
       "design": "longitudinal",
       "country": "Canada",
-      "headline": "Five-year-olds with more than two hours of daily screen time were more likely to have attention and behaviour problems.",
+      "headline": "At age five, children with over two hours of daily screen use had higher odds of a high inattention score than those with under half an hour. The estimate was very uncertain.",
       "authors": "Tamana SK, Ezeugwu V, Chikuma J, Lefebvre DL, Azad MB, Moraes TJ et al.",
       "venue": "PLOS ONE",
       "caveats": [
-        "Parents reported both screen time and behaviour.",
-        "The very wide range of the estimate means the true size is uncertain."
+        "The odds ratio was 5.9 (95% confidence interval 1.6–21.5). The wide interval makes the size of the link uncertain.",
+        "Both measures came from parents at age five, so the study cannot show which came first."
       ],
       "verified": {
         "exists": "crossref",
@@ -5090,12 +5074,12 @@
       "claims": [
         {
           "id": "tamana-2019-preschool-inattention-child-cohort-1",
-          "statement": "Children with more than two hours a day of screen time were 5.9 times more likely to have clinically significant inattention problems than those with under half an hour.",
+          "statement": "At age five, children with over two hours of daily screen use had higher odds of a high inattention score than those with under half an hour. The estimate was very uncertain.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children in the Canadian CHILD birth cohort, screen time at three and five",
+          "population": "Five-year-olds in the Canadian CHILD birth cohort",
           "geography": "Canada",
           "period": "Published 2019",
-          "locator": "Abstract",
+          "locator": "Table 3, odds of a high inattention score at five",
           "sourceVersion": "Version of record, PLOS ONE, 2019-04-17",
           "checks": [
             {
@@ -5107,22 +5091,17 @@
           ],
           "ben": null,
           "denominator": "Children in the CHILD cohort at age five",
-          "figure": {
-            "value": 5.9,
-            "unit": "x",
-            "of": "more likely to have inattention problems"
-          },
           "certainty": "limited",
-          "certaintyWhy": "One cohort; few children were in the highest group, so the estimate is imprecise."
+          "certaintyWhy": "Parents rated screen use and attention at the same age. The checklist score cannot diagnose a child."
         },
         {
           "id": "tamana-2019-preschool-inattention-child-cohort-2",
-          "statement": "Average screen time was about an hour and a half a day at both three and five.",
+          "statement": "Average daily screen time was 1.5 hours at three and 1.4 hours at five.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in the Canadian CHILD birth cohort, screen time at three and five",
           "geography": "Canada",
           "period": "Published 2019",
-          "locator": "Abstract",
+          "locator": "Mean daily screen use at ages three and five",
           "sourceVersion": "Version of record, PLOS ONE, 2019-04-17",
           "checks": [
             {
@@ -5132,15 +5111,16 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "These averages rely on parents’ estimates in one cohort."
         }
       ],
       "sample": {
         "n": 2322,
         "unit": "children"
       },
-      "doi": "10.1371/journal.pone.0213995",
-      "keyClaim": "tamana-2019-preschool-inattention-child-cohort-1"
+      "doi": "10.1371/journal.pone.0213995"
     },
     {
       "id": "who-2019-under-5-activity-sleep-screens",
@@ -5161,12 +5141,11 @@
       "year": 2019,
       "design": "guidance",
       "country": "International",
-      "headline": "The World Health Organization advises no sedentary screen time for babies, and as little as possible for toddlers and preschoolers.",
+      "headline": "WHO advises against sitting with screens for babies and one-year-olds and suggests keeping it brief for older preschoolers.",
       "authors": "World Health Organization",
       "venue": "World Health Organization",
       "caveats": [
-        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study.",
-        "It covers sitting-still screen time, not video calls or active play with technology."
+        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study."
       ],
       "verified": {
         "exists": "publisher-page",
@@ -5176,12 +5155,12 @@
       "claims": [
         {
           "id": "who-2019-under-5-activity-sleep-screens-1",
-          "statement": "For babies under one year old, the World Health Organization says sedentary screen time is not recommended.",
+          "statement": "WHO advises against seated screen time for babies and one-year-olds. For ages two to four, WHO advises at most one hour a day of seated screen time, and less if possible. You could read a story together instead.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children under 5",
+          "population": "Babies and one-year-olds, and children aged two to four",
           "geography": "International",
           "period": "Guidelines published April 2019",
-          "locator": "Summary page",
+          "locator": "Recommendations for infants and children aged 1–2 and 3–4 years",
           "sourceVersion": "Published page, World Health Organization, 2019-04-24",
           "checks": [
             {
@@ -5195,12 +5174,12 @@
         },
         {
           "id": "who-2019-under-5-activity-sleep-screens-2",
-          "statement": "For children aged two to four, it advises no more than 1 hour of sedentary screen time a day, and says less is better.",
+          "statement": "For ages two to four, WHO advises at most one hour a day of seated screen time, and less if possible.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Children under 5",
+          "population": "Children aged two to four",
           "geography": "International",
           "period": "Guidelines published April 2019",
-          "locator": "Summary page",
+          "locator": "Recommendations for children aged 1–2 and 3–4 years",
           "sourceVersion": "Published page, World Health Organization, 2019-04-24",
           "checks": [
             {
@@ -5211,15 +5190,9 @@
             }
           ],
           "ben": null,
-          "denominator": "Guideline for children aged 2 to 4",
-          "figure": {
-            "value": 1,
-            "unit": "hours",
-            "of": "of sedentary screen time a day at most"
-          }
+          "denominator": "Guideline for children aged 2 to 4"
         }
-      ],
-      "keyClaim": "who-2019-under-5-activity-sleep-screens-2"
+      ]
     },
     {
       "id": "huber-2018-screen-content-executive-function",
@@ -5301,12 +5274,12 @@
       "year": 2017,
       "design": "experiment",
       "country": "Not stated in the abstract",
-      "headline": "Toddlers learned from live video chat with a responsive adult, but not from the same person on pre-recorded video.",
+      "headline": "After a week, toddlers in live video chats recognised the adult and learned more patterns. Only the oldest showed an advantage for new words.",
       "authors": "Myers LJ, LeWitt RB, Gallo RE, Maselli NM",
       "venue": "Developmental Science",
       "caveats": [
-        "Small sample.",
-        "Video chat with a trained adult."
+        "The children were 12–25 months old. The live chat involved a trained adult who responded to them.",
+        "The comparison covered one week and one set of recordings."
       ],
       "verified": {
         "exists": "crossref",
@@ -5316,9 +5289,9 @@
       "claims": [
         {
           "id": "myers-2017-toddlers-learn-video-chat-1",
-          "statement": "Children in live video chat, but not pre-recorded video, recognised and preferred their partner and learned more new patterns, and the oldest learned more words.",
+          "statement": "After a week, toddlers in live video chats recognised the adult and learned more patterns. Only the oldest showed an advantage for new words.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "Toddlers taught by a new adult over live video chat or pre-recorded video",
+          "population": "Toddlers aged 12–25 months assigned to live chats with a responsive adult or matched recordings",
           "geography": "Not stated in the abstract",
           "period": "Published 2017",
           "locator": "Abstract",
@@ -5346,7 +5319,7 @@
       "url": "https://doi.org/10.1177/1529100615569721",
       "kind": "policy",
       "where": "Not stated in the abstract",
-      "method": "A review drawing on the science of learning to set out what makes an app genuinely educational.",
+      "method": "The authors drew on research into learning to propose a framework for educational apps.",
       "topics": [
         "screen-time-under-5",
         "screen-time-5-12",
@@ -5361,12 +5334,11 @@
       "year": 2015,
       "design": "report",
       "country": "Not stated in the abstract",
-      "headline": "Most apps sold as educational are untested; the best ones get children active, engaged, thinking about meaning and interacting with others.",
+      "headline": "The authors suggest looking for apps with a clear learning goal that get children involved, hold their attention, connect to what they know and encourage conversation.",
       "authors": "Hirsh-Pasek K, Zosh JM, Golinkoff RM, Gray JH, Robb MB, Kaufman J",
       "venue": "Psychological Science in the Public Interest",
       "caveats": [
-        "A framework, not an evaluation.",
-        "The app market has changed since 2015."
+        "The authors proposed this framework in 2015. They did not rate particular apps."
       ],
       "verified": {
         "exists": "crossref",
@@ -5376,7 +5348,7 @@
       "claims": [
         {
           "id": "hirsh-pasek-2015-educational-apps-pillars-1",
-          "statement": "Apps that promote active, engaged, meaningful and socially interactive learning, with a clear learning goal, can be considered educational.",
+          "statement": "The authors suggest looking for apps with a clear learning goal that get children involved, hold their attention, connect to what they know and encourage conversation.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children using apps marketed as educational",
           "geography": "Not stated in the abstract",
@@ -5538,12 +5510,13 @@
       "year": 2011,
       "design": "experiment",
       "country": "United States",
-      "headline": "Just a few minutes of a very fast-paced cartoon left four-year-olds doing worse on self-control tasks straight afterwards.",
+      "headline": "Four-year-olds did less well on thinking tasks straight after one fast cartoon than after drawing or watching a different cartoon.",
       "authors": "Lillard AS, Peterson J",
       "venue": "Pediatrics",
       "caveats": [
         "Only 60 children took part.",
-        "It measured the effect straight after watching, not over months or years."
+        "It measured the effect straight after watching, not over months or years.",
+        "The shows differed in more than speed. A later study also tested how realistic the stories were."
       ],
       "verified": {
         "exists": "crossref",
@@ -5553,12 +5526,12 @@
       "claims": [
         {
           "id": "lillard-2011-fast-paced-tv-1",
-          "statement": "Children who watched 9 minutes of a fast-paced cartoon did worse on executive function tasks immediately afterwards than children who watched an educational cartoon or drew.",
+          "statement": "Four-year-olds did less well on thinking tasks straight after one fast cartoon than after drawing or watching a different cartoon.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Four-year-olds in a lab experiment",
           "geography": "United States",
           "period": "Published 2011",
-          "locator": "Abstract",
+          "locator": "Immediate task results. Later study https://pubmed.ncbi.nlm.nih.gov/25822897/",
           "sourceVersion": "Version of record, Pediatrics, 2011-10-01",
           "checks": [
             {
@@ -5663,7 +5636,7 @@
       "published": "2010-05-01",
       "url": "https://doi.org/10.1001/archpediatrics.2010.24",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "United States",
       "method": "Half the children got a baby word-learning DVD to watch at home for six weeks, with lab vocabulary tests every two weeks.",
       "topics": [
         "screen-time-under-5",
@@ -5674,8 +5647,8 @@
       ],
       "year": 2010,
       "design": "experiment",
-      "country": "Not stated in the abstract",
-      "headline": "Toddlers did not learn the words a baby DVD was built to teach.",
+      "country": "United States",
+      "headline": "Over six weeks, researchers found no clear evidence that babies and toddlers learned the target words from the DVD alone.",
       "authors": "Richert RA, Robb MB, Fender JG, Wartella E",
       "venue": "Archives of Pediatrics & Adolescent Medicine",
       "caveats": [
@@ -5690,10 +5663,10 @@
       "claims": [
         {
           "id": "richert-2010-baby-videos-word-learning-1",
-          "statement": "There was no evidence that toddlers learned the words highlighted in the infant DVD, apart from when parents helped.",
+          "statement": "Over six weeks, researchers found no clear evidence that babies and toddlers learned the target words from the DVD alone.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "96 children aged 12 to 24 months",
-          "geography": "Not stated in the abstract",
+          "population": "96 children aged 12–25 months in southern California, US",
+          "geography": "United States",
           "period": "Published 2010",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2010-05-01",
@@ -5712,7 +5685,7 @@
       ],
       "sample": {
         "n": 96,
-        "unit": "children aged 12 to 24 months"
+        "unit": "children aged 12–25 months in southern California, US"
       },
       "doi": "10.1001/archpediatrics.2010.24"
     },
@@ -5822,12 +5795,13 @@
       "year": 2007,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "Babies who watched more baby DVDs knew fewer words, while no such link was seen in toddlers.",
+      "headline": "Parents of babies aged eight to sixteen months who watched more baby videos reported lower vocabulary scores. This pattern was not clear in older toddlers.",
       "authors": "Zimmerman FJ, Christakis DA, Meltzoff AN",
       "venue": "The Journal of Pediatrics",
       "caveats": [
         "One survey at one point in time.",
-        "Parents reported both viewing and vocabulary."
+        "Parents reported both viewing and vocabulary.",
+        "A reanalysis questioned how robust the link was. The original authors disputed that analysis."
       ],
       "verified": {
         "exists": "crossref",
@@ -5837,12 +5811,12 @@
       "claims": [
         {
           "id": "zimmerman-2007-baby-dvds-language-1",
-          "statement": "Among babies aged 8 to 16 months, each daily hour of baby DVDs or videos was linked with lower vocabulary scores.",
+          "statement": "Parents of babies aged eight to sixteen months who watched more baby videos reported lower vocabulary scores. This pattern was not clear in older toddlers.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "US parents of children aged 2 to 24 months",
           "geography": "United States",
           "period": "Survey February 2006",
-          "locator": "Abstract",
+          "locator": "Age-specific vocabulary results. Reanalysis https://pubmed.ncbi.nlm.nih.gov/23855259/ and authors’ response https://pubmed.ncbi.nlm.nih.gov/24392645/",
           "sourceVersion": "Version of record, The Journal of Pediatrics, 2007-10",
           "checks": [
             {
@@ -5931,7 +5905,7 @@
       "published": "2005-07-01",
       "url": "https://doi.org/10.1001/archpedi.159.7.619",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "United States",
       "method": "Linked TV viewing before age 3 and at 3 to 5 with reading and memory at 6 and 7, allowing for home stimulation and mother's education.",
       "topics": [
         "screen-time-under-5",
@@ -5943,8 +5917,8 @@
       ],
       "year": 2005,
       "design": "longitudinal",
-      "country": "Not stated in the abstract",
-      "headline": "TV before age three had modest negative links with later reading and memory, while TV at three to five showed a small benefit for one reading score.",
+      "country": "United States",
+      "headline": "In a US study, more TV before three was linked to slightly lower later reading scores. The memory result was less clear. At ages three to five, more TV was linked with a slightly higher score on one reading test.",
       "authors": "Zimmerman FJ, Christakis DA",
       "venue": "Archives of Pediatrics & Adolescent Medicine",
       "caveats": [
@@ -5959,10 +5933,10 @@
       "claims": [
         {
           "id": "zimmerman-2005-tv-before-three-cognition-1",
-          "statement": "Each hour of daily TV before age 3 was linked with modestly lower reading and memory scores at 6 and 7.",
+          "statement": "More TV before three was linked to slightly lower later reading scores. The memory result was less clear.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in a nationally representative data set, followed to ages 6 and 7",
-          "geography": "Not stated in the abstract",
+          "geography": "United States",
           "period": "Published 2005",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2005-07-01",
@@ -5976,14 +5950,14 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "National data, but observational."
+          "certaintyWhy": "This was an observational study. The interval for the memory estimate reached zero."
         },
         {
           "id": "zimmerman-2005-tv-before-three-cognition-2",
-          "statement": "Each hour of TV at ages 3 to 5 was linked with a small improvement in reading recognition.",
+          "statement": "At ages three to five, more TV was linked with a slightly higher score on one reading test.",
           "question": "How much screen time is right for babies and toddlers?",
           "population": "Children in a nationally representative data set, followed to ages 6 and 7",
-          "geography": "Not stated in the abstract",
+          "geography": "United States",
           "period": "Published 2005",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Archives of Pediatrics & Adolescent Medicine, 2005-07-01",
@@ -5997,7 +5971,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same data."
+          "certaintyWhy": "The link was small and concerned one reading test."
         }
       ],
       "doi": "10.1001/archpedi.159.7.619"
@@ -6010,7 +5984,7 @@
       "url": "https://doi.org/10.1542/peds.113.4.708",
       "kind": "study",
       "where": "United States",
-      "method": "Tested whether hours of television at ages one and three predicted attention problems at age seven.",
+      "method": "Compared reported hours of television at ages one and three with parent-reported attention problems at seven.",
       "topics": [
         "screen-time-under-5",
         "attention-and-learning"
@@ -6022,12 +5996,12 @@
       "year": 2004,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "An early, influential study found that each extra daily hour of television at ages one and three went with a higher chance of attention problems at seven.",
+      "headline": "An early US study linked more TV with later parent-reported attention problems. A reanalysis found no clear link after accounting for other differences.",
       "authors": "Christakis DA, Zimmerman FJ, DiGiuseppe DL, McCarty CA",
       "venue": "Pediatrics",
       "caveats": [
-        "Television only, from the late twentieth century.",
-        "Observational; family factors could explain part of the link."
+        "At one year, viewing data were available for 1,278 children and at three for 1,345.",
+        "The original odds ratio for attention problems at seven was 1.09 per extra daily hour of TV at each age. Family differences could explain the link."
       ],
       "verified": {
         "exists": "crossref",
@@ -6037,12 +6011,12 @@
       "claims": [
         {
           "id": "christakis-2004-early-tv-attention-1",
-          "statement": "Each additional hour of daily television at ages one and three was linked with a higher chance of attention problems at age seven.",
+          "statement": "An early US study linked more TV with later parent-reported attention problems. A reanalysis found no clear link after accounting for other differences.",
           "question": "How much screen time is right for babies and toddlers?",
-          "population": "US children in a national survey, television at ages one and three",
+          "population": "US children with viewing data at one (1,278) or three (1,345) and parent reports of attention at seven",
           "geography": "United States",
           "period": "Published 2004",
-          "locator": "Abstract",
+          "locator": "Results at each age and reanalysis https://pubmed.ncbi.nlm.nih.gov/20331673/",
           "sourceVersion": "Version of record, Pediatrics, 2004-04-01",
           "checks": [
             {
@@ -6058,8 +6032,8 @@
         }
       ],
       "sample": {
-        "n": 1345,
-        "unit": "children"
+        "n": 1278,
+        "unit": "children with viewing data at one and 1,345 at three"
       },
       "doi": "10.1542/peds.113.4.708"
     },
@@ -6209,7 +6183,7 @@
       "id": "lund-2021-media-sleep-western",
       "title": "Electronic media use and sleep in children and adolescents in western countries: a systematic review",
       "publisher": "BMC Public Health",
-      "published": "2021-12",
+      "published": "2021-09-30",
       "url": "https://doi.org/10.1186/s12889-021-11640-9",
       "kind": "research-review",
       "where": "Western countries",
@@ -6227,7 +6201,7 @@
       "year": 2021,
       "design": "systematic-review",
       "country": "Western countries",
-      "headline": "Electronic media use is generally linked with shorter sleep, and the evidence is stronger for school-age children than for toddlers and preschoolers.",
+      "headline": "In Western countries, the link between screen use and shorter sleep was clearer for children aged six to fifteen than for those aged five and under.",
       "authors": "Lund L, Sølvhøj IN, Danielsen D, Andersen S",
       "venue": "BMC Public Health",
       "caveats": [
@@ -6242,13 +6216,13 @@
       "claims": [
         {
           "id": "lund-2021-media-sleep-western-1",
-          "statement": "Electronic media use was generally linked with shorter sleep, with stronger evidence for 6 to 15 year olds than for under-5s.",
+          "statement": "In Western countries, the link between screen use and shorter sleep was clearer for children aged six to fifteen than for those aged five and under.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "Children and adolescents aged 0 to 15 in 49 studies",
           "geography": "Western countries",
-          "period": "Studies to 2020",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, BMC Public Health, 2021-12",
+          "period": "January 2009 to August 2019",
+          "locator": "Eligibility window and results by age and sleep outcome",
+          "sourceVersion": "Version of record, BMC Public Health, 2021-09-30",
           "checks": [
             {
               "by": "claude",
@@ -6259,10 +6233,10 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Mostly cross-sectional studies; few trials."
+          "certaintyWhy": "The link varied by age and the findings for other sleep outcomes were less clear."
         }
       ],
-      "lastSearch": "Studies to 2020",
+      "lastSearch": "January 2009 to August 2019",
       "sample": {
         "n": 49,
         "unit": "studies"
@@ -6406,7 +6380,7 @@
       "url": "https://doi.org/10.1093/sleep/zsz125",
       "kind": "study",
       "where": "Switzerland",
-      "method": "Tracked sleep with wrist monitors for two weeks, then asked students to stop screens after 9pm on school nights for two weeks.",
+      "method": "Uncontrolled intervention at home. Students aged 12–19 reported screen use and wore wrist trackers for two weeks before and two weeks after a sleep workshop.",
       "topics": [
         "sleep-and-screens",
         "family-media-plans"
@@ -6416,14 +6390,14 @@
         "14-17"
       ],
       "year": 2019,
-      "design": "experiment",
+      "design": "longitudinal",
       "country": "Switzerland",
-      "headline": "When teenagers stopped using screens after nine at night, they fell asleep earlier, slept longer and were more alert the next day.",
+      "headline": "After a sleep workshop, Swiss students who cut screen use after nine on school nights tended to fall asleep earlier and sleep longer. Longer sleep went with better daytime alertness.",
       "authors": "Perrault AA, Bayer L, Peuvrier M, Afyouni A, Ghisletta P, Brockmann C et al.",
       "venue": "Sleep",
       "caveats": [
-        "No separate control group; each student was compared with themselves.",
-        "Two weeks is short."
+        "Students aged 12–19 wore wrist trackers at home for two weeks before and two weeks after the workshop.",
+        "The study cannot isolate the effect of reducing screen use from other changes after the workshop."
       ],
       "verified": {
         "exists": "crossref",
@@ -6433,11 +6407,11 @@
       "claims": [
         {
           "id": "perrault-2019-screens-off-9pm-1",
-          "statement": "Cutting screen use after 9pm was linked with falling asleep earlier, sleeping longer and better daytime alertness.",
+          "statement": "After a sleep workshop, Swiss students who cut screen use after nine on school nights tended to fall asleep earlier and sleep longer. Longer sleep went with better daytime alertness.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "Students aged 12 to 19",
           "geography": "Switzerland",
-          "period": "One month per student",
+          "period": "Two weeks before and two weeks after the workshop",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Sleep, 2019-09-06",
           "checks": [
@@ -6450,7 +6424,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Objective sleep tracking, but no separate control group, and it lasted two weeks."
+          "certaintyWhy": "There was no separate control group. Students reported their own screen time."
         }
       ],
       "doi": "10.1093/sleep/zsz125"
@@ -6459,7 +6433,7 @@
       "id": "scott-2019-social-media-sleep-mcs",
       "title": "Social media use and adolescent sleep patterns: cross-sectional findings from the UK millennium cohort study",
       "publisher": "BMJ Open",
-      "published": "2019-09",
+      "published": "2019-10-22",
       "url": "https://doi.org/10.1136/bmjopen-2019-031161",
       "kind": "study",
       "where": "United Kingdom",
@@ -6475,12 +6449,13 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "United Kingdom",
-      "headline": "UK fourteen-year-olds who used social media for five hours or more a day were about twice as likely to fall asleep late on school nights.",
+      "headline": "UK teenagers reporting at least five hours a day on social media had about twice the odds of a late school-night sleep time as those reporting one to under three hours.",
       "authors": "Scott H, Biello SM, Woods HC",
       "venue": "BMJ Open",
       "caveats": [
         "Self-reported use and sleep.",
-        "One time point, so it cannot show which comes first."
+        "One time point, so it cannot show which comes first.",
+        "The adjusted odds ratio was 2.14. This does not mean the probability doubled."
       ],
       "verified": {
         "exists": "crossref",
@@ -6490,13 +6465,13 @@
       "claims": [
         {
           "id": "scott-2019-social-media-sleep-mcs-1",
-          "statement": "Very heavy social media users (5 or more hours a day) were about twice as likely as average users to fall asleep late on school nights.",
+          "statement": "UK teenagers reporting at least five hours a day on social media had about twice the odds of a late school-night sleep time as those reporting one to under three hours.",
           "question": "Do phones and screens at night harm children's sleep?",
-          "population": "UK 14-year-olds in the Millennium Cohort Study",
+          "population": "11,872 UK teenagers aged 13–15 in the Millennium Cohort Study",
           "geography": "United Kingdom",
           "period": "2015",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, BMJ Open, 2019-09",
+          "locator": "Adjusted odds of late sleep onset on school nights",
+          "sourceVersion": "BMJ Open, 2019, volume 9, issue 9, published 22 October 2019 https://pubmed.ncbi.nlm.nih.gov/31641035/",
           "checks": [
             {
               "by": "claude",
@@ -6510,7 +6485,11 @@
           "certaintyWhy": "A large representative sample, but one snapshot."
         }
       ],
-      "doi": "10.1136/bmjopen-2019-031161"
+      "doi": "10.1136/bmjopen-2019-031161",
+      "sample": {
+        "n": 11872,
+        "unit": "teenagers aged 13–15"
+      }
     },
     {
       "id": "carter-2016-bedtime-devices",
@@ -6525,6 +6504,7 @@
         "sleep-and-screens"
       ],
       "ages": [
+        "5-7",
         "8-10",
         "11-13",
         "14-17"
@@ -6532,12 +6512,11 @@
       "year": 2016,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Children who use, or even just have, a phone or tablet in the bedroom at night are more likely to sleep too little and too poorly.",
+      "headline": "Reported use of portable devices at bedtime was linked with about twice the odds of too little sleep. Children with access but no reported use also tended to sleep less well.",
       "authors": "Carter B, Rees P, Hale L, Bhattacharjee D, Paradkar MS",
       "venue": "JAMA Pediatrics",
       "caveats": [
-        "All 20 studies were snapshots, so cause is not shown.",
-        "Studies varied a lot."
+        "All 20 studies were snapshots, so they cannot show cause. Results for sleep duration varied considerably (I² 90%)."
       ],
       "verified": {
         "exists": "crossref",
@@ -6547,12 +6526,12 @@
       "claims": [
         {
           "id": "carter-2016-bedtime-devices-1",
-          "statement": "Using a media device at bedtime was linked with about twice the odds of not getting enough sleep.",
+          "statement": "Reported use of portable devices at bedtime was linked with about twice the odds of too little sleep.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "School-age children aged 6 to 19 in 20 studies",
           "geography": "International",
           "period": "Studies 2011 to 2015",
-          "locator": "Abstract",
+          "locator": "Sleep duration and quality of evidence https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441/",
           "sourceVersion": "Version of record, JAMA Pediatrics, 2016-12-01",
           "checks": [
             {
@@ -6563,17 +6542,17 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "A consistent link across 20 studies, but all were snapshots."
+          "certainty": "limited",
+          "certaintyWhy": "The authors rated all findings as low quality. The studies relied on reported habits and varied substantially."
         },
         {
           "id": "carter-2016-bedtime-devices-2",
-          "statement": "Simply having access to a device at night, without using it, was also linked with less and poorer sleep.",
+          "statement": "Children with access but no reported use also tended to sleep less well.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "School-age children aged 6 to 19 in 20 studies",
           "geography": "International",
           "period": "Studies 2011 to 2015",
-          "locator": "Abstract",
+          "locator": "Device access and quality of evidence https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441/",
           "sourceVersion": "Version of record, JAMA Pediatrics, 2016-12-01",
           "checks": [
             {
@@ -6584,8 +6563,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Fewer studies, all cross-sectional."
+          "certainty": "limited",
+          "certaintyWhy": "The access comparison also relied on reported habits in snapshot studies."
         }
       ],
       "lastSearch": "Studies 2011 to 2015",
@@ -6883,12 +6862,12 @@
       "year": 2015,
       "design": "cross-sectional",
       "country": "Norway",
-      "headline": "Teenagers who used more devices in the day and at bedtime slept less and took longer to fall asleep, with more use going with less sleep.",
+      "headline": "In a survey of sixteen- to nineteen-year-olds, those who reported more device use during the day or around bedtime also reported shorter sleep and longer waits to fall asleep.",
       "authors": "Hysing M, Pallesen S, Stormark KM, Jakobsen R, Lundervold AJ, Sivertsen B",
       "venue": "BMJ Open",
       "caveats": [
-        "A snapshot survey.",
-        "Data from 2012."
+        "Time spent on screens and the number of devices used at bedtime were separate measures.",
+        "The survey took place in 2012."
       ],
       "verified": {
         "exists": "crossref",
@@ -6898,7 +6877,7 @@
       "claims": [
         {
           "id": "hysing-2015-devices-sleep-norway-1",
-          "statement": "Both daytime and bedtime device use were linked with shorter sleep and taking longer to fall asleep, in a dose-response pattern.",
+          "statement": "In a survey of sixteen- to nineteen-year-olds, those who reported more device use during the day or around bedtime also reported shorter sleep and longer waits to fall asleep.",
           "question": "Do phones and screens at night harm children's sleep?",
           "population": "Adolescents aged 16 to 19 in Hordaland, Norway",
           "geography": "Norway",
@@ -6914,8 +6893,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A very large population sample, but a single survey."
+          "certainty": "limited",
+          "certaintyWhy": "This Norwegian survey relied on reports of use and sleep at one point in time."
         }
       ],
       "sample": {
