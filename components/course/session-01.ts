@@ -468,8 +468,8 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The milk makes it onto the shopping list.", "The errand is sorted."],
           },
           {
-            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "stay", feedback: "Asking is never wrong, but nothing here needs proving. Sam's usual number and an everyday request: just reply.",
-            consequence: ["Sam sends back a thumbs up.", "You can get the milk."],
+            label: "Ask Sam to prove who they are before I answer", outcome: "stay", feedback: "Asking is never wrong, but nothing here needs proving. Sam's usual number and an everyday request: just reply.",
+            consequence: ["Sam is still waiting for a reply.", "Look at what Sam is asking you to do."],
           },
         ],
       },

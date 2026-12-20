@@ -222,7 +222,7 @@ export const ROUTES: readonly Route[] = [
             ["An unchecked quote could slip into the briefing.", "Split the draft into separate claims."]),
           ok("Check each sentence", "Good. One at a time.",
             ["Three separate lines sit in front of you.", "Each can have its own verdict."]),
-          hmm("Hold all of it until I have checked it", "Holding is careful, but some of it can be checked now. Try it.",
+          hmm("Discard the whole briefing because one date is wrong", "One wrong date doesn’t make every sentence wrong. Which details match the sources?",
             ["The briefing could lose a useful fact.", "Check one sentence at a time."]),
         ],
       },

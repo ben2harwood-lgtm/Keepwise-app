@@ -2141,7 +2141,11 @@
       "scope": "Practice choices in the family course, excluding separate help links and actions outside the exercise.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
+      "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app.",
+      "scenes": [
+        "Ask Sam to prove who they are before I answer",
+        "Discard the whole briefing because one date is wrong"
+      ]
     },
     {
       "id": "CLM-076",
@@ -3102,7 +3106,7 @@
         "The messages stop. You still have questions about what help is allowed.",
         "Someone might still be waiting for milk. Read the request again and look at what it asks.",
         "The milk makes it onto the shopping list. The errand is sorted.",
-        "Sam sends back a thumbs up. You can get the milk.",
+        "Sam is still waiting for a reply. Look at what Sam is asking you to do.",
         "The driver quotes a price but has no payment record. Check the order with the shop.",
         "The shop might pay twice. Rewind and check the invoice before cash changes hands.",
         "The till stays closed. You can check the delivery records before paying.",
@@ -8400,6 +8404,18 @@
       "owner": "KW-EDU-S1",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2652",
+      "wording": "One wrong date doesn’t make every sentence wrong. Which details match the sources?",
+      "sources": ["components/course/sessions/session-02.ts"],
+      "surfaces": ["/course/ai-writes-it-doesnt-know", "/course/ai-writes-it-doesnt-know/paper"],
+      "kind": "boundary",
+      "evidence": "Decision 2B.3 in docs/content/course/decision-table.md. The practice cards let the learner check the launch and tower dates separately.",
+      "scope": "Session 2, Alongside. Feedback after discarding the whole history briefing.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The briefing, evidence cards or feedback changes."
     }
   ]
 }
