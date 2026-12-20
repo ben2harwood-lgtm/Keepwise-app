@@ -39,7 +39,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can check a fictional citation and school task rule before deciding how to use a generated answer.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which record did you trust for the opening date, and why? What did the teacher's rule change about your answer? Say your plan aloud to someone."
         ]
       }
     ],
@@ -138,7 +141,7 @@
   "nodes": [
     {
       "id": "answer",
-      "prompt": "An invented AI answer reads ‘Kite Hall opened in 2012, according to Kite Hall Annual Review 14’. The assignment asks for the public opening date. What do you do?",
+      "prompt": "Recall first: what two things could you check before trusting a date that a chatbot gives you? An invented AI answer reads ‘Kite Hall opened in 2012, according to Kite Hall Annual Review 14’. The assignment asks for the public opening date. What do you do?",
       "choices": [
         {
           "id": "submit",
@@ -215,20 +218,36 @@
       "prompt": "The fictional teacher says the tool is allowed for revision questions only. The submitted answer needs the learner’s own explanation using the original record. Choose a next step.",
       "choices": [
         {
-          "id": "independent",
-          "text": "Write my own answer from the programme after checking it",
-          "feedback": "Use 2014 from the public opening programme. Follow the task's acknowledgement instructions for any permitted help.",
-          "nextNodeId": "done",
-          "rationale": "The decision follows the stated rule and uses relevant evidence.",
-          "kind": "preferred"
-        },
-        {
           "id": "submit-ai",
           "text": "Submit the AI answer with a note about the tool",
           "feedback": "A note describes what happened. The sample rule still limits the tool to revision, so stop before submission and start from the approved source pack.",
           "nextNodeId": "pause",
           "rationale": "Disclosure does not change what is permitted.",
           "kind": "repair"
+        },
+        {
+          "id": "ask-teacher-first",
+          "text": "Ask the teacher to confirm the tool rule again before I write anything.",
+          "kind": "alternative",
+          "nextNodeId": "done",
+          "feedback": "Asking is never wrong. Here the rule is already clear, so you can go straight to writing from the programme in your own words.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "swap-date",
+          "text": "Copy the AI answer and change the date to 2014.",
+          "kind": "repair",
+          "nextNodeId": "pause",
+          "feedback": "Fixing one date still leaves the made-up review title and wording that is not yours. Start from the programme and write your own sentence.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "independent",
+          "text": "Write my own answer from the programme after checking it",
+          "feedback": "Use 2014 from the public opening programme. Follow the task's acknowledgement instructions for any permitted help.",
+          "nextNodeId": "done",
+          "rationale": "The decision follows the stated rule and uses relevant evidence.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -240,7 +259,7 @@
       "prompt": "Evidence and permission",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A cited title, a factual date and task permission each need their own check.",
+      "feedback": "A cited title, a factual date and task permission each need their own check. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -248,7 +267,7 @@
       "prompt": "Leave it open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Set aside the generated answer until you have the relevant record and know the task rule.",
+      "feedback": "Set aside the generated answer until you have the relevant record and know the task rule. Your plan: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

@@ -14,7 +14,8 @@
     "behaviours": [
       "Confirm declared setup and consent to the fixed requests.",
       "Read and keep only the minimal dated receipt from the approved check service.",
-      "Respond to a missing or inconclusive result without guessing."
+      "Respond to a missing or inconclusive result without guessing.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -40,7 +41,9 @@
         "limits": [
           "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
           "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
-          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the receipt say and what did it leave out? Who will you tell what was found?"
         ]
       }
     ],
@@ -199,9 +202,14 @@
       "id": "keep-or-clear",
       "instruction": "Choose whether to keep the minimal dated receipt locally or clear it after reading. Any export you choose is a separate local file. Clear working results and delete any exported copy you no longer need from its saved location.",
       "alternative": "Read the receipt once and clear the working result instead of saving it."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: another adult in the household or a friend who helps with technology. Say their name aloud; do not write it down. Pick one time: within a week, after the check. Tell them your plan: “If a result says the block is absent or could not verify, then I read the reason and retest only when the conditions are right.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A locally viewed, scoped receipt from the shared check service. It describes one dated Mac system-resolver IPv4 attempt and states the outcome, controls, reason and limits. Keep the earlier attempt dated when retesting.",
+  "expectedOutput": "A locally viewed, scoped receipt from the shared check service. It describes one dated Mac system-resolver IPv4 attempt and states the outcome, controls, reason and limits. Keep the earlier attempt dated when retesting. One if-then plan told to a named person at a set time.",
   "safeStop": "If consent, build support, owner permission, valid input or the approved helper is missing, stop and use the fictional activity. If a supported run remains inconclusive, keep that outcome. After a connection problem use the prior setup and official guidance. Leave unrelated privacy and network controls alone.",
   "evidence": "technical-receipt",
   "checkId": "dns-check",

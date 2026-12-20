@@ -22,6 +22,7 @@ const renewal = { ...first, invoice_id: "in_next", payment_id: "pi_next", amount
 const refunded = { ...renewal, invoice_id: "in_last", payment_id: "pi_last", paid_at: renewal.period_end,
   period_end: "2030-02-28T10:00:00Z", refunded: true, refunded_at: "2029-03-01T10:00:00Z" };
 const intent = { ...owner, id: "checkout", tier: "system", amount_pence: first.amount_pence, currency: offer.currency,
+  payment_id: first.payment_id,
   paid_at: first.paid_at, period_end: "2028-03-01T10:00:00Z", refunded: false, retired_at: null, session_id: "cs_first" };
 const sub = { ...owner, id: first.subscription_id, intent_id: intent.id, provider_subscription: "sub_provider",
   plan: "family-year", status: "canceled", cancel_at_period_end: false, access_starts: first.paid_at,
@@ -93,7 +94,7 @@ it.each([{ auth_subject: "another-subject" }, { intent_id: "another-checkout" }]
 
 it("includes earlier subscriptions and never counts a refunded first invoice again as a one-off refund", async () => {
   const { rows } = database();
-  rows.billing_intents.push({ ...intent, id: "previous", refunded: true });
+  rows.billing_intents.push({ ...intent, id: "previous", payment_id: "pi_old", refunded: true });
   rows.billing_subscriptions.push({ ...sub, id: "old", intent_id: "previous", created_at: "2026-01-01T00:00:00Z" });
   rows.billing_payments.push({ ...first, subscription_id: "old", invoice_id: "in_old", payment_id: "pi_old",
     refunded: true, refunded_at: "2027-03-02T10:00:00Z" });
@@ -102,6 +103,39 @@ it("includes earlier subscriptions and never counts a refunded first invoice aga
   expect(data.payments).toHaveLength(4);
   expect(data.refunds).toHaveLength(2);
   expect(data.refunds).toContainEqual(expect.objectContaining({ invoice_id: "in_old", amount_pence: first.amount_pence }));
+});
+
+it.each([
+  { payment_id: renewal.payment_id },
+  { amount_pence: first.amount_pence + 1 },
+  { refunded: true },
+  { paid_at: null },
+])("withholds the download when the checkout disagrees with its first invoice %j", async change => {
+  const { rows } = database();
+  rows.billing_intents[0] = { ...intent, ...change };
+  const response = await GET();
+  expect(response.status).toBe(503);
+  expect(await response.text()).toBe("Export unavailable");
+});
+
+it.each([
+  { payments: [] },
+  { payments: [renewal, refunded] },
+  { payments: [first, { ...renewal, renewal: false }] },
+])("requires exactly one first invoice for a paid subscription (case %#)", async ({ payments }) => {
+  const { rows } = database();
+  rows.billing_payments = payments;
+  expect((await GET()).status).toBe(503);
+});
+
+it("keeps an unconfirmed checkout visible without counting a charge or refund", async () => {
+  const { rows } = database();
+  rows.billing_intents[0] = { ...intent, paid_at: null, payment_id: null };
+  rows.billing_subscriptions[0] = { ...sub, status: "incomplete", ended_at: null };
+  rows.billing_payments = [];
+  const data = await (await GET()).json();
+  expect(data).toMatchObject({ purchases: [{ id: intent.id, paid_at: null }], payments: [], refunds: [] });
+  expect(data.purchases[0]).not.toHaveProperty("payment_id");
 });
 
 it("household cover never exports the payer's purchases, subscriptions, payments or refunds", async () => {
