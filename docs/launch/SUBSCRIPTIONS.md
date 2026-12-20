@@ -239,6 +239,7 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 Code (Team 2):
 - [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
 - [x] Full-price subscription checkout for Family and Family Plus
+- [x] G7 offline tests cover £11 monthly Family checkout, invoice and provider checks, short months, leap years, UK clock changes, terms, account and confirmation wording, annual-only Plus and explicit interval changes. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
 - [x] G5 [Support script](BREACH_CANCELLATION.md) records breach dates and 12-month limits and compares multi-invoice remedies beyond the ordinary refund window (`tests/breach-cancellation.test.ts`). AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] Erasure for subscribers
