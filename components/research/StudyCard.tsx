@@ -76,6 +76,13 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
         </p>
         {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` We read the ${source.verified.read.replace("-", " ")}.` : ""}</p>}
       </details>
+
+      {source.keepwiseSuggestion && (
+        <div>
+          <p className={styles.slotLabel}>KeepWise suggestion</p>
+          <p className={styles.finding}>{source.keepwiseSuggestion}</p>
+        </div>
+      )}
     </article>
   );
 }

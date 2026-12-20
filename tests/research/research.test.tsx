@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSources, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSource, getSources, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -13,6 +13,7 @@ import { getEvidenceCards } from "../../lib/trust/evidence";
 import ResearchLibrary from "../../app/research/page";
 import { isOverdue } from "../../components/research/OverdueNotice";
 import { DigestView } from "../../components/research/DigestView";
+import { StudyCard } from "../../components/research/StudyCard";
 import DigestRoute from "../../app/research/[slug]/page";
 import TopicRoute, { generateStaticParams as topicParams } from "../../app/research/topics/[topic]/page";
 import { HELD_TOPICS } from "../../lib/research/topics";
@@ -231,6 +232,22 @@ describe("pages", () => {
     }
   });
 
+  it.each([
+    ["ai-and-future-skills", "zhai-2024-over-reliance-ai-dialogue"],
+    ["ai-chatbots", "maheux-2026-youth-chatbot-conversations"],
+    ["ai-chatbots", "kurian-2025-empathy-gap"],
+    ["ai-in-schoolwork", "tao-2026-genai-school-risks"],
+  ])("keeps family advice out of the findings on %s for %s", async (topic, id) => {
+    const source = getSource(id)!;
+    expect(source.headline).not.toMatch(/Ask your child|Try asking/i);
+    expect(source.keepwiseSuggestion).toBeTruthy();
+    const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
+    const [summaryAndChart, studies] = html.split('<section id="studies"');
+    expect(summaryAndChart).not.toContain(source.keepwiseSuggestion);
+    expect(studies).toContain("KeepWise suggestion");
+    expect(studies).toContain(source.keepwiseSuggestion);
+  });
+
   it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
     const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
     for (const re of G2_HELD_TERMS) expect(re.test(text), String(re)).toBe(false);
@@ -240,6 +257,12 @@ describe("pages", () => {
 });
 
 describe("hub figures", () => {
+  it("shows the Guess relative increase without a share bar", () => {
+    const html = renderToStaticMarkup(<StudyCard source={getSource("guess-2020-media-literacy-tips")!} />);
+    expect(html).toContain("26.5%");
+    expect(html).not.toContain("of a full bar");
+  });
+
   it("draws a share of a group to scale, but never a change or a ratio", async () => {
     const { figureScale } = await import("../../lib/research/hub");
     expect(figureScale({ value: 42, unit: "%", of: "use chatbots for schoolwork" })).toBe(42);

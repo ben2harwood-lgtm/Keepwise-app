@@ -7188,7 +7188,7 @@
       "evidence": "guess-2020-media-literacy-tips#fig1 | Guess AM, Lerner M, Lyons B, Montgomery JM, Nyhan B, Reifler J et al. (2020). A digital media literacy intervention increases discernment between mainstream and false news in the United States and India. Proceedings of the National Academy of Sciences. https://doi.org/10.1073/pnas.1920498117 | PNAS, 2020, with 2023 correction to response labels https://pmc.ncbi.nlm.nih.gov/articles/PMC9942868/ | US and Indian results, corrected response labels and acknowledgements on page 9 | Gap between mean accuracy ratings of mainstream and false headlines in the US group without tips. | Astra audit, 20 December 2026. Revised wording pending Ben’s check.",
       "lines": [
         "The size and duration of the benefit differed across samples, with no clear benefit in the largely rural sample.",
-        "relative widening of the US accuracy rating gap"
+        "relative increase in the US accuracy rating gap"
       ]
     },
     {
@@ -8589,8 +8589,9 @@
     },
     {
       "id": "CLM-1378",
-      "wording": "The author warns that a chatbot may misunderstand a child who shares something personal. Ask your child who they could turn to if a reply upsets them.",
+      "wording": "The author warns that a chatbot may misunderstand a child who shares something personal.",
       "lines": [
+        "Ask your child who they could turn to if a reply upsets them.",
         "The author interprets selected cases as a warning that chatbots may misunderstand children who share personal information.",
         "A conceptual paper drawing on selected cases, not new data.",
         "The author selected particular cases. The article does not test the recommendations."
@@ -9377,8 +9378,9 @@
     },
     {
       "id": "CLM-1490",
-      "wording": "In this US study, practical tasks were the most common use. Ask your child what the bot does when a conversation gets uncomfortable.",
+      "wording": "Practical tasks were the most common use of chatbots in this US study.",
       "lines": [
+        "Ask your child what the bot does when a conversation gets uncomfortable.",
         "One study of families using a monitoring app, coded with AI help and human review.",
         "Families opted in to Aura’s monitoring keyboard. The children were aged 1 to 17.",
         "Six authors worked for Aura and two held equity."
@@ -12545,14 +12547,14 @@
     },
     {
       "id": "CLM-1505",
-      "wording": "School studies raised concerns about pupils relying on AI. Try asking it for a hint and have your child explain the next step.",
+      "wording": "School studies raised concerns about pupils relying on AI.",
       "lines": [
+        "Try asking AI for a hint and have your child explain the next step.",
         "Some school studies raised concerns about pupils relying on AI to do their thinking.",
         "A scoping review maps concerns; it does not measure how big the risks are.",
         "The review discusses asking for hints as a possible approach. Its effectiveness remains uncertain.",
         "Based on a small number of mostly short studies.",
-        "Scoping review of 22 studies. It maps concerns without measuring how common they are.",
-        "Asking for a hint is a suggestion for families."
+        "Scoping review of 22 studies. It maps concerns without measuring how common they are."
       ],
       "sources": [
         "content/research/library/ai.json"
@@ -13806,8 +13808,9 @@
     },
     {
       "id": "CLM-1553",
-      "wording": "A review raises concerns that relying on AI may leave students less practice in reasoning. Ask your child to explain how they checked an answer.",
+      "wording": "A review focused mostly on higher education suggests that relying on AI answers may give students fewer chances to practise reasoning.",
       "lines": [
+        "Ask your child to explain how they checked an answer.",
         "The review discusses how relying on AI answers might reduce opportunities to practise reasoning and decision-making.",
         "The review discusses possible explanations across a small set of articles.",
         "The review discusses risks across 14 articles. It does not estimate a pooled decline in skills."

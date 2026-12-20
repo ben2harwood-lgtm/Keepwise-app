@@ -1852,7 +1852,8 @@
       "year": 2026,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "In this US study, practical tasks were the most common use. Ask your child what the bot does when a conversation gets uncomfortable.",
+      "headline": "Practical tasks were the most common use of chatbots in this US study.",
+      "keepwiseSuggestion": "Ask your child what the bot does when a conversation gets uncomfortable.",
       "authors": "Maheux AJ, Boeldt D, Akre-Bhide S, Flannery J, Paige A, Villella G et al.",
       "venue": "Journal of Medical Internet Research",
       "caveats": [
@@ -2201,7 +2202,8 @@
       "year": 2025,
       "design": "report",
       "country": "International",
-      "headline": "The author warns that a chatbot may misunderstand a child who shares something personal. Ask your child who they could turn to if a reply upsets them.",
+      "headline": "The author warns that a chatbot may misunderstand a child who shares something personal.",
+      "keepwiseSuggestion": "Ask your child who they could turn to if a reply upsets them.",
       "authors": "Kurian N",
       "venue": "Learning, Media and Technology",
       "caveats": [
@@ -2641,12 +2643,12 @@
       "year": 2026,
       "design": "report",
       "country": "International",
-      "headline": "School studies raised concerns about pupils relying on AI. Try asking it for a hint and have your child explain the next step.",
+      "headline": "School studies raised concerns about pupils relying on AI.",
+      "keepwiseSuggestion": "Try asking AI for a hint and have your child explain the next step.",
       "authors": "Tao S, Lan M, Wang M, Li H",
       "venue": "Computers and Education: Artificial Intelligence",
       "caveats": [
-        "Scoping review of 22 studies. It maps concerns without measuring how common they are.",
-        "Asking for a hint is a suggestion for families."
+        "Scoping review of 22 studies. It maps concerns without measuring how common they are."
       ],
       "verified": {
         "exists": "crossref",
@@ -3828,7 +3830,8 @@
       "year": 2024,
       "design": "systematic-review",
       "country": "International",
-      "headline": "A review raises concerns that relying on AI may leave students less practice in reasoning. Ask your child to explain how they checked an answer.",
+      "headline": "A review focused mostly on higher education suggests that relying on AI answers may give students fewer chances to practise reasoning.",
+      "keepwiseSuggestion": "Ask your child to explain how they checked an answer.",
       "authors": "Zhai C, Wibowo S, Li LD",
       "venue": "Smart Learning Environments",
       "caveats": [
@@ -6661,7 +6664,7 @@
           "figure": {
             "value": 26.5,
             "unit": "%",
-            "of": "relative widening of the US accuracy rating gap"
+            "of": "relative increase in the US accuracy rating gap"
           },
           "certainty": "limited",
           "certaintyWhy": "The size and duration of the benefit differed across samples, with no clear benefit in the largely rural sample."
