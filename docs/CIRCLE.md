@@ -21,7 +21,7 @@ grants Circle. /circle stays off the launch list, sitemap, robots allow-list and
   is a complaints risk, so this follows the coordinator's request (mirroring PR 316's Family Plus rule). The database decides who
   may start one (`kw_circle2_can_start`: an open window on the adult's own subscription, not already in a Circle or a phase 1
   pair); the page offers "Start a Circle" only when the database reports `canStart`, so a one-off purchaser is not offered
-  it, and a refused start says why (claim CLM-1314, pending Ben). Up to 4 households and
+  it, and a refused start says why (claim CLM-4515, pending Ben). Up to 4 households and
   8 adults including the payer. Each adult is one account, numbered by seat (Adult 1 to 8) and placed in a household
   (A to D) by the payer. No names, emails or relationships are shown to anyone.
 - **Joining.** The payer creates a personal link per seat. It lasts 24 hours and the first other signed-in tester who
@@ -173,7 +173,7 @@ shows the service that the account received a Circle reminder, kept like other n
 leave with no record, counts-only view for non-payers, check-ins private to each adult, reminders off by default and
 contentless, grace then deletion, erasure cascade.
 
-Before any release Ben must: complete the DPIA and child-access check, approve the claims CLM-1300 to CLM-1314,
+Before any release Ben must: complete the DPIA and child-access check, approve the claims CLM-4501 to CLM-4515,
 decide whether the plan should be end-to-end encrypted, approve reminder wording and the stop routes (switch off on the
 Circle page, or the one-click link in each email), confirm with Team 12 that Circle reminders may share the daily cap
 and the send ledger (they go last, and each send is now recorded in `notice_sends`/`notice_deliveries` under kind

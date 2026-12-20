@@ -234,8 +234,8 @@ describe("fixed lists", () => {
       const claim = register.claims.find(c => c.wording === text);
       expect(claim, text).toBeDefined();
       expect(claim?.status).toBe("pending-ben");
-      expect(Number(claim?.id.slice(4))).toBeGreaterThanOrEqual(1300);
-      expect(Number(claim?.id.slice(4))).toBeLessThan(1400);
+      expect(Number(claim?.id.slice(4))).toBeGreaterThanOrEqual(4501);
+      expect(Number(claim?.id.slice(4))).toBeLessThan(4600);
     }
   });
 });
