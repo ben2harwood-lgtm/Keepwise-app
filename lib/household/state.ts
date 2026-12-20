@@ -412,7 +412,12 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
 }
 
 export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role">>): HouseholdMap {
-  return { ...map, people: map.people.map((person) => {
+  // A different main account hasn't had its two-step sign-in checked: the old account's done mark no longer counts.
+  const before = map.people.find((person) => person.id === id);
+  const twoStep = `twostep:${id}`;
+  const marks = before && change.account !== undefined && change.account !== before.account && twoStep in map.marks
+    ? keepMarks(map.marks, (key) => key !== twoStep) : map.marks;
+  return { ...map, marks, people: map.people.map((person) => {
     if (person.id !== id) return person;
     // A different main account has its own recovery details: they haven't been checked yet.
     const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
@@ -438,6 +443,15 @@ export function toggleTrusted(map: HouseholdMap, child: PersonId, who: Trusted):
     const trusted = toggleIn(current, who);
     const { trusted: _old, ...rest } = person;
     return trusted.length ? { ...rest, trusted } : rest;
+  }) };
+}
+
+/** Set a person's school-night time (Person.away), or clear it with null by removing the field, never storing undefined. */
+export function setAway(map: HouseholdMap, id: PersonId, value: AwayTime | null): HouseholdMap {
+  return { ...map, people: map.people.map((person) => {
+    if (person.id !== id) return person;
+    const { away: _old, ...rest } = person;
+    return value === null ? rest : { ...rest, away: value };
   }) };
 }
 

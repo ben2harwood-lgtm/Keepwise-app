@@ -4,7 +4,7 @@ import { Routines } from "../../components/household/Routines";
 import { ViewerProvider } from "../../components/household/viewer";
 import { awayOn, downtimeGuide, nightOf, routinePeople, tonightWords } from "../../lib/household/routine";
 import {
-  MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, setMode, setRoutine, splitHousehold, startMap, toggleFree,
+  MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, setAway, setMode, setRoutine, splitHousehold, startMap, toggleFree,
   updatePerson, type HouseholdMap,
 } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
@@ -43,6 +43,14 @@ describe("routines", () => {
     expect("routine" in cleared.people[2]).toBe(false);
     expect("mode" in cleared).toBe(false);
     expect("free" in cleared).toBe(false);
+    expect(readHouseholdMap(stored(cleared))).not.toBeNull();
+  });
+
+  it("clears a school-night time by removing it, so the cleared map still saves", () => {
+    const set = setAway(family(), "p3", "20:00");
+    expect(save(set).people[2].away).toBe("20:00");
+    const cleared = setAway(set, "p3", null);
+    expect("away" in cleared.people[2]).toBe(false);
     expect(readHouseholdMap(stored(cleared))).not.toBeNull();
   });
 

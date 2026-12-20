@@ -68,6 +68,19 @@ describe("sign-in health and device status", () => {
     expect(allActions(map).find(a => a.key === "twostep:p1")?.title).toBe("Turn on two-step sign-in for your Apple Account");
   });
 
+  it("reopens two-step sign-in when the main account changes", () => {
+    let map = markDone(updatePerson(family(), "p1", { account: "apple" }), "twostep:p1", 1, day);
+    expect(buildPlan(map, day).actions.find(a => a.key === "twostep:p1")?.status).toBe("done");
+    map = save(updatePerson(map, "p1", { account: "google" }));
+    expect(buildPlan(map, day).actions.find(a => a.key === "twostep:p1")?.status).toBe("open");
+    expect(save(updatePerson(markDone(map, "twostep:p1", 1, day), "p1", { devices: ["iphone"] })).marks["twostep:p1"]).toBe(`${day}/1`);
+  });
+
+  it("gives a status only to the phone and tablet the plan's checks cover", () => {
+    const map = markDone(updatePerson(family(), "p3", { devices: ["ipad", "android-tablet", "iphone", "android-phone"] }), "tablet:p3", 1, day);
+    expect(deviceStatuses(buildPlan(map, day), map.people[2]).map(s => [s.device, s.state])).toEqual([["ipad", "checked"], ["iphone", "not-checked"]]);
+  });
+
   it("reads each device's set-up status from the plan, with the next look once checked", () => {
     let map = updatePerson(family(), "p3", { devices: ["iphone", "switch"] });
     let statuses = deviceStatuses(buildPlan(map, day), map.people[2]);

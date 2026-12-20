@@ -7,7 +7,7 @@
 import React from "react";
 import { AGE_BAND_LABELS, AWAY_TIMES, FREE_PLACES, MODES, MODE_HINTS, MORNING_TIMES, keys, type AwayTime, type Mode, type MorningTime } from "../../lib/household/catalogue";
 import { NIGHTS, NIGHT_HINTS, awayOn, downtimeGuide, modeOf, nightOf, routinePeople, type Night } from "../../lib/household/routine";
-import { setMode, setRoutine, toggleFree, updatePerson, type HouseholdMap, type Person } from "../../lib/household/state";
+import { setAway, setMode, setRoutine, toggleFree, type HouseholdMap, type Person } from "../../lib/household/state";
 import { Chips } from "./parts";
 import { useViewer } from "./viewer";
 import styles from "./household.module.css";
@@ -46,7 +46,7 @@ function RoutineCard({ map, person, night, save }: { map: HouseholdMap; person: 
   const guide = downtimeGuide(person);
   const tonight = awayOn(person, night);
   const setNight = (which: Night, value: AwayTime | "") => {
-    if (which === "school") return save(updatePerson(map, person.id, { away: value === "" ? undefined : value }));
+    if (which === "school") return save(setAway(map, person.id, value === "" ? null : value));
     return save(setRoutine(map, person.id, which, value === "" ? null : value));
   };
   return <>

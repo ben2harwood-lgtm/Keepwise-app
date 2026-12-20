@@ -15,7 +15,7 @@ import { allActions, buildPlan } from "../../lib/household/plan";
 import { modeLabel, modeOf, tonightWords } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses } from "../../lib/household/device-status";
 import {
-  MARKS_SLICE, OUTSIDE_VIEWER, SLICE, joinHousehold, personLabel, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type PersonId,
+  MARKS_SLICE, OUTSIDE_VIEWER, SLICE, joinHousehold, personLabel, readHouseholdMap, readHouseholdMarks, viewerStands, type HouseholdMap, type PersonId,
 } from "../../lib/household/state";
 import { useSharingHere } from "../../lib/sync/viewer";
 import styles from "./glance.module.css";
@@ -29,7 +29,8 @@ export function HouseholdGlance({ baseSchema, syncOn = false, syncPaused = false
   const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
   // On a shared plan, "You" is only said once this browser's adult has chosen who they are; until then nobody reads as "You".
-  const settled = !sharing || (here.loaded && !here.unknown && !here.unchosen && !here.waiting);
+  // A chosen person another adult has since removed no longer stands: nobody is "You" until this adult chooses again.
+  const settled = !sharing || (here.loaded && !here.unknown && !here.unchosen && !here.waiting && (!map || viewerStands(map, here.viewer)));
   const viewer: PersonId | null = !settled ? OUTSIDE_VIEWER : sharing ? here.viewer : null;
 
   if (!ready) return <section className={`kw-glass ${styles.glance}`} aria-busy="true" aria-labelledby="glance-heading">

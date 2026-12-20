@@ -9,10 +9,14 @@ import type { Person } from "./state";
 export type DeviceState = "checked" | "due" | "not-checked" | "set-aside";
 export type DeviceStatus = { device: DeviceId; label: string; state: DeviceState; nextLook?: string };
 
-/** The plan's settings check for a device, if the plan has one for it. */
+const isTablet = (d: DeviceId) => d === "ipad" || d === "android-tablet";
+/**
+ * The plan's settings check for a device, if the plan has one for it. The phone and tablet checks each cover the
+ * person's first device of that kind only (lib/household/plan.ts), so a second phone or tablet has no status yet.
+ */
 function checkKey(person: Person, device: DeviceId): string | null {
-  if (PHONES.includes(device)) return `phone:${person.id}`;
-  if (device === "ipad" || device === "android-tablet") return `tablet:${person.id}`;
+  if (PHONES.includes(device)) return person.devices.find((d) => PHONES.includes(d)) === device ? `phone:${person.id}` : null;
+  if (isTablet(device)) return person.devices.find(isTablet) === device ? `tablet:${person.id}` : null;
   if (CONSOLES.includes(device)) return `console:${person.id}`;
   if (device === "school-device") return `schooldev:${person.id}`;
   return null;
