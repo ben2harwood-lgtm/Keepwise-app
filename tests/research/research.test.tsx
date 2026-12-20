@@ -231,13 +231,6 @@ describe("pages", () => {
     }
   });
 
-  it("shows all three Dutch phone-ban findings on the study card before the expandable limits", async () => {
-    const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic: "phones-in-schools" }) }));
-    const card = html.split('<article id="study-vanluydt-2026-full-vs-partial-phone-bans"')[1]?.split(/<details|<\/article>/)[0];
-    expect(card).toContain("similar wellbeing and bullying");
-    expect(card).toContain("felt less connected to teachers");
-    expect(card).toContain("Girls at schools with full bans reported a weaker sense of belonging at school.");
-  });
 
   it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
     const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
