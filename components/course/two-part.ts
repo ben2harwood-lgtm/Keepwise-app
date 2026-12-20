@@ -52,6 +52,7 @@ export function twoPartRoutes(routes: readonly Route[], routine: string): readon
     return {
       ...route,
       how: "Adult reads aloud · two sittings of about 8 minutes",
+      recapIndex: at + 1,
       steps: [...route.steps.slice(0, at), pause(), recap(routine), ...route.steps.slice(at)],
     };
   });

@@ -142,6 +142,11 @@
   list-style: none;
 }
 
+.routes > li:has(.textButton) {
+  display: grid;
+  gap: var(--kw-space-1);
+}
+
 .routeButton {
   display: grid;
   gap: var(--kw-space-1);

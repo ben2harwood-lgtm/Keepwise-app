@@ -67,6 +67,8 @@ Your grown-up is about to open an AI tool for your map project. What do you say?
 
 **Who sets the rules for the map?** Where should your grown-up send the question about labels?
 
+Already in the phone before today: Class teacher.
+
 - The homework group chat
 - Class teacher
 
@@ -105,6 +107,8 @@ You’ve written most of a poem for English. What do you do with this suggestion
 **After the choice.** Asking for a rhyme and handing in a whole verse are different tasks.
 
 **What did the teacher set?** Where do you ask about the poetry task?
+
+Already in the phone before today: English department.
 
 - Friend doing a different English project
 - English department
@@ -154,6 +158,8 @@ Your design qualification depends partly on showing how your prototype changed. 
 **After the choice.** You can explain which change worked and why you made it.
 
 **Where’s the boundary?** Who can clarify the assessment conditions?
+
+Already in the phone before today: Design course leader.
 
 - Design course leader
 - Graduate who posted a sample evaluation
@@ -205,6 +211,8 @@ Your grown-up has an idea for your music homework. What do you say?
 
 **Where will you ask about the quiz?** Pick a contact for your grown-up.
 
+Already in the phone before today: Music teacher.
+
 - Music teacher
 - The AI tool’s help chat
 
@@ -226,6 +234,8 @@ Your partner wants to practise for a French speaking task. How do you respond?
 
 **What counts as practice?** Who can explain the rules for this task?
 
+Already in the phone before today: Languages teacher.
+
 - Languages teacher
 - Pupil who sat last term’s test
 
@@ -246,6 +256,8 @@ Your college is grading a live business pitch. You have one evening to rehearse.
 **After the choice.** There’s a difference between facing a question and having a tool answer it.
 
 **What’s allowed in rehearsal?** Whose answer applies to your pitch?
+
+Already in the phone before today: Business tutor.
 
 - Tool provider’s training line
 - Business tutor

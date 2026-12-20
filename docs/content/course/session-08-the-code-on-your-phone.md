@@ -69,6 +69,8 @@ Your grown-up is about to text back. What do you say?
 
 **Which number will you choose?** Where should your grown-up ask about the pottery class?
 
+Already in the phone before today: Clay Shed desk.
+
 - Clay Shed desk
 - Clay Shed bookings
 
@@ -106,6 +108,8 @@ You’re due to commentate on a school match. A sign-in code arrives while you�
 **After the choice.** You can sort out your place on the stream without sharing a code.
 
 **Who runs the broadcast?** Which number do you use to ask about the test?
+
+Already in the phone before today: School media club.
 
 - School media club
 - Setup line
@@ -153,6 +157,8 @@ You’ve sold a keyboard for £140. A text arrives as you’re packing it, follo
 
 **Has the payment arrived?** Which number do you use to check the order?
 
+Already in the phone before today: Marketplace support.
+
 - Payout line
 - Marketplace support
 
@@ -195,6 +201,8 @@ Your grown-up has a finger over the link. What do you say?
 
 **How will you ask about the crown?** Choose who your grown-up rings about the hire fee.
 
+Already in the phone before today: Wardrobe hire shop.
+
 - Hire fees
 - Wardrobe hire shop
 
@@ -216,6 +224,8 @@ You’ve been collecting points in the library reading challenge. You’re one b
 
 **What happens to the points?** Where do you ask about the change of card?
 
+Already in the phone before today: Reading challenge desk.
+
 - Card transfer line
 - Reading challenge desk
 
@@ -236,6 +246,8 @@ Your first wages from a new café job are due tomorrow. You get a message that k
 **After the choice.** You can ask about tomorrow’s pay without entering any details.
 
 **What’s happening with payroll?** Which contact do you choose?
+
+Already in the phone before today: Café payroll office.
 
 - Café payroll office
 - New payroll line

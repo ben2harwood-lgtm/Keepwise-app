@@ -65,6 +65,8 @@ Your grown-up is about to post this in the family group. What do you say?
 
 **Where will you ask?** Your grown-up wants to hear the stall list. Pick a contact.
 
+Already in the phone before today: Swap organiser.
+
 - The person who posted in the chat
 - Swap organiser
 
@@ -108,6 +110,8 @@ You’re organising a band for the school showcase. A friend sends this. What do
 **After the choice.** You need to know how many places the sheet allows.
 
 **What does the sheet say?** Where do you ask for the full line about guests?
+
+Already in the phone before today: Showcase organiser.
 
 - Friend who quoted the two words
 - Showcase organiser
@@ -155,6 +159,8 @@ You’re about to spend £90 on tools for your apprenticeship. What do you do?
 **After the choice.** Find the sentence that covers buying your own tools.
 
 **Whose terms apply?** Who can read you the rule for your intake?
+
+Already in the phone before today: Apprenticeship office.
 
 - Apprenticeship office
 - Kit shop recommended in the thread
@@ -206,6 +212,8 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 
 **Who will you ask about the seeds?** Where should your grown-up ask to hear the notebook entry?
 
+Already in the phone before today: Club gardener.
+
 - Club gardener
 - Replies under the garden post
 
@@ -227,6 +235,8 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 
 **Which entries count?** Choose who to ask for the exact wording.
 
+Already in the phone before today: Exhibition team.
+
 - Exhibition team
 - Another account sharing the drawing club post
 
@@ -247,6 +257,8 @@ You’re deciding whether to sell your handmade badges at a night market. Should
 **After the choice.** You need the part that says what comes with your pitch.
 
 **What comes with the pitch?** Where can you get the exact terms for your booking?
+
+Already in the phone before today: Night market bookings.
 
 - Seller who went to last year’s event
 - Night market bookings

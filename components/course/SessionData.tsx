@@ -14,5 +14,5 @@ export function SessionData({ id, routes }: { id: string; routes: readonly Route
 }
 
 export function summaries(routes: readonly Route[]) {
-  return routes.map(({ id, name, ages, how }) => ({ id, name, ages, how }));
+  return routes.map(({ id, name, ages, how, recapIndex }) => ({ id, name, ages, how, recapIndex }));
 }

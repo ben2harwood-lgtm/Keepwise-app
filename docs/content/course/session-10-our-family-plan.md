@@ -62,6 +62,8 @@ Your grown-up says, “I'll text back now.” What do you say before they press 
 **After the choice**, let the child try again if the adult would still reply. A code can let someone into an account.
 Anyone who sent the text can say yes. Once the adult puts the phone down, ask which number they should call to ask Dev.
 
+Before today, your grown-up's phone already had Uncle Dev at 07700 900362. The text came from 07700 900184.
+
 - Uncle Dev · 07700 900184
 - Uncle Dev · 07700 900362
 
@@ -105,6 +107,8 @@ Your grown-up starts typing “Yes” in a new chat. What do you say?
 
 **After the choice**, if the child asks for details or a photo, explain that this still means replying and let them try again. Once the adult stops typing,
 ask where they should send “Did you ask us for £6?” Give both choices.
+
+Before today, your grown-up already had Miri at 07700 900715. The new chat asking for money is called Lantern club.
 
 - Miri · 07700 900715
 - Lantern club

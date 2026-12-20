@@ -69,6 +69,8 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 
 **Who could tell you about the picture?** Who should your grown-up ask how it was made?
 
+Already in the phone before today: Noor, club photographer.
+
 - Noor, club photographer
 - The chat that passed it on
 
@@ -116,6 +118,8 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 
 **How was the picture made?** Who do you ask about the roof?
 
+Already in the phone before today: Zali.
+
 - Zali
 - Fan who reposted the picture
 
@@ -160,6 +164,8 @@ You’re selling your old jacket. A friend sends back a brighter version of your
 
 **What changed in the edit?** Who can walk you through the edits?
 
+Already in the phone before today: Bryn.
+
 - Buyer who liked the preview
 - Bryn
 
@@ -202,6 +208,8 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
 **Where will you ask about the spin?** Choose who your grown-up calls about the routine.
 
+Already in the phone before today: Rink manager.
+
 - Fan page
 - Rink manager
 
@@ -223,6 +231,8 @@ You’re picking clips for the end-of-term reel. A ball seems to bounce backward
 
 **Can you see the full take?** Who could show you the recording from before the throw?
 
+Already in the phone before today: Pip.
+
 - Account running a trick shot poll
 - Pip
 
@@ -243,6 +253,8 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 **After the choice.** You can compare the clip with the recording before the deadline.
 
 **How long was the take?** Who has the camera file to compare?
+
+Already in the phone before today: Esme.
 
 - Esme
 - Another applicant who watched the clip

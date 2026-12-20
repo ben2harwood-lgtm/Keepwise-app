@@ -68,6 +68,8 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 **Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
 
+Already in the phone before today: Parade leader.
+
 - Parade leader
 - Design help
 
@@ -115,6 +117,8 @@ You’ve been asked to design stickers for your gaming team. What do you give th
 
 **What’s the brief?** Who do you ask about the sticker design?
 
+Already in the phone before today: Team captain I know from school.
+
 - Team captain I know from school
 - Sticker studio help line
 
@@ -159,6 +163,8 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 **After the choice.** You can arrange a swap without passing on anyone’s private details.
 
 **How are swaps handled?** Who can confirm the process at your centre?
+
+Already in the phone before today: Duty manager.
 
 - Planner support number on the upload page
 - Duty manager
@@ -205,6 +211,8 @@ Your grown-up wants a sound effect for a puppet show and starts looking through 
 
 **Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
 
+Already in the phone before today: Puppet theatre.
+
 - Voice upload help
 - Puppet theatre
 
@@ -226,6 +234,8 @@ You’re making a treasure hunt for your cousins. How do you start?
 
 **Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
 
+Already in the phone before today: Auntie Rae.
+
 - Puzzle tips number on the generator
 - Auntie Rae
 
@@ -246,6 +256,8 @@ You’re putting together a portfolio for a paid design placement. A client’s 
 **After the choice.** You can explain your design choices without sharing a financial record.
 
 **What evidence do you need?** Who can tell you what the placement panel wants?
+
+Already in the phone before today: Placement coordinator.
 
 - Placement coordinator
 - Portfolio builder sales desk

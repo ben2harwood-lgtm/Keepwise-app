@@ -66,6 +66,8 @@ Your grown-up is about to pass this on to the street group. What do you say?
 
 **Where did the appeal start?** Who should your grown-up ask for the first notice?
 
+Already in the phone before today: Hall committee.
+
 - The last person to forward it
 - Hall committee
 
@@ -102,6 +104,8 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 **After the choice.** You need the date and the group named in the first notice.
 
 **When did it first go up?** Who can find the original notice?
+
+Already in the phone before today: Lantern Players director.
 
 - Last person to share the screenshot
 - Lantern Players director
@@ -142,6 +146,8 @@ You’d have to give up a regular shift to attend an open interview. A cropped a
 **After the choice.** A repost can make an old opening look current.
 
 **Which Saturday?** Who can find the first advert with its full date?
+
+Already in the phone before today: Mallow Stage staffing office.
 
 - Mallow Stage staffing office
 - Vacancies feed tip line
@@ -187,6 +193,8 @@ Your grown-up wants to put this clip on the village page. What do you say?
 
 **Who knows where it was filmed?** Where should your grown-up ask for the first post?
 
+Already in the phone before today: Pine Path Walks.
+
 - Pine Path Walks
 - Comments under the shared clip
 
@@ -208,6 +216,8 @@ A clip shows boxes of graphic novels being unpacked. Your friends want to head o
 
 **Where did the clip start?** Who can show you the first upload?
 
+Already in the phone before today: Pebble Branch librarian.
+
 - Pebble Branch librarian
 - Reader who added the music
 
@@ -228,6 +238,8 @@ You’ve paid for a pitch at a record fair. You’re about to book a van when a 
 **After the choice.** The full notice should tell you which fair and which traders it covers.
 
 **What did the organisers post?** Which contact can trace the map to its first publication?
+
+Already in the phone before today: Record fair office.
 
 - Driver who shared the crop
 - Record fair office

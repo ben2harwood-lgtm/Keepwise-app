@@ -69,6 +69,8 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 
 **Who has the logbook?** Your grown-up wants to hear what page 8 says. Who should they ring?
 
+Already in the phone before today: Reed Yard archive.
+
 - Reed Yard archive
 - Quiz help
 
@@ -123,6 +125,8 @@ You’re writing a caption for the school sports page. What goes under your phot
 **After the choice.** You can describe the lights while you look for the score.
 
 **Where’s the match record?** Who can read you the result from the night?
+
+Already in the phone before today: Brindle club secretary.
 
 - Brindle club secretary
 - Stadium facts line suggested by the tool
@@ -182,6 +186,8 @@ You’ve taken your first paid order for gig posters. You need to quote a price 
 
 **What’s included?** Who can give you the wording of the current price list?
 
+Already in the phone before today: Ink Orchard orders.
+
 - Discounts desk listed in the AI reply
 - Ink Orchard orders
 
@@ -229,6 +235,8 @@ You’re helping make a radio show. Your grown-up is about to read this out. Wha
 
 **Who can read you the guide?** Choose a call for your grown-up to make.
 
+Already in the phone before today: Moss Hall desk.
+
 - Guide orders
 - Moss Hall desk
 
@@ -250,6 +258,8 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 
 **Who has the leaflet?** Which contact do you choose for the summer timetable?
 
+Already in the phone before today: Ripple Mill desk.
+
 - Day trips line in the AI answer
 - Ripple Mill desk
 
@@ -270,6 +280,8 @@ You’ve been offered a weekend shift across town. This answer would make the jo
 **After the choice.** Now you can price the trip before committing.
 
 **Which fare applies?** Who can check your pass against the current guide?
+
+Already in the phone before today: Copper Loop pass office.
 
 - Copper Loop pass office
 - Fares helpline supplied by the chatbot

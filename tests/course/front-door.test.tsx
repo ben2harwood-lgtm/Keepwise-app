@@ -9,6 +9,7 @@ import { PhoneSurface } from "../../components/course/PhoneSurface";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { FIRST_ROUTINE, RECAP_TITLE, twoPartRoutes } from "../../components/course/two-part";
 import { courseRoutes } from "../../components/course/worked-examples";
 import { withInteractions } from "../../components/course/sessions/interactions";
 import { ROUTES as sessionThree } from "../../components/course/sessions/session-03";
@@ -629,6 +630,39 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain("ask someone to read");
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
+});
+
+describe("returning for the second sitting", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each(["", "#route-together"])("starts a fresh visit at the recap without saved progress (%s)", (hash) => {
+    vi.stubEnv("COURSE_TWO_PART", "1");
+    vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+    const routes = twoPartRoutes(courseRoutes(1, ROUTES), FIRST_ROUTINE);
+    const steps = routes[0].steps;
+    const recap = steps.findIndex(step => step.title === RECAP_TITLE);
+    const page = mount(() => player(routes), hash);
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+    page.click("Start the second half");
+    expect(page.html()).toContain(RECAP_TITLE);
+    expect(page.html()).toContain("Say out loud the rule from the first half");
+    page.click("Show an example");
+    page.click("Continue");
+    expect(page.html()).toContain(`Together · Step ${recap + 2} of ${steps.length}`);
+    page.click("Stop");
+    page.click("Ages 8 to 11");
+    expect(page.html()).toContain("Together · Step 1");
+    page.click("Change route or restart");
+    expect(page.html()).not.toContain("Start the second half");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("omits the shortcut for an unsplit session or a different preferred route", () => {
+    expect(mount(player).html()).not.toContain("Start the second half");
+    vi.stubEnv("COURSE_TWO_PART", "1");
+    const routes = twoPartRoutes(ROUTES, FIRST_ROUTINE);
+    expect(mount(() => player(routes), "#route-alongside").html()).not.toContain("Start the second half");
+  });
 });
 
 describe("worked opening controls", () => {

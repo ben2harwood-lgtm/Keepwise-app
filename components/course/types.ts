@@ -43,6 +43,7 @@ export interface Route {
   name: string;
   ages: string;
   how: string;
+  recapIndex?: number;
   decisionCue?: string;
   separateKey?: boolean;
   steps: Step[];

@@ -73,6 +73,8 @@ Your grown-up is about to reply. Neither of you knows who runs this chat. What d
 
 **Who could help with the order?** Pick someone your grown-up could call.
 
+Already in the phone before today: Club leader.
+
 - Badge group helper
 - Club leader
 
@@ -111,6 +113,8 @@ Your team is travelling home after a tournament. Two different pick-up times are
 **After the choice.** You don’t have to work out who wrote it on your own.
 
 **Who knows the plan?** Which contact can help you settle this while you stay with the group?
+
+Already in the phone before today: Team manager.
 
 - Number in the new chat
 - Team manager
@@ -161,6 +165,8 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 
 **Who can authorise a handover?** Which number do you choose?
 
+Already in the phone before today: Flat owner.
+
 - Flat owner
 - Owner’s number supplied by the neighbour
 
@@ -200,6 +206,8 @@ You and your grown-up have been looking for help with a broken bike. Your grown-
 
 **Who can help you decide?** Choose where your grown-up asks about the offer.
 
+Already in the phone before today: Auntie Sal at the bike workshop.
+
 - Auntie Sal at the bike workshop
 - Repair helper
 
@@ -221,6 +229,8 @@ You sent a short story to the school magazine. An account you don’t recognise 
 
 **Who’s editing page six?** Where do you ask about the proof?
 
+Already in the phone before today: Magazine teacher.
+
 - Magazine teacher
 - Contact in the account bio
 
@@ -241,6 +251,8 @@ You’ve paid a deposit for a daytime course. You’d prefer evenings, but your 
 **After the choice.** You can find out what’s available before giving up a place or changing shifts.
 
 **Can the deposit move?** Who can check your booking and the waiting list?
+
+Already in the phone before today: Training centre bookings.
 
 - Enquiries number in the offer
 - Training centre bookings
