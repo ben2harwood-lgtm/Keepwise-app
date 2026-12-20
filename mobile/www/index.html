@@ -9,30 +9,29 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
-      KeepWise
-      <button type="button" disabled aria-label="App lock unavailable">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
-      </button>
-    </div>
-    <p class="eyebrow" id="today"></p>
-    <p id="greeting"></p>
-  </header>
-
   <main>
-    <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
-    <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
-
-    <section class="card urgent" aria-labelledby="now-title">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-      <div>
-        <h1 id="now-title">Something happening now?</h1>
-        <a class="button--urgent" href="emergency.html">Who to contact</a>
-        <span>Works without a connection.</span>
+    <header class="hero">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
+        KeepWise
+        <button type="button" disabled aria-label="App lock unavailable">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+        </button>
       </div>
-    </section>
+      <p class="eyebrow" id="today"></p>
+      <p id="greeting"></p>
+      <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
+      <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
+
+      <section class="card urgent" aria-labelledby="now-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <div>
+          <h1 id="now-title">Something happening now?</h1>
+          <a class="button--urgent" href="emergency.html">Who to contact</a>
+          <span>Works without a connection.</span>
+        </div>
+      </section>
+    </header>
 
     <section class="card reminder" aria-labelledby="remind-title">
       <div class="next">
