@@ -44,15 +44,7 @@ export function ContentArticle({
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container narrow">
           <Mdx source={doc.body} />
-          {doc.sources.length > 0 && (
-            <div className="source-list" style={{ marginTop: 32 }}>
-              {doc.sources.map((s) => (
-                <span key={s} className="chip">
-                  {s}
-                </span>
-              ))}
-            </div>
-          )}
+          {/* Publisher names are not shown as unlinked badges: each page cites its sources as task-specific links (Astra round 5, B7). */}
         </div>
       </section>
     </main>

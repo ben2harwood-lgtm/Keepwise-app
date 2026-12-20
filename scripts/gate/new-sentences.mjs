@@ -17,7 +17,7 @@ import matter from "gray-matter";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { visibleText } from "./rendered-claims.mjs";
+import { visibleText } from "./visible-text.mjs";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 export const COPY = /^content\/(?:guides|platforms|playbooks|currency)\/[^/]+\.mdx$|^content\/research\/digests\/[^/]+\.json$/;
@@ -84,31 +84,68 @@ export function extractSentences(file, text) {
 }
 
 /**
- * The public routes a field of a copy file renders on. A guide's summary also shows on the /apps page that opens
- * that guide, and a platform's title and summary on its /apps page. Research and dormant files have no route yet:
- * they stay off the launch list.
+ * The routes a field of a copy file renders on, derived from the pages that actually read it (Astra round 5, B8):
+ *
+ * - guide title: its page, the /guides catalogue, /trust/freshness, /trust/report, its topic area, any evidence card
+ *   that lists it under "used in", and /first-phone for the two first-phone guides;
+ * - guide summary: its page, the /guides catalogue, the /apps pages that open it, and /first-phone likewise;
+ * - platform title and summary: its library page, its /apps page, the platform index (/library and /library/platforms)
+ *   and the member age pages for each of its reader ages;
+ * - playbook title and summary: its page, /library and the member age pages for each of its ages.
+ *
+ * Body text renders only on the page itself. Currency and research digests are dormant (no served route reads them),
+ * so they have no routes here; tests/gate/new-sentences.test.ts fails if a page starts reading them.
  */
-export function routesFor(file, field, appsForGuide = guideApps()) {
+/** @param {Map<string, string[]> | { apps?: Map<string, string[]>, meta?: Map<string, { area: string | null, ageBands: string[] }>, evidence?: Map<string, string[]> }} [consumers] */
+export function routesFor(file, field, consumers = guideConsumers()) {
   const m = /^content\/(guides|platforms|playbooks)\/([^/]+)\.mdx$/.exec(file);
   if (!m) return [];
+  const c = consumers instanceof Map ? { apps: consumers } : consumers;
   const [, kind, slug] = m;
-  if (kind === "guides") return ["/guides/" + slug, ...(field === "summary" ? (appsForGuide.get(slug) ?? []).map((p) => "/apps/" + p) : [])];
-  if (kind === "platforms") return ["/library/platforms/" + slug, ...(field === "summary" || field === "title" ? ["/apps/" + slug] : [])];
-  return ["/library/playbooks/" + slug];
+  const meta = c.meta?.get(file) ?? {};
+  const ages = (meta.ageBands ?? []).map((b) => "/library/age/" + b);
+  const card = field === "title" || field === "summary";
+  if (kind === "guides") {
+    const firstPhone = /^first-(iphone|android)$/.test(slug) && card ? ["/first-phone"] : [];
+    if (field === "title") return ["/guides/" + slug, "/guides", "/trust/freshness", "/trust/report",
+      ...(meta.area ? ["/topics/" + meta.area] : []), ...(c.evidence?.get(slug) ?? []).map((e) => "/trust/evidence/" + e), ...firstPhone];
+    if (field === "summary") return ["/guides/" + slug, "/guides", ...(c.apps?.get(slug) ?? []).map((p) => "/apps/" + p), ...firstPhone];
+    return ["/guides/" + slug];
+  }
+  if (kind === "platforms") return ["/library/platforms/" + slug, ...(card ? ["/apps/" + slug, "/library", "/library/platforms", ...ages] : [])];
+  return ["/library/playbooks/" + slug, ...(card ? ["/library", ...ages] : [])];
 }
 
 /** Which /apps pages show each guide's summary: the same choice as guideForPlatform in lib/guides.ts. */
 export function guideApps(root = ROOT) {
-  const dir = (d) => { try { return readdirSync(join(root, d)).filter((f) => f.endsWith(".mdx")); } catch { return []; } };
+  return guideConsumers(root).apps;
+}
+
+/** Everything routesFor needs to know about who reads each copy file. */
+export function guideConsumers(root = ROOT) {
+  const dir = (d, ext = ".mdx") => { try { return readdirSync(join(root, d)).filter((f) => f.endsWith(ext)); } catch { return []; } };
+  const meta = new Map();
+  for (const kind of ["guides", "platforms", "playbooks"]) for (const f of dir("content/" + kind)) {
+    const { data } = matter(readFileSync(join(root, "content", kind, f), "utf8"));
+    meta.set(`content/${kind}/${f}`, { area: typeof data.area === "string" && data.area ? data.area : null, ageBands: Array.isArray(data.ageBands) ? data.ageBands : [] });
+  }
   const guides = dir("content/guides").map((f) => ({ slug: f.slice(0, -4), ...matter(readFileSync(join(root, "content/guides", f), "utf8")).data }))
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-  const map = new Map();
+  const apps = new Map();
   for (const p of dir("content/platforms").map((f) => f.slice(0, -4))) {
     const matches = guides.filter((g) => (g.platforms ?? []).includes(p));
     const g = matches.find((x) => x.kind !== "Scam guide") ?? matches[0];
-    if (g) map.set(g.slug, [...(map.get(g.slug) ?? []), p]);
+    if (g) apps.set(g.slug, [...(apps.get(g.slug) ?? []), p]);
   }
-  return map;
+  const evidence = new Map();
+  for (const f of dir("content/evidence", ".json")) {
+    const card = JSON.parse(readFileSync(join(root, "content/evidence", f), "utf8"));
+    for (const href of card.usedIn ?? []) {
+      const g = /^\/guides\/([^/#?]+)$/.exec(typeof href === "string" ? href : href?.href ?? "")?.[1];
+      if (g) evidence.set(g, [...(evidence.get(g) ?? []), card.slug ?? f.slice(0, -5)]);
+    }
+  }
+  return { apps, meta, evidence };
 }
 
 /**
@@ -122,10 +159,56 @@ function covered(sentence, file, routes, claims) {
     && sentencesOf(visibleText(c.wording)).some((s) => normalise(s) === want));
 }
 
+/**
+ * Copy files not yet registered sentence by sentence (scripts/gate/sentence-inventory.json). Every other guide,
+ * platform and playbook is held to full coverage on each route it renders on, approved or not. The list may only
+ * shrink: tests/gate/new-sentences.test.ts fails if a listed file is now fully registered or a new file is added.
+ */
+export function sentenceInventory(root = ROOT) {
+  try { return new Set(JSON.parse(readFileSync(join(root, "scripts/gate/sentence-inventory.json"), "utf8")).notYetRegistered); }
+  catch { return new Set(); }
+}
+
+let routeIndex;
+/**
+ * The copy sentences that render on a route, from every covered guide, platform and playbook, each with its file
+ * and field. A step number is dropped for matching, since lists render their numbers outside the text.
+ */
+export function routeSentences(route) {
+  if (!routeIndex) {
+    routeIndex = new Map();
+    const inventory = sentenceInventory();
+    const consumers = guideConsumers();
+    for (const kind of ["guides", "platforms", "playbooks"]) {
+      let files = [];
+      try { files = readdirSync(join(ROOT, "content", kind)).filter((f) => f.endsWith(".mdx")); } catch { /* no folder */ }
+      for (const f of files) {
+        const file = `content/${kind}/${f}`;
+        if (inventory.has(file)) continue;
+        for (const o of extractOccurrences(file, readFileSync(join(ROOT, file), "utf8"))) {
+          for (const r of routesFor(file, o.field, consumers)) {
+            if (!routeIndex.has(r)) routeIndex.set(r, []);
+            routeIndex.get(r).push({ file, ...o });
+          }
+        }
+      }
+    }
+  }
+  return routeIndex.get(route) ?? [];
+}
+
+/** True when an entry with this status test registers the whole sentence for this file and route. */
+export function registeredFor(sentence, file, route, claims, ok = (c) => c.status !== "withdrawn") {
+  const want = normalise(sentence);
+  return claims.some((c) => ok(c) && c.sources?.includes(file) && c.surfaces?.includes(route)
+    && sentencesOf(visibleText(c.wording)).some((s) => normalise(s) === want));
+}
+
 const key = (o) => `${o.field}\u0000${normalise(o.sentence)}`;
 
 /** New, moved or edited sentences in a file that no register entry for that file and route covers. */
-export function uncoveredOccurrences(file, baseText, candidateText, claims, appsForGuide = guideApps()) {
+/** @param {Parameters<typeof routesFor>[2]} [appsForGuide] */
+export function uncoveredOccurrences(file, baseText, candidateText, claims, appsForGuide = guideConsumers()) {
   const before = new Map();
   for (const o of extractOccurrences(file, baseText)) before.set(key(o), (before.get(key(o)) ?? 0) + 1);
   const problems = [];
@@ -138,17 +221,20 @@ export function uncoveredOccurrences(file, baseText, candidateText, claims, apps
   return problems;
 }
 
+/** @param {Parameters<typeof routesFor>[2]} [appsForGuide] */
 export function uncoveredSentences(file, baseText, candidateText, claims, appsForGuide) {
   return uncoveredOccurrences(file, baseText, candidateText, claims, appsForGuide).map((o) => o.sentence);
 }
 
 /** Every sentence in the file that no register entry covers: reported with its field and routes, never approved. */
-export function legacyOccurrences(file, candidateText, claims, appsForGuide = guideApps()) {
+/** @param {Parameters<typeof routesFor>[2]} [appsForGuide] */
+export function legacyOccurrences(file, candidateText, claims, appsForGuide = guideConsumers()) {
   return extractOccurrences(file, candidateText)
     .map((o) => ({ file, ...o, routes: routesFor(file, o.field, appsForGuide) }))
     .filter((o) => !covered(o.sentence, file, o.routes, claims));
 }
 
+/** @param {Parameters<typeof routesFor>[2]} [appsForGuide] */
 export function legacyOmissions(file, candidateText, claims, appsForGuide) {
   return legacyOccurrences(file, candidateText, claims, appsForGuide).map((o) => o.sentence);
 }
@@ -166,7 +252,7 @@ function main() {
   const base = git("merge-base", values.base, "HEAD").trim();
   const files = git("diff", "--name-only", "--diff-filter=AMR", base).split("\n").filter((f) => COPY.test(f));
   const { claims } = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
-  const apps = guideApps();
+  const apps = guideConsumers();
   const problems = [];
   const legacy = [];
   for (const file of files) {

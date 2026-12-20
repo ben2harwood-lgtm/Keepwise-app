@@ -83,7 +83,8 @@ describe("public source checks", () => {
       expect(html).toContain(source.url);
     }
     rechecking(guideHtml({ sourceLinks: [] }));
-    rechecking(guideHtml({ updatedAt: "2026-09-16" }));
+    // The edit date is not a check (Astra round 5, B7): an old edit neither earns nor removes a current consultation.
+    expect(guideHtml({ updatedAt: "2026-09-16" })).toContain(`We consulted <a href="${source.url}"`);
     rechecking(appHtmlForMissingGuide());
   });
 

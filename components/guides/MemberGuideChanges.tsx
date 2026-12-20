@@ -34,7 +34,8 @@ function NothingChanged({ today, guides }: { today: string; guides: Guide[] }) {
 export function MemberGuideChanges({ showRecent = false }: { showRecent?: boolean }) {
   const today = new Date().toISOString().slice(0, 10);
   const corrections = getCorrections().filter((c) => c.fixedOn <= today).slice(0, RECENT_LIMIT);
-  const checkedGuides = getGuides().filter((g) => g.updatedAt && g.updatedAt <= today);
+  // Only a recorded full source check counts. An edit date is not a check (Astra round 5, B7).
+  const checkedGuides = getGuides().filter((g) => g.sourcesCheckedOn && g.sourcesCheckedOn <= today);
   return (
     <div className="doc mt-8">
       <h2>Corrections and withdrawals</h2>
@@ -60,21 +61,21 @@ export function MemberGuideChanges({ showRecent = false }: { showRecent?: boolea
 
 function RecentChecks({ checkedGuides }: { checkedGuides: Guide[] }) {
   const guides = checkedGuides
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title))
+    .sort((a, b) => b.sourcesCheckedOn!.localeCompare(a.sourcesCheckedOn!) || a.title.localeCompare(b.title))
     .slice(0, RECENT_LIMIT);
 
   return (
     <>
       <h2>Recent guide checks</h2>
-      <p>These dates show when we last checked each guide against its sources. Sometimes the advice stays the same.</p>
+      <p>These dates show when a full review last checked every step of a guide against its sources. Edits alone don’t count.</p>
       {guides.length === 0 ? (
-        <p>No guide checks are recorded yet.</p>
+        <p>No full guide source checks are recorded yet.</p>
       ) : (
         <ol>
           {guides.map((g) => (
             <li key={g.slug}>
               <a href={`/guides/${g.slug}`}>{g.title}</a>
-              <div className="text-kw-muted">Checked on <Day date={g.updatedAt} /></div>
+              <div className="text-kw-muted">Sources checked on <Day date={g.sourcesCheckedOn!} /></div>
             </li>
           ))}
         </ol>

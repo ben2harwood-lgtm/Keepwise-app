@@ -116,7 +116,12 @@ describe("off-launch content safety wording", () => {
     for (const text of [whats, school]) expect(text).not.toMatch(/deepfake of someone without their consent/);
     // Astra round 3: "already illegal" collapsed separate offences and nations. Give the safe action instead.
     expect(whats).not.toMatch(/already illegal/);
-    expect(whats).toMatch(/don't save or forward it\. Help the young person use \[Report Remove\]\([^)]+\)\. If anyone is in immediate danger, call 999\./);
+    // Astra round 5: urgent action first. 999 and 101 lead, then the threat, image handling and Report Remove.
+    const section = whats.slice(whats.indexOf("## If someone shares or threatens to share"));
+    const order = ["call [999]", "call **101**", "If someone threatens to share a sexual image", "Don't save, screenshot or forward", "[Report Remove]", "[CEOP]"]
+      .map((s) => section.indexOf(s));
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
   it("(f) NSPCC email hours are 11am–4pm, not any time", () => {

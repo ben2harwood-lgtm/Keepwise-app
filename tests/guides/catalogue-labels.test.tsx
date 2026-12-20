@@ -17,8 +17,13 @@ import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms
 import { apps } from "../../lib/first-phone/facts";
 import { byType } from "../../lib/content";
 import * as release from "../../lib/release";
+import FirstPhonePage from "../../app/first-phone/page";
+import * as homeEntries from "../../lib/home-entries";
+import FreshnessPage from "../../app/trust/freshness/page";
+import { TopicAreaPage } from "../../components/topics/TopicAreaPage";
+import { AREAS } from "../../lib/topics/areas";
 
-vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn(), canAccessLibrary: vi.fn(async () => true) }));
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -74,6 +79,42 @@ describe("catalogue evidence labels", () => {
     const html = renderToStaticMarkup(await PlatformsIndex());
     for (const doc of byType("platform")) expect(html, doc.slug).toContain(`/library/platforms/${doc.slug}`);
     expect(checkRenderedClaims("/library/platforms", visibleCopy(html), claims)).toEqual([]);
+  });
+
+  // Astra round 5, B8: zero missing sentences must also mean the pages pass once Ben approves the pending wording.
+  // Approve every pending entry in memory only and check the real consumers of each guide and platform field.
+  it("passes on every guide, platform, catalogue, topic and freshness page once the pending wording is approved", async () => {
+    const approved = claims.map((c) => (c.status === "pending-ben" ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-20" } : c));
+    const problems: string[] = [];
+    const check = (route: string, html: string) => problems.push(...checkRenderedClaims(route, visibleCopy(html), approved));
+    check("/guides", renderToStaticMarkup(<GuidesIndex />));
+    for (const entry of getPlatformEntries()) check(`/apps/${entry.slug}`, renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
+    for (const guide of getGuides()) check(`/guides/${guide.slug}`, await renderGuide(guide));
+    vi.stubGlobal("React", React);
+    for (const doc of byType("platform")) {
+      const remote = mdx.Mdx({ source: doc.body }).props.children;
+      const body = await MDXRemote(remote.props);
+      vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div>{body}</div>);
+      check(`/library/platforms/${doc.slug}`, renderToStaticMarkup(await PlatformPage({ params: Promise.resolve({ slug: doc.slug }) })));
+    }
+    check("/library/platforms", renderToStaticMarkup(await PlatformsIndex()));
+    for (const area of AREAS) check(`/topics/${area.slug}`, renderToStaticMarkup(<TopicAreaPage area={area} />));
+    vi.spyOn(homeEntries, "showHomeEntries").mockReturnValue(true);
+    check("/first-phone", renderToStaticMarkup(<FirstPhonePage />));
+    check("/trust/freshness", renderToStaticMarkup(<FreshnessPage />));
+    expect(problems).toEqual([]);
+  }, 120_000);
+
+  it("fails an unapproved sentence even inside approved wording, and an instruction is never a skipped label", () => {
+    const guide = "content/guides/roblox-chat-and-spending.mdx";
+    const sentence = "Check the store and console settings too.";
+    const html = `<p>${sentence}</p>`;
+    const longer = { id: "CLM-9101", wording: `Never ${sentence.toLowerCase()}`, status: "approved", sources: [guide], surfaces: ["/guides/roblox-chat-and-spending"] };
+    expect(checkRenderedClaims("/guides/roblox-chat-and-spending", visibleCopy(html), [longer]).join("\n")).toContain("sentence not registered for this route");
+    const stop = { id: "CLM-9102", wording: "Stop.", status: "pending-ben", sources: ["x"], surfaces: ["/elsewhere"] };
+    expect(checkRenderedClaims("/somewhere", "Stop.\nKeep going", [stop]).join("\n")).toContain("CLM-9102 is pending-ben");
+    const label = { id: "CLM-9103", wording: "Official help", status: "pending-ben", sources: ["x"], surfaces: ["/elsewhere"] };
+    expect(checkRenderedClaims("/somewhere", "Official help\nKeep going", [label])).toEqual([]);
   });
 
   it("joins inline markup without adding spaces and breaks lines at blocks", () => {

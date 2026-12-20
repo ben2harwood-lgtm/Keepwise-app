@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { claims } from "../../content/claims/register.json";
@@ -78,7 +79,11 @@ export interface Claim {
   /** Set only when Ben has checked this claim against the original himself. */
   ben: { on: string; passage: string } | null;
   /** Research hub: a figure the page may chart. `value` must appear in the statement. */
-  figure?: { value: number; unit: "%" | "x" | "hours" | "minutes" | "people" | "studies" | "per-cent-points"; of?: string };
+  figure?: {
+    value: number; unit: "%" | "x" | "hours" | "minutes" | "people" | "studies" | "per-cent-points"; of?: string;
+    /** The whole sentence shown beside the big number. It must contain the number as `figureLabel` writes it. */
+    caption?: string;
+  };
   /** Research hub: how sure anyone can be about this finding, with the reason. Never derived from the design alone. */
   certainty?: Certainty;
   certaintyWhy?: string;
@@ -127,6 +132,8 @@ export interface Source {
   /** Plain sentences: what this source can't tell us. */
   caveats?: string[];
   verified?: Verified;
+  /** Task links shown on the card itself, such as a reporting form. Each label is approved like any other line. */
+  links?: { label: string; url: string }[];
 }
 
 export const SHELVES = [
@@ -237,13 +244,13 @@ export function mainClaim(s: Source): Claim | undefined {
 // records approves its lines for those records only, so a caveat shared word for word by several records is
 // approved record by record, not by its wording alone. An entry approves a line only on the routes it lists:
 // "/research" (hub and search) does not stand in for its topic pages, which each need their own route.
-type RegisterEntry = { wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[] };
-export type LineApproval = { records: ReadonlySet<string> | "any"; surfaces: ReadonlySet<string> };
+type RegisterEntry = { wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[]; version?: string };
+export type LineApproval = { records: ReadonlySet<string> | "any"; surfaces: ReadonlySet<string>; version?: string };
 export function approvedLinesFrom(entries: readonly RegisterEntry[]): Map<string, LineApproval[]> {
   const lines = new Map<string, LineApproval[]>();
   for (const c of entries) {
     if (c.status !== "approved" || !c.surfaces?.length) continue;
-    const approval: LineApproval = { records: c.records ? new Set(c.records) : "any", surfaces: new Set(c.surfaces) };
+    const approval: LineApproval = { records: c.records ? new Set(c.records) : "any", surfaces: new Set(c.surfaces), version: c.version };
     for (const line of [c.wording, ...(c.lines ?? [])]) lines.set(line, [...(lines.get(line) ?? []), approval]);
   }
   return lines;
@@ -259,6 +266,50 @@ const recordBoundIds = new Set(
   }),
 );
 
+/** The number as the card prints it, e.g. "83%". */
+function figureText(f: NonNullable<Claim["figure"]>): string {
+  const v = f.value.toLocaleString("en-GB");
+  return f.unit === "%" ? `${v}%` : f.unit === "x" ? `${v}x` : f.unit === "per-cent-points" ? `${v} points` : `${v} ${f.unit}`;
+}
+
+/**
+ * The sentence printed beside a big number. A stored caption must contain the number exactly; otherwise the number
+ * and its caption could disagree, and the card shows no figure. Without a caption the card builds one from the
+ * number and `of`, and that built sentence is what has to be approved.
+ */
+export function figureCaption(c: Claim): string | null {
+  if (!c.figure) return null;
+  const n = figureText(c.figure);
+  if (c.figure.caption !== undefined) return c.figure.caption.includes(n) ? c.figure.caption : null;
+  return `${n} ${c.figure.of ?? ""}`.trim();
+}
+
+/** Every line of copy a record's card or topic tiles can print, in the order a reader meets them. */
+export function displayLines(s: Source): string[] {
+  const main = mainClaim(s);
+  const lines = [s.headline ?? "", ...s.claims.map((c) => c.statement), ...(s.caveats ?? [])];
+  if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  for (const c of s.claims) if (c.figure) lines.push(figureCaption(c) ?? "");
+  for (const l of s.links ?? []) lines.push(l.label);
+  return lines;
+}
+
+/**
+ * A fingerprint of everything a record shows besides its lines: figures, certainty, population, dates, citation,
+ * links and the check history. Ben approves a version; any later change to the record needs a new approval.
+ */
+export function recordVersion(s: Source): string {
+  const shown = {
+    id: s.id, title: s.title, publisher: s.publisher, published: s.published, updated: s.updated, url: s.url,
+    authors: s.authors, venue: s.venue, doi: s.doi, pmid: s.pmid, year: s.year, design: s.design, sample: s.sample,
+    country: s.country, where: s.where, ages: s.ages, topics: s.topics, keyClaim: s.keyClaim, verified: s.verified,
+    links: s.links, lines: displayLines(s),
+    claims: s.claims.map((c) => ({ id: c.id, figure: c.figure, certainty: c.certainty, certaintyWhy: c.certaintyWhy,
+      population: c.population, geography: c.geography, period: c.period, locator: c.locator, checks: c.checks, ben: c.ben })),
+  };
+  return createHash("sha256").update(JSON.stringify(shown)).digest("hex").slice(0, 16);
+}
+
 /** Every route a library record renders on: the hub and search, and the page for each of its topics. */
 export function recordRoutes(s: Source): string[] {
   return ["/research", ...(s.topics ?? []).map((t) => `/research/topics/${t}`)];
@@ -271,10 +322,16 @@ export function recordRoutes(s: Source): string[] {
 export function isApprovedFor(s: Source, approved: Map<string, LineApproval[]>, strict = recordBoundIds.has(s.id)): boolean {
   if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
   if (!s.headline || !s.claims.length || !s.caveats?.length) return false;
-  const main = mainClaim(s);
-  const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
-  if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  // A figure whose caption doesn't contain its own number is never shown, so the record can't be approved.
+  if (s.claims.some((c) => c.figure && figureCaption(c) === null)) return false;
+  const lines = displayLines(s);
   const routes = recordRoutes(s);
+  // Record-bound files approve a version of the whole record, not just its lines (Astra round 5, R1).
+  if (strict) {
+    const version = recordVersion(s);
+    const versioned = [...approved.values()].flat().some((a) => a.records !== "any" && a.records.has(s.id) && a.version === version);
+    if (!versioned) return false;
+  }
   return lines.every((line) => {
     const forRecord = (approved.get(line) ?? []).filter((a) => (a.records === "any" ? !strict : a.records.has(s.id)));
     return routes.every((route) => forRecord.some((a) => a.surfaces.has(route)));
@@ -535,17 +592,23 @@ export function benCheckedAll(d: Digest): boolean {
   return ids.length > 0 && d.answers.every((a) => a.claims.length > 0) && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
 }
 
+const COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const count = (n: number) => COUNT[n] ?? String(n);
+
 /**
  * Plain words for how a claim was checked. Honest about what an AI model can and can't do: only checks that opened
- * the source and found it matching (or corrected the wording to match) count, and they are counted by distinct
- * reviewer, not by row. Two checks by the same model are still one reviewer.
+ * the source and found it matching (or corrected the wording to match) count. Rows and reviewers are counted
+ * separately: three checks by one model are three checks, but still one reviewer, and never independent.
  */
 export function checkedLine(c: Claim): string {
   if (c.ben) return `Ben checked this against the source on ${c.ben.on}.`;
   const positive = c.checks.filter((k) => k.result === "matches" || k.result === "corrected");
   const reviewers = new Set(positive.map((k) => k.by));
-  if (positive.length === 0) return "No successful source check is recorded. No human source check is recorded.";
-  if (reviewers.size > 1) return "Source checks by two different AI models. No human source check is recorded.";
-  if (positive.length > 1) return "Two checks by the same AI reviewer. No human source check is recorded.";
+  const rows = positive.length;
+  if (rows === 0) return "No successful source check is recorded. No human source check is recorded.";
+  if (reviewers.size > 1) {
+    return `${count(rows)} source checks by ${count(reviewers.size).toLowerCase()} different AI models. No human source check is recorded.`;
+  }
+  if (rows > 1) return `${count(rows)} checks by the same AI reviewer. No human source check is recorded.`;
   return "One check by an AI reviewer. No human source check is recorded.";
 }

@@ -20,7 +20,7 @@ import config from "../../scripts/gate/config.json";
 
 /** Trust centre (Team 10): freshness maths, the correction log's shape, and that every page renders with live links. */
 
-const guide = { slug: "x", title: "X", kind: "Setup guide", updatedAt: "2026-12-07" };
+const guide = { slug: "x", title: "X", kind: "Setup guide", sourcesCheckedOn: "2026-12-07" };
 
 describe("freshness", () => {
   it("uses each kind's window, with a default", () => {
@@ -37,8 +37,14 @@ describe("freshness", () => {
   });
 
   it("marks a guide with no real check date as unknown, never in window", () => {
-    expect(guideFreshness({ ...guide, updatedAt: "" }, "2026-12-07").state).toBe("unknown");
-    expect(guideFreshness({ ...guide, updatedAt: "7 Dec" }, "2026-12-07").state).toBe("unknown");
+    expect(guideFreshness({ ...guide, sourcesCheckedOn: "" }, "2026-12-07").state).toBe("unknown");
+    expect(guideFreshness({ ...guide, sourcesCheckedOn: "7 Dec" }, "2026-12-07").state).toBe("unknown");
+    expect(guideFreshness({ ...guide, sourcesCheckedOn: undefined }, "2026-12-07").state).toBe("unknown");
+  });
+
+  it("never treats an edit date as a source check (Astra round 5, B7)", () => {
+    const edited = { slug: "y", title: "Y", kind: "Setup guide", updatedAt: "2026-12-07" };
+    expect(guideFreshness(edited as never, "2026-12-07")).toMatchObject({ state: "unknown", checkedOn: null });
   });
 
   it("lists overdue guides first and counts only in-window ones", () => {

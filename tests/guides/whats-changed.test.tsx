@@ -156,9 +156,9 @@ describe("member guide changes", () => {
     vi.setSystemTime(new Date("2026-12-13T12:00:00Z"));
     const guide = guides.getGuides()[0];
     const catalogue = Array.from({ length: 11 }, (_, i) => ({
-      ...guide, slug: `guide-${i}`, title: `Guide ${i}`, updatedAt: `2025-02-${String(i + 1).padStart(2, "0")}`,
+      ...guide, slug: `guide-${i}`, title: `Guide ${i}`, sourcesCheckedOn: `2025-02-${String(i + 1).padStart(2, "0")}`,
     }));
-    catalogue.push({ ...guide, updatedAt: "2999-01-01" });
+    catalogue.push({ ...guide, sourcesCheckedOn: "2999-01-01" });
     vi.spyOn(guides, "getGuides").mockReturnValue(catalogue);
     const html = await renderChanges();
     expect(html).toContain("haven’t corrected or withdrawn");
@@ -180,12 +180,12 @@ describe("member guide changes", () => {
     vi.setSystemTime(new Date(`${today}T12:00:00Z`));
     const guide = guides.getGuides()[0];
     const recent = Array.from({ length: 10 }, (_, i) => ({
-      ...guide, slug: `recent-${i}`, title: `Recent ${i}`, kind: "Setup guide", updatedAt: "2027-01-01",
+      ...guide, slug: `recent-${i}`, title: `Recent ${i}`, kind: "Setup guide", sourcesCheckedOn: "2027-01-01",
     }));
     vi.spyOn(guides, "getGuides").mockReturnValue([
       ...recent,
-      { ...guide, slug: "overdue", title: "Already overdue", kind: "AI guide", updatedAt: "2026-12-10" },
-      { ...guide, slug: "homework", title: "AI and homework", kind: "AI guide", updatedAt: "2026-12-12" },
+      { ...guide, slug: "overdue", title: "Already overdue", kind: "AI guide", sourcesCheckedOn: "2026-12-10" },
+      { ...guide, slug: "homework", title: "AI and homework", kind: "AI guide", sourcesCheckedOn: "2026-12-12" },
     ]);
     entries.push({ ...householdCorrection, fixedOn: "2027-02-11" });
     const html = await renderChanges();
@@ -198,11 +198,11 @@ describe("member guide changes", () => {
   it("does not invent a date when there are no recorded checks", async () => {
     const guide = guides.getGuides()[0];
     vi.spyOn(guides, "getGuides").mockReturnValue([
-      { ...guide, updatedAt: "" }, { ...guide, updatedAt: "2999-01-01" },
+      { ...guide, sourcesCheckedOn: "" }, { ...guide, sourcesCheckedOn: "2999-01-01" },
     ]);
     const html = await renderChanges();
     expect(html).toContain("haven’t corrected or withdrawn");
-    expect(html).toContain("No guide checks are recorded");
+    expect(html).toContain("No full guide source checks are recorded");
     expect(html).not.toContain("<time");
   });
 
@@ -232,7 +232,7 @@ describe("member guide changes", () => {
       { ...fix, id: "COR-003", fixedOn: "2999-01-01", title: "Future change" });
     vi.spyOn(guides, "getGuides").mockReturnValue([]);
     const html = await renderChanges();
-    expect(html).toContain("No guide checks are recorded");
+    expect(html).toContain("No full guide source checks are recorded");
     expect(html).toContain('href="/guides/first-iphone">First iPhone</a>');
     expect(html).toMatch(/Withdrawn.*4 January 2025.*Corrected.*3 January 2025/);
     for (const entry of entries.slice(0, 2)) {

@@ -44,7 +44,7 @@ export default function FreshnessPage() {
               <tr>
                 <th scope="col">Guide</th>
                 <th scope="col">Kind</th>
-                <th scope="col">Last checked</th>
+                <th scope="col">Sources checked</th>
                 <th scope="col">Recheck due</th>
               </tr>
             </thead>
@@ -53,8 +53,8 @@ export default function FreshnessPage() {
                 <tr key={g.slug}>
                   <td data-label="Guide"><Link href={`/guides/${g.slug}`}>{g.title}</Link></td>
                   <td data-label="Kind">{g.kind}</td>
-                  <td data-label="Last checked">
-                    {g.checkedOn ? <time dateTime={g.checkedOn}>{checkedLabel(g.checkedOn)}</time> : "Not recorded"}
+                  <td data-label="Sources checked">
+                    {g.checkedOn ? <time dateTime={g.checkedOn}>{checkedLabel(g.checkedOn)}</time> : "Full source check not recorded"}
                   </td>
                   <td data-label="Recheck due" className={g.state === "in-window" ? undefined : styles.due}>
                     {g.dueOn ? <time dateTime={g.dueOn}>{checkedLabel(g.dueOn)}</time> : "Now"}

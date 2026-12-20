@@ -97,8 +97,15 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
-          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
-            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          {/* An edit is not a source check. Only a recorded full review of every step earns "Sources checked". */}
+          {recordedDay(guide.updatedAt) && trustClaim("Updated [date]", "/guides/[slug]") && (
+            <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          {recordedDay(guide.sourcesCheckedOn) && trustClaim("Sources checked on [date]", "/guides/[slug]") && (
+            <p className={styles.note}>Sources checked on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time></p>
+          )}
+          {!recordedDay(guide.sourcesCheckedOn) && trustClaim("Full source check not recorded.", "/guides/[slug]") && (
+            <p className={styles.note}>Full source check not recorded.</p>
           )}
           <Research surface="/guides/[slug]" />
           <p className={styles.back}>

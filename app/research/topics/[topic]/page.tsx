@@ -14,6 +14,7 @@ import {
   AGE_NAMES, FILTER_AGES, LANES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
 } from "../../../../lib/research/hub";
 import styles from "../../../../components/research/Hub.module.css";
+import { figureCaption } from "../../../../lib/research/library";
 
 /** /research/topics/[topic]: one topic brief in the hub's fixed format (docs/research/HUB.md). */
 export const dynamicParams = false;
@@ -96,7 +97,7 @@ export default async function TopicRoute({ params }: Props) {
                     {figures.map(({ c, s }) => (
                       <div key={c.id} className={`${styles.keyNumber} ${styles.numberTile}`}>
                         <p className={styles.keyValue} aria-hidden="true">{figureLabel(c.figure!)}</p>
-                        <div className={styles.keyText}><p className={styles.keyOf}>{figureLabel(c.figure!)} {c.figure!.of}</p><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{credit(s)}</a></p></div>
+                        <div className={styles.keyText}><p className={styles.keyOf}>{figureCaption(c)}</p><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{credit(s)}</a></p></div>
                       </div>
                     ))}
                   </div>

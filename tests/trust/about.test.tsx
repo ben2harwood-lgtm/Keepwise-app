@@ -169,14 +169,20 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(footer).toContain('href="/about"');
   expect(footer).toContain('href="/trust/corrections"');
   expect(footer).toContain("Report a mistake / see corrections");
+  // The footer date is the latest recorded full source check. With none recorded it is left out.
   const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(d => d && d <= today).sort().at(-1);
-  expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
+  if (latest) expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
+  else expect(footer).not.toContain("Sources checked");
   expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
   expect(footer).toContain(`mailto:${company.contactEmail}`);
   expect(about).toContain(company.registeredOffice);
   const page = render(<GuidePage guide={guide} />);
-  expect(page).toContain(`Last checked <time dateTime="${guide.updatedAt}"`);
-  expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Last checked <time");
+  // An edit date is labelled as an update, never as a check (Astra round 5, B7). Both lines wait for Ben's approval.
+  expect(page).not.toContain("Last checked <time");
+  expect(page).toContain(`Updated <time dateTime="${guide.updatedAt}"`);
+  expect(page).toContain("Full source check not recorded.");
+  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} />)).toContain('Sources checked on <time dateTime="2026-12-01"');
+  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: undefined }} />)).not.toContain("Sources checked on <time");
   for (const html of [about, render(<Trust />), page]) {
     expect(html).toContain("Research we draw on");
     expect(html).toContain("We cite these sources. None of them endorse KeepWise.");

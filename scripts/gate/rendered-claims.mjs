@@ -10,7 +10,11 @@ import { isLaunchPath } from "../../lib/launch.ts";
 import { checkRegister } from "../claims-check.mjs";
 import { isMemberRoute } from "./browser.mjs";
 import { FIGURES, NEGATION, NEVER } from "./claims-lint.mjs";
+import { registeredFor, routeSentences } from "./new-sentences.mjs";
 import { affectedRoutes, ROOT } from "./routes.mjs";
+import { visibleText } from "./visible-text.mjs";
+
+export { visibleText };
 
 const read = (file) => JSON.parse(readFileSync(join(ROOT, file), "utf8"));
 
@@ -44,22 +48,6 @@ function productClaims(route, copy) {
     }
   }
   return problems;
-}
-
-// Register wording quotes the source, so Markdown and MDX markup can sit inside a claim. Compare the text a
-// reader sees: link text without its URL, emphasis without its markers, tags dropped. Without this, a pending
-// sentence with **bold** or a [link](...) in its source never matched the rendered page and slipped past.
-export function visibleText(text) {
-  return text
-    // Link URLs may contain balanced parentheses (two levels deep), and a title in "double", 'single' or (round) quotes.
-    .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))*(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\)/g, "$1")
-    // Inline tags add nothing to the visible text; block tags and breaks separate words.
-    .replace(/<\/?(?:a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>/gi, "")
-    .replace(/<\/?[A-Za-z][^>]*>/g, " ")
-    .replace(/`([^`]*)`/g, "$1")
-    .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, "$2")
-    .replace(/(^|[^\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, "$1$2")
-    .replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, "$1$2");
 }
 
 // Where the wording occurs as whole words: "it resets" is not inside "the limit resets".
@@ -99,13 +87,22 @@ export function checkRenderedClaims(route, copy, claims) {
     if (!group.some((c) => c.status !== "withdrawn" && c.surfaces?.includes(route))) continue;
     for (const a of occurrences(text, wording)) liveSpans.push({ start: a, end: a + wording.length });
   }
-  const inside = (start, end) => liveSpans.some((span) => span.start <= start && end <= span.end && (span.end - span.start) > (end - start));
+  // Neighbouring entries can register one passage sentence by sentence, so join spans separated only by a space.
+  const merged = [];
+  for (const span of [...liveSpans].sort((x, y) => x.start - y.start)) {
+    const last = merged.at(-1);
+    if (last && span.start <= last.end + 1) last.end = Math.max(last.end, span.end);
+    else merged.push({ ...span });
+  }
+  const inside = (start, end) => liveSpans.some((span) => span.start <= start && end <= span.end && (span.end - span.start) > (end - start))
+    || merged.some((span) => span.start <= start && end <= span.end && !liveSpans.some((l) => l.start === start && l.end === end));
   for (const [wording, group] of groups) {
     const at = occurrences(text, wording);
     if (!at.length) continue;
     const owners = group.filter((c) => c.surfaces?.includes(route));
     // A label of one or two words ("Purchases", "Official help") only means something where it was registered.
-    if (!owners.length && wording.split(" ").length < SHORT_LABEL_WORDS) continue;
+    // An instruction is never a label: "Stop." and "Call 999." are checked everywhere (Astra round 5, B8).
+    if (!owners.length && wording.split(" ").length < SHORT_LABEL_WORDS && !/[.!?]$/.test(wording)) continue;
     // A withdrawn entry is superseded where a live entry re-registers the same wording; otherwise it still fails.
     const pool = owners.length ? owners : group;
     const live = pool.filter((c) => c.status !== "withdrawn");
@@ -115,14 +112,39 @@ export function checkRenderedClaims(route, copy, claims) {
     for (const c of unapproved) problems.push(`${route}: ${c.id} is ${c.status}: "${c.wording}"`);
     if (unapproved.length) continue;
     if (!owners.length) {
-      // Guide, platform and playbook copy must be approved for each route it shows on. Other site copy keeps the
-      // older rule for now: its owners haven't listed every route yet (see scripts/gate/README.md).
+      // Guide, platform and playbook sentences must be approved for each route they show on. Two cases are not a
+      // second use: the words sit inside a longer live entry that lists this route (the sentence-coverage check
+      // below judges them), or an approved label with no sentence ending ("The settings that matter", link text)
+      // reused as page furniture. Other site copy keeps the older rule for now (see scripts/gate/README.md).
+      const sentence = /[.!?]["')\]]*$/.test(wording);
+      // A sentence only stands alone after a sentence break: "choose your child." inside "...and choose your child."
+      // is part of another sentence, which the sentence-coverage check below judges.
+      const alone = at.filter((x) => x === 0 || /[.!?:;"')\]]\s*$/.test(text.slice(Math.max(0, x - 3), x)));
+      if (!sentence || alone.every((x) => inside(x, x + wording.length))) continue;
       if (group.some((c) => c.sources?.some((f) => ROUTE_SCOPED.test(f)))) {
         problems.push(`${route}: ${group.map((c) => c.id).join(", ")} approved but not for this route: "${group[0].wording}"`);
       }
       continue;
     }
     for (const a of at) spans.push({ start: a, end: a + wording.length });
+  }
+
+  // Every copy sentence that renders here needs its own approved entry for this file and route: a sentence that
+  // matches part of approved wording ("Allow all purchases." inside "Never allow all purchases.") doesn't count,
+  // and neither does unregistered copy. Pending entries already failed above.
+  const seen = new Set();
+  for (const o of routeSentences(route)) {
+    const want = normalise(o.sentence);
+    const bare = want.replace(/^\d+\.\s+/, "");
+    if (seen.has(o.file + "\u0000" + want) || (!occurrences(text, want).length && !occurrences(text, bare).length)) continue;
+    seen.add(o.file + "\u0000" + want);
+    if (registeredFor(o.sentence, o.file, route, claims, (c) => c.status === "approved")) continue;
+    if (registeredFor(o.sentence, o.file, route, claims)) {
+      if (!claims.some((c) => c.status !== "approved" && c.status !== "withdrawn" && c.sources?.includes(o.file) && c.surfaces?.includes(route)
+        && occurrences(text, normalise(visibleText(c.wording))).length)) problems.push(`${route}: sentence not approved: "${o.sentence}" (${o.file})`);
+      continue;
+    }
+    problems.push(`${route}: sentence not registered for this route: "${o.sentence}" (${o.file}, ${o.field})`);
   }
 
   // Check each occurrence, not just the presence of the number somewhere in an approved sentence.

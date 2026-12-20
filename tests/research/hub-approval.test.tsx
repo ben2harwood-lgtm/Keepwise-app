@@ -14,11 +14,20 @@ import { certaintyMix, evidenceMap, topicStudies } from "../../lib/research/hub"
 // Capture the actual client props. Empty search markup alone cannot show what was sent.
 vi.mock("../../components/research/HubSearch", () => ({ HubSearch: vi.fn(() => null) }));
 
+type Fig = { value: number; unit: string; of?: string; caption?: string };
+function caption(f: Fig) {
+  const v = f.value.toLocaleString("en-GB");
+  const n = f.unit === "%" ? `${v}%` : f.unit === "x" ? `${v}x` : f.unit === "per-cent-points" ? `${v} points` : `${v} ${f.unit}`;
+  return f.caption ?? `${n} ${f.of ?? ""}`.trim();
+}
+
 vi.mock("../../content/claims/register.json", async () => {
   const { sources } = await import("../../content/research/library/ai.json");
   const claims = sources.slice(0, 3).map((s, i) => ({
     wording: s.headline,
-    lines: [...s.claims.flatMap((c) => "certaintyWhy" in c ? [c.statement, c.certaintyWhy] : [c.statement]), ...s.caveats],
+    lines: [...s.claims.flatMap((c) => "certaintyWhy" in c ? [c.statement, c.certaintyWhy] : [c.statement]), ...s.caveats,
+      // The sentence printed beside each big number is approved like any other line (Astra round 5, R1).
+      ...s.claims.flatMap((c) => "figure" in c && c.figure ? [caption(c.figure as Fig)] : [])],
     sources: ["content/research/library/ai.json"],
     // An approval covers the hub and each topic page the study shows on, never "/research" alone.
     surfaces: ["/research", ...(s.topics ?? []).map((t) => `/research/topics/${t}`)],

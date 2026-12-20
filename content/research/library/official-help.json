@@ -2678,7 +2678,7 @@
    ],
    "design": "guidance",
    "country": "International",
-   "headline": "Fortnite's Friend Invite Permission controls who can send a player friend requests, separately from Epic's parental PIN.",
+   "headline": "Fortnite's Friend Invite Permission controls incoming friend requests, and a setting can require the existing parental PIN for Epic friend requests.",
    "authors": "Epic Games Help",
    "venue": "Epic Games Help",
    "caveats": [
@@ -2692,7 +2692,7 @@
    "claims": [
     {
      "id": "epic-help-friend-invites-1",
-     "statement": "Fortnite's Friend Invite Permission controls who can send requests. Select No One and choose Apply. A separate parental PIN can restrict sending or accepting requests.",
+     "statement": "Friend Invite Permission controls incoming requests. Select No One and choose Apply. Turn on Require a PIN to Add Friends to require your existing Parental Controls PIN when your child sends or accepts an Epic friend request. Check console friends separately.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -2906,7 +2906,7 @@
    "claims": [
     {
      "id": "report-harmful-content-what-to-remember-1",
-     "statement": "If anyone is in immediate danger or a crime is happening now, call 999. For a non-emergency, report the post to the platform now. Report Harmful Content asks you to wait at least 48 hours after that report before using its review form. Its capacity is limited. It says it takes reports from UK residents over 13. If you're under 13, ask a parent or guardian to complete the form for you.",
+     "statement": "If anyone is in immediate danger or a crime is happening now, call 999. If you suspect a crime and there's no emergency, call 101. Report indecent images of under-18s online to the Internet Watch Foundation straight away. Report suspected terrorist content through the government reporting service. Report Harmful Content can't take either kind of report. For other posts, report in the app now. Keep the link and any reply. Check the types of harm and platforms on the form. Wait at least 48 hours after reporting in the app only if you're asking Report Harmful Content to review that report. Its capacity is limited. It says it takes reports from UK residents over 13. If you're under 13, ask a parent or guardian to complete the form for you.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -2922,6 +2922,24 @@
       }
      ],
      "ben": null
+    }
+   ],
+   "links": [
+    {
+     "label": "Report Harmful Content form",
+     "url": "https://reportharmfulcontent.com/report/where-is-the-content-posted/"
+    },
+    {
+     "label": "Internet Watch Foundation: report an image",
+     "url": "https://www.iwf.org.uk/en/uk-report/"
+    },
+    {
+     "label": "Report terrorist content online",
+     "url": "https://www.gov.uk/report-terrorism"
+    },
+    {
+     "label": "How to contact the police",
+     "url": "https://www.gov.uk/contact-police"
     }
    ]
   },

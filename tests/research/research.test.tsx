@@ -89,7 +89,11 @@ describe("library data", () => {
     const base = { ...claim, ben: null };
     const k = (by: "claude" | "astra", result: "matches" | "corrected" | "not-opened") => ({ by, on: "2026-12-20", result });
     expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches")] })).toBe("Two checks by the same AI reviewer. No human source check is recorded.");
-    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "corrected")] })).toBe("Source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches"), k("claude", "matches")] })).toBe("Three checks by the same AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "corrected")] })).toBe("Two source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches"), k("astra", "corrected")] })).toBe("Three source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, ben: { on: "2026-12-21" }, checks: [k("claude", "matches")] } as never)).toBe("Ben checked this against the source on 2026-12-21.");
     expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "not-opened")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
     expect(checkedLine({ ...base, checks: [k("claude", "not-opened")] })).toBe("No successful source check is recorded. No human source check is recorded.");
     expect(checkedLine({ ...base, checks: [] })).toBe("No successful source check is recorded. No human source check is recorded.");

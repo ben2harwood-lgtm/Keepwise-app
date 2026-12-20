@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { extractOccurrences, extractSentences, legacyOmissions, routesFor, uncoveredOccurrences, uncoveredSentences as uncovered } from "../../scripts/gate/new-sentences.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  extractOccurrences, extractSentences, guideConsumers, legacyOmissions, registeredFor, routesFor, sentenceInventory, uncoveredOccurrences,
+  uncoveredSentences as uncovered,
+} from "../../scripts/gate/new-sentences.mjs";
+import { claims } from "../../content/claims/register.json";
 
 const NO_APPS = new Map<string, string[]>();
 const uncoveredSentences = (file: string, base: string, candidate: string, claims: object[]) => uncovered(file, base, candidate, claims, NO_APPS);
@@ -87,15 +92,55 @@ describe("new-sentence gate", () => {
     const candidate = page("## 1. Check the filter\n\nOpen the app. Check the level. Set a PIN.");
     expect(uncoveredSentences(FILE, base, candidate, [reg("Set a PIN.", "pending-ben", [FILE], [])])).toEqual(["Set a PIN."]);
     const apps = new Map([["example", ["roblox"]]]);
-    expect(routesFor(FILE, "summary", apps)).toEqual(["/guides/example", "/apps/roblox"]);
+    expect(routesFor(FILE, "summary", apps)).toEqual(["/guides/example", "/guides", "/apps/roblox"]);
     expect(routesFor(FILE, "body", apps)).toEqual(["/guides/example"]);
     const moved = page("## 1. Check the filter\n\nOpen the app. Check the level.", "Have both phones ready.");
     expect(uncovered(FILE, base, moved, [reg("Have both phones ready.")], apps)).toEqual(["Have both phones ready."]);
-    expect(uncovered(FILE, base, moved, [reg("Have both phones ready.", "pending-ben", [FILE], ["/guides/example", "/apps/roblox"])], apps)).toEqual([]);
+    expect(uncovered(FILE, base, moved, [reg("Have both phones ready.", "pending-ben", [FILE], ["/guides/example", "/guides", "/apps/roblox"])], apps)).toEqual([]);
   });
 
   it("keeps a step number with its heading", () => {
     expect(extractSentences(FILE, page("## 1. Sit down together\n\nHave paper."))).toContain("1. Sit down together");
+  });
+
+  it("derives title and summary routes from the pages that read them (Astra round 5, B8)", () => {
+    const c = guideConsumers();
+    const title = routesFor("content/guides/first-iphone.mdx", "title", c);
+    for (const r of ["/guides/first-iphone", "/guides", "/trust/freshness", "/trust/report", "/first-phone"]) expect(title).toContain(r);
+    expect(routesFor("content/guides/first-iphone.mdx", "summary", c)).toEqual(expect.arrayContaining(["/guides", "/first-phone"]));
+    expect(routesFor("content/guides/first-iphone.mdx", "body", c)).toEqual(["/guides/first-iphone"]);
+    // A guide listed under an evidence card's "used in" shows its title on that card.
+    expect(routesFor("content/guides/whatsapp-settings.mdx", "title", c)).toContain("/trust/evidence/turn-on-two-step-verification");
+    const platform = routesFor("content/platforms/roblox.mdx", "summary", c);
+    for (const r of ["/library/platforms/roblox", "/apps/roblox", "/library", "/library/platforms"]) expect(platform).toContain(r);
+    expect(platform.some((r) => r.startsWith("/library/age/"))).toBe(true);
+    expect(routesFor("content/platforms/roblox.mdx", "body", c)).toEqual(["/library/platforms/roblox"]);
+  });
+
+  it("keeps dormant copy dormant: no page reads the changes page or research digests without route rules", () => {
+    // routesFor gives currency and digests no routes. If a page starts reading them, add their routes first.
+    const pages: string[] = [];
+    const walk = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = `${d}/${e.name}`;
+        if (e.isDirectory()) walk(p); else if (/\.(tsx?|mjs)$/.test(e.name)) pages.push(p);
+      }
+    };
+    walk("app"); walk("components");
+    for (const p of pages) expect(readFileSync(p, "utf8"), p).not.toMatch(/content\/currency|["'`]currency["'`]/);
+    expect(routesFor("content/currency/whats-changing.mdx", "body")).toEqual([]);
+  });
+
+  it("holds every copy file outside the inventory to full sentence coverage, and the inventory only shrinks", () => {
+    const inventory = sentenceInventory();
+    const c = guideConsumers();
+    for (const kind of ["guides", "platforms", "playbooks"]) for (const f of readdirSync(`content/${kind}`).filter((x) => x.endsWith(".mdx"))) {
+      const file = `content/${kind}/${f}`;
+      const gaps = extractOccurrences(file, readFileSync(file, "utf8"))
+        .filter((o: { field: string; sentence: string }) => routesFor(file, o.field, c).some((r: string) => !registeredFor(o.sentence, file, r, claims)));
+      if (inventory.has(file)) expect(gaps.length, `${file} is fully registered: take it off scripts/gate/sentence-inventory.json`).toBeGreaterThan(0);
+      else expect(gaps.map((o: { sentence: string }) => o.sentence), file).toEqual([]);
+    }
   });
 
   it("passes on this branch against the real base: every sentence in a changed file is registered", () => {

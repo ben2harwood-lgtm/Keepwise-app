@@ -44,9 +44,13 @@ export function windowFor(kind: string): number {
   return FRESHNESS_DAYS[kind] ?? DEFAULT_FRESHNESS_DAYS;
 }
 
-export function guideFreshness(guide: Pick<Guide, "slug" | "title" | "kind" | "updatedAt">, today: string): GuideFreshness {
+/**
+ * Freshness counts only a recorded full source check (`sourcesCheckedOn`). An edit date or a single dated link
+ * never stands in for it: with none recorded the state is "unknown" (Astra round 5, B7).
+ */
+export function guideFreshness(guide: Pick<Guide, "slug" | "title" | "kind" | "sourcesCheckedOn">, today: string): GuideFreshness {
   const windowDays = windowFor(guide.kind);
-  const checked = guide.updatedAt ? parseDay(guide.updatedAt) : null;
+  const checked = guide.sourcesCheckedOn ? parseDay(guide.sourcesCheckedOn) : null;
   const now = parseDay(today);
   if (checked === null || now === null) {
     return { slug: guide.slug, title: guide.title, kind: guide.kind, checkedOn: null, windowDays, dueOn: null, state: "unknown" };

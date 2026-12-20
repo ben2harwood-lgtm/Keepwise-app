@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approvedLinesFrom, isApprovedFor, recordRoutes, type Source } from "../../lib/research/library";
+import { approvedLinesFrom, displayLines, figureCaption, isApprovedFor, recordRoutes, recordVersion, type Source } from "../../lib/research/library";
 import { claims } from "../../content/claims/register.json";
 import { sources as studies } from "../../content/research/library/answer-bank-studies.json";
 import { sources as official } from "../../content/research/library/official-help.json";
@@ -12,6 +12,8 @@ const record = (id: string, caveat: string): Source => ({
 const ROUTES = ["/research", "/research/topics/ai-chatbots"];
 const approve = (wording: string, records?: string[], surfaces = ROUTES) => ({ wording, status: "approved", surfaces, ...(records ? { records } : {}) });
 const SHARED = "Help pages change when the app updates.";
+// Ben approves a version of the whole record: the entry for its headline carries the record's fingerprint.
+const version = (s: Source, surfaces = ROUTES) => ({ wording: s.headline!, status: "approved", surfaces, records: [s.id], version: recordVersion(s) });
 
 describe("research lines are approved record by record", () => {
   const a = record("rec-a", SHARED);
@@ -35,7 +37,7 @@ describe("research lines are approved record by record", () => {
   it("never lets an unbound entry approve a line on a record-bound record, even when the wording matches", () => {
     const any = approvedLinesFrom([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED)]);
     expect(isApprovedFor(a, any, true)).toBe(false);
-    const bound = approvedLinesFrom([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
+    const bound = approvedLinesFrom([version(a), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
     expect(isApprovedFor(a, bound, true)).toBe(true);
   });
 
@@ -48,8 +50,29 @@ describe("research lines are approved record by record", () => {
   it("needs the topic route as well as the hub: /research alone does not approve a topic page", () => {
     const hubOnly = approvedLinesFrom([a.headline!, a.claims[0].statement, SHARED].map((w) => approve(w, ["rec-a"], ["/research"])));
     expect(isApprovedFor(a, hubOnly, true)).toBe(false);
-    const split = approvedLinesFrom([a.headline!, a.claims[0].statement, SHARED].flatMap((w) => [approve(w, ["rec-a"], ["/research"]), approve(w, ["rec-a"], ["/research/topics/ai-chatbots"])]));
+    const split = approvedLinesFrom([version(a), ...[a.claims[0].statement, SHARED].flatMap((w) => [approve(w, ["rec-a"], ["/research"]), approve(w, ["rec-a"], ["/research/topics/ai-chatbots"])])]);
     expect(isApprovedFor(a, split, true)).toBe(true);
+  });
+
+  it("approves a version of the record: changing any shown field, link or check needs a new approval (Astra round 5, R1)", () => {
+    const withFigure: Source = { ...a, claims: [{ ...a.claims[0], statement: "In the survey, 83% owned a phone.", figure: { value: 83, unit: "%", caption: "Parents reported that 83% owned a phone." } }] } as Source;
+    const lines = (s: Source) => [approve(s.claims[0].statement, [s.id]), approve(SHARED, [s.id]), approve(figureCaption(s.claims[0])!, [s.id])];
+    const ok = approvedLinesFrom([version(withFigure), ...lines(withFigure)]);
+    expect(isApprovedFor(withFigure, ok, true)).toBe(true);
+    const changes: Source[] = [
+      { ...withFigure, url: "https://example.org/other" },
+      { ...withFigure, claims: [{ ...withFigure.claims[0], figure: { ...withFigure.claims[0].figure!, of: "of children avoided harm" } }] } as Source,
+      { ...withFigure, claims: [{ ...withFigure.claims[0], certainty: "mixed", certaintyWhy: "A second reason." }] } as Source,
+      { ...withFigure, claims: [{ ...withFigure.claims[0], checks: [{ by: "astra", on: "2026-12-20", result: "matches" }] }] } as Source,
+      { ...withFigure, links: [{ label: "Form", url: "https://example.org/form" }] },
+    ];
+    for (const changed of changes) expect(isApprovedFor(changed, ok, true), JSON.stringify(changed).slice(0, 80)).toBe(false);
+  });
+
+  it("never shows a caption that doesn't contain its own number", () => {
+    const c = { ...a.claims[0], figure: { value: 20, unit: "%", caption: "Most children reported a harmful interaction." } } as Source["claims"][0];
+    expect(figureCaption(c)).toBeNull();
+    expect(figureCaption({ ...c, figure: { value: 20, unit: "%", caption: "20% reported one." } } as Source["claims"][0])).toBe("20% reported one.");
   });
 
   it("lists the hub and every topic page among the surfaces of each bound register line", () => {
@@ -67,7 +90,7 @@ describe("research lines are approved record by record", () => {
   it("binds every live register line for the answer-bank records to the exact records that use it", () => {
     const records = [...official, ...studies] as unknown as Source[];
     const files = ["content/research/library/official-help.json", "content/research/library/answer-bank-studies.json"];
-    const lines = (s: Source) => [s.headline, ...s.claims.map((c) => c.statement), ...(s.caveats ?? []), ...s.claims.map((c) => c.certaintyWhy)].filter(Boolean);
+    const lines = (s: Source) => [...displayLines(s), ...s.claims.map((c) => c.certaintyWhy)].filter(Boolean);
     for (const c of claims as { id: string; wording: string; status: string; sources: string[]; records?: string[] }[]) {
       if (c.status === "withdrawn" || !c.sources.some((f) => files.includes(f))) continue;
       const users = records.filter((s) => lines(s).includes(c.wording)).map((s) => s.id);
