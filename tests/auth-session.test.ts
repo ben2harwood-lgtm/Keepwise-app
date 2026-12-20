@@ -230,6 +230,11 @@ describe("verified-subject account provisioning", () => {
 });
 
 describe("auth request policy", () => {
+  it("returns invitees to the founding form without passing along codes or allowing subpaths", () => {
+    expect(safeReturnPath("/founding")).toBe("/founding");
+    expect(safeReturnPath("/founding?code=private#token")).toBe("/founding");
+    expect(safeReturnPath("/founding/extra")).toBe("/library");
+  });
   it.each(["https://evil.test", "//evil.test", "/\\evil.test", "/%2f%2fevil.test", "/admin/blocks", "/auth/callback?token_hash=x",
     "/checkout/stay-current", "/plan/other", "/planning"])(
     "rejects unsafe or unsupported return paths: %s", (path) => expect(safeReturnPath(path)).toBe("/library"),

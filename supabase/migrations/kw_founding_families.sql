@@ -86,4 +86,56 @@ language sql stable set search_path = public, pg_temp set timezone = 'UTC' as $$
     where f.recipient_id = adult and f.revoked_at is null and f.ends_at > now()
   ) w order by (w.access_starts <= now() and w.access_ends > now()) desc, w.access_ends desc limit 1
 $$;
+
+-- Extend the gift retention rules to founding recipients and the adults they cover.
+-- Keep expired grants in the calculation. An earlier revocation ends cover on that date.
+create or replace function kws_household_cover(adult uuid, at timestamptz) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+  -- Every subscription of every co-member, with the same window rule as kws_access_window (open from access_starts
+  -- to the latest unrefunded paid period end, cut short when it ended; only with a paid, unrefunded first payment),
+  -- but per subscription, so neither a second payer nor the same payer's next subscription can hide this one.
+  select max(least(w.ends, at))
+  from (select distinct theirs.user_id
+        from sync_devices mine
+        join sync_devices theirs on theirs.household_id = mine.household_id and theirs.status = 'active'
+          and theirs.user_id <> adult
+        where mine.user_id = adult and mine.status = 'active') co
+  join lateral (
+    select s.access_starts as starts, least(max(p.period_end), coalesce(s.ended_at, 'infinity'::timestamptz)) as ends
+    from billing_subscriptions s
+    join billing_payments p on p.subscription_id = s.id and not p.refunded
+    where s.user_id = co.user_id
+      and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded)
+    group by s.id, s.access_starts, s.ended_at
+    union all
+    select l.starts, l.ends from kws_legacy_cover(co.user_id) l
+    union all
+    select g.redeemed_at, g.redeemed_at + interval '365 days'
+    from kws_gifts g where g.recipient_id = co.user_id
+    union all
+    select f.redeemed_at, least(f.ends_at, f.revoked_at)
+    from kw_founding_grants f where f.recipient_id = co.user_id) w on true
+  where w.starts <= at
+$$;
+
+create or replace function kws_account_due(adult uuid, at timestamptz) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+  select case
+    when adult is null or at is null then null
+    when exists(select 1 from kws_household_window(adult) w where w.access_ends > at) then null
+    when kws_household_cover(adult, at) >= at then null
+    else (select case when d.own is null then null else greatest(d.own,
+            (select max(g.redeemed_at + interval '365 days' + interval '24 months')
+             from kws_gifts g where g.recipient_id = adult),
+            (select least(f.ends_at, f.revoked_at) + interval '24 months'
+             from kw_founding_grants f where f.recipient_id = adult),
+            (select ((a.last_sign_in_at at time zone 'UTC') + interval '24 months') at time zone 'UTC'
+             from users u join auth.users a on a.id = u.auth_subject where u.id = adult),
+            (select ((c.cover_ends at time zone 'UTC') + interval '24 months') at time zone 'UTC'
+             from kws_cover_seen c where c.user_id = adult),
+            ((kws_household_cover(adult, at) at time zone 'UTC') + interval '24 months') at time zone 'UTC') end
+          from (select coalesce(kws_membership_due(adult), kws_inactive_due(adult, at)) as own) d)
+  end
+$$;
+
 commit;
