@@ -9,13 +9,12 @@ import { checkedLabel, recordedDay } from "../guides/GuideLabels";
 const corrections = "Report a mistake / see corrections";
 const sources = "Sources checked [date]";
 
-// Exact review copy for the register, pending the certificate check. Only the matching
-// company.ts values can render. The alternative jurisdiction is not a fallback.
-// KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736
+// Exact register copy (CLM-858, Ben said yes on 19 Dec 2026). Only the matching
+// company.ts values can render. CLM-857 ("registered in England") is withdrawn.
 // KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736
 function CompanyFacts({ surface }: { surface: string }) {
   const { tradingName, legalName, number, registeredOffice, contactEmail } = company;
-  const line = `${tradingName} is a trading name of ${legalName}, registered in England, no. ${number}`;
+  const line = `${tradingName} is a trading name of ${legalName}, registered in England and Wales, no. ${number}`;
   if (!trustClaim(line, surface) || !trustClaim(contactEmail, surface)) return null;
   return (
     <p>

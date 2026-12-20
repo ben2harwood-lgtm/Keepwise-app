@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can preserve a needed route to a fictional family member while reducing nonessential interruptions.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which contact must stay on? What could you test first before you rely on a new setting? Say your plan aloud to someone."
         ]
       },
       {
@@ -101,7 +104,7 @@
   "nodes": [
     {
       "id": "alerts",
-      "prompt": "On an illustrated iPhone settings card, a club chat keeps interrupting an evening quiet period. A relative may need to call about pick-up. No live controls appear here. What would you try?",
+      "prompt": "Recall first: who do you most need to be able to reach you in the evening? On an illustrated iPhone settings card, a club chat keeps interrupting an evening quiet period. A relative may need to call about pick-up. No live controls appear here. What would you try?",
       "choices": [
         {
           "id": "everything-off",
@@ -112,20 +115,20 @@
           "kind": "repair"
         },
         {
-          "id": "chat-off",
-          "text": "Quiet only the club chat and keep the usual call route.",
-          "feedback": "This is a narrow change and keeps the expected route in the plan.",
-          "nextNodeId": "test",
-          "rationale": "A targeted change can fit the goal with fewer side effects.",
-          "kind": "preferred"
-        },
-        {
           "id": "focus",
           "text": "Use a Focus with the needed person or app allowed.",
           "feedback": "That could fit if the phone supports it and the expected call works in a low-stakes rehearsal.",
           "nextNodeId": "test",
           "rationale": "A configured exception is useful once its relevant route has been checked.",
           "kind": "alternative"
+        },
+        {
+          "id": "chat-off",
+          "text": "Quiet only the club chat and keep the usual call route.",
+          "feedback": "This is a narrow change and keeps the expected route in the plan.",
+          "nextNodeId": "test",
+          "rationale": "A targeted change can fit the goal with fewer side effects.",
+          "kind": "preferred"
         },
         {
           "id": "leave",
@@ -159,6 +162,14 @@
           "nextNodeId": "pending",
           "rationale": "No assumption about a setting is needed.",
           "kind": "alternative"
+        },
+        {
+          "id": "test-phone-off",
+          "text": "Turn the whole phone off during the quiet period.",
+          "kind": "repair",
+          "nextNodeId": "pending",
+          "feedback": "Then the relative could not reach anyone. Try a smaller change and a practice call.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -170,7 +181,7 @@
       "prompt": "Contact-first plan chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You named a practical change, a benign check and what to do if it fails. The exercise did not verify delivery.",
+      "feedback": "You named a practical change, a benign check and what to do if it fails. The exercise did not verify delivery. Your plan: If an app keeps buzzing in the evening, then I quiet that app and keep the calls from family on. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -178,7 +189,7 @@
       "prompt": "Quiet setting deferred",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You kept the ordinary contact route while the proposed change was unresolved.",
+      "feedback": "You kept the ordinary contact route while the proposed change was unresolved. Your plan: If an app keeps buzzing in the evening, then I quiet that app and keep the calls from family on. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

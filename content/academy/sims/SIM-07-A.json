@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Pre-teen editorial range roughly 11–13 with adult facilitation. Apple Support is the named real provider example. No real account used."
+          "Pre-teen editorial range roughly 11–13 with adult facilitation. Apple Support is the named real provider example. No real account used.",
+          "Aim: after this, you can leave an unrequested approval or code unanswered.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: How did you know the request was not yours? Who owns the account in your home? Say your plan aloud to someone."
         ]
       }
     ],
@@ -149,7 +152,7 @@
   "nodes": [
     {
       "id": "request",
-      "prompt": "Fictional card. A device asks the owner to approve a sign-in. The owner was reading a saved story and did not start signing in. A pretend service message also asks for approval or a code. What should happen first?",
+      "prompt": "Recall first: if you did not start a sign-in, who can you ask to check it? Fictional card. A device asks the owner to approve a sign-in. The owner was reading a saved story and did not start signing in. A pretend service message also asks for approval or a code. What should happen first?",
       "choices": [
         {
           "id": "approve",
@@ -158,14 +161,6 @@
           "nextNodeId": "repair",
           "rationale": "A request could look usual while its origin is still unknown.",
           "kind": "repair"
-        },
-        {
-          "id": "known-service",
-          "text": "Leave it unanswered and open the service in the usual way.",
-          "feedback": "Good pause. A separately opened service can give more context without handing the requester a secret.",
-          "nextNodeId": "context",
-          "rationale": "Independently opening the genuine service is an appropriate checking route.",
-          "kind": "preferred"
         },
         {
           "id": "ask-sender",
@@ -190,6 +185,14 @@
           "nextNodeId": "context",
           "rationale": "A trusted adult owner can help without seeing or receiving a login code in this activity.",
           "kind": "alternative"
+        },
+        {
+          "id": "known-service",
+          "text": "Leave it unanswered and open the service in the usual way.",
+          "feedback": "Good pause. A separately opened service can give more context without handing the requester a secret.",
+          "nextNodeId": "context",
+          "rationale": "Independently opening the genuine service is an appropriate checking route.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -215,6 +218,14 @@
           "nextNodeId": "help",
           "rationale": "An owner or provider can take action through their own trusted channel.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-delete",
+          "text": "Delete the alert and think no more about it.",
+          "kind": "uncertain",
+          "nextNodeId": "context",
+          "feedback": "Leaving it unanswered is the right start. Also tell the account owner so they can look at the usual account page.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -234,20 +245,20 @@
           "kind": "uncertain"
         },
         {
-          "id": "independent-help",
-          "text": "Ask the owner to use official account help if concerned.",
-          "feedback": "That is a reasonable route for an unexplained prompt or unfamiliar activity.",
-          "nextNodeId": "help",
-          "rationale": "Provider support should be found independently of the request.",
-          "kind": "alternative"
-        },
-        {
           "id": "name-habit",
           "text": "Say the habit you would repeat with a new alert.",
           "feedback": "Say “I’ll leave it unanswered and check the service in the usual way.”",
           "nextNodeId": "habit",
           "rationale": "A repeatable response does not depend on the request's looks.",
           "kind": "preferred"
+        },
+        {
+          "id": "independent-help",
+          "text": "Ask the owner to use official account help if concerned.",
+          "feedback": "That is a reasonable route for an unexplained prompt or unfamiliar activity.",
+          "nextNodeId": "help",
+          "rationale": "Provider support should be found independently of the request.",
+          "kind": "alternative"
         }
       ],
       "outcome": null,
@@ -259,7 +270,7 @@
       "prompt": "Practice complete.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a response you can repeat and kept the code private. The sender's identity remains open.",
+      "feedback": "You chose a response you can repeat and kept the code private. The sender's identity remains open. Your plan: If I get a sign-in request I did not start, then I leave it unanswered and ask the account owner to check in the usual way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -267,7 +278,7 @@
       "prompt": "The origin is still unclear.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can leave it unanswered. If you need support, ask the account owner or open the provider's official help separately.",
+      "feedback": "You can leave it unanswered. If you need support, ask the account owner or open the provider's official help separately. Your plan: If I get a sign-in request I did not start, then I leave it unanswered and ask the account owner to check in the usual way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -275,7 +286,7 @@
       "prompt": "Stop and get help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "For a real request, involve the account owner or contact the provider through its independently found help. Leave the request and any code out of this lesson.",
+      "feedback": "For a real request, involve the account owner or contact the provider through its independently found help. Leave the request and any code out of this lesson. Your plan: If I get a sign-in request I did not start, then I leave it unanswered and ask the account owner to check in the usual way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
