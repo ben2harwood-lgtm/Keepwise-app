@@ -4019,6 +4019,266 @@
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
+      "id": "CLM-4173",
+      "wording": "Use Face ID to unlock your household plan and family code word card.",
+      "sources": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "surfaces": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4174",
+      "wording": "Lock my household plan",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4175",
+      "wording": "Household lock settings",
+      "sources": [
+        "mobile/www/lock-settings.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4176",
+      "wording": "Set a device passcode to use the lock.",
+      "sources": [
+        "mobile/www/lock-settings.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4177",
+      "wording": "Lock setting unchanged.",
+      "sources": [
+        "mobile/www/lock-settings.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4178",
+      "wording": "Your family code word card",
+      "sources": [
+        "mobile/www/lock-settings.js",
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4179",
+      "wording": "Your household plan is locked.",
+      "sources": [
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4180",
+      "wording": "Your code word card is locked.",
+      "sources": [
+        "mobile/www/lock.js"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4181",
+      "wording": "Use your device to unlock.",
+      "sources": [
+        "mobile/www/lock.html",
+        "mobile/www/lock.js"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4182",
+      "wording": "Still locked. Try again.",
+      "sources": [
+        "mobile/www/lock.js"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4183",
+      "wording": "Who to contact never needs unlocking",
+      "sources": [
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4184",
+      "wording": "When to call back",
+      "sources": [
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4185",
+      "wording": "If a call, voice note, text or video asks for money, a code, a password or secrecy, stop and hang up. Call back on a number you already have, even if they sound right and know your code word.",
+      "sources": [
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4186",
+      "wording": "Open the callback card tool",
+      "sources": [
+        "mobile/www/lock.html"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4187",
+      "wording": "Change the household lock setting.",
+      "sources": [
+        "mobile/ios/App/App/KeepWiseBridge.swift",
+        "mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4188",
+      "wording": "Unlock your household plan or code word card.",
+      "sources": [
+        "mobile/ios/App/App/KeepWiseBridge.swift",
+        "mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"
+      ],
+      "surfaces": [
+        "mobile/www/lock.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
       "id": "CLM-971",
       "wording": "If a child is in immediate danger, call 999 now. Emergency services",
       "sources": [

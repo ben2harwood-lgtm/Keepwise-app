@@ -1,16 +1,56 @@
 package uk.keepwise.app;
 
+import android.app.Activity;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
 import android.net.Uri;
+import android.os.Build;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.view.View;
+import android.webkit.WebView;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/** Cancels every navigation StoreRules refuses (see StoreRules.java). */
+/** The destinations and authentication decisions stay native. No URL argument from JS. */
 @CapacitorPlugin(name = "StoreRules")
 public class StoreRulesPlugin extends Plugin {
+    private final HouseholdLock session = new HouseholdLock();
+    private String pending;
+    private PluginCall prompt;
+    private String promptPage;
+    private CancellationSignal cancellation;
+    private boolean away;
+    private boolean awaitingLockPage;
 
-    // Only this bundled destination, regardless of the page currently being read.
+    @Override public void load() {
+        ((MainActivity) getActivity()).rules = this;
+    }
+
+    private WebView view() { return getBridge().getWebView(); }
+    private String local(String page) { return getBridge().getLocalUrl() + "/" + page; }
+
+    private boolean home(String url) {
+        return local("index.html").equals(url) || local("").equals(url) || getBridge().getLocalUrl().equals(url);
+    }
+
+    private boolean available() {
+        KeyguardManager manager = getContext().getSystemService(KeyguardManager.class);
+        return manager == null || manager.isDeviceSecure();
+    }
+
+    private boolean enabled() {
+        return !getActivity().getPreferences(Context.MODE_PRIVATE).getBoolean("lockDisabled", false) && available();
+    }
+
     @PluginMethod
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {
@@ -19,8 +59,144 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
-    @Override
-    public Boolean shouldOverrideLoad(Uri url) {
-        return StoreRules.isBlocked(url == null ? null : url.toString()) ? Boolean.TRUE : null;
+    @Override public Boolean shouldOverrideLoad(Uri url) {
+        String target = url == null ? null : url.toString();
+        if (StoreRules.isBlocked(target)) return Boolean.TRUE;
+        return intercept(target) ? Boolean.TRUE : null;
+    }
+
+    private boolean intercept(String target) {
+        if (!HouseholdLock.requiresUnlock(target) || session.unlocked || !enabled()) return false;
+        if (awaitingLockPage || StoreRules.isBlocked(target) ||
+                !target.startsWith(getContext().getString(R.string.keepwise_site) + "/")) return true;
+        pending = target;
+        awaitingLockPage = true;
+        view().setVisibility(View.INVISIBLE);
+        view().post(() -> view().loadUrl(local("lock.html")));
+        return true;
+    }
+
+    void pageStarted(String url) {
+        if (prompt != null) cancelPrompt();
+        if (awaitingLockPage) return;
+        if (!local("lock.html").equals(url)) pending = null;
+        checkHistory(url);
+    }
+
+    void checkHistory(String url) {
+        if (!awaitingLockPage && !StoreRules.isBlocked(url)) intercept(url);
+    }
+
+    void pageLoaded(WebView web) {
+        if (awaitingLockPage) {
+            if (!local("lock.html").equals(web.getUrl())) return;
+            awaitingLockPage = false;
+            web.clearHistory();
+        }
+        if (!intercept(web.getUrl()) && !away) web.setVisibility(View.VISIBLE);
+    }
+
+    void cover() {
+        away = true;
+        view().setVisibility(View.INVISIBLE);
+    }
+
+    void leave() {
+        cover();
+        session.leave(SystemClock.elapsedRealtime());
+        // On older devices the system credential Activity itself backgrounds KeepWise.
+        if (cancellation != null) cancelPrompt();
+    }
+
+    void resume() {
+        away = false;
+        session.resume(SystemClock.elapsedRealtime());
+        if (!session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
+        if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
+    }
+
+    @PluginMethod public void lockStatus(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (!home(view().getUrl())) { call.reject("Home only"); return; }
+            JSObject response = new JSObject();
+            response.put("available", available());
+            response.put("enabled", enabled());
+            call.resolve(response);
+        });
+    }
+
+    @PluginMethod public void unlock(PluginCall call) {
+        getActivity().runOnUiThread(() -> authenticate(call, false));
+    }
+
+    @PluginMethod public void changeLock(PluginCall call) {
+        getActivity().runOnUiThread(() -> authenticate(call, true));
+    }
+
+    private void authenticate(PluginCall call, boolean changing) {
+        String page = view().getUrl();
+        boolean valid = changing ? home(page) : local("lock.html").equals(page) || local("lock.html#card").equals(page);
+        if (!valid || prompt != null || !available()) { call.reject("Authentication unavailable"); return; }
+        prompt = call;
+        promptPage = page;
+        String title = changing ? "Change the household lock setting." : "Unlock your household plan or code word card.";
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                cancellation = new CancellationSignal();
+                new BiometricPrompt.Builder(getContext())
+                    .setTitle(title)
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG |
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build().authenticate(cancellation, getActivity().getMainExecutor(),
+                        new BiometricPrompt.AuthenticationCallback() {
+                            @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                                finish(call, true);
+                            }
+                            @Override public void onAuthenticationError(int code, CharSequence message) {
+                                finish(call, false);
+                            }
+                        });
+            } else {
+                // API 26–29 cannot request the strong-only combination. Never accept a weak biometric.
+                Intent intent = getContext().getSystemService(KeyguardManager.class)
+                    .createConfirmDeviceCredentialIntent(title, null);
+                if (intent == null) finish(call, false);
+                else startActivityForResult(call, intent, "credentialResult");
+            }
+        } catch (RuntimeException error) {
+            finish(call, false);
+        }
+    }
+
+    @ActivityCallback private void credentialResult(PluginCall call, ActivityResult result) {
+        finish(call, result.getResultCode() == Activity.RESULT_OK);
+    }
+
+    void cancelPrompt() {
+        CancellationSignal signal = cancellation;
+        finish(prompt, false);
+        if (signal != null) signal.cancel();
+    }
+
+    private void finish(PluginCall call, boolean success) {
+        if (call == null || prompt != call) return;
+        prompt = null;
+        cancellation = null;
+        success = success && promptPage.equals(view().getUrl());
+        if (success && home(promptPage)) {
+            getActivity().getPreferences(Context.MODE_PRIVATE).edit().putBoolean("lockDisabled", enabled()).apply();
+            session.unlocked = false;
+            view().clearHistory();
+        } else if (success && local("lock.html").equals(promptPage)) {
+            success = pending != null;
+            if (success) {
+                session.unlocked = true;
+                view().loadUrl(pending);
+                pending = null;
+            }
+        }
+        JSObject response = new JSObject();
+        response.put("success", success);
+        call.resolve(response);
     }
 }

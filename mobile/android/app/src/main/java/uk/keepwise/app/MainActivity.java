@@ -15,6 +15,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.WebViewListener;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -32,6 +33,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class MainActivity extends BridgeActivity {
+    StoreRulesPlugin rules;
     private String storeGuard = "";
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
     private final PendingShare pending = new PendingShare();
@@ -56,17 +58,36 @@ public class MainActivity extends BridgeActivity {
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         String guard = readAsset("public/store-guard.js");
         storeGuard = guard != null ? guard : STORE_GUARD_FALLBACK;
+        String lockNavigation = readAsset("public/lock-navigation.js");
         String reminderTap = readAsset("public/reminder-tap.js");
         handOverTemplate = readAsset("public/share-handover.js");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Set<String> origins = new HashSet<>();
             for (String host : StoreRules.KEEPWISE_HOSTS) origins.add("https://" + host);
             WebViewCompat.addDocumentStartJavaScript(webView, storeGuard, origins);
+            if (lockNavigation != null) WebViewCompat.addDocumentStartJavaScript(webView, lockNavigation, origins);
         }
+        // Keep Capacitor's navigation handling. Programmatic loads, POST redirects
+        // and same-document history changes can skip shouldOverrideUrlLoading.
+        webView.setWebViewClient(new BridgeWebViewClient(bridge) {
+            @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                super.onPageStarted(view, url, icon);
+                rules.pageStarted(url);
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
+                super.doUpdateVisitedHistory(view, url, reload);
+                rules.checkHistory(url);
+            }
+        });
         // Older WebViews: as soon as the page has loaded (the guard runs once per page either way).
         bridge.addWebViewListener(new WebViewListener() {
             @Override
             public void onPageLoaded(WebView view) {
+                rules.pageLoaded(view);
+                if (lockNavigation != null) view.evaluateJavascript(lockNavigation, null);
                 view.evaluateJavascript(storeGuard, null);
                 if (reminderTap != null) view.evaluateJavascript(reminderTap, null);
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
@@ -87,6 +108,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        if (rules != null) rules.resume();
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
             showHomeNote("share-failed");
@@ -94,7 +116,20 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    public void onPause() {
+        if (rules != null) rules.cover();
+        super.onPause();
+    }
+
+    @Override
+    public void onStop() {
+        if (rules != null) rules.leave();
+        super.onStop();
+    }
+
+    @Override
     public void onDestroy() {
+        if (rules != null) rules.cancelPrompt();
         reads.close();
         super.onDestroy();
     }

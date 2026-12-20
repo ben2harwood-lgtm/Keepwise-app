@@ -1,4 +1,5 @@
 import UIKit
+import LocalAuthentication
 import WebKit
 import Network
 import Capacitor
@@ -14,6 +15,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var delivery = ShareDelivery()
     /// The newest share request the app has already acted on (ShareRequest).
     private var lastShareRequest = Date.distantPast
+    let rules = StoreRulesPlugin()
+    private var urlObserver: NSKeyValueObservation?
     private var loadingObserver: NSKeyValueObservation?
     private var readyPoll: Timer?
     /// A picture was dropped because the app went into the background; say so when it comes back.
@@ -24,7 +27,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
-        bridge?.registerPluginInstance(StoreRulesPlugin())
+        bridge?.registerPluginInstance(rules)
     }
 
     override func viewDidLoad() {
@@ -36,7 +39,16 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         }
         pathMonitor.start(queue: DispatchQueue.global(qos: .utility))
         online = pathMonitor.currentPath.status != .unsatisfied
-        webView?.allowsBackForwardNavigationGestures = true
+        rules.resume()
+        // Redirects and in-document history changes can bypass the action delegate.
+        urlObserver = webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
+            self?.rules.checkVisiblePage(view)
+        }
+        if let file = Bundle.main.url(forResource: "lock-navigation", withExtension: "js", subdirectory: "public"),
+           let source = try? String(contentsOf: file, encoding: .utf8) {
+            webView?.configuration.userContentController.addUserScript(
+                WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         if let guardURL = Bundle.main.url(forResource: "store-guard", withExtension: "js", subdirectory: "public"),
            let source = try? String(contentsOf: guardURL, encoding: .utf8) {
@@ -53,6 +65,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
             guard let self, !webView.isLoading, let site = self.site else { return }
+            self.rules.checkVisiblePage(webView, finished: true)
             self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: Date()), webView)
         }
     }
@@ -182,6 +195,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
     func appLeft() {
+        rules.leave()
         guard delivery.leftApp() == .failed else { return }
         stopPolling()
         failedWhileAway = true
@@ -400,7 +414,12 @@ enum StoreRules {
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
-    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise)]
+    let pluginMethods = [
+        CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise)
+    ]
 
     @objc func openCheckIn(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
@@ -414,7 +433,128 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    private let preference = "kw.lockDisabled"
+    private var session = HouseholdLock()
+    private var pending: URL?
+    private var prompt: LAContext?
+    private var covered = false
+    private var awaitingLockPage = false
+
+    private var available: Bool {
+        var error: NSError?
+        if LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) { return true }
+        // A temporary failure or biometric lockout must not silently turn the lock off.
+        return error?.code != LAError.passcodeNotSet.rawValue
+    }
+
+    private var enabled: Bool { !UserDefaults.standard.bool(forKey: preference) && available }
+
+    private func bundled(_ url: URL?, _ page: String) -> Bool {
+        guard let home = bridge?.config.appStartServerURL, let url,
+              url.scheme == home.scheme, url.host == home.host, url.port == home.port else { return false }
+        return url.path == "/" + page || (page == "index.html" && (url.path == "/" || url.path.isEmpty))
+    }
+
+    func cover() {
+        covered = true
+        bridge?.webView?.isHidden = true
+    }
+
+    func leave() {
+        cover()
+        session.leave(.now)
+        prompt?.invalidate()
+        prompt = nil
+    }
+
+    func resume() {
+        session.resume(.now)
+        covered = false
+        guard let view = bridge?.webView else { return }
+        checkVisiblePage(view)
+    }
+
+    func checkVisiblePage(_ view: WKWebView, finished: Bool = false) {
+        if awaitingLockPage {
+            guard finished, bundled(view.url, "lock.html") else { return }
+            awaitingLockPage = false
+        }
+        if intercept(view.url) { return }
+        // A swipe can show a cached snapshot before its navigation is checked.
+        let history = view.backForwardList
+        view.allowsBackForwardNavigationGestures = session.unlocked ||
+            !(history.backList + history.forwardList).contains { HouseholdLock.requiresUnlock($0.url) } || !enabled
+        view.isHidden = covered
+    }
+
+    private func intercept(_ url: URL?) -> Bool {
+        guard let url, HouseholdLock.requiresUnlock(url), !session.unlocked, enabled else { return false }
+        guard let bridge, let view = bridge.webView else { return true }
+        if awaitingLockPage { return true }
+        // Never replay an external URL, another site's URL or a purchase route from the bridge.
+        guard let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String,
+              url.absoluteString.hasPrefix(site + "/"), !StoreRules.isBlocked(url) else { return true }
+        pending = url
+        awaitingLockPage = true
+        view.isHidden = true
+        let target = bridge.config.appStartServerURL.appendingPathComponent("lock.html")
+        DispatchQueue.main.async { view.load(URLRequest(url: target)) }
+        return true
+    }
+
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
-        StoreRules.isBlocked(navigationAction.request.url) ? true : nil
+        let url = navigationAction.request.url
+        if StoreRules.isBlocked(url) { return true }
+        if intercept(url) { return true }
+        if navigationAction.targetFrame?.isMainFrame == true, !bundled(url, "lock.html") {
+            pending = nil
+            prompt?.invalidate()
+            prompt = nil
+        }
+        return nil
+    }
+
+    @objc func lockStatus(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.bundled(self.bridge?.webView?.url, "index.html") else { return call.reject("Home only") }
+            call.resolve(["available": self.available, "enabled": self.enabled])
+        }
+    }
+
+    @objc func unlock(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.authenticate(call, changing: false) }
+    }
+
+    @objc func changeLock(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.authenticate(call, changing: true) }
+    }
+
+    private func authenticate(_ call: CAPPluginCall, changing: Bool) {
+        guard prompt == nil, let view = bridge?.webView, let page = view.url,
+              bundled(page, changing ? "index.html" : "lock.html"), available else {
+            return call.reject("Authentication unavailable")
+        }
+        let context = LAContext()
+        prompt = context
+        let reason = changing ? "Change the household lock setting." : "Unlock your household plan or code word card."
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { success, _ in
+            DispatchQueue.main.async {
+                guard self.prompt === context else { return call.resolve(["success": false]) }
+                self.prompt = nil
+                guard success, view.url == page else { return call.resolve(["success": false]) }
+                if changing {
+                    UserDefaults.standard.set(self.enabled, forKey: self.preference)
+                    self.session.unlocked = false
+                    view.allowsBackForwardNavigationGestures = !self.enabled
+                } else if page.fragment != "card" {
+                    guard let destination = self.pending else { return call.resolve(["success": false]) }
+                    self.pending = nil
+                    self.session.unlocked = true
+                    view.allowsBackForwardNavigationGestures = true
+                    view.load(URLRequest(url: destination))
+                }
+                call.resolve(["success": true])
+            }
+        }
     }
 }
