@@ -24062,7 +24062,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5000",
+      "id": "CLM-6000",
       "wording": "Someone can see or control my screen",
       "sources": [
         "components/course/help.tsx",
@@ -24082,7 +24082,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5001",
+      "id": "CLM-6001",
       "wording": "Someone can see or control your screen? Disconnect that device from the internet. Borrow another phone or get help in person.",
       "sources": [
         "components/course/help.tsx"
@@ -24101,7 +24101,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5003",
+      "id": "CLM-6003",
       "wording": "Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan.",
       "sources": [
         "components/course/help.tsx",
@@ -24121,7 +24121,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5004",
+      "id": "CLM-6004",
       "wording": "Ask them to stop the payment and block any card at risk. Use another phone if you can.",
       "sources": [
         "components/course/help.tsx",
@@ -24141,7 +24141,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5005",
+      "id": "CLM-6005",
       "wording": "Gift card photo or code sent? Tell a trusted adult now.",
       "sources": [
         "components/course/help.tsx",
@@ -24161,7 +24161,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5006",
+      "id": "CLM-6006",
       "wording": "Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/help.tsx",
@@ -24181,7 +24181,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5007",
+      "id": "CLM-6007",
       "wording": "Shared a password or sign-in code? Tell school or work IT now if it’s their login. For anything else, use another device you trust and the service’s own recovery page now, even if you see no alert.",
       "sources": [
         "components/course/help.tsx",
@@ -24201,7 +24201,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5008",
+      "id": "CLM-6008",
       "wording": "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
       "sources": [
         "components/course/help.tsx",
@@ -24221,7 +24221,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5009",
+      "id": "CLM-6009",
       "wording": "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
       "sources": [
         "components/course/help.tsx",
@@ -24241,7 +24241,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5011",
+      "id": "CLM-6011",
       "wording": "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unexpected activity.",
       "sources": [
         "components/course/help.tsx",
@@ -24261,7 +24261,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5012",
+      "id": "CLM-6012",
       "wording": "Downloaded a file? Leave it closed.",
       "sources": [
         "components/course/help.tsx",
@@ -24281,7 +24281,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5013",
+      "id": "CLM-6013",
       "wording": "Installed something or think someone has access? Don’t bank on that device until it’s checked.",
       "sources": [
         "components/course/help.tsx",
@@ -24301,7 +24301,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5014",
+      "id": "CLM-6014",
       "wording": "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
       "sources": [
         "components/course/help.tsx",
@@ -24321,7 +24321,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5015",
+      "id": "CLM-6015",
       "wording": "My photo or ID",
       "sources": [
         "components/course/help.tsx"
@@ -24340,7 +24340,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5016",
+      "id": "CLM-6016",
       "wording": "Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.",
       "sources": [
         "components/course/help.tsx"
@@ -24359,7 +24359,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5017",
+      "id": "CLM-6017",
       "wording": "Ask the organiser or service to help remove it. Copies may remain.",
       "sources": [
         "components/course/help.tsx"
@@ -24378,7 +24378,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5018",
+      "id": "CLM-6018",
       "wording": "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
       "sources": [
         "components/course/help.tsx"
@@ -24397,7 +24397,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5020",
+      "id": "CLM-6020",
       "wording": "For impersonation or bullying only: keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way.",
       "sources": [
         "components/course/help.tsx"
@@ -24416,7 +24416,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5021",
+      "id": "CLM-6021",
       "wording": "Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform. Send the link and any reply.",
       "sources": [
         "components/course/help.tsx"
@@ -24435,7 +24435,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5022",
+      "id": "CLM-6022",
       "wording": "Under 13? Ask a parent or guardian to submit it.",
       "sources": [
         "components/course/help.tsx",
@@ -24455,7 +24455,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5023",
+      "id": "CLM-6023",
       "wording": "You may get no reply. Don’t wait for this if there’s abuse or danger.",
       "sources": [
         "components/course/help.tsx",
@@ -24475,7 +24475,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5024",
+      "id": "CLM-6024",
       "wording": "SMS? Forward it free to 7726.",
       "sources": [
         "components/course/help.tsx",
@@ -24495,7 +24495,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5025",
+      "id": "CLM-6025",
       "wording": "A suspicious mobile caller? Text their number to 7726.",
       "sources": [
         "components/course/help.tsx",
@@ -24515,7 +24515,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5026",
+      "id": "CLM-6026",
       "wording": "Scam email? Forward it to report@phishing.gov.uk.",
       "sources": [
         "components/course/help.tsx",
@@ -24535,7 +24535,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5027",
+      "id": "CLM-6027",
       "wording": "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
       "sources": [
         "components/course/help.tsx",
@@ -24555,7 +24555,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5028",
+      "id": "CLM-6028",
       "wording": "App message? Report it in the app, then block the sender.",
       "sources": [
         "components/course/help.tsx",
@@ -24575,7 +24575,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5029",
+      "id": "CLM-6029",
       "wording": "Hear this section",
       "sources": [
         "components/course/help.tsx"
@@ -24594,7 +24594,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5030",
+      "id": "CLM-6030",
       "wording": "Tapped a link? Close the page. Tell a grown-up you trust now. If someone can use your screen, stop and get a grown-up to disconnect it. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
       "sources": [
         "components/course/recovery.ts"
@@ -24613,7 +24613,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5031",
+      "id": "CLM-6031",
       "wording": "Someone can see or control my screen Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan. Ask them to stop the payment and block any card at risk. Use another phone if you can. Shared a password or sign-in code? Tell school or work IT now if it’s their login. For anything else, use another device you trust and the service’s own recovery page now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unexpected activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
       "sources": [
         "components/course/recovery.ts"
@@ -24632,7 +24632,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5032",
+      "id": "CLM-6032",
       "wording": "Someone can see or control my screen Tell someone you trust now. Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan. Ask them to stop the payment and block any card at risk. Use another phone if you can. Shared a password or sign-in code? Tell school or work IT now if it’s their login. For anything else, use another device you trust and the service’s own recovery page now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
@@ -24651,7 +24651,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5033",
+      "id": "CLM-6033",
       "wording": "Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan. Ask them to stop the payment and block any card at risk. Use another phone if you can. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
@@ -24670,7 +24670,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5034",
+      "id": "CLM-6034",
       "wording": "Just received an offer? Don’t reply or buy it. Paid or shared payment details? Call your bank or payment provider now. Then report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
       "sources": [
         "components/course/recovery.ts",
@@ -24690,7 +24690,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5035",
+      "id": "CLM-6035",
       "wording": "Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.",
       "sources": [
         "components/course/recovery.ts"
@@ -24709,7 +24709,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5036",
+      "id": "CLM-6036",
       "wording": "Try first, or pass. Need a clue?",
       "sources": [
         "components/course/returns.ts"
@@ -24728,7 +24728,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5037",
+      "id": "CLM-6037",
       "wording": "Read the post first. Then point to the result that repeats the claim.",
       "sources": [
         "components/course/returns.ts"
@@ -24747,7 +24747,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5038",
+      "id": "CLM-6038",
       "wording": "Which source runs it? Choose its update and point to the words that change your decision.",
       "sources": [
         "components/course/returns.ts"
@@ -24766,7 +24766,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5039",
+      "id": "CLM-6039",
       "wording": "In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.",
       "sources": [
         "components/course/returns.ts"
@@ -24785,7 +24785,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5040",
+      "id": "CLM-6040",
       "wording": "Keep this page aside. Open it together in about seven days. It’s a new case. Don’t look back at the session first. Read it aloud or silently. The youngest player can point, answer or pass. Keep your answers private. You don’t need to send them anywhere.",
       "sources": [
         "components/course/returns.ts"
@@ -24804,7 +24804,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5042",
+      "id": "CLM-6042",
       "wording": "Someone says they're in trouble, or something bad will happen",
       "sources": [
         "components/course/tells.ts"
@@ -24823,7 +24823,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5044",
+      "id": "CLM-6044",
       "wording": "Quick, now, before it goes",
       "sources": [
         "components/course/tells.ts"
@@ -24842,7 +24842,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5046",
+      "id": "CLM-6046",
       "wording": "Don't tell anyone, don't call",
       "sources": [
         "components/course/tells.ts"
@@ -24861,7 +24861,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5048",
+      "id": "CLM-6048",
       "wording": "Money, a code, a password or a picture",
       "sources": [
         "components/course/tells.ts"
@@ -24880,7 +24880,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5049",
+      "id": "CLM-6049",
       "wording": "Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast.",
       "sources": [
         "components/course/tells.ts"
@@ -24899,7 +24899,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5050",
+      "id": "CLM-6050",
       "wording": "The four warning signs: trouble, a deadline, a secret, an ask.",
       "sources": [
         "components/course/tells.ts"
@@ -24918,7 +24918,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5051",
+      "id": "CLM-6051",
       "wording": "For example, “before it goes” sets a deadline. You can still stop and check.",
       "sources": [
         "components/course/tells.ts"
@@ -24937,7 +24937,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5054",
+      "id": "CLM-6054",
       "wording": "It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone.",
       "sources": [
         "components/course/seven-day.ts"
@@ -24956,7 +24956,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5055",
+      "id": "CLM-6055",
       "wording": "Send £15 because it’s only a ticket",
       "sources": [
         "components/course/seven-day.ts"
@@ -24975,7 +24975,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5056",
+      "id": "CLM-6056",
       "wording": "Small amounts get asked for too. Which number could you use to check?",
       "sources": [
         "components/course/seven-day.ts"
@@ -24994,7 +24994,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5057",
+      "id": "CLM-6057",
       "wording": "Leave it and call Uncle Sam on his saved number",
       "sources": [
         "components/course/seven-day.ts"
@@ -25013,7 +25013,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5058",
+      "id": "CLM-6058",
       "wording": "His saved number works, so you can check without replying. No answer? Check face to face or ask another trusted adult.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25032,7 +25032,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5059",
+      "id": "CLM-6059",
       "wording": "Reply to ask which station he’s at",
       "sources": [
         "components/course/seven-day.ts"
@@ -25051,7 +25051,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5060",
+      "id": "CLM-6060",
       "wording": "A reply goes back to the same sender. Which number do you already have for him?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25070,7 +25070,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5061",
+      "id": "CLM-6061",
       "wording": "New case: a text from an uncle at a station, not a voice. It asks for money and says don’t call. Good answer: leave it and check on the saved number.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25089,7 +25089,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5062",
+      "id": "CLM-6062",
       "wording": "Quiz night helper bot",
       "sources": [
         "components/course/seven-day.ts"
@@ -25108,7 +25108,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5063",
+      "id": "CLM-6063",
       "wording": "The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25127,7 +25127,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5064",
+      "id": "CLM-6064",
       "wording": "Find the walking guide’s page first",
       "sources": [
         "components/course/seven-day.ts"
@@ -25146,7 +25146,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5065",
+      "id": "CLM-6065",
       "wording": "The guide says 60 metres. Use the guide’s number and name the guide.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25165,7 +25165,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5066",
+      "id": "CLM-6066",
       "wording": "Ask the bot whether it’s sure",
       "sources": [
         "components/course/seven-day.ts"
@@ -25184,7 +25184,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5067",
+      "id": "CLM-6067",
       "wording": "It may just say yes. Where could you see the guide’s own page?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25203,7 +25203,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5068",
+      "id": "CLM-6068",
       "wording": "Use 90 metres because it names a guide",
       "sources": [
         "components/course/seven-day.ts"
@@ -25222,7 +25222,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5069",
+      "id": "CLM-6069",
       "wording": "Naming a guide isn’t the guide’s words. Can you find the page?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25241,7 +25241,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5070",
+      "id": "CLM-6070",
       "wording": "New case: a quiz question, not a project. The bot names a guide. Good answer: find the page and use its words.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25260,7 +25260,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5071",
+      "id": "CLM-6071",
       "wording": "Plant swap post",
       "sources": [
         "components/course/seven-day.ts"
@@ -25279,7 +25279,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5072",
+      "id": "CLM-6072",
       "wording": "Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25298,7 +25298,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5073",
+      "id": "CLM-6073",
       "wording": "Share it and add ‘check the link’",
       "sources": [
         "components/course/seven-day.ts"
@@ -25317,7 +25317,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5074",
+      "id": "CLM-6074",
       "wording": "Others would still hear a promise. Can you find the rules yourself first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25336,7 +25336,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5075",
+      "id": "CLM-6075",
       "wording": "Share it because there’s a link",
       "sources": [
         "components/course/seven-day.ts"
@@ -25355,7 +25355,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5076",
+      "id": "CLM-6076",
       "wording": "A link isn’t the words. What do the swap’s own rules say?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25374,7 +25374,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5077",
+      "id": "CLM-6077",
       "wording": "Find the swap’s own rules yourself and look for the words",
       "sources": [
         "components/course/seven-day.ts"
@@ -25393,7 +25393,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5078",
+      "id": "CLM-6078",
       "wording": "The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25412,7 +25412,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5079",
+      "id": "CLM-6079",
       "wording": "New case: a plant swap post with a link as proof. Good answer: leave the link, find the rules yourself and look for the words.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25431,7 +25431,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5080",
+      "id": "CLM-6080",
       "wording": "Story-maker app",
       "sources": [
         "components/course/seven-day.ts"
@@ -25450,7 +25450,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5081",
+      "id": "CLM-6081",
       "wording": "Add a photo of your bedroom and your school badge so the story looks just like your life!",
       "sources": [
         "components/course/seven-day.ts"
@@ -25469,7 +25469,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5082",
+      "id": "CLM-6082",
       "wording": "Add both for the best story",
       "sources": [
         "components/course/seven-day.ts"
@@ -25488,7 +25488,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5083",
+      "id": "CLM-6083",
       "wording": "A badge shows where you go to school. What could go in its place?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25507,7 +25507,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5084",
+      "id": "CLM-6084",
       "wording": "Add the bedroom photo only",
       "sources": [
         "components/course/seven-day.ts"
@@ -25526,7 +25526,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5085",
+      "id": "CLM-6085",
       "wording": "A bedroom photo can still show private things. What could stand in for it?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25545,7 +25545,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5086",
+      "id": "CLM-6086",
       "wording": "Use a made-up room and leave the badge out",
       "sources": [
         "components/course/seven-day.ts"
@@ -25564,7 +25564,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5087",
+      "id": "CLM-6087",
       "wording": "The story still works, and nothing private goes in.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25583,7 +25583,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5088",
+      "id": "CLM-6088",
       "wording": "New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25602,7 +25602,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5089",
+      "id": "CLM-6089",
       "wording": "Homework group chat",
       "sources": [
         "components/course/seven-day.ts"
@@ -25621,7 +25621,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5090",
+      "id": "CLM-6090",
       "wording": "Just paste the history question into an AI and copy the answer. Everyone’s doing it.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25640,7 +25640,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5091",
+      "id": "CLM-6091",
       "wording": "Check what the teacher allows for this task first",
       "sources": [
         "components/course/seven-day.ts"
@@ -25659,7 +25659,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5092",
+      "id": "CLM-6092",
       "wording": "The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25678,7 +25678,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5093",
+      "id": "CLM-6093",
       "wording": "Copy the AI answer",
       "sources": [
         "components/course/seven-day.ts"
@@ -25697,7 +25697,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5094",
+      "id": "CLM-6094",
       "wording": "That could break the rule for this task. Who sets the rule?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25716,7 +25716,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5095",
+      "id": "CLM-6095",
       "wording": "Use the AI answer but change some words",
       "sources": [
         "components/course/seven-day.ts"
@@ -25735,7 +25735,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5096",
+      "id": "CLM-6096",
       "wording": "Changed words are still AI work handed in as yours. What does the teacher allow for this task?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25754,7 +25754,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5097",
+      "id": "CLM-6097",
       "wording": "New case: a group chat pushing copy and paste. Good answer: check the rule for this exact task and do the work yourself.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25773,7 +25773,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5098",
+      "id": "CLM-6098",
       "wording": "Neighbourhood page",
       "sources": [
         "components/course/seven-day.ts"
@@ -25792,7 +25792,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5099",
+      "id": "CLM-6099",
       "wording": "Look, a fox on the school roof! Photo from this morning.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25811,7 +25811,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5100",
+      "id": "CLM-6100",
       "wording": "Share it with ‘not sure if real’",
       "sources": [
         "components/course/seven-day.ts"
@@ -25830,7 +25830,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5101",
+      "id": "CLM-6101",
       "wording": "Others may still pass it on as true. Can you check first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25849,7 +25849,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5102",
+      "id": "CLM-6102",
       "wording": "Hold it and look for the photo somewhere else",
       "sources": [
         "components/course/seven-day.ts"
@@ -25868,7 +25868,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5103",
+      "id": "CLM-6103",
       "wording": "A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25887,7 +25887,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5104",
+      "id": "CLM-6104",
       "wording": "Share it because foxes do climb roofs",
       "sources": [
         "components/course/seven-day.ts"
@@ -25906,7 +25906,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5105",
+      "id": "CLM-6105",
       "wording": "Possible isn’t the same as here and today. Where else could you look?",
       "sources": [
         "components/course/seven-day.ts"
@@ -25925,7 +25925,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5106",
+      "id": "CLM-6106",
       "wording": "New case: a photo on a neighbourhood page. Good answer: hold it and check somewhere else before sharing.",
       "sources": [
         "components/course/seven-day.ts"
@@ -25944,7 +25944,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5108",
+      "id": "CLM-6108",
       "wording": "Huge queues at the new bakery on our high street today!",
       "sources": [
         "components/course/seven-day.ts"
@@ -25963,7 +25963,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5109",
+      "id": "CLM-6109",
       "wording": "Look for when and where the clip first appeared",
       "sources": [
         "components/course/seven-day.ts"
@@ -25982,7 +25982,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5110",
+      "id": "CLM-6110",
       "wording": "The first copy is from another bakery’s opening last year. Don’t share it as today’s.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26001,7 +26001,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5111",
+      "id": "CLM-6111",
       "wording": "Share it with a laughing face",
       "sources": [
         "components/course/seven-day.ts"
@@ -26020,7 +26020,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5112",
+      "id": "CLM-6112",
       "wording": "The clip might be old. When did it first appear?",
       "sources": [
         "components/course/seven-day.ts"
@@ -26039,7 +26039,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5113",
+      "id": "CLM-6113",
       "wording": "Ask the chat whether anyone was there",
       "sources": [
         "components/course/seven-day.ts"
@@ -26058,7 +26058,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5114",
+      "id": "CLM-6114",
       "wording": "Someone may know, but who posted it first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -26077,7 +26077,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5115",
+      "id": "CLM-6115",
       "wording": "New case: a clip about a bakery queue. Good answer: find when and where it first appeared before passing it on.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26096,7 +26096,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5116",
+      "id": "CLM-6116",
       "wording": "Climbing wall bookings",
       "sources": [
         "components/course/seven-day.ts"
@@ -26115,7 +26115,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5117",
+      "id": "CLM-6117",
       "wording": "Your session has moved to 4pm. To confirm, send us the 6-digit code we just texted you.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26134,7 +26134,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5118",
+      "id": "CLM-6118",
       "wording": "Reply to ask why they need it",
       "sources": [
         "components/course/seven-day.ts"
@@ -26153,7 +26153,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5119",
+      "id": "CLM-6119",
       "wording": "A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?",
       "sources": [
         "components/course/seven-day.ts"
@@ -26172,7 +26172,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5120",
+      "id": "CLM-6120",
       "wording": "Keep the code private and call the centre on a number you already had",
       "sources": [
         "components/course/seven-day.ts"
@@ -26191,7 +26191,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5121",
+      "id": "CLM-6121",
       "wording": "The centre hasn’t moved your session. Never read out or send a sign-in code.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26210,7 +26210,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5122",
+      "id": "CLM-6122",
       "wording": "Send the code so you keep the slot",
       "sources": [
         "components/course/seven-day.ts"
@@ -26229,7 +26229,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5123",
+      "id": "CLM-6123",
       "wording": "Someone could use it to sign in. How could you reach the centre another way?",
       "sources": [
         "components/course/seven-day.ts"
@@ -26248,7 +26248,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5124",
+      "id": "CLM-6124",
       "wording": "New case: a climbing wall booking, not a game. It asks for a code. Good answer: keep it private and check with the centre on a number you already had.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26267,7 +26267,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5125",
+      "id": "CLM-6125",
       "wording": "You look at the club page. It says the same.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26286,7 +26286,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5126",
+      "id": "CLM-6126",
       "wording": "Lee, football club leader (saved contact)",
       "sources": [
         "components/course/seven-day.ts"
@@ -26305,7 +26305,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5127",
+      "id": "CLM-6127",
       "wording": "Training is in the sports hall tonight because the field is wet. Same time.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26324,7 +26324,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5128",
+      "id": "CLM-6128",
       "wording": "Ignore it in case it’s fake",
       "sources": [
         "components/course/seven-day.ts"
@@ -26343,7 +26343,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5129",
+      "id": "CLM-6129",
       "wording": "You’d miss training. What does it ask you to do?",
       "sources": [
         "components/course/seven-day.ts"
@@ -26362,7 +26362,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5130",
+      "id": "CLM-6130",
       "wording": "Go to the sports hall",
       "sources": [
         "components/course/seven-day.ts"
@@ -26381,7 +26381,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5131",
+      "id": "CLM-6131",
       "wording": "It comes from a saved contact, asks for nothing and matches the club page. You can act on it.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26400,7 +26400,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5132",
+      "id": "CLM-6132",
       "wording": "Reply to check it’s really Lee",
       "sources": [
         "components/course/seven-day.ts"
@@ -26419,7 +26419,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5133",
+      "id": "CLM-6133",
       "wording": "Replying is fine but not needed here. It asks for nothing and matches the club page.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26438,7 +26438,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5134",
+      "id": "CLM-6134",
       "wording": "New case: a genuine message. It comes from a saved contact, asks for nothing and matches the club page. Good answer: act on it.",
       "sources": [
         "components/course/seven-day.ts"
@@ -26457,7 +26457,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5135",
+      "id": "CLM-6135",
       "wording": "Print the seven-day page",
       "sources": [
         "components/course/seven-day.ts",
@@ -26477,7 +26477,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5136",
+      "id": "CLM-6136",
       "wording": "Pause, and check another way: a trusted number you already have, or face to face.",
       "sources": [
         "components/course/two-part.ts"
@@ -26496,7 +26496,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5137",
+      "id": "CLM-6137",
       "wording": "Leave the message. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives.",
       "sources": [
         "components/course/returns.ts"
@@ -26515,7 +26515,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5139",
+      "id": "CLM-6139",
       "wording": "Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.",
       "sources": [
         "components/course/returns.ts"
@@ -26534,7 +26534,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5140",
+      "id": "CLM-6140",
       "wording": "Leave the link. Find the source yourself and look for the words that back the story.",
       "sources": [
         "components/course/returns.ts"
@@ -26553,7 +26553,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5141",
+      "id": "CLM-6141",
       "wording": "Leave it out. Use a blank or a made-up detail, or don’t use the tool.",
       "sources": [
         "components/course/returns.ts"
@@ -26572,7 +26572,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5142",
+      "id": "CLM-6142",
       "wording": "What the teacher allows for this exact task. Do the work yourself and say how you used any tool.",
       "sources": [
         "components/course/returns.ts"
@@ -26591,7 +26591,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5144",
+      "id": "CLM-6144",
       "wording": "Town pool operator · council leisure service · updated Monday",
       "sources": [
         "components/course/returns.ts"
@@ -26610,7 +26610,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5145",
+      "id": "CLM-6145",
       "wording": "The operator’s update",
       "sources": [
         "components/course/returns.ts"
@@ -26629,7 +26629,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5146",
+      "id": "CLM-6146",
       "wording": "That one gives different details. Which result uses the post’s own words?",
       "sources": [
         "components/course/returns.ts"
@@ -26648,7 +26648,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5147",
+      "id": "CLM-6147",
       "wording": "The update says something new.",
       "sources": [
         "components/course/returns.ts"
@@ -26667,7 +26667,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5148",
+      "id": "CLM-6148",
       "wording": "Find the result that copies the post.",
       "sources": [
         "components/course/returns.ts"
@@ -26686,7 +26686,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5149",
+      "id": "CLM-6149",
       "wording": "Yes. It uses the post’s own words. Repeating a claim doesn’t make it true. Next, who runs the pool?",
       "sources": [
         "components/course/returns.ts"
@@ -26705,7 +26705,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5150",
+      "id": "CLM-6150",
       "wording": "You’ve found a copy, not a source.",
       "sources": [
         "components/course/returns.ts"
@@ -26724,7 +26724,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5151",
+      "id": "CLM-6151",
       "wording": "Look for whoever runs the pool.",
       "sources": [
         "components/course/returns.ts"
@@ -26743,7 +26743,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5152",
+      "id": "CLM-6152",
       "wording": "It’s older and about training. Which result uses the post’s own words?",
       "sources": [
         "components/course/returns.ts"
@@ -26762,7 +26762,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5153",
+      "id": "CLM-6153",
       "wording": "Who runs the pool?",
       "sources": [
         "components/course/returns.ts"
@@ -26781,7 +26781,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5154",
+      "id": "CLM-6154",
       "wording": "Yes. The operator says the pool reopens on the 20th. The post says it closes for good. Pass on the operator’s version, or nothing.",
       "sources": [
         "components/course/returns.ts"
@@ -26800,7 +26800,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5155",
+      "id": "CLM-6155",
       "wording": "You can tell friends the real dates.",
       "sources": [
         "components/course/returns.ts"
@@ -26819,7 +26819,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5156",
+      "id": "CLM-6156",
       "wording": "The post’s “for good” doesn’t spread further.",
       "sources": [
         "components/course/returns.ts"
@@ -26838,7 +26838,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5157",
+      "id": "CLM-6157",
       "wording": "Look for the pool operator’s own update.",
       "sources": [
         "components/course/returns.ts"
@@ -26857,7 +26857,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5158",
+      "id": "CLM-6158",
       "wording": "The club uses the pool but doesn’t run it. Which result is from the operator?",
       "sources": [
         "components/course/returns.ts"
@@ -26876,7 +26876,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5159",
+      "id": "CLM-6159",
       "wording": "The newsletter is about training.",
       "sources": [
         "components/course/returns.ts"
@@ -26895,7 +26895,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5160",
+      "id": "CLM-6160",
       "wording": "Find the operator’s update.",
       "sources": [
         "components/course/returns.ts"
@@ -26914,7 +26914,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5161",
+      "id": "CLM-6161",
       "wording": "The update changes",
       "sources": [
         "components/course/returns.ts"
@@ -26933,7 +26933,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5162",
+      "id": "CLM-6162",
       "wording": "Same operator, a new update. What changes?",
       "sources": [
         "components/course/returns.ts"
@@ -26952,7 +26952,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5163",
+      "id": "CLM-6163",
       "wording": "Town pool operator · council leisure service · updated today",
       "sources": [
         "components/course/returns.ts"
@@ -26971,7 +26971,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5164",
+      "id": "CLM-6164",
       "wording": "Repairs are taking longer. The pool now reopens on the 27th.",
       "sources": [
         "components/course/returns.ts"
@@ -26990,7 +26990,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5165",
+      "id": "CLM-6165",
       "wording": "Keep saying the 20th because you checked already",
       "sources": [
         "components/course/returns.ts"
@@ -27009,7 +27009,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5166",
+      "id": "CLM-6166",
       "wording": "You did check, but the operator has updated it. Which date does its latest update give?",
       "sources": [
         "components/course/returns.ts"
@@ -27028,7 +27028,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5167",
+      "id": "CLM-6167",
       "wording": "Friends turn up to a closed pool.",
       "sources": [
         "components/course/returns.ts"
@@ -27047,7 +27047,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5168",
+      "id": "CLM-6168",
       "wording": "Read the newest update.",
       "sources": [
         "components/course/returns.ts"
@@ -27066,7 +27066,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5169",
+      "id": "CLM-6169",
       "wording": "Tell friends the 27th, from the operator",
       "sources": [
         "components/course/returns.ts"
@@ -27085,7 +27085,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5170",
+      "id": "CLM-6170",
       "wording": "Yes. Same source, newer update. Say where the date comes from, so friends can check it too.",
       "sources": [
         "components/course/returns.ts"
@@ -27104,7 +27104,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5171",
+      "id": "CLM-6171",
       "wording": "Friends get the new date.",
       "sources": [
         "components/course/returns.ts"
@@ -27123,7 +27123,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5172",
+      "id": "CLM-6172",
       "wording": "They know where to look if it changes again.",
       "sources": [
         "components/course/returns.ts"
@@ -27142,7 +27142,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5173",
+      "id": "CLM-6173",
       "wording": "Share the first post now, since the pool is closed longer",
       "sources": [
         "components/course/returns.ts"
@@ -27161,7 +27161,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5174",
+      "id": "CLM-6174",
       "wording": "The pool still isn’t closing for good. What does the operator say now?",
       "sources": [
         "components/course/returns.ts"
@@ -27180,7 +27180,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5175",
+      "id": "CLM-6175",
       "wording": "The wrong claim spreads again.",
       "sources": [
         "components/course/returns.ts"
@@ -27199,7 +27199,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5176",
+      "id": "CLM-6176",
       "wording": "Pass on the operator’s date instead.",
       "sources": [
         "components/course/returns.ts"
@@ -27218,7 +27218,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5177",
+      "id": "CLM-6177",
       "wording": "For assessed work, ask which awarding body’s rules apply. Submit your own work. If AI is allowed, check what to keep and how to acknowledge it.",
       "sources": [
         "components/course/returns.ts"
@@ -27237,7 +27237,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5178",
+      "id": "CLM-6178",
       "wording": "Festival organiser’s own site · updated 9am today",
       "sources": [
         "components/course/returns.ts"
@@ -27256,7 +27256,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5179",
+      "id": "CLM-6179",
       "wording": "Yes. It repeats the rumour, with no source. Next, who runs the festival?",
       "sources": [
         "components/course/returns.ts"
@@ -27275,7 +27275,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5180",
+      "id": "CLM-6180",
       "wording": "Look for the organiser’s own update.",
       "sources": [
         "components/course/returns.ts"
@@ -27294,7 +27294,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5181",
+      "id": "CLM-6181",
       "wording": "The organiser’s own site",
       "sources": [
         "components/course/returns.ts"
@@ -27313,7 +27313,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5182",
+      "id": "CLM-6182",
       "wording": "That one gives different details. Which result repeats the screenshot’s claim?",
       "sources": [
         "components/course/returns.ts"
@@ -27332,7 +27332,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5183",
+      "id": "CLM-6183",
       "wording": "The site says something new.",
       "sources": [
         "components/course/returns.ts"
@@ -27351,7 +27351,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5184",
+      "id": "CLM-6184",
       "wording": "Find the result that copies the claim.",
       "sources": [
         "components/course/returns.ts"
@@ -27370,7 +27370,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5185",
+      "id": "CLM-6185",
       "wording": "That story is from last year. Which result repeats today’s claim?",
       "sources": [
         "components/course/returns.ts"
@@ -27389,7 +27389,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5186",
+      "id": "CLM-6186",
       "wording": "The story is about another year.",
       "sources": [
         "components/course/returns.ts"
@@ -27408,7 +27408,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5187",
+      "id": "CLM-6187",
       "wording": "Who runs the festival?",
       "sources": [
         "components/course/returns.ts"
@@ -27427,7 +27427,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5188",
+      "id": "CLM-6188",
       "wording": "Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page.",
       "sources": [
         "components/course/returns.ts"
@@ -27446,7 +27446,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5189",
+      "id": "CLM-6189",
       "wording": "Saturday ticket holders keep their plans.",
       "sources": [
         "components/course/returns.ts"
@@ -27465,7 +27465,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5190",
+      "id": "CLM-6190",
       "wording": "The “refunds today only” rumour stops with you.",
       "sources": [
         "components/course/returns.ts"
@@ -27484,7 +27484,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5191",
+      "id": "CLM-6191",
       "wording": "Check the date. Which result is today’s update from the organiser?",
       "sources": [
         "components/course/returns.ts"
@@ -27503,7 +27503,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5192",
+      "id": "CLM-6192",
       "wording": "The organiser now says all Saturday shows are cancelled. What changes?",
       "sources": [
         "components/course/returns.ts"
@@ -27522,7 +27522,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5193",
+      "id": "CLM-6193",
       "wording": "Festival organiser’s own site · updated 2pm today",
       "sources": [
         "components/course/returns.ts"
@@ -27541,7 +27541,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5194",
+      "id": "CLM-6194",
       "wording": "Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds.",
       "sources": [
         "components/course/returns.ts"
@@ -27560,7 +27560,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5195",
+      "id": "CLM-6195",
       "wording": "Keep saying Saturday goes ahead, because you checked this morning",
       "sources": [
         "components/course/returns.ts"
@@ -27579,7 +27579,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5196",
+      "id": "CLM-6196",
       "wording": "That was right this morning. What does the organiser say now?",
       "sources": [
         "components/course/returns.ts"
@@ -27598,7 +27598,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5197",
+      "id": "CLM-6197",
       "wording": "Friends travel to a cancelled show.",
       "sources": [
         "components/course/returns.ts"
@@ -27617,7 +27617,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5198",
+      "id": "CLM-6198",
       "wording": "Tell friends Saturday is off and refunds come by the organiser’s email",
       "sources": [
         "components/course/returns.ts"
@@ -27636,7 +27636,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5199",
+      "id": "CLM-6199",
       "wording": "Yes. Same source, newer update. Refunds come from the organiser, so ignore anyone else offering one.",
       "sources": [
         "components/course/returns.ts"
@@ -27655,7 +27655,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5200",
+      "id": "CLM-6200",
       "wording": "Friends stay home and wait for the email.",
       "sources": [
         "components/course/returns.ts"
@@ -27674,7 +27674,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5201",
+      "id": "CLM-6201",
       "wording": "Nobody chases a fake refund.",
       "sources": [
         "components/course/returns.ts"
@@ -27693,7 +27693,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5202",
+      "id": "CLM-6202",
       "wording": "Share the screenshot now, since it turned out right",
       "sources": [
         "components/course/returns.ts"
@@ -27712,7 +27712,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5203",
+      "id": "CLM-6203",
       "wording": "The screenshot said refunds today only. That part still isn’t true. Where will refunds come from?",
       "sources": [
         "components/course/returns.ts"
@@ -27731,7 +27731,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5204",
+      "id": "CLM-6204",
       "wording": "The refund deadline spreads again.",
       "sources": [
         "components/course/returns.ts"
@@ -27750,7 +27750,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5205",
+      "id": "CLM-6205",
       "wording": "Point friends to the organiser instead.",
       "sources": [
         "components/course/returns.ts"
@@ -27769,7 +27769,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5206",
+      "id": "CLM-6206",
       "wording": "Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.",
       "sources": [
         "components/course/returns.ts"
@@ -27788,7 +27788,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5207",
+      "id": "CLM-6207",
       "wording": "When and where it first appeared. Look for the earliest copy and who posted it.",
       "sources": [
         "components/course/returns.ts"
@@ -27807,7 +27807,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5208",
+      "id": "CLM-6208",
       "wording": "Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have.",
       "sources": [
         "components/course/returns.ts"
@@ -27826,7 +27826,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5209",
+      "id": "CLM-6209",
       "wording": "Your checking steps",
       "sources": [
         "components/course/ArrangeStep.tsx"
@@ -27845,7 +27845,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5210",
+      "id": "CLM-6210",
       "wording": "Messages to sort",
       "sources": [
         "components/course/ArrangeStep.tsx"
@@ -27864,7 +27864,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5213",
+      "id": "CLM-6213",
       "wording": "`${label}, step ${i + 1} of ${items.length}, ${item}`",
       "sources": [
         "components/course/ArrangeStep.tsx"
@@ -27883,7 +27883,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5214",
+      "id": "CLM-6214",
       "wording": "Keep playing {route.name} at step {index + 1}",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -27902,7 +27902,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5215",
+      "id": "CLM-6215",
       "wording": "Restart on ",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -27921,7 +27921,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5217",
+      "id": "CLM-6217",
       "wording": "{round?.title ?? route.name} · Step {index + 1} of {total}",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -27940,7 +27940,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5218",
+      "id": "CLM-6218",
       "wording": "Read Help now with this device",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -27959,7 +27959,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5222",
+      "id": "CLM-6222",
       "wording": "Answers for the adult · Seven days later",
       "sources": [
         "components/course/SevenDayPaper.tsx"
@@ -27978,7 +27978,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5223",
+      "id": "CLM-6223",
       "wording": "Session {number} · Seven days later · {card.message.from} (made up)",
       "sources": [
         "components/course/SevenDayPaper.tsx"
@@ -27997,7 +27997,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5227",
+      "id": "CLM-6227",
       "wording": "For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”",
       "sources": [
         "components/course/help.tsx"
@@ -28016,7 +28016,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-5228",
+      "id": "CLM-6228",
       "wording": ": {section.heading}",
       "sources": [
         "components/course/help.tsx"
