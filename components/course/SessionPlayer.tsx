@@ -23,7 +23,7 @@ type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 
-function stepFeedback(step: Step, picked: Picked, misses: number) {
+export function stepFeedback(step: Step, picked: Picked, misses: number) {
   const feedback = picked?.option.feedback;
   if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
   const hint = step.hints?.[0];
@@ -46,10 +46,10 @@ function localVoice(synth: SpeechSynthesis) {
   }
 }
 
-function roles(route: Route | typeof SAMPLE, step: Step) {
+export function roles(route: Route | typeof SAMPLE, step: Step) {
   if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
   if (step.kind === "read" || step.kind === "end") return "Read together or silently.";
-  if (step.kind === "say" || step.kind === "plan") return "Young player, try your line aloud or in your head. Adult, give them time.";
+  if (step.kind === "say" || step.kind === "plan") return "You can point, speak, think or pass. Adult, listen for what changed, why it matters and what they would do next.";
   if (route.decisionCue) return route.decisionCue;
   if (route.id === "together") return "Adult, read without hints. Child, choose first.";
   if (route.id === "alongside") return "Young player, choose first. Adult, listen before you share your idea.";
@@ -183,7 +183,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean,
   };
 }
 
-export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
+export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how"> & { recap?: number; later?: number };
 
 /**
  * The session's steps arrive as JSON in the page (see SessionData), not as props: React then doesn't parse and hydrate
@@ -260,13 +260,13 @@ export function SessionPlayer({
     heading.current?.focus();
   }, [route, index, changing, reviewing]);
 
-  function chooseRoute(next: typeof route) {
+  function chooseRoute(next: typeof route, start = 0) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
     setRoute(next);
     setReviewing(false);
-    setIndex(0);
+    setIndex(start);
     setMisses(0);
     setPicked(null);
     setRevealed(false);
@@ -322,9 +322,15 @@ export function SessionPlayer({
   const inPhone = course && phoneSurface &&
     (step?.kind === "contacts" || (step?.kind === "choice" && !!step.message));
   const paperSection = round ? "#mixed-review" : route === SAMPLE ? "#sample" : "";
+  const later = route && "id" in route && !route.practice && !round && !changing && index === 0
+    ? routes.find(option => option.id === route.id)?.later : undefined;
   const controls = course && (
     <div className={`${styles.controls} ${step?.kind === "plan" ? styles.noPrint : ""}`}>
       {route && !inPhone && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
+      {later !== undefined && later > 0 && (
+        <button type="button" className={styles.textButton}
+          onClick={() => chooseRoute(route, later)}>Start week-later practice</button>
+      )}
       <a href="#for-adults">Adult notes</a>
       <a href={paperHref + paperSection}>Paper</a>
     </div>
@@ -386,6 +392,10 @@ export function SessionPlayer({
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
+              {option.recap !== undefined && option.recap > 0 && (
+                <button type="button" className={styles.textButton}
+                  onClick={() => chooseRoute(loadRoute(dataId, option.id), option.recap)}>Start part two</button>
+              )}
             </li>
           ))}
         </ul>
@@ -552,7 +562,7 @@ export function SessionPlayer({
   );
 }
 
-function StepBody({
+export function StepBody({
   step,
   phone,
   picked,
@@ -619,9 +629,14 @@ function StepBody({
               Continue
             </button>
           ) : (
-            <button type="button" className="button button-primary" onClick={onReveal}>
-              Show an example
-            </button>
+            <>
+              <button type="button" className="button button-secondary" onClick={onReveal}>
+                Show an example
+              </button>
+              <button type="button" className="button button-primary" onClick={onNext}>
+                Continue without an example
+              </button>
+            </>
           )}
         </div>
       </>
@@ -730,34 +745,23 @@ function StepBody({
   );
 }
 
-/**
- * The family plan. Whatever is typed here lives in this component's memory only: it is not saved or sent, and it
- * is gone when the step changes or the page closes. Printing uses the browser's own print.
- */
 function PlanStep({ step, revealed, onReveal, onNext }: {
   step: Extract<Step, { kind: "plan" }>; revealed: boolean; onReveal: () => void; onNext: () => void;
 }) {
-  const [names, setNames] = useState("");
-  const [words, setWords] = useState<string[]>(() => step.routines.map(() => ""));
   return (
     <>
-      <p className={styles.text}>{step.prompt}</p>
-      <p className={`${styles.text} ${styles.noPrint}`}>Typing is optional. What you type stays on this page. It isn&apos;t saved or sent, and it&apos;s gone when you close the page or move on. If you print or save a PDF, that copy stays on this device.</p>
-      <label className={styles.text} htmlFor="plan-names">Family first names for the top of the sheet (optional)</label>
-      <input id="plan-names" className={styles.planInput} value={names} maxLength={120} autoComplete="off" onChange={(e) => setNames(e.target.value)} />
+      <p className={styles.planWarning}>{step.prompt}</p>
       <ol className={styles.plan}>
-        {step.routines.map((routine, i) => (
+        {step.routines.map((routine) => (
           <li key={routine.when}>
-            <label htmlFor={`plan-${i}`}><strong>{routine.when}, then I</strong></label>
-            <input id={`plan-${i}`} className={styles.planInput} value={words[i]} maxLength={160} autoComplete="off"
-              onChange={(e) => setWords(words.map((w, j) => (j === i ? e.target.value : w)))} />
+            <strong>{routine.when}, then I ____________________</strong>
             {revealed && <span className={styles.planExample}>{routine.example}</span>}
           </li>
         ))}
       </ol>
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {!revealed && <button type="button" className="button button-secondary" onClick={onReveal}>Show examples</button>}
-        <button type="button" className="button button-secondary" onClick={() => window.print()}>Print our routines</button>
+        <button type="button" className="button button-secondary" onClick={() => window.print()}>Print blank routines</button>
         <button type="button" className="button button-primary" onClick={onNext}>Continue</button>
       </div>
     </>

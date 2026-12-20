@@ -25,7 +25,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Reed Yard archive.",
+    known: "Already in the phone before today: Town library information desk and Reed Yard archive.",
     ...help.record,
     title: "Who has the logbook?",
     lead: "Your grown-up wants to hear what page 8 says. Who should they ring?",
@@ -58,7 +58,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Moss Hall desk.",
+    known: "Already in the phone before today: Moss Hall desk and Town newsletter editor.",
     ...help.record,
     title: "Who can read you the guide?",
     lead: "Choose a call for your grown-up to make.",
@@ -81,7 +81,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time, a message asked for something and we called back on a number we already had. Say out loud what we did, and why. The grown-up listens.",
+        prompt: "Last time, what did we do when the message arrived? Why?",
         example: ["Example: \"We left the code alone and called Grandma on the number we already had.\"", "Grown-up: if they can't remember, say \"That's fine, here's a clue: it began with a pause.\" Then move on."],
       },
       ...OPENING,
@@ -161,7 +161,7 @@ export const ROUTES: readonly Route[] = [
         title: "Rule two: find it before you use it",
         body: [
           "Before I put an AI fact in my work, I find it somewhere we trust.",
-          "Mission this week: pick one person at home, say their name now, and choose the day. Ask them for a fact about your favourite animal, then find it together in a book or on a trusted site, without using a chatbot on your own account.",
+          "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
         ],
       },
     ],
@@ -193,7 +193,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Brindle club secretary.",
+        known: "Already in the phone before today: School sports page editor and Brindle club secretary.",
         ...help.record,
         title: "Where’s the match record?",
         lead: "Who can read you the result from the night?",
@@ -320,7 +320,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Ripple Mill desk.",
+        known: "Already in the phone before today: Ripple Mill desk and Cousin.",
         ...help.record,
         title: "Who has the leaflet?",
         lead: "Which contact do you choose for the summer timetable?",
@@ -344,7 +344,7 @@ export const ROUTES: readonly Route[] = [
         title: "Find it before you use it",
         body: [
           "A footnote for what a source backs, a correction for what a source contradicts, and \"not checked yet\" for the rest.",
-          "Mission this week: choose one person, such as a sibling, a friend or a grandparent, and a day. Show them one thing a chatbot got wrong and where you found the right answer.",
+          "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
         ],
       },
     ],
@@ -376,7 +376,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Ink Orchard orders.",
+        known: "Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.",
         ...help.record,
         title: "What’s included?",
         lead: "Who can give you the wording of the current price list?",
@@ -391,7 +391,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "An AI answer for an essay on phones and sleep",
+        title: "Fictional chatbot answer to check",
         body: [
           "\"Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens.\"",
           "Decide each sentence before any hint.",
@@ -406,7 +406,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Keep it: it has a reference", "A reference only counts if you can find it and it says that. Check the catalogue.",
             ["Your reader might find the journal but no article.", "Check the authors and year together."]),
-          ok("Hold it, and don't cite it", "Yes. The journal exists but the article isn't in it. We haven't verified it, so we don't use it.",
+          ok("Hold it, and don’t cite it", "This practice catalogue doesn’t show the article. Leave it out unless you find it.",
             ["The figure stays out of your draft.", "You can revisit it if you find the paper."]),
           hmm("Ask the chatbot for a link to the article", "A chatbot can make up a link too. Check the catalogue yourself.",
             ["The link the chatbot gives doesn't open.", "Look in the catalogue for the article."]),
@@ -472,7 +472,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Copper Loop pass office.",
+        known: "Already in the phone before today: Copper Loop pass office and Friend with the same pass.",
         ...help.record,
         title: "Which fare applies?",
         lead: "Who can check your pass against the current guide?",
@@ -486,7 +486,7 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       teachBack("Teach it back", "Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. No notes.", [
-        "Example: \"The journal was real but the article wasn't in it. A reference only counts if I can find it and it says that.\"",
+        "This practice catalogue doesn’t show the article. Leave it out unless you find it.",
         "Adult, ask one question: \"What would you write instead?\"",
       ]),
       ifThen("Finish this plan out loud: \"If an AI gives me a reference or a figure for my work, then I ...\"",
@@ -495,7 +495,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Your rule for citations from AI",
         body: [
-          "Mission this week: pick one adult or classmate and a day. Show them how to check one AI-provided reference in under two minutes, on their own example if they have one.",
+          "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
           "My rule: I only cite what I've found and read myself.",
         ],
       },

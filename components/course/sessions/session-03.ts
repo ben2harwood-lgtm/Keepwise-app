@@ -31,7 +31,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Swap organiser.",
+    known: "Already in the phone before today: A parent who went last year and Swap organiser.",
     ...help.record,
     title: "Where will you ask?",
     lead: "Your grown-up wants to hear the stall list. Pick a contact.",
@@ -64,7 +64,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Club gardener.",
+    known: "Already in the phone before today: Club gardener and Another club member.",
     ...help.record,
     title: "Who will you ask about the seeds?",
     lead: "Where should your grown-up ask to hear the notebook entry?",
@@ -94,7 +94,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "read",
         title: "Open the book",
-        body: ["A link is like someone saying \"it's in this book\". We still open the book and find the page."],
+        body: ["If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story."],
       },
       {
         kind: "choice",
@@ -102,12 +102,12 @@ export const ROUTES: readonly Route[] = [
         title: "A post about snails",
         message: { from: "A post", text: "Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)" },
         options: [
-          no("Share it with the class", "Let's open the link first.",
+          no("Share it with the class", "Leave the link alone. Find the supplied snail card with your grown-up.",
             ["A friend might repeat the story about years.", "Hold the story and read the page."]),
           hmm("Wait", "Waiting is good. What could we look at?",
             ["The class is still wondering.", "Find the part about rest."]),
-          ok("Check the page", "Yes. Let's read what the page really says.",
-            ["You open the page together.", "Your finger lands on a word about time."]),
+          ok("Find the snail card ourselves", "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.",
+            ["You use the practice card.", "Your finger lands on a word about time."]),
         ],
       },
       {
@@ -120,7 +120,7 @@ export const ROUTES: readonly Route[] = [
           ok("No. It says months", "Yes. The page is about snails resting, but it doesn't say 10 years. The post made the number bigger.",
             ["The class changes the caption.", "It now says how long the snail can rest."]),
           hmm("It doesn't say, but it could still be true", "The page says months. A post's number needs a page that backs it, and this one doesn't.",
-            ["The poster says years and nobody can show where it came from.", "Use the page's own words."]),
+            ["The poster says years and nobody can show where it came from.", "Explain only what the source supports in your own words."]),
           hmm("Yes", "Read it again together. Find the words about how long.",
             ["Your poster could say years.", "Point to the word after the number."]),
         ],
@@ -142,17 +142,17 @@ export const ROUTES: readonly Route[] = [
       },
       ...WEEK_LATER,
       teachBack("Teach it back", "Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. No peeking.", [
-        "Example: \"We open the link and find the part that says it. The snail page said months, not years.\"",
+        "The snail card said months, not years. We found it without using the link.",
         "Grown-up, ask one question: \"What did the page really say?\"",
       ]),
       ifThen("Finish this plan out loud: \"If a post says 'a study shows' and has a link, then I ...\"",
-        "Example: \"If a post has a link, then I open it and find the sentence that says it before I share.\""),
+        "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story. If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
         title: "Check the source says what the answer says",
         body: [
-          "When something has a link, I open it and find the part that says it.",
-          "Mission this week: say the name of one person you will do this with, and the day. Open one link that person shared with you and find the sentence that backs it, or doesn't.",
+          "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.",
+          "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },
     ],
@@ -184,7 +184,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Showcase organiser.",
+        known: "Already in the phone before today: Another band and Showcase organiser.",
         ...help.record,
         title: "What does the sheet say?",
         lead: "Where do you ask for the full line about guests?",
@@ -213,7 +213,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Use it as written, since it's a real study", "Find the words about exam results in Source A.",
             ["Your homework could report grades nobody measured.", "Go back to what pupils said."]),
-          ok("Narrow it to pupils enjoying reading more", "Yes. Source A backs an eight-week trial with 120 pupils who enjoyed reading more. Not \"a whole grade\".",
+          ok("Report what pupils said about reading", "In an eight-week trial with 120 pupils, pupils reported enjoying reading more. This summary gives no exam results.",
             ["The sentence now matches the question pupils answered.", "A reader can trace it to the trial."]),
           hmm("Drop it completely, because the grade claim is wrong", "Source A does back part of it. Keep what it carries.",
             ["A useful finding might disappear.", "Keep the part about enjoying reading."]),
@@ -272,7 +272,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Exhibition team.",
+        known: "Already in the phone before today: Exhibition team and A friend who entered last year.",
         ...help.record,
         title: "Which entries count?",
         lead: "Choose who to ask for the exact wording.",
@@ -290,13 +290,13 @@ export const ROUTES: readonly Route[] = [
         "Adult, ask one question: \"How do you know when nothing is left?\"",
       ]),
       ifThen("Finish this plan out loud: \"If a source is on the same topic but doesn't say what the claim says, then I ...\"",
-        "Example: \"If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it.\""),
+        "Example: \"If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it.\" If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
         title: "A source can exist and still not back the claim",
         body: [
           "Narrow the claim to what the source says. If nothing's left, drop it.",
-          "Mission this week: choose one friend or family member and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.",
+          "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },
     ],
@@ -328,7 +328,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Apprenticeship office.",
+        known: "Already in the phone before today: Another apprentice and Apprenticeship office.",
         ...help.record,
         title: "Whose terms apply?",
         lead: "Who can read you the rule for your intake?",
@@ -416,7 +416,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Night market bookings.",
+        known: "Already in the phone before today: Night market bookings and Stall next door.",
         ...help.record,
         title: "What comes with the pitch?",
         lead: "Where can you get the exact terms for your booking?",
@@ -434,13 +434,13 @@ export const ROUTES: readonly Route[] = [
         "Adult, ask one question: \"What would the article need to say?\"",
       ]),
       ifThen("Finish this plan out loud: \"If a reference mentions two things but never links them, then I ...\"",
-        "Example: \"If a reference mentions two things but never links them, then I write each on its own, and I don't join them.\""),
+        "Example: \"If a reference mentions two things but never links them, then I write each on its own, and I don't join them.\" If I can find only a repost, I hold the claim. I can say what I still need."),
       {
         kind: "end",
         title: "Your check before a reference goes in",
         body: [
           "I read the part of the source that matters, and write only what it carries.",
-          "Mission this week: choose one person you work or study with, and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.",
+          "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },
     ],

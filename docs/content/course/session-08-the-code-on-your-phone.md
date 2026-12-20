@@ -18,7 +18,7 @@ decides.
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 8A.1, 8B.1 and 8C.1.
 
 **A · Adult, read this example**
@@ -44,7 +44,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. How could the club test a microphone without your sign-in code?
 - C · Adult, ask once. What evidence would you want before handing over the keyboard?
 
-On A, hand over to the child for “The pottery booking”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
@@ -69,7 +69,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 **Before we start** (say it out loud first)
 
-Last time we asked: when did this first appear? What did we do before we shared something surprising? Say it out loud. The grown-up listens.
+Last time we saw a surprising post. What did we do next? Why?
 
 - Example: "We checked when it first appeared."
 - Grown-up: if they can’t remember, say "Here’s a clue: we traced it back."
@@ -91,7 +91,7 @@ Your grown-up is about to text back. What do you say?
 
 **Which number will you choose?** Where should your grown-up ask about the pottery class?
 
-Scene card: Already in the phone before today: Clay Shed desk.
+Already in the phone before today: A friend who goes to the class and Clay Shed desk.
 
 - Clay Shed desk
 - Clay Shed bookings
@@ -144,6 +144,11 @@ Finish this plan out loud: "If a message asks for a code or for money, then I ..
 
 - Example: "If a message asks for a code or money, then I don't tap, I tell a grown-up, and we check in the real app."
 
+
+Before the week-later decision, use **8A.C** The library app from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
+Pretend app only. Point to [practice code] in the box you opened. Never say or send it. Change the destination to a chat, then change who started the reset. Stop and get help in either case. If it was shared, tell a trusted adult now and use the service’s own help to secure the account.
+
 **A week later**
 
 Pretend a week has passed. Your grown-up has a finger over the link. What do you say?
@@ -160,7 +165,7 @@ Pretend a week has passed. Your grown-up has a finger over the link. What do you
 
 **How will you ask about the crown?** Choose who your grown-up rings about the hire fee.
 
-Scene card: Already in the phone before today: Wardrobe hire shop.
+Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.
 
 - Hire fees
 - A friend who hired a costume too
@@ -172,7 +177,7 @@ Scene card: Already in the phone before today: Wardrobe hire shop.
 
 I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.
 
-Mission this week: pick one grown-up and a day. Ask them to show you where the real delivery and bank apps are on their phone.
+Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 
@@ -190,7 +195,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Before we start** (say it out loud first)
 
-Last time: before you share something surprising, what do you look for first? Say it in your own words. The adult listens.
+What did you do before passing on last time’s news? Why?
 
 - Example: "When and where it first appeared, and who posted it."
 
@@ -210,7 +215,7 @@ You’re due to commentate on a school match. A sign-in code arrives while you�
 
 **Who runs the broadcast?** Which number do you use to ask about the test?
 
-Scene card: Already in the phone before today: School media club.
+Already in the phone before today: A friend on the media club and School media club.
 
 - Setup line
 - A friend on the media club
@@ -297,6 +302,11 @@ Finish this plan out loud: "If a message wants a code, a login or money fast, th
 
 - Example: "If a message wants a code, a login or money fast, then I leave it and check in the real app or on a number I already have."
 
+
+Before the week-later decision, use **8B.C** Your password reset from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
+Pretend app only. Point to [practice code] in the box you opened. Never say or send it. Change the destination to a chat, then change who started the reset. Stop and get help in either case. If it was shared, tell a trusted adult now and use the service’s own help to secure the account.
+
 **A week later**
 
 Pretend a week has passed. You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
@@ -313,7 +323,7 @@ Pretend a week has passed. You’ve been collecting points in the library readin
 
 **What happens to the points?** Where do you ask about the change of card?
 
-Scene card: Already in the phone before today: Reading challenge desk.
+Already in the phone before today: Reading challenge desk and A friend in the reading challenge.
 
 - Card transfer line
 - Reading challenge desk
@@ -325,7 +335,7 @@ Scene card: Already in the phone before today: Reading challenge desk.
 
 Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.
 
-Mission this week: pick one adult and a day. Ask them to show you where the real delivery and bank apps are on their phone.
+Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 
@@ -343,7 +353,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Before we start** (say it out loud first)
 
-Last time you traced a post back to where it started. Which two things did you look for? Say them in your own words.
+Which details mattered in last time’s post? Why?
 
 - Example: "When it first appeared, and who put it there."
 
@@ -363,7 +373,7 @@ You’ve sold a keyboard for £140. A text arrives as you’re packing it, follo
 
 **Has the payment arrived?** Which number do you use to check the order?
 
-Scene card: Already in the phone before today: Marketplace support.
+Already in the phone before today: A friend who sells on the same site and Marketplace support.
 
 - Marketplace support
 - Payout line
@@ -385,11 +395,13 @@ Next: a job message. Read the ask first.
 
 - Reply to ask what the work involves and how I would be paid
 - Block the number and say nothing to anyone about it
-- Don't reply, and tell your bank now if money has moved
+- Don’t move the money. Get help now if already involved.
 
-**After the choice.** Let the child try again if needed. Yes. This is a job scam called money muling: moving money for someone else through your account. If money has already moved, tell your bank now. It's not your fault.
+If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
 
 **Courier message**
+
+Show the practice shop order first. Tracking record AB · delivery tomorrow · no fee listed.
 
 > Courier?
 >
@@ -421,20 +433,20 @@ Scene card: The number for your bank is printed on the back of your card. The me
 - Wait and see
 - Your bank
 
-**After the check.** Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159, which connects you to many UK banks if you get an unexpected call about money.
+**After the check.** Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.
 
 **Teach it back** (say it out loud first)
 
 Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words.
 
-- Example: "If a job wants my bank account to move money, it's a scam. If money has moved, I tell my bank now. It's not my fault."
+If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
 - Adult, ask one question: "Which number would you use?"
 
 **Your if-then plan** (say it out loud first)
 
 Write or say: "If a message wants my login, a code, or my bank account, then I ..."
 
-- Example: "If a message wants a code or my bank account, then I don't reply, I check on a number I already have, and I tell my bank at once if money moved."
+If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
 
 **A week later**
 
@@ -452,7 +464,7 @@ Pretend a week has passed. Your first wages from a new café job are due tomorro
 
 **What’s happening with payroll?** Which contact do you choose?
 
-Scene card: Already in the phone before today: Café payroll office.
+Already in the phone before today: Café payroll office and A colleague on the same shift.
 
 - New payroll line
 - A colleague on the same shift
@@ -464,7 +476,7 @@ Scene card: Already in the phone before today: Café payroll office.
 
 Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault.
 
-Mission this week: pick one adult and a day. Show them where the real delivery and bank apps are on their phone.
+Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 

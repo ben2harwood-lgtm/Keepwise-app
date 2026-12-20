@@ -22,7 +22,7 @@ interface StepHelp {
   answerReason?: string;
 }
 
-export const SORT_ACTIONS = ["Reply", "Check first", "Leave alone"] as const;
+export const SORT_ACTIONS = ["Go ahead", "Check first", "Leave alone"] as const;
 export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
 
 export type Step =
@@ -30,13 +30,13 @@ export type Step =
   | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
   | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
   | { kind: "read"; title: string; /** Shown instead of the title on paper. */ paperTitle?: string; body: string[]; tells?: boolean; cards?: Message[] }
-  | (StepHelp & { kind: "choice"; printRepairs?: boolean; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
+  | (StepHelp & { kind: "choice"; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
   | (StepHelp & { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean;
     /** Scene card: which contact the family had before today. The labels stay neutral so they never give the answer. */
     known?: string })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
-  /** The family plan: each "If ..., then I ..." is said aloud first. Typed words live in the page's memory only and can be printed. */
+  /** The family plan: each "If ..., then I ..." is said aloud first. The printed sheet has blank spaces only. */
   | { kind: "plan"; title: string; prompt: string; routines: { when: string; example: string }[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
 
@@ -51,7 +51,7 @@ export interface Route {
 }
 
 /** Shorthands for writing session data: the right move, a rewind, and "think again". */
-export const RETRY = "That's what the message wanted. Let's rewind and try the check.";
+export const RETRY = "Let’s try that choice again.";
 export const ok = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
   ({ label, outcome: "next", feedback, consequence });
 export const no = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>

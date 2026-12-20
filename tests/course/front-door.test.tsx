@@ -1,7 +1,7 @@
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import CourseSessionPage from "../../app/course/[session]/page";
+import CourseSessionPage from "../../app/course/[session]/draft";
 import { mixedReview } from "../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { CoursePath } from "../../components/course/CoursePath";
@@ -983,5 +983,39 @@ describe("Try another message", () => {
     page.click("Forget progress on this device");
     expect(storage.getItem("keepwise:course:v1")).toBeNull();
     expect(visit(storage).html()).not.toContain("Try another message");
+  });
+});
+
+describe("draft navigation without saved answers", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("starts part two at the recap and lets a returning player reach the distinct week-later card", () => {
+    const routes = SESSION_ROUTES["our-family-plan"].routes;
+    const page = mount(() => player(routes));
+    vi.stubGlobal("document", { getElementById: () => ({textContent: JSON.stringify(routes)}) });
+    page.click("Start part two");
+    expect(page.html()).toContain("Welcome back");
+    page.click("Stop");
+    page.click("Together");
+    page.click("Start week-later practice");
+    expect(page.html()).toContain("Lantern club");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("uses the full draft page phone prop, keeps the message focusable and stops", async () => {
+    vi.stubEnv("NEXT_PUBLIC_COURSE_FULL","1");
+    const session = "our-family-plan";
+    const tree = await CourseSessionPage({params:Promise.resolve({session})});
+    const props = elements(tree).find(el => el.type === SessionPlayer)!.props;
+    expect(props.phoneSurface).toBe(true);
+    const page = mount(() => SessionPlayer(props));
+    const data = elements(tree).find(el => el.props.id === "session-data")!.props.routes;
+    vi.stubGlobal("document", { getElementById: () => ({textContent: JSON.stringify(data)}) });
+    page.click("Together");
+    page.click("Continue without an example");
+    expect(page.html()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/);
+    page.click("Stop");
+    expect(page.html()).toContain("Before you start");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
   });
 });

@@ -7,7 +7,7 @@ academy track CUR-04. All cases are fictional. No real people, no audio of clone
 Before running any session, the adult reads [For the adult running a session](README.md#for-the-adult-running-a-session).
 
 **The skill:** when a message or call asks for something risky, leave the ask alone and call back on a number you
-already have. The session ends with the family **actually making a practice callback**, not writing about one.
+already have. The session ends with the family **acting out a pretend callback**, not writing about one.
 
 **The routine the family keeps:** the callback rule, on a printable card: "If anyone asks for money, a code or a
 password, even someone who sounds like family, we hang up and call back on the number we already have."
@@ -20,7 +20,7 @@ tell", "don't call"), and an **ask** (money, a code, a password, a picture). Eve
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 1A.1, 1B.1 and 1C.1.
 
 **A · Adult, read this example**
@@ -46,7 +46,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
 
-On A, hand over to the child for “A message on the tablet”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How every case works
@@ -72,7 +72,7 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 
 **2. Decide.** Wait, leave the code alone · Not sure · Read Grandma the code.
 
-- *Read the code:* "That's what the message wanted. A sign-in code is like a key to Mum's account. Let's rewind and
+- *Read the code:* "Let’s try that choice again. A sign-in code is like a key to Mum's account. Let's rewind and
   try the check." Replay the case.
 - *Not sure:* "Not sure is a good place to start. What could we do that doesn't need the code?" Offer the other two.
 - *Wait:* go to step 3.
@@ -123,16 +123,11 @@ thing we do. The grown-up asks one question: “What would you do if I got a mes
 **8. Your if-then plan.** Say out loud: “If a message asks for money, a code or a password, then I leave it alone and call
 back on a number I already have.” The grown-up says it back.
 
-**9. Make the card.** Child and adult fill in the printable callback card together: the rule (printed) and two or three
-trusted numbers (written by hand on the paper card, never typed into KeepWise). The family chooses a private check word
-**spoken only, never written on the card**: "Even if someone knows the word, we still call back on a number we already
-have."
+**9. Make the card.** Use pretend contacts only. Leave out real names, numbers and your check word.
 
-**Mission this week:** teach the rule to one person who gets messages, like Gran, a neighbour or a friend. Say their name
-out loud now, and say which day you will tell them.
+**Mission this week.** Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.
 
-**Ending screen:** "Your family has its first rule. You can check even if someone gets cross." (Shown only after the
-card is printed or the family taps "We've made it on paper".)
+**Ending screen.** Printing is optional.
 
 ---
 
@@ -183,8 +178,7 @@ call them back on a number I already have.”
 
 **8. Make the card.** As Route A, step 9. The teen writes the rule in their own words on the paper card.
 
-**Mission this week:** pick one person who gets lots of messages, like a grandparent or cousin. Show them how to pause and
-call back, and choose the day now. Put their name and the day on your card.
+**Mission this week.** Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.
 
 **Ending screen:** "Your rule: pause, call back on a number you already have. You can check even if someone gets
 cross." It never says "saved": the only save is the family's own opt-in "mark this session finished on this device",
@@ -207,15 +201,15 @@ and the page confirms that only after the browser has kept it.
 After the choice, ask what the caller wants. Being asked to move your money to a new account is a warning sign. Knowing four digits doesn't tell you who is calling.
 Once the teen ends the call, give them the pretend phone.
 
-**2. Find the number yourself.** You've hung up. Which number do you call the bank on?
+**2. Find the number yourself.** You’ve hung up. Point to the practice bank card number. Don’t make a call.
 
-- Bank · 0345 000 0003
+- Practice bank card · 03069 990003 · pretend only
 - Call back · 07700 900441
 - Caller's number · 07700 900442
 - Search result · 0161 496 0777
 
 After the choice, explain that the number on the card is independent of the call. Use a different phone if possible.
-The bank's own app, or 159, which connects you to many UK banks if you get an unexpected call about money, are other options (claim CLM-2451, which is registered with the 15 to 16 track). Have the teen say their first sentence
+The bank's own app, or 159 for participating banks after an unexpected financial call, are other options (claim CLM-2451, which is registered with the 15 to 16 track). Have the teen say their first sentence
 before offering an example.
 
 **3. Swap roles: the teen guides the adult.** The adult takes a call from "the teen's school" saying the teen is hurt
@@ -236,11 +230,9 @@ is calling, and what they check instead. No notes. The adult asks: “Who would 
 **6. Your if-then plan.** Say out loud: “If a call, text or voicemail asks me to move money, share a code or pay in a hurry,
 then I hang up and call the number on my card.”
 
-**7. Make the card.** As Route A, step 9, plus the teen writes: "The one adult I'd call first if money had already
-moved."
+**7. Make the card.** As Route A, step 9.
 
-**Mission this week:** choose one adult you trust and a day. Show them how you check a request, and agree who you would
-both call first if money had already moved. Write their name and the day on your card.
+**Mission this week.** Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.
 
 **Ending screen:** as Route B.
 

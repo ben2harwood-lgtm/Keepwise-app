@@ -5,7 +5,7 @@ import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } f
 
 /** Session 9: When you can't tell. Script: docs/content/course/session-09-when-you-cant-tell.md */
 const HELP =
-  "Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.";
+  "You choose who you trust. If they can’t help, tell another trusted adult. You can also call Childline on 0800 1111.";
 
 const OPENING: Step[] = [
   {
@@ -25,8 +25,8 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Club leader.",
-    ...help.contact,
+    known: "Already in the phone before today: Another club member and Club leader.",
+    ...help.record,
     title: "Who could help with the order?",
     lead: "Pick someone your grown-up could call.",
     contacts: [
@@ -58,8 +58,8 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Auntie Sal at the bike workshop.",
-    ...help.contact,
+    known: "Already in the phone before today: Auntie Sal at the bike workshop and A neighbour with a bike.",
+    ...help.record,
     title: "Who can help you decide?",
     lead: "Choose where your grown-up asks about the offer.",
     contacts: [
@@ -73,7 +73,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const RETURN_HOOK = "In a week, say your list of people out loud again. Can you still name them without looking?";
+const RETURN_HOOK = "In a week, think privately about who else could help if your first choice was unavailable.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -130,33 +130,33 @@ export const ROUTES: readonly Route[] = [
         title: "3. Grandma's usual number",
         message: { from: "Grandma (saved)", text: "I'm outside, my doorbell's broken!" },
         options: [
-          hmm("Wait and see if she texts again", "She's outside and it's her usual number. A grown-up going to the door is quick.",
+          hmm("Wait and see if she texts again", "A second text can’t show who’s outside. Who can check?",
             ["Grandma stays on the step.", "Show your grown-up her message."]),
-          ok("A grown-up goes to the door", "Yes. It's from her usual number and asks nothing risky. A saved number can be copied, so if it asked for money or a change of plan, you'd call her.",
+          ok("Ask an adult to check who’s there before opening", "A familiar name or number on screen doesn’t prove who sent this. So if it asked for money or a change of plan, you'd call her.",
             ["Grandma gets a welcome.", "Your grown-up takes care of the door."]),
-          hmm("Ignore it", "Asking is never wrong, and so is looking. It's her usual number and she's asking for nothing risky, so ignoring it leaves her waiting.",
+          hmm("Ignore it", "Who could check without opening the door?",
             ["Grandma might be left waiting.", "Show your grown-up her message."]),
         ],
       },
+      ...exemplarSteps(9, "together"),
+      ...WEEK_LATER,
       {
         kind: "say",
         title: "People I can ask",
-        prompt: "Name one or two people you could ask. They don't have to live with you.",
+        prompt: "Think of someone outside home, like a teacher. You can keep their name to yourself.",
         example: [HELP],
       },
       teachBack("Teach it back", "Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example.", [
         "Example: \"We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma.\"",
-        "Grown-up, ask one question: \"Who is the first person you'd ask?\"",
+        "What if the first person can’t help? You can think or pass.",
       ]),
       ifThen("Finish this plan out loud: \"If I can't tell whether a message is real, then I ...\"",
         "Example: \"If I can't tell, then I ask a grown-up I trust before I do anything.\""),
-      ...exemplarSteps(9, "together"),
-      ...WEEK_LATER,
       {
         kind: "end",
         title: "When I can't tell, I ask",
         body: [
-          "Mission this week: put your paper list somewhere you choose, and tell one person on it that they're on your list. Pick the day now.",
+          "Mission this week. Pick a person and a day privately. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult.",
           RETURN_HOOK,
         ],
       },
@@ -189,8 +189,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Team manager.",
-        ...help.contact,
+        known: "Already in the phone before today: A teammate beside you and Team manager.",
+        ...help.record,
         title: "Who knows the plan?",
         lead: "Which contact can help you settle this while you stay with the group?",
         contacts: [
@@ -214,13 +214,13 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.ordinary,
         title: "1. A parent's saved number",
-        message: { from: "Parent (saved)", text: "Running late, back by 6. Pasta's in the fridge." },
+        message: { from: "Parent · you already agreed to eat pasta at home", text: "Running late, back by 6. Pasta's in the fridge." },
         options: [
-          hmm("It's a scam", "It asks nothing risky. Rejecting everything has a cost.",
+          hmm("It's a scam", "Which details match the plan?",
             ["Your family might wonder if you saw the plan.", "Read the supper message again."]),
-          hmm("Call to check it's really them", "Calling is never wrong. For a message that asks nothing risky, you don't need to. Save it for a request to go somewhere or change who collects you.",
+          hmm("Call to check it's really them", "Calling is fine. What matches the plan? Check a change of destination or collection first.",
             ["Your parent says yes, I'm just late.", "You can reply normally."]),
-          ok("Reply normally", "Yes. Usual number, and it asks nothing risky. A saved number can be copied, so if it asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.",
+          ok("Reply normally", "This fits your supper plan. A familiar name or number on screen doesn’t prove who sent this. So if it asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.",
             ["Someone at home knows you got the supper plan.", "Any travel change can wait for a call."]),
         ],
       },
@@ -240,16 +240,16 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        ...help.ordinary,
+        ...help.app,
         title: "3. A classmate's account",
-        message: { from: "Classmate", text: "Vote for me in the school council, link here (the link goes to the school's real site)." },
+        message: { from: "Classmate", text: "Vote for me in the school council, link here." },
         options: [
-          hmm("Block them", "It's a known account and the school's real site.",
+          hmm("Block them", "Where can you check the vote without using the message?",
             ["You might miss a chance to vote.", "Look for the invitation on the school page."]),
-          ok("Fine to look", "Yes. Known account, and the link goes to the real site.",
+          ok("Open the school site the usual way and look for the vote.", "A familiar account doesn’t prove where a link leads.",
             ["The school page opens.", "You can read about the vote."]),
-          hmm("Ask your classmate to send it again", "Asking is never wrong. Here it's a known account and the link goes to the real site, so there's no need.",
-            ["Your classmate sends the same link.", "The school page opens."]),
+          hmm("Ask your classmate to send it again", "A second copy still gives you a link from a message.",
+            ["Your classmate sends the same link.", "Leave it and find the school page yourself."]),
         ],
       },
       {
@@ -289,18 +289,6 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
-        kind: "say",
-        title: "Who I ask",
-        prompt: "Say: \"When I can't tell, I ask ____ by ____. If they're not around or not the right person, I ask ____.\"",
-        example: [HELP],
-      },
-      teachBack("Teach it back", "Explain to your adult why a plan that rejects everything is broken. Use one of the five messages as your example.", [
-        "Example: \"If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I let the real ones through.\"",
-        "Adult, ask one question: \"What would make you check a saved number by calling?\"",
-      ]),
-      ifThen("Finish this plan out loud: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I ...\"",
-        "Example: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first.\""),
-      {
         kind: "choice",
         ...help.check,
         title: "A week later",
@@ -317,8 +305,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Magazine teacher.",
-        ...help.contact,
+        known: "Already in the phone before today: Magazine teacher and A friend who also sent a story.",
+        ...help.record,
         title: "Who’s editing page six?",
         lead: "Where do you ask about the proof?",
         contacts: [
@@ -331,10 +319,22 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
+        kind: "say",
+        title: "Who I ask",
+        prompt: "Think of someone outside home, like a teacher. You can keep their name to yourself. What if they can’t help?",
+        example: [HELP],
+      },
+      teachBack("Teach it back", "Explain to your adult why a plan that rejects everything is broken. Use one of the five messages as your example.", [
+        "Example: \"If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I let the real ones through.\"",
+        "Adult, ask one question: \"What would make you check a saved number by calling?\"",
+      ]),
+      ifThen("Finish this plan out loud: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I ...\"",
+        "Example: \"If I can't tell and it asks me to go somewhere, pay or share a login, then I stop and ask someone I trust first.\""),
+      {
         kind: "end",
         title: "Ask someone you trust",
         body: [
-          "Mission this week: pick one person on your list and a day. Tell them they're on it and what you'd ask them.",
+          "Mission this week. Pick a person and a day privately. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone.",
           RETURN_HOOK,
         ],
       },
@@ -367,8 +367,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Flat owner.",
-        ...help.contact,
+        known: "Already in the phone before today: The flat next door and Flat owner.",
+        ...help.record,
         title: "Who can authorise a handover?",
         lead: "Which number do you choose?",
         contacts: [
@@ -398,7 +398,7 @@ export const ROUTES: readonly Route[] = [
             ["Your sibling might still wonder about the prize.", "Offer to look at the game’s help together."]),
           no("\"Go on then, it's a prize. Send it, and change your password afterwards in case it's a trick, just to be careful\"", "The ask is a password.",
             ["Someone could use your sibling’s account.", "Keep the password private and check together."]),
-          ok("\"Let's not send it. Game staff don't usually ask for a password in a message. Let's check the help.\"", "Yes. It keeps the password private and helps them check.",
+          ok("Don’t send a password in a message. Open the game’s own help with an adult.", "Keep the password private and check together.",
             ["Your sibling keeps the password private.", "You can read the help page side by side."]),
         ],
       },
@@ -430,12 +430,6 @@ export const ROUTES: readonly Route[] = [
             ["The notice needs no reply.", "You can check the payslip through the usual route."]),
         ],
       },
-      teachBack("The phrase", "Not \"it's fine\" or \"it's a scam\". Say the phrase you'll use when someone asks you.", [
-        "Example: \"Let's check together: who sent it, what does it ask, and how can we check on a number we already have?\"",
-        "Your trusted adult outside home is yours to name, privately, if you want to.",
-      ]),
-      ifThen("Write or say: \"If someone asks me whether a message is real and I can't tell, then I ...\"",
-        "Example: \"If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have.\""),
       {
         kind: "choice",
         ...help.source,
@@ -453,8 +447,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Training centre bookings.",
-        ...help.contact,
+        known: "Already in the phone before today: Training centre bookings and A classmate on the daytime course.",
+        ...help.record,
         title: "Can the deposit move?",
         lead: "Who can check your booking and the waiting list?",
         contacts: [
@@ -466,12 +460,17 @@ export const ROUTES: readonly Route[] = [
             ["The centre checks the booking.", "You can weigh up the new time against your shift."]),
         ],
       },
+      teachBack("The phrase", "Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?", [
+        "Example: \"Let's check together: who sent it, what does it ask, and how can we check on a number we already have?\"",
+      ]),
+      ifThen("Write or say: \"If someone asks me whether a message is real and I can't tell, then I ...\"",
+        "Example: \"If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have.\""),
       {
         kind: "end",
         title: "When someone asks me",
         body: [
           "I say: \"Let's check together.\"",
-          "Mission this week: pick one family member and a day. Offer to check one message with them, using a number or app you already have.",
+          "Mission this week. Pick a person and a day privately. Use a pretend message. If they’re busy, ask another adult you trust.",
           RETURN_HOOK,
         ],
       },

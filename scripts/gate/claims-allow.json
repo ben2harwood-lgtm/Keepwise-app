@@ -10,16 +10,6 @@
       "file": "components/course/session-01.ts",
       "phrase": "in a hurry, then I",
       "reason": "Teaching text: an if-then plan that tells the learner to hang up when asked to pay in a hurry. Not urgency applied to the reader."
-    },
-    {
-      "file": "components/course/sessions/session-07.ts",
-      "phrase": "If a clip or screenshot asks me to act fast, then I",
-      "reason": "Teaching text that names the pressure a scam message applies so the learner can spot it. It is not a claim about KeepWise."
-    },
-    {
-      "file": "components/course/sessions/session-07.ts",
-      "phrase": "If a clip asks me to act fast, then I find the first post and its date before I tell anyone.",
-      "reason": "Teaching text that names the pressure a scam message applies so the learner can spot it. It is not a claim about KeepWise."
     }
   ]
 }

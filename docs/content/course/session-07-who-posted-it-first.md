@@ -9,13 +9,13 @@ for where it started.
 **Key idea:** old photos and videos get reposted as if they're new, often with a new caption. AI makes it easier to add
 convincing captions and voices to real footage. The date and place it first appeared often settle it.
 
-**Calibration:** some surprising things are new and true. One case in every set is.
+Check the date, place and source on each card.
 
 ---
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 7A.1, 7B.1 and 7C.1.
 
 **A · Adult, read this example**
@@ -41,7 +41,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. How could you tell which rehearsal that room change was for?
 - C · Adult, ask once. How would you check which festival the advert belongs to?
 
-On A, hand over to the child for “The missing banner”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
@@ -66,7 +66,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 **Before we start** (say it out loud first)
 
-Last time we looked at a picture and could say real, changed or can’t tell yet. What did we do when we couldn’t tell? Say it out loud. The grown-up listens.
+Last time we saw a picture. What could we tell about it? Why?
 
 - Example: "We held it and asked who shared it first."
 - Grown-up: if they can’t remember, say "Here’s a clue: we didn’t pass it on."
@@ -87,7 +87,7 @@ Your grown-up is about to pass this on to the street group. What do you say?
 
 **Where did the appeal start?** Who should your grown-up ask for the first notice?
 
-Scene card: Already in the phone before today: Hall committee.
+Already in the phone before today: A neighbour who also got the appeal and Hall committee.
 
 - The last person to forward it
 - Hall committee
@@ -127,7 +127,7 @@ Sometimes a real picture gets a wrong label. Like a photo of snow from years ago
 
 **Fresh case**
 
-> The school's own page
+> The school’s own page · today at 7am
 >
 > Snow day! School closed today. (with a photo of the playground)
 
@@ -150,6 +150,9 @@ Finish this plan out loud: "If something surprising comes and I want to share it
 
 - Example: "If something surprising comes, then I check when it first appeared before I share it."
 
+
+Before the week-later decision, use **7A.C** Sports day from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 **A week later**
 
 Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?
@@ -166,7 +169,7 @@ Pretend a week has passed. Your grown-up wants to put this clip on the village p
 
 **Who knows where it was filmed?** Where should your grown-up ask for the first post?
 
-Scene card: Already in the phone before today: Pine Path Walks.
+Already in the phone before today: Pine Path Walks and A friend who walks that way.
 
 - Comments under the shared clip
 - A friend who walks that way
@@ -178,7 +181,7 @@ Scene card: Already in the phone before today: Pine Path Walks.
 
 Before I share something surprising, I check when it first appeared.
 
-Mission this week: pick one grown-up and a day. With them, find the first upload of one video you've seen this week.
+Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 
@@ -196,7 +199,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Before we start** (say it out loud first)
 
-Last time: how a picture looks doesn't settle if it's real. What does? Say it in your own words. The adult listens.
+Last time we saw a picture. How did you decide what to believe? Why?
 
 - Example: "Where it came from. Who made it, and when."
 
@@ -216,7 +219,7 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 
 **When did it first go up?** Who can find the original notice?
 
-Scene card: Already in the phone before today: Lantern Players director.
+Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.
 
 - Last person to share the screenshot
 - Lantern Players director
@@ -293,9 +296,9 @@ Explain to your adult how you would trace a video back. Say your steps out loud 
 
 **Your if-then plan** (say it out loud first)
 
-Finish this plan out loud: "If a clip or screenshot asks me to act fast, then I ..."
+What if a clip worries you? What if it’s ordinary news?
 
-- Example: "If a clip asks me to act fast, then I find the first post and its date before I tell anyone."
+If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together.
 
 **A week later**
 
@@ -313,7 +316,7 @@ Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. 
 
 **Where did the clip start?** Who can show you the first upload?
 
-Scene card: Already in the phone before today: Pebble Branch librarian.
+Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.
 
 - Reader who added the music
 - A friend who goes to the library
@@ -325,7 +328,7 @@ Scene card: Already in the phone before today: Pebble Branch librarian.
 
 A new caption on old footage is an easy trick to pull.
 
-Mission this week: pick one friend and a day. Show them how you find the first upload of a video you've both seen.
+Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 
@@ -343,7 +346,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Before we start** (say it out loud first)
 
-Last time you met a picture that might be real, changed, or can’t tell yet. What was the one check that moved you from can’t tell towards a decision? Say it in your own words.
+Which check changed your view of the picture last time? Why?
 
 - Example: "Find where it came from first: who made it and when."
 
@@ -363,7 +366,7 @@ You’d have to give up a regular shift to attend an open interview. A cropped a
 
 **Which Saturday?** Who can find the first advert with its full date?
 
-Scene card: Already in the phone before today: Mallow Stage staffing office.
+Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.
 
 - Mallow Stage staffing office
 - Vacancies feed tip line
@@ -418,6 +421,9 @@ Write or say: "If I've shared something and then find it was wrong, then I ..."
 
 - Example: "If I find I shared something wrong, then I delete it, say so, and share the correction the same day."
 
+
+Before the week-later decision, use **7C.L** A station update, **7C.C** Today’s platform from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 **A week later**
 
 Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?
@@ -434,7 +440,7 @@ Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re 
 
 **What did the organisers post?** Which contact can trace the map to its first publication?
 
-Scene card: Already in the phone before today: Record fair office.
+Already in the phone before today: Record fair office and Another trader in the thread.
 
 - Driver who shared the crop
 - Another trader in the thread
@@ -446,7 +452,7 @@ Scene card: Already in the phone before today: Record fair office.
 
 I delete it, say so, and share the correction.
 
-Mission this week: pick one friend or family member and a day. Show them how you find the first upload of one video you've seen.
+Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
 

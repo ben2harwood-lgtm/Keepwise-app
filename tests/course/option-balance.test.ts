@@ -20,7 +20,7 @@ function collect(): Set[] {
   for (const { id, number } of COURSE_SESSIONS) {
     returnCardsFor(id)?.forEach((c, i) => sets.push({ name: `return ${number}.${i}`, options: c.options }));
     const routes = number === 1 ? ROUTES : SESSION_ROUTES[id].routes;
-    const finish = courseRoutes(number, routes)[0].steps[1];
+    const finish = courseRoutes(number, routes)[0].steps.find(step => step.title === "Finish the check")!;
     if (finish.kind === "choice") sets.push({ name: `worked ${number}`, options: finish.options });
   }
   return sets;

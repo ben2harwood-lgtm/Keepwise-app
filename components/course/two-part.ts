@@ -40,7 +40,7 @@ function recap(routine: string): Step {
 /** Splits the middle of the Together route at a point that never separates a decision from its contact check. */
 function split(steps: Step[]): number {
   let at = Math.ceil(steps.length / 2);
-  while (at < steps.length - 1 && (steps[at].kind === "contacts" || steps[at].kind === "end")) at++;
+  while (at < steps.length - 1 && (steps[at].title === "Finish the check" || steps[at].kind === "contacts" || steps[at].kind === "end")) at++;
   return Math.min(at, steps.length - 1);
 }
 
@@ -51,7 +51,7 @@ export function twoPartRoutes(routes: readonly Route[], routine: string): readon
     const at = split(route.steps);
     return {
       ...route,
-      how: "Adult reads aloud · two sittings of about 8 minutes",
+      how: "There’s a break halfway. You can stop sooner.",
       steps: [...route.steps.slice(0, at), pause(), recap(routine), ...route.steps.slice(at)],
     };
   });

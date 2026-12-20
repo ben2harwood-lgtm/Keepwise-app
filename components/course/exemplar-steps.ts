@@ -1,373 +1,234 @@
 import { help } from "./hints";
 import { hmm, no, ok, type Route, type Step } from "./types";
 
-/**
- * Steps added after the exemplar benchmark (docs/content/course/exemplar-benchmark.md, 19 Dec 2026).
- * Every case is fictional. Each session file spreads its route's list in just before "A week later".
- *
- * Three kinds of step, each taken from a course that has published results:
- * - "No check needed" cases (discernment). Learners also practise trusting what holds up, so the
- *   course does not just make them doubt everything. Feedback names the four tells from session 1
- *   (trouble, a deadline, a secret, an ask) and finds none, or shows that the claim is backed.
- * - Lateral reading with click restraint (Civic Online Reasoning): to judge a site or account,
- *   leave it and read what others say about it, and look past the paid or first result.
- * - Be the trickster (active inoculation, as in Bad News): pick the caption that would mislead most,
- *   then name the clue that would catch it.
- */
+// Stable references match the adult decision table. Evidence from a result belongs
+// in the reveal, never in the preview the learner uses to choose between sources.
+const recovery = "If you already sent details, stop and tell a trusted adult. Check how to remove them together.";
+const shared = "Tell a trusted adult now and use the service’s own help to secure the account.";
 
-type RouteId = Route["id"];
-
-const OVERCHECK = "Checking is never wrong.";
-
-export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<RouteId, Step[]>>>> = {
+export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"], Step[]>>>> = {
   2: {
-    together: [
-      {
-        kind: "choice",
-        ...help.ordinary,
-        title: "Names for the class goldfish",
-        lead: "Your class needs a name for the new goldfish. Your grown-up asked a chatbot for ideas. What do you do?",
-        message: { from: "Chatbot", text: "Here are three names: Bubbles, Captain Fin and Goldie Hawn-Fish." },
-        options: [
-          hmm("“Find the names in a book first.”", `${OVERCHECK} Here there is nothing to find. A name idea isn’t a fact, so it can’t be wrong.`,
-            ["You look, but no book lists goldfish names.", "Go back and pick the one you like."]),
-          ok("“Take one to class. They’re just ideas.”", "Yes. Ideas are fine to use. We only check things that say they are true.",
-            ["Your class votes for Captain Fin.", "The goldfish has a name by lunch."]),
-          hmm("“Don’t use anything a chatbot says.”", "A chatbot can be wrong about facts. A name idea is not a fact. You can enjoy it.",
-            ["The goldfish waits for a name.", "Have another look at what the chatbot gave you."]),
-        ],
-      },
-    ],
-    alongside: [
-      {
-        kind: "choice",
-        ...help.ordinary,
-        title: "A theme for the party",
-        lead: "You asked a chatbot for theme ideas for your cousin’s birthday. Decide first: what do you do with the list?",
-        message: { from: "Chatbot", text: "Try a space night, a backwards party where pudding comes first, or a film-quiz evening." },
-        options: [
-          hmm("Check each idea against another site", `${OVERCHECK} Here there is nothing to check. These are suggestions, not claims about the world.`,
-            ["You find other people's party lists.", "None of them can tell you which your cousin will like."]),
-          hmm("Ask it to prove the ideas are good", "A chatbot can’t prove a party will be fun. Only your cousin can tell you that.",
-            ["It writes a paragraph praising each idea.", "Go back and choose one with your cousin in mind."]),
-          ok("Pick one with your cousin", "Yes. An idea doesn’t need a source. Facts, dates and quotes do.",
-            ["You choose the backwards party.", "Pudding first is a hit."]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.ordinary,
-        title: "A shift-swap email",
-        lead: "You asked an AI to tidy an email to your manager. It used only what you wrote and added no facts. What next?",
-        message: { from: "AI draft", text: "Hi Sam, could I swap my Saturday shift for Sunday this week? Priya has said she can cover Saturday. Thanks, Jo" },
-        options: [
-          ok("Read it, make it sound like me and send it", "Yes. Every fact in it came from you, and you read it before it went. That is enough here.",
-            ["Sam replies within the hour.", "The swap is agreed."]),
-          no("Send it straight away, since AI wrote it", "Read anything before you send it in your name. Make sure it still says what you meant.",
-            ["The email goes before you read it.", "Read it first next time, even when it looks fine."]),
-          hmm("Find a source for each line first", `${OVERCHECK} Here there is nothing to source. The only facts are yours: the days and who covers.`,
-            ["The draft waits while you search.", "Read it once, then send it."]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.idea, title: "Names for the class goldfish",
+      lead: "Your class needs a kind name for a goldfish. A chatbot suggests Bubbles, Captain Fin and Goldie. Who decides?",
+      options: [
+        hmm("Find more ideas in a book", "You find more names, but the class gets to choose. Which kind name do you like?", ["There are six ideas now.", "The class still needs to pick one."]),
+        ok("Choose a favourite together", "A name is a choice. You can have different favourites.", ["Two children like Bubbles.", "You can ask the others what they think."]),
+        hmm("Use the first name on the list", "Being first doesn’t make it everyone’s favourite.", ["The first name goes up.", "Ask what the class would like."]),
+      ],
+      followUp: "What changes if the chatbot tells you how much to feed the fish? Show where you’d check with an adult.",
+    }],
+    alongside: [{
+      kind: "choice", ...help.idea, title: "A theme for the party",
+      lead: "Your cousin wants a quiet evening with no screens. A chatbot suggests party themes. What would fit?",
+      options: [
+        ok("Choose a quiet game with my cousin", "An idea can suit one person and not another.", ["You put the screens away.", "Your cousin picks a game."]),
+        hmm("Try a film quiz with video clips", "Which part of the plan needs a screen?", ["The clips need a screen.", "Try a quiz with paper clues."]),
+        hmm("Vote for the most popular online theme", "Whose preferences does a popularity vote measure?", ["A dance party wins.", "Compare it with your cousin’s request."]),
+      ],
+      followUp: "Change one idea to fit both wishes. What if your cousin wants music instead?",
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.agreed, title: "A shift-swap email",
+      lead: "Your workplace allows this writing tool for your age and this task. You used role placeholders. Compare the draft with the note.",
+      cards: [{from:"Source note", text:"Cover agreed for Saturday. Sunday still needs approval."}, {from:"Draft", text:"[Colleague] will cover Saturday. [Manager] has approved Sunday."}],
+      options: [
+        no("Restore the details and send the draft", "Which day still needs permission?", ["Sunday goes on the rota too soon.", "Turn that statement into a request."]),
+        hmm("Ask for permission for both days", "What is already settled?", ["Saturday gets reopened.", "Keep the cover agreement."]),
+        ok("Ask about Sunday, keep Saturday’s cover", "Restore details privately outside the tool after fixing the draft.", ["The manager sees a request.", "The placeholders kept names out of the tool."]),
+      ],
+      followUp: "Say the corrected line. What changes if Sunday is approved in writing?",
+    }],
   },
   3: {
-    alongside: [
-      {
-        kind: "choice",
-        ...help.evidence,
-        title: "The library times",
-        lead: "A classmate’s slide says “The library opens at 8am.” Their source is the poster below. What do you do?",
-        cards: [{ from: "Library poster (made up)", text: "Opening times: Monday to Friday, 8am to 5pm." }],
-        options: [
-          ok("Agree: the source says what the slide says", "Yes. The claim and the source match, word for word. A good source often just agrees.",
-            ["The slide stays as it is.", "Your group moves on to the next one."]),
-          hmm("Find a second source before you agree", `${OVERCHECK} Here the library’s own poster says it. That is the best source there is for its opening times.`,
-            ["You search, and find the same poster.", "Go back. The first source already settled it."]),
-          hmm("Ask them to take it out to be sure", "Taking out a backed claim has a cost too. Does the poster say 8am?",
-            ["The slide loses a useful fact.", "Read the poster again."]),
-        ],
-      },
-      {
-        kind: "choice",
-        ...help.source,
-        title: "Who runs this site?",
-        lead: "A site called Kids Science Facts says its slime kit is “the best way to learn chemistry”. You search for the site’s name. Which result do you open first?",
-        cards: [
-          { from: "Result 1 · Sponsored", text: "Kids Science Facts: buy the slime kit here." },
-          { from: "Result 2 · kidssciencefacts (its own About page)", text: "We are science lovers who want every child to enjoy chemistry." },
-          { from: "Result 3 · Shopper Advice (made up)", text: "Kids Science Facts is run by the company that sells the slime kits it reviews." },
-        ],
-        options: [
-          hmm("Result 2: the site’s own About page", "A site’s own page tells you what it wants you to think. What do other people say about it?",
-            ["The page says it loves science.", "It doesn’t say who pays for it. Look at what others say."]),
-          ok("Result 3: what someone else says about it", "Yes. To judge a site, leave it and see what others say. This one sells the kits it praises.",
-            ["You find out who runs the site.", "You treat its “best way” as an advert."]),
-          hmm("Result 1: it’s at the top", "The top result paid to be there. Being first doesn’t make it the best answer. Look further down.",
-            ["You land on a shop page.", "Go back and read past the advert."]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.evidence,
-        title: "The new bus route",
-        lead: "Your article for the school paper says “Route 14 started running on 3 March.” Your source is the card below. What do you do?",
-        cards: [{ from: "Council timetable page (made up)", text: "Route 14: new service from 3 March, every 20 minutes." }],
-        options: [
-          hmm("Hold it until two more outlets confirm it", `${OVERCHECK} Here the council runs the route and published the date itself. More outlets would only repeat it.`,
-            ["The article misses the print deadline.", "Go back: the original source is in front of you."]),
-          hmm("Soften it to “around March”", "The source gives an exact date. Softening a backed fact makes it less useful.",
-            ["Readers get a vaguer date than the council gave.", "Use the date the source gives."]),
-          ok("Keep it and cite the council page", "Yes. The source is the original, and it says exactly that. Cite it and move on.",
-            ["The article goes in on time.", "Readers can click through to the council page."]),
-        ],
-      },
-      {
-        kind: "choice",
-        ...help.source,
-        title: "Who is behind the institute?",
-        lead: "A site called the Institute for Screen Health says blue-light glasses are “essential for teens”. You search for the institute’s name. Which result do you open first?",
-        cards: [
-          { from: "Result 1 · Sponsored", text: "Blue-light glasses from £19. As recommended by the Institute for Screen Health." },
-          { from: "Result 2 · Institute for Screen Health (its own About page)", text: "An independent group of experts on screens and sleep." },
-          { from: "Result 3 · Online encyclopedia (made up)", text: "The Institute for Screen Health was set up and is funded by a company that sells blue-light glasses." },
-          { from: "Result 4 · Local news site", text: "“Teens need blue-light glasses,” says the Institute for Screen Health." },
-        ],
-        options: [
-          hmm("Result 2: its own About page", "Anyone can call themselves independent. To judge a source, leave it and read what others say about it.",
-            ["The page says it is independent.", "It doesn’t name its funders. Look outside the site."]),
-          hmm("Result 4: a news site quotes it", "Being quoted isn’t being checked. The article repeats the claim without saying who runs the institute.",
-            ["You read the same claim again.", "Find a result about the institute, not by it."]),
-          hmm("Result 1: the first result", "That result paid to be first. Look past adverts before you click.",
-            ["You land on a shop.", "Go back and read further down the list."]),
-          ok("Result 3: who funds it", "Yes. You read sideways, about the source, before you read the source. The institute is funded by the seller.",
-            ["You see who pays for the institute.", "You can weigh its advice as an advert."]),
-        ],
-      },
-    ],
+    alongside: [{
+      kind: "choice", ...help.evidence, title: "The library times",
+      lead: "Which slide can go up now?",
+      cards: [{from:"Library poster", text:"Opening time Monday to Friday · 8am"}],
+      options: [
+        hmm("Wait for the weekend hours before posting", "Which days can you already report?", ["The slide stays blank.", "Try a narrower statement."]),
+        no("The library opens at 8am on Sunday.", "Where does the poster mention Sunday?", ["A reader could make a wasted trip.", "Leave Sunday out."]),
+        ok("The library opens at 8am Monday to Friday.", "The poster gives the same time and days. It says nothing about weekends.", ["The weekday slide goes up.", "Weekend times are still unknown."]),
+      ],
+      followUp: "Which words limit the claim? Point to them on the poster.",
+    }, {
+      kind: "choice", ...help.benefit, title: "Who runs this site?",
+      lead: "A review calls a slime kit the best way to learn chemistry. You want to know who benefits. These are fictional results. Which would you check first?",
+      options: [
+        hmm("Science deals • Kit guide (advert)", "Paid placement alone settles neither truth nor quality.", ["The seller lists its own kit.", "Look for independent records."]),
+        ok("Shopper Advice • Who owns the review sites?", "The ownership records show the kit seller owns the review site. The seller benefits.", ["The company names match.", "You still don’t know how much anyone learnt."]),
+        hmm("School news • Kit review roundup", "An outside page can repeat a claim.", ["The story quotes the review word for word.", "There is no separate test."]),
+      ],
+      followUp: "The seller benefits. What independent evidence would show how well the kit teaches chemistry?",
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.evidence, title: "The new bus route",
+      lead: "Which line can the school paper print from this card alone?",
+      cards: [{from:"Council timetable",text:"Route 14 · from 3 March"}],
+      options: [
+        ok("The council timetable lists Route 14 from 3 March.", "That is the published start date. To say buses actually ran, we’d need a record from the day.", ["Your report cites the timetable.", "The first journey remains unconfirmed."]),
+        no("The council ran its first Route 14 bus on 3 March.", "Where are the operator and actual journey recorded?", ["Readers may assume a bus ran.", "Report only what was scheduled."]),
+        hmm("Leave out the date until we can interview a driver", "Which date can you give with a qualification?", ["The timetable goes unused.", "Separate the plan from the journey."]),
+      ],
+      followUp: "What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.",
+    }, {
+      kind: "choice", ...help.benefit, title: "Who is behind the institute?",
+      lead: "An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first?",
+      options: [
+        hmm("Institute • About our work", "The institute describes its aims. What could confirm who paid?", ["The page lists its aims.", "There are no accounts here."]),
+        hmm("Education news • Study lamp report", "The report quotes the institute alone.", ["The quotation matches.", "Find an independent record."]),
+        ok("Research directory • Institute profile", "The seller funded the institute. That doesn’t show teenagers need the lamp. This is a fictional advert.", ["Linked accounts list the lamp seller’s grant.", "The grant says nothing about results."]),
+      ],
+      followUp: "What does the grant change about how you’d use the advert? What would you still need to know?",
+    }],
   },
   4: {
-    alongside: [
-      {
-        kind: "choice",
-        ...help.details,
-        title: "French revision",
-        lead: "You want a chatbot to test you on French words for food. What do you type?",
-        options: [
-          ok("“Quiz me on ten French food words.”", "Yes. Nothing private goes in, and you get the practice you wanted.",
-            ["The quiz starts: “le pain”, “la pomme”…", "You get eight out of ten without a notebook."]),
-          no("“I’m Mia from Year 8 at Hill School. Quiz me on French food words.”", "The quiz doesn’t need your name or school. Leave out what it doesn’t need.",
-            ["Your name and school are in the chat now.", "Start again with just the question."]),
-          hmm("Nothing: AI can’t be used for revision", "Some AI use is fine. This prompt has nothing private in it, if your school allows it at home.",
-            ["You revise from the textbook instead.", "That works too. The quiz would have been fine."]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.details,
-        title: "Your opening line",
-        lead: "You want feedback on the first line of a job cover letter. It names no one and gives no contact details. What do you paste in?",
-        message: { from: "Your draft", text: "I’ve spent two summers helping at a busy café, and I’d love to bring that to your kitchen team." },
-        options: [
-          hmm("Nothing: never paste your own writing", "Your own words with nothing private in them are fine to paste. Check your school or employer’s rules if it’s for them.",
-            ["You redraft the line alone.", "That works. Feedback on this line would have been fine too."]),
-          ok("Just that line", "Yes. You get the feedback you need, and nothing in it says who or where you are.",
-            ["The AI suggests a stronger verb.", "Your letter still sounds like you."]),
-          no("The whole letter, with your address and phone number", "The tool doesn’t need your address or number to improve one line. Paste only what the task needs.",
-            ["Your contact details are in the chat now.", "Start a new chat with just the opening line."]),
-        ],
-      },
-    ],
+    alongside: [{
+      kind: "choice", ...help.details, title: "French revision",
+      lead: "You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.",
+      options: [
+        hmm("Test me on French", "Which topic is missing?", ["The quiz starts with colours.", "Add the food topic."]),
+        ok("Quiz me on French food words", "Try bread and milk. Check your answers against le pain and le lait.", ["You get two food questions.", "No school details went in."]),
+        no("Use my school login to find our food list", recovery, ["A login could expose your work.", "Leave it out."]),
+      ],
+      followUp: "What would you change for a quiz on numbers? " + recovery,
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.details, title: "Your opening line",
+      lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. If you want feedback on your opening sentence, which extract would you use? You can also edit alone.",
+      options: [
+        ok("I’ve spent two summers helping at a busy café.", "Use only the general sentence in an allowed tool. Check the suggestion is still true.", ["The draft stays general.", "You can compare the edit with your experience."]),
+        no("I was the only trainee at the Pier Café last July.", recovery, ["That combination could identify one worker.", "Remove the place and date."]),
+        hmm("Please review my first line.", "The request leaves out the sentence.", ["There is no line to review.", "Try the general version or edit alone."]),
+      ],
+      followUp: "What could identify the worker? " + recovery,
+    }],
   },
   5: {
-    together: [
-      {
-        kind: "choice",
-        ...help.rules,
-        title: "The times tables app",
-        lead: "Your homework sheet says: “Practise your 7 times table on the class maths app.” What do you say?",
-        options: [
-          hmm("“Let’s ask the teacher first.”", `${OVERCHECK} Here the sheet already says which app to use. The teacher has told you.`,
-            ["The practice waits until tomorrow.", "Read the sheet again: it names the app."]),
-          ok("“Let’s open the class app.”", "Yes. The teacher picked this app for this task. You are doing the practice yourself.",
-            ["You get to 7 times 9.", "Your grown-up asks you 7 times 6 at tea."]),
-          no("“Let’s ask a chatbot for the answers.”", "The sheet asks you to practise. If something else gives the answers, you don’t get the practice.",
-            ["The answers appear, but you haven’t practised.", "Go back to the class app."]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.rules,
-        title: "Spelling and grammar",
-        lead: "Your course handbook says: “You may use AI tools to check spelling and grammar. Say so on your cover sheet.” What do you do?",
-        options: [
-          no("Let the AI rewrite whole paragraphs", "Rewriting goes beyond spelling and grammar. Use only the help the handbook allows.",
-            ["The paragraphs no longer sound like you.", "Go back to your own draft and check spelling only."]),
-          hmm("Avoid AI entirely, to be sure", "You can, but the handbook allows this use. Knowing the rule lets you use what is allowed.",
-            ["You proofread alone.", "That works. The allowed help would have been fine too."]),
-          ok("Use it for spelling and grammar, and say so", "Yes. You stayed inside the rule and declared it. That’s exactly what the handbook asks.",
-            ["Your cover sheet says “Spelling checked with an AI tool.”", "The work is still yours."]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.rules, title: "The times tables app",
+      lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your sheet says to try the seven times table in the class app. You already know the twos.",
+      options: [
+        hmm("Read the worked answers first", "When would you try the sums yourself?", ["You recognise the answers.", "Cover them and try again."]),
+        hmm("Use the app to practise the table I know best", "Which table was set?", ["The twos get another turn.", "Find the sevens."]),
+        ok("Open the class app and try the sums", "Try the sevens yourself before checking.", ["You try seven times three.", "You can check your answer in the app."]),
+      ],
+      followUp: "What did the teacher ask you to practise? Show how you would start.",
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.rules, title: "Spelling and grammar",
+      lead: "On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?",
+      options: [
+        hmm("I checked my own draft before handing it in.", "Which tool helped?", ["The reader sees only your part.", "Name both checks."]),
+        ok("I used [tool] on [date] to check spelling and grammar. I decided which corrections to make.", "Both permitted uses are recorded.", ["The reader sees the help you used.", "Your own decisions are clear."]),
+        no("I used [tool] on [date] to check spelling only.", "What else did the tool check?", ["The declaration misses grammar.", "Correct it before submission."]),
+      ],
+      followUp: "Which permitted uses did you declare? What if you proofread entirely on your own?",
+    }],
   },
   6: {
-    together: [
-      {
-        kind: "choice",
-        ...help.image,
-        title: "Our class trip",
-        lead: "The school’s own page posts a photo of your class at the farm. You were there. What do you do?",
-        message: { from: "School news page", text: "Class 4 meet the lambs at Brook Farm. (with a photo)" },
-        options: [
-          ok("“That’s us! Show Grandad.”", "Yes. You know where it came from, and you saw it happen. Real things are worth enjoying.",
-            ["Grandad spots you with a lamb.", "You tell him the lamb’s name."]),
-          hmm("“Hold it. It might be made by AI.”", `${OVERCHECK} Here you were there, and the school posted it on its own page. This one is real.`,
-            ["The photo waits.", "Look again: do you remember that day?"]),
-          no("“Copy it and add a sticker that says ‘fake’.”", "Calling something fake when it’s real spreads a wrong idea too.",
-            ["Your friends think the trip didn’t happen.", "Go back: who posted it, and were you there?"]),
-        ],
-      },
-    ],
-    alongside: [
-      {
-        kind: "choice",
-        ...help.trace,
-        title: "Your turn to be the trickster",
-        lead: "Here is a real photo. Which new caption would fool the most people today? Then think about what would catch it.",
-        cards: [{ from: "Photo (made up)", text: "A packed beach in sunshine. First posted last August." }],
-        options: [
-          hmm("“SHARK spotted at the beach!”", "People can see there’s no shark in it. A trick works best when the picture seems to fit the words.",
-            ["People look for the shark and laugh.", "Try a caption that fits what is in the photo."]),
-          hmm("“The beach last August.”", "That’s the honest caption. It wouldn’t fool anyone, which is the point. Which caption would?",
-            ["Everyone knows it’s an old photo.", "Now pick the caption a trickster would use."]),
-          ok("“Beach packed this morning!”", "Yes. Real photo, new date: it fits, so people believe it. What would catch it? The first time it was posted.",
-            ["People pack the car for a crowded beach.", "Anyone who finds last August’s post knows it’s old."]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.trace,
-        title: "Your turn to be the trickster",
-        lead: "Here is a real clip. Which caption would mislead the most people locally? Then name the check that would catch it.",
-        cards: [{ from: "Clip (made up)", text: "A burst water main floods a street. Filmed in another city two years ago." }],
-        options: [
-          hmm("“Burst water main, another city, two years ago.”", "That’s the accurate caption. It wouldn’t mislead anyone. Which would?",
-            ["Nobody near you worries.", "Now think like someone who wants clicks."]),
-          ok("“Our high street right now. Roads closed.”", "Yes. A real clip with a new place and time is hard to spot by eye. The check that catches it: find the first upload and its date.",
-            ["Neighbours cancel trips into town.", "A search finds the clip two years ago, elsewhere."]),
-          hmm("“This video is AI.”", "That’s a claim about the clip, and it’s wrong: the clip is real. The trick here is the new place and time.",
-            ["People argue about how the clip was made.", "Nobody asks where it was filmed."]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.image, title: "Our class trip",
+      lead: "The school page shows your class meeting lambs on a trip you remember. Grandad asks for a copy.",
+      options: [
+        ok("Tell Grandad about the lambs. Leave the class photo on the school page.", "You remember the trip. You can enjoy the story without copying the photo.", ["Grandad hears about the lambs.", "The picture stays on the page."]),
+        no("Send him a copy because I was there", "Who else is in the picture?", ["Others’ pictures could travel too.", "Tell the story instead."]),
+        hmm("Say the photo cannot have been changed", "What does your memory tell you about the file?", ["You remember the outing.", "You don’t know the editing history."]),
+      ],
+      followUp: "What can we tell Grandad without sending anyone’s picture?",
+    }],
+    alongside: [{
+      kind: "choice", ...help.trace, title: "The earlier beach picture",
+      lead: "Which caption conflicts with this earlier copy? Point to the record before explaining.",
+      cards: [{from:"Public practice image · beach crowd",text:"Prepared archive result · identical picture shared last August. Capture date unknown."}],
+      options: [
+        hmm("Shared last August", "Check the posting date.", ["The archive agrees.", "Which caption claims a new scene?"]),
+        ok("Crowds today", "The picture was already online last August.", ["You find the earlier copy.", "It cannot show a scene first captured today."]),
+        hmm("Crowded beach, date unknown", "A posting date needn’t be the day the picture was taken.", ["The capture date stays open.", "Look for an incompatible date."]),
+      ],
+      followUp: "Give the picture a caption that separates posting from capture.",
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.trace, title: "An old flood clip",
+      lead: "Which caption changes both place and time? Use the prepared cards privately. No filming or posting.",
+      cards: [{from:"Practice archive",text:"River Road, North Town · filmed last March."},{from:"Current roads notice",text:"River Road, South Town · open today at 9am."}],
+      options: [
+        hmm("South Town last March", "Compare the month too.", ["Only the town changes.", "Find a change of time too."]),
+        hmm("North Town today", "Compare the town too.", ["Only the date changes.", "Find a change of place too."]),
+        ok("South Town today", "Both details conflict with the archive. The old clip cannot establish whether the road is open now.", ["You spot two changes.", "The current notice gives a time to check."]),
+      ],
+      followUp: "Which record would you check before changing a journey? Correct the caption.",
+    }],
   },
   7: {
-    together: [
-      {
-        kind: "choice",
-        ...help.trace,
-        title: "Sports day",
-        lead: "Your grown-up shows you the school app. The school has posted: “Sports day has moved to Friday.” What do you say?",
-        message: { from: "School app (the school’s own post)", text: "Sports day has moved to Friday because of rain. Bring your PE kit." },
-        options: [
-          ok("“That’s from the school. Pack my kit for Friday.”", "Yes. This is the first post, from the people who run sports day. There’s nothing further back to trace.",
-            ["Your PE kit is ready on Friday.", "You run in the relay."]),
-          hmm("“Let’s find who posted it first.”", `${OVERCHECK} Here you are already looking at the first post: the school’s own app.`,
-            ["You look, and it leads back to the same post.", "Get your kit ready for Friday."]),
-          hmm("“Wait for a friend to say it too.”", "A friend would only be repeating the school’s post. The school is the place it starts.",
-            ["You wait, and nearly forget your kit.", "Go back: who posted this?"]),
-        ],
-      },
-    ],
-    "hard-cases": [
-      {
-        kind: "choice",
-        ...help.source,
-        title: "Who is LondonNewsLive?",
-        lead: "An account called @LondonNewsLive posts a clip with “BREAKING”. You search the account’s name. Which result tells you most?",
-        cards: [
-          { from: "Result 1 · @LondonNewsLive profile", text: "Fast news for London. 48k followers." },
-          { from: "Result 2 · Account history tool (made up)", text: "Created five weeks ago. Previous name: @CryptoWins_Daily." },
-          { from: "Result 3 · A repost with 2,000 likes", text: "Huge if true!! via @LondonNewsLive" },
-        ],
-        options: [
-          ok("Result 2: the account’s history", "Yes. You read sideways about the account. A new account that was renamed from a crypto page has no record as news.",
-            ["You see the account is five weeks old.", "You hold the clip and look for a newsroom’s report."]),
-          hmm("Result 1: its own profile and followers", "Followers can be bought, and anyone can write “news” in a profile. What do others say about it?",
-            ["The profile looks busy.", "It says nothing about who runs it. Look outside the account."]),
-          hmm("Result 3: lots of people liked it", "Likes measure attention, not accuracy. Look for something about the account itself.",
-            ["The repost has 2,000 likes.", "None of them tells you who runs the account."]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.trace, title: "Sports day",
+      lead: "Which notice will you use for your class, Class 4?",
+      cards: [{from:"Class 4 calendar · Monday",text:"Sports day on Wednesday."},{from:"Class 4 update · Tuesday",text:"Sports day moved to Friday. Bring kit."},{from:"Class 5 update · Thursday",text:"School trip Friday."}],
+      options: [
+        hmm("Use Class 5’s Friday notice", "Which class has the trip?", ["You pack for a trip.", "Look for your own class."]),
+        ok("Use Tuesday’s Class 4 update", "This is the school’s latest update for our sports day. Pack the kit for Friday.", ["You spot the change.", "Your kit is ready."]),
+        hmm("Stick with Monday’s calendar", "What changed on Tuesday?", ["You pack on Wednesday.", "Compare the two Class 4 notices."]),
+      ],
+      followUp: "Which two details helped? What if Tuesday’s notice was for Class 5?",
+    }],
+    "hard-cases": [{
+      kind: "choice", ...help.trace, title: "A station update",
+      lead: "A news account posts a clip of station repairs. Which result could confirm today’s work? These are fictional results. Which would you check first?",
+      options: [
+        ok("Town paper • Station diary", "A reporter at the scene today and the station’s dated works log both confirm repairs today.", ["The two records agree.", "You can use the current report to plan."]),
+        hmm("Local channel • Account history", "We have little history here. Check the clip against a dated report from someone at the scene.", ["The channel changed names five weeks ago.", "That alone cannot settle this story."]),
+        hmm("Established daily • Station video", "Even a long-running account can repost old footage.", ["The daily credits last year’s clip.", "Check the date of the work."]),
+      ],
+      followUp: "Which evidence changes your plan? What if the paper only repeated the clip?",
+    }, {
+      kind: "choice", ...help.evidence, title: "Today’s platform",
+      lead: "Your usual station app and a reporter at the station both confirm platform 2 is closed today. You’re planning tomorrow’s trip.",
+      options: [
+        hmm("Assume it will still be closed tomorrow", "Which day is covered?", ["You change tomorrow’s route.", "Look for tomorrow’s timetable."]),
+        ok("Use today’s report and check tomorrow’s service separately", "The independent records agree for today alone.", ["You keep today’s update.", "You can check again tomorrow."]),
+        hmm("Reject both because old clips circulate", "What did each source check?", ["Two current records go unused.", "Compare the dates again."]),
+      ],
+      followUp: "What could you say confidently to a friend travelling today?",
+    }],
   },
   8: {
-    together: [
-      {
-        kind: "choice",
-        ...help.code,
-        title: "The library app",
-        lead: "You and your grown-up are signing in to the library app together. You pressed “Send me a code”. A text arrives straight away. What do you say?",
-        message: { from: "Town Library", text: "Your sign-in code is 482 915. Don’t share this code with anyone." },
-        options: [
-          hmm("“Never type any code. Delete it.”", "You asked for this one, just now, in the app you opened. Typing it there is how the code is meant to work.",
-            ["The library app still asks for the code.", "Go back: who asked for it, and where does it go?"]),
-          no("“Read it out so we don’t forget it.”", "A code is for typing in, not saying out loud. Someone else could hear it.",
-            ["The code is said out loud.", "Rewind and type it quietly instead."]),
-          ok("“Type it into the app we opened.”", "Yes. You asked for it, it came straight away, and it goes into the app you opened yourselves. No trouble, no secret, no stranger asking.",
-            ["The app opens your library card.", "You reserve the next book in your series."]),
-        ],
-      },
-    ],
-    alongside: [
-      {
-        kind: "choice",
-        ...help.app,
-        title: "Your password reset",
-        lead: "You pressed “Forgot password” in your game app a minute ago. An email arrives with a reset code and a link. What do you do?",
-        message: { from: "Game support", text: "Here is your reset code: 771 204. Or tap this link to reset." },
-        options: [
-          ok("Type the code into the app I opened", "Yes. You started it seconds ago, and the code goes in the app, not through a link. Nobody asked you for anything.",
-            ["The app lets you set a new password.", "You’re back in the game."]),
-          hmm("Tap the link to finish", "The email is probably real, but you don’t need the link. The code goes in the app you already have open.",
-            ["A web page opens outside the app.", "Go back to the app you started in."]),
-          hmm("Ignore it in case it’s a trick", "Checking is never wrong, but you started this a minute ago. The code is the reply you asked for.",
-            ["Your account stays locked.", "Look again: who started this, and when?"]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.code, title: "The library app",
+      lead: "You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?",
+      message: {from:"Practice library app",text:"Sign-in box waiting · [practice code]"},
+      options: [
+        no("Read it to the person in chat", shared, ["A person could use the code.", "Stop and get help."]),
+        hmm("Ask the chat to send a new code", "Which box were you using?", ["The conversation moves to chat.", "Go back to the app with your adult."]),
+        ok("Point to the box in the library app you opened.", "Don’t say the code or send it to anyone.", ["You point to the sign-in box.", "Your adult handles the pretend app."]),
+      ],
+      followUp: "What if a chat asks for the same code instead? If you already shared it, tell a trusted adult now and use the service’s own help to secure the account.",
+    }],
+    alongside: [{
+      kind: "choice", ...help.app, title: "Your password reset",
+      lead: "You started the reset in your usual game app. It’s waiting for a code.",
+      message: {from:"Practice email",text:"[practice code] or use this reset link."},
+      options: [
+        no("Use the email link instead", "A quick reply doesn’t prove who sent it.", ["The link could take you elsewhere.", "Return to the app you opened."]),
+        ok("Use the box in the game app", "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.", ["The code stays in the pretend app.", "No link was needed."]),
+        hmm("Request another email to check the first", "What would another email prove?", ["A second email arrives.", "Look at the box you opened."]),
+      ],
+      followUp: "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now and use the service’s own help to secure the account.",
+    }],
   },
   9: {
-    together: [
-      {
-        kind: "choice",
-        ...help.ordinary,
-        title: "A text from Grandad",
-        lead: "A text comes from Grandad’s usual number, the one already in the phone. What do you say to your grown-up?",
-        message: { from: "Grandad", text: "Can’t wait to see you on Sunday! I’ve found the old board game." },
-        options: [
-          hmm("“Call him to check it’s really him.”", `${OVERCHECK} Here there is no trouble, no rush, no secret and no ask. You can just reply.`,
-            ["Grandad answers, puzzled but happy.", "Next time a text like this can just get a reply."]),
-          hmm("“Don’t reply. You can never tell.”", "Some messages are just kind. Look for the four tells: is any of them here?",
-            ["Grandad wonders why nobody replied.", "Read it again. Does he want anything?"]),
-          ok("“Reply: see you Sunday!”", "Yes. Usual number, and he asks for nothing. If he ever asked to change plans or for money, you would check first.",
-            ["Grandad sends a thumbs up.", "You practise the board game rules."]),
-        ],
-      },
-    ],
+    together: [{
+      kind: "choice", ...help.agreed, title: "A text from Grandad",
+      lead: "You’ve already planned Sunday lunch and a board game with Grandad.",
+      message: {from:"Grandad",text:"Can’t wait to see you on Sunday! I’ve found the old board game."},
+      options: [
+        hmm("Change where we meet", "Did the plan change?", ["A new place could confuse everyone.", "Check with an adult first."]),
+        hmm("Send the whole family timetable", "What does Grandad need to know?", ["Other people’s plans could travel.", "Stick to a greeting."]),
+        ok("Say I’m looking forward to it, or wait", "You can say ‘Looking forward to it’ or leave it for later.", ["The plan stays the same.", "You choose when to reply."]),
+      ],
+      followUp: "What changes if the message says to meet at a new place?",
+    }],
   },
 };
 
-/** The new steps for one session route, or none. */
-export const exemplarSteps = (session: number, route: RouteId): Step[] => EXEMPLAR_STEPS[session]?.[route] ?? [];
+export const exemplarSteps = (session: number, route: Route["id"]): Step[] => EXEMPLAR_STEPS[session]?.[route] ?? [];

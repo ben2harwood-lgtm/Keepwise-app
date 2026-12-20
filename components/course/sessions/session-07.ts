@@ -23,7 +23,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Hall committee.",
+    known: "Already in the phone before today: A neighbour who also got the appeal and Hall committee.",
     ...help.record,
     title: "Where did the appeal start?",
     lead: "Who should your grown-up ask for the first notice?",
@@ -56,7 +56,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Pine Path Walks.",
+    known: "Already in the phone before today: Pine Path Walks and A friend who walks that way.",
     ...help.record,
     title: "Who knows where it was filmed?",
     lead: "Where should your grown-up ask for the first post?",
@@ -81,7 +81,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time we looked at a picture and could say real, changed or can’t tell yet. What did we do when we couldn’t tell? Say it out loud. The grown-up listens.",
+        prompt: "Last time we saw a picture. What could we tell about it? Why?",
         example: ["Example: \"We held it and asked who shared it first.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\""],
       },
       ...OPENING,
@@ -125,30 +125,30 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.trace,
         title: "Fresh case",
-        message: { from: "The school's own page", text: "Snow day! School closed today. (with a photo of the playground)" },
+        message: { from: "The school’s own page · today at 7am", text: "Snow day! School closed today. (with a photo of the playground)" },
         options: [
           hmm("Wait a day and see if others say it too", "Waiting costs you here: the school posted it itself, today.",
             ["You wait and school is closed.", "Look at the school's own page and the date."]),
           ok("This one's right", "Yes. The school posted it itself, today. Not every surprising post is old.",
             ["You show your family today’s school notice.", "You can change your plans together."]),
-          hmm("It's an old photo", "The school posted it itself, today. Some surprising things are true.",
+          hmm("It’s an old photo", "The update is dated today. We don’t need to know when the photograph was taken to check the closure.",
             ["You might set off for school anyway.", "Look again at the date beside the school name."]),
         ],
       },
+      ...exemplarSteps(7, "together"),
+      ...WEEK_LATER,
       teachBack("Teach it back", "Tell your grown-up how we checked the park photo. Say what we looked for and what we found.", [
         "Example: \"We looked for when the photo first appeared. It was in the paper three years ago.\"",
         "Grown-up, ask one question: \"What would you have told the group?\"",
       ]),
       ifThen("Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\"",
         "Example: \"If something surprising comes, then I check when it first appeared before I share it.\""),
-      ...exemplarSteps(7, "together"),
-      ...WEEK_LATER,
       {
         kind: "end",
         title: "Trace it back before sharing it on",
         body: [
           "Before I share something surprising, I check when it first appeared.",
-          "Mission this week: pick one grown-up and a day. With them, find the first upload of one video you've seen this week.",
+          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
           RETURN_HOOK,
         ],
       },
@@ -161,7 +161,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time: how a picture looks doesn't settle if it's real. What does? Say it in your own words. The adult listens.",
+        prompt: "Last time we saw a picture. How did you decide what to believe? Why?",
         example: ["Example: \"Where it came from. Who made it, and when.\""],
       },
       {
@@ -181,7 +181,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Lantern Players director.",
+        known: "Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.",
         ...help.record,
         title: "When did it first go up?",
         lead: "Who can find the original notice?",
@@ -262,12 +262,6 @@ export const ROUTES: readonly Route[] = [
             ["The street matches the report on the news site.", "You can show where the news came from."]),
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.", [
-        "Example: \"Find the first time it appeared, read what it said then, and check where it was.\"",
-        "Adult, ask one question: \"What would change your mind?\"",
-      ]),
-      ifThen("Finish this plan out loud: \"If a clip or screenshot asks me to act fast, then I ...\"",
-        "Example: \"If a clip asks me to act fast, then I find the first post and its date before I tell anyone.\""),
       {
         kind: "choice",
         ...help.trace,
@@ -285,7 +279,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Pebble Branch librarian.",
+        known: "Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.",
         ...help.record,
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
@@ -298,12 +292,18 @@ export const ROUTES: readonly Route[] = [
             ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
         ],
       },
+      teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.", [
+        "Example: \"Find the first time it appeared, read what it said then, and check where it was.\"",
+        "Adult, ask one question: \"What would change your mind?\"",
+      ]),
+      ifThen("What if a clip worries you? What if it’s ordinary news?",
+        "If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together."),
       {
         kind: "end",
         title: "Trace it back",
         body: [
           "A new caption on old footage is an easy trick to pull.",
-          "Mission this week: pick one friend and a day. Show them how you find the first upload of a video you've both seen.",
+          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
           RETURN_HOOK,
         ],
       },
@@ -316,7 +316,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time you met a picture that might be real, changed, or can’t tell yet. What was the one check that moved you from can’t tell towards a decision? Say it in your own words.",
+        prompt: "Which check changed your view of the picture last time? Why?",
         example: ["Example: \"Find where it came from first: who made it and when.\""],
       },
       {
@@ -336,7 +336,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Mallow Stage staffing office.",
+        known: "Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.",
         ...help.record,
         title: "Which Saturday?",
         lead: "Who can find the first advert with its full date?",
@@ -389,12 +389,6 @@ export const ROUTES: readonly Route[] = [
             ["Someone could rely on the post later.", "Take it down and tell the same audience what changed."]),
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.", [
-        "Example: \"Find the first post and its date. If I shared something wrong, I delete it, say so and share the correction.\"",
-        "Adult, ask one question: \"What would you check first?\"",
-      ]),
-      ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
-        "Example: \"If I find I shared something wrong, then I delete it, say so, and share the correction the same day.\""),
       ...exemplarSteps(7, "hard-cases"),
       {
         kind: "choice",
@@ -413,7 +407,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Record fair office.",
+        known: "Already in the phone before today: Record fair office and Another trader in the thread.",
         ...help.record,
         title: "What did the organisers post?",
         lead: "Which contact can trace the map to its first publication?",
@@ -426,12 +420,18 @@ export const ROUTES: readonly Route[] = [
             ["The office opens today’s plan.", "You can check which entrance traders should use."]),
         ],
       },
+      teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.", [
+        "Example: \"Find the first post and its date. If I shared something wrong, I delete it, say so and share the correction.\"",
+        "Adult, ask one question: \"What would you check first?\"",
+      ]),
+      ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
+        "Example: \"If I find I shared something wrong, then I delete it, say so, and share the correction the same day.\""),
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",
         body: [
           "I delete it, say so, and share the correction.",
-          "Mission this week: pick one friend or family member and a day. Show them how you find the first upload of one video you've seen.",
+          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
           RETURN_HOOK,
         ],
       },

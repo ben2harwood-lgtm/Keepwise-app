@@ -17,7 +17,7 @@ jumper in a photo and a street sign can together point to where a child lives or
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 4A.1, 4B.1 and 4C.1.
 
 **A · Adult, read this example**
@@ -43,16 +43,18 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. What could you describe without copying the chat?
 - C · Adult, ask once. How could you arrange a swap while keeping the rota at work?
 
-On A, hand over to the child for “A flag for the parade”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
+
+Before each allowed use, say “For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.” If details were sent already, stop and tell a trusted adult. Check how to remove them together.
 
 For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 
-**Last time (say it first, then the example).** Last time we checked a claim against its source. Say what we did.
+**Last time (say it first, then the example).** Last time a post made a claim. What did we do next? Why?
 
 *Example:* "We found the club's own list and read the part about paint, to see if it said the same as the poster."
 
@@ -72,7 +74,10 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 
 **Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
 
+Already in the phone before today: Parade musician and Parade leader.
+
 - Parade leader
+- Parade musician
 - Design help
 
 **After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
@@ -97,13 +102,13 @@ good use."
 **Write it down:** our family's "never goes in" list, three to five things, in the child's words. Then the child says the plan aloud: "If an AI app asks me for ____, then I ____."
 
 **Ending screen:** "Your never-goes-in list is on paper, in your words."
-**Mission:** stick the list near the computer or tablet tonight, then teach it to one person who wasn't here (Gran, a brother or a sister). The child says now: "I will teach my list to ____ on ____." If an AI app asks me for something on our list, then I stop and show my grown-up.
+Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.
 
 ---
 
 ## Route B: Alongside (12 to 14)
 
-**Last time (say it first, then the example).** Last time an answer pointed to a source. How did you check the source really said it?
+**Last time (say it first, then the example).** Last time an answer named a source. What did you do next? Why?
 
 *Example:* "I opened the source and read the part that matters. A link on its own isn't proof."
 
@@ -123,8 +128,11 @@ You’ve been asked to design stickers for your gaming team. What do you give th
 
 **What’s the brief?** Who do you ask about the sticker design?
 
+Already in the phone before today: Team scorekeeper and Team captain I know from school.
+
 - Team captain I know from school
 - Sticker studio help line
+- Team scorekeeper
 
 **After the check.** The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
 
@@ -150,13 +158,13 @@ Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check wit
 
 **Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, then I ____".
 
-**Mission:** before Sunday, show a friend or a brother or sister how to turn "paste the chat" into a question with no names. The teen says now: "I will show ____ on ____."
+Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.
 
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
-**Last time (say it first, then the example).** Last time you checked a claim against its source. Say the one check you used and what it showed.
+**Last time (say it first, then the example).** Last time a claim came with a reference. What changed your judgement? Why?
 
 *Example:* "A link or a reference isn't proof until I've read the part that matters."
 
@@ -176,8 +184,11 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 
 **How are swaps handled?** Who can confirm the process at your centre?
 
+Already in the phone before today: Café supplier and Duty manager.
+
 - Planner support number on the upload page
 - Duty manager
+- Café supplier
 
 **After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
 
@@ -203,7 +214,7 @@ they want to, alone or with an adult they choose.
 
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
 
-**Mission:** by Friday, show one colleague or friend at placement or college how to turn a real prompt into one with blanks. The teen says now: "I will show ____ by ____." If I'm about to paste something with a name or a private detail, then I take it out first.
+Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.
 
 ## A week later
 
@@ -225,12 +236,18 @@ Your grown-up wants a sound effect for a puppet show and starts looking through 
 
 **Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
 
+Already in the phone before today: Puppet theatre and Puppet ticket desk.
+
+- Puppet ticket desk
 - Voice upload help
 - Puppet theatre
 
 **After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
 
 ### Route B · Alongside
+
+Before the week-later decision, use **4B.C** French revision from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You’re making a treasure hunt for your cousins. How do you start?
 
@@ -246,12 +263,18 @@ You’re making a treasure hunt for your cousins. How do you start?
 
 **Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
 
+Already in the phone before today: Auntie Rae and Treasure hunt guest.
+
+- Treasure hunt guest
 - Puzzle tips number on the generator
 - Auntie Rae
 
 **After the check.** Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
 
 ### Route C · Hard cases
+
+Before the week-later decision, use **4C.C** Your opening line from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
 
@@ -267,7 +290,10 @@ You’re putting together a portfolio for a paid design placement. A client’s 
 
 **What evidence do you need?** Who can tell you what the placement panel wants?
 
+Already in the phone before today: Placement coordinator and Placement receptionist.
+
 - Placement coordinator
+- Placement receptionist
 - Portfolio builder sales desk
 
 **After the check.** The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.

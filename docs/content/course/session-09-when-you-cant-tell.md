@@ -8,21 +8,18 @@ as in session 1. The adult reads [For the adult running a session](README.md#for
 **The skill:** when no check settles it, ask someone you trust, on a channel you already have, and still let genuine
 messages through.
 
-**The routine the family keeps:** who we ask, in order, including one trusted adult outside the home. The list stays on
-paper or on the device; it is never put in the shared progress view.
+**Private reflection.** Think of someone outside home, like a teacher. You can keep their name to yourself.
 
 **Key idea:** sometimes no check settles it. That's fine. Being too suspicious has costs too: missing real news,
 upsetting a friend, ignoring a real emergency. When unsure, ask someone rather than guess.
 
-**Not in this session:** a promise that the child will "never be in trouble". The adult can't always guarantee how
-others react, and a child in a hard situation needs an honest route. Instead every route names a trusted adult outside
-the home.
+No promises about consequences. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.
 
 ---
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 9A.1, 9B.1 and 9C.1.
 
 **A · Adult, read this example**
@@ -48,7 +45,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?
 - C · Adult, ask once. What would you do with the key if the owner couldn’t be reached?
 
-On A, hand over to the child for “The badge order”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
@@ -69,7 +66,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 - If they pick the do-it option, say: "That's a really normal thing to want. Who could we ask first?" and let them try again.
 - Keep it light: say out loud that you are glad when they ask you.
-- Stop after the list of people. The list matters more than the cases. Anyone they trust counts, at home or not.
+- Think of someone outside home, like a teacher. You can keep their name to yourself.
 
 **Before we start** (say it out loud first)
 
@@ -94,7 +91,7 @@ Your grown-up is about to reply. Neither of you knows who runs this chat. What d
 
 **Who could help with the order?** Pick someone your grown-up could call.
 
-Scene card: Already in the phone before today: Club leader.
+Already in the phone before today: Another club member and Club leader.
 
 - Badge group helper
 - Club leader
@@ -141,29 +138,30 @@ Grown-up, in your own words: you're glad when they ask you. And if you're not th
 > I'm outside, my doorbell's broken!
 
 - Wait and see if she texts again
-- A grown-up goes to the door
+- Ask an adult to check who’s there before opening
 - Ignore it
 
-**After the choice.** Let the child try again if needed. Yes. It's from her usual number and asks nothing risky. A saved number can be copied, so if it asked for money or a change of plan, you'd call her.
+**After the choice.** A familiar name or number on screen doesn’t prove who sent this. Check a change of destination or collection separately.
 
-**People I can ask** (say it out loud first)
+**People I can ask**
 
-Name one or two people you could ask. They don't have to live with you.
-
-- Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.
+Think of someone outside home, like a teacher. You can keep their name to yourself. If they can’t help, tell another adult you trust.
 
 **Teach it back** (say it out loud first)
 
 Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example.
 
 - Example: "We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma."
-- Grown-up, ask one question: "Who is the first person you'd ask?"
+- What if the first person can’t help? You can think or pass.
 
 **Your if-then plan** (say it out loud first)
 
 Finish this plan out loud: "If I can't tell whether a message is real, then I ..."
 
 - Example: "If I can't tell, then I ask a grown-up I trust before I do anything."
+
+
+Before the week-later decision, use **9A.C** A text from Grandad from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
 
 **A week later**
 
@@ -181,7 +179,7 @@ Pretend a week has passed. You and your grown-up are in a bike group chat. Your 
 
 **Who can help you decide?** Choose where your grown-up asks about the offer.
 
-Scene card: Already in the phone before today: Auntie Sal at the bike workshop.
+Already in the phone before today: Auntie Sal at the bike workshop and A neighbour with a bike.
 
 - Repair helper
 - Auntie Sal at the bike workshop
@@ -191,9 +189,9 @@ Scene card: Already in the phone before today: Auntie Sal at the bike workshop.
 
 **When I can't tell, I ask** (ending)
 
-Mission this week: put your paper list somewhere you choose, and tell one person on it that they're on your list. Pick the day now.
+Mission this week. Pick a person and a day privately. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult.
 
-In a week, say your list of people out loud again. Can you still name them without looking?
+In a week, think privately about who else could help if your first choice was unavailable.
 
 ---
 
@@ -229,7 +227,7 @@ Your team is travelling home after a tournament. Two different pick-up times are
 
 **Who knows the plan?** Which contact can help you settle this while you stay with the group?
 
-Scene card: Already in the phone before today: Team manager.
+Already in the phone before today: A teammate beside you and Team manager.
 
 - Team manager
 - Number in the new chat
@@ -253,7 +251,7 @@ Next: five messages. Some are real. Decide each one before the hint.
 - Call to check it's really them
 - Reply normally
 
-**After the choice.** Let the child try again if needed. Yes. Usual number, and it asks nothing risky. A saved number can be copied, so if it asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.
+**After the choice.** A familiar name or number on screen doesn’t prove who sent this. Check a change of destination or collection separately.
 
 **2. A prize message**
 
@@ -271,13 +269,13 @@ Next: five messages. Some are real. Decide each one before the hint.
 
 > Classmate
 >
-> Vote for me in the school council, link here (the link goes to the school's real site).
+> Vote for me in the school council, link here.
 
 - Block them
-- Fine to look
+- Open the school site the usual way and look for the vote.
 - Ask your classmate to send it again
 
-**After the choice.** Let the child try again if needed. Yes. Known account, and the link goes to the real site.
+**After the choice.** A familiar account doesn’t prove where a link leads.
 
 **4. A friend's account, odd wording**
 
@@ -309,11 +307,9 @@ If you'd rejected everything, message 1 would have been missed, and the real mes
 
 If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer.
 
-**Who I ask** (say it out loud first)
+**Who I ask**
 
-Say: "When I can't tell, I ask ____ by ____. If they're not around or not the right person, I ask ____."
-
-- Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.
+Think of someone outside home, like a teacher. You can keep their name to yourself. If they can’t help, tell another adult you trust.
 
 **Teach it back** (say it out loud first)
 
@@ -344,7 +340,7 @@ Pretend a week has passed. You sent a short story to the school magazine. An acc
 
 **Who’s editing page six?** Where do you ask about the proof?
 
-Scene card: Already in the phone before today: Magazine teacher.
+Already in the phone before today: Magazine teacher and A friend who also sent a story.
 
 - Contact in the account bio
 - A friend who also sent a story
@@ -354,9 +350,9 @@ Scene card: Already in the phone before today: Magazine teacher.
 
 **Ask someone you trust** (ending)
 
-Mission this week: pick one person on your list and a day. Tell them they're on it and what you'd ask them.
+Mission this week. Pick a person and a day privately. Use the pretend vote to practise finding the school site. If you can’t find it, leave the link alone.
 
-In a week, say your list of people out loud again. Can you still name them without looking?
+In a week, think privately about who else could help if your first choice was unavailable.
 
 ---
 
@@ -392,7 +388,7 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 
 **Who can authorise a handover?** Which number do you choose?
 
-Scene card: Already in the phone before today: Flat owner.
+Already in the phone before today: The flat next door and Flat owner.
 
 - Owner’s number supplied by the neighbour
 - Flat owner
@@ -414,7 +410,7 @@ Now you are the one being asked. The adult plays each family member.
 
 - "I think it's a scam, so just ignore it and carry on playing your game"
 - "Go on then, it's a prize. Send it, and change your password afterwards in case it's a trick, just to be careful"
-- "Let's not send it. Game staff don't usually ask for a password in a message. Let's check the help."
+- Don’t send a password in a message. Open the game’s own help with an adult.
 
 **After the choice.** Let the child try again if needed. Yes. It keeps the password private and helps them check.
 
@@ -444,10 +440,9 @@ Now you are the one being asked. The adult plays each family member.
 
 **The phrase** (say it out loud first)
 
-Not "it's fine" or "it's a scam". Say the phrase you'll use when someone asks you.
+Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?
 
 - Example: "Let's check together: who sent it, what does it ask, and how can we check on a number we already have?"
-- Your trusted adult outside home is yours to name, privately, if you want to.
 
 **Your if-then plan** (say it out loud first)
 
@@ -471,7 +466,7 @@ Pretend a week has passed. You’ve paid a deposit for a daytime course. You’d
 
 **Can the deposit move?** Who can check your booking and the waiting list?
 
-Scene card: Already in the phone before today: Training centre bookings.
+Already in the phone before today: Training centre bookings and A classmate on the daytime course.
 
 - Enquiries number in the offer
 - A classmate on the daytime course
@@ -483,9 +478,9 @@ Scene card: Already in the phone before today: Training centre bookings.
 
 I say: "Let's check together."
 
-Mission this week: pick one family member and a day. Offer to check one message with them, using a number or app you already have.
+Mission this week. Pick a person and a day privately. Use a pretend message. If they’re busy, ask another adult you trust.
 
-In a week, say your list of people out loud again. Can you still name them without looking?
+In a week, think privately about who else could help if your first choice was unavailable.
 
 ---
 
@@ -495,7 +490,6 @@ The step titled "A week later" in each route is a pretend week: it is played in 
 
 ## Notes for reviewers
 
-- Rev 2 (Astra, 7 Dec): "you won't be in trouble for asking" removed; trusted adult outside the household added to
-  every route; the drill is written in full with no timer; genuine messages included in every route.
+- Leave the choice of who to trust with the child.
 - Childline 0800 1111: check against childline.org.uk before publishing.
 - Route A's "you won a tablet" pop-up must not link anywhere.

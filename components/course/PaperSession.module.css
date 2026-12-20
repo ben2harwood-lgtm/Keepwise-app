@@ -211,7 +211,10 @@ details[open] > .summary {
 
 @media print {
   .answers {
-    break-before: page;
+    display: none !important;
+  }
+  :global(body):has(.page) *:not(:has(.page), .page, .page *) {
+    display: none !important;
   }
   .summary {
     padding: 0;

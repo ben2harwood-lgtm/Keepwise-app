@@ -9,6 +9,9 @@ function prompt(question: string, answerReason: string) {
 // Each decision opts into a prompt for the particular error it rehearses.
 // A separate reason works even where the original success feedback just says “Yes”.
 export const help = {
+  agreed: prompt("Which details did you agree?", "Compare the plan with what you agreed before the message."),
+  idea: prompt("Whose choice is this?", "An idea can suit one person and not another."),
+  benefit: prompt("Which result could tell you who benefits?", "Look for independent records, even when another page repeats the story."),
   code: prompt("What could someone do with the code?", "The code could let someone into the account."),
   contact: prompt("Which of these numbers could the sender not have chosen?", "A saved contact lets you check outside the new message."),
   bank: prompt("Which of these numbers could the caller not have chosen?", "Use the bank’s phone number printed on this card instead of a number from the call or message."),

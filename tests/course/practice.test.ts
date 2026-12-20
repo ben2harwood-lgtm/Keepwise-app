@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import SessionPage, { generateMetadata } from "../../app/course/[session]/page";
-import PaperPage from "../../app/course/[session]/paper/page";
-import SamplePage, { metadata } from "../../app/course/the-voice-and-the-ask/page";
-import SamplePaper from "../../app/course/the-voice-and-the-ask/paper/page";
+import SessionPage, { generateMetadata } from "../../app/course/[session]/draft";
+import PaperPage from "../../app/course/[session]/paper/draft";
+import SamplePage, { metadata } from "../../app/course/the-voice-and-the-ask/draft";
+import SamplePaper from "../../app/course/the-voice-and-the-ask/paper/draft";
 import { ROUTES as sample } from "../../components/course/session-01";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { stepSpeech } from "../../components/course/SessionPlayer";

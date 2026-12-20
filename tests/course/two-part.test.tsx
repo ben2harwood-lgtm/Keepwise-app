@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PaperPage from "../../app/course/[session]/paper/page";
-import SessionPage from "../../app/course/[session]/page";
+import PaperPage from "../../app/course/[session]/paper/draft";
+import SessionPage from "../../app/course/[session]/draft";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import { PAUSE_TITLE, RECAP_TITLE, twoPartRoutes } from "../../components/course/two-part";
 import { SESSION_ROUTES } from "../../components/course/sessions";

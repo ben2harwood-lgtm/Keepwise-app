@@ -25,8 +25,8 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Clay Shed desk.",
-    ...help.contact,
+    known: "Already in the phone before today: A friend who goes to the class and Clay Shed desk.",
+    ...help.record,
     title: "Which number will you choose?",
     lead: "Where should your grown-up ask about the pottery class?",
     contacts: [
@@ -58,8 +58,8 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Wardrobe hire shop.",
-    ...help.contact,
+    known: "Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.",
+    ...help.record,
     title: "How will you ask about the crown?",
     lead: "Choose who your grown-up rings about the hire fee.",
     contacts: [
@@ -83,7 +83,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time we asked: when did this first appear? What did we do before we shared something surprising? Say it out loud. The grown-up listens.",
+        prompt: "Last time we saw a surprising post. What did we do next? Why?",
         example: ["Example: \"We checked when it first appeared.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: we traced it back.\""],
       },
       ...OPENING,
@@ -124,20 +124,20 @@ export const ROUTES: readonly Route[] = [
             ["The boots stay by the door.", "You can check the club page for updates."]),
         ],
       },
+      ...exemplarSteps(8, "together"),
+      ...WEEK_LATER,
       teachBack("Teach it back", "Tell your grown-up what we do with a sign-in code, and why. Say it in your own words.", [
         "Example: \"A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app.\"",
         "Grown-up, ask one question: \"Who would you ask instead?\"",
       ]),
-      ifThen("Finish this plan out loud: \"If a message asks for a code or for money, then I ...\"",
-        "Example: \"If a message asks for a code or money, then I don't tap, I tell a grown-up, and we check in the real app.\""),
-      ...exemplarSteps(8, "together"),
-      ...WEEK_LATER,
+      ifThen("How does your answer change if a person asks for the code?",
+        "If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”"),
       {
         kind: "end",
         title: "If a message wants money or a code",
         body: [
           "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
-          "Mission this week: pick one grown-up and a day. Ask them to show you where the real delivery and bank apps are on their phone.",
+          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],
       },
@@ -150,7 +150,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time: before you share something surprising, what do you look for first? Say it in your own words. The adult listens.",
+        prompt: "What did you do before passing on last time’s news? Why?",
         example: ["Example: \"When and where it first appeared, and who posted it.\""],
       },
       {
@@ -170,8 +170,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: School media club.",
-        ...help.contact,
+        known: "Already in the phone before today: A friend on the media club and School media club.",
+        ...help.record,
         title: "Who runs the broadcast?",
         lead: "Which number do you use to ask about the test?",
         contacts: [
@@ -261,12 +261,6 @@ export const ROUTES: readonly Route[] = [
             ["The link could collect your login.", "Leave the page and open the game yourself."]),
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.", [
-        "Example: \"I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else.\"",
-        "Adult, ask one question: \"What would you do if it said it was from someone you know?\"",
-      ]),
-      ifThen("Finish this plan out loud: \"If a message wants a code, a login or money fast, then I ...\"",
-        "Example: \"If a message wants a code, a login or money fast, then I leave it and check in the real app or on a number I already have.\""),
       ...exemplarSteps(8, "alongside"),
       {
         kind: "choice",
@@ -285,8 +279,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Reading challenge desk.",
-        ...help.contact,
+        known: "Already in the phone before today: Reading challenge desk and A friend in the reading challenge.",
+        ...help.record,
         title: "What happens to the points?",
         lead: "Where do you ask about the change of card?",
         contacts: [
@@ -298,12 +292,18 @@ export const ROUTES: readonly Route[] = [
             ["Your friend got the same alert.", "Ask the desk you already know."]),
         ],
       },
+      teachBack("Teach it back", "Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.", [
+        "Example: \"I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else.\"",
+        "Adult, ask one question: \"What would you do if it said it was from someone you know?\"",
+      ]),
+      ifThen("How does your answer change if a person asks for the code?",
+        "If I started it in our usual app, I use the code there. If a person asks, I share nothing and get help. Adult, ask “What if it sounds like me?”"),
       {
         kind: "end",
         title: "A code by text is a key",
         body: [
           "Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.",
-          "Mission this week: pick one adult and a day. Ask them to show you where the real delivery and bank apps are on their phone.",
+          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],
       },
@@ -316,7 +316,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Before we start",
-        prompt: "Last time you traced a post back to where it started. Which two things did you look for? Say them in your own words.",
+        prompt: "Which details mattered in last time’s post? Why?",
         example: ["Example: \"When it first appeared, and who put it there.\""],
       },
       {
@@ -336,8 +336,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Marketplace support.",
-        ...help.contact,
+        known: "Already in the phone before today: A friend who sells on the same site and Marketplace support.",
+        ...help.record,
         title: "Has the payment arrived?",
         lead: "Which number do you use to check the order?",
         contacts: [
@@ -367,7 +367,7 @@ export const ROUTES: readonly Route[] = [
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
           hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step. If you said yes already, or money has come in, tell your bank now. It's not your fault. Telling an adult helps too.",
             ["The number is blocked.", "If you replied before, tell your bank and an adult."]),
-          ok("Don't reply, and tell your bank now if money has moved", "Yes. This is a job scam called money muling: moving money for someone else through your account. If money has already moved, tell your bank now. It's not your fault.",
+          ok("Don’t move the money. Get help now if already involved.", "If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
       },
@@ -376,6 +376,7 @@ export const ROUTES: readonly Route[] = [
         ...help.app,
         title: "Courier message",
         message: { from: "Courier?", text: "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours." },
+        cards: [{from: "Practice shop order", text: "Tracking record AB · delivery tomorrow · no fee listed."}],
         options: [
           ok("Leave it; check the courier's own app", "Yes. You have the shop’s tracking number to compare.",
             ["You have the shop’s tracking number handy.", "You can compare the records before paying."]),
@@ -405,7 +406,7 @@ export const ROUTES: readonly Route[] = [
         title: "If money has already moved",
         standalone: true, // 8C.7 is a separate case from the genuine payment above.
         lead: "Money has already moved after a message like the job offer. Who do you call first?",
-        known: "The number for your bank is printed on the back of your card. The message came from a different number.",
+        known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
             label: "Sender of the message", outcome: "retry", feedback: "That's their number. Use one you already have.",
@@ -416,17 +417,11 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The bank might hear about the transfer late.", "Use the number on your card now."],
           },
           {
-            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159, which connects you to many UK banks if you get an unexpected call about money.",
+            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.",
             consequence: ["You reach the bank directly.", "You can explain what moved and when."],
           },
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words.", [
-        "Example: \"If a job wants my bank account to move money, it's a scam. If money has moved, I tell my bank now. It's not my fault.\"",
-        "Adult, ask one question: \"Which number would you use?\"",
-      ]),
-      ifThen("Write or say: \"If a message wants my login, a code, or my bank account, then I ...\"",
-        "Example: \"If a message wants a code or my bank account, then I don't reply, I check on a number I already have, and I tell my bank at once if money moved.\""),
       {
         kind: "choice",
         ...help.app,
@@ -444,8 +439,8 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Café payroll office.",
-        ...help.contact,
+        known: "Already in the phone before today: Café payroll office and A colleague on the same shift.",
+        ...help.record,
         title: "What’s happening with payroll?",
         lead: "Which contact do you choose?",
         contacts: [
@@ -457,12 +452,18 @@ export const ROUTES: readonly Route[] = [
             ["Payroll checks the schedule.", "You can ask whether the system has changed."]),
         ],
       },
+      teachBack("Teach it back", "Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words.", [
+        "Wages pay for your work. If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.",
+        "Adult, ask one question: \"Which number would you use?\"",
+      ]),
+      ifThen("Write or say: \"If a message wants my login, a code, or my bank account, then I ...\"",
+        "If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now."),
       {
         kind: "end",
         title: "Never act on a link or number the message gave you",
         body: [
           "Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault.",
-          "Mission this week: pick one adult and a day. Show them where the real delivery and bank apps are on their phone.",
+          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],
       },

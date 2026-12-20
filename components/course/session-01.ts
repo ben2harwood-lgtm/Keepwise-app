@@ -18,12 +18,10 @@ const makeCard = (mission: string): Step => ({
   body: [
     "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
     mission,
-    "Print a blank card and write the rule and two or three trusted numbers on it by hand. Or fill one in on screen with the free card maker: what you type there stays on that page and isn't saved or sent.",
-    "Choose a family check word out loud, and don't write it on the card. Even if someone knows the word, we still call back on a number we already have.",
+    "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],
   links: [
     { label: "Print a blank card", href: "/course/the-voice-and-the-ask/paper#card" },
-    { label: "Fill one in on screen", href: "/code-word" },
   ],
 });
 
@@ -183,7 +181,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Mission this week: teach the rule to one person who gets messages, like Gran, a neighbour or a friend. Say their name out loud now, and say which day you will tell them."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
     ],
   },
   {
@@ -341,7 +339,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Mission this week: pick one person who gets lots of messages, like a grandparent or cousin. Show them how to pause and call back, and choose the day now. Put their name and the day on your card."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
     ],
   },
   {
@@ -375,11 +373,11 @@ export const ROUTES: readonly Route[] = [
         kind: "contacts",
         ...help.bank,
         title: "Find the number yourself",
-        lead: "You've hung up. Which number do you call the bank on?",
-        known: "The bank's own number, 0345 000 0003, is printed on the back of your card. The caller rang from 07700 900441 and gave you 07700 900442.",
+        lead: "You’ve hung up. Point to the practice bank card number. Don’t make a call.",
+        known: "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Bank · 0345 000 0003", outcome: "next", feedback: "Yes. Or use the bank's own app, or 159, which connects you to many UK banks if you get an unexpected call about money. If you can, call from a different phone.",
+            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Or use the bank's own app, or 159 for participating banks after an unexpected financial call. If you can, call from a different phone.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
           {
@@ -509,7 +507,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card.\""),
-      makeCard("Mission this week: choose one adult you trust and a day. Show them how you check a request, and agree who you would both call first if money had already moved. Write their name and the day on your card."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
     ],
   },
 ];

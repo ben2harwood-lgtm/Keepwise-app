@@ -72,10 +72,10 @@ The separate week-later scene on route A is outside this count.
 | Route | Genuine cases | Finding |
 | --- | --- | --- |
 | A | 10A.5, 10A.7 | The swim club notice and the trip summary that matches its letter both count (2 of 9). Neither is last. |
-| B | 10B.5 | Only the drama teacher’s room change counts (1 of 9). It sits in the middle. |
-| C | 10C.5 | Only the routine shift swap qualifies (1 of 9). It sits in the middle. |
+| B | 10B.3 | The script reminder matches the plan (1 of 9). The separate room-change contrast requires an in-person check. |
+| C | 10C.7 | Only the swap confirmed by the agreed rota qualifies (1 of 9). |
 
-No route now ends on a genuine message, so a learner can't guess from the position. B and C have only one genuine case each; at the next review, consider a second one. Ask what evidence mattered before giving feedback. Keep the counts out of
+Positions vary. This alone cannot rule out guessing. B and C have only one genuine case each; at the next review, consider a second one. Ask what evidence mattered before giving feedback. Keep the counts out of
 learner prompts.
 
 **Unseen assessment.** The [assessment plan](assessment.md) lists 9 risky and 9 genuine cards per

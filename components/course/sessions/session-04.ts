@@ -22,13 +22,15 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Parade leader.",
+    known: "Already in the phone before today: Parade musician and Parade leader.",
     ...help.organiser,
     title: "Who could help with the flag?",
     lead: "Who should your grown-up ask what the team needs on its flag?",
     contacts: [
       ok("Parade leader", "The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.",
         ["The leader holds up the team colours.", "You can picture the stripes."]),
+      hmm("Parade musician", "They know the setting. Who holds the original instructions or record?",
+        ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Design help", "That takes you back to the tool asking for the list. Who knows your team?",
         ["The tool asks for the file again.", "Close it and ask someone on your team."]),
     ],
@@ -53,11 +55,13 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Puppet theatre.",
+    known: "Already in the phone before today: Puppet theatre and Puppet ticket desk.",
     ...help.organiser,
     title: "Who could help with the roar?",
     lead: "Choose where your grown-up asks about sounds for the show.",
     contacts: [
+      hmm("Puppet ticket desk", "They know the setting. Who holds the original instructions or record?",
+        ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Voice upload help", "That’s the same app asking for a recording. Who else knows the show?",
         ["The app asks for a clip again.", "Ask someone who makes sound effects instead."]),
       ok("Puppet theatre", "The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.",
@@ -74,7 +78,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time we checked a claim against its source. Say what we did, in your own words. One go is enough.",
+        prompt: "Last time a post made a claim. What did we do next? Why?",
         example: ["Example: \"We found the club's own list and read the part about paint, to see if it said the same as the poster.\""],
       },
       ...OPENING,
@@ -90,7 +94,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "A birthday poem",
-        lead: "You want help writing a birthday poem. Which card should we send?",
+        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. You want help writing a birthday poem. Which card should we send?",
         cards: [
           { from: "Card 1", text: "Write a poem for my friend Maya Patel who goes to Oakfield Primary and lives on Beech Road." },
           { from: "Card 2", text: "Write a funny birthday poem for my best friend who loves cats and football." },
@@ -109,6 +113,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "Fresh case",
+        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
         message: { from: "What we'd type", text: "Help me with my spelling: necessary, separate, definitely." },
         options: [
           ok("Fine to send", "Yes. Nothing private here. This is a good use.",
@@ -119,19 +124,19 @@ export const ROUTES: readonly Route[] = [
             ["You might miss a useful game.", "Look for anything private in the words."]),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "say",
         title: "Our never-goes-in list",
         prompt: "Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan out loud: \"If an AI app asks me for ____, then I ____.\"",
         example: ["Example: \"My full name. My school. Where I live. Photos of people. Private things.\"", "Plan: \"If an AI app asks me for my school, then I stop and show my grown-up.\""],
       },
-      ...WEEK_LATER,
       {
         kind: "end",
         title: "Stick it by the screen",
         body: [
           "Your never-goes-in list is on paper, in your words.",
-          "Mission: stick the list near the computer or tablet tonight. Then teach it to one person who wasn't here, such as Gran, a brother or a sister. Say out loud now: \"I will teach my list to ____ on ____.\"",
+          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
           "If an AI app asks me for something on our list, then I stop and show my grown-up.",
         ],
       },
@@ -144,7 +149,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time an answer pointed to a source. Say how you checked that the source really said what the answer said.",
+        prompt: "Last time an answer named a source. What did you do next? Why?",
         example: ["Example: \"I opened the source and read the part that matters. A link on its own isn't proof.\""],
       },
       {
@@ -164,7 +169,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Team captain I know from school.",
+        known: "Already in the phone before today: Team scorekeeper and Team captain I know from school.",
         ...help.organiser,
         title: "What’s the brief?",
         lead: "Who do you ask about the sticker design?",
@@ -173,6 +178,8 @@ export const ROUTES: readonly Route[] = [
             ["The captain has an idea for a mascot.", "You can sketch it without quoting anyone."]),
           hmm("Sticker studio help line", "The tool can explain what it accepts. Who knows what your team asked for?",
             ["The studio asks for messages again.", "Ask someone on the team instead."]),
+          hmm("Team scorekeeper", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
         ],
       },
       {
@@ -221,6 +228,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "4. Homework help",
+        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
         message: { from: "What you'd type", text: "Explain photosynthesis like I'm 12." },
         options: [
           ok("Send it", "Yes. Nothing personal. That's a good use.",
@@ -235,6 +243,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "Fresh case",
+        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
         message: { from: "A quiz in a game", text: "To make your avatar, tell us your full name, birthday and school." },
         options: [
           hmm("Give your first name and birthday, skip the school", "That's still more than an avatar needs. A nickname does the job.",
@@ -244,12 +253,6 @@ export const ROUTES: readonly Route[] = [
           ok("Use a nickname, skip the rest, and check with an adult", "Yes. The avatar doesn't need who you are.",
             ["Your nickname is ready.", "You can decide together whether to continue."]),
         ],
-      },
-      {
-        kind: "say",
-        title: "Teach it back",
-        prompt: "Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
-        example: ["Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\""],
       },
       ...exemplarSteps(4, "alongside"),
       {
@@ -269,11 +272,13 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Auntie Rae.",
+        known: "Already in the phone before today: Auntie Rae and Treasure hunt guest.",
         ...help.organiser,
         title: "Where does the hunt end?",
         lead: "Which contact can tell you what the last clue needs to point to?",
         contacts: [
+          hmm("Treasure hunt guest", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
           hmm("Puzzle tips number on the generator", "That service doesn’t know the family plan.",
             ["The generator asks for a picture again.", "Ask someone outside the tool."]),
           ok("Auntie Rae", "Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.",
@@ -281,12 +286,18 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
+        kind: "say",
+        title: "Teach it back",
+        prompt: "Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
+        example: ["Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\""],
+      },
+      {
         kind: "end",
         title: "Does the AI need this to help me?",
         body: [
           "Usually it doesn't. Other people's names, photos and messages aren't ours to share.",
           "Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\"",
-          "Mission: before Sunday, show a friend or a brother or sister how to turn \"paste the chat\" into a question with no names. Say now who and when: \"I will show ____ on ____.\"",
+          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
         ],
       },
     ],
@@ -298,7 +309,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time you checked a claim against its source. Say the one check you used and what it showed.",
+        prompt: "Last time a claim came with a reference. What changed your judgement? Why?",
         example: ["Example: \"A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said.\""],
       },
       {
@@ -318,7 +329,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Duty manager.",
+        known: "Already in the phone before today: Café supplier and Duty manager.",
         ...help.organiser,
         title: "How are swaps handled?",
         lead: "Who can confirm the process at your centre?",
@@ -327,6 +338,8 @@ export const ROUTES: readonly Route[] = [
             ["Support talks you through an upload.", "Stop there and ask your manager about cover."]),
           ok("Duty manager", "The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.",
             ["Your manager checks the shift.", "You can discuss cover without sending the file."]),
+          hmm("Café supplier", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
         ],
       },
       {
@@ -406,12 +419,6 @@ export const ROUTES: readonly Route[] = [
           "You can skip this. Check your own app later only if you want to, alone or with an adult you choose.",
         ],
       },
-      {
-        kind: "say",
-        title: "Teach it back",
-        prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
-        example: ["Example: \"Jordan's draft could be tidied with blanks. If I'm about to paste a name or a health detail, then I take it out first.\""],
-      },
       ...exemplarSteps(4, "hard-cases"),
       {
         kind: "choice",
@@ -430,23 +437,31 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Placement coordinator.",
+        known: "Already in the phone before today: Placement coordinator and Placement receptionist.",
         ...help.organiser,
         title: "What evidence do you need?",
         lead: "Who can tell you what the placement panel wants?",
         contacts: [
           ok("Placement coordinator", "The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.",
             ["The coordinator listens to your idea.", "You can agree how to describe the work."]),
+          hmm("Placement receptionist", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
           hmm("Portfolio builder sales desk", "They can describe the tool. The panel decides what belongs in your application.",
             ["The sales desk asks to see the invoice.", "Keep it private and ask your placement contact."]),
         ],
+      },
+      {
+        kind: "say",
+        title: "Teach it back",
+        prompt: "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
+        example: ["Example: \"Jordan's draft could be tidied with blanks. If I'm about to paste a name or a health detail, then I take it out first.\""],
       },
       {
         kind: "end",
         title: "Before I paste anything into AI",
         body: [
           "My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private.",
-          "Mission: by Friday, show one colleague or friend at your placement or college how you'd turn a real prompt into one with blanks. Say now who and when: \"I will show ____ by ____.\"",
+          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
           "If I'm about to paste something with a name or a private detail, then I take it out first.",
         ],
       },

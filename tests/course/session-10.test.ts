@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import SessionPage from "../../app/course/[session]/page";
-import PaperPage from "../../app/course/[session]/paper/page";
+import SessionPage from "../../app/course/[session]/draft";
+import PaperPage from "../../app/course/[session]/paper/draft";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import { SESSION_ROUTES } from "../../components/course/sessions";
 import { PAUSE_TITLE, RECAP_TITLE } from "../../components/course/two-part";
@@ -123,7 +123,9 @@ describe("session 10 capstone", () => {
     const paper = text(renderToStaticMarkup(await PaperPage({ params })));
     const [questions, answers] = paper.split("Answers for the adult: Together");
     expect(questions.split(steps[0].title)[0]).not.toMatch(/Send neither|check with Ravi/i);
-    for (const index of [0, 1, later, later + 1]) {
+    const opening = steps.findIndex(step => step.kind === "choice");
+    expect(opening).toBeGreaterThan(0);
+    for (const index of [opening, opening + 1, later, later + 1]) {
       const step = steps[index];
       if (step.kind !== "choice" && step.kind !== "contacts") throw new Error("Missing exercise");
       const options = step.kind === "choice" ? step.options : step.contacts;

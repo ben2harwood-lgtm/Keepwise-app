@@ -16,7 +16,7 @@ import { ROUTES as S10 } from "./session-10";
  */
 export const SESSION_ROUTES: Readonly<Record<string, { routes: readonly Route[]; routine: string }>> = {
   "ai-writes-it-doesnt-know": { routes: withInteractions(2, S2), routine: "Find it before you use it." },
-  "a-source-can-exist": { routes: withInteractions(3, S3), routine: "Check the source says what the answer says." },
+  "a-source-can-exist": { routes: withInteractions(3, S3), routine: "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story." },
   "what-never-goes-in": { routes: withInteractions(4, S4), routine: "Our never-goes-in list, in our own words, by the screen." },
   "ai-and-schoolwork": { routes: withInteractions(5, S5), routine: "The school's AI rule in our own words, and the explain-it-back test." },
   "real-changed-or-cant-tell-yet": { routes: withInteractions(6, S6), routine: "Hold it, then check somewhere else." },

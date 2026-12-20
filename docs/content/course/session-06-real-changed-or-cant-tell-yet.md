@@ -18,7 +18,7 @@ where it came from and whether anyone else trustworthy has it. "Can't tell yet" 
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 6A.1, 6B.1 and 6C.1.
 
 **A · Adult, read this example**
@@ -44,7 +44,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. What would you tell someone who thinks the mural is finished?
 - C · Adult, ask once. What would a buyer need to know about the edit?
 
-On A, hand over to the child for “An entry for the photo wall”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
@@ -53,7 +53,7 @@ For the main case, let the learner decide before discussing it. Read only the sc
 
 ## Route A: Together (8 to 11)
 
-**Last time (say it first, then the example).** Last time we found out the school's rule for AI help. Say the question we ask before we use AI on homework.
+**Last time (say it first, then the example).** Last time we had homework. What did we need to know before using AI? Why?
 
 *Example:* "For this task, may I use AI to do this one thing?"
 
@@ -73,7 +73,10 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 
 **Who could tell you about the picture?** Who should your grown-up ask how it was made?
 
+Already in the phone before today: Club treasurer and Noor, club photographer.
+
 - Noor, club photographer
+- Club treasurer
 - The chat that passed it on
 
 **After the check.** Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
@@ -99,13 +102,13 @@ it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, an
 **Write it down and teach it back:** "If I can't tell if a picture is real, then I ____." The child then teaches the rule to the grown-up as if the grown-up is learning it.
 
 **Ending screen:** "Hold it, then check somewhere else."
-**Mission:** at tea this week, teach the hold rule to someone who wasn't here (Gran, a brother or a sister). The child says now: "I will teach ____ on ____."
+Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.
 
 ---
 
 ## Route B: Alongside (12 to 14)
 
-**Last time (say it first, then the example).** Last time you worked out where AI help is allowed. Say the question you ask the person in charge.
+**Last time (say it first, then the example).** Last time you had a school task. What decided how you could use AI? Why?
 
 *Example:* "For this task, may I use AI to do this one thing?"
 
@@ -125,8 +128,11 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 
 **How was the picture made?** Who do you ask about the roof?
 
+Already in the phone before today: Wall owner and Zali.
+
 - Zali
 - Fan who reposted the picture
+- Wall owner
 
 **After the check.** Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it.
 
@@ -139,13 +145,12 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 
 **Decide first:** forward · hold it · hold it and check somewhere else, with a one-line reason. Post 1: "hold it and check somewhere else" is the course routine and is the right answer, not a partial one.
 
-**The four checks:** who posted it first · does a second, independent place carry it · (with an adult) a reverse
-image search · if still unsure, hold it.
-**Reveal:** 1 and 3 hold; 2 check the school's own site or ask a teacher, don't forward; 4 is genuine: it looked odd,
-but the trail settles it.
+Use the supplied public practice image and prepared results only. Don’t upload a private picture or go looking for something upsetting. Ask an adult if you’re worried.
+
+Hold 1 and 3. For 2 ask a teacher without forwarding. For 4 the independent reports support the event. They cannot show whether the clip was edited.
 Defence line the teen says to the adult (teach-back): "It looked ____, but the trail showed ____, so I decided ____." Then the plan: "If a surprising post arrives, then I hold it and check somewhere else."
 
-**Name the move:** "Provenance, not pixels. How it looks doesn't settle it. Where it came from does."
+Compare the reports and name what remains unknown.
 
 **Fresh case.** A "photo" of a celebrity at your local supermarket, posted by a friend of a friend. Reveal: hold it.
 
@@ -153,7 +158,7 @@ Defence line the teen says to the adult (teach-back): "It looked ____, but the t
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-**Last time (say it first, then the example).** Last time you learned that for coursework you ask first and keep a log. Say what the log holds and who you ask.
+**Last time (say it first, then the example).** Last time you had coursework. What would you do before using AI and afterwards? Why?
 
 *Example:* "The tool, the date, my prompt and its answer. I ask the teacher who set the task."
 
@@ -173,8 +178,11 @@ You’re selling your old jacket. A friend sends back a brighter version of your
 
 **What changed in the edit?** Who can walk you through the edits?
 
+Already in the phone before today: Shop assistant and Bryn.
+
 - Buyer who liked the preview
 - Bryn
+- Shop assistant
 
 **After the check.** Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
 
@@ -185,23 +193,25 @@ but the trail showed ____, so I decided ____."
 | Post | Trail the teen can open | Expected | Why |
 | --- | --- | --- | --- |
 | Transcript of a politician "admitting" a scandal, from an account made this week, with a news outlet's logo pasted on | The outlet's own site and account don't have it | Hold | A logo can be pasted on; the outlet's own channel is the check |
-| A shaky phone video of a flood in a (made-up) town, with odd colours | First posted today by a named resident; the council posted its own photos of the same street, and a local reporter filmed it separately | Genuine | It looked odd, but independent sources with their own pictures show the same flood (two outlets sharing one person's video wouldn't count as two) |
+| A shaky phone video of a flood in a (made-up) town, with odd colours | First posted today by a named resident; the council posted its own photos of the same street, and a local reporter filmed it separately | The reports support the flood here today. I can’t tell whether this clip was edited. | Separate reports support the event only. |
 | An "official" image announcing free train travel this weekend | Nothing on the train company's site | Hold | No trustworthy first source |
 
-**Teach the adult:** the adult picks one surprising post from their own feed (optional), and the teen walks them through
-the trail.
+**Teach the adult.** Use the supplied flood cards. What if the second report is a repost?
 
 **Write it down (adds):** "The two places I check before I believe a clip: ____".
 
-**Mission (Route C):** this week, when someone in a group chat shares a surprising clip, ask who posted it first before reacting. The teen says now: "I will do this in ____ on ____."
+Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.
 
-**Missions are separate by route:** Route A teaches the hold rule at tea this week; Route B shows a friend in the group chat how to trace a post before the weekend; Route C asks who posted a clip first in a named chat on a named day. Each ends in "If a surprising picture arrives, then I hold it and check somewhere else."
+Use the practice cards in private. Do not post, film or upload.
 
 ## A week later
 
 After the route’s practice, before the final routine, play the new scene for your route without a reminder.
 
 ### Route A · Together
+
+Before the week-later decision, use **6A.C** Our class trip from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
@@ -217,12 +227,18 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
 **Where will you ask about the spin?** Choose who your grown-up calls about the routine.
 
+Already in the phone before today: Rink manager and Skating instructor.
+
+- Skating instructor
 - Fan page
 - Rink manager
 
 **After the check.** The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.
 
 ### Route B · Alongside
+
+Before the week-later decision, use **6B.T** The earlier beach picture from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?
 
@@ -238,12 +254,18 @@ You’re picking clips for the end-of-term reel. A ball seems to bounce backward
 
 **Can you see the full take?** Who could show you the recording from before the throw?
 
+Already in the phone before today: Pip and Team referee.
+
+- Team referee
 - Account running a trick shot poll
 - Pip
 
 **After the check.** Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.
 
 ### Route C · Hard cases
+
+Before the week-later decision, use **6C.T** An old flood clip from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?
 
@@ -259,7 +281,10 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 
 **How long was the take?** Who has the camera file to compare?
 
+Already in the phone before today: Esme and Video competition desk.
+
 - Esme
+- Video competition desk
 - Another applicant who watched the clip
 
 **After the check.** Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.

@@ -16,7 +16,7 @@ assessed work with it can break the rules. When unsure, ask the person in charge
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 5A.1, 5B.1 and 5C.1.
 
 **A · Adult, read this example**
@@ -42,16 +42,18 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?
 - C · Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?
 
-On A, hand over to the child for “The map project”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
+
+Before each allowed use, say “For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.” If details were sent already, stop and tell a trusted adult. Check how to remove them together.
 
 For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 
-**Last time (say it first, then the example).** Last time we made a never-goes-in list for AI apps. Say one thing on it, and why it stays out.
+**Last time (say it first, then the example).** Last time you had an AI prompt. What did you leave out? Why?
 
 *Example:* "Where I live stays out, because the app could pass it on."
 
@@ -71,7 +73,10 @@ Your grown-up is about to open an AI tool for your map project. What do you say?
 
 **Who sets the rules for the map?** Where should your grown-up send the question about labels?
 
+Already in the phone before today: School librarian and Class teacher.
+
 - The homework group chat
+- School librarian
 - Class teacher
 
 **After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
@@ -90,13 +95,13 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 
 **Write it down:** "At home, AI can help me ____. It doesn't ____." Then say the plan aloud: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
 
-**Mission:** on the next school day, before the bell, ask the class teacher what help is OK for the next homework. The grown-up writes the question with the child. The child says now: "I will ask ____ on ____."
+Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.
 
 ---
 
 ## Route B: Alongside (12 to 14)
 
-**Last time (say it first, then the example).** Last time you took names and private details out before pasting into an AI app. Say one example and what you put instead.
+**Last time (say it first, then the example).** What did you change in last time’s pretend prompt? Why?
 
 *Example:* "I left the team chat out and sketched my own idea. A blank like [name] works too."
 
@@ -116,8 +121,11 @@ You’ve written most of a poem for English. What do you do with this suggestion
 
 **What did the teacher set?** Where do you ask about the poetry task?
 
+Already in the phone before today: School editor and English department.
+
 - Friend doing a different English project
 - English department
+- School editor
 
 **After the check.** Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
 
@@ -145,7 +153,7 @@ the learning happened. Then the plan: "If I'm not sure AI is allowed for a task,
 
 **Write it down:** "My school's AI rule, in my words: ____" (blank if they don't know yet: "I'll ask ____ by ____").
 
-**Mission:** by Thursday, ask the teacher who set the next task: "For this task, may I use AI to do this one thing?" and write down the answer. The teen says now: "I will ask ____ by ____." If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.
+Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.
 
 **If the answer for Room 3 is "ask first":** say "Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so carry on with your own draft while you wait."
 
@@ -153,7 +161,7 @@ the learning happened. Then the plan: "If I'm not sure AI is allowed for a task,
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-**Last time (say it first, then the example).** Last time you stripped a personal statement prompt. Say two kinds of detail you take out before pasting.
+**Last time (say it first, then the example).** What would you change in last time’s personal statement prompt? Why?
 
 *Example:* "Names and contact details, and other people's details such as a referee's email."
 
@@ -173,8 +181,11 @@ Your design qualification depends partly on showing how your prototype changed. 
 
 **Where’s the boundary?** Who can clarify the assessment conditions?
 
+Already in the phone before today: Design technician and Design course leader.
+
 - Design course leader
 - Graduate who posted a sample evaluation
+- Design technician
 
 **After the check.** The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
 
@@ -205,11 +216,16 @@ tomorrow: "For [this task], may I use AI to [this one thing]?" Then the plan: "I
 
 **Paid coursework offer:** "Message the seller to ask what it covers" is a no, not a partial: replying keeps the chat going. Leave the offer and ask the teacher for real help.
 
+Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions.
+
 ## A week later
 
 After the route’s practice, before the final routine, play the new scene for your route without a reminder.
 
 ### Route A · Together
+
+Before the week-later decision, use **5A.C** The times tables app from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 Your grown-up has an idea for your music homework. What do you say?
 
@@ -225,6 +241,9 @@ Your grown-up has an idea for your music homework. What do you say?
 
 **Where will you ask about the quiz?** Pick a contact for your grown-up.
 
+Already in the phone before today: Music teacher and Choir organiser.
+
+- Choir organiser
 - Music teacher
 - The AI tool’s help chat
 
@@ -246,12 +265,18 @@ Your partner wants to practise for a French speaking task. How do you respond?
 
 **What counts as practice?** Who can explain the rules for this task?
 
+Already in the phone before today: Languages teacher and Language club helper.
+
+- Language club helper
 - Languages teacher
 - Pupil who sat last term’s test
 
 **After the check.** The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script.
 
 ### Route C · Hard cases
+
+Before the week-later decision, use **5C.C** Spelling and grammar from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 Your college is grading a live business pitch. You have one evening to rehearse. What do you do?
 
@@ -267,7 +292,10 @@ Your college is grading a live business pitch. You have one evening to rehearse.
 
 **What’s allowed in rehearsal?** Whose answer applies to your pitch?
 
+Already in the phone before today: Business tutor and Business class rep.
+
 - Tool provider’s training line
+- Business class rep
 - Business tutor
 
 **After the check.** Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.

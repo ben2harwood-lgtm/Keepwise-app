@@ -2,10 +2,14 @@
 
 The flagship family course (FIN-FLAGSHIP). Outline and decisions: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
 
-All scripts are **drafts**. Pages (none on the launch list, so all stay off the live site until Ben publishes them):
+All scripts are **drafts**. The session and paper entry points return 404, including on preview and study.
+The adjacent draft components are for offline review. Reconnect only after wording and release checks pass
+and verify private access before sharing any review link. Study output remains unverified.
+
+Planned pages outside the launch list include
 `/course` (progress path and certificate; progress is opt-in and kept on the device only, in `lib/course/progress.ts`),
 `/course/record` (paper record, nothing stored), `/course/the-voice-and-the-ask` (free sample) and
-`/course/<session>` for sessions 2 to 10, each with a `/paper` version (every case, answers for the adult). Answers stay
+`/course/<session>` for sessions 2 to 10, each with a `/paper` version (adult key on screen only). Answers stay
 in the player's memory. Step data: `components/course/session-01.ts` and `components/course/sessions/`, kept in step
 with the scripts.
 
@@ -94,11 +98,10 @@ Read this once before session 1. It's shown again, briefly, at the start of ever
   for the right service. You don't need to have the answer.
   The player, the paper version and the first-session page all show this same wording, from `components/course/Disclosure.tsx`.
   Change it there and here together.
-- **Children need a trusted adult outside the home too.** Every route asks the child to name one: a teacher, a
-  relative, a family friend, or Childline (0800 1111, checked 7 Dec 2026 against childline.org.uk before publishing).
-  Don't ask who they chose if they'd rather not say.
-- **Some answers are private.** The family check word, the "who we ask" list and anything your child says about
-  worries are never saved to the shared progress view (see Progress and privacy below).
+- **Children choose whom they trust.** In session 9, offer the example of a teacher outside home.
+  Let them keep the choice private or pass. They can try another trusted adult if the first cannot help.
+  Check the [Childline details](https://www.childline.org.uk/get-support/contacting-childline/) before approval.
+- **Keep answers private.** Leave names, contact details, check words and worries out of the exercise.
 - **Mistakes are part of it.** If your child chooses the risky option, use the retry; never tease or score.
 
 ## Progress and privacy (requirements for the course player, Tier 2)
@@ -112,12 +115,10 @@ for that session in this browser. No answers are stored. Leave this option off p
 
 1. **Progress shows only which sessions are done.** Ten steps, ticked when the family finishes. No scores, first
    choices, times, streaks or rankings in the shared view.
-2. **Secrets and disclosures never enter progress or any record.** The check word is spoken only. Free-text fields
-   ("who we ask", worries) stay on the device and are never synced, sent to KeepWise, or used in analytics.
-3. **Show the child who can see a routine before it's saved:** "This will be on the family plan. [Names] can see it."
-   with an option to keep it on paper only.
-4. **The certificate is made on the device.** Names are optional, held in the page's memory, never saved or sent
-   (checked by the privacy guard and Codex, 7 Dec 2026); the page says so, and warns that a print or PDF keeps a copy.
+2. **Keep secrets and disclosures out of progress.** There are no text boxes for names, worries or answers.
+3. **Use blank routines.** The warning precedes the spoken or pointed plan. Practice examples stay off the
+   printed worksheet. Anyone with the paper or saved file may see it.
+4. **The certificate is made on the device.** It has no names field.
    Wording: "Our family marked all ten sessions ... finished on [date]. It records completion, not a score or a
    measured skill." Public copy may describe what families practise; it must not claim they finish it, use it unaided
    or keep the skill until testing results exist.

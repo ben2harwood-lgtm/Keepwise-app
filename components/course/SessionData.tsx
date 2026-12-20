@@ -1,4 +1,5 @@
 import React from "react";
+import { RECAP_TITLE } from "./two-part";
 import type { Route } from "./types";
 
 /** Server-side switch shared by the player payload and the printable key. */
@@ -14,5 +15,9 @@ export function SessionData({ id, routes }: { id: string; routes: readonly Route
 }
 
 export function summaries(routes: readonly Route[]) {
-  return routes.map(({ id, name, ages, how }) => ({ id, name, ages, how }));
+  return routes.map(({ id, name, ages, how, steps }) => ({
+    id, name, ages, how,
+    recap: steps.findIndex(step => step.title === RECAP_TITLE),
+    later: steps.findIndex(step => step.title === "A week later"),
+  }));
 }

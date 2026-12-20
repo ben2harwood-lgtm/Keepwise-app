@@ -14,7 +14,7 @@ everything out.
 
 ## Worked opening (draft, off by default)
 
-Use this opening only with the worked examples switched on. Keep the adult key covered.
+Keep this model covered until after recall (where applicable), the first unaided case, a reason and its contact check. Then use the model and partial example if enabled. A hint or example counts as supported rehearsal. The learner can point, speak, think or pass. Listen for what changed, why it matters and what they would do next.
 The [decision table](decision-table.md) still numbers the original cases from 3A.1, 3B.1 and 3C.1.
 
 **A · Adult, read this example**
@@ -40,7 +40,7 @@ the opening case and choose a contact before asking the one question for their r
 - B · Adult, ask once. How would you explain the guest limit to the rest of the band?
 - C · Adult, ask once. Which part of the terms changes who can pay for the tools?
 
-On A, hand over to the child for “A notice for the swap table”. Read the choices without hints.
+On A, take an unaided decision before the model. Ask for a reason before giving feedback.
 On paper, keep later steps covered. All calls and messages are pretend.
 
 ## How to start
@@ -67,20 +67,21 @@ Your grown-up is about to post this in the family group. What do you say?
 
 **Where will you ask?** Your grown-up wants to hear the stall list. Pick a contact.
 
+Already in the phone before today: A parent who went last year and Swap organiser.
+
 - The person who posted in the chat
 - A parent who went last year
 - Swap organiser
 
 **After the check.** The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
 
-**After the opening check:** "A link is like someone saying 'it's in this book'. We still open the book and find the
-page."
+**After the opening check:** If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
 
 **The case.** A post says: "Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)".
-The linked page (a made-up site for practice) says: "Some snails can rest for a long time, for months, when the
+The supplied snail card (a made-up site for practice) says: "Some snails can rest for a long time, for months, when the
 weather is very dry."
 
-**Decide:** share it with your class · wait · check the page.
+**Decide:** share it with your class · wait · find the snail card ourselves.
 
 **The trail.** Child reads the page sentence with the adult. Reveal: "The page is about snails resting. But it doesn't
 say 10 years. The post made the number bigger."
@@ -92,10 +93,10 @@ The calendar card says "Sports day: this Friday." Reveal: "This one matches. Goo
 
 **Teach it back.** Tell your grown-up what we do when something has a link, and show them how we checked the snail post. No peeking. The grown-up asks: "What did the page really say?"
 
-**Your if-then plan.** Say out loud: "If a post has a link, then I open it and find the sentence that says it before I share."
+If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.
 
 **Ending screen:** "Check the source says what the answer says."
-**Mission this week:** say the name of one person you will do this with, and the day. Open one link that person shared with you and find the sentence that backs it, or doesn't.
+**Mission this week.** Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.
 
 ---
 
@@ -119,6 +120,8 @@ You’re organising a band for the school showcase. A friend sends this. What do
 
 **What does the sheet say?** Where do you ask for the full line about guests?
 
+Already in the phone before today: Another band and Showcase organiser.
+
 - Friend who quoted the two words
 - Another band
 - Showcase organiser
@@ -135,7 +138,7 @@ You’re organising a band for the school showcase. A friend sends this. What do
 **Decide first:** use both · narrow them · drop them.
 
 **The trail.** Child highlights what each source actually covers. Reveal:
-- Source A backs "an eight-week reading trial with 120 pupils found they enjoyed reading more". Not "a whole grade".
+- In an eight-week trial with 120 pupils, pupils reported enjoying reading more. This summary gives no exam results.
 - Source B is about a related topic but doesn't support the claim at all. Drop it.
 Recovery line: "This source is about ____, but the claim says ____."
 
@@ -145,13 +148,13 @@ nothing's left, drop it."
 **Fresh case.** A video caption: "Study proves dogs understand 1,000 words (link)". The linked summary (based on a real study): "One
 trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trained dog and toy names.
 
-**Write it down:** "Before I trust a link, I read ____" · "If the source says less than the claim, I ____".
+**Write it down:** "Instead of opening the link, I find ____" · "If the source says less than the claim, I ____".
 
 **Teach it back.** Teach the adult the difference between narrowing a claim and dropping it, using Source A and Source B. No notes. The adult asks: "How do you know when nothing is left?"
 
 **Your if-then plan.** Say out loud: "If a source is on the same topic but doesn't say it, then I narrow the claim to what it does say, or drop it."
 
-**Mission this week:** choose one friend or family member and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.
+**Mission this week.** Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.
 
 ---
 
@@ -174,6 +177,8 @@ You’re about to spend £90 on tools for your apprenticeship. What do you do?
 **After the choice.** Find the sentence that covers buying your own tools.
 
 **Whose terms apply?** Who can read you the rule for your intake?
+
+Already in the phone before today: Another apprentice and Apprenticeship office.
 
 - Apprenticeship office
 - Kit shop recommended in the thread
@@ -206,7 +211,7 @@ paragraph using only what the sources carry.
 
 **Write it down:** "My check before a reference goes in my coursework: ____".
 
-**Mission this week (all routes):** choose one person and a day. Open one link they shared and find the sentence that backs it, or doesn't. Tell them what you found.
+**Mission this week.** Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.
 
 ## A week later
 
@@ -228,6 +233,8 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 
 **Who will you ask about the seeds?** Where should your grown-up ask to hear the notebook entry?
 
+Already in the phone before today: Club gardener and Another club member.
+
 - Club gardener
 - Replies under the garden post
 - Another club member
@@ -235,6 +242,9 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 **After the check.** The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
 
 ### Route B · Alongside
+
+Before the week-later decision, use **3B.C** The library times, **3B.L** Who runs this site? from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You want to enter your comic in a local exhibition. What do you do with this advice?
 
@@ -250,6 +260,8 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 
 **Which entries count?** Choose who to ask for the exact wording.
 
+Already in the phone before today: Exhibition team and A friend who entered last year.
+
 - Exhibition team
 - Another account sharing the drawing club post
 - A friend who entered last year
@@ -257,6 +269,9 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 **After the check.** They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
 
 ### Route C · Hard cases
+
+Before the week-later decision, use **3C.C** The new bus route, **3C.L** Who is behind the institute? from the [adult decision table](decision-table.md). Use only the supplied fictional cards. Then run any enabled interaction round. Save teach-back and planning until after the contact check.
+
 
 You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?
 
@@ -271,6 +286,8 @@ You’re deciding whether to sell your handmade badges at a night market. Should
 **After the choice.** You need the part that says what comes with your pitch.
 
 **What comes with the pitch?** Where can you get the exact terms for your booking?
+
+Already in the phone before today: Night market bookings and Stall next door.
 
 - Seller who went to last year’s event
 - Stall next door

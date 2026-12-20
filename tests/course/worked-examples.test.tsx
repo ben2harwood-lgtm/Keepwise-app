@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import SessionPage from "../../app/course/[session]/page";
-import PaperPage from "../../app/course/[session]/paper/page";
-import FirstPage from "../../app/course/the-voice-and-the-ask/page";
-import FirstPaper from "../../app/course/the-voice-and-the-ask/paper/page";
+import SessionPage from "../../app/course/[session]/draft";
+import PaperPage from "../../app/course/[session]/paper/draft";
+import FirstPage from "../../app/course/the-voice-and-the-ask/draft";
+import FirstPaper from "../../app/course/the-voice-and-the-ask/paper/draft";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import type { Route } from "../../components/course/types";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
@@ -83,7 +83,9 @@ for (const { id, number } of COURSE_SESSIONS) {
     it("keeps the script and pending wording aligned with both routes and the adult key", async () => {
       const { routes } = await pages("1");
       const script = readFileSync(`docs/content/course/session-${String(number).padStart(2, "0")}-${id}.md`, "utf8");
-      const [model, finish] = routes[0].steps;
+      const at = routes[0].steps.findIndex(step => step.title === "Adult, read this example");
+      expect(at).toBeGreaterThan(routes[0].steps.findIndex(step => step.kind === "choice"));
+      const [model, finish] = routes[0].steps.slice(at);
       if (model.kind !== "read" || finish.kind !== "choice") throw new Error("Missing example");
       for (const line of [model.body[0], finish.lead, ...finish.options.flatMap(o => [o.label, o.feedback]),
         ...routes.slice(1).map(r => r.steps.find(s => "followUp" in s && s.followUp)).map(s => s && "followUp" in s ? s.followUp : undefined)]) {

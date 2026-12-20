@@ -25,13 +25,15 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Noor, club photographer.",
+    known: "Already in the phone before today: Club treasurer and Noor, club photographer.",
     ...help.record,
     title: "Who could tell you about the picture?",
     lead: "Who should your grown-up ask how it was made?",
     contacts: [
       ok("Noor, club photographer", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.",
         ["Noor opens the first picture.", "You can compare the foxes together."]),
+      hmm("Club treasurer", "They know the setting. Who holds the original instructions or record?",
+        ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("The chat that passed it on", "Each person may have seen the same copy. Who made it?",
         ["The chat sends another copy.", "Find the person behind the camera."]),
     ],
@@ -56,11 +58,13 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
-    known: "Already in the phone before today: Rink manager.",
+    known: "Already in the phone before today: Rink manager and Skating instructor.",
     ...help.record,
     title: "Where will you ask about the spin?",
     lead: "Choose who your grown-up calls about the routine.",
     contacts: [
+      hmm("Skating instructor", "They know the setting. Who holds the original instructions or record?",
+        ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Fan page", "The page posted the claim. Who else saw the show?",
         ["The fans send the same clip back.", "Ask someone at the rink."]),
       ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.",
@@ -77,7 +81,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time we found out the school's rule for AI help. Say the question we ask before we use AI on homework.",
+        prompt: "Last time we had homework. What did we need to know before using AI? Why?",
         example: ["Example: \"For this task, may I use AI to do this one thing?\""],
       },
       ...OPENING,
@@ -160,20 +164,20 @@ export const ROUTES: readonly Route[] = [
             ["The class's work stays hidden.", "Try it again with a sticker."]),
         ],
       },
+      ...exemplarSteps(6, "together"),
+      ...WEEK_LATER,
       {
         kind: "say",
         title: "Our hold rule",
         prompt: "Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it.",
         example: ["Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\""],
       },
-      ...exemplarSteps(6, "together"),
-      ...WEEK_LATER,
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
           "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
-          "Mission: at tea this week, teach your hold rule to someone who wasn't here, such as Gran or a brother or sister. Say now: \"I will teach ____ on ____.\"",
+          "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
         ],
       },
     ],
@@ -185,7 +189,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time you worked out where AI help is allowed. Say the question you ask the person in charge before you use it.",
+        prompt: "Last time you had a school task. What decided how you could use AI? Why?",
         example: ["Example: \"For this task, may I use AI to do this one thing?\""],
       },
       {
@@ -205,7 +209,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Zali.",
+        known: "Already in the phone before today: Wall owner and Zali.",
         ...help.record,
         title: "How was the picture made?",
         lead: "Who do you ask about the roof?",
@@ -214,13 +218,15 @@ export const ROUTES: readonly Route[] = [
             ["Zali opens the original picture.", "You can ask about the octopus."]),
           hmm("Fan who reposted the picture", "They saw a copy. Who made the image?",
             ["The fan only has a copy.", "Go back to the person who made it."]),
+          hmm("Wall owner", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
         ],
       },
       {
         kind: "read",
         title: "The four checks",
         body: [
-          "Who posted it first. Does a second, independent place carry it. With an adult, a reverse image search. If still unsure, hold it.",
+          "Use only the supplied public practice image and prepared results. Don’t upload a private picture or go looking for something upsetting. Ask an adult if you’re worried.",
           "Four posts arrive in a group chat. Decide each one: forward · hold it · hold it and check somewhere else.",
         ],
       },
@@ -279,15 +285,9 @@ export const ROUTES: readonly Route[] = [
             ["Your friend isn't sure either.", "Look at the first source and the other outlets."]),
           hmm("Hold it: it looks fake", "How it looks doesn't settle it. What does the trail show?",
             ["A real report might get dismissed.", "Compare the other crews’ footage."]),
-          ok("It's genuine", "Yes. It looked odd, but the trail settles it: a named first source, and independent outlets with their own footage.",
+          ok("The reports support today’s event", "Separate reporters support the event. I can’t tell whether this clip was edited.",
             ["The different angles fit together.", "You can explain why you trust the report."]),
         ],
-      },
-      {
-        kind: "say",
-        title: "Defend your call",
-        prompt: "Pick one post and say it to the adult: \"It looked ____, but the trail showed ____, so I decided ____.\" Then finish: \"If a surprising post arrives, then I ____.\"",
-        example: ["Example: \"It looked strange, but the trail showed it came from a news outlet's own account, so I decided it was genuine.\"", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
       {
         kind: "choice",
@@ -321,11 +321,13 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Pip.",
+        known: "Already in the phone before today: Pip and Team referee.",
         ...help.record,
         title: "Can you see the full take?",
         lead: "Who could show you the recording from before the throw?",
         contacts: [
+          hmm("Team referee", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
           hmm("Account running a trick shot poll", "A vote tells you what people think they saw.",
             ["The vote is split.", "Find the person who filmed it."]),
           ok("Pip", "Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.",
@@ -333,11 +335,17 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
+        kind: "say",
+        title: "Defend your call",
+        prompt: "Pick one post and say it to the adult: \"It looked ____, but the trail showed ____, so I decided ____.\" Then finish: \"If a surprising post arrives, then I ____.\"",
+        example: ["The reports support the event. I can’t tell whether this clip was edited.", "If I have only a repost, I leave it unshared."],
+      },
+      {
         kind: "end",
         title: "Provenance, not pixels",
         body: [
           "How it looks doesn't settle it. Where it came from does.",
-          "Mission: before the weekend, show a friend in your group chat how you'd trace one surprising post. Say now: \"I will show ____ on ____.\"",
+          "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
       },
@@ -350,7 +358,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "Last time",
-        prompt: "Last time you learned that for coursework you ask first and keep a log. Say what the log holds and who you ask.",
+        prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
         example: ["Example: \"The tool, the date, my prompt and its answer. I ask the teacher who set the task.\""],
       },
       {
@@ -370,7 +378,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Bryn.",
+        known: "Already in the phone before today: Shop assistant and Bryn.",
         ...help.record,
         title: "What changed in the edit?",
         lead: "Who can walk you through the edits?",
@@ -379,6 +387,8 @@ export const ROUTES: readonly Route[] = [
             ["The buyer can only describe the preview.", "Ask whoever edited it."]),
           ok("Bryn", "Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.",
             ["Bryn opens the earlier version.", "You can compare the cuff before and after."]),
+          hmm("Shop assistant", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
         ],
       },
       {
@@ -410,7 +420,7 @@ export const ROUTES: readonly Route[] = [
             ["The resident says yes, it's real.", "The other sources already show the flood."]),
           hmm("Hold: the colours look wrong", "How it looks doesn't settle it. What does the trail show?",
             ["A real flood might go unrecognised.", "Compare the street with independent pictures."]),
-          ok("It's genuine", "Yes. It looked odd, but independent sources with their own pictures show the same flood. (Two outlets sharing one person's video wouldn't count as two.)",
+          ok("The reports support the flood here today. I can’t tell whether this clip was edited.", "The independent pictures support the flood. Two copies of one clip would give only one source.",
             ["The street lines up across different recordings.", "You can explain why the colour mattered less."]),
         ],
       },
@@ -428,12 +438,6 @@ export const ROUTES: readonly Route[] = [
           hmm("Share it with \"is this real??\"", "Sharing with a question still spreads it. Hold it and check the operator's site.",
             ["Friends pass it on without the question.", "The operator's site says nothing."]),
         ],
-      },
-      {
-        kind: "say",
-        title: "Walk the adult through a trail",
-        prompt: "The adult can pick one surprising post from their own feed, if they want to. Teach them the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\" Then say your plan: \"If a surprising post arrives, then I ____.\"",
-        example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
       ...exemplarSteps(6, "hard-cases"),
       {
@@ -453,22 +457,30 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        known: "Already in the phone before today: Esme.",
+        known: "Already in the phone before today: Esme and Video competition desk.",
         ...help.record,
         title: "How long was the take?",
         lead: "Who has the camera file to compare?",
         contacts: [
           ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.",
             ["Esme lines up both takes.", "You can follow the movement against the music."]),
+          hmm("Video competition desk", "They know the setting. Who holds the original instructions or record?",
+            ["You hear a second opinion.", "Check with the person responsible."]),
           hmm("Another applicant who watched the clip", "They can judge the jump by eye, but they don’t have the original.",
             ["Another opinion still leaves the timing uncertain.", "Ask whoever has the original."]),
         ],
       },
       {
+        kind: "say",
+        title: "Walk the adult through a trail",
+        prompt: "Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video?",
+        example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
+      },
+      {
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
-          "Mission: this week, when someone in your group chat shares a surprising clip, ask who posted it first before you react. Say now which chat and which day: \"I will do this in ____ on ____.\"",
+          "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
       },

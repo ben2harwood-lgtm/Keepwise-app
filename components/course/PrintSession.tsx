@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 
 function openAll() {
-  document.querySelectorAll("main details").forEach((el) => el.setAttribute("open", ""));
+  document.querySelectorAll("main details:not(details details)").forEach((el) => el.setAttribute("open", ""));
 }
 
 /** Prints the paper session with every route open, whether printed from this button or the browser menu. */
