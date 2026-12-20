@@ -1,5 +1,5 @@
 import React from "react";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { NextRequest } from "next/server";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -37,7 +37,7 @@ it("keeps the route out of search and unlinked from site code and content", () =
   const references = [];
   for (const root of ["app", "components", "lib", "features", "content"]) {
     for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
-      if (!/\.(tsx?|jsx?|mdx?|json)$/.test(file) || file === "claims/register.json") continue;
+      if (!/\.(tsx?|jsx?|mdx?|json)$/.test(file) || file === "claims/register.json" || !statSync(join(root, file)).isFile()) continue;
       if (readFileSync(join(root, file), "utf8").includes(path)) references.push(join(root, file));
     }
   }
