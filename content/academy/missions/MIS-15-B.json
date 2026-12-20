@@ -12,7 +12,8 @@
       "record-specified-sample-restore"
     ],
     "behaviours": [
-      "Compare only a generated sample and explain the scoped result, adult-reported route and remaining unknowns."
+      "Compare only a generated sample and explain the scoped result, adult-reported route and remaining unknowns.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -33,7 +34,9 @@
         "region": "GB",
         "limits": [
           "Household digital resilience. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the receipt show and what did it leave open? Who will check the next restore, and when?"
         ]
       },
       {
@@ -138,9 +141,14 @@
       "id": "step-4",
       "instruction": "Read the result and time. For a match, say “this selected sample matched”. For no sample, wrong version or a different result, record the observed limit and check the chosen file and reference. Leave the rest of the backup untested.",
       "alternative": "Read back the mock status and state which result was simulated and which backup detail stays unknown."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the adult who looks after the backup. Say their name aloud; do not write it down. Pick one time: within a month, on a date you pick. Tell them your plan: “If I back up a file, then I check I can get one test file back before I rely on it.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A scoped local comparison receipt for one generated sample. The paper alternative gives a labelled rehearsal and no observed receipt.",
+  "expectedOutput": "A scoped local comparison receipt for one generated sample. The paper alternative gives a labelled rehearsal and no observed receipt. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop at rehearsal or an incomplete drill if the expected sample cannot be retrieved without replacing existing material, deleting the original or restoring an entire device.",
   "evidence": "technical-receipt",
   "checkId": "sample-file-comparison",

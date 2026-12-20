@@ -38,6 +38,17 @@ We email you about 30 days and again about 7 days before each yearly renewal, wi
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
 See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
 
+Before sales, check both founding cohorts against those examples. Compare the checkout summary,
+account page and purchase confirmation with the dates and cancellation link in both reminder emails.
+Record the UK send dates and delivery events in the restricted rehearsal record. Verify that Stripe's
+upcoming-renewal and trial-ending emails are off in the target account. A payment receipt is separate.
+If a reminder fails, use the recovery steps below. Do not switch on a second sender.
+
+Standard yearly memberships use the same two windows. Monthly memberships use only the final
+window. The 175-day gap runs from the send time of a delivered monthly reminder for that subscription.
+It prevents repeats. Check the separate promise of at least one reminder every six months across
+short months and delayed deliveries before offering monthly billing.
+
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
 ## How a run works
@@ -140,8 +151,12 @@ the `users` row and cascades to the choices, action records, sends and deliverie
 - The next eligible run retries automatically. Refusals and bounces wait at least five minutes, increasing to
   six hours. An unknown outcome reuses the same key within 23 hours. Later retries use a fresh key. An accepted
   email without a delivery event becomes due again after 24 hours. The second reminder replaces the early one
-  when its window opens. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
-  visible to support even when no longer due.
+  when its window opens. Never resend a reminder on the UK renewal day, even before the charge, or after
+  cancellation. Unresolved failures remain visible to support even when no longer due.
+- Both run modes report a reminder returned after its window closes as `expired` and exclude it from the
+  send budget. If UK midnight passes during a claim, the claim still costs a slot. The job closes it
+  as `failed` without contacting the provider and reports `expired`. Record the missed window and
+  escalate it to Team 2. Check the next eligible notice separately.
 
 ## Support: staffed hours and a demonstrated deputy handover
 
@@ -162,7 +177,7 @@ with Ben alone. Keep paid sales within what one person can support.
    `key`, UK `lastSafeDay` and `reason`, without an email address. Dry runs predict last-day overflow
    and flag already missed deadlines even when the job has room to catch up (`overdue`).
    Send runs list unsent items on or past the last safe day, plus late sends (`sentLate`) and expired
-   corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
+   reminders or corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
    window replaces the early reminder or the renewal removes the final one.
 3. Act the same day. Check remaining provider quota, errors and delivery events. For a refusal or 429,
    fix the cause or wait for the provider retry interval. For an active claim or retry backoff, allow it to

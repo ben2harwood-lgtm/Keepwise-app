@@ -31,7 +31,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can interpret the advertising and selection cues in a fictional feed and choose what to do next.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What did the clips leave out? Who could you talk to if a feed leaves you feeling low? Say your plan aloud to someone."
         ]
       }
     ],
@@ -90,7 +93,7 @@
   "nodes": [
     {
       "id": "feed",
-      "prompt": "A fictional feed has a clip marked 'Ad' showing a tidy workbench, a cut-down studio tour, and an ordinary project update. The character is comparing the feed with their own room. What could they do?",
+      "prompt": "Recall first: what does an 'Ad' label tell you about a post? A fictional feed has a clip marked 'Ad' showing a tidy workbench, a cut-down studio tour, and an ordinary project update. The character is comparing the feed with their own room. What could they do?",
       "choices": [
         {
           "id": "assume",
@@ -99,14 +102,6 @@
           "nextNodeId": "context",
           "rationale": "A selected scene is incomplete evidence.",
           "kind": "repair"
-        },
-        {
-          "id": "inspect",
-          "text": "Look for the Ad label and ask what the framing leaves out.",
-          "feedback": "That separates the sales cue and visual choices from the character’s own experience.",
-          "nextNodeId": "context",
-          "rationale": "A visible disclosure and selected framing can be considered separately.",
-          "kind": "preferred"
         },
         {
           "id": "mute",
@@ -123,6 +118,14 @@
           "nextNodeId": "context",
           "rationale": "A response can address the experience without directing anger at someone.",
           "kind": "repair"
+        },
+        {
+          "id": "inspect",
+          "text": "Look for the Ad label and ask what the framing leaves out.",
+          "feedback": "That separates the sales cue and visual choices from the character’s own experience.",
+          "nextNodeId": "context",
+          "rationale": "A visible disclosure and selected framing can be considered separately.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -148,6 +151,14 @@
           "nextNodeId": "open",
           "rationale": "The character does not need to settle an unknown commercial relationship.",
           "kind": "uncertain"
+        },
+        {
+          "id": "context-unfollow-all",
+          "text": "Unfollow everyone in the feed.",
+          "kind": "uncertain",
+          "nextNodeId": "open",
+          "feedback": "Unfollowing can help your own feed. Try keeping the people who help you and mute the ones that leave you low.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -159,7 +170,7 @@
       "prompt": "A feed choice made",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You used a visible cue or chose what to give attention to while allowing for a selected view of somebody’s day.",
+      "feedback": "You used a visible cue or chose what to give attention to while allowing for a selected view of somebody’s day. Your plan: If a post makes me feel I am behind, then I look for the Ad label and remember it shows a chosen moment. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -167,7 +178,7 @@
       "prompt": "Context remains open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the unclear context unresolved and gave yourself a chance to step away.",
+      "feedback": "You left the unclear context unresolved and gave yourself a chance to step away. Your plan: If a post makes me feel I am behind, then I look for the Ad label and remember it shows a chosen moment. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

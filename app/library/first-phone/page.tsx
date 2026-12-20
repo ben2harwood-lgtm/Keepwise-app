@@ -29,7 +29,7 @@ export default async function FirstPhonePage() {
           <h1 className="page-title">The first phone: your first 72 hours.</h1>
           <p className="page-lede">
             Set up the phone together, agree the few rules that matter, then make
-            a calm adjustment after three days. Run each step&apos;s check as you go.
+            a calm adjustment after three days. Where a step has a check, run it as you go.
           </p>
           <div className="trust-rail">
             <span className="chip chip-green">For the first-phone stage</span>

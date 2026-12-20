@@ -19,7 +19,7 @@ test("both contact shots distinguish reading from connecting, with all captions 
   for (const { caption, sub } of SHOTS) {
     for (const wording of [caption, sub]) {
       assert.doesNotMatch(wording, /checker|checking messages|£|buy/i);
-      assert.ok(claims.some(c => c.wording === wording && c.status === "pending-ben" &&
+      assert.ok(claims.some(c => c.wording === wording && c.status === "approved" &&
         c.sources.includes("mobile/store/shots.cjs")), wording);
     }
   }
