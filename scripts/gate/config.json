@@ -47,7 +47,8 @@
     "/for-schools/kit": "Bulletin kit for editors: built dark (not on the launch list, so it returns 404) until Ben releases it, so there is nothing to check yet."
   },
   "darkRoutes": {
-    "$comment": "Pages built dark behind a default-off flag: they answer 404 even in the gate's LAUNCH_ALL=1 build. The gate checks only that each answers 404 in every view. Each needs a reason naming the flag, and must not be on the launch list (lib/launch.ts). A listed route that serves a page, or is on the launch list, fails: take it off when it is released. A key ending in / covers only the pages below it. Tier 1, unlike notYetGated."
+    "$comment": "Pages built dark behind a default-off flag: they answer 404 even in the gate's LAUNCH_ALL=1 build. The gate checks only that each answers 404 in every view. Each needs a reason naming the flag, and must not be on the launch list (lib/launch.ts). A listed route that serves a page, or is on the launch list, fails: take it off when it is released. A key ending in / covers only the pages below it. Tier 1, unlike notYetGated.",
+    "/member-example": "Member example page: closed by approvedForRelease = false in app/member-example/page.tsx until Ben releases it, and not on the launch list."
   },
   "gateSelfCheck": {
     "$comment": "A change to the gate itself touches no page, so it checks these instead (no worse than base), to prove the gate still runs, member sign-in included.",
