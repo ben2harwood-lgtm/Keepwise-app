@@ -15078,7 +15078,7 @@
     },
     {
       "id": "CLM-4912",
-      "wording": "Apple's Screen Time can block in-app purchases on a child's iPhone or iPad.",
+      "wording": "Apple's Screen Time can block in-app purchases billed by Apple on a child's iPhone or iPad.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15150,7 +15150,7 @@
     },
     {
       "id": "CLM-4918",
-      "wording": "Apple's Find My can locate a lost iPhone, even when it is offline, once it is turned on.",
+      "wording": "Apple's Find My can locate a lost iPhone once Find My iPhone is on, and the separate Find My network setting helps find it when it is offline.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15158,11 +15158,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "apple-help-find-my | Apple Support: How to turn on Find My on your iPhone, iPad or Mac https://support.apple.com/en-gb/102648. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "apple-help-find-my | Apple Support: How to turn on Find My on your iPhone, iPad or Mac https://support.apple.com/en-gb/102648. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4919",
-      "wording": "Apple's steps are Settings, your name, Find My, then turn on Find My iPhone; the Find My network uses nearby Apple devices to find an offline device.",
+      "wording": "Apple's steps are Settings, your name, Find My, then turn on Find My iPhone; to help find it when it is offline, turn on Find My network too.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15170,7 +15170,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "apple-help-find-my | Apple Support: How to turn on Find My on your iPhone, iPad or Mac https://support.apple.com/en-gb/102648. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "apple-help-find-my | Apple Support: How to turn on Find My on your iPhone, iPad or Mac https://support.apple.com/en-gb/102648. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4920",
@@ -15282,7 +15282,7 @@
     },
     {
       "id": "CLM-4929",
-      "wording": "Family Link shows a child's device location only when the device is on, connected and sharing.",
+      "wording": "Family Link shows a child's current device location only when the device is on, connected and sharing.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15290,7 +15290,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "google-help-family-link-location | Google For Families Help: Find and manage your child's location https://support.google.com/families/answer/7103413. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "google-help-family-link-location | Google For Families Help: Find and manage your child's location https://support.google.com/families/answer/7103413. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4930",
@@ -15342,7 +15342,7 @@
     },
     {
       "id": "CLM-4934",
-      "wording": "Google says Total silence stops alarms making noise, Alarms only lets them through, and repeat callers can be allowed through.",
+      "wording": "On Android 8.1 and earlier, Google says Total silence stops alarms making noise and Alarms only lets them through; repeat callers can be allowed through.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15350,7 +15350,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "google-help-android-dnd | Android Help: Limit interruptions with Modes and Do Not Disturb https://support.google.com/android/answer/9069335. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "google-help-android-dnd | Android Help: Limit interruptions with Modes and Do Not Disturb https://support.google.com/android/answer/9069335. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4935",
@@ -15450,7 +15450,7 @@
     },
     {
       "id": "CLM-4943",
-      "wording": "On YouTube supervised accounts, children on the older content settings can read comments but not post them.",
+      "wording": "On a supervised child account in the UK, the older content settings let children read comments but not post them.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15458,11 +15458,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "youtube-help-supervised-comments | YouTube Help: Video comments for supervised kid accounts https://support.google.com/youtube/answer/14323217. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "youtube-help-supervised-comments | YouTube Help: Video comments for supervised kid accounts https://support.google.com/youtube/answer/14323217. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4944",
-      "wording": "YouTube says supervised children on the Teens or Older teens settings can view comments but not post them, and comments are off on made-for-kids videos.",
+      "wording": "On a supervised child account, the Teenagers and Older teenagers settings let children read comments but not post them, and videos made for children have comments off.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15470,11 +15470,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "youtube-help-supervised-comments | YouTube Help: Video comments for supervised kid accounts https://support.google.com/youtube/answer/14323217. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "youtube-help-supervised-comments | YouTube Help: Video comments for supervised kid accounts https://support.google.com/youtube/answer/14323217. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4945",
-      "wording": "Parents can block particular YouTube channels for a supervised child.",
+      "wording": "On a computer, parents can block particular YouTube channels for a supervised child.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15482,7 +15482,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "youtube-help-block-channels | YouTube Help: Block channels for supervised kid accounts https://support.google.com/youtube/answer/13887963. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "youtube-help-block-channels | YouTube Help: Block channels for supervised kid accounts https://support.google.com/youtube/answer/13887963. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4946",
@@ -15522,7 +15522,7 @@
     },
     {
       "id": "CLM-4949",
-      "wording": "A supervised YouTube account is a parent-managed version of YouTube for children under the local age of consent.",
+      "wording": "A supervised child account lets a parent choose what a child under thirteen can watch on YouTube in the UK.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15530,7 +15530,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "youtube-help-supervised-accounts | YouTube For Families Help: What is a supervised kid account on YouTube? https://support.google.com/youtubekids/answer/10314940. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "youtube-help-supervised-accounts | YouTube For Families Help: What is a supervised kid account on YouTube? https://support.google.com/youtubekids/answer/10314940. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4950",
@@ -15630,7 +15630,7 @@
     },
     {
       "id": "CLM-4958",
-      "wording": "The NCSC says QR codes in emails and public places carry more risk than those in pubs and restaurants.",
+      "wording": "The NCSC says QR codes in emails and open spaces such as car parks carry more risk than those in pubs and restaurants.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15638,7 +15638,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ncsc-2024-qr-codes | National Cyber Security Centre: QR codes: what's the real risk? https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "ncsc-2024-qr-codes | National Cyber Security Centre: QR codes: what's the real risk? https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4959",
@@ -15666,7 +15666,7 @@
     },
     {
       "id": "CLM-4961",
-      "wording": "Anyone who has a Minecraft Realm's share link can join that Realm.",
+      "wording": "Anyone with a working Bedrock invite link to a Minecraft Realm can join that Realm.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15674,7 +15674,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "minecraft-realm-share-links | Minecraft: Invite players to a Realm using share links https://www.minecraft.net/en-us/realms/invite-using-share-links. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "minecraft-realm-share-links | Minecraft: Invite players to a Realm using share links https://www.minecraft.net/en-us/realms/invite-using-share-links. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4962",
@@ -15714,7 +15714,7 @@
     },
     {
       "id": "CLM-4965",
-      "wording": "The Gambling Commission says loot boxes whose items can't be cashed out are unlikely to count as licensable gambling.",
+      "wording": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if loot box rewards stay in the game and cannot be cashed out.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15722,11 +15722,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "gambling-commission-2017-loot-boxes | Gambling Commission: Loot boxes within video games https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "gambling-commission-2017-loot-boxes | Gambling Commission: Loot boxes within video games https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4966",
-      "wording": "The Commission said the key question is whether items won by chance count as money or money's worth, and that items that can't be cashed out are unlikely to be licensable gambling.",
+      "wording": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if the rewards stay in the game and cannot be cashed out; the key question is whether items won by chance count as money or money's worth.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15734,7 +15734,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "gambling-commission-2017-loot-boxes | Gambling Commission: Loot boxes within video games https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "gambling-commission-2017-loot-boxes | Gambling Commission: Loot boxes within video games https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4967",
@@ -15810,7 +15810,7 @@
     },
     {
       "id": "CLM-4973",
-      "wording": "MoneyHelper says Section 75 covers credit card purchases over £100 and up to £30,000, while debit card chargeback is a card-scheme agreement with a 120-day limit, not a legal right.",
+      "wording": "MoneyHelper says Section 75 covers eligible credit card purchases where the item costs over £100 and no more than £30,000; debit card chargeback is a card-scheme agreement, not a legal right, and its deadline is usually 120 days, so ask your card provider when yours starts.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15818,7 +15818,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "moneyhelper-section-75-chargeback | MoneyHelper: Section 75 and chargeback protection https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "moneyhelper-section-75-chargeback | MoneyHelper: Section 75 and chargeback protection https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4974",
@@ -15846,7 +15846,7 @@
     },
     {
       "id": "CLM-4976",
-      "wording": "Vinted says an order completes when the buyer confirms or two days after delivery, and the seller is paid within two days of completion.",
+      "wording": "For a private sale, Vinted says the order completes when the buyer confirms all is well, or two days after receipt if they report no problem; a reported problem must be resolved first, the balance can take two more days to update, payments are processed on working days, and Pro sellers have different rules.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15854,7 +15854,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "vinted-help-seller-paid | Vinted: Getting paid for a completed sale https://www.vinted.co.uk/help/235. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "vinted-help-seller-paid | Vinted: Getting paid for a completed sale https://www.vinted.co.uk/help/235. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4977",
@@ -15906,7 +15906,7 @@
     },
     {
       "id": "CLM-4981",
-      "wording": "The ICO says to give the organisation one month to respond, and to complain to the ICO if it doesn't sort things out or refuses to reply.",
+      "wording": "The ICO says to complain to the organisation first; it has 30 days to acknowledge the complaint and should investigate, keep you updated and explain the outcome without unjustified delay, and you can complain to the ICO if it ignores you or you're unhappy with the outcome.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -15914,7 +15914,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ico-make-a-complaint | Information Commissioner's Office: How to make a data protection complaint to an organisation https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "ico-make-a-complaint | Information Commissioner's Office: How to make a data protection complaint to an organisation https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-4982",
@@ -16130,7 +16130,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "whatsapp-help-group-admin | WhatsApp Help Centre: Group admin controls https://faq.whatsapp.com/902091421605313. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "whatsapp-help-group-admin | WhatsApp Help Centre: Group admin controls https://faq.whatsapp.com/902091421605313. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://faq.whatsapp.com/526742385997912"
     },
     {
       "id": "CLM-5000",
@@ -16182,7 +16182,7 @@
     },
     {
       "id": "CLM-5004",
-      "wording": "WhatsApp's help says its six-digit two-step PIN is being upgraded to a password and asks for a recovery email.",
+      "wording": "WhatsApp's help says its six-digit two-step PIN is being upgraded to a password, and you can add a recovery email.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16190,7 +16190,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "whatsapp-help-two-step | WhatsApp Help Centre: About two-step verification https://faq.whatsapp.com/1920866721452534. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "whatsapp-help-two-step | WhatsApp Help Centre: About two-step verification https://faq.whatsapp.com/1920866721452534. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://faq.whatsapp.com/1082491466048496"
     },
     {
       "id": "CLM-5005",
@@ -16242,7 +16242,7 @@
     },
     {
       "id": "CLM-5009",
-      "wording": "Roblox lets a linked parent set a monthly spending limit for a child.",
+      "wording": "Roblox lets a linked parent set a monthly spending limit for a child under thirteen.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16250,7 +16250,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "roblox-help-spending-limits | Roblox Help: Monthly spending limits https://en.help.roblox.com/hc/en-us/articles/55228551609620. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "roblox-help-spending-limits | Roblox Help: Monthly spending limits https://en.help.roblox.com/hc/en-us/articles/55228551609620. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5010",
@@ -16334,7 +16334,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "epic-help-friend-invites | Epic Games Help: Friend invite permission https://www.epicgames.com/help/c-5719365892123/a22547432?lang=en-US. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "epic-help-friend-invites | Epic Games Help: Friend invite permission https://www.epicgames.com/help/c-5719365892123/a22547432?lang=en-US. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://safety.epicgames.com/parental-controls"
     },
     {
       "id": "CLM-5017",
@@ -16406,7 +16406,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "nintendo-uk-friend-requests | Nintendo UK: Turning off friend requests https://www.nintendo.com/en-gb/Support/Troubleshooting/I-don-t-want-to-receive-friend-requests-How-do-I-turn-them-off-1208424.html. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "nintendo-uk-friend-requests | Nintendo UK: Turning off friend requests https://www.nintendo.com/en-gb/Support/Troubleshooting/I-don-t-want-to-receive-friend-requests-How-do-I-turn-them-off-1208424.html. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://www.nintendo.com/en-gb/Support/Troubleshooting/How-to-Manage-Approved-Friend-Settings-for-GameChat-2843774.html"
     },
     {
       "id": "CLM-5023",
@@ -16430,7 +16430,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "report-harmful-content-what-to-remember | Report Harmful Content (SWGfL): What to remember when reporting to us https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "report-harmful-content-what-to-remember | Report Harmful Content (SWGfL): What to remember when reporting to us https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://reportharmfulcontent.com/report/where-is-the-content-posted/"
     },
     {
       "id": "CLM-5025",
@@ -16446,7 +16446,7 @@
     },
     {
       "id": "CLM-5026",
-      "wording": "In the UK, children can give their own consent to many online services' use of their data from age thirteen.",
+      "wording": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from thirteen.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16454,11 +16454,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ico-children-uk-gdpr-consent | Information Commissioner's Office: What are the rules about an ISS and consent? https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-are-the-rules-about-an-iss-and-consent. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ico-children-uk-gdpr-consent | Information Commissioner's Office: What are the rules about an ISS and consent? https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-are-the-rules-about-an-iss-and-consent. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5027",
-      "wording": "The ICO says Article 8 of the UK GDPR sets the age at 13, below which an adult with parental responsibility must consent; section 9 of the Data Protection Act 2018 makes an exception for online counselling and preventive services.",
+      "wording": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from 13; below 13, someone with parental responsibility must give or authorise consent, and online counselling and preventive services have an exception.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16466,7 +16466,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ico-children-uk-gdpr-consent | Information Commissioner's Office: What are the rules about an ISS and consent? https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-are-the-rules-about-an-iss-and-consent. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ico-children-uk-gdpr-consent | Information Commissioner's Office: What are the rules about an ISS and consent? https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-are-the-rules-about-an-iss-and-consent. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5028",
@@ -16506,7 +16506,7 @@
     },
     {
       "id": "CLM-5031",
-      "wording": "The fix list names a March 2025 update; this record is the August 2024 page, which needs checking against it.",
+      "wording": "The ICO described further changes in a March 2025 update.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16514,7 +16514,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ico-2024-childrens-code-progress | Information Commissioner's Office: Children's code strategy progress update https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/children-s-code-strategy-progress-update/. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ico-2024-childrens-code-progress | Information Commissioner's Office: Children's code strategy progress update https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/children-s-code-strategy-progress-update/. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/protecting-childrens-privacy-online-our-childrens-code-strategy/children-s-code-strategy-progress-update-march-2025/"
     },
     {
       "id": "CLM-5032",
@@ -16566,7 +16566,7 @@
     },
     {
       "id": "CLM-5036",
-      "wording": "Eligible organisations, not individuals, can bring super-complaints about online services to Ofcom.",
+      "wording": "Only eligible organisations, not individuals, can bring super-complaints about online services to Ofcom.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16574,11 +16574,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ofcom-super-complaints | Ofcom: Online safety super-complaints https://www.ofcom.org.uk/online-safety/online-safety-super-complaints. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ofcom-super-complaints | Ofcom: Online safety super-complaints https://www.ofcom.org.uk/online-safety/online-safety-super-complaints. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5037",
-      "wording": "Ofcom says only eligible organisations that represent users or the public, act independently and have online safety expertise can make super-complaints.",
+      "wording": "Ofcom says only eligible organisations can make super-complaints, including that they represent users or the public and act independently; check Ofcom's full criteria before applying.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16586,7 +16586,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ofcom-super-complaints | Ofcom: Online safety super-complaints https://www.ofcom.org.uk/online-safety/online-safety-super-complaints. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ofcom-super-complaints | Ofcom: Online safety super-complaints https://www.ofcom.org.uk/online-safety/online-safety-super-complaints. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5038",
@@ -16626,7 +16626,7 @@
     },
     {
       "id": "CLM-5041",
-      "wording": "In Northern Ireland, school governors must set out measures on bullying in school and on the way to and from school.",
+      "wording": "In Northern Ireland, governors of grant-aided schools must set measures on bullying involving their pupils at school, on the way to and from school, and in other supervised settings.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16634,11 +16634,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ni-2016-addressing-bullying-act-s2 | legislation.gov.uk: Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2 https://www.legislation.gov.uk/nia/2016/25/section/2. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ni-2016-addressing-bullying-act-s2 | legislation.gov.uk: Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2 https://www.legislation.gov.uk/nia/2016/25/section/2. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5042",
-      "wording": "Section 2 requires boards of governors to set measures for bullying on school premises, travelling to and from school and under staff control, and lets them consider online bullying outside those settings where it affects the pupil's education.",
+      "wording": "Section 2 requires governors of grant-aided schools to set measures on bullying involving registered pupils on the premises during the school day, travelling to and from school in term, under staff supervision, and during education the school arranges elsewhere; they can also address bullying elsewhere, including online, if it is likely to harm a pupil's education at the school.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16646,7 +16646,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "ni-2016-addressing-bullying-act-s2 | legislation.gov.uk: Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2 https://www.legislation.gov.uk/nia/2016/25/section/2. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet."
+      "evidence": "ni-2016-addressing-bullying-act-s2 | legislation.gov.uk: Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2 https://www.legislation.gov.uk/nia/2016/25/section/2. Checked on 2026-12-20 by Claude, or from Astra's answer-bank review where the page blocks automated reading (see the record's checks). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5043",
@@ -16722,7 +16722,7 @@
     },
     {
       "id": "CLM-5049",
-      "wording": "An iPhone user can lock an app behind Face ID or hide it in a hidden folder.",
+      "wording": "An iPhone user can lock some apps behind Face ID or hide them in a hidden folder.",
       "sources": ["content/research/library/official-help.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16730,7 +16730,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The page changes or is removed, or a recheck finds the summary no longer matches.",
-      "evidence": "apple-help-lock-hide-app | Apple Support: Lock or hide an app on iPhone https://support.apple.com/en-gb/guide/iphone/iph00f208d05/27/ios/27. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet."
+      "evidence": "apple-help-lock-hide-app | Apple Support: Lock or hide an app on iPhone https://support.apple.com/en-gb/guide/iphone/iph00f208d05/27/ios/27. Page read by Claude on 2026-12-20 (summary page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5050",
@@ -16842,7 +16842,7 @@
     },
     {
       "id": "CLM-5059",
-      "wording": "Parents who gave teens the least freedom were the most likely to use monitoring apps, and more control went with more online risks, not fewer.",
+      "wording": "In a US survey of parents and teens, parents who gave teens the least freedom were the most likely to use monitoring apps, and more control went with more online risks.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16850,11 +16850,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet."
+      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5060",
-      "wording": "In a survey of 215 parents and their teens aged 13 to 17, parents who granted the least autonomy were the most likely to use parental control apps, and more parental control was associated with more online risks, not fewer.",
+      "wording": "In a US survey of 215 parents and their teens aged 13 to 17, parents who granted the least autonomy were the most likely to use parental control apps, and more parental control was associated with more online risks; the survey cannot say whether more control led to more risk.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16862,7 +16862,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet."
+      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://stirlab.org/wp-content/uploads/2018/06/2018_Ghosh_MatterofControlorSafety.pdf"
     },
     {
       "id": "CLM-5061",
@@ -16878,7 +16878,7 @@
     },
     {
       "id": "CLM-5062",
-      "wording": "Parents and teens volunteered online and weren't a random sample.",
+      "wording": "Researchers recruited US parents and teenagers through an online survey panel.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16886,11 +16886,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet."
+      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems: A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices https://doi.org/10.1145/3173574.3173768. Read by Claude on 2026-12-20 (abstract). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review. Also: https://stirlab.org/wp-content/uploads/2018/06/2018_Ghosh_MatterofControlorSafety.pdf"
     },
     {
       "id": "CLM-5063",
-      "wording": "Even a simple extra sign-in check, such as a code sent by text, stopped most attempts to take over Google accounts, and phone prompts stopped more.",
+      "wording": "In Google's research on its own accounts, prompts on a phone blocked more targeted takeover attempts than codes sent by text.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16898,7 +16898,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5064",
@@ -16914,7 +16914,7 @@
     },
     {
       "id": "CLM-5065",
-      "wording": "A company blog post about Google accounts, not a peer-reviewed paper.",
+      "wording": "A company blog summary of research on Google accounts.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16922,11 +16922,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5066",
-      "wording": "The figures are from 2019, and attackers' methods have changed since.",
+      "wording": "These figures may be different today.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16934,11 +16934,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "thomas-2019-basic-account-security | Google Security Blog: New research: How effective is basic account hygiene at preventing hijacking https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5067",
-      "wording": "Phone ownership jumps as UK children start secondary school, and more than half of children now use AI.",
+      "wording": "Ofcom found a jump in smartphone ownership between ages ten and eleven, and more than half of UK eight to seventeen-year-olds use AI.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16946,11 +16946,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "ofcom-2026-childrens-online-experiences | Ofcom: Younger phone owners, the rise of AI, and consumption over creation: our latest look at UK children's media lives https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "ofcom-2026-childrens-online-experiences | Ofcom: Younger phone owners, the rise of AI, and consumption over creation: our latest look at UK children's media lives https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5068",
-      "wording": "Ofcom found phone ownership rises from 56% of 10-year-olds to 83% of 11-year-olds, and that 56% of 8 to 17-year-olds use AI, rising to 66% of 16 to 17-year-olds.",
+      "wording": "In Ofcom's UK survey, 56% of 10-year-olds and 83% of 11-year-olds owned a smartphone; among 8- to 17-year-olds, 56% used AI, rising to 66% among 16- and 17-year-olds.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16958,7 +16958,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "ofcom-2026-childrens-online-experiences | Ofcom: Younger phone owners, the rise of AI, and consumption over creation: our latest look at UK children's media lives https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "ofcom-2026-childrens-online-experiences | Ofcom: Younger phone owners, the rise of AI, and consumption over creation: our latest look at UK children's media lives https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5069",
@@ -16986,7 +16986,7 @@
     },
     {
       "id": "CLM-5071",
-      "wording": "Most Australian children aged ten to seventeen have used an AI assistant, and one in five users had an exchange that may have been inappropriate or harmful.",
+      "wording": "One in five Australian children aged ten to seventeen who had tried an AI assistant or companion reported a potentially harmful or inappropriate interaction.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -16994,7 +16994,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "esafety-2026-talking-to-machines | eSafety Commissioner: Talking to machines: Children's experiences with AI assistants and companions https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "esafety-2026-talking-to-machines | eSafety Commissioner: Talking to machines: Children's experiences with AI assistants and companions https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5072",
@@ -17034,7 +17034,7 @@
     },
     {
       "id": "CLM-5075",
-      "wording": "Fewer than half of Australian children who had a harmful experience online talked to anyone about it, and they told more often when parents invited them to.",
+      "wording": "Fewer than half of the Australian children who experienced online harm spoke to someone about it, and those whose parents encouraged them to talk were more likely to tell someone.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -17042,11 +17042,11 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "esafety-2026-who-knows-who-helps | eSafety Commissioner: Who knows, who helps: children's help-seeking after harmful online experiences https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "esafety-2026-who-knows-who-helps | eSafety Commissioner: Who knows, who helps: children's help-seeking after harmful online experiences https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5076",
-      "wording": "In a national survey of 3,454 children aged 10 to 17, under half spoke with someone after their most recent or most impactful harmful online experience, and children whose parents encouraged them to talk about unsafe situations were more likely to tell.",
+      "wording": "Fewer than half of the children who experienced online harm spoke to someone about the incident they described; children whose parents encouraged them to talk were more likely to tell someone.",
       "sources": ["content/research/library/answer-bank-studies.json"],
       "surfaces": ["/research"],
       "kind": "sources",
@@ -17054,7 +17054,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected or retracted, or a recheck finds the summary no longer matches.",
-      "evidence": "esafety-2026-who-knows-who-helps | eSafety Commissioner: Who knows, who helps: children's help-seeking after harmful online experiences https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet."
+      "evidence": "esafety-2026-who-knows-who-helps | eSafety Commissioner: Who knows, who helps: children's help-seeking after harmful online experiences https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps. Read by Claude on 2026-12-20 (summary-page). Ben has not checked it yet. Revised 20 Dec 2026 after Astra's round 2 review."
     },
     {
       "id": "CLM-5077",
@@ -17463,6 +17463,66 @@
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-5111",
+      "wording": "This US survey measured both things at one point in time, so it cannot show which came first.",
+      "sources": ["content/research/library/answer-bank-studies.json"],
+      "surfaces": ["/research"],
+      "kind": "sources",
+      "scope": "Research hub certainty explanation for a study or report, as shown on /research.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected or retracted, or a recheck finds the explanation no longer matches.",
+      "evidence": "ghosh-2018-parental-monitoring-apps-teens | Certainty explanation worded by Astra's round 2 review (20 Dec 2026). Ben has not checked it yet."
+    },
+    {
+      "id": "CLM-5112",
+      "wording": "Google reported these results for its own accounts in 2019. Results today may differ.",
+      "sources": ["content/research/library/answer-bank-studies.json"],
+      "surfaces": ["/research"],
+      "kind": "sources",
+      "scope": "Research hub certainty explanation for a study or report, as shown on /research.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected or retracted, or a recheck finds the explanation no longer matches.",
+      "evidence": "thomas-2019-basic-account-security | Certainty explanation worded by Astra's round 2 review (20 Dec 2026). Ben has not checked it yet."
+    },
+    {
+      "id": "CLM-5113",
+      "wording": "These UK figures rely on answers from children and parents.",
+      "sources": ["content/research/library/answer-bank-studies.json"],
+      "surfaces": ["/research"],
+      "kind": "sources",
+      "scope": "Research hub certainty explanation for a study or report, as shown on /research.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected or retracted, or a recheck finds the explanation no longer matches.",
+      "evidence": "ofcom-2026-childrens-online-experiences | Certainty explanation worded by Astra's round 2 review (20 Dec 2026). Ben has not checked it yet."
+    },
+    {
+      "id": "CLM-5114",
+      "wording": "Children in Australia described their experiences in one online survey.",
+      "sources": ["content/research/library/answer-bank-studies.json"],
+      "surfaces": ["/research"],
+      "kind": "sources",
+      "scope": "Research hub certainty explanation for a study or report, as shown on /research.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected or retracted, or a recheck finds the explanation no longer matches.",
+      "evidence": "esafety-2026-talking-to-machines | Certainty explanation worded by Astra's round 2 review (20 Dec 2026). Ben has not checked it yet."
+    },
+    {
+      "id": "CLM-5115",
+      "wording": "This Australian survey cannot tell us whether encouragement caused children to speak up.",
+      "sources": ["content/research/library/answer-bank-studies.json"],
+      "surfaces": ["/research"],
+      "kind": "sources",
+      "scope": "Research hub certainty explanation for a study or report, as shown on /research.",
+      "owner": "Research hub (evidence library)",
+      "status": "pending-ben",
+      "withdrawWhen": "The source is corrected or retracted, or a recheck finds the explanation no longer matches.",
+      "evidence": "esafety-2026-who-knows-who-helps | Certainty explanation worded by Astra's round 2 review (20 Dec 2026). Ben has not checked it yet."
     },
     {
       "id": "CLM-4040",

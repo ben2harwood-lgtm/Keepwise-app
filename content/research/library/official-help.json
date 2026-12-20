@@ -243,7 +243,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Apple's Screen Time can block in-app purchases on a child's iPhone or iPad.",
+   "headline": "Apple's Screen Time can block in-app purchases billed by Apple on a child's iPhone or iPad.",
    "authors": "Apple Support",
    "venue": "Apple Support",
    "caveats": [
@@ -399,7 +399,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Apple's Find My can locate a lost iPhone, even when it is offline, once it is turned on.",
+   "headline": "Apple's Find My can locate a lost iPhone once Find My iPhone is on, and the separate Find My network setting helps find it when it is offline.",
    "authors": "Apple Support",
    "venue": "Apple Support",
    "caveats": [
@@ -413,7 +413,7 @@
    "claims": [
     {
      "id": "apple-help-find-my-1",
-     "statement": "Apple's steps are Settings, your name, Find My, then turn on Find My iPhone; the Find My network uses nearby Apple devices to find an offline device.",
+     "statement": "Apple's steps are Settings, your name, Find My, then turn on Find My iPhone; to help find it when it is offline, turn on Find My network too.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -674,7 +674,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Family Link shows a child's device location only when the device is on, connected and sharing.",
+   "headline": "Family Link shows a child's current device location only when the device is on, connected and sharing.",
    "authors": "Google For Families Help",
    "venue": "Google For Families Help",
    "caveats": [
@@ -797,7 +797,7 @@
    "claims": [
     {
      "id": "google-help-android-dnd-1",
-     "statement": "Google says Total silence stops alarms making noise, Alarms only lets them through, and repeat callers can be allowed through.",
+     "statement": "On Android 8.1 and earlier, Google says Total silence stops alarms making noise and Alarms only lets them through; repeat callers can be allowed through.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -981,7 +981,7 @@
    "title": "Video comments for supervised kid accounts",
    "publisher": "YouTube Help",
    "published": "2026",
-   "url": "https://support.google.com/youtube/answer/14323217",
+   "url": "https://support.google.com/youtube/answer/14323217?hl=en-GB",
    "kind": "official-advice",
    "where": "International",
    "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
@@ -996,7 +996,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "On YouTube supervised accounts, children on the older content settings can read comments but not post them.",
+   "headline": "On a supervised child account in the UK, the older content settings let children read comments but not post them.",
    "authors": "YouTube Help",
    "venue": "YouTube Help",
    "caveats": [
@@ -1010,7 +1010,7 @@
    "claims": [
     {
      "id": "youtube-help-supervised-comments-1",
-     "statement": "YouTube says supervised children on the Teens or Older teens settings can view comments but not post them, and comments are off on made-for-kids videos.",
+     "statement": "On a supervised child account, the Teenagers and Older teenagers settings let children read comments but not post them, and videos made for children have comments off.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -1050,7 +1050,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Parents can block particular YouTube channels for a supervised child.",
+   "headline": "On a computer, parents can block particular YouTube channels for a supervised child.",
    "authors": "YouTube Help",
    "venue": "YouTube Help",
    "caveats": [
@@ -1155,7 +1155,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "A supervised YouTube account is a parent-managed version of YouTube for children under the local age of consent.",
+   "headline": "A supervised child account lets a parent choose what a child under thirteen can watch on YouTube in the UK.",
    "authors": "YouTube For Families Help",
    "venue": "YouTube For Families Help",
    "caveats": [
@@ -1299,7 +1299,7 @@
    "id": "ncsc-second-hand-devices",
    "title": "Guidance for buying and selling second-hand devices",
    "publisher": "National Cyber Security Centre",
-   "published": "2022-11-07",
+   "published": "2020-12-28",
    "url": "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices",
    "kind": "official-advice",
    "where": "United Kingdom",
@@ -1312,7 +1312,7 @@
     "parents",
     "all"
    ],
-   "year": 2022,
+   "year": 2020,
    "design": "guidance",
    "country": "United Kingdom",
    "headline": "The NCSC advises erasing a device before selling it and avoiding second-hand phones that no longer get updates.",
@@ -1367,7 +1367,7 @@
    "year": 2024,
    "design": "guidance",
    "country": "United Kingdom",
-   "headline": "The NCSC says QR codes in emails and public places carry more risk than those in pubs and restaurants.",
+   "headline": "The NCSC says QR codes in emails and open spaces such as car parks carry more risk than those in pubs and restaurants.",
    "authors": "National Cyber Security Centre",
    "venue": "National Cyber Security Centre",
    "caveats": [
@@ -1421,7 +1421,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Anyone who has a Minecraft Realm's share link can join that Realm.",
+   "headline": "Anyone with a working Bedrock invite link to a Minecraft Realm can join that Realm.",
    "authors": "Minecraft",
    "venue": "Minecraft",
    "caveats": [
@@ -1529,7 +1529,7 @@
    "year": 2017,
    "design": "guidance",
    "country": "Great Britain",
-   "headline": "The Gambling Commission says loot boxes whose items can't be cashed out are unlikely to count as licensable gambling.",
+   "headline": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if loot box rewards stay in the game and cannot be cashed out.",
    "authors": "Gambling Commission",
    "venue": "Gambling Commission",
    "caveats": [
@@ -1543,7 +1543,7 @@
    "claims": [
     {
      "id": "gambling-commission-2017-loot-boxes-1",
-     "statement": "The Commission said the key question is whether items won by chance count as money or money's worth, and that items that can't be cashed out are unlikely to be licensable gambling.",
+     "statement": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if the rewards stay in the game and cannot be cashed out; the key question is whether items won by chance count as money or money's worth.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "Great Britain",
@@ -1619,7 +1619,7 @@
    "id": "ofcom-2026-scam-calls-texts",
    "title": "What to do about a scam call, text or message",
    "publisher": "Ofcom",
-   "published": "2026-08-24",
+   "published": "2026-07-15",
    "url": "https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message",
    "kind": "official-advice",
    "where": "United Kingdom",
@@ -1700,7 +1700,7 @@
    "claims": [
     {
      "id": "moneyhelper-section-75-chargeback-1",
-     "statement": "MoneyHelper says Section 75 covers credit card purchases over £100 and up to £30,000, while debit card chargeback is a card-scheme agreement with a 120-day limit, not a legal right.",
+     "statement": "MoneyHelper says Section 75 covers eligible credit card purchases where the item costs over £100 and no more than £30,000; debit card chargeback is a card-scheme agreement, not a legal right, and its deadline is usually 120 days, so ask your card provider when yours starts.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -1753,7 +1753,7 @@
    "claims": [
     {
      "id": "vinted-help-seller-paid-1",
-     "statement": "Vinted says an order completes when the buyer confirms or two days after delivery, and the seller is paid within two days of completion.",
+     "statement": "For a private sale, Vinted says the order completes when the buyer confirms all is well, or two days after receipt if they report no problem; a reported problem must be resolved first, the balance can take two more days to update, payments are processed on working days, and Pro sellers have different rules.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -1862,7 +1862,7 @@
    "claims": [
     {
      "id": "ico-make-a-complaint-1",
-     "statement": "The ICO says to give the organisation one month to respond, and to complain to the ICO if it doesn't sort things out or refuses to reply.",
+     "statement": "The ICO says to complain to the organisation first; it has 30 days to acknowledge the complaint and should investigate, keep you updated and explain the outcome without unjustified delay, and you can complain to the ICO if it ignores you or you're unhappy with the outcome.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -1885,7 +1885,7 @@
    "id": "dfe-2026-mobile-phones-in-schools",
    "title": "Mobile phones in schools",
    "publisher": "Department for Education",
-   "published": "2026-06-29",
+   "published": "2024-02-19",
    "url": "https://www.gov.uk/government/publications/mobile-phones-in-schools",
    "kind": "official-advice",
    "where": "England",
@@ -1901,7 +1901,7 @@
     "14-17",
     "parents"
    ],
-   "year": 2026,
+   "year": 2024,
    "design": "guidance",
    "country": "England",
    "headline": "The Department for Education's guidance on phones in schools is now statutory in England.",
@@ -1993,7 +1993,7 @@
    "id": "ncsc-recovering-hacked-account",
    "title": "Recovering a hacked account",
    "publisher": "National Cyber Security Centre",
-   "published": "2026",
+   "published": "2018-12-17",
    "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
    "kind": "official-advice",
    "where": "United Kingdom",
@@ -2005,7 +2005,7 @@
     "parents",
     "all"
    ],
-   "year": 2026,
+   "year": 2018,
    "design": "guidance",
    "country": "United Kingdom",
    "headline": "The NCSC sets out the steps to take back a hacked account, in order.",
@@ -2397,7 +2397,7 @@
    "claims": [
     {
      "id": "whatsapp-help-two-step-1",
-     "statement": "WhatsApp's help says its six-digit two-step PIN is being upgraded to a password and asks for a recovery email.",
+     "statement": "WhatsApp's help says its six-digit two-step PIN is being upgraded to a password, and you can add a recovery email.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -2529,7 +2529,7 @@
    "title": "Monthly spending limits",
    "publisher": "Roblox Help",
    "published": "2026",
-   "url": "https://en.help.roblox.com/hc/en-us/articles/55228551609620",
+   "url": "https://en.help.roblox.com/hc/en-us/articles/55228551609620-Monthly-Spending-Limits",
    "kind": "official-advice",
    "where": "International",
    "method": "Official help or guidance page from Roblox Help, read on 2026-12-20.",
@@ -2546,7 +2546,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "Roblox lets a linked parent set a monthly spending limit for a child.",
+   "headline": "Roblox lets a linked parent set a monthly spending limit for a child under thirteen.",
    "authors": "Roblox Help",
    "venue": "Roblox Help",
    "caveats": [
@@ -2746,7 +2746,7 @@
    "title": "Paid random items",
    "publisher": "Epic Games Help",
    "published": "2026",
-   "url": "https://www.epicgames.com/help/c-34254770/c-39122868/a10044230",
+   "url": "https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US",
    "kind": "official-advice",
    "where": "United Kingdom",
    "method": "Official help or guidance page from Epic Games Help, read on 2026-12-20.",
@@ -2980,7 +2980,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "United Kingdom",
-   "headline": "In the UK, children can give their own consent to many online services' use of their data from age thirteen.",
+   "headline": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from thirteen.",
    "authors": "Information Commissioner's Office",
    "venue": "Information Commissioner's Office",
    "caveats": [
@@ -2994,7 +2994,7 @@
    "claims": [
     {
      "id": "ico-children-uk-gdpr-consent-1",
-     "statement": "The ICO says Article 8 of the UK GDPR sets the age at 13, below which an adult with parental responsibility must consent; section 9 of the Data Protection Act 2018 makes an exception for online counselling and preventive services.",
+     "statement": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from 13; below 13, someone with parental responsibility must give or authorise consent, and online counselling and preventive services have an exception.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -3038,7 +3038,7 @@
    "authors": "Information Commissioner's Office",
    "venue": "Information Commissioner's Office",
    "caveats": [
-    "The fix list names a March 2025 update; this record is the August 2024 page, which needs checking against it."
+    "The ICO described further changes in a March 2025 update."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -3178,7 +3178,7 @@
    "id": "ofcom-super-complaints",
    "title": "Online safety super-complaints",
    "publisher": "Ofcom",
-   "published": "2026-02-10",
+   "published": "2026-01-02",
    "url": "https://www.ofcom.org.uk/online-safety/online-safety-super-complaints",
    "kind": "official-advice",
    "where": "United Kingdom",
@@ -3193,7 +3193,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "United Kingdom",
-   "headline": "Eligible organisations, not individuals, can bring super-complaints about online services to Ofcom.",
+   "headline": "Only eligible organisations, not individuals, can bring super-complaints about online services to Ofcom.",
    "authors": "Ofcom",
    "venue": "Ofcom",
    "caveats": [
@@ -3207,7 +3207,7 @@
    "claims": [
     {
      "id": "ofcom-super-complaints-1",
-     "statement": "Ofcom says only eligible organisations that represent users or the public, act independently and have online safety expertise can make super-complaints.",
+     "statement": "Ofcom says only eligible organisations can make super-complaints, including that they represent users or the public and act independently; check Ofcom's full criteria before applying.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -3304,7 +3304,7 @@
    "year": 2016,
    "design": "guidance",
    "country": "Northern Ireland",
-   "headline": "In Northern Ireland, school governors must set out measures on bullying in school and on the way to and from school.",
+   "headline": "In Northern Ireland, governors of grant-aided schools must set measures on bullying involving their pupils at school, on the way to and from school, and in other supervised settings.",
    "authors": "legislation.gov.uk",
    "venue": "legislation.gov.uk",
    "caveats": [
@@ -3319,7 +3319,7 @@
    "claims": [
     {
      "id": "ni-2016-addressing-bullying-act-s2-1",
-     "statement": "Section 2 requires boards of governors to set measures for bullying on school premises, travelling to and from school and under staff control, and lets them consider online bullying outside those settings where it affects the pupil's education.",
+     "statement": "Section 2 requires governors of grant-aided schools to set measures on bullying involving registered pupils on the premises during the school day, travelling to and from school in term, under staff supervision, and during education the school arranges elsewhere; they can also address bullying elsewhere, including online, if it is likely to harm a pupil's education at the school.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "Northern Ireland",
@@ -3398,7 +3398,7 @@
    "id": "welsh-gov-challenging-bullying",
    "title": "Challenging bullying (rights, respect, equality): guidance for schools",
    "publisher": "Welsh Government",
-   "published": "2026-09-11",
+   "published": "2019-11-06",
    "url": "https://www.gov.wales/challenging-bullying-rights-respect-equality-guidance-schools",
    "kind": "official-advice",
    "where": "Wales",
@@ -3414,7 +3414,7 @@
     "14-17",
     "parents"
    ],
-   "year": 2026,
+   "year": 2019,
    "design": "guidance",
    "country": "Wales",
    "headline": "The Welsh Government publishes anti-bullying guidance for schools in Wales.",
@@ -3472,7 +3472,7 @@
    "year": 2026,
    "design": "guidance",
    "country": "International",
-   "headline": "An iPhone user can lock an app behind Face ID or hide it in a hidden folder.",
+   "headline": "An iPhone user can lock some apps behind Face ID or hide them in a hidden folder.",
    "authors": "Apple Support",
    "venue": "Apple Support",
    "caveats": [

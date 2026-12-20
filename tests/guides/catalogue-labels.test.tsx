@@ -14,6 +14,7 @@ import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
 import { getGuide, getGuides, type Guide } from "../../lib/guides";
 import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
 import { apps } from "../../lib/first-phone/facts";
+import { byType } from "../../lib/content";
 import * as release from "../../lib/release";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
@@ -47,6 +48,21 @@ describe("catalogue evidence labels", () => {
       check(`/apps/${entry.slug}`, renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
     }
     for (const guide of getGuides()) check(`/guides/${guide.slug}`, await renderGuide(guide));
+  });
+
+  // The signed-out gate cannot reach member pages, so check the signed-in platform guides here too.
+  it("checks the rendered claims on every signed-in platform guide", async () => {
+    vi.stubGlobal("React", React);
+    const problems: string[] = [];
+    for (const doc of byType("platform")) {
+      const remote = mdx.Mdx({ source: doc.body }).props.children;
+      const body = await MDXRemote(remote.props);
+      vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div>{body}</div>);
+      const html = renderToStaticMarkup(await PlatformPage({ params: Promise.resolve({ slug: doc.slug }) }));
+      const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
+      problems.push(...checkRenderedClaims(`/library/platforms/${doc.slug}`, copy, claims));
+    }
+    expect(problems).toEqual([]);
   });
 
   it("shows evidence only for guides the catalogue can open", () => {
