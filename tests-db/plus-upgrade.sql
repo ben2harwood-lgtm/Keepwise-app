@@ -4,6 +4,7 @@ declare subject uuid; adult uuid; i billing_intents; s billing_subscriptions; fa
   starts timestamptz; stops timestamptz; changed timestamptz; refunded timestamptz;
   paid jsonb; refund jsonb; cancel jsonb; ends timestamptz; restore boolean; wording text;
   prepared jsonb; duplicate jsonb; attempt text; unrelated bigint;
+  cancel_key text; claim uuid;
 begin
   foreach restore in array array[true,false] loop
     subject := gen_random_uuid();
@@ -35,6 +36,18 @@ begin
     end;
     -- A paid first year aligned to 365 UK days can still be trialing at collection.
     update billing_subscriptions set status = 'trialing' where id = s.id;
+    -- The request is accepted before Stripe or the subscription flag has changed.
+    select a.key into strict cancel_key from kwn_request_cancellation(adult, s.id, 'cancel', 'account', now(), null, null, true) a;
+    begin
+      perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+      raise exception 'accepted upgrade during pending cancellation';
+    exception when raise_exception then
+      if sqlerrm <> 'upgrade_unavailable' then raise; end if;
+    end;
+    claim := gen_random_uuid();
+    if kwn_complete_cancellation(cancel_key, stops, false) is not true then raise exception 'cancellation failed'; end if;
+    if kwn_resume(adult, s.id, claim) is not true then raise exception 'resume failed'; end if;
+    if kwn_release_renewal(s.id, claim) is not true then raise exception 'release failed'; end if;
     prepared := kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
     if not exists(select 1 from billing_subscriptions where id = s.id and family_invoice = family
       and upgrade_request_id::text = prepared->>'attempt' and prepared->'retry' = 'false'::jsonb
@@ -130,6 +143,18 @@ begin
       or not exists(select 1 from kwn_due_renewals(ends - interval '2 days', 30, 7, 175)
         where subscription_id = s.id and plan = 'plus-year' and anchor_at = ends) then
       raise exception 'wrong notice or receipt';
+    end if;
+
+    if not exists(select 1 from kwn_due_confirmations(changed) c
+      join kwn_payment_dates p on p.invoice_id = c.invoice_id
+      join kwn_due_renewals(ends - interval '2 days', 30, 7, 175) r on r.subscription_id = c.subscription_id
+      where c.invoice_id = plus and c.contract_made = starts and c.contract_made = p.contract_made
+        and c.contract_made = r.contract_made and p.renewal and p.renewed_at = changed and c.paid_at = changed) then
+      raise exception 'Plus confirmation must share the Family cohort and use the upgrade payment for its own window';
+    end if;
+    if not exists(select 1 from kwn_due_confirmations(changed) c where c.invoice_id = plus
+      and not c.refunded and c.membership = 'renews' and c.membership_until = ends and c.upgrade_family_end = stops) then
+      raise exception 'Plus confirmation lost the original Family end date before refund';
     end if;
 
     refund := jsonb_build_object('version',1,'id','evt_refund' || plus,'kind','invoice_refunded','subscription',s.provider_subscription,

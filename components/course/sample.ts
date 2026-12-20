@@ -1,14 +1,16 @@
+import { help } from "./hints";
 import { hmm, ok, type Route } from "./types";
 
 export const PRACTICE = "Fictional practice. No call or message is sent.";
 
 // A standalone shared challenge. Keep the full sessions and their progress separate.
 export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
-  name: "Three-minute sample",
+  name: "Short practice round",
   how: "Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
   steps: [
     {
       kind: "choice",
+      ...help.voucher,
       title: "What would you do first?",
       message: {
         from: "Pat from your team (new number)",
@@ -26,6 +28,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
     },
     {
       kind: "contacts",
+      ...help.contact,
       title: "Which number would you try?",
       lead: "Point to one entry in the pretend phone.",
       contacts: [
@@ -39,6 +42,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
     },
     {
       kind: "choice",
+      ...help.ordinary,
       title: "What about this one?",
       message: { from: "Pat in the usual team chat", text: "For next season, would you like stripes or plain shirts?" },
       options: [

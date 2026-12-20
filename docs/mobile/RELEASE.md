@@ -1,6 +1,7 @@
 # Releasing the apps
 
-Status (7 Dec 2026): code and unsigned CI builds ready. Store accounts not created yet (Ben).
+**Status (17 Dec 2026):** Apple Developer enrolled (organisation). Google Play sign-up in progress. Signed builds: see below. Still outstanding: Ben's real-device checks and an approved account deletion route are outstanding.
+Do not submit the drafts or use the reviewer notes below while these holds remain.
 
 ## What Ben does (spends money or signs agreements)
 
@@ -8,26 +9,50 @@ Status (7 Dec 2026): code and unsigned CI builds ready. Store accounts not creat
    (needs a D-U-N-S number, free, 1 to 2 weeks) so the store shows the company name.
 2. Google Play Console, US$25 once. Personal accounts made after 13 Nov 2023 must run a closed test with at least 12
    testers opted in for 14 days in a row before production. Organisation accounts (D-U-N-S) skip that.
-3. Create the App Store Connect API key and the Play service account, and add them as GitHub repository secrets
-   (names below). Claude can't hold these.
+3. Create the App Store Connect API key and the Play service account, and add them as GitHub environment secrets
+   in `store-release` (names below). Claude can't hold these.
 
-## Repository secrets for signed builds (added later, by Ben)
+## Signed builds (`mobile-release.yml`)
 
-| Secret | What |
+Run **Mobile apps** on `ultimate` first. Both native jobs must pass on the exact commit to sign.
+If path filters missed that commit, dispatch `mobile.yml` manually on `ultimate`. If the branch moves,
+check the new commit before signing. The release guard uses `actions: read` to check that evidence.
+
+Dispatch **Mobile release (signed)** manually on `ultimate` with a version such as `1.0` or `1.0.1`
+(two or three dot-separated numbers). The guard runs tests and checks the committed native config
+with the checker OFF. The signing jobs wait for Ben's approval in `store-release`. Upload defaults
+to off. When selected, Android goes to Play internal testing as a draft and iOS goes to TestFlight.
+The run number sets the version code and build number.
+
+Ben runs `mobile/scripts/setup-store-release.sh` on his Mac with GitHub CLI and `jq` installed.
+Sign in as Ben and export `BEN_GITHUB_ID` using Ben's independently confirmed numeric GitHub user ID.
+Do not derive it from the active CLI session. Setup reads back the sole required reviewer and checks
+that the only deployment rule is the exact `ultimate` branch. Resolve any mismatch before retrying.
+Keep all signing keys and passwords in environment secrets. Secrets never go in chat.
+
+| Command | Sets |
 | --- | --- |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | App Store Connect API key (App Manager role): lets CI sign with cloud-managed certificates and upload to TestFlight |
-| `APPLE_TEAM_ID` | 10-character team id |
-| `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` | Upload key for Play App Signing (generated once; keep a copy offline) |
-| `PLAY_SERVICE_ACCOUNT_JSON` | Play Console service account with release rights to upload to the internal / closed track |
+| `android` | `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (key made in `~/KeepWise-keys`; back it up offline) |
+| `apple --key-file --key-id --issuer-id --team-id` | `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Create the App Store Connect key with the **Admin** role: cloud-managed distribution signing may refuse App Manager |
+| `play --json-file` | `PLAY_SERVICE_ACCOUNT_JSON` (service account granted release rights in Play Console) |
 
-The release workflow that uses them (`mobile-release.yml`, manual run only, `contents: read`) is added in a
-follow-up PR once the accounts exist, and needs Ben's OK because it holds signing secrets.
+Before an Android release, inspect the upload certificate locally with
+`keytool -list -v -keystore ~/KeepWise-keys/keepwise-upload.jks -alias keepwise-upload`.
+Enter the password at the prompt. Ben must independently approve the SHA-256 fingerprint of the
+**upload** certificate. Save only that fingerprint as the GitHub Actions **repository variable**
+`ANDROID_UPLOAD_CERT_SHA256` (64 hex digits, optionally separated into pairs by colons).
+Setup never sets this value. A missing or mismatched pin blocks artifact publication and Play upload.
+The Play helper accepts only `https://oauth2.googleapis.com/token` and refuses redirects.
+
+The first bundle of a brand-new Play app may have to be uploaded by hand in the Console before the API accepts it.
+The listing text, privacy answers and reviewer notes for version 1 are in `SUBMISSION.md`.
 
 ## Identifiers
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
 - App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
-- URL scheme: `keepwise://` (only `keepwise://check`, used by the share extension)
+- iOS sharing stays off. In a future enabled build, only `keepwise://check` can wake the inbox.
+  If the system declines, tap Done and open KeepWise manually. Check pickup on cold launch and return from the background.
 
 ## Store listing facts (drafts; copy goes through the claims and content rules)
 
@@ -38,21 +63,44 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 - Privacy labels (iOS) and Data safety (Play): the website collects an email address and purchase history for
   members (Team 2 to confirm). The app itself collects nothing, no tracking, no third-party SDKs.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
-- Account deletion: reachable in the app at `/account` (Apple rule 5.1.1(v)).
+- Account deletion is built and awaiting device checks and Ben’s Apple/Play answers. In R1 the bundled
+  page links to `https://keepwise.uk/account/delete` in the sign-in view. Only the website submits the form.
+  Verify that public URL and the email request route before entering the Play answers.
+
+## Real-device handoff (pending)
+
+Record the build revision, device, OS, date, tester and result for each step on both iPhone and Android.
+Keep the checker off. Use no real account data, calls or messages.
+
+1. Cold-start in airplane mode. Confirm the offline note, no paste box and no website tiles.
+   Open **Who to contact**, check the numbers are readable, then return via **KeepWise**.
+   Reading the page offline does not verify calls, texts or external websites.
+2. Open **Delete my account** offline. Check the connection note, no local form and a working return link.
+   Reconnect and tap **Continue to delete my account**. Check the signed-out instructions and email link.
+3. On an R1 test build, sign in with a disposable test account. Verify the same session from home and
+   Account, the running membership block, the cancellation or refund route and, after the membership ends,
+   confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
+   Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
-> KeepWise helps UK families handle scams and online risks. In the app: share any text or link from another app with
-> "Check with KeepWise" to open it in our scam checker; set a family check-in reminder (local notification); and the
-> emergency contacts page works offline with tap-to-call. Memberships are bought on our website; the app has no
-> purchases and shows no prices. Demo member sign-in: [created before submission].
+> Family check-in reminders. Read UK contact numbers offline. Calls, texts and websites need service.
+> The scam checker is off in version 1.
+> The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.
+> Demo member sign-in: [created before submission].
 
 ## Checks before each submission
 
+- [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
+      `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
+      Check the app privacy manifest. Keep share-to-check out of the listing.
+
+Additional checks for a future checker-enabled release only
+
 - [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
-      list of the site the build points at. Only then configure with `node scripts/configure.mjs https://keepwise.uk
-      --checker-live`. Until then the apps say "checking opens soon" for every share, and the listing must not
-      claim share-to-check (see LISTING.md).
+      list of the site the build points at. Clear the holds below before configuring with `--checker-live`.
+      Verify the Android SEND filters, iOS scheme and embedded extension, and both privacy manifests.
+- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
       checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
       picture" and never the old picture; a share that can't be read shows the home-screen note
@@ -60,13 +108,20 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 
 Named holds from Astra's PR 75 review (round 6). Each must be closed before `--checker-live` is switched on:
 
-- [ ] **HOLD iPad B3:** on an iPad in Split View or Slide Over, with picture A waiting on the checker and KeepWise
-      still in the foreground, start a share B from the other app that fails (and, in a test build, make B's
-      request marker unwritable and unremovable). A must never be delivered. Add a native test for this case.
-- [ ] **HOLD Android S1:** exercise a provider that ignores cancellation: the share is reported as failed at about
-      16 seconds, its late result is dropped, and with all eight workers stuck a ninth share shows the failure note.
-- [ ] **HOLD S5:** close the remaining replacement-test gaps Astra listed (the B3 foreground case above; Android
-      saturation).
+- [ ] **HOLD iPad B3:** run the [real iPad check](IPAD-B3.md) in Split View and Slide Over. With KeepWise
+      still in the foreground and B unable to replace or remove the marker, A must never reach the checker.
+- [ ] **HOLD Android S1:** run the [Android device check](ANDROID-S1.md). Confirm failure around 16 seconds,
+      no late picture and an immediate failure note for the ninth share with all eight workers stuck.
+- [ ] **HOLD S5:** confirm both native replacement tests in Mobile apps CI. The local checks below cover
+      the indicated logic and wiring only. Neither device walk has been completed.
+  - [x] Foreground B3 logic in a local Swift Foundation harness using the body of
+        `SharedInboxTests.testForegroundFailureWithSurvivingMarkerDropsWaitingPicture`.
+        Node checks the bridge wiring in “B3: the foreground poll and final script submission both require the current request”.
+  - [x] Android saturation wiring in Node, “S5: Android wires eight workers with no queue and reports rejection on the home screen”.
+  - [x] Shared JavaScript in Node, “S5: a failed replacement stops the old page timer even if its callback is already queued”.
+  - [ ] iOS CI must pass `SharedInboxTests.testForegroundFailureWithSurvivingMarkerDropsWaitingPicture` in AppTests.
+  - [ ] Android CI must pass `ShareReadsTest.ninthShareReportsFailureWhileEightProvidersIgnoreCancellation`,
+        `uncooperativeProviderFailsAtSixteenSecondsAndLateResultIsDropped` and both callback-order tests.
 
 Before store submission (with or without the checker):
 
@@ -75,7 +130,6 @@ Before store submission (with or without the checker):
 - [ ] The live support, privacy and account-deletion contacts work (no "to be confirmed" placeholder).
 
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
-- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`

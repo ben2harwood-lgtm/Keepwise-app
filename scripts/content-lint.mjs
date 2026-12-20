@@ -13,12 +13,13 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { trustViolations } from "./trust-lint.mjs";
 import { lintText } from "../lib/content-lint.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const SCAN_DIRS = ["app", "components", "features", "content"];
-const SCAN_FILES = ["lib/quiz-data.ts"];
+const SCAN_FILES = ["lib/quiz-data.ts", "lib/offer.ts"];
 const EXTS = new Set([".ts", ".tsx", ".md", ".mdx", ".json"]);
 // brand.css is copied verbatim from the canonical design and is not prose copy.
 const SKIP = new Set(["brand.css"]);
@@ -35,7 +36,7 @@ function walk(dir, out) {
     const rel = join(dir, entry);
     const st = statSync(join(ROOT, rel));
     if (st.isDirectory()) walk(rel, out);
-    else if (EXTS.has(extname(entry)) && !SKIP.has(entry))
+    else if (rel.startsWith("components/trust/") || (EXTS.has(extname(entry)) && !SKIP.has(entry)))
       out.push(rel);
   }
 }
@@ -59,6 +60,13 @@ for (const f of SCAN_FILES) if (existsSync(join(ROOT, f))) files.push(f);
 let total = 0;
 for (const file of files) {
   const text = readFileSync(join(ROOT, file), "utf8");
+  if (/^(?:components\/trust|content\/trust|app\/(?:about|trust))\//.test(file)) {
+    for (const message of trustViolations(file, text)) {
+      console.error(`✖ ${file}  ${message}`);
+      total++;
+    }
+    if (!EXTS.has(extname(file))) continue;
+  }
   let violations;
   try {
     violations = extname(file) === ".json" ? lintJson(text, file) : lintText(text, { filePath: file, allow });

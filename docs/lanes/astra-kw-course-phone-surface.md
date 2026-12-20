@@ -1,0 +1,1 @@
+| `astra/kw-course-phone-surface` | Team 8 Content | Codex | 2 | Optional fictional phone for course messages and contact choices. Off by default pending independent review, guides review and Ben’s wording sign-off. |

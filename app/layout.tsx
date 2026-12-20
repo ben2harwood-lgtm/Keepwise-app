@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
-import { isPreviewSite } from "@/lib/preview";
 
 export const metadata: Metadata = {
   title: {
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   description:
     "Four questions, an instant first-phone plan, and step-by-step set-up linked to Apple's and Google's own instructions. Not monitoring software.",
   metadataBase: new URL(brand.url),
-  // A preview build is never indexed (lib/preview.ts).
-  ...(isPreviewSite() ? { robots: { index: false, follow: false } } : {}),
+  // Only individual free pages can opt in through searchMetadata.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
@@ -23,7 +23,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" suppressHydrationWarning>
+      <head>
+        {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html:
+          `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)}))document.documentElement.classList.add("kw-store-app")`
+        }} />
+      </head>
       <body>
         <PreviewBanner />
         {children}

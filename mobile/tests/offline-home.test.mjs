@@ -1,0 +1,127 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const read = (file) => readFileSync(new URL(`../www/${file}`, import.meta.url), "utf8");
+const home = read("index.html");
+
+test("home and help work from the bundle before any script runs", () => {
+  assert.match(home, /<a [^>]*href="emergency.html">Who to contact<\/a>/);
+  assert.match(home, /<form id="check-form"[^>]* hidden/);
+  assert.match(home, /<p id="check-intro" hidden/);
+  for (const [tag] of home.matchAll(/<a [^>]*data-site=[^>]*>/g)) assert.doesNotMatch(tag, /href=/);
+  assert.match(read("app.css"), /\[data-site\]:not\(\[href\]\)\s*\{\s*display: none/);
+  const help = read("emergency.html");
+  assert.match(help, /href="index.html"/);
+  assert.match(help, /href="tel:999"/);
+  assert.doesNotMatch(help, /<script|<form|(?:src|href)="https?:[^"]+"[^>]*rel="stylesheet"/i);
+  assert.doesNotMatch(help, /\bsrc=|<link\b(?![^>]*href="app\.css")/i);
+  assert.doesNotMatch(read("app.css"), /@import|url\(/i);
+});
+
+test("Delete my account continues in the sign-in view and recovers offline without a local form", () => {
+  assert.match(home, /<a href="account-deletion\.html">Delete my account<\/a>/);
+  const info = read("account-deletion.html");
+  assert.match(info, /http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"/);
+  assert.doesNotMatch(info, /<form|<input|<iframe|http-equiv="refresh"|target=|data-kw-buy|checkout|£/i);
+  assert.deepEqual([...info.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["app.css", "index.html"]);
+  assert.match(info, /payment records for six years/);
+  assert.match(info, /cancel your renewal.*refund/i);
+  assert.match(info, /id="offline-note" role="status">[^<]*connect/i);
+  assert.match(info, /<a [^>]*data-site="\/account\/delete">Continue to delete my account<\/a>/);
+  const paths = [...info.matchAll(/data-site="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(paths, ["/account/delete"]);
+  const listeners = {}, note = {};
+  const link = {
+    getAttribute: () => paths[0], addEventListener(name, fn) { this[name] = fn; },
+    setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
+  };
+  const context = vm.createContext({
+    navigator: { onLine: false }, scrollTo() {},
+    addEventListener(name, fn) { listeners[name] = fn; },
+    document: {
+      getElementById: id => id === "offline-note" ? note : null,
+      querySelectorAll: selector => selector === "[data-site]" ? [link] : [],
+    },
+  });
+  context.window = context;
+  const scripts = [...info.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+  assert.deepEqual(scripts, ["site.js", "logic.js", "app.js"]);
+  for (const file of scripts) vm.runInContext(read(file), context);
+  assert.equal(note.hidden, false);
+  assert.equal(link.href, undefined);
+  for (const event of ["online", "pageshow"]) {
+    context.navigator.onLine = true;
+    listeners[event]();
+    assert.equal(note.hidden, true);
+    assert.equal(link.href, "https://keepwise.uk/account/delete");
+    link.click({ preventDefault: () => assert.fail("online link was intercepted") });
+    context.navigator.onLine = false;
+    let prevented = false;
+    link.click({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    listeners.offline();
+    assert.equal(note.hidden, false);
+    assert.equal(link.href, undefined);
+  }
+});
+
+test("web links disappear offline or when connectivity is unknown and recover on reconnect", () => {
+  const listeners = {};
+  const elements = {};
+  const links = [...home.matchAll(/data-site="([^"]+)"/g)].map(([, path]) => ({
+    path, getAttribute: () => path, addEventListener() {},
+    setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
+  }));
+  assert.ok(links.length > 0);
+  const context = vm.createContext({
+    navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null },
+    addEventListener(name, fn) { listeners[name] = fn; },
+    document: {
+      getElementById(id) { return elements[id] ??= { addEventListener() {} }; },
+      querySelectorAll(selector) { return selector === "[data-site]" ? links : []; },
+    },
+  });
+  context.window = context;
+  for (const file of ["site.js", "logic.js", "app.js"]) vm.runInContext(read(file), context);
+  assert.equal(elements["offline-note"].hidden, false);
+  for (const link of links) assert.equal(link.href, undefined);
+  for (const state of [false, true, undefined, true, false]) {
+    context.navigator.onLine = state;
+    listeners[state ? "online" : "offline"]();
+    assert.equal(elements["offline-note"].hidden, state === true);
+    for (const link of links) assert.equal(link.href, state ? "https://keepwise.uk" + link.path : undefined);
+    assert.equal(elements["check-form"].hidden, true);
+    assert.equal(elements["check-card"].hidden, true);
+  }
+  context.navigator.onLine = true;
+  listeners.pageshow();
+  for (const link of links) assert.equal(link.href, "https://keepwise.uk" + link.path);
+});
+
+test("the account build flag controls sign-in, household, reminder and both deletion links", () => {
+  assert.match(home, /data-account hidden data-site="\/sign-in"/);
+  assert.match(home, /data-account hidden data-site="\/library\/household"/);
+  assert.match(home, /data-account hidden><a href="account-deletion.html"/);
+  assert.match(read("account-deletion.html"), /data-account hidden data-site="\/account\/delete"/);
+  assert.match(read("app.css"), /\[data-account\]\[hidden\] \{ display: none/);
+  for (const enabled of [false, true, undefined]) {
+    const item = {};
+    const context = vm.createContext({
+      KW_ACCOUNTS: enabled, addEventListener() {}, navigator: { onLine: true },
+      document: { getElementById: id => id === "offline-note" || id === "remind-status" ? {} : null,
+        querySelectorAll: selector => selector === "[data-account]" ? [item] : [] },
+    });
+    context.window = context;
+    vm.runInContext(read("logic.js"), context);
+    vm.runInContext(read("app.js"), context);
+    assert.equal(item.hidden, enabled !== true);
+  }
+});
+
+test("offline contacts and reminders lead the home, with no visible checker prompt in OFF", () => {
+  const visible = home.replace(/<section [^>]* hidden>[\s\S]*?<\/section>/g, "");
+  assert.doesNotMatch(visible, /check-title|check-form|check-intro|checker-off-note|Not sure about a message/);
+  assert.match(visible, /<h1 [^>]*>Something happening now\?<\/h1>[\s\S]*href="emergency.html"[\s\S]*Family check-in reminder[\s\S]*<nav/);
+});

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { offer, pricing } from "../lib/pricing";
+import { offer, plans, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
@@ -232,8 +232,8 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
     expect(body.get("mode")).toBe("payment");
     expect(body.get("line_items[0][price]")).toBe(gift.priceId);
-    expect(body.get("custom_text[submit][message]")).toContain("cannot download or use the gift code until your 14-day refund window closes");
-    expect(body.get("custom_text[submit][message]")).toContain("never renews automatically");
+    expect(body.get("custom_text[submit][message]")).toContain("You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended.");
+    expect(body.get("custom_text[submit][message]")).toContain("The gift doesn’t renew. Any existing subscription continues separately.");
     expect(body.has("discounts[0][coupon]")).toBe(false);
     expect(body.get("success_url")).toBe("https://keepwise.test/gift?result=returned");
     f.session.mode = "subscription";
@@ -559,6 +559,27 @@ describe("KW-A8C abandoned checkout at today's price", () => {
     vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient); vi.stubGlobal("fetch", fetcher);
     return { f, fetcher, rpc, bound };
   }
+  it("stamps the offer in the stored context even when only the plan description changes", () => {
+    nativeEnv();
+    const context = () => checkoutContext(stripeConfig()!, "https://keepwise.test");
+    const before = context();
+    const original = plans["family-year"];
+    try {
+      Object.assign(plans, { "family-year": { ...original, name: "Synthetic revision" } });
+      expect(context()).not.toBe(before);
+    } finally {
+      Object.assign(plans, { "family-year": original });
+    }
+    expect(context()).toBe(before);
+  });
+  it("does not attach today's acceptance to a still-open session from a previous offer", async () => {
+    const { f, rpc, bound } = abandoned();
+    f.session.status = "open";
+    bound.provider_context = "a".repeat(64);
+    expectRefused(await POST(nativePost()));
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kws_create_intent"]);
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+  });
   it("retires an expired unpaid same-price session after a GET-only check and starts a fresh purchase", async () => {
     const { f, fetcher, rpc } = abandoned();
     const response = await POST(nativePost());

@@ -6,7 +6,8 @@ import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, 
 import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, refundModeMatches, stripeConfig, stripePriceId, stripeRequest, type StripeConfig } from "../../../../lib/billing/fulfilment";
 import { brand } from "../../../../lib/brand";
 import { getDb } from "../../../../lib/db";
-import { canSell } from "../../../../lib/legal";
+import { giftConfirmation } from "../../../../lib/billing/gift";
+import { canSell, sellerDisclosure } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
 const redirect = (Location: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location } });
@@ -32,7 +33,7 @@ export async function POST(request: Request): Promise<Response> {
     const form = await readAuthForm(request);
     const action = form.get("action");
     const fields = action === "buy" ? [START_NOW_FIELD] : action === "redeem" ? [START_NOW_FIELD, "code"] : ["intent"];
-    if (!action || !["buy", "redeem", "issue", "replace", "refund"].includes(action) ||
+    if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm"].includes(action) ||
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
     const config = stripeConfig(); const origin = appOrigin();
@@ -61,6 +62,13 @@ export async function POST(request: Request): Promise<Response> {
     }
     const intent = form.get("intent") ?? "";
     if (!/^[0-9a-f-]{36}$/.test(intent)) return invalid();
+    if (action === "confirm") {
+      const copy = await giftConfirmation(db, buyer, intent, mode, origin, canSell() ? sellerDisclosure : null);
+      return new Response(copy, {
+        headers: { ...AUTH_HEADERS, "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": 'attachment; filename="gift-confirmation.txt"' },
+      });
+    }
     if (action === "refund") {
       await refund(db, buyer, intent, config);
       return redirect("/gift?result=refund");

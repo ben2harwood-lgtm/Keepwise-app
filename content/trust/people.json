@@ -1,0 +1,21 @@
+[
+  {
+    "id": "ben",
+    "name": "Ben",
+    "role": "founder",
+    "credentials": [
+      "Published author",
+      "Master’s degree",
+      "Taught in international schools",
+      "Father",
+      "Named educator and safeguarding lead for the course"
+    ],
+    "degree": "",
+    "confirmed": false,
+    "hasTaught": true,
+    "photo": "",
+    "alt": "",
+    "photoConsent": false,
+    "story": "I've worked in education for years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly."
+  }
+]
