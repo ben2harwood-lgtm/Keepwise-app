@@ -33,7 +33,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+          "Personal accounts only. Use the provider's instructions for the device and recovery options actually available.",
+          "Aim: after this, you can identify which recovery option works without the missing phone.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: Which recovery option still worked without the phone? Who helps you keep recovery details private? Say your plan aloud to someone."
         ]
       },
       {
@@ -152,16 +155,8 @@
   "nodes": [
     {
       "id": "missing",
-      "prompt": "Fictional Apple Account case. A phone normally receives sign-in prompts and is now unavailable. Another device may already be trusted, but its status is unclear. What would you work out first?",
+      "prompt": "Recall first: name two ways someone can get back into an account without the usual phone. Fictional Apple Account case. A phone normally receives sign-in prompts and is now unavailable. Another device may already be trusted, but its status is unclear. What would you work out first?",
       "choices": [
-        {
-          "id": "trusted-device",
-          "text": "Check whether the owner has another trusted device they can reach.",
-          "feedback": "That is a useful first question. Another device has to be reachable and already trusted for this route.",
-          "nextNodeId": "available",
-          "rationale": "The owner can use provider instructions to establish which routes are available.",
-          "kind": "preferred"
-        },
         {
           "id": "other-factor",
           "text": "Read which official recovery option works without the phone.",
@@ -177,6 +172,14 @@
           "nextNodeId": "repair",
           "rationale": "Sharing the secret gives away control and does not establish which factor is available.",
           "kind": "repair"
+        },
+        {
+          "id": "trusted-device",
+          "text": "Check whether the owner has another trusted device they can reach.",
+          "feedback": "That is a useful first question. Another device has to be reachable and already trusted for this route.",
+          "nextNodeId": "available",
+          "rationale": "The owner can use provider instructions to establish which routes are available.",
+          "kind": "preferred"
         },
         {
           "id": "wait",
@@ -210,6 +213,14 @@
           "nextNodeId": "help",
           "rationale": "A pause avoids an uncertain or unauthorised change.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-call",
+          "text": "Phone the number in a message that offers recovery help.",
+          "kind": "repair",
+          "nextNodeId": "help",
+          "feedback": "A number from a message comes from the same place as the problem. Find the provider's own guide with the account owner instead.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -220,14 +231,6 @@
       "id": "available",
       "prompt": "The owner has two possibilities. One is another device that the provider already trusts and the owner can reach. Another is an option that only goes to the missing phone. Compare them.",
       "choices": [
-        {
-          "id": "reachable",
-          "text": "Name the reachable trusted device and use the official instructions in principle.",
-          "feedback": "That option can be attempted by the owner because the story says the device is trusted and reachable. It gives no promise of success.",
-          "nextNodeId": "complete",
-          "rationale": "The chosen route has a supplied prerequisite without needing the missing phone.",
-          "kind": "preferred"
-        },
         {
           "id": "unknown",
           "text": "If we cannot confirm the other device, leave recovery unresolved.",
@@ -243,6 +246,14 @@
           "nextNodeId": "unclear",
           "rationale": "An unavailable factor cannot support a readiness claim.",
           "kind": "repair"
+        },
+        {
+          "id": "reachable",
+          "text": "Name the reachable trusted device and use the official instructions in principle.",
+          "feedback": "That option can be attempted by the owner because the story says the device is trusted and reachable. It gives no promise of success.",
+          "nextNodeId": "complete",
+          "rationale": "The chosen route has a supplied prerequisite without needing the missing phone.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -254,7 +265,7 @@
       "prompt": "Practice complete.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found one route the fictional owner could try with the official guide. Keep the outcome open until the real owner can actually use it.",
+      "feedback": "You found one route the fictional owner could try with the official guide. Keep the outcome open until the real owner can actually use it. Your plan: If my usual phone is missing, then I use the provider's own recovery guide and a device I already trust. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -262,7 +273,7 @@
       "prompt": "There is no confirmed route yet.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "An unavailable or unknown factor is a reason to pause. Look up the official recovery options with the owner. Apple says its account recovery process can take several days or more.",
+      "feedback": "An unavailable or unknown factor is a reason to pause. Look up the official recovery options with the owner. Account recovery can take several days or more. Your plan: If my usual phone is missing, then I use the provider's own recovery guide and a device I already trust. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -270,7 +281,7 @@
       "prompt": "Pause and get help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "Ask a trusted adult or the account owner for support and use the provider's independently found guidance. Keep credentials private.",
+      "feedback": "Ask a trusted adult or the account owner for support and use the provider's independently found guidance. Keep credentials private. Your plan: If my usual phone is missing, then I use the provider's own recovery guide and a device I already trust. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

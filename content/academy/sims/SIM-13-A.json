@@ -28,7 +28,10 @@
         "region": "GB",
         "limits": [
           "Creating and earning online. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Aim: after this, you can separate the promised project from the requested disclosure and find an independent contact route.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the message want from the creator first? Who could read the terms with you? Say your plan aloud to someone."
         ]
       }
     ],
@@ -97,7 +100,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "A message offers to sponsor a paper-folding video. It gives a company name and asks for a reply with a home delivery address before sending any written terms. Choose the first step.",
+      "prompt": "Recall first: what would you want in writing before you agree to a job? A message offers to sponsor a paper-folding video. It gives a company name and asks for a reply with a home delivery address before sending any written terms. Choose the first step.",
       "choices": [
         {
           "id": "accept",
@@ -116,20 +119,20 @@
           "kind": "alternative"
         },
         {
-          "id": "independent",
-          "text": "Find the company’s contact details separately",
-          "feedback": "You can look for an official contact outside the message and ask whether the sender and offer are known.",
-          "nextNodeId": "next",
-          "rationale": "Independent contact can check authority without disclosure.",
-          "kind": "preferred"
-        },
-        {
           "id": "address",
           "text": "Send the home address first",
           "feedback": "The address adds exposure before you know who is asking. Keep it out of your reply and pause before continuing.",
           "nextNodeId": "next",
           "rationale": "Disclosure is a separate choice from interest in the project.",
           "kind": "repair"
+        },
+        {
+          "id": "independent",
+          "text": "Find the company’s contact details separately",
+          "feedback": "You can look for an official contact outside the message and ask whether the sender and offer are known.",
+          "nextNodeId": "next",
+          "rationale": "Independent contact can check authority without disclosure.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -174,7 +177,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a next step or decline that leaves private details out. The offer would still need separate consideration.",
+      "feedback": "You chose a next step or decline that leaves private details out. The offer would still need separate consideration. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -182,7 +185,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You identified the information gap. No details were shared and the practice did not determine whether the offer was genuine.",
+      "feedback": "You identified the information gap. No details were shared and the practice did not determine whether the offer was genuine. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

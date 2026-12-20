@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can choose a private, proportionate response to sharing an ordinary fictional image without agreement.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did a private request work for the maker? Who would you ask for help with the words? Say your plan aloud to someone."
         ]
       }
     ],
@@ -95,7 +98,7 @@
   "nodes": [
     {
       "id": "post",
-      "prompt": "A friend posts a fictional photo of a craft project with its maker visible. The maker wanted the image kept private. The picture has no sensitive or identifying detail in this exercise. What could the maker do?",
+      "prompt": "Recall first: who can you ask to take down a post about you? A friend posts a fictional photo of a craft project with its maker visible. The maker wanted the image kept private. The picture has no sensitive or identifying detail in this exercise. What could the maker do?",
       "choices": [
         {
           "id": "retaliate",
@@ -104,14 +107,6 @@
           "nextNodeId": "try-again",
           "rationale": "Retaliation exposes another person’s image.",
           "kind": "repair"
-        },
-        {
-          "id": "ask",
-          "text": "Ask the friend privately to remove or limit the post.",
-          "feedback": "That sends the request to the person who can edit their own post.",
-          "nextNodeId": "response",
-          "rationale": "A clear request to the poster is proportionate here.",
-          "kind": "preferred"
         },
         {
           "id": "support",
@@ -128,6 +123,14 @@
           "nextNodeId": "try-again",
           "rationale": "Choose a way to get support that does not circulate the image.",
           "kind": "repair"
+        },
+        {
+          "id": "ask",
+          "text": "Ask the friend privately to remove or limit the post.",
+          "feedback": "That sends the request to the person who can edit their own post.",
+          "nextNodeId": "response",
+          "rationale": "A clear request to the poster is proportionate here.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -153,6 +156,14 @@
           "nextNodeId": "paused",
           "rationale": "Account ownership is still unclear.",
           "kind": "uncertain"
+        },
+        {
+          "id": "try-again-comment",
+          "text": "Comment under the post asking everyone to ignore it.",
+          "kind": "repair",
+          "nextNodeId": "paused",
+          "feedback": "A public comment can draw more eyes to the post. Ask your friend privately, or ask an adult to help you ask.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -164,7 +175,7 @@
       "prompt": "Removal request chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A private request or support route addresses the original post. Other copies can still exist even if the post comes down.",
+      "feedback": "A private request or support route addresses the original post. Other copies can still exist even if the post comes down. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -172,7 +183,7 @@
       "prompt": "Poster unknown",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You chose to pause and avoided sending the picture to other people.",
+      "feedback": "You chose to pause and avoided sending the picture to other people. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
