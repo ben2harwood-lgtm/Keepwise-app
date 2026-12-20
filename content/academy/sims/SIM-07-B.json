@@ -36,7 +36,10 @@
         "limits": [
           "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
           "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
-          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here.",
+          "Aim: after this, you can keep an inconclusive result when a connectivity or freshness condition fails.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the failed control tell you? How would you describe the second result without claiming too much? Say your plan aloud to someone."
         ]
       }
     ],
@@ -138,8 +141,16 @@
   "nodes": [
     {
       "id": "receipt",
-      "prompt": "Fictional receipt. One adult Mac on home Wi-Fi. Mac system-resolver IPv4. A possible blocking response appeared. The fresh connectivity control timed out and the freshness of the DNS answer is unclear. Choose what this run tells you.",
+      "prompt": "Recall first: what are the three labels a receipt can show, and which one means 'not sure'? Fictional receipt. One adult Mac on home Wi-Fi. Mac system-resolver IPv4. A possible blocking response appeared. The fresh connectivity control timed out and the freshness of the DNS answer is unclear. Choose what this run tells you.",
       "choices": [
+        {
+          "id": "inspect",
+          "text": "Read the method and the failed control. Keep Couldn’t verify.",
+          "feedback": "That matches the evidence. Check the reason and look for a relevant prerequisite before trying again.",
+          "nextNodeId": "next",
+          "rationale": "The observed issue explains why neither definitive outcome is justified.",
+          "kind": "preferred"
+        },
         {
           "id": "claim-good",
           "text": "Assume the filter is working.",
@@ -155,14 +166,6 @@
           "nextNodeId": "repair",
           "rationale": "A test failure is different from observing a missing block.",
           "kind": "repair"
-        },
-        {
-          "id": "inspect",
-          "text": "Read the method and the failed control. Keep Couldn’t verify.",
-          "feedback": "That matches the evidence. Check the reason and look for a relevant prerequisite before trying again.",
-          "nextNodeId": "next",
-          "rationale": "The observed issue explains why neither definitive outcome is justified.",
-          "kind": "preferred"
         },
         {
           "id": "retest-now",
@@ -196,6 +199,14 @@
           "nextNodeId": "unknown",
           "rationale": "Stopping avoids an unsupported conclusion.",
           "kind": "uncertain"
+        },
+        {
+          "id": "repair-delete-receipt",
+          "text": "Delete the receipt and start fresh.",
+          "kind": "repair",
+          "nextNodeId": "next",
+          "feedback": "The receipt records what happened in that run. Keep it as history, name the failed control, then start a new run.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -206,14 +217,6 @@
       "id": "next",
       "prompt": "In the story the Mac is back on its original stable home connection. The approved method can meet its freshness rules. What would you check next?",
       "choices": [
-        {
-          "id": "new-attempt",
-          "text": "Use a fresh supported attempt and keep the earlier receipt as history.",
-          "feedback": "A separate attempt can provide its own evidence. It leaves the old outcome intact.",
-          "nextNodeId": "new-receipt",
-          "rationale": "A current result requires fresh observations under validated conditions.",
-          "kind": "preferred"
-        },
         {
           "id": "read-old",
           "text": "Keep the earlier result and come back later.",
@@ -229,6 +232,14 @@
           "nextNodeId": "help",
           "rationale": "Unsupported circumstances call for guidance instead of improvisation.",
           "kind": "alternative"
+        },
+        {
+          "id": "new-attempt",
+          "text": "Use a fresh supported attempt and keep the earlier receipt as history.",
+          "feedback": "A separate attempt can provide its own evidence. It leaves the old outcome intact.",
+          "nextNodeId": "new-receipt",
+          "rationale": "A current result requires fresh observations under validated conditions.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -254,6 +265,14 @@
           "nextNodeId": "scope-repair",
           "rationale": "The named resolver path is narrower than device, browser or household coverage.",
           "kind": "repair"
+        },
+        {
+          "id": "new-receipt-wait",
+          "text": "Say nothing until I have checked a third time.",
+          "kind": "uncertain",
+          "nextNodeId": "unknown",
+          "feedback": "A third check is allowed but not needed to describe this one. State what this run showed for the Mac and method, and mark the rest unknown.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -279,6 +298,14 @@
           "nextNodeId": "help",
           "rationale": "A pause gives space for method and scope clarification.",
           "kind": "uncertain"
+        },
+        {
+          "id": "scope-repair-short",
+          "text": "Write 'filter works' on the receipt.",
+          "kind": "repair",
+          "nextNodeId": "help",
+          "feedback": "The receipt covers one method on one Mac. Read the method line and rewrite your note with that scope.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -290,7 +317,7 @@
       "prompt": "Practice complete.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The first attempt remains Couldn’t verify. The second is a fictional Block observed result for its own device, time and method.",
+      "feedback": "The first attempt remains Couldn’t verify. The second is a fictional Block observed result for its own device, time and method. Your plan: If a check says it could not verify, then I keep that label, fix what failed and start a fresh run. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -298,7 +325,7 @@
       "prompt": "Leave this attempt inconclusive.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Keep the reason beside the dated result. Consider a fresh check if the supported conditions become available.",
+      "feedback": "Keep the reason beside the dated result. Consider a fresh check if the supported conditions become available. Your plan: If a check says it could not verify, then I keep that label, fix what failed and start a fresh run. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -306,7 +333,7 @@
       "prompt": "Pause for the relevant guide.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "Read the provider's setup guide or the plain-text receipt lesson. Use only the supported procedure when the prerequisite is clear.",
+      "feedback": "Read the provider's setup guide or the plain-text receipt lesson. Use only the supported procedure when the prerequisite is clear. Your plan: If a check says it could not verify, then I keep that label, fix what failed and start a fresh run. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

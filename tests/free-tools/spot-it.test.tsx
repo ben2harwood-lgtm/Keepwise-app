@@ -102,7 +102,7 @@ it("renders the first mark alone and keeps every paper question ahead of the rev
   expect(html).not.toMatch(/<input|<textarea|<form|score|points|streak|countdown/i);
   const pending = claims.filter(c => c.surfaces.includes("/practice"));
   expect(pending.map(c => c.kind)).toEqual(expect.arrayContaining(["access", "privacy"]));
-  for (const claim of pending) expect(claim.status).toBe("pending-ben");
+  for (const claim of pending) expect(claim.status).toBe("approved");
   for (const { mark, choice } of rounds) {
     const claim = pending.find(c => c.scope.includes(mark.phrases.join(" ")));
     expect(claim?.scope).toContain(mark.why);
