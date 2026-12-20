@@ -123,6 +123,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
                 act(on: delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: Date()), webView)
             } else {
+                rules.supersedeQueuedLock()
                 webView.load(URLRequest(url: url))
             }
             return
@@ -135,6 +136,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
         guard let url = ShareLink.checkURL(site: site, text: shared.text, cut: shared.cut) else { return }
         if online {
+            rules.supersedeQueuedLock()
             webView.load(URLRequest(url: url))
         } else {
             loadHomeNote(webView, "offline-share")
@@ -439,6 +441,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var prompt: LAContext?
     private var covered = false
     private var awaitingLockPage = false
+    // Bumped whenever a queued lock-screen load must not run (a newer, unprotected destination took over).
+    private var lockLoad = 0
 
     private var available: Bool {
         var error: NSError?
@@ -453,6 +457,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let home = bridge?.config.appStartServerURL, let url,
               url.scheme == home.scheme, url.host == home.host, url.port == home.port else { return false }
         return url.path == "/" + page || (page == "index.html" && (url.path == "/" || url.path.isEmpty))
+    }
+
+    /// A fresh share is going to the (unprotected) checker: drop a lock-screen load still queued for the old page.
+    func supersedeQueuedLock() {
+        lockLoad += 1
+        guard awaitingLockPage else { return }
+        awaitingLockPage = false
+        pending = nil
+        bridge?.webView?.isHidden = covered
     }
 
     func cover() {
@@ -498,7 +511,12 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         awaitingLockPage = true
         view.isHidden = true
         let target = bridge.config.appStartServerURL.appendingPathComponent("lock.html")
-        DispatchQueue.main.async { view.load(URLRequest(url: target)) }
+        lockLoad += 1
+        let token = lockLoad
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.lockLoad == token, self.awaitingLockPage else { return }
+            view.load(URLRequest(url: target))
+        }
         return true
     }
 

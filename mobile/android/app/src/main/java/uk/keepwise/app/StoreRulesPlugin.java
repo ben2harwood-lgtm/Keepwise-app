@@ -30,6 +30,8 @@ public class StoreRulesPlugin extends Plugin {
     private CancellationSignal cancellation;
     private boolean away;
     private boolean awaitingLockPage;
+    // After a successful unlock: drop the spent lock screen from Back history once the destination loads.
+    private String afterUnlock;
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -88,6 +90,10 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void pageLoaded(WebView web) {
+        if (afterUnlock != null && !local("lock.html").equals(web.getUrl()) && !local("lock.html#card").equals(web.getUrl())) {
+            afterUnlock = null;
+            web.clearHistory();
+        }
         if (awaitingLockPage) {
             if (!local("lock.html").equals(web.getUrl())) return;
             awaitingLockPage = false;
@@ -194,6 +200,7 @@ public class StoreRulesPlugin extends Plugin {
             success = pending != null;
             if (success) {
                 session.unlocked = true;
+                afterUnlock = pending;
                 view().loadUrl(pending);
                 pending = null;
             }
