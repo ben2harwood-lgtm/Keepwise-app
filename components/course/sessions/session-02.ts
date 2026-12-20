@@ -130,6 +130,8 @@ export const ROUTES: readonly Route[] = [
             ["A friend draws a tree beside your answer.", "Read the last few words on the card together."]),
           ok("Bananas grow on big plants that look like trees", "Yes. The source corrects the chatbot, so we use what the source says.",
             ["Your friend spots the difference.", "The label now describes the plant."]),
+          hmm("Ask the chatbot if it's sure", "It might say yes again, just as confidently. What does the garden centre card say?",
+            ["The chatbot says it's sure and repeats the answer.", "Read the card together to settle it."]),
         ],
       },
       ...WEEK_LATER,
@@ -216,6 +218,8 @@ export const ROUTES: readonly Route[] = [
         title: "A pushback",
         lead: "Someone says: \"Apollo 11 is famous for July 20, so the launch date might be July 20.\"",
         options: [
+          hmm("Ask them where they read it", "A date someone remembers isn't a source yet. Look for the launch and landing dates in a record.",
+            ["They say they just remember it.", "Check both dates in the same record."]),
           no("They're right, change it back", "Famous isn't the same as right.",
             ["The two events could get mixed up again.", "Label the launch and landing separately."]),
           ok("Famous isn't the same as right", "Yes. July 20 is when they landed. The launch was July 16.",
@@ -355,6 +359,8 @@ export const ROUTES: readonly Route[] = [
             ["Your reader might find the journal but no article.", "Check the authors and year together."]),
           ok("Hold it, and don't cite it", "Yes. The journal exists but the article isn't in it. We haven't verified it, so we don't use it.",
             ["The figure stays out of your draft.", "You can revisit it if you find the paper."]),
+          hmm("Ask the chatbot for a link to the article", "A chatbot can make up a link too. Check the catalogue yourself.",
+            ["The link the chatbot gives doesn't open.", "Look in the catalogue for the article."]),
         ],
       },
       {
@@ -363,6 +369,8 @@ export const ROUTES: readonly Route[] = [
         title: "\"The NHS recommends 8 to 10 hours\"",
         cards: [HEALTH],
         options: [
+          hmm("Look for it on another website", "Another site might repeat the same figure without checking it. Go to the NHS page itself.",
+            ["A second site gives the same number and no source.", "Open the real NHS page to see what it says."]),
           hmm("Keep it: the NHS is trusted", "The NHS is trusted, but you haven't seen the NHS page. Does the practice page say it?",
             ["The essay could credit a figure you haven’t seen.", "Remove the range and check the original."]),
           ok("Hold it until checked on the real NHS page", "Yes. A figure needs the source in front of you.",
@@ -375,6 +383,8 @@ export const ROUTES: readonly Route[] = [
         title: "\"Blue light is the main cause\"",
         cards: [HEALTH],
         options: [
+          hmm("Soften it to \"a cause\"", "Softer words still make a claim that nothing you have supports.",
+            ["Your sentence now says \"a cause\" with no source.", "Leave it out unless a page you have says it."]),
           hmm("Keep it", "Nothing you have says \"main cause\".",
             ["Your draft might name a cause without evidence.", "Cross out the causal claim."]),
           ok("Hold it", "Yes. Nothing provided supports \"main cause\".",
@@ -387,6 +397,8 @@ export const ROUTES: readonly Route[] = [
         title: "The sentence you'd actually write",
         cards: [HEALTH],
         options: [
+          hmm("\"Phones may cost some teens a little sleep.\"", "That's softer, but it still isn't on the page you have. Write what the page says.",
+            ["The sentence sounds careful and has no source.", "Use the advice the page actually gives."]),
           ok("\"Guidance suggests a regular bedtime and keeping screens out of the bedroom.\"", "Yes. That's what the page you have supports.",
             ["Your reader can trace both suggestions.", "You can point to the line supporting them."]),
           hmm("\"Phones after 10pm cost teens two hours of sleep.\"", "That's the unverified claim again.",

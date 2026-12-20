@@ -19,6 +19,7 @@ const baseConfig = {
     }));
   },
   env: {
+    KEEPWISE_PWA: process.env.KEEPWISE_PWA ?? "",
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,

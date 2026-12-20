@@ -3,24 +3,19 @@
     "id": "ben",
     "name": "Ben",
     "role": "founder",
-    "credentials": ["Published author", "Master’s degree", "Named educator and safeguarding lead for the course"],
-    "confirmed": false,
-    "hasTaught": false,
+    "credentials": [
+      "Published author",
+      "Master’s degree",
+      "Taught in international schools",
+      "Father",
+      "Named educator and safeguarding lead for the course"
+    ],
+    "degree": "",
+    "confirmed": true,
+    "hasTaught": true,
     "photo": "",
     "alt": "",
     "photoConsent": false,
-    "story": ""
-  },
-  {
-    "id": "lisa",
-    "name": "Lisa",
-    "role": "",
-    "credentials": ["Master’s degree in neuroscience"],
-    "confirmed": false,
-    "hasTaught": false,
-    "photo": "",
-    "alt": "",
-    "photoConsent": false,
-    "story": ""
+    "story": "I've worked in education for 15 years and I'm a father. I watched AI arrive in my family's world faster than anyone was ready for: voices that can be faked, images that aren't real, chatbots that sound like friends. Most of the advice I found was either frightening or vague. So I built KeepWise: plain, practical guidance, checked against named sources, that helps parents decide what to do next, calmly."
   }
 ]

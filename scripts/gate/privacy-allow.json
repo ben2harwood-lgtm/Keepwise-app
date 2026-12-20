@@ -44,6 +44,8 @@
     "kw_erasure_retry": "Lets a person retry account deletion after a failure."
   },
   "localStorage": {
+    "keepwise:member-owner:v1": "One account digest or a pending-clear marker. Used to block reads across account changes and warn other tabs. Removed after sign-out clearing.",
+    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:member-owner:v1)": "Removal only, restricted to member:* and the three first-phone and course keys after checking sharing.",
     "<dynamic key> in lib/member/browser.ts (could be: first-phone:choices:v1, keepwise:first-phone:v1, member:choices:v1, member:slices:v2)": "replaceEntries writes the member keys built in memberEntries; every storage key constant in this file is listed, so a new one changes this entry and needs approval.",
     "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
     "keepwise:sync-stop": "lib/sync/client.ts: a time and random number changed when sharing is stopped or the household plan is cleared in any tab, so a join, start or recovery still in flight keeps no keys afterwards. No personal data.",

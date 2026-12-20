@@ -28,7 +28,10 @@
         "region": "GB",
         "limits": [
           "Household digital resilience. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Aim: after this, you can remove an unavailable node and choose a candidate fallback whose prerequisites can be reviewed independently.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Where did the drawing loop back on itself? Who owns the accounts in your home? Say your plan aloud to someone."
         ]
       }
     ],
@@ -105,16 +108,8 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing?",
+      "prompt": "Recall first: what happens if two recovery routes both need the same phone? In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing?",
       "choices": [
-        {
-          "id": "remove",
-          "text": "Cross out the primary phone and follow each route",
-          "feedback": "The approval for the email stops at the missing phone. The route back to the replacement stops at the email.",
-          "nextNodeId": "fallback",
-          "rationale": "Removing a node makes the shared dependency visible.",
-          "kind": "preferred"
-        },
         {
           "id": "repeat",
           "text": "Try the email route again as a separate fallback",
@@ -130,6 +125,14 @@
           "nextNodeId": "fallback",
           "rationale": "The relationship can be traced without a visual diagram.",
           "kind": "alternative"
+        },
+        {
+          "id": "remove",
+          "text": "Cross out the primary phone and follow each route",
+          "feedback": "The approval for the email stops at the missing phone. The route back to the replacement stops at the email.",
+          "nextNodeId": "fallback",
+          "rationale": "Removing a node makes the shared dependency visible.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -174,7 +177,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found the circle and selected a candidate with an owner-led review. Account recovery still depends on the provider and the actual setup.",
+      "feedback": "You found the circle and selected a candidate with an owner-led review. Account recovery still depends on the provider and the actual setup. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -182,7 +185,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The circle is visible, but no independently reachable fallback has been established in the exercise.",
+      "feedback": "The circle is visible, but no independently reachable fallback has been established in the exercise. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
