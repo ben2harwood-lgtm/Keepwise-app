@@ -3907,6 +3907,118 @@
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
+      "id": "CLM-4166",
+      "wording": "Good morning.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The greeting uses the local hour on the device.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4167",
+      "wording": "Good afternoon.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The greeting uses the local hour on the device.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4168",
+      "wording": "Good evening.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The greeting uses the local hour on the device.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4169",
+      "wording": "App lock unavailable",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The bundled lock button is disabled. No biometric feature is active.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4170",
+      "wording": "Next family check-in",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The app shows a countdown only after a verified native schedule. See mobile/tests/reminders.test.mjs.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4171",
+      "wording": "Guides for phones, apps and AI",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The online guides tile opens /guides.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-4172",
+      "wording": "Works offline",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "mobile/www/emergency.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The emergency page and its service numbers are bundled. Calls, texts and external sites still need service.",
+      "scope": "Bundled app only. Held for review before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
       "id": "CLM-971",
       "wording": "If a child is in immediate danger, call 999 now. Emergency services",
       "sources": [
