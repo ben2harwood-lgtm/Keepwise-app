@@ -11,6 +11,7 @@ vi.mock("../lib/auth/session", () => mocks);
 vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
 import { POST as requestLink } from "../app/auth/request/route";
 import { POST as typeCode } from "../app/auth/code/route";
+import * as reviewer from "../lib/auth/reviewer";
 import { isReviewerCode, isReviewerEmail, reviewerConfig } from "../lib/auth/reviewer";
 
 const ORIGIN = "https://keepwise.example";
@@ -38,7 +39,7 @@ beforeEach(() => {
   vi.stubEnv("APP_URL", ORIGIN);
   mocks.getAuthClient.mockReturnValue({ auth: { signInWithOtp: mocks.signInWithOtp, verifyOtp: mocks.verifyOtp } });
   mocks.getDb.mockReturnValue({ rpc: mocks.rpc, auth: { admin: { generateLink: mocks.generateLink, createUser: mocks.createUser } } });
-  mocks.rpc.mockImplementation(async (name: string) => name === "kws_reviewer_locked" ? { data: false, error: null } : { data: null, error: null });
+  mocks.rpc.mockImplementation(async (name: string) => ({ data: name === "kws_reviewer_reserve" ? 5 : null, error: null }));
   mocks.identityStore.mockReturnValue({});
   mocks.signInWithOtp.mockResolvedValue({ error: null });
   mocks.verifyOtp.mockResolvedValue({ data: { session: { access_token: TOKEN } }, error: null });
@@ -78,6 +79,23 @@ describe("store-review sign-in settings", () => {
 });
 
 describe("store-review sign-in routes", () => {
+  it("compares only the five admitted guesses in a concurrent burst", async () => {
+    on();
+    let attempts = 0;
+    mocks.rpc.mockImplementation(async (name: string) => {
+      if (name === "kws_reviewer_locked") return { data: false, error: null };
+      return { data: name === "kws_reviewer_reserve" && attempts < 5 ? ++attempts : null, error: null };
+    });
+    const compare = vi.spyOn(reviewer, "isReviewerCode");
+    try {
+      const responses = await Promise.all(Array.from({ length: 12 }, () =>
+        typeCode(form("/auth/code", "code=4829105737", withCookies(REVIEWER)))));
+      expect(compare).toHaveBeenCalledTimes(5);
+      expect(responses.every(r => reasonOf(r) === "code-invalid")).toBe(true);
+      expect(mocks.rpc).toHaveBeenCalledTimes(12);
+      expect(mocks.generateLink).not.toHaveBeenCalled();
+    } finally { compare.mockRestore(); }
+  });
   it("sends no email for the review address but still starts the browser's request", async () => {
     on();
     const response = await requestLink(form("/auth/request", `email=${encodeURIComponent(REVIEWER)}&adult=yes`));
@@ -110,13 +128,13 @@ describe("store-review sign-in routes", () => {
     on();
     const response = await typeCode(form("/auth/code", "code=4829105737", withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("code-invalid");
-    expect(mocks.rpc).toHaveBeenCalledWith("kws_reviewer_failed");
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
     expect(mocks.generateLink).not.toHaveBeenCalled();
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
   });
   it("refuses even the right code while locked, and does not touch the provider", async () => {
     on();
-    mocks.rpc.mockImplementation(async (name: string) => name === "kws_reviewer_locked" ? { data: true, error: null } : { data: null, error: null });
+    mocks.rpc.mockResolvedValue({ data: null, error: null });
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("code-invalid");
     expect(mocks.generateLink).not.toHaveBeenCalled();
@@ -126,6 +144,8 @@ describe("store-review sign-in routes", () => {
     ["the counter errors", async () => ({ data: null, error: { message: "down" } })],
     ["the counter throws", async () => { throw new Error("down"); }],
     ["the counter returns nothing", async () => ({ data: null, error: null })],
+    ["the counter returns a boolean instead of a reservation", async () => ({ data: false, error: null })],
+    ["the counter returns a reservation with an error", async () => ({ data: 5, error: { message: "down" } })],
   ])("fails closed when %s", async (_name, impl) => {
     on();
     mocks.rpc.mockImplementation(impl as never);
@@ -133,10 +153,11 @@ describe("store-review sign-in routes", () => {
     expect(reasonOf(response)).toBe("code-invalid");
     expect(mocks.generateLink).not.toHaveBeenCalled();
   });
-  it("clears the count after a good sign-in", async () => {
+  it("accepts a correct fifth code and clears the count through its reservation", async () => {
     on();
-    await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
-    expect(mocks.rpc).toHaveBeenCalledWith("kws_reviewer_reset");
+    const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
+    expect(response.cookies.get(SESSION_COOKIE)?.value).toBe(TOKEN);
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"], ["kws_reviewer_reset", { p_attempt: 5 }]]);
   });
   it("never lets the fixed code sign in another address, or anyone once it has expired", async () => {
     on();
@@ -152,6 +173,7 @@ describe("store-review sign-in routes", () => {
     mocks.createUser.mockResolvedValue({ error: { message: "down" } });
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("unavailable");
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
     expect(response.cookies.get(SESSION_COOKIE)).toBeUndefined();
   });
 });

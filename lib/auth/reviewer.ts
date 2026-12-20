@@ -52,19 +52,14 @@ export async function reviewerAccessToken(client: SupabaseClient, db: SupabaseCl
   return verified.error ? null : verified.data.session?.access_token ?? null;
 }
 
-/**
- * Lockout (supabase/migrations/kws_reviewer_lock.sql): five wrong codes for the review address lock it for six hours.
- * Every failure to ask the database counts as locked, so a broken counter never opens the fixed-code path.
- */
-export async function reviewerLocked(db: SupabaseClient): Promise<boolean> {
+/** Count each guess before comparison. Only a valid reservation permits the fixed-code path. */
+export async function reserveReviewerAttempt(db: SupabaseClient): Promise<number | null> {
   try {
-    const { data, error } = await db.rpc("kws_reviewer_locked");
-    return !!error || data !== false;
-  } catch { return true; }
+    const { data, error } = await db.rpc("kws_reviewer_reserve");
+    return !error && Number.isSafeInteger(data) && data > 0 ? data : null;
+  } catch { return null; }
 }
-export async function reviewerWrongCode(db: SupabaseClient): Promise<void> {
-  try { await db.rpc("kws_reviewer_failed"); } catch { /* the next correct code still has to pass the lock check */ }
-}
-export async function reviewerRightCode(db: SupabaseClient): Promise<void> {
-  try { await db.rpc("kws_reviewer_reset"); } catch { /* a stale count only makes the lock come sooner */ }
+
+export async function reviewerRightCode(db: SupabaseClient, attempt: number): Promise<void> {
+  try { await db.rpc("kws_reviewer_reset", { p_attempt: attempt }); } catch { /* keep the reservation on failure */ }
 }
