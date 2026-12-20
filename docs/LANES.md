@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/g1-guides-playbooks-x7k2` (PR 343) | Team 8 Content | Codex repair | 1 | Account recovery, reporting age and police and CEOP referrals. Independent emergency wording check pending |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

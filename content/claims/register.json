@@ -7919,7 +7919,7 @@
     },
     {
       "id": "CLM-3106",
-      "wording": "Its site says it is open to everyone and has a separate route for under-18s.",
+      "wording": "You must be 13 or over to submit your own report. For a child under 13, a parent or guardian must fill in the form on their behalf.",
       "sources": [
         "content/playbooks/cyberbullying.mdx"
       ],
@@ -7927,11 +7927,59 @@
         "/library/playbooks/cyberbullying"
       ],
       "kind": "sources",
-      "evidence": "Read on 2026-12-18: home page of https://reportharmfulcontent.com/ says it helps everyone report harmful content online, with a separate link for under-18s, and does not take reports of sexual images of under-18s. It says nothing about reduced service, so the old note about a limited service was removed.",
-      "scope": "Who can use Report Harmful Content, at the date read.",
+      "evidence": "PR 343 review cites the Report Harmful Content FAQ at https://reportharmfulcontent.com/advice/other/further-advice/faqs/ for the age limit and the parent or guardian route. Independent source check pending.",
+      "scope": "Who may complete the Report Harmful Content form.",
       "owner": "EDU-G1",
       "status": "pending-ben",
       "withdrawWhen": "The service changes who it accepts reports from."
+    },
+    {
+      "id": "CLM-3107",
+      "wording": "**If** a friend gets a message from my account that I didn't send, **then** I follow the steps in **A hacked account** straight away and warn my contacts, even if I can still sign in.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "sources",
+      "evidence": "The guide's A hacked account section lists unexpected messages as a sign of compromise and includes warning contacts. Check against https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account before sign-off.",
+      "scope": "Suspected account compromise whether or not the owner can sign in.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "The NCSC changes its account recovery advice."
+    },
+    {
+      "id": "CLM-3108",
+      "wording": "If someone threatens your child over money and there is no immediate danger, call the police on **101**.",
+      "sources": [
+        "content/playbooks/crypto-finance.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/crypto-finance"
+      ],
+      "kind": "sources",
+      "evidence": "The police routes in app/emergency/page.tsx distinguish immediate danger from non-emergency reporting. Check against https://www.gov.uk/contact-police before sign-off.",
+      "scope": "UK police reporting for threats over money without immediate danger.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "UK police contact guidance changes."
+    },
+    {
+      "id": "CLM-3109",
+      "wording": "If you suspect online child sexual abuse or grooming, report it to **CEOP** at [ceop.police.uk/ceop-reporting](https://www.ceop.police.uk/ceop-reporting/).",
+      "sources": [
+        "content/playbooks/crypto-finance.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/crypto-finance"
+      ],
+      "kind": "sources",
+      "evidence": "PR 343 review cites https://www.ceop.police.uk/ceop-reporting/ and the suspected grooming section of app/emergency/page.tsx. Independent source check pending.",
+      "scope": "CEOP referrals for suspected online child sexual abuse or grooming.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "CEOP changes its reporting remit or route."
     }
   ]
 }
