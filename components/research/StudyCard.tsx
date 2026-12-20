@@ -1,5 +1,5 @@
 import React from "react";
-import { checkedLine, type Source } from "../../lib/research/library";
+import { checkedLine, isApprovedStudy, type Source } from "../../lib/research/library";
 import { AGE_NAMES, designName, figureLabel, figureScale, mainClaim, studyAges } from "../../lib/research/hub";
 import { dateLabel } from "./DigestView";
 import { Strength } from "./Strength";
@@ -11,6 +11,7 @@ import styles from "./Hub.module.css";
  * data is left out, never padded). Server component.
  */
 export function StudyCard({ source, headingLevel = 3 }: { source: Source; headingLevel?: 2 | 3 }) {
+  if (!isApprovedStudy(source)) return null;
   const H = `h${headingLevel}` as "h2" | "h3";
   const main = mainClaim(source);
   const key = source.claims.find((c) => c.id === source.keyClaim && c.figure);

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSource, getSources, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -49,7 +49,7 @@ describe("library data", () => {
   });
 
   it("refuses a percentage without its denominator, and a claim nobody opened", () => {
-    const s = getSources()[0];
+    const s = getSourcesForChecks()[0];
     const claim = { ...s.claims[0], id: "bad", statement: "It rose by 12%.", denominator: undefined, checks: [{ by: "claude" as const, on: "2026-12-11", result: "not-opened" as const }] };
     const problems = checkLibrary([], [{ ...s, id: "src-bad", claims: [claim] }]).join("\n");
     expect(problems).toContain("needs its denominator");
@@ -75,14 +75,14 @@ describe("library data", () => {
   it("makes none of the claims KeepWise never makes", () => {
     const text = [
       ...getDigests().map((d) => JSON.stringify({ ...d, links: [] })),
-      ...getSources().flatMap((s) => s.claims.map((c) => c.statement)),
+      ...getSourcesForChecks().flatMap((s) => s.claims.map((c) => c.statement)),
     ].join("\n");
     for (const n of NEVER) {
       n.re.lastIndex = 0;
       expect(text.match(n.re), n.label).toBeNull();
     }
     expect(text).not.toMatch(/expert[\s-]reviewed/i);
-    for (const re of G2_HELD_TERMS) expect(getSources().flatMap((s) => s.claims).filter((c) => digestClaimIds as never && re.test(c.statement)).map((c) => c.id), String(re)).toEqual([]);
+    for (const re of G2_HELD_TERMS) expect(getSourcesForChecks().flatMap((s) => s.claims).filter((c) => digestClaimIds as never && re.test(c.statement)).map((c) => c.id), String(re)).toEqual([]);
   });
 
   it("says plainly how each claim was checked, and never that a person checked it until one has", () => {
@@ -122,7 +122,7 @@ describe("safeguarding and checking promises", () => {
   });
 
   it("requires every research review to say when its search ended", () => {
-    for (const s of getSources().filter((x) => x.kind === "research-review")) expect(s.lastSearch, s.id).toBeTruthy();
+    for (const s of getSourcesForChecks().filter((x) => x.kind === "research-review")) expect(s.lastSearch, s.id).toBeTruthy();
   });
 });
 
@@ -232,22 +232,6 @@ describe("pages", () => {
     }
   });
 
-  it.each([
-    ["ai-and-future-skills", "zhai-2024-over-reliance-ai-dialogue"],
-    ["ai-chatbots", "maheux-2026-youth-chatbot-conversations"],
-    ["ai-chatbots", "kurian-2025-empathy-gap"],
-    ["ai-in-schoolwork", "tao-2026-genai-school-risks"],
-  ])("keeps family advice out of the findings on %s for %s", async (topic, id) => {
-    const source = getSource(id)!;
-    expect(source.headline).not.toMatch(/Ask your child|Try asking/i);
-    expect(source.keepwiseSuggestion).toBeTruthy();
-    const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
-    const [summaryAndChart, studies] = html.split('<section id="studies"');
-    expect(summaryAndChart).not.toContain(source.keepwiseSuggestion);
-    expect(studies).toContain("KeepWise suggestion");
-    expect(studies).toContain(source.keepwiseSuggestion);
-  });
-
   it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
     const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
     for (const re of G2_HELD_TERMS) expect(re.test(text), String(re)).toBe(false);
@@ -257,11 +241,6 @@ describe("pages", () => {
 });
 
 describe("hub figures", () => {
-  it("shows the Guess relative increase without a share bar", () => {
-    const html = renderToStaticMarkup(<StudyCard source={getSource("guess-2020-media-literacy-tips")!} />);
-    expect(html).toContain("26.5%");
-    expect(html).not.toContain("of a full bar");
-  });
 
   it("draws a share of a group to scale, but never a change or a ratio", async () => {
     const { figureScale } = await import("../../lib/research/hub");

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { claims } from "../../content/claims/register.json";
 import sourcesData from "../../content/research/sources.json";
 import changesData from "../../content/research/changes.json";
 import { LABELS } from "../trust/evidence";
@@ -228,18 +229,45 @@ function readShelfFiles(dir: string): Source[] {
     .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { sources: Source[] }).sources);
 }
 
-let sourcesCache: Source[] | null = null;
-
-/** Every public source: the digest sources plus the research hub library (content/research/library/). */
-export function getSources(): Source[] {
-  if (sourcesCache) return sourcesCache;
-  sourcesCache = [...(sourcesData as unknown as { sources: Source[] }).sources, ...readShelfFiles(LIBRARY)];
-  return sourcesCache;
+/** The study's main finding: its key claim, else its first claim with a certainty, else its first claim. */
+export function mainClaim(s: Source): Claim | undefined {
+  return s.claims.find((c) => c.id === s.keyClaim) ?? s.claims.find((c) => c.certainty) ?? s.claims[0];
 }
 
-/** Research hub records only (sources carrying topics), public ones. */
+// An entry can cover a headline and several lines. Figures may have separate entries.
+const approvedLines = new Set(claims
+  .filter((c) => c.status === "approved" && c.surfaces?.includes("/research"))
+  .flatMap((c) => [c.wording, ...(c.lines ?? [])]));
+
+export function isApprovedStudy(s: Source): boolean {
+  if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
+  if (!s.headline || !s.claims.length || !s.caveats?.length) return false;
+  const main = mainClaim(s);
+  const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
+  if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  return lines.every((line) => approvedLines.has(line));
+}
+
+const digestSourcesData = sourcesData.sources as unknown as Source[];
+let libraryCache: Source[] | undefined;
+let approvedCache: Source[] | undefined;
+
+/** Validation must still cover every draft. Never use this list to render pages. */
+export function getLibrarySourcesForChecks(): Source[] {
+  return libraryCache ??= readShelfFiles(LIBRARY);
+}
+
+export function getSourcesForChecks(): Source[] {
+  return [...digestSourcesData, ...getLibrarySourcesForChecks()];
+}
+
+/** Studies eligible for public pages, including the search data sent to the browser. */
 export function getLibrarySources(): Source[] {
-  return getSources().filter((s) => s.topics?.length);
+  return approvedCache ??= getLibrarySourcesForChecks().filter(isApprovedStudy);
+}
+
+export function getSources(): Source[] {
+  return [...digestSourcesData, ...getLibrarySources()];
 }
 
 /**
@@ -349,7 +377,7 @@ export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRec
 const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
 
 /** Problems with the library's data; the tests fail on any. */
-export function checkLibrary(digests = getDigests(), sources = getSources()): string[] {
+export function checkLibrary(digests = getDigests(), sources = getSourcesForChecks()): string[] {
   const p: string[] = [];
   const claimIds = new Set<string>();
   const sourceIds = new Set<string>();
@@ -412,7 +440,7 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
 const FIGURE_IN_TEXT = /\d/;
 
 /** Problems with research hub records (public and held); the tests fail on any. */
-export function checkHubRecords(publicRecords = getLibrarySources(), held = getHeldSources()): string[] {
+export function checkHubRecords(publicRecords = getLibrarySourcesForChecks(), held = getHeldSources()): string[] {
   const p: string[] = [];
   const topicIds = new Set<string>(TOPICS.map((t) => t.id));
   const seen = new Set<string>();
