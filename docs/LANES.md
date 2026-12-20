@@ -100,6 +100,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
 | `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
 | `astra/kw-child-routes` | Team 1 Gate and release / Team 11 Academy / Team 8 Content | Codex | 2 | Keep child-facing routes out of R0 and R1 builds and clarify the hold on recruiting children |
+| `claude/project-thread-wt0mfp` | Household / Sync / Gate and release | Codex | 2 | PR 352 repair round 1. Dashboard evidence, privacy, copy holds and release checks. |
 | `astra/kw-whats-changed` | Team 8 Content | Codex | 1 (brief), 2 review | Member corrections and next household task on the dashboard’s existing updates route. Read-only household plan, separate review before merge. |
 | `astra/kw-release-auth` | Team 1 Gate and release | Codex | 1 | Reject superseded release orders and require independent review evidence for sensitive wording |
 | `astra/kw-correction` | Team 10 Trust and sources | Codex | 2 | Withdraw the correction deadline pending a timed drill and report source check coverage and failures |

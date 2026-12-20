@@ -1,0 +1,146 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import { middleware } from "../../middleware";
+import { salesShown, servedPath } from "../../lib/release";
+import { releaseWalk } from "../../scripts/gate/release";
+import { checkRegister } from "../../scripts/claims-check.mjs";
+import { claims } from "../../content/claims/register.json";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
+import { householdDisplay } from "../../components/household/display";
+import { HouseholdGlance } from "../../components/household/HouseholdGlance";
+import { HouseholdApp } from "../../components/household/HouseholdApp";
+import { ChildSheet } from "../../components/household/ChildCard";
+import { LibraryLocked } from "../../components/LibraryLocked";
+import { allActions } from "../../lib/household/plan";
+import { setLater, startMap, updatePerson } from "../../lib/household/state";
+import { storeHousehold } from "../../lib/household/store";
+import { emptyMember } from "../../lib/member/state";
+import * as member from "../../lib/member/browser";
+import * as sharing from "../../lib/sync/viewer";
+import Hub from "../../app/library/page";
+import Household from "../../app/library/household/page";
+import { MEMBER_AREAS } from "../../lib/member/areas";
+
+const session = vi.hoisted(() => vi.fn());
+vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
+vi.mock("../../lib/billing/refund", () => ({ refundablePurchase: async () => null }));
+vi.mock("../../components/RenewalNotice", () => ({ renewalNotice: async () => null }));
+const rows = claims.filter(c => c.owner.startsWith("KW-352/"));
+const schema = {lessonKeys:[], tools:[], practice:[], phoneStepKeys:[]};
+const map = updatePerson(startMap({adults:["partner"],children:["11-12"],older:[]}, "2026-12-11"), "p3", {devices:["iphone"]});
+const saved = { state: {...emptyMember(), version:2 as const, slices:storeHousehold({},map)}, ready:true, readError:false, message:"", update:vi.fn() };
+const local = {loaded:true,shared:false,viewer:null};
+
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+it("requires a complete register, Ben and a dated editor for every section", () => {
+  expect(checkRegister({claims:rows})).toEqual([]);
+  expect(rows.every(c => c.status === "pending-ben")).toBe(true);
+  expect(dashboardApprovals()).toBe("");
+  const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
+  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory");
+  expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
+  expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
+  expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");
+  const wording = rows.flatMap(c => [c.wording, ...(c.fixedParts ?? [])]);
+  for (const area of MEMBER_AREAS) for (const text of [area.title, area.text, ...area.links.map(l => l.label)])
+    expect(wording).toContain(text);
+});
+
+it("keeps all personal details and map creation out of unresolved and unreadable states", () => {
+  const empty = {...saved, state:{...saved.state, slices:{}}};
+  expect(householdDisplay(empty,local).view).toBe("empty");
+  expect(householdDisplay(saved,local).view).toBe("map");
+  expect(householdDisplay({...saved,readError:true},local).view).toBe("error");
+  expect(householdDisplay({...saved,ready:false},local).view).toBe("checking");
+  for (const info of [{loaded:false},{unknown:true},{starting:true},{waiting:true},{cleared:true},{unchosen:true},{viewer:"p9" as const}]) {
+    for (const state of [saved,empty]) {
+      const display = householdDisplay(state,{...local,shared:true,...info});
+      expect(["map","empty"]).not.toContain(display.view);
+      expect(display).not.toHaveProperty("map");
+    }
+  }
+});
+
+it("renders only the original route during the hold, including errors and a populated map", () => {
+  vi.stubEnv("KEEPWISE_RELEASE","r1");
+  const read = vi.spyOn(member,"useMember");
+  vi.spyOn(sharing,"useSharingHere").mockReturnValue(local);
+  const apple = updatePerson(map,"p1",{account:"apple"});
+  const deferred = allActions(apple).reduce((m,a) => setLater(m,a.key,"2099-01-01"), apple);
+  const later = {...saved,state:{...saved.state,slices:storeHousehold({},deferred)}};
+  for (const state of [saved, later, {...saved,readError:true}, {...saved,state:{...saved.state,slices:{}}}]) {
+    read.mockReturnValue(state);
+    const html = renderToStaticMarkup(<><HouseholdGlance baseSchema={schema} childCard /><ChildSheet /></>);
+    expect(html).toContain("Open your household");
+    const editor = renderToStaticMarkup(<HouseholdApp baseSchema={schema} childCard />);
+    for (const row of rows) expect((html + editor).replace(/&amp;/g, "&")).not.toContain(row.wording);
+    expect(editor).not.toMatch(/aria-labelledby="(routines|child-cards)"|Source checked|Your next step returns/);
+    expect(html).not.toMatch(/iPhone|11 to 12|Everyone in your household|child-cards/);
+  }
+});
+
+it("applies the same sharing and read decision in both real views, including a paused enrolment", () => {
+  vi.stubEnv("KEEPWISE_RELEASE","r1");
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY","dashboard,times");
+  const read = vi.spyOn(member,"useMember").mockReturnValue(saved);
+  const here = vi.spyOn(sharing,"useSharingHere");
+  const render = () => renderToStaticMarkup(<><HouseholdGlance baseSchema={schema} />
+    <HouseholdApp baseSchema={schema} syncPaused /></>);
+  for (const info of [{loaded:false},{unknown:true},{waiting:true},{cleared:true},{unchosen:true},{starting:true},{viewer:"p9" as const}]) {
+    here.mockReturnValue({...local,shared:true,...info});
+    expect(render()).not.toMatch(/iPhone|11 to 12|household-question|Mark done|Create a map/);
+  }
+  here.mockReturnValue({...local,shared:true,viewer:"p2"});
+  expect(render()).toContain("iPhone");
+  read.mockReturnValue({...saved,readError:true});
+  expect(render()).toContain("We couldn’t read the saved plan.");
+  expect(render()).not.toMatch(/iPhone|household-question/);
+  read.mockReturnValue({...saved,state:{...saved.state,slices:{}}});
+  expect(render()).not.toMatch(/Create a map|household-question/);
+  here.mockReturnValue(local);
+  expect(render()).toContain("Create a map to set phone times");
+  expect(render()).toContain("household-question");
+});
+
+it("rejects r0m in the actual build and walk, and closes account paths and sales", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE","r0m");
+  expect(salesShown()).toBe(false);
+  expect(servedPath("/library/household")).toBeUndefined();
+  expect(() => releaseWalk("r0m",{},{})).toThrow(/explicit r0 or r1/);
+  const config = (await import("../../next.config.mjs")).default;
+  await expect(config("phase-test")).rejects.toThrow(/Unsupported KEEPWISE_RELEASE/);
+});
+
+it("checks R0 middleware and real signed-out, free and entitled hub and household branches", async () => {
+  vi.stubEnv("KEEPWISE_RELEASE","r0");
+  vi.stubEnv("LIBRARY_PREVIEW","");
+  for (const path of ["/library","/library/household"])
+    expect(middleware(new NextRequest("https://example.test"+path)).status).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE","r1");
+  for (const identity of [{status:"anonymous"},{status:"authenticated",user:{hasPaidPurchase:false}}]) {
+    session.mockResolvedValue(identity);
+    expect((await Hub({})).type).toBe(LibraryLocked);
+    await expect(Household()).rejects.toThrow(/NEXT_REDIRECT/);
+  }
+  for (const access of ["hasPaidPurchase","viaGift","viaHousehold"]) {
+    session.mockResolvedValue({status:"authenticated",user:{[access]:true}});
+    const result = await Hub({});
+    const home = await result.type(result.props);
+    const html = renderToStaticMarkup(home);
+    expect(html).toContain('href="/library/household"');
+    expect(html).not.toContain("Family tools and guides");
+    expect(renderToStaticMarkup(await Household())).not.toMatch(/child-cards|household-question/);
+  }
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY","directory");
+  const hub = await Hub({});
+  const directory = renderToStaticMarkup(await hub.type(hub.props));
+  expect(directory).toContain("Browse all household tools");
+  expect(directory).toContain('href="/library/tools/family-worries"');
+  expect(directory).toContain("<summary>More · Phones, devices and apps</summary>");
+  expect(directory).toContain('href="/library/first-phone"');
+  vi.stubEnv("KEEPWISE_RELEASE","");
+  expect(renderToStaticMarkup(await hub.type(hub.props))).not.toContain('href="/library/household');
+});

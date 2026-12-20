@@ -42,3 +42,9 @@
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
 .device { font-size: var(--kw-text-small); color: var(--kw-color-text-muted); }
 .device[data-state="due"], .device[data-state="not-checked"] { color: var(--kw-color-caution); font-weight: 600; }
+.stack, .today, .tile { grid-template-columns: minmax(0, 1fr); min-width: 0; overflow-wrap: anywhere; }
+.today a, .glance a { white-space: normal; max-width: 100%; }
+@media (max-width: 24rem) {
+  .glance, .today { padding: var(--kw-space-2); }
+  .tile { padding: var(--kw-space-1); border: 0; }
+}

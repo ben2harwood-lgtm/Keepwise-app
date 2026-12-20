@@ -13,7 +13,8 @@ import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
 import { getMemberSchema } from "@/lib/member/content";
-import { syncLive, syncPaused } from "@/lib/sync/switch";
+import { approved } from "@/lib/household/copy";
+import { servedPath } from "@/lib/release";
 import { MEMBER_AREAS } from "@/lib/member/areas";
 import { childCardShown } from "@/lib/household/kids";
 
@@ -144,28 +145,39 @@ async function MemberHome() {
       <div className="container">
         <div className={styles.intro}>
           <h1 className="page-title">Your family dashboard</h1>
-          <Link href="/account">Your account</Link>
+          {servedPath("/account") && <Link href="/account">Your account</Link>}
         </div>
         {notice}
         <RefundRequest purchase={refund} />
 
-        <HouseholdGlance baseSchema={getMemberSchema()} syncOn={syncLive()} syncPaused={syncPaused()}
-          childCard={childCardShown()} />
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
 
-        <section aria-labelledby="everything-heading" className={styles.areas}>
-          <h2 id="everything-heading" className={styles.areasTitle}>Everything in your membership</h2>
+        {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
+          <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
           <div className="card-grid">
-            {MEMBER_AREAS.map(({ id, title, text, links }) => (
-              <article className={`card ${styles.action}`} key={id} aria-labelledby={`area-${id}`}>
+            {MEMBER_AREAS.map(({ id, title, text, links }) => {
+              const [primary, ...others] = links.filter(link => servedPath(link.href));
+              if (!primary) return null;
+              return <article className={`card ${styles.action}`} key={id} aria-labelledby={`area-${id}`}>
                 <h3 id={`area-${id}`}>{title}</h3>
                 <p>{text}</p>
-                <ul>
-                  {links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-                </ul>
-              </article>
-            ))}
+                <Link href={primary.href}>{primary.label}</Link>
+                {others.length > 0 && <details>
+                  <summary>More · {title}</summary>
+                  <ul>{others.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+                </details>}
+              </article>;
+            })}
           </div>
-        </section>
+        </section> : <div className={styles.featured}>
+          {[
+            ["/plan", "Your plan"], ["/library/first-phone", "Set-up steps"],
+            ["/library/first-phone/pack", "Your printable pack"], ["/library/tools", "Browse household tools"],
+            ["/library/platforms", "Find an app or device guide"],
+            ["/library/courses", "Browse parent courses"], ["/library/practice", "Practise a conversation"],
+            ["/library/whats-changing", "Read the updates"], ["/emergency", "Find official help"],
+          ].map(([href, label]) => servedPath(href) && <Link key={href} href={href}>{label}</Link>)}
+        </div>}
       </div>
     </main>
   );

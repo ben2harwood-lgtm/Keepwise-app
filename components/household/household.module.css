@@ -115,3 +115,18 @@
 
 /* A text link beside 44px buttons gets the same tap target. */
 .tapLink { display: inline-flex; align-items: center; min-height: 44px; }
+
+.h2 { scroll-margin-top: 7rem; }
+.chip, .select { border-color: var(--kw-color-text-muted); min-width: 0; }
+.root, .person, .task { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.chips li, .chip, .select { max-width: 100%; }
+@media (max-width: 24rem) {
+  .glass, .task { padding: var(--kw-space-2); }
+  .glass .glass { padding: 0; border: 0; box-shadow: none; background: none; }
+  .chip, .select { padding-inline: var(--kw-space-1); }
+  .personHead { flex-wrap: wrap; }
+}
+@media (forced-colors: active) {
+  .chip, .select { border-color: ButtonText; }
+  .chip[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

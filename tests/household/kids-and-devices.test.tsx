@@ -1,16 +1,16 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
-import { ChildHome } from "../../components/household/ChildCard";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+import { ChildSheet } from "../../components/household/ChildCard";
 import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
 import { Glance } from "../../components/household/HouseholdGlance";
 import { AI_TOOLS, APPS, DEVICES, FREE_PLACES, SHARED, keys } from "../../lib/household/catalogue";
 import { deviceStatuses } from "../../lib/household/device-status";
-import { ASKS, WORRIES, childCardShown, trustedFor } from "../../lib/household/kids";
-import { allActions, buildPlan } from "../../lib/household/plan";
+import { ASKS, WORRIES, childCardShown, standingHelp } from "../../lib/household/kids";
+import { actionName, allActions, buildPlan, twoStepSources } from "../../lib/household/plan";
 import {
   MARKS_SLICE, MAX_CHECK_INS, MAX_MAP_CHARS, SLICE, addPerson, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, removePerson,
-  setRoutine, splitHousehold, startMap, tagEveryone, toggleTrusted, updatePerson, type HouseholdMap,
+  setFamilyTime, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap,
 } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 import { mergeHousehold } from "../../lib/sync/merge";
@@ -24,15 +24,29 @@ function save(map: HouseholdMap) {
   return joinHousehold(readHouseholdMap(slices[SLICE])!, readHouseholdMarks(slices[MARKS_SLICE]));
 }
 
-describe("trusted grown-ups", () => {
-  it("are kept for children only, in order, up to four, and never empty", () => {
-    let map = toggleTrusted(toggleTrusted(family(), "p3", "p2"), "p3", "teacher");
-    expect(save(map).people[2].trusted).toEqual(["p2", "teacher"]);
-    expect(toggleTrusted(map, "p2", "p1").people[1].trusted).toBeUndefined(); // an adult has no list
-    map = toggleTrusted(toggleTrusted(map, "p3", "p4"), "p3", "other");
-    expect(toggleTrusted(map, "p3", "p1").people[2].trusted).toHaveLength(4);
-    map = toggleTrusted(toggleTrusted(toggleTrusted(toggleTrusted(map, "p3", "p2"), "p3", "teacher"), "p3", "p4"), "p3", "other");
-    expect("trusted" in map.people[2]).toBe(false);
+beforeEach(() => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "child,dashboard,times,provider");
+  twoStepSources.apple.checkedOn = day;
+  twoStepSources.google.checkedOn = day;
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  delete twoStepSources.apple.checkedOn;
+  delete twoStepSources.google.checkedOn;
+});
+
+describe("legacy trusted grown-ups", () => {
+  function legacy(trusted: NonNullable<HouseholdMap["people"][number]["trusted"]>) {
+    const map = family();
+    map.people[2].trusted = trusted;
+    return map;
+  }
+
+  it("preserves the private original in order, accepting no more than four", () => {
+    expect(save(legacy(["p2", "teacher"])).people[2].trusted).toEqual(["p2", "teacher"]);
+    expect(readHouseholdMap(pack(legacy(["p2","teacher","p4","other"])).map)).not.toBeNull();
+    expect(readHouseholdMap(pack(legacy(["p2","teacher","p4","other","p1"])).map)).toBeNull();
   });
 
   it("rejects another child, the child themself, someone not on the map and any free text", () => {
@@ -50,10 +64,10 @@ describe("trusted grown-ups", () => {
   });
 
   it("drops a removed grown-up from every list, locally and in a shared-plan merge", () => {
-    const map = toggleTrusted(toggleTrusted(family(), "p3", "p4"), "p3", "teacher");
+    const map = legacy(["p4", "teacher"]);
     expect(removePerson(map, "p4").people[2].trusted).toEqual(["teacher"]);
-    expect("trusted" in removePerson(toggleTrusted(family(), "p3", "p4"), "p4").people[2]).toBe(false);
-    const merged = mergeHousehold(pack(map), pack(removePerson(map, "p4")), pack(toggleTrusted(map, "p3", "p2")));
+    expect("trusted" in removePerson(legacy(["p4"]), "p4").people[2]).toBe(false);
+    const merged = mergeHousehold(pack(map), pack(removePerson(map, "p4")), pack(legacy(["p4", "teacher", "p2"])));
     // Both sides changed the child, so theirs is kept (as for any clash), without the grown-up who was removed.
     expect(merged.value.map.people.find(p => p.id === "p3")?.trusted).toEqual(["teacher", "p2"]);
   });
@@ -66,6 +80,19 @@ describe("sign-in health and device status", () => {
     const keys = allActions(map).map(a => a.key).filter(k => k.startsWith("twostep:"));
     expect(keys).toEqual(["twostep:p1"]);
     expect(allActions(map).find(a => a.key === "twostep:p1")?.title).toBe("Turn on two-step sign-in for your Apple Account");
+  });
+
+  it("links only a dated provider path and never relabels old history", () => {
+    const map = updatePerson(family(), "p1", {account:"google"});
+    const action = allActions(map).find(a => a.key === "twostep:p1")!;
+    expect(action.link?.href).toBe("https://support.google.com/accounts/answer/185839?hl=en");
+    expect(action.link?.label).toContain(day);
+    expect(action.steps.join(" ")).toContain("Security & sign-in.");
+    expect(actionName(map, action.key, new Map([[action.key,action.title]]))).not.toContain("Google");
+    expect(allActions(updatePerson(map, "p1", {account:"microsoft"})).some(a => a.key === action.key)).toBe(false);
+    expect(twoStepSources.microsoft.steps.join(" ")).toContain("Manage how I sign in.");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
+    expect(allActions(map).some(a => a.key === action.key)).toBe(false);
   });
 
   it("reopens two-step sign-in when the main account changes", () => {
@@ -89,8 +116,16 @@ describe("sign-in health and device status", () => {
     statuses = deviceStatuses(buildPlan(map, day), map.people[2]);
     expect(statuses[0]).toMatchObject({ state: "checked", nextLook: "2027-04-10" });
     const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
-    expect(page).toContain("iPhone: settings checked, next look 10 Apr");
-    expect(page).toContain("Nintendo Switch: settings not checked yet");
+    expect(page).toContain("iPhone · Marked done on 11 Dec · Review 10 Apr");
+    expect(page).toContain("Nintendo Switch · No check recorded");
+    expect(page).not.toContain("settings checked");
+  });
+
+  it("labels the console group once and identifies uncovered devices", () => {
+    const map = updatePerson(family(), "p3", { devices: ["iphone","android-phone","switch","xbox"] });
+    const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
+    expect(page).toContain("Consoles · Nintendo Switch, Xbox · No check recorded");
+    expect(page).toContain("Android phone · No check recorded");
   });
 });
 
@@ -100,32 +135,41 @@ describe("the child's card", () => {
       <MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} />
     </ViewerProvider>));
 
-  it("is held: shown only on the preview site or with LAUNCH_ALL, and never as its own route", () => {
+  it("requires approval even on a preview and never appears on an ordinary build", () => {
     expect(childCardShown(undefined)).toBe(false);
     expect(childCardShown("1")).toBe(true);
     expect(home(family(), false)).not.toContain("Your child's card");
     expect(home(family(), true)).toContain("Open the card for your child");
     expect(text(renderToStaticMarkup(<Glance map={family()} viewer={null} today={day} />))).not.toContain("child's card");
     expect(text(renderToStaticMarkup(<Glance map={family()} viewer={null} today={day} childCard />))).toContain("Open your child's card");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
+    expect(childCardShown("1")).toBe(false);
+    expect(home(family(), true)).not.toContain("Your child's card");
+    expect(renderToStaticMarkup(<ChildSheet />)).toBe("");
   });
 
-  it("shows the child's times, places and trusted grown-ups by role, never a name", () => {
-    let map = updatePerson(family(), "p3", { away: "20:00" });
-    map = setRoutine(map, "p3", "weekend", "21:00");
-    map = toggleTrusted(toggleTrusted(map, "p3", "p4"), "p3", "teacher");
-    map = { ...map, free: ["table"] };
-    const page = text(renderToStaticMarkup(<ChildHome map={map} child={map.people[2]} today={day} />));
-    expect(page).toContain("Tonight: phone away at 21:00");
-    expect(page).toContain("School nights: 20:00");
-    expect(page).toContain("Phone-free for everyone: the dinner table.");
-    expect(page).toContain("Your grandparent");
-    expect(page).toContain("A teacher at school");
-    expect(page).toContain("You won't be in trouble for telling.");
-    expect(page).not.toMatch(/\b(safe|safer|protected|guarantee|KeepWise will|we will contact)\b/i);
+  it("prints standing help and blank space with no inferred helper or selection, even after removal", () => {
+    const map = setFamilyTime(family(), "weekend", "21:00");
+    map.free = ["table"];
+    const before = renderToStaticMarkup(<ChildSheet {...map} />);
+    map.people[2].trusted = ["p4"];
+    for (const plan of [map, removePerson(map, "p4")]) {
+      expect(renderToStaticMarkup(<ChildSheet {...plan} />)).toBe(before);
+      expect(home(plan, false)).not.toMatch(/Trusted grown-ups/);
+    }
+    expect(before).toContain("Weekend nights · 21:00");
+    expect(before).toContain("The dinner table");
+    expect(before).toContain("________");
+    expect(before).not.toMatch(/<button|<a |<select|grandparent|partner|plan maker|Tonight|lesson|download|worry-steps/i);
+    for (const line of standingHelp) expect(before).toContain(line);
   });
 
-  it("falls back to the grown-up who set up the plan when no trusted grown-up is chosen", () => {
-    expect(trustedFor(family(), family().people[2])).toEqual(["The grown-up who set up your family plan"]);
+  it("offers help outside the home even if the first adult is causing harm and never prompts a copy", () => {
+    for (const {steps} of Object.values(WORRIES)) {
+      expect(steps.join(" ")).toContain("If they’re part of the problem or don’t listen, tell another grown-up, like a teacher.");
+      expect(steps.join(" ")).toContain("Don’t copy or share pictures.");
+      expect(steps.join(" ")).not.toMatch(/screenshot|in trouble|put right|go to:/i);
+    }
   });
 
   it("sends every worry to a trusted grown-up and keeps asks as cards to show, with fixed words only", () => {

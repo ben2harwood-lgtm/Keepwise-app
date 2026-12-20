@@ -1,10 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi, afterEach } from "vitest";
+import * as corrections from "../../lib/trust/corrections";
+import { noticeText } from "../../components/sync/notices";
 import { Routines } from "../../components/household/Routines";
 import { ViewerProvider } from "../../components/household/viewer";
-import { awayOn, downtimeGuide, nightOf, routinePeople, tonightWords } from "../../lib/household/routine";
+import { downtimeGuide, nightOf, modeOf } from "../../lib/household/routine";
 import {
-  MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, setAway, setMode, setRoutine, splitHousehold, startMap, toggleFree,
+  MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, markDone, setMode, setFamilyTime, splitHousehold, startMap, toggleFree,
   updatePerson, type HouseholdMap,
 } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
@@ -19,6 +21,7 @@ function save(map: HouseholdMap) {
 }
 
 describe("routines", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
   it("picks the kind of night from the weekday and the household mode", () => {
     expect(nightOf("2026-12-10", "term")).toBe("school"); // Thursday
     expect(nightOf("2026-12-11", "term")).toBe("weekend"); // Friday
@@ -30,33 +33,38 @@ describe("routines", () => {
 
   it("stores routine times, mode and phone-free places, and drops them again when emptied", () => {
     let map = updatePerson(family(), "p3", { away: "20:00" });
-    map = setRoutine(map, "p3", "weekend", "21:30");
-    map = setRoutine(map, "p3", "morning", "07:15");
+    map = setFamilyTime(map, "weekend", "21:30");
+    map = setFamilyTime(map, "morning", "07:15");
     map = setMode(map, "holiday");
     map = toggleFree(toggleFree(map, "table"), "bedrooms");
     const back = save(map);
-    expect(back.people[2].routine).toEqual({ weekend: "21:30", morning: "07:15" });
+    expect(back.people).toEqual(map.people);
+    expect(JSON.stringify(storeHousehold({}, map))).not.toMatch(/"routine"|"trusted"/);
+    expect(JSON.stringify(back.people)).not.toMatch(/21:30|07:15/);
+    expect(back.times).toEqual({ weekend: "21:30", morning: "07:15" });
     expect(back.mode).toBe("holiday");
     expect(back.free).toEqual(["table", "bedrooms"]);
-    let cleared = setRoutine(setRoutine(back, "p3", "weekend", null), "p3", "morning", null);
+    let cleared = setFamilyTime(setFamilyTime(back, "weekend", null), "morning", null);
     cleared = setMode(toggleFree(toggleFree(cleared, "table"), "bedrooms"), "term");
-    expect("routine" in cleared.people[2]).toBe(false);
+    expect("times" in cleared).toBe(false);
     expect("mode" in cleared).toBe(false);
     expect("free" in cleared).toBe(false);
     expect(readHouseholdMap(stored(cleared))).not.toBeNull();
   });
 
   it("clears a school-night time by removing it, so the cleared map still saves", () => {
-    const set = setAway(family(), "p3", "20:00");
-    expect(save(set).people[2].away).toBe("20:00");
-    const cleared = setAway(set, "p3", null);
-    expect("away" in cleared.people[2]).toBe(false);
+    const set = setFamilyTime(family(), "school", "20:00");
+    expect(save(set).times?.school).toBe("20:00");
+    const cleared = setFamilyTime(set, "school", null);
+    expect("times" in cleared).toBe(false);
     expect(readHouseholdMap(stored(cleared))).not.toBeNull();
   });
 
   it("rejects anything outside the fixed choices", () => {
     const map = stored(family());
     const withPerson = (fields: object) => readHouseholdMap({ ...map, people: map.people.map(p => p.id === "p3" ? { ...p, ...fields } : p) });
+    for (const times of [{}, {school:"19:14"}, {morning:"21:30"}, {weekend:["20:00"]}, {p3:"20:00"}])
+      expect(readHouseholdMap({...map, times})).toBeNull();
     expect(withPerson({ routine: {} })).toBeNull();
     expect(withPerson({ routine: { weekend: "21:10" } })).toBeNull();
     expect(withPerson({ routine: { morning: "05:45" } })).toBeNull();
@@ -68,37 +76,61 @@ describe("routines", () => {
     expect(readHouseholdMap({ ...map, free: ["garden"] })).toBeNull();
   });
 
-  it("says tonight's time for the right kind of night", () => {
-    let map = updatePerson(family(), "p3", { away: "20:00" });
-    expect(tonightWords(map, map.people[2], day)).toBeUndefined(); // Friday, no weekend time yet
-    map = setRoutine(map, "p3", "weekend", "21:30");
-    expect(tonightWords(map, map.people[2], day)).toBe("Phone away at 21:30");
-    expect(tonightWords(setMode(map, "exams"), map.people[2], day)).toBe("Phone away at 20:00");
-    expect(awayOn(map.people[2], "holiday")).toBeUndefined();
-  });
-
-  it("offers routines for children first, then adults, never older relatives", () => {
-    expect(routinePeople(family()).map(p => p.role)).toEqual(["child", "you", "adult"]);
+  it("reopens the check but preserves its history after changing or clearing the agreement", () => {
+    const phone = updatePerson(family(), "p3", { devices: ["iphone"] });
+    const checked = markDone(phone, "bedtime:p3", 1, day);
+    const timed = setFamilyTime(checked, "school", "20:00");
+    const weekend = setFamilyTime(timed, "weekend", "21:30");
+    expect(weekend.times?.[nightOf(day, modeOf(weekend))]).toBe("21:30");
+    expect(weekend.times?.[nightOf(day, "exams")]).toBe("20:00");
+    expect(weekend.times?.holiday).toBeUndefined();
+    for (const map of [timed, updatePerson(checked, "p3", {away:"19:00"}),
+      setFamilyTime(markDone(timed, "bedtime:p3", 1, day), "school", null)]) {
+      expect(save(map).marks).not.toHaveProperty("bedtime:p3");
+      expect(save(map).log).toContain(day + " done bedtime:p3");
+    }
   });
 
   it("links the phone's own Downtime guide and never claims to change the phone", () => {
     const map = updatePerson(updatePerson(family(), "p3", { devices: ["android-phone"] }), "p1", { devices: ["iphone"] });
     expect(downtimeGuide(map.people[2])?.href).toBe("/library/platforms/google-family-link");
     expect(downtimeGuide(map.people[0])?.href).toBe("/library/platforms/apple-screen-time");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "times");
     const html = renderToStaticMarkup(<ViewerProvider viewer={null}><Routines map={map} today={day} save={() => true} /></ViewerProvider>);
-    expect(html).toContain("KeepWise doesn’t change any phone");
-    expect(html).toContain("Tonight is Friday, so weekend nights apply.");
+    expect(html).toContain("These are the times you agreed. KeepWise doesn’t change your phone. Check the schedule and any exceptions on each device.");
+    expect(html).toContain("11 December 2026 · Weekend nights");
+    expect(html.match(/<select/g)).toHaveLength(4);
+    expect(html).toContain("<legend>Family phone times</legend>");
     expect(html).not.toMatch(/\b(safe|safer|protected|guarantee)\b/i);
     expect(html).not.toContain("Grandparent");
   });
 
-  it("carries routines through a shared-plan merge like any other change to a person", () => {
+  it("keeps a withdrawn device guide out of the routine links", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "times");
+    const map = updatePerson(family(), "p3", {devices:["iphone"]});
+    const render = () => renderToStaticMarkup(<Routines map={map} today={day} save={() => true} />);
+    const page = "/library/platforms/apple-screen-time";
+    const log = vi.spyOn(corrections,"getCorrections").mockReturnValue([]);
+    expect(render()).toContain(page);
+    log.mockReturnValue([{id:"COR-001",page,action:"withdrawn",title:"Test guide",what:"Test change",
+      why:"Test withdrawal",reportedOn:day,confirmedOn:day,fixedOn:day}]);
+    expect(render()).not.toContain(page);
+  });
+
+  it("only shows the specific conflict notice after editorial approval", () => {
+    expect(noticeText("mode-conflict")).not.toContain("Another adult changed");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "times");
+    expect(noticeText("mode-conflict")).toBe("Another adult changed which times apply. Check tonight’s time together.");
+  });
+
+  it("carries routines through a shared-plan merge apart from people", () => {
     const base = family();
-    const mine = setRoutine(base, "p3", "weekend", "21:00");
+    const mine = setFamilyTime(base, "weekend", "21:00");
     const theirs = setMode(base, "exams");
     const pack = (m: HouseholdMap) => { const [map, marks] = splitHousehold(m); return { map, marks }; };
     const merged = mergeHousehold(pack(base), pack(mine), pack(theirs));
-    expect(merged.value.map.people[2].routine).toEqual({ weekend: "21:00" });
+    expect(merged.value.map.people).toEqual(base.people);
+    expect(merged.value.map.times).toEqual({ weekend: "21:00" });
     expect(merged.value.map.mode).toBe("exams");
   });
 });

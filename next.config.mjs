@@ -1,3 +1,5 @@
+import { supportedRelease } from "./lib/account-release.mjs";
+import { dashboardApprovals } from "./lib/household/approval.mjs";
 import { contentTrace } from "./scripts/content/legacy-trace.mjs";
 import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
@@ -19,6 +21,8 @@ const baseConfig = {
     }));
   },
   env: {
+    // Derived from signed register entries only. Never read a deployment override or ship the register.
+    KEEPWISE_DASHBOARD_COPY: dashboardApprovals(),
     KEEPWISE_PWA: process.env.KEEPWISE_PWA ?? "",
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
@@ -31,6 +35,7 @@ const baseConfig = {
 };
 
 export default async function nextConfig(phase) {
+  if (release && !supportedRelease(release)) throw new Error("Unsupported KEEPWISE_RELEASE. Expected r0 or r1.");
   // Preview, study and all-routes QA can expose unpublished child-facing pages.
   if (["r0", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("KEEPWISE_RELEASE R0/R1 cannot be combined with KEEPWISE_PREVIEW, KEEPWISE_STUDY or LAUNCH_ALL enabled.");

@@ -18720,6 +18720,1317 @@
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
       "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-1800",
+      "wording": "Start with one person, choose a concern and add their devices.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1801",
+      "wording": "You can add other people later.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1802",
+      "wording": "We couldn’t read the saved plan.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1803",
+      "wording": "Open Household to restore it.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1804",
+      "wording": "Open Household to finish setting up sharing",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1805",
+      "wording": "See this week’s steps",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Today",
+        "Open the household map"
+      ]
+    },
+    {
+      "id": "CLM-1806",
+      "wording": "Everyone in your household",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Age",
+        "of",
+        "things done",
+        "Review"
+      ]
+    },
+    {
+      "id": "CLM-1807",
+      "wording": "No check recorded",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1808",
+      "wording": "Nothing to do today.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx",
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1809",
+      "wording": "Your next step returns on",
+      "sources": [
+        "components/household/HouseholdGlance.tsx",
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "set aside"
+      ]
+    },
+    {
+      "id": "CLM-1810",
+      "wording": "Consoles ·",
+      "sources": [
+        "lib/household/device-status.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1811",
+      "wording": "Marked done on",
+      "sources": [
+        "lib/household/device-status.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "time to look again",
+        "set aside for now"
+      ]
+    },
+    {
+      "id": "CLM-1812",
+      "wording": "No check recorded",
+      "sources": [
+        "lib/household/device-status.ts",
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1813",
+      "wording": "Create a map to set phone times",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1814",
+      "wording": "Phone times now",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1815",
+      "wording": "no time agreed yet",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1816",
+      "wording": "Change phone times",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1817",
+      "wording": "These are the times you agreed.",
+      "sources": [
+        "components/household/Routines.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Routines",
+        "Which times apply now",
+        "Family phone times",
+        "School mornings",
+        "Phone-free for everyone"
+      ]
+    },
+    {
+      "id": "CLM-1818",
+      "wording": "KeepWise doesn’t change your phone.",
+      "sources": [
+        "components/household/Routines.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1819",
+      "wording": "Check the schedule and any exceptions on each device.",
+      "sources": [
+        "components/household/Routines.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1820",
+      "wording": "School-night times Sunday to Thursday, weekend times on Friday and Saturday.",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Term time",
+        "Holidays",
+        "Exams",
+        "Bedrooms at night",
+        "The dinner table",
+        "Short car journeys",
+        "While doing homework",
+        "Family time, like a film night"
+      ]
+    },
+    {
+      "id": "CLM-1821",
+      "wording": "Holiday times every night.",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1822",
+      "wording": "School-night times every night, weekends included.",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1823",
+      "wording": "Weekend nights",
+      "sources": [
+        "lib/household/routine.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "School nights",
+        "Holiday nights",
+        "Screen Time",
+        "Family Link"
+      ]
+    },
+    {
+      "id": "CLM-1824",
+      "wording": "Everyone you approve can see and change the family’s phone times and phone-free places.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1825",
+      "wording": "Changes made while sharing is paused will be sent when it resumes.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1826",
+      "wording": "Another adult changed which times apply.",
+      "sources": [
+        "components/sync/notices.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing",
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1827",
+      "wording": "Check tonight’s time together.",
+      "sources": [
+        "components/sync/notices.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing",
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts and tests/household/routines.test.tsx. Check the sharing notice before release.",
+      "scope": "Household-wide schedule, places and shared edits. No device control.",
+      "owner": "KW-352/times",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1828",
+      "wording": "Open your child’s card",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1829",
+      "wording": "Your child’s card",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1830",
+      "wording": "Look at this together.",
+      "sources": [
+        "components/household/MapHome.tsx",
+        "components/household/ChildCard.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1831",
+      "wording": "Keep the device with you.",
+      "sources": [
+        "components/household/MapHome.tsx",
+        "components/household/ChildCard.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1832",
+      "wording": "Open the card for",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1833",
+      "wording": "My trusted grown-ups",
+      "sources": [
+        "components/household/ChildCard.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Something wrong?",
+        "My phone times",
+        "Your page",
+        "Back to the household",
+        "Print this card",
+        "Ask for something"
+      ]
+    },
+    {
+      "id": "CLM-1834",
+      "wording": "More time on my phone today",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1835",
+      "wording": "I’d like to ask for more phone time today.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1836",
+      "wording": "Can we talk about it?",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1837",
+      "wording": "A new app or game",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1838",
+      "wording": "There’s a new app or game I’d like.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1839",
+      "wording": "Can we look at it together?",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1840",
+      "wording": "To stay up a bit later",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1841",
+      "wording": "I’d like to keep my phone a bit later tonight.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1842",
+      "wording": "Can we talk about it?",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1843",
+      "wording": "Just to talk about something",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1844",
+      "wording": "Can we talk?",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1845",
+      "wording": "There’s something I’d like to tell you.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1846",
+      "wording": "I saw something that upset me",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1847",
+      "wording": "Someone is asking me for pictures, money or codes",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1848",
+      "wording": "Someone is being mean to me",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1849",
+      "wording": "I think I’ve been tricked",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1850",
+      "wording": "You did the right thing by asking for help.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1851",
+      "wording": "Tell a grown-up you trust now.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1852",
+      "wording": "If they’re part of the problem or don’t listen, tell another grown-up, like a teacher.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1853",
+      "wording": "Don’t reply or send anything else.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1854",
+      "wording": "Don’t copy or share pictures.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1855",
+      "wording": "You can ask for help even if you’ve already sent something.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1856",
+      "wording": "You don’t have to sort this out alone.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1857",
+      "wording": "Close it, or turn the screen over.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 B4 and B5. Verify against UKCIS guidance and content/guides/cyberbullying.mdx before sign-off.",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1858",
+      "wording": "On your iPhone or iPad, open Settings, tap your name, then Sign-In & Security.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1859",
+      "wording": "Check Two-Factor Authentication says On.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1860",
+      "wording": "If it doesn’t, turn it on and follow the steps.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1861",
+      "wording": "Make sure the trusted phone number is one that is still in use.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1862",
+      "wording": "Open Security & sign-in.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1863",
+      "wording": "Under How you sign in to Google, choose 2-Step Verification and follow the prompts.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1864",
+      "wording": "Open Security, then Manage how I sign in.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1865",
+      "wording": "Under Additional security, choose Two-step verification and follow the prompts.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-1866",
+      "wording": "A second step makes it harder to sign in with a stolen password.",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352 review S4. Check the linked provider instructions in lib/household/plan.ts before approval.",
+      "scope": "Adult two-step sign-in guidance. Source date and editor verification outstanding.",
+      "owner": "KW-352/provider",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Turn on two-step sign-in for",
+        "main account",
+        "Provider instructions · Source checked"
+      ]
+    },
+    {
+      "id": "CLM-1867",
+      "wording": "Family tools and guides",
+      "sources": [
+        "app/library/page.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "More ·"
+      ]
+    },
+    {
+      "id": "CLM-1868",
+      "wording": "Agree phone times together.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Daily rhythm and phone times",
+        "Screen-routine builder",
+        "When short videos swallow the evening",
+        "When the class chat keeps them up"
+      ]
+    },
+    {
+      "id": "CLM-1869",
+      "wording": "Browse our app, device and console guides.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phones, devices and apps",
+        "First-phone set-up steps",
+        "Your first-phone plan",
+        "Your printable first-phone pack",
+        "App, device and console guides",
+        "Decide on a new app or game",
+        "Choose a first device",
+        "Setup navigator"
+      ]
+    },
+    {
+      "id": "CLM-1870",
+      "wording": "Agree how AI is used for homework, and set a family code word for calls and messages that feel wrong.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "AI, fakes and scams",
+        "Set a family code word",
+        "AI homework agreement",
+        "Practise a conversation"
+      ]
+    },
+    {
+      "id": "CLM-1871",
+      "wording": "Agree what can be spent in games and apps, and who says yes first.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Money and spending",
+        "Gaming spending planner"
+      ]
+    },
+    {
+      "id": "CLM-1872",
+      "wording": "Plan the next step up in independence, and take short courses at your own pace.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Growing up and learning",
+        "Independence review",
+        "Step-by-step programmes",
+        "Parent courses"
+      ]
+    },
+    {
+      "id": "CLM-1873",
+      "wording": "Share the rules with another home or a carer, write your family agreement and keep up with changes.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Running the household together",
+        "Browse all household tools",
+        "What is worrying your family?",
+        "Family agreement maker",
+        "Carer and two-home sheet",
+        "Household plan builder",
+        "What’s changed"
+      ]
+    },
+    {
+      "id": "CLM-1874",
+      "wording": "What to do in the first hour, and where to find official help if you’re worried about immediate harm.",
+      "sources": [
+        "lib/member/areas.ts"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/areas.ts and lib/release.ts. Verify the links against the release matrix.",
+      "scope": "Member navigation. Served destinations only.",
+      "owner": "KW-352/directory",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "When something goes wrong",
+        "The first hour",
+        "Find official help"
+      ]
     }
   ]
 }

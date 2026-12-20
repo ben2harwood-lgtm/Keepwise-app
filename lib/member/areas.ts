@@ -6,9 +6,8 @@ export const MEMBER_AREAS = [
   {
     id: "rhythm",
     title: "Daily rhythm and phone times",
-    text: "Agree phone times for school nights, weekends, holidays and mornings, then set the same times on each phone.",
+    text: "Agree phone times together.",
     links: [
-      { href: "/library/household#routines", label: "Your family’s phone times" },
       { href: "/library/tools/screen-routine", label: "Screen-routine builder" },
       { href: "/library?agreement=shorts", label: "When short videos swallow the evening" },
       { href: "/library?agreement=bedtime", label: "When the class chat keeps them up" },
@@ -17,10 +16,10 @@ export const MEMBER_AREAS = [
   {
     id: "devices",
     title: "Phones, devices and apps",
-    text: "Set up a phone together, find the guide for any app, device or console, and decide on new apps.",
+    text: "Browse our app, device and console guides.",
     links: [
-      { href: "/plan", label: "Your first-phone plan" },
       { href: "/library/first-phone", label: "First-phone set-up steps" },
+      { href: "/plan", label: "Your first-phone plan" },
       { href: "/library/first-phone/pack", label: "Your printable first-phone pack" },
       { href: "/library/platforms", label: "App, device and console guides" },
       { href: "/library/tools/new-app-decision", label: "Decide on a new app or game" },
@@ -59,6 +58,8 @@ export const MEMBER_AREAS = [
     title: "Running the household together",
     text: "Share the rules with another home or a carer, write your family agreement and keep up with changes.",
     links: [
+      { href: "/library/tools", label: "Browse all household tools" },
+      { href: "/library/tools/family-worries", label: "What is worrying your family?" },
       { href: "/library/tools/family-agreement", label: "Family agreement maker" },
       { href: "/library/tools/caregiver-sheet", label: "Carer and two-home sheet" },
       { href: "/library/tools/household-plan", label: "Household plan builder" },

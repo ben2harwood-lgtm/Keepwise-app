@@ -93,12 +93,13 @@
 }
 
 .action ul {
-  margin: auto 0 0;
+  margin: 0;
   padding: var(--kw-space-3) 0 0;
   list-style: none;
 }
 
-.action li a,
+.action a,
+.featured > a,
 .featured li a,
 .intro a {
   display: inline-flex;
@@ -130,7 +131,7 @@
   }
 }
 
-/* "Everything in your membership": every area, grouped by what families need. */
+/* Grouped member destinations */
 .areas {
   margin-block: var(--kw-space-6);
 }
@@ -148,4 +149,10 @@
   color: var(--kw-color-text-strong);
   font-size: var(--kw-text-title-3);
   line-height: var(--kw-leading-title);
+}
+
+.action summary { padding-block: var(--kw-space-3); min-height: var(--kw-tap); cursor: pointer; }
+@media (max-width: 24rem) {
+  .dashboard > :global(.container) { padding-inline: var(--kw-space-2); }
+  .action, .featured { min-width: 0; padding: var(--kw-space-2); }
 }

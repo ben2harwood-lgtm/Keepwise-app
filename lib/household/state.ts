@@ -2,14 +2,14 @@
  * The household map: who is in the household, what each person uses, and which actions are done.
  *
  * Personal data rules (Tier 2; Children's Code):
- * - Kept in this browser only, inside the member slices record (lib/member/browser.ts). Nothing here is sent anywhere.
+ * - Saved in the browser. Backups and encrypted sharing use portableMap to omit private legacy choices.
  * - Fixed choices only. No names, free text, dates of birth, schools, phone numbers or locations.
  * - A child is described by an age band, never an age or birthday.
  * - The reader accepts only the exact shape below and rejects the whole record otherwise.
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
+  CONSOLES, PHONES, ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
   type AccountId, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
@@ -28,7 +28,7 @@ export type PersonId = `p${number}`;
 export type Link = PersonId | "self" | "outside" | "unsure";
 
 /**
- * A person's agreed phone times beyond school nights (school nights stay in Person.away). Fixed choices only.
+ * Legacy individual routine fields are readable for recovery. New schedules are household-wide.
  * What the family agreed, never what a phone reported: KeepWise doesn't read or change device settings.
  */
 export type Routine = { weekend?: AwayTime; holiday?: AwayTime; morning?: MorningTime };
@@ -50,7 +50,7 @@ export type Person = {
   away?: typeof AWAY_TIMES[number];
   /** Weekend, holiday and school-morning times. Absent until one is chosen; never an empty object. */
   routine?: Routine;
-  /** A child's trusted grown-ups, in the order they chose. Children only; absent until chosen; never empty. */
+  /** Private legacy list. Never displayed, synchronised or included in downloads. */
   trusted?: Trusted[];
   devices: DeviceId[];
   apps: AppKey[];
@@ -100,6 +100,7 @@ export type StoredMap = {
   log?: string[];
   /** Which set of phone times applies now. Absent means term time. */
   mode?: Mode;
+  times?: Routine & { school?: AwayTime };
   /** Places and times the household agrees are phone-free. Absent until one is chosen; never empty. */
   free?: FreePlace[];
 };
@@ -154,7 +155,7 @@ function readPerson(value: unknown): Person | null {
     charge: oneOf(keys(CHARGE_PLACES)),
     away: oneOf(AWAY_TIMES),
     routine: readRoutine,
-    trusted: uniqueTextList((t) => isPersonId(t) || Object.prototype.hasOwnProperty.call(TRUSTED_OUTSIDE, t as string), MAX_TRUSTED, 1),
+    trusted: uniqueTextList((t) => typeof t === "string" && (isPersonId(t) || Object.prototype.hasOwnProperty.call(TRUSTED_OUTSIDE, t)), MAX_TRUSTED, 1),
     devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
     apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
     ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
@@ -197,9 +198,15 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
     shared: uniqueTextList(oneOf(keys(SHARED)), keys(SHARED).length),
     checkIns: list(validDay, MAX_CHECK_INS),
     log: list((entry) => readLogEntry(entry) !== null, MAX_LOG),
+    times: value => {
+      const times = readRecord<NonNullable<StoredMap["times"]>>(value, {
+        school: oneOf(AWAY_TIMES), weekend: oneOf(AWAY_TIMES), holiday: oneOf(AWAY_TIMES), morning: oneOf(MORNING_TIMES),
+      }, ["school", ...ROUTINE_KEYS]);
+      return times !== null && Object.keys(times).length > 0;
+    },
     mode: oneOf(keys(MODES)),
     free: uniqueTextList(oneOf(keys(FREE_PLACES)), keys(FREE_PLACES).length, 1),
-  }, ["log", "mode", "free"]);
+  }, ["log", "mode", "free", "times"]);
   if (!map) return null;
   const ids = map.people.map(({ id }) => id);
   if (new Set(ids).size !== ids.length) return null;
@@ -411,18 +418,46 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
   };
 }
 
-export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role">>): HouseholdMap {
-  // A different main account hasn't had its two-step sign-in checked: the old account's done mark no longer counts.
-  const before = map.people.find((person) => person.id === id);
-  const twoStep = `twostep:${id}`;
-  const marks = before && change.account !== undefined && change.account !== before.account && twoStep in map.marks
-    ? keepMarks(map.marks, (key) => key !== twoStep) : map.marks;
-  return { ...map, marks, people: map.people.map((person) => {
+/** Compare the subject of an assertion, separately from the person assigned to it. */
+export function checkSubject(map: StoredMap, key: string) {
+  const [kind, id] = key.split(":");
+  const person = map.people.find(p => p.id === id);
+  if (!person) return;
+  const phone = person.devices.find(d => PHONES.includes(d));
+  switch (kind) {
+    case "twostep": return person.account;
+    case "phone": return phone;
+    case "tablet": return person.devices.find(d => d === "ipad" || d === "android-tablet");
+    case "console": return person.devices.filter(d => CONSOLES.includes(d)).sort().join(",");
+    case "bedtime":
+      return [phone, person.away, person.charge, map.times?.school, map.times?.weekend,
+        map.times?.holiday, map.times?.morning, map.mode].join("|");
+  }
+}
+
+/** History stays in the log. Assignment alone can follow a change of device, schedule or provider. */
+function reopenChanged(before: HouseholdMap, next: HouseholdMap): HouseholdMap {
+  const marks = { ...next.marks };
+  for (const key of Object.keys(marks)) {
+    if (checkSubject(before, key) === checkSubject(next, key)) continue;
+    const owner = readMark(marks[key])?.owner;
+    if (owner) marks[key] = writeMark({ owner });
+    else delete marks[key];
+  }
+  return { ...next, marks };
+}
+
+export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role" | "trusted" | "routine">>): HouseholdMap {
+  return reopenChanged(map, { ...map, people: map.people.map((person) => {
     if (person.id !== id) return person;
-    // A different main account has its own recovery details: they haven't been checked yet.
     const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
     return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
-  }) };
+  }) });
+}
+
+/** Legacy lists and individual routines stay in the original browser only. */
+export function portableMap(map: StoredMap): StoredMap {
+  return { ...map, people: map.people.map(({ trusted, routine, ...person }) => person) };
 }
 
 /** Keep only the trusted entries that pass; an emptied list is removed, never stored. */
@@ -434,42 +469,19 @@ export function withoutTrusted<P extends Person>(person: P, keep: (t: Trusted) =
   return (trusted.length ? { ...rest, trusted } : rest) as P;
 }
 
-/** Add or remove one of a child's trusted grown-ups (up to MAX_TRUSTED). Only children have the list. */
-export function toggleTrusted(map: HouseholdMap, child: PersonId, who: Trusted): HouseholdMap {
-  return { ...map, people: map.people.map((person) => {
-    if (person.id !== child || person.role !== "child" || who === child) return person;
-    const current = person.trusted ?? [];
-    if (!current.includes(who) && current.length >= MAX_TRUSTED) return person;
-    const trusted = toggleIn(current, who);
-    const { trusted: _old, ...rest } = person;
-    return trusted.length ? { ...rest, trusted } : rest;
-  }) };
-}
-
-/** Set a person's school-night time (Person.away), or clear it with null by removing the field, never storing undefined. */
-export function setAway(map: HouseholdMap, id: PersonId, value: AwayTime | null): HouseholdMap {
-  return { ...map, people: map.people.map((person) => {
-    if (person.id !== id) return person;
-    const { away: _old, ...rest } = person;
-    return value === null ? rest : { ...rest, away: value };
-  }) };
-}
-
-/** Set one routine time for a person (or clear it with null). An emptied routine is removed, never stored as {}. */
-export function setRoutine(map: HouseholdMap, id: PersonId, field: keyof Routine, value: AwayTime | MorningTime | null): HouseholdMap {
-  return { ...map, people: map.people.map((person) => {
-    if (person.id !== id) return person;
-    const routine: Routine = { ...person.routine };
-    if (value === null) delete routine[field]; else (routine as Record<string, string>)[field] = value;
-    const { routine: _old, ...rest } = person;
-    return Object.keys(routine).length ? { ...rest, routine } : rest;
-  }) };
+export function setFamilyTime<K extends keyof NonNullable<StoredMap["times"]>>(
+  map: HouseholdMap, field: K, value: NonNullable<StoredMap["times"]>[K] | null,
+): HouseholdMap {
+  const { times: previous, ...rest } = map;
+  const times = { ...previous };
+  if (value == null) delete times[field]; else times[field] = value;
+  return reopenChanged(map, Object.keys(times).length ? { ...rest, times } : rest);
 }
 
 /** Switch the household between term time, holidays and exams. Term time is stored as no mode at all. */
 export function setMode(map: HouseholdMap, mode: Mode): HouseholdMap {
   const { mode: _old, ...rest } = map;
-  return mode === "term" ? rest : { ...rest, mode };
+  return reopenChanged(map, mode === "term" ? rest : { ...rest, mode });
 }
 
 /** Add or remove a phone-free place. An empty list is removed, never stored. */
@@ -485,13 +497,18 @@ export function replacePhone(map: HouseholdMap, id: PersonId, phone: NewPhone, t
   if (!person) return map;
   const previous = old ?? person.devices.find(isMobile);
   const devices = previous ? person.devices.map(d => d === previous ? phone : d) : [...person.devices, phone];
-  let next = updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
+  // A dated replacement uses the existing swap history instead of the chip editor's reset.
+  let next: HouseholdMap = { ...map, people: map.people.map(p => p !== person ? p :
+    { ...p, devices: [...new Set(devices)], swapped: today }) };
+  for (const { key } of laterMarks(map)) {
+    if (deviceCheckPerson(key) === id) next = setLater(next, key, null);
+  }
   // Older completions keep their history via swapped. Same-day checks need an explicit
   // reopen so a concurrent owner edit cannot restore the old completion during sync.
   for (const { key, day } of doneMarks(map)) {
     if (day === today && deviceCheckPerson(key) === id) {
-      next = changeMark(next, key, ({ reopen, until, owner }) => ({
-        reopen: { day: today, count: Math.min(9, (reopen?.count ?? 0) + 1) }, until, owner,
+      next = changeMark(next, key, ({ reopen, owner }) => ({
+        reopen: { day: today, count: Math.min(9, (reopen?.count ?? 0) + 1) }, owner,
       }));
     }
   }

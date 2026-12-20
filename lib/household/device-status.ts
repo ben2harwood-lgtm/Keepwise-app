@@ -7,7 +7,7 @@ import type { Plan, PlannedAction } from "./plan";
 import type { Person } from "./state";
 
 export type DeviceState = "checked" | "due" | "not-checked" | "set-aside";
-export type DeviceStatus = { device: DeviceId; label: string; state: DeviceState; nextLook?: string };
+export type DeviceStatus = { device: DeviceId; label: string; state: DeviceState; marked?: string; nextLook?: string };
 
 const isTablet = (d: DeviceId) => d === "ipad" || d === "android-tablet";
 /**
@@ -25,20 +25,30 @@ function checkKey(person: Person, device: DeviceId): string | null {
 const stateOf = (action: PlannedAction): DeviceState =>
   action.status === "done" ? "checked" : action.status === "later" ? "set-aside" : action.status === "open" ? "not-checked" : "due";
 
-/** One entry per device that has a settings check, in the person's own order. */
+/** One row per phone or tablet, and one shared assertion for the console group. */
 export function deviceStatuses(plan: Plan, person: Person): DeviceStatus[] {
-  return person.devices.flatMap((device) => {
+  const consoles = person.devices.filter(d => CONSOLES.includes(d));
+  return person.devices.flatMap((device): DeviceStatus[] => {
     const key = checkKey(person, device);
     const action = key && plan.actions.find((a) => a.key === key);
     if (!action) return [];
-    const state = stateOf(action);
-    return [{ device, label: DEVICES[device], state, ...(state === "checked" && action.reviewOn ? { nextLook: action.reviewOn } : {}) }];
+    const group = CONSOLES.includes(device);
+    if (group && device !== consoles[0]) return [];
+    const label = group && consoles.length > 1 ? `Consoles · ${consoles.map(d => DEVICES[d]).join(", ")}` : DEVICES[device];
+    return [{ device, label, state: stateOf(action), marked: action.doneOn, nextLook: action.reviewOn }];
+  });
+}
+
+export function uncoveredDevices(plan: Plan, person: Person) {
+  return person.devices.filter(device => {
+    const key = checkKey(person, device);
+    return !key || !plan.actions.some(a => a.key === key);
   });
 }
 
 export const DEVICE_STATE_WORDS: Record<DeviceState, string> = {
-  checked: "settings checked",
+  checked: "Marked done on",
   due: "time to look again",
-  "not-checked": "settings not checked yet",
+  "not-checked": "No check recorded",
   "set-aside": "set aside for now",
 };
