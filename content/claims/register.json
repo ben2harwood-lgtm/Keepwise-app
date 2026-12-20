@@ -7877,7 +7877,7 @@
         "/library/app-cards"
       ],
       "kind": "sources",
-      "evidence": "Shown only when scripts/appcards-watch.mjs fetched the source and its text hash matched the confirmed baseline (lib/appcards/trust.ts sourceNote).",
+      "evidence": "Shown only for a fetch after the recorded access date whose hash matches the baseline after a comparison or human confirmation (lib/appcards/trust.ts sourceNote, tests/appcards/watch.test.ts).",
       "scope": "Source fetch only. Never a check of the setting in the app.",
       "owner": "KW-APPCARDS",
       "status": "pending-ben",

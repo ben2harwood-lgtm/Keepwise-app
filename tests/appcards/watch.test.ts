@@ -46,6 +46,17 @@ describe("app cards watcher", () => {
     expect(sourceNote(source, next.state)).toEqual({ kind: "read", date: source.accessed });
   });
 
+  it("keeps the source-read date until a matching fetch or a human confirmation", () => {
+    const source = appCards[0].sources[0];
+    const first = recordFetch({ sources: {} }, source.url, page("a.html"), "2026-12-18").state;
+    expect(sourceNote(source, first)).toEqual({ kind: "read", date: source.accessed });
+
+    const next = recordFetch(first, source.url, page("a-redated.html"), "2026-12-19").state;
+    expect(sourceNote(source, next)).toEqual({ kind: "fetched", date: "2026-12-19" });
+    const confirmed = confirmSource(first, source.url, "2026-12-19");
+    expect(sourceNote(source, confirmed)).toEqual({ kind: "fetched", date: "2026-12-18" });
+  });
+
   it("records a baseline, flags a change, and clears it only on confirm", () => {
     const url = "https://example.org/a";
     let state = recordFetch({ sources: {} }, url, page("a.html"), "2026-12-18").state;

@@ -64,7 +64,9 @@ export function sourceUrls(cards) {
 export function recordFetch(state, url, html, today) {
   const hash = textHash(html);
   const before = state.sources[url];
-  const entry = before ? { ...before, current: hash, fetchedOn: today } : { baseline: hash, current: hash, fetchedOn: today };
+  const entry = before
+    ? { ...before, current: hash, fetchedOn: today, compared: true }
+    : { baseline: hash, current: hash, fetchedOn: today };
   return { state: { sources: { ...state.sources, [url]: entry } }, changed: entry.current !== entry.baseline };
 }
 

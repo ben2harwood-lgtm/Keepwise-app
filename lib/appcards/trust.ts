@@ -5,11 +5,12 @@
  */
 import { daysBetween, RECHECK_DAYS, validateCard, type AppCard, type CardSource } from "./schema";
 
-/** One watched source. baseline is the text hash a person last confirmed; current is the latest fetch. */
+/** The baseline is the first fetch or the last human-confirmed hash. */
 export interface WatchedSource {
   baseline: string;
   current: string;
   fetchedOn: string;
+  compared?: boolean;
   confirmedOn?: string;
 }
 export interface WatchState { sources: Record<string, WatchedSource> }
@@ -57,6 +58,8 @@ export function partitionCards(cards: readonly AppCard[], watch: WatchState, tod
  */
 export function sourceNote(source: CardSource, watch: WatchState): { kind: "read" | "fetched"; date: string } {
   const seen = watch.sources[source.url];
-  if (seen && seen.current === seen.baseline && seen.fetchedOn > source.accessed) return { kind: "fetched", date: seen.fetchedOn };
+  if (seen && (seen.compared || seen.confirmedOn) && seen.current === seen.baseline && seen.fetchedOn > source.accessed) {
+    return { kind: "fetched", date: seen.fetchedOn };
+  }
   return { kind: "read", date: source.accessed };
 }
