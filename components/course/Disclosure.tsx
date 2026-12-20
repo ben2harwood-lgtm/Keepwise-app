@@ -12,7 +12,7 @@ export function Disclosure({ numberClass }: { numberClass?: string }) {
     <>
       If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: &ldquo;{DISCLOSURE_SAY}&rdquo;
       {" "}{DISCLOSURE_STEPS[0]} {DISCLOSURE_STEPS[1]}
-      {" "}If you suspect abuse, contact your local children&rsquo;s services or the police. For advice about a child, call the NSPCC Helpline on <span className={numberClass}>0808 800 5000</span>.
+      {" "}If you suspect abuse, contact your local children&rsquo;s services or the police. For advice about a child, call the NSPCC Helpline on <span className={numberClass}>0808 800 5000</span>, Monday to Friday, 10am to 4pm.
       {" "}Children can call Childline free on <span className={numberClass}>0800 1111</span>. If someone is in danger now, call <span className={numberClass}>999</span>. <a href="/emergency">See what to do now</a>.
     </>
   );

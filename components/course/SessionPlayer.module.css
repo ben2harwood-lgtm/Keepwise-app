@@ -652,10 +652,11 @@
 }
 
 @media print {
-  :global(body):has(.plan) *:not(:has(.plan), .plan, .plan *, .planWarning) {
+  :global(body):has(.plan) *:not(:has(.plan), :has(.planHelp), .plan, .plan *, .planWarning, .planHelp, .planHelp *) {
     display: none !important;
   }
-  .planWarning {
+  .planWarning,
+  .planHelp {
     display: block;
   }
   .noPrint {
@@ -674,4 +675,12 @@
   padding: var(--kw-space-4);
   border: 2px solid currentColor;
   border-radius: var(--kw-radius-md);
+}
+
+.planHelp {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+  font-size: var(--kw-text-small);
 }

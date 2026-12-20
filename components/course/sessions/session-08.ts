@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, MULE_PLAN, MULE_REPORT, OPENED, PAID, PAID_YOUNG, REPORT } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAID, PAID_YOUNG, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -18,7 +18,7 @@ const OPENING: Step[] = [
         ["The sender could use the code to sign in.", "Go back and keep the code on the phone."]),
       hmm("“Delete the text and forget it.”", "The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?",
         ["The code stays on the phone.", "Check the booking another way."]),
-      no("“Text back to ask which class.”", "That keeps the chat going with whoever sent the text. They might ask for the code again.",
+      no("“Text back to ask which class.”", "That keeps the chat going, and we don’t know who sent the text. They might ask for the code again.",
         ["The sender might ask for the code again.", "Leave the chat and check the booking elsewhere."]),
       ok("“Wait, don’t reply.”", "The code stays private. Your grown-up can deal with the booking.",
         ["The code stays on the phone.", "You can check the pottery place together."]),
@@ -33,7 +33,7 @@ const OPENING: Step[] = [
     contacts: [
       ok("Clay Shed desk", "The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.",
         ["The desk looks down the class list.", "You wait to hear about your place."]),
-      no("Clay Shed bookings", "That reaches the sender. Is there another way to reach the desk?",
+      no("Clay Shed bookings", "We don’t know who would answer that number. Is there another way to reach the desk?",
         ["The same person asks for the code.", "End the call and find the desk in contacts."]),
       hmm("A friend who goes to the class", "Asking is never wrong. A friend can tell you about their place, not yours. Who has the class list?",
         ["Your friend says theirs is booked.", "Ask the desk you already know."]),
@@ -110,7 +110,7 @@ export const ROUTES: readonly Route[] = [
           no("Tap the link", "It wants money, fast, through its own link.",
             ["A new page could ask for money.", "Close it and check the parcel another way."]),
         ],
-        followUp: `What if someone had already paid? ${PAID_YOUNG}`,
+        followUp: `What if someone had already tapped it or paid? ${OPENED_YOUNG} ${PAID_YOUNG}`,
       },
       {
         kind: "choice",
@@ -118,7 +118,7 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "Football club", text: "Football cancelled tonight, the hall is flooded. Updates on the club website as normal." },
         options: [
-          hmm("Ask the club to prove it", "Asking is never wrong. Here you don't need to: it asks you for nothing, so there's nothing to prove.",
+          hmm("Ask the club to prove it", "A reply is optional. This fits our plan, but the message alone can’t tell us who sent it. Before changing plans, open the club site the usual way with your grown-up.",
             ["The club says it's just a message.", "Read what the club actually asks for."]),
           hmm("It's a trick", "It's urgent, but what does it ask you to do? Nothing.",
             ["You might turn up to an empty pitch.", "Read what the club actually asks for."]),
@@ -139,8 +139,9 @@ export const ROUTES: readonly Route[] = [
         title: "If a message wants money or a code",
         body: [
           "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
-          ACCOUNT_YOUNG,
+          OPENED_YOUNG,
           PAID_YOUNG,
+          ACCOUNT_YOUNG,
           "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],
@@ -245,7 +246,7 @@ export const ROUTES: readonly Route[] = [
         title: "Message D",
         message: { from: "Club", text: "trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal." },
         options: [
-          hmm("Reply to ask the club if it's real", "Asking is never wrong. Here no reply is needed: it asks for nothing. Before you change plans, open the club site the usual way to check.",
+          hmm("Reply to ask the club if it's real", "A reply is optional. The message alone can’t tell us who sent it. Before you change plans, open the club site the usual way to check.",
             ["The club says yes, it's real.", "You can wait for the next session."]),
           hmm("It's a scam: look at the typo", "A typo doesn't make it a scam, and a clean message isn't a good one. What does it ask? Nothing.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
@@ -309,8 +310,11 @@ export const ROUTES: readonly Route[] = [
         title: "A code by text is a key",
         body: [
           "Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.",
-          ACCOUNT_STEPS,
+          OPENED,
           PAID,
+          ACCOUNT_STEPS,
+          REPORT,
+          FORWARD,
           "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],
@@ -373,9 +377,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
-          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. If you said yes already, or money has come in, don’t spend, withdraw or send it, even “back”. Contact your bank now and tell someone you trust.",
+          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
             ["The number is blocked.", "If you replied before, tell your bank and an adult."]),
-          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact. If you agreed, gave details or money arrived, contact your bank now and tell them what happened, including any pressure.",
+          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Report the recruiter in the app and to police on 101.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
       },
@@ -393,7 +397,7 @@ export const ROUTES: readonly Route[] = [
           no("Pay a smaller amount of the fee first", "The ask is the problem, not the amount. Check the courier's own app.",
             ["The sender gets your card details.", "Look for the parcel in the app."]),
         ],
-        followUp: `What if you’d already paid? ${PAID}`,
+        followUp: `What if you’d already tapped it or paid? ${OPENED} ${PAID}`,
       },
       {
         kind: "choice",
@@ -466,14 +470,18 @@ export const ROUTES: readonly Route[] = [
         "Adult, ask one question: \"Which number would you use?\"",
       ]),
       ifThen("Write or say: \"If a message wants my login, a code, or my bank account, then I ...\"",
-        MULE_PLAN),
+        "If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help."),
       {
         kind: "end",
         title: "Never act on a link or number the message gave you",
         body: [
           "Check through the app, website or number you already have.",
+          OPENED,
           PAID,
+          ACCOUNT_STEPS,
+          WAGES,
           REPORT,
+          FORWARD,
           MULE_REPORT,
           "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,

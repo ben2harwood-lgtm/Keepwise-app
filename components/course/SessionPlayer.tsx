@@ -764,6 +764,7 @@ function PlanStep({ step, revealed, onReveal, onNext }: {
           </li>
         ))}
       </ol>
+      <HelpStrip className={styles.planHelp} />
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {!revealed && <button type="button" className="button button-secondary" onClick={onReveal}>Show examples</button>}
         <button type="button" className="button button-secondary" onClick={() => window.print()}>Print blank routines</button>
