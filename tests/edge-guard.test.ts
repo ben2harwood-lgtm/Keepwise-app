@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { beforeEach, expect, it, vi } from "vitest";
 import { middleware } from "../middleware";
-import { RATE_LIMIT_MAX, resetRateLimit } from "../lib/edge-guard";
+import { overLimit, RATE_LIMIT_MAX, resetRateLimit } from "../lib/edge-guard";
 
 beforeEach(() => { resetRateLimit(); vi.stubEnv("LAUNCH_ALL", "1"); });
 
@@ -19,6 +19,22 @@ it("returns 429 with Retry-After after the per-IP limit on /api and /auth", () =
   expect(r.headers.get("retry-after")).toBe("60");
   // /api and /auth share one budget per IP, other IPs are unaffected.
   expect(middleware(req("/api/quiz", "198.51.100.9")).status).not.toBe(429);
+});
+
+it("does not let rejected retries consume slots in the sliding window", () => {
+  const ip = "203.0.113.7";
+  expect(overLimit(ip, 0)).toBe(false);
+  for (let i = 1; i < RATE_LIMIT_MAX; i++) expect(overLimit(ip, 1_000)).toBe(false);
+
+  let rejected = 0;
+  for (let i = 0; i < 20_000; i++) {
+    if (overLimit(ip, 59_999)) rejected++;
+  }
+  expect(rejected).toBe(20_000);
+
+  // Only the first accepted request expires at the minute boundary.
+  expect(overLimit(ip, 60_000)).toBe(false);
+  expect(overLimit(ip, 60_000)).toBe(true);
 });
 
 it("never limits the payment webhook, health checks or ordinary pages", () => {

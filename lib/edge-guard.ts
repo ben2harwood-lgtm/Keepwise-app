@@ -28,10 +28,12 @@ export function clientIp(headers: Headers): string | null {
 export function overLimit(ip: string | null, now = Date.now()): boolean {
   if (!ip) return false;
   const recent = (hits.get(ip) ?? []).filter(t => now - t < WINDOW_MS);
-  recent.push(now);
+  // Only accepted requests occupy slots, so retries cannot grow the history or extend the window.
+  const limited = recent.length >= RATE_LIMIT_MAX;
+  if (!limited) recent.push(now);
   hits.delete(ip); hits.set(ip, recent);
   if (hits.size > MAX_TRACKED_IPS) hits.delete(hits.keys().next().value as string);
-  return recent.length > RATE_LIMIT_MAX;
+  return limited;
 }
 
 export function resetRateLimit(): void { hits.clear(); }
