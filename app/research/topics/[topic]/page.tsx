@@ -18,7 +18,8 @@ import styles from "../../../../components/research/Hub.module.css";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return publicTopics().filter((t) => topicHasPage(t.id)).map((t) => ({ topic: t.id }));
+  // Keep existing topic URLs usable even when there are no approved studies to list.
+  return publicTopics().map((t) => ({ topic: t.id }));
 }
 
 type Props = { params: Promise<{ topic: string }> };
@@ -30,9 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TopicRoute({ params }: Props) {
   const topic = getTopic((await params).topic);
-  if (!topic || ("held" in topic && topic.held) || !topicHasPage(topic.id)) notFound();
+  if (!topic || ("held" in topic && topic.held)) notFound();
   const studies = topicStudies(topic.id);
   const digest = topicDigest(topic.id);
+  const empty = !digest && !studies.length;
   const figures = studies.flatMap((s) => s.claims.filter((c) => c.figure && c.id === s.keyClaim).map((c) => ({ c, s }))).slice(0, 4);
   const ages = FILTER_AGES.filter((a) => studies.some((s) => studyAges(s).includes(a)));
   const scope = "topic-studies";
@@ -53,7 +55,7 @@ export default async function TopicRoute({ params }: Props) {
         <HubBand
           eyebrow={<><Link href="/research">Research</Link><span aria-hidden="true"> / </span>{themeName(topic.theme)}</>}
           title={topic.question}
-          lede={`${topic.name}: what the research found, who it applies to and how sure anyone can be.${studies.length ? ` ${studies.length} ${studies.length === 1 ? "study" : "studies"} in the library.` : ""}`}
+          lede={empty ? topic.name : `${topic.name}: what the research found, who it applies to and how sure anyone can be.${studies.length ? ` ${studies.length} ${studies.length === 1 ? "study" : "studies"} in the library.` : ""}`}
         />
         {ages.length > 1 && <AgeFilter scope={scope} ages={ages.map((a) => ({ id: a, name: AGE_NAMES[a] }))} countLabel="study" />}
         <div className={`container ${styles.body}`}>
@@ -76,7 +78,8 @@ export default async function TopicRoute({ params }: Props) {
                     <div className={styles.why}><Strength certainty={mainClaim(s)!.certainty} /><span>{mainClaim(s)!.certaintyWhy}</span></div>
                   </div>
                 ))}
-                {!digest && <p className={styles.note}>A summary across these studies is being written. Until then, these are the main findings of the strongest studies we hold.</p>}
+                {empty && <p className={styles.note}>No approved studies to show yet.</p>}
+                {!digest && !empty && <p className={styles.note}>A summary across these studies is being written. Until then, these are the main findings of the strongest studies we hold.</p>}
                 {digest && <p className={styles.note}>Applies to: {digest.appliesTo}</p>}
               </section>
 
@@ -119,7 +122,7 @@ export default async function TopicRoute({ params }: Props) {
               {studies.length > 0 && (
                 <section id="studies" className={styles.section} aria-labelledby="studies-h">
                   <h2 id="studies-h" className={styles.h2}>The studies</h2>
-                  <p className={styles.note}>Grouped by how each study was done, strongest kinds first, then newest. Each one is an AI-drafted summary that hasn&rsquo;t yet been approved by a person.</p>
+                  <p className={styles.note}>Grouped by how each study was done, strongest kinds first, then newest.</p>
                   {studies.length <= 8
                     ? <div className={styles.cards}>{studies.map((s) => <StudyCard key={s.id} source={s} />)}</div>
                     : LANES.map((l) => ({ ...l, list: studies.filter((s) => s.design && l.designs.includes(s.design)) })).filter((l) => l.list.length).map((l, i) => (
