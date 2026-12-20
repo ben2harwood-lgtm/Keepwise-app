@@ -19,7 +19,7 @@ const openings: Record<number, Opening> = {
     options: [
       retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?", ["The sender answers again.", "Pause and try another way."]),
       hmm("Look the dog walker up online and ring the number on their website", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]),
-      ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private.", ["The walker can check the request.", "Explain what made the difference."]),
+      ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private. If the code was already shared, tell the adult responsible for the gate straight away so they can check access.", ["The walker can check the request.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. What would you do if the first person you rang didn’t answer?",
     "hard-cases": "Adult, ask once. How do you know the caller didn’t choose the number you rang?",

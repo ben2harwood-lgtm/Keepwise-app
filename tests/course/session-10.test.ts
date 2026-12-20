@@ -27,7 +27,7 @@ describe("session 10 capstone", () => {
         const options = step.kind === "choice" ? step.options : step.contacts;
         expect(options.length, step.title).toBeGreaterThanOrEqual(3);
         expect(options.filter((o) => o.outcome === "next"), step.title).toHaveLength(1);
-        expect(options.some((o) => o.outcome === "stay"), step.title).toBe(true);
+        expect(options.some((o) => o.outcome === "stay" || o.outcome === "fine"), step.title).toBe(true);
       }
     }
   });

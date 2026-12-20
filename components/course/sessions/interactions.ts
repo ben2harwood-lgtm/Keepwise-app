@@ -92,7 +92,7 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
     },
     {
-      kind: "sort", title: "Before you type", lead: "We’re pretending. Before using a real chatbot, check its age rules with your grown-up. Three things pop up. What would you do with each one?",
+      kind: "sort", title: "Before you type", lead: "We’re pretending. Before using a real tool, check its age rules, the permissions it needs and what your teacher allows for this task. A grown-up leads it for younger children. You can always work without it. Three things pop up. What would you do with each one?",
       messages: [
         { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },
@@ -156,7 +156,7 @@ const practice: Partial<Record<number, Step[]>> = {
       options: [
         hmm("School is shut tomorrow!", "That’s the claim. Which words show it has travelled?"),
         hmm("Tell everyone!", "That asks you to pass it on. Which words show it has already been passed around?"),
-        ok("Forwarded many times", "It has travelled, so you can’t see where it started. Look for the earliest copy you can check, like the school’s own page."),
+        ok("Forwarded many times", "The label tells us it travelled. Look for the earliest copy we can check, like the school’s own page."),
       ],
     },
     {
@@ -164,13 +164,13 @@ const practice: Partial<Record<number, Step[]>> = {
       lead: "A video says it shows snow in your town today. How would you check before you share it?",
       items: [trail[1], trail[2], trail[0]], answer: trail,
       hint: "What can you check without passing it on? You can ask for help now.",
-      feedback: "The first post was two winters ago. You can leave it unshared and tell your friend.",
+      feedback: "The earliest copy we found was posted two winters ago, so the video is at least that old. You can leave it unshared and tell your friend.",
     },
     {
       kind: "sort", title: "The class chat", lead: "Three posts appear in the class chat. What would you do with each one?",
       messages: [
         { text: "Your timetable and the school app agree. Swimming tomorrow, bring a towel.", action: "Go ahead", why: "This matches your swimming timetable. Pack your towel." },
-        { text: "A screenshot with no name on it says the park is closed for good.", action: "Check first", why: "Find who posted it first, like the council or the park’s own page." },
+        { text: "A screenshot with no name on it says the park is closed for good.", action: "Check first", why: "Check the council or the park’s own page before believing it." },
         { text: "An unknown account asks you to repost a clip and cut off the date.", action: "Leave alone", why: "Cutting the date hides where it came from. Leave it and tell an adult." },
       ],
     },

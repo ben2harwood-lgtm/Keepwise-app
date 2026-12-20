@@ -42,7 +42,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
 - A · Think again — “Look the dog walker up online and ring the number on their website” A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
-- A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private.
+- A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private. If the code was already shared, tell the adult responsible for the gate straight away so they can check access.
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
 
@@ -81,7 +81,7 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 
 Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.
 
-1. The paper list has "Grandma · 07700 900301", "Grandma · 07700 900302", "Granddad · 07700 900303" and "Pizza place · 01632 960040".
+1. The paper list has "Grandma · 07700 900301", "Grandma · 07700 900302", "Granddad · 07700 900303" and "Aunt Jo · 01632 960040".
    The player and Read aloud name the two actions. "Reply to the new number in the message" reaches whoever
    sent the message. Ask which number the child had before today and let them try again.
    With "Call Grandma (saved before today)", Grandma answers.
@@ -119,7 +119,7 @@ If the child suspects a trick, ask “What, if anything, does Jo want you to sen
 After “It's fine, say thank you”, explain that there’s no rush, no secret and nothing to give. Just enjoying
 the greeting together is fine too.
 
-**7. Teach it back.** Without looking back, the child teaches the grown-up the four things to look out for and the one
+**7. Teach it back.** Using notes if they want, the child teaches the grown-up the four things to look out for and the one
 thing we do. The grown-up asks one question: “What would you do if I got a message like that?” A pause is fine.
 
 **8. Your if-then plan.** Say out loud: “If a message asks for money, a code or a password, then I leave it alone and call

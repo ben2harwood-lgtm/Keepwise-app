@@ -1,8 +1,9 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { TELLS_CHECK } from "../tells";
 import { CORRECT, PRESSURE } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 7: Who posted it first. Script: docs/content/course/session-07-who-posted-it-first.md */
 
@@ -118,7 +119,7 @@ export const ROUTES: readonly Route[] = [
             ["You doubt the oldest record.", "Compare the dates before deciding."]),
           hmm("It's a fake photo", "We found an older copy, so it can’t show what’s happening today. We still don’t know if it was changed.",
             ["A real photo might get thrown out.", "Compare the dates before deciding."]),
-          ok("Older photo, not from today", "Yes. The newspaper copy is three years old, so it can’t show today. We still don’t know if it was changed.",
+          ok("Older photo, not from today", "Yes. An earlier printing shows the picture is at least three years old, so it can’t show today. It may have been taken even earlier. We still don’t know if it was changed. Check today’s park update before changing plans.",
             ["The photo matches but the dates differ.", "You leave today’s caption off."]),
         ],
       },
@@ -151,7 +152,8 @@ export const ROUTES: readonly Route[] = [
           "Before I share something surprising, I check when it first appeared.",
           PRESSURE,
           CORRECT,
-          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -259,9 +261,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Share it so others know", "Believing it is fine. You don't need to pass it on, because people can follow the outlet themselves.",
             ["The post spreads wider than the outlet's own.", "You can show where the news came from."]),
-          hmm("Hold it", "It’s a named local outlet’s own account. Its website is the same publisher, not a second check, but it’s reporting what it saw.",
+          fine("Hold it", "That works. You don’t need to share it. The outlet reports a fire engine. Its website repeats the same report. We don’t know who saw it, but a named local outlet’s own report is reasonable to believe for now.",
             ["You might miss a current local report.", "Compare the post with the news site."]),
-          ok("Fine to believe, no need to forward", "Yes. It comes straight from a named local outlet. Its website is the same publisher, not a second check, and you don’t need to pass it on.",
+          ok("Fine to believe, no need to forward", "Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.",
             ["The street matches the report on the news site.", "You can show where the news came from."]),
         ],
       },
@@ -308,7 +310,8 @@ export const ROUTES: readonly Route[] = [
           "A new caption on old footage is an easy trick to pull.",
           PRESSURE,
           CORRECT,
-          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -386,8 +389,8 @@ export const ROUTES: readonly Route[] = [
         title: "Then the harder part",
         lead: "You realise you shared a different wrong post last week. People can make mistakes. What can you put right now?",
         options: [
-          ok("Delete it, say so, and share the correction", "Yes. Correct it where you posted it, or take it down and tell the same people what’s right and where that came from.",
-            ["The old post comes down.", "Readers can follow the correction to its source."]),
+          ok("Correct it and tell the same people", "Yes. Clearly mark the correction where you posted it, or take it down. Either way, tell the same people what’s right and where that came from.",
+            ["The correction sits where the post was.", "Readers can follow the correction to its source."]),
           hmm("Delete it quietly so no one makes a fuss", "Taking it down helps, but others saw it. Say what was wrong as well.",
             ["The post vanishes and the people who saw it still believe it.", "Tell the same audience what changed."]),
           hmm("Leave it: nobody noticed it, so it doesn't matter now", "Others may still believe it. Take it down and tell the same audience what changed.",
@@ -437,7 +440,8 @@ export const ROUTES: readonly Route[] = [
         body: [
           CORRECT,
           PRESSURE,
-          "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

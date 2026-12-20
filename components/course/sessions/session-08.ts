@@ -1,4 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { TELLS_CHECK } from "../tells";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAID, PAID_YOUNG, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
@@ -118,11 +119,11 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "Football club", text: "Football cancelled tonight, the hall is flooded. Updates on the club website as normal." },
         options: [
-          hmm("Ask the club to prove it", "A reply is optional. This fits our plan, but the message alone can’t tell us who sent it. Before changing plans, open the club site the usual way with your grown-up.",
+          hmm("Ask the club to prove it", "Checking is fine, but a reply from the same sender can’t prove who they are. Before changing plans, open the club site the usual way with your grown-up.",
             ["The club says it's just a message.", "Read what the club actually asks for."]),
           hmm("It's a trick", "It's urgent, but what does it ask you to do? Nothing.",
             ["You might turn up to an empty pitch.", "Read what the club actually asks for."]),
-          ok("That's fine", "Yes. It asks for nothing, so no reply is needed. Before you change plans, your grown-up can open the club website the usual way to check.",
+          ok("That's fine", "Yes. A reply is optional. This fits our plan, but the message alone can’t tell us who sent it. Before changing plans, open the club site the usual way with your grown-up.",
             ["The boots stay by the door.", "You can check the club page for updates."]),
         ],
       },
@@ -142,7 +143,8 @@ export const ROUTES: readonly Route[] = [
           OPENED_YOUNG,
           PAID_YOUNG,
           ACCOUNT_YOUNG,
-          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -246,11 +248,11 @@ export const ROUTES: readonly Route[] = [
         title: "Message D",
         message: { from: "Club", text: "trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal." },
         options: [
-          hmm("Reply to ask the club if it's real", "A reply is optional. The message alone can’t tell us who sent it. Before you change plans, open the club site the usual way to check.",
+          hmm("Reply to ask the club if it's real", "A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.",
             ["The club says yes, it's real.", "You can wait for the next session."]),
           hmm("It's a scam: look at the typo", "A typo doesn't make it a scam, and a clean message isn't a good one. What does it ask? Nothing.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
-          ok("Fine: nothing to do", "Yes. Spelling isn't the test. It asks for nothing, so no reply is needed. Before you change plans, open the club site the usual way to check training is off.",
+          ok("Fine: nothing to do", "Yes. Spelling isn't the test. A reply is optional, but the message alone can’t tell us who sent it. Before you change plans, open the club site the usual way to check training is off.",
             ["Your kit stays at home.", "You can wait for the next session."]),
         ],
       },
@@ -315,7 +317,8 @@ export const ROUTES: readonly Route[] = [
           ACCOUNT_STEPS,
           REPORT,
           FORWARD,
-          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },
@@ -430,7 +433,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The bank might hear about the transfer late.", "Use the number on your card now."],
           },
           {
-            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
+            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
             consequence: ["You reach the bank directly.", "You can explain what moved and when."],
           },
         ],
@@ -483,7 +486,8 @@ export const ROUTES: readonly Route[] = [
           REPORT,
           FORWARD,
           MULE_REPORT,
-          "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
+          TELLS_CHECK,
+          "Mission. Pick a person and a day next week. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

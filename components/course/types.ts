@@ -1,6 +1,7 @@
 /** Step data shared by every course session (Team 8). Every case is fictional. */
 
-export type Outcome = "next" | "retry" | "stay";
+/** "fine": a cautious choice that also completes the step (Astra round 2, item 12). It is never the model answer. */
+export type Outcome = "next" | "retry" | "stay" | "fine";
 export const CONSEQUENCE_HEADING = "What happens next in this story?";
 
 export interface Option {
@@ -59,6 +60,9 @@ export const no = (label: string, feedback: string, consequence?: Option["conseq
   ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}`, consequence });
 export const hmm = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
   ({ label, outcome: "stay", feedback, consequence });
+/** A careful choice that also works: Continue is offered, but it is not the model answer. */
+export const fine = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "fine", feedback, consequence });
 
 export const TOGETHER = { id: "together", name: "Together", ages: "Ages 8 to 11" } as const;
 export const ALONGSIDE = { id: "alongside", name: "Alongside", ages: "Ages 12 to 14" } as const;

@@ -79,7 +79,7 @@ const pools: Record<string, [Card, Card, Card]> = {
       retry("Call it a working steam engine", "Visitors might expect real steam. Which part did the builder add?"),
       ok("Label it as a model with steam added", "The label explains the change and visitors can still enjoy the picture.")),
     card("Nature diary group", "Can we include this pink leaf? Our gardener took the photo and showed us the same leaf on the tree.",
-      ok("Include it and credit the gardener", "You have the photographer’s account and the leaf to compare it with."),
+      ok("Ask the gardener first", "You have the photographer’s account and the leaf to compare it with. Ask the gardener if we can include it and how to credit it."),
       retry("Reject it because the colour looks strange", "You might lose a real example. What did you see on the tree?"),
       hmm("Include it and say we aren’t sure if the colour is real", "That is honest, but you know more: the gardener took it and showed you the leaf. What did you see on the tree?")),
   ],

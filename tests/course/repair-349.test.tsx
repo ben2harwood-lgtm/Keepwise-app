@@ -35,7 +35,7 @@ it("offers immediate help and a private fallback without promises", () => {
 it("distinguishes changed destinations from agreed plans", () => {
   expect(data(10)).not.toMatch(/Room 4|nothing to scam|asks for nothing/);
   expect(data(10)).toContain("Stay with my group and tell a teacher.");
-  for (const route of routes[9]) expect(JSON.stringify(route)).toContain("If where I go or who meets me changes");
+  for (const route of routes[9]) expect(JSON.stringify(route)).toMatch(/If who collects me changes|If where I go or who meets me changes/);
 });
 it("has no family inputs, speaks the warning before routines and prints blank lines", () => {
   expect(source("SessionPlayer.tsx")).not.toMatch(/<input|<textarea|stays on this device/);
@@ -62,7 +62,7 @@ it("uses mock bank and code cards with recovery and a changed initiator", () => 
   expect(data(1)).not.toContain("0345 000");
   expect(data(8)).toContain("[practice code]");
   expect(data(8)).toContain("hadn’t asked for a reset");
-  expect(data(8)).toContain("service’s own account recovery");
+  expect(data(8)).toContain("start account recovery now");
 });
 it("requires a follow-up and gives neutral previews on the three source comparisons", () => {
   const cases = routes.flatMap((rs, i) => rs.flatMap(r => exemplarSteps(i+1, r.id)));
@@ -135,11 +135,11 @@ it("keeps the day, place, study and payment evidence visible before acting", () 
   expect(data(7)).toContain("today at 7am");
   expect(data(7)).toContain("Use today’s report and check tomorrow’s service separately");
   expect(data(2)).toContain("This practice catalogue doesn’t show the article.");
-  expect(data(4)).toContain("If you already sent details, stop adding more and tell a trusted adult.");
+  expect(data(4)).toContain("Still drafting? Clear the unsent text.");
   expect(data(5)).toContain("Keep the prompts and output in a form you can’t edit, such as a screenshot.");
   const courier = routes[7][2].steps.find(s => s.title === "Courier message")!;
   expect(stepSpeech(courier,false)).toContain("Tracking record AB");
-  expect(data(8)).toContain("If I agreed, gave details or money arrived");
+  expect(data(8)).toContain("If I agreed, gave details, or received or moved money");
   expect(data(9)).not.toContain("Game staff don't usually");
   expect(source("Certificate.tsx")).not.toMatch(/<input|<textarea|names|setNames/);
 });
@@ -160,7 +160,7 @@ it("links the adult comparison cases and all exemplar references", () => {
 it("keeps the outside adult private before any mission, even without revealing examples", () => {
   for (const route of routes[8]) {
     const privacy = route.steps.findIndex(step => step.kind === "say" && step.prompt.includes("keep their name to yourself"));
-    const mission = route.steps.findIndex(step => step.kind === "end" && step.body.some(line => line.includes("Mission this week")));
+    const mission = route.steps.findIndex(step => step.kind === "end" && step.body.some(line => line.startsWith("Mission.")));
     expect(privacy).toBeGreaterThanOrEqual(0);
     expect(mission).toBeGreaterThan(privacy);
     expect(stepSpeech(route.steps[privacy],false)).toContain("Think of someone outside home");

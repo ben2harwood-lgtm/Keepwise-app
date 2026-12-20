@@ -1,5 +1,5 @@
 import { help } from "./hints";
-import { hmm, ok, type Route } from "./types";
+import { fine, hmm, ok, type Route } from "./types";
 
 export const PRACTICE = "Fictional practice. No call or message is sent.";
 
@@ -39,6 +39,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
           outcome: "retry",
           feedback: "You can’t tell who would answer that number. Which number did you have before today?",
         },
+        hmm("A teammate who also got a message", "Asking is never wrong. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?"),
       ],
     },
     {
@@ -49,6 +50,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       options: [
         hmm("Ask Pat to ring first", "What would you be giving away by answering this question?"),
         ok("Reply with my favourite design", "This time Pat only asks which shirt you like."),
+        fine("Wait until team practice to choose", "That works. Nothing private is asked and there’s no rush. Replying now would be fine too."),
       ],
     },
     {

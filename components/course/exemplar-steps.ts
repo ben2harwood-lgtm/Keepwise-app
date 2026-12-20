@@ -1,10 +1,10 @@
 import { help } from "./hints";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, DATA_SENT } from "./recovery";
 import { hmm, no, ok, type Route, type Step } from "./types";
 
 // Stable references match the adult decision table. Evidence from a result belongs
 // in the reveal, never in the preview the learner uses to choose between sources.
-const recovery = "If you already sent details, stop adding more and tell a trusted adult. Use the app’s privacy settings to delete them together. Some copies may remain.";
-const shared = "Tell a trusted adult now. Together, change the password, sign out other devices and use the service’s own account recovery.";
+const recovery = DATA_SENT;
 
 export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"], Step[]>>>> = {
   2: {
@@ -89,7 +89,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       options: [
         hmm("Test me on French", "Which topic is missing?", ["The quiz starts with colours.", "Add the food topic."]),
         ok("Quiz me on French food words", "Try bread and milk. Check your answers against le pain and le lait.", ["You get two food questions.", "No school details went in."]),
-        no("Use my school login to find our food list", recovery + " If your school login went in, tell the school and change that password now.", ["A login could expose your work.", "Leave it out."]),
+        no("Use my school login to find our food list", "A login never goes into a chatbot. If your school login went in, tell the school’s IT team now and follow the account steps.", ["A login could expose your work.", "Leave it out."]),
       ],
       followUp: "What would you change for a quiz on numbers? " + recovery,
     }],
@@ -198,11 +198,11 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       lead: "You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?",
       message: {from:"Practice library app",text:"Sign-in box waiting · [practice code]"},
       options: [
-        no("Read it to the person in chat", shared, ["A person could use the code.", "Stop and get help."]),
+        no("Read it to the person in chat", ACCOUNT_YOUNG, ["A person could use the code.", "Stop and get help."]),
         hmm("Ask the chat to send a new code", "Which box were you using?", ["The conversation moves to chat.", "Go back to the app with your adult."]),
         ok("Point to the box in the library app you opened.", "Don’t say the code or send it to anyone.", ["You point to the sign-in box.", "Your adult handles the pretend app."]),
       ],
-      followUp: "What if a chat asks for the same code instead? If you already shared it, tell a trusted adult now. Open the app the usual way together, even if there’s no warning, and use its account recovery.",
+      followUp: `What if a chat asks for the same code instead? Keep it private. ${ACCOUNT_YOUNG}`,
     }],
     alongside: [{
       kind: "choice", ...help.app, title: "Your password reset",
@@ -213,7 +213,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
         ok("Use the box in the game app", "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.", ["The code stays in the pretend app.", "No link was needed."]),
         hmm("Request another email to check the first", "What would another email prove?", ["A second email arrives.", "Look at the box you opened."]),
       ],
-      followUp: "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. Change the password, sign out other devices and use the app’s account recovery.",
+      followUp: `Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. ${ACCOUNT_STEPS}`,
     }],
   },
   9: {

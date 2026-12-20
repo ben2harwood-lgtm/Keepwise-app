@@ -38,8 +38,8 @@ it("ships no return messages or paper extras by default", async () => {
       // Direct component rendering bypasses middleware and includes the held practice disclosure.
       const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
       expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, and the 20 Dec audit and Astra review lines CLM-2933 to 2969), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware.
-      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(270[0-2]|2451|2750|2627|293[3-9]|29[4-6][0-9])$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, and the 20 Dec audit and Astra review lines CLM-2933 to 3003), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware.
+      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(270[0-2]|2451|2750|2627|293[3-9]|29[4-9][0-9]|300[0-3])$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
       expect(checkRenderedClaims(path, held, claims).filter((p) => !pendingEdu(p))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       const response = middleware(new NextRequest("https://example.test" + path));
       expect(response.status).toBe(404);
@@ -63,7 +63,9 @@ it("serves three distinct choices per habit, with the same cards and separate fe
     expect(cards).toHaveLength(3);
     expect(playerIn(await SessionPage({ params }))?.props.returnCards).toEqual(cards);
     const paper = renderToStaticMarkup(await PaperPage({ params })).split('id="return-cards"')[1];
-    expect(checkRenderedClaims("/course/" + id + "/paper", paper.replace(/<[^>]*>/g, " "), claims))
+    // Each card's own wording is registered pending-ben (Astra round 2, item 22) and stays held with the switch.
+    const ownCard = (problem: string) => claims.some(c => c.sources.includes("components/course/return-cards.ts") && problem.includes(`${c.id} is pending-ben`));
+    expect(checkRenderedClaims("/course/" + id + "/paper", paper.replace(/<[^>]*>/g, " "), claims).filter(p => !ownCard(p)))
       .toEqual([expect.stringContaining("CLM-175 is pending-ben")]);
     const [questions, answers] = paper.split("Answers for the adult · Another message");
     expect(questions).toMatch(/<details[^>]*><summary/);

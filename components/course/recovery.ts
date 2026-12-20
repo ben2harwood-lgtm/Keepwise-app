@@ -83,3 +83,6 @@ export const TOOL_CHECK = "We’re pretending. Before using a real tool, check i
 
 /** Permission to use a picture or film. */
 export const PERMISSION = "Ask the teacher or organiser to check permission for this use, including the original photo or film. Check how to credit the maker. Make sure everyone shown agrees, and follow the school or club’s photo rules. If unsure, leave it out.";
+
+/** Who can agree to sharing a picture of a young person (NSPCC). Adult note. */
+export const PERMISSION_ADULT = "For the adult: for under-16s, check parent or carer agreement too. For 16 and 17 year olds, consider the circumstances and the organisation’s policy.";

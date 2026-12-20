@@ -406,7 +406,7 @@ A clip of a real-looking interview has subtitles saying a (made-up) head teacher
 
 You realise you shared a different wrong post last week. It happens to everyone. What do you do?
 
-- Delete it, say so, and share the correction
+- Correct it and tell the same people
 - Delete it quietly so no one makes a fuss
 - Leave it: nobody noticed it, so it doesn't matter now
 

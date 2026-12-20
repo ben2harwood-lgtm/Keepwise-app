@@ -23,12 +23,14 @@ import styles from "./SessionPlayer.module.css";
 type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
+/** The step is complete: the model answer or a careful choice that also works. */
+const done = (picked: Picked) => picked?.option.outcome === "next" || picked?.option.outcome === "fine";
 
 export function stepFeedback(step: Step, picked: Picked, misses: number) {
   const feedback = picked?.option.feedback;
   if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
   const hint = step.hints?.[0];
-  if (!hint || misses < 2 || picked?.option.outcome === "next") return feedback;
+  if (!hint || misses < 2 || picked?.option.outcome === "next" || picked?.option.outcome === "fine") return feedback;
   if (misses === 2) return `A clue to try. ${hint}`;
   const options = step.kind === "choice" ? step.options : step.contacts;
   const answer = options.find(option => option.outcome === "next");
@@ -409,7 +411,7 @@ export function SessionPlayer({
             <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
           )}
           <p>
-            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
+            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
           </p>
           <p>
             <Disclosure numberClass={styles.nowrap} />
@@ -451,8 +453,8 @@ export function SessionPlayer({
       ...reminders.map((message) => `${message.from}: ${message.text}`),
       stepSpeech(step, revealed, feedback, consequenceOrDraft),
       endReview?.title,
-      step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
-      (step.kind === "choice" || step.kind === "contacts") && picked?.option.outcome === "next" && step.followUp,
+      step.kind === "contacts" && done(picked) && step.after?.join(" "),
+      (step.kind === "choice" || step.kind === "contacts") && done(picked) && step.followUp,
     ].filter(Boolean).join(" "));
   };
 
@@ -520,7 +522,7 @@ export function SessionPlayer({
         onDraft={setDraft}
         onPick={(value) => {
           setPicked(value);
-          if (value && value.option.outcome !== "next" && "hints" in step && step.hints?.length) {
+          if (value && !done(value) && "hints" in step && step.hints?.length) {
             setMisses(count => Math.min(count + 1, 3));
           }
         }}
@@ -657,7 +659,7 @@ export function StepBody({
   }
 
   const options = step.kind === "contacts" ? step.contacts : step.options;
-  const resolved = picked?.option.outcome === "next";
+  const resolved = done(picked);
   const after = step.kind === "contacts" ? step.after ?? [] : [];
 
   function retry() {
@@ -714,7 +716,7 @@ export function StepBody({
 
       <div aria-live="polite" aria-atomic="true">
         {feedback !== undefined && (
-          <div className={`${styles.feedback} ${styles[picked?.option.outcome ?? "stay"]}`}>
+          <div className={`${styles.feedback} ${styles[picked?.option.outcome === "fine" ? "next" : picked?.option.outcome ?? "stay"]}`}>
             {picked?.option.consequence && (
               <>
                 <strong>{CONSEQUENCE_HEADING}</strong>

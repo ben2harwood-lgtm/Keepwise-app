@@ -149,17 +149,17 @@ describe("optional course phone", () => {
     expect(frame()).toContain("Call Grandma on 07700 900301");
     expect(frame()).toContain("Call Grandma on 07700 900302");
     expect(frame()).not.toMatch(/<a\b|<input|<form|disabled|aria-pressed="true"/);
-    expect(page.html()).not.toMatch(/Grandma answers|Your reply goes/);
+    expect(page.html()).not.toMatch(/Grandma answers|We don’t know who would answer/);
     page.click("Read aloud");
     const spoken = speech.speak.mock.calls[0][0].text;
     expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma on 07700 900301.*Call Grandma on 07700 900302/);
-    expect(spoken).not.toMatch(/Grandma answers|Your reply goes/);
+    expect(spoken).not.toMatch(/Grandma answers|We don’t know who would answer/);
     page.click("Call Grandma on 07700 900302");
-    expect(page.html()).toContain("Your reply goes");
+    expect(page.html()).toContain("We don’t know who would answer");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Stop");
     expect(page.html()).toContain("Before you start");
-    expect(page.html()).not.toMatch(/Grandma|Your reply goes/);
+    expect(page.html()).not.toMatch(/Grandma|We don’t know who would answer/);
     expect(page.storage.setItem).not.toHaveBeenCalled();
   });
 
@@ -326,7 +326,7 @@ describe("Learning Review player", () => {
 describe("Together contact book", () => {
   const saved = "Call Grandma on 07700 900301";
   const reply = "Call Grandma on 07700 900302";
-  const sender = "Your reply goes to whoever sent the message.";
+  const sender = "We don’t know who would answer that number.";
   const grandma = "Grandma answers on the number you saved before today.";
 
   it("text first: works through both destinations even if the voice list fails", () => {
@@ -778,7 +778,7 @@ describe("course hints on repeated choices", () => {
     expect(page.html()).not.toContain(reason);
     page.click("Granddad");
     expect(page.html()).not.toContain(contact);
-    page.click("Pizza place");
+    page.click("Aunt Jo · 01632 960040");
     expect(page.html()).toContain(contact);
     page.click("Call Grandma on 07700 900302");
     expect(read()).toContain("Call Grandma on 07700 900301");

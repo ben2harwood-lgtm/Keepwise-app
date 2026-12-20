@@ -347,7 +347,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Adult notes.**
 
-- If money or a login has ever gone to a message in real life, say: "Tell the bank now. You did the right thing telling me, and this happens to careful people." Don't ask them to explain how.
+- If money or a login has ever gone to a message in real life, say: "You did the right thing telling me, and this happens to careful people." Then follow what escaped: money, card details or a bank code go to the bank now, from another phone. A school or work login goes to their IT team. Any other code or password means opening the service yourself and starting account recovery. Gift card codes go to the shop or card company. Don't ask them to explain how.
 - Keep it light: the job offer case is about what the job asks, not about being gullible.
 - Stop at any point. Skip the job offer case if it feels too close to home, and come back later.
 

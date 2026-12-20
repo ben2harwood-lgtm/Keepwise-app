@@ -126,7 +126,7 @@ Route A's routines:
 4. If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
 5. If it matches our plan and needs nothing private, I can reply. If where I go or who meets me changes, I check with someone I know first.
 6. If a form wants where I live or my face, then I stop, and ask what else could go in.
-7. If a summary and the real page don't match, then I trust the page I can hold, and tell a grown-up.
+7. If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
 8. If I can't tell where a picture came from, then I hold it and ask who posted it first.
 9. If a saved number asks for a link or a code, then I call them, and ask a grown-up to help.
 

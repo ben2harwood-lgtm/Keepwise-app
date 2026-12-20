@@ -206,7 +206,7 @@ drafted this prompt (made up for practice):
 | Name, address, phone | What goes in the first line instead of the contact details? (just my first name · my initials and my town · a blank for each) | A blank for each: [name], [address], [phone] | The AI doesn't need them to improve the writing; initials and a town can still point to you |
 | Health and family details | The AI asks for more about the anxiety and the split. What do you do? (write more · ask a trusted adult whether it belongs · say you'd rather leave it out and ask about other paragraphs) | Say you'd rather leave it out and work on the other paragraphs | Sensitive, and it's your choice who knows. Asking an adult is a good step and is never wrong |
 | Reference's name and email | Which version of the line do you paste? (name and email · name only · "my head of year") | "My head of year said my project showed leadership." | Someone else's details |
-| The statement text | Which opening line do you paste? (name, town and family detail · family detail only · a blank for the place) | "At [school] I learned to plan, and I want to study design." | Placeholders keep the meaning and drop what points to you |
+| The statement text | Which opening line do you paste? (name, town and family detail · family detail only · a blank for the place) | "I learned to plan, and I want to study design." | The sentence works without the family detail; the true example is written privately |
 
 **Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
 "use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if

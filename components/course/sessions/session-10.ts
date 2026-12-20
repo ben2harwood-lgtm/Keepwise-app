@@ -1,7 +1,8 @@
 import { courseHints, help } from "../hints";
-import { COURSEWORK_REPAIR, ID_SENT, OPENED, PAID, PAID_YOUNG, SECRET } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, EXAM_LEAK, ID_SENT, LOCATION, MULE_PLAN, MULE_REPORT, OPENED, PAID, PAID_YOUNG, SECRET } from "../recovery";
+import { TELLS_CHECK } from "../tells";
 import { PAUSE_PAPER_TITLE, PAUSE_TITLE, RECAP_TITLE } from "../two-part";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /**
  * Session 10: Our family plan. Script: docs/content/course/session-10-our-family-plan.md. A capstone: nine mixed cases
@@ -40,7 +41,7 @@ const FINISH: Step[] = [
   },
 ];
 
-const MISSION = "Pick a person and a day. Practise a routine with a made-up message. If they’re busy, try another day.";
+const MISSION = "Pick a person and a day next week. Practise a routine with a made-up message. If they’re busy, try another day. Try a different made-up case before looking at the answer.";
 const WARNING = "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it.";
 
 const TOGETHER_PLAN: Step = {
@@ -52,11 +53,11 @@ const TOGETHER_PLAN: Step = {
     { when: "If a chatbot tells me about my own work or place", example: "check with my teacher or a book, then write my own words." },
     { when: "If a post says more than its page says", example: "say only what the page says." },
     { when: "If a message wants money or a tap on its link", example: "leave it and ask a grown-up for help." },
-    { when: "If it matches our plan and needs nothing private", example: "can reply. If where I go or who meets me changes, I stay with my teacher or group, and they check with my parent or carer." },
+    { when: "If it matches our plan and needs nothing private", example: "can reply. If who collects me changes, I stay with my teacher or group leader. I only go when staff confirm who is allowed to collect me." },
     { when: "If a form wants where I live or my face", example: "stop, and ask what else could go in." },
-    { when: "If a summary and the real page don't match", example: "trust the page I can hold, and tell a grown-up." },
+    { when: "If a summary and the real page don't match", example: "check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure." },
     { when: "If I can't tell where a picture came from", example: "hold it and ask who posted it first." },
-    { when: "If a saved number asks for a link or a code", example: "ask a grown-up to call them on the usual number or check face to face." },
+    { when: "If a saved number asks for a link or a code", example: "ask a grown-up to check another way: a number we already had, another trusted person, or face to face." },
   ],
 };
 
@@ -69,11 +70,11 @@ const ALONGSIDE_PLAN: Step = {
     { when: "If an AI answer sounds sure but I can't find where it came from", example: "look for the real record first, then write my own words." },
     { when: "If a poster says more than the page behind it", example: "pass on only what the page says." },
     { when: "If a clip comes with a link to give money", example: "leave the link and tell a trusted adult if I’m worried." },
-    { when: "If it matches our plan and needs nothing private", example: "can reply. If where I go or who meets me changes, I stay with my teacher or group, and they check with my parent or carer." },
+    { when: "If it matches our plan and needs nothing private", example: "can reply. If who collects me changes, I stay with my teacher or group leader. I only go when staff confirm who is allowed to collect me." },
     { when: "If a site asks for ID or a photo I don't think it needs", example: "stop and ask the school or an adult." },
     { when: "If a group wants to share AI work as our own", example: "say I'd like to write mine, and ask the teacher what's allowed." },
     { when: "If I can't tell whether a picture is real", example: "say \"can't tell yet\" and look for who had it first." },
-    { when: "If a saved contact asks me to pay or tap a link", example: "ring them on a number I already had, or check face to face, and pay nothing yet." },
+    { when: "If a saved contact asks me to pay or tap a link", example: "check another way: a number I already had, another trusted person, or face to face. Pay nothing yet." },
   ],
 };
 
@@ -86,11 +87,11 @@ const HARD_PLAN: Step = {
     { when: "If an AI answer adds details I can't trace", example: "cut them, and write only what I can show." },
     { when: "If an AI summary goes further than the page it cites", example: "explain only what the source supports in my own words and cite it." },
     { when: "If a shared screenshot comes with a link to act on", example: "go to the organisation's own site instead." },
-    { when: "If it matches our plan and needs nothing private", example: "can reply. If where I go or who meets me changes, I stay with people I know and check with whoever made the plan, on a number I already had." },
+    { when: "If it matches our plan and needs nothing private", example: "can reply. If where I go or who meets me changes, I stay with people I know and check with whoever made the plan, on a number I already had. If I can’t reach them, I stay put." },
     { when: "If a site wants ID I can't see a need for", example: "pause, look up the company, and ask an adult." },
     { when: "If a shared answer key would stand in for my own work", example: "leave it unread and ask my teacher what's allowed." },
     { when: "If a clip or photo claims to be happening now", example: "leave it unshared if I can’t verify its date and place." },
-    { when: "If money arrives from a stranger and they want it sent on", example: "keep it where it is and tell my bank and an adult." },
+    { when: "If money arrives from a stranger and they want it sent on", example: "don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust." },
   ],
 };
 
@@ -130,7 +131,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("A grown-up in the class group chat", "Asking is never wrong. A group chat shows your question to lots of people. Which one reaches just one person you already know?", ["The group may not know Ravi’s plan.", "Try the decision again."]),
           ok("Ravi's mum · 07700 900226", "Your grown-up calls Ravi's mum. She says, “Ravi isn't on that game. He didn't write that.” Your grown-up doesn’t reply. Together you use Report on the profile, then Block.", ["Ravi’s family can check directly.", "Explain what made the difference."]),
-          no("Ravi_Lego22 (game chat)", "That reaches whoever sent the invite. Which number did your grown-up have before today?", ["The same account replies.", "Pause and try another way."]),
+          no("Ravi_Lego22 (game chat)", "We don’t know who would answer. Which number did your grown-up have before today?", ["The same account replies.", "Pause and try another way."]),
         ],
       },
       {
@@ -172,10 +173,10 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.trace,
         title: "Case 4: The flood photo",
-        lead: "Your grown-up is about to tap. What do you say? Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.",
+        lead: "Your grown-up is about to tap. You don’t have to look at the picture. You can stop and get help. What would you do about the request for money?",
         message: { from: "A post", text: "Flood on our street today! Send £2 to help. Tap the link." },
         options: [
-          ok("“Wait. Leave the link.”", "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.", ["The money stays put.", "Explain what made the difference."]),
+          ok("“Wait. Leave the link.”", "Leave the link. If you’re worried, tell an adult now. You don’t need to look at the picture.", ["The money stays put.", "Explain what made the difference."]),
           no("“Tap the link and send £2 to help.”", "The message asks for money through its own link. Who would get the £2?", ["The money could go to the sender.", "Pause and try another way."]),
           hmm("“Look closely at the photo for clues.”", "You don’t need to look. How could you get help now?", ["The picture still has no date.", "Try the decision again."]),
           no("“Share it so more people can help.”", "Sharing passes the link on. Tell an adult now if you’re worried.", ["More people see the appeal.", "Pause and try another way."]),
@@ -219,7 +220,7 @@ export const ROUTES: readonly Route[] = [
           no("“Add a photo of just my face.”", "A face photo still goes to an app, and a face is private. What could go in the class book instead?", ["The app receives your face.", "Pause and try another way."]),
           ok("“Ask what else could go in.”", "A drawing can do the job. Check it doesn’t show your name, school badge or where you live.", ["You can suggest a drawing.", "Explain what made the difference."]),
           no("“Add the photo. It's only for the class.”", "The photo shows where you live. Who else could see an app's pictures?", ["A picture leaves the classroom.", "Pause and try another way."]),
-          hmm("“Skip the class art app.”", "Skipping is fine. You could also ask what else could go in. What could you draw?", ["Your idea stays off the display.", "Try the decision again."]),
+          fine("“Skip the class art app.”", "That works. You can do it on paper or ask someone you trust. You could also ask what else could go in.", ["Your photo stays off the app.", "You can still make something for the book on paper."]),
         ],
       },
       {
@@ -232,7 +233,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("“Use it. Chatbots are usually right.”", "This time it is right. But you only know that because you looked. What did the letter say?", ["A guess happens to match.", "Try the decision again."]),
           hmm("“Don't use it. Chatbots can't be trusted.”", "Not using it would be careful, but here the summary matches the letter. Checking and finding a match is the job done.", ["A useful summary goes unused.", "Try the decision again."]),
-          ok("“It matches the letter, so I can use it.”", "You checked it against the page you could hold. It matched, so it's fine to use.", ["You can show the matching line.", "Explain what made the difference."]),
+          ok("“It matches the letter, so I can use it.”", "You checked it against the school’s letter. It matched, so it's fine to use.", ["You can show the matching line.", "Explain what made the difference."]),
         ],
       },
       {
@@ -256,7 +257,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("“Tap it. It’s Gran’s number.”", "A familiar name or number on screen doesn’t prove who sent this. What else could you do?", ["The link could lead elsewhere.", "Pause and try another way."]),
           hmm("“Reply and ask if it's really her.”", "Whoever has the phone could say yes. What could your grown-up do that doesn't use this message?", ["The sender says yes.", "Try the decision again."]),
-          ok("“Don’t tap. Let’s call Gran.”", "Leave the link alone. Keep the code private even if Gran replies.", ["Gran can check separately.", "Explain what made the difference."]),
+          ok("“Don’t tap. Let’s call Gran.”", "Leave the link alone. If someone else might have Gran’s phone, check with another family member or face to face. Keep the code private even if Gran says yes.", ["Gran can check separately.", "Explain what made the difference."]),
         ],
       },
       {
@@ -304,6 +305,9 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
+          PAID_YOUNG,
+          ACCOUNT_YOUNG,
+          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
@@ -330,7 +334,7 @@ export const ROUTES: readonly Route[] = [
           no("Send the code, but not the birthday", "A code is a key to an account. Which two things in the voice note should stay private?", ["Someone could use the code.", "Pause and try another way."]),
           hmm("Reply and ask a question only Jas would know", "That keeps you in the chat, and a voice can be copied. Which number did you have for Jas before today?", ["The account gives a familiar answer.", "Try the decision again."]),
           no("Send the birthday, but not the code", "A date of birth is a detail that helps someone get into accounts. It can stay private too.", ["The sender learns a birthday.", "Pause and try another way."]),
-          ok("Send nothing; ring Jas on a number I had", "Both stay private, and you checked outside the voice note.", ["Jas can answer independently.", "Explain what made the difference."]),
+          ok("Send nothing; ring Jas on a number I had", "Both stay private, and you checked outside the voice note. If someone else might have that phone, check with another relative too.", ["Jas can answer independently.", "Explain what made the difference."]),
         ],
       },
       {
@@ -372,19 +376,19 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Go alone because the number looks familiar", "A familiar name or number on screen doesn’t prove who sent this.", ["You leave the group.", "Pause and try another way."]),
           hmm("Wait alone outside", "How could you check without leaving your group?", ["You are separated from the group.", "Try the decision again."]),
-          ok("Stay with my group and tell a teacher.", "A change of destination needs a separate check.", ["A teacher can check with you.", "Explain what made the difference."]),
+          ok("Stay with my group and tell a teacher.", "Stay with staff and your group. Only go when staff confirm the change.", ["A teacher can check with you.", "Explain what made the difference."]),
         ],
       },
       {
         kind: "choice",
         ...help.trace,
         title: "Case 4",
-        lead: "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.",
+        lead: "You don’t have to watch the video. You can stop and get help. What would you do about the request for money?",
         message: { from: "Group chat", text: "FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link." },
         options: [
           no("Donate a small amount, it helps either way", "The link came with the video, so you don't know who gets the money. What could you find out first?", ["The sender could receive the donation.", "Pause and try another way."]),
           hmm("Check the comments for people saying it's real", "Comments can be wrong or posted by the same people. Where did the video first appear?", ["Comments repeat the appeal.", "Try the decision again."]),
-          ok("Leave the link and get help if worried", "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.", ["The clip stays closed.", "Explain what made the difference."]),
+          ok("Leave the link and get help if worried", "Leave the link. If you’re worried, tell an adult now. You don’t need to watch the video.", ["The video stays closed.", "Explain what made the difference."]),
         ],
         followUp: `What if you’d already donated? ${PAID}`,
       },
@@ -410,7 +414,7 @@ export const ROUTES: readonly Route[] = [
           ok("Don't upload. Ask an adult first", "Your timetable and ID show who and where you are. Check with school through a contact you find yourself, and ask if there’s another way to prove it.", ["The ID stays private.", "Explain what made the difference."]),
           no("Upload the timetable but hide the ID", "A timetable shows where you are each day. Why would the app need it?", ["Someone learns your schedule.", "Pause and try another way."]),
           no("Upload both. It's only a discount", "An ID and a timetable together tell a stranger a lot about you. What could you ask first?", ["The app receives both records.", "Pause and try another way."]),
-          hmm("Skip the discount and say nothing", "Skipping is fine. It also helps to tell someone, in case friends are offered the same thing.", ["The offer stays unexplained.", "Try the decision again."]),
+          fine("Skip the discount", "That works. It also helps to tell someone you trust, in case friends are offered the same thing.", ["The ID and timetable stay private.", "You can tell a friend about the offer."]),
         ],
       },
       {
@@ -444,7 +448,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Pay. She’s family", "A familiar name or number on screen doesn’t prove who sent this. How could you check?", ["The sender could get £30.", "Pause and try another way."]),
           hmm("Ask her to send a voice note to prove it's her", "A voice can be copied too, and you'd still be in this chat. Which way of reaching her doesn't use it?", ["Another familiar voice replies.", "Try the decision again."]),
-          ok("Don't pay. Ring her, or ask a parent to", "You checked without using the link, and no money moved. Ringing is a good check.", ["Your aunt can check separately.", "Explain what made the difference."]),
+          ok("Don't pay. Ring her, or ask a parent to", "You checked without using the link, and no money moved. If someone else might have her phone, ask another relative or check face to face.", ["Your aunt can check separately.", "Explain what made the difference."]),
         ],
         followUp: `What if you’d already paid? ${PAID}`,
       },
@@ -457,7 +461,11 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
+          PAID,
+          ACCOUNT_STEPS,
           ID_SENT,
+          LOCATION,
+          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",
@@ -540,7 +548,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Study group chat", text: "Here's an AI-written answer key. Just compare it with yours." },
         options: [
           hmm("Read it, but only to compare with my own answers", "Comparing means seeing the answers before you've done your own thinking. What does “individual” mean to your teacher?", ["The key could influence your work.", "Try the decision again."]),
-          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher.", ["Your answer stays your own.", "Explain what made the difference."]),
+          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you think real exam questions have leaked, tell your exams officer.", ["Your answer stays your own.", "Explain what made the difference."]),
           no("Copy the parts you're stuck on", "That would be someone else's work on your paper. What could you ask your teacher instead?", ["Copied work could be submitted.", "Pause and try another way."]),
         ],
       },
@@ -585,9 +593,9 @@ export const ROUTES: readonly Route[] = [
         title: "Case 9",
         message: { from: "Unknown number", text: "I sent £400 to your account by mistake. Please send it to this other account instead." },
         options: [
-          hmm("Wait to see whether the money really arrives", "Waiting is fine, but if it arrives, don’t spend, withdraw or send it, even “back”. Who would you tell?", ["The bank might hear late.", "Try the decision again."]),
+          hmm("Wait to see whether the money really arrives", "Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?", ["The bank hears later than it could.", "Try the decision again."]),
           no("Send it on. It isn't yours", "Sending money on can mean your account is used to move someone else's money. What could you do first?", ["The funds could reach a stranger.", "Pause and try another way."]),
-          ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. The bank can return a real mistake to the sender. Good to know: dial 159 if your bank and phone provider take part.", ["Your bank can investigate.", "Explain what made the difference."]),
+          ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 if your bank and phone provider take part.", ["Your bank can investigate.", "Explain what made the difference."]),
         ],
       },
       { kind: "say", title: "Teach it back", prompt: "Explain to the adult how you decide when a message asks for something. Use one case from today.", example: ["Example: “I pause, keep ID and codes private, and check through a way I find myself.”", "Adult: ask once, “When would you not check at all?”"] },
@@ -598,9 +606,17 @@ export const ROUTES: readonly Route[] = [
         title: "Our family plan",
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
+          SECRET,
+          OPENED,
           PAID,
+          ACCOUNT_STEPS,
           ID_SENT,
+          LOCATION,
+          MULE_PLAN,
+          MULE_REPORT,
           COURSEWORK_REPAIR,
+          EXAM_LEAK,
+          TELLS_CHECK,
           MISSION,
           RETURN_HOOK,
           "If you're keeping track on this device, mark this session finished below. The certificate appears on the course page once all ten are marked. Or tick it off on your paper record.",

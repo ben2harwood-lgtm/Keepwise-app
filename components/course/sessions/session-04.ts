@@ -1,7 +1,7 @@
 import { exemplarSteps } from "../exemplar-steps";
 import { DATA_SENT, DATA_SENT_YOUNG } from "../recovery";
 import { help } from "../hints";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 4: What never goes in. Script: docs/content/course/session-04-what-never-goes-in.md */
 
@@ -15,7 +15,7 @@ const OPENING: Step[] = [
     options: [
       hmm("“Send the whole list.”", "That gives the tool everyone’s home address. What does a flag need?",
         ["The tool would see where everyone lives.", "Take the list out and try colours."]),
-      ok("“Leave the file out.”", "The list stays with your grown-up. What could you use for the design instead?",
+      ok("“Leave the file out.”", "The list stays with your grown-up. What could you use for the design instead? If the team list was already sent, tell the parade leader now.",
         ["The list stays with your grown-up.", "You can start with a blank flag."]),
       hmm("“Just send the page with our team.”", "That page still has people’s names and addresses.",
         ["The tool would still get your team’s addresses.", "Leave that page out too."]),
@@ -121,8 +121,8 @@ export const ROUTES: readonly Route[] = [
             ["A spelling game begins.", "Only the practice words go in."]),
           hmm("Add your name so it can remember you", "The words don't need your name. Anything that isn't spelling can stay out.",
             ["Your name goes in with the spelling words.", "Send only the three words."]),
-          hmm("Don't send it", "Being careful is good, but there's nothing private in this one.",
-            ["You might miss a useful game.", "Look for anything private in the words."]),
+          fine("Don't send it", "That works. Nothing here is private, so sending would be fine too. You can practise on paper or ask someone you trust.",
+            ["The words stay on paper.", "You can practise them another way."]),
         ],
       },
       ...WEEK_LATER,
@@ -137,7 +137,7 @@ export const ROUTES: readonly Route[] = [
         title: "Stick it by the screen",
         body: [
           "Your never-goes-in list is on paper, in your words.",
-          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
+          "Mission. Pick a person and a day next week. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
           "If an AI app asks me for something on our list, then I stop and show my grown-up.",
           DATA_SENT_YOUNG,
         ],
@@ -188,13 +188,13 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "1. A screenshot of the group chat",
-        lead: "You want to ask a chatbot: \"Is my friend annoyed with me?\" and paste a screenshot of the group chat.",
+        lead: "We’re pretending. You want to ask a chatbot: \"Is my friend annoyed with me?\" and paste a screenshot of the group chat.",
         options: [
           no("Send it", "It shares other people's names and messages without asking them.",
             ["Your friend’s words would go into the tool.", "Ask a general question about friendship instead."]),
-          ok("Change it first", "Yes. Ask \"How do I ask a friend if they're upset with me?\" instead.",
+          ok("Change it first", "Yes. If the tool is right for your age and allowed, ask \"How do I ask a friend if they're upset with me?\" instead. Or ask a person you trust.",
             ["The chat stays between friends.", "You can ask how to start a conversation."]),
-          hmm("Don't send anything", "That’s fine too. You could also ask a person you trust, or ask the chatbot a general question without their messages.",
+          fine("Don't send anything", "That works. You could also ask a person you trust, or ask the chatbot a general question without their messages.",
             ["Your friends’ messages stay private.", "You can still talk the worry through with someone."]),
         ],
       },
@@ -299,7 +299,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Usually it doesn't. Other people's names, photos and messages aren't ours to share.",
           "Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\"",
-          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
+          "Mission. Pick a person and a day next week. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
           DATA_SENT,
         ],
       },
@@ -369,21 +369,21 @@ export const ROUTES: readonly Route[] = [
           no("My initials and my town", "Initials and a town can point to one person. The AI doesn't need either to tidy the writing.",
             ["A small town and two letters can be enough to find you.", "Use blanks like [name] and [town]."]),
           ok("A blank for each: [name], [address], [phone]", "The AI can improve the writing without knowing whose it is. You add your details back yourself later.",
-            ["The prompt has no contact details.", "Your original stays separate."]),
+            ["Those three are gone. Health, family and your referee are still in the draft.", "Your original stays separate."]),
         ],
       },
       {
         kind: "choice",
         ...help.details,
         title: "The health and family details",
-        lead: "You sent the tidied prompt with blanks. The AI replies: “Would you like to include a personal experience to make the statement stronger?” Your own notes mention your anxiety and your parents’ split. What do you do?",
+        lead: "Nothing has been sent. Your draft still mentions your anxiety and your parents’ split. Practice card: the AI tool would ask, “Would you like to include a personal experience to make the statement stronger?” What do you do?",
         options: [
           no("Write a paragraph with more detail", "Health and family details are private, and you can't tell where they end up. The AI can improve other parts without them.",
             ["Your personal history could reach a wider audience.", "Say you'd rather leave that out and ask about another paragraph."]),
-          hmm("Ask a trusted adult whether that part belongs in the statement", "Asking is never wrong, and it's a good step. For the AI itself, you can also say you'd rather not add that detail.",
-            ["Your adult helps you decide.", "Tell the AI to work with what is already there."]),
-          ok("Say you'd rather leave that out, and ask it to work on the other paragraphs", "It's your choice who knows. You can decide separately, with someone you trust, whether it belongs in the statement.",
-            ["Those details stay with you.", "The AI works with the rest of the text."]),
+          fine("Ask a trusted adult whether that part belongs in the statement", "That works. Asking is never wrong. Whatever you decide, keep health and family details out of the prompt and write them privately.",
+            ["Your adult helps you decide.", "The details stay out of the prompt."]),
+          ok("Leave them out and write my own true example privately", "Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.",
+            ["Those details stay in your private draft.", "The AI only sees writing with nothing personal in it."]),
         ],
       },
       {
@@ -407,10 +407,10 @@ export const ROUTES: readonly Route[] = [
         lead: "You want help with the opening line of the statement. Which version do you paste?",
         options: [
           no("“I'm Jordan Ellis from Hexley. When my parents split up I learned to plan.”", "That has a name, a town and a family detail. The AI only needs the writing.",
-            ["Details that point to you would go with the line.", "Pick the version with a blank for the place."]),
+            ["Details that point to you would go with the line.", "Pick the version without the personal details."]),
           hmm("“When my parents split up I learned to plan, and I want to study design.”", "The name is gone, but a family detail is still in the line. Decide on that separately, as you did before.",
             ["The family detail goes with the line.", "Try a version that leaves it out."]),
-          ok("“At [school] I learned to plan, and I want to study design.”", "The AI can improve the line with a blank for the place. You can swap the real name back in yourself.",
+          ok("“I learned to plan, and I want to study design.”", "The AI can work on the sentence without the family detail. Add your own true example back privately, in your own words.",
             ["The line still makes sense.", "Read it back once for anything that points to you."]),
         ],
       },
@@ -464,7 +464,7 @@ export const ROUTES: readonly Route[] = [
         title: "Before I paste anything into AI",
         body: [
           "My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private.",
-          "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
+          "Mission. Pick a person and a day next week. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
           "If I'm about to paste something with a name or a private detail, then I take it out first.",
           DATA_SENT,
         ],

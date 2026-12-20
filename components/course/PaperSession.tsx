@@ -70,7 +70,8 @@ function answerHtml(step: Step, showScenes: boolean): string {
     const reason = "answerReason" in step && step.answerReason ? p(step.answerReason) : "";
     const entries = options.map(option => {
       const scene = showScenes && option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
-      const next = option.outcome === "next" ? reason + after + p("Continue") : p("Rewind and try again");
+      const next = option.outcome === "next" ? reason + after + p("Continue")
+        : option.outcome === "fine" ? after + p("Continue") : p("Rewind and try again");
       return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
     });
     return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul>${followUp}</li>`;
@@ -166,7 +167,7 @@ export function PaperSession({
           <section className={[styles.before, styles.noPrint].join(" ")} aria-labelledby="before-title">
             <h2 id="before-title" className={styles.h2}>Before you start</h2>
             <p>Listen for what changed, why it matters and what they would do next.</p>
-            <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up.</p>
+            <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.</p>
             <p>{PRACTICE} You can read silently, point and think through any spoken lines.</p>
             <p>
               <Disclosure numberClass={styles.nowrap} />

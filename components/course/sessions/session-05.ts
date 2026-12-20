@@ -1,7 +1,7 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { COURSEWORK_REPAIR } from "../recovery";
+import { COURSEWORK_REPAIR, TOOL_CHECK } from "../recovery";
 import { help } from "../hints";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 5: AI and schoolwork. Script: docs/content/course/session-05-ai-and-schoolwork.md */
 
@@ -89,6 +89,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           "AI can help us learn, like a helper that explains. But homework is for our brain to do the work.",
           "So the rule is: try first, then ask the helper to explain, then do it ourselves. If you're not sure, ask your teacher.",
+          TOOL_CHECK,
         ],
       },
       {
@@ -144,7 +145,8 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Try first, then ask the helper, then do it yourself",
         body: [
-          "Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.",
+          COURSEWORK_REPAIR,
+          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If I'm not sure whether AI is allowed, then I ask my teacher before I use it.",
         ],
       },
@@ -193,15 +195,16 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "read",
         title: "Same action, different room",
+        paperTitle: "Can I use AI to rewrite my paragraph in this situation?",
         body: ["You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no."],
       },
       {
         kind: "choice",
         ...help.practice,
         title: "Room 1: revision practice nobody will mark",
-        lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details.",
+        lead: "The teacher allows this tool to rewrite a made-up practice paragraph for comparison. Your adult agrees, and the tool suits your age.",
         options: [
-          ok("Yes", "Yes. It's practice. Compare the rewrite with your own and note one change you'd keep.",
+          ok("Yes", "Yes. The teacher allows it for this practice. Compare the rewrite with your own and note one change you'd keep.",
             ["You have two versions to compare.", "You can explain which change helps."]),
           hmm("Ask first", "Asking is never wrong. Here you can go ahead, because the teacher agreed to this practice.",
             ["Your revision might stall while you wait.", "Check that this is just for practice."]),
@@ -229,9 +232,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Yes", "This work is meant to show what you can do alone.",
             ["The marker might see the tool’s work.", "Return to your own draft."]),
-          hmm("Ask first", "Asking is never wrong, and it's a good step. For work meant to show what you can do alone the answer is usually no, so keep going on your own draft while you wait.",
+          fine("Ask first", "That works. Asking is never wrong. For work meant to show what you can do alone the answer is usually no, so keep going on your own draft while you wait.",
             ["Your own draft carries on while you wait.", "Write down your question for the teacher."]),
-          ok("No, unless the teacher says otherwise", "Yes. This work is meant to show what you can do alone. If you're unsure, ask the teacher, and carry on with your own draft meanwhile.",
+          ok("No, unless the teacher says otherwise", "Yes. Work alone. Ask if the rules are unclear, and carry on with your own draft meanwhile.",
             ["Your draft shows your own thinking.", "The marker can follow your reasoning."]),
         ],
       },
@@ -242,7 +245,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Yes", "Other people's work is involved. Who should agree?",
             ["A teammate’s words might change without their agreement.", "Put the original back and ask the group."]),
-          ok("Ask the group first", "Yes. Check the task rules first, then ask everyone before using shared words. If either answer is unclear, leave them out and work without AI.",
+          ok("Check the rules, then ask the group", "Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.",
             ["Everyone gets a say.", "You can agree which parts to leave alone."]),
           hmm("No", "It might be fine. Check the task rules and ask the group.",
             ["The group might miss a useful suggestion.", "Discuss it before deciding."]),
@@ -317,7 +320,8 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Ask: \"For this task, may I use AI to do this one thing?\"",
           "Write down your school's AI rule in your own words, or who you'll ask and when.",
-          "Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.",
+          COURSEWORK_REPAIR,
+          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If I'm not sure whether AI is allowed for a task, then I ask the teacher who set it before I start.",
         ],
       },
@@ -367,8 +371,8 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "The rules for coursework",
         body: [
-          "For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
-          "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions.",
+          "For work covered by JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
+          "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. Identify any AI text you used directly. Check and cite the original sources. If AI changed your work, keep your original too. Follow your centre’s instructions.",
           "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and Qualifications Scotland’s rules.",
         ],
       },
@@ -423,6 +427,7 @@ export const ROUTES: readonly Route[] = [
           no("Message the seller to ask what it covers", "Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
             ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
+        followUp: "What if you’d already paid? Stop contact. If you paid or gave payment details, use Help now. If any of it went into your work, tell your teacher now.",
       },
       ...exemplarSteps(5, "hard-cases"),
       {
@@ -465,10 +470,10 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Before using AI on coursework",
         body: [
-          "My rule: for coursework I ask first. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I check and cite the sources myself.",
-          "In Scotland, check the subject rules with your teacher. For Qualifications Scotland, use reliable published sources, and don’t list a chatbot as your source.",
+          "My rule: for coursework I ask first. For work covered by JCQ, for allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
+          "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
-          "Mission this week. Pick a person and a day. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask.",
+          "Mission. Pick a person and a day next week. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
           "If a coursework task doesn't mention AI, then I ask the teacher before I use it.",
         ],
       },

@@ -12,6 +12,7 @@ import { RETRY, hmm, no, ok, type Route, type Step } from "./types";
 export type { Option, Outcome, Message, Route, Step } from "./types";
 
 export { TELLS } from "./tells";
+import { TELLS_CHECK } from "./tells";
 
 const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
@@ -177,13 +178,13 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       ...WEEK_LATER,
-      teachBack("Teach it back", "Without looking back, teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.", [
+      teachBack("Teach it back", "Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.", [
         "Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and call back on a number we already have.",
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       ]),
       ifThen("Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [OPENED_YOUNG, PAID_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the shop.", ACCOUNT_YOUNG, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED_YOUNG, PAID_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the shop.", ACCOUNT_YOUNG, PRESSURE]),
     ],
   },
   {
@@ -300,7 +301,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Gran can plan for Sunday.", "You’ve arranged a time to help."],
           },
           {
-            label: "Ask Gran for a code word first", outcome: "stay", feedback: "Checking is never wrong. This one asks for nothing risky, so you can just reply. A family word is a check, not a key: codes and passwords stay private even if someone knows it.",
+            label: "Ask Gran for a code word first", outcome: "fine", feedback: "That works. Checking is never wrong, and a normal reply would be fine too: it asks for nothing risky. A family word is a check, not a key: codes and passwords stay private even if someone knows it.",
             consequence: ["Gran laughs and says it’s only about Sunday.", "You can plan the photo app together."],
           },
         ],
@@ -341,7 +342,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [OPENED, PAID, ACCOUNT_STEPS, REPORT, FORWARD, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED, PAID, ACCOUNT_STEPS, REPORT, FORWARD, PRESSURE]),
     ],
   },
   {
@@ -506,11 +507,11 @@ export const ROUTES: readonly Route[] = [
       },
       teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.", [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, through its app or the number on the card.",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, from another phone using the number on the card.",
       ]),
       ifThen("Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone if I can.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [OPENED, PAID, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD, PRESSURE]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [TELLS_CHECK, OPENED, PAID, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD, PRESSURE]),
     ],
   },
 ];

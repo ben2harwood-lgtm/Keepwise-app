@@ -46,7 +46,7 @@ const rounds: Record<number, Case[]> = {
     scene("A new character", "A game you’ve just opened", "Tell us your full name, birthday and school to make your character.",
       retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?"),
       hmm("Ask the game why it wants those details", "A game can’t answer that for you. You can leave those boxes out and try a nickname."),
-      ok("Skip those boxes and try a nickname", "You can ask an adult to try a nickname with you and leave your personal details out.")),
+      ok("Skip those boxes and try a nickname", "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.")),
     // 3A.6
     scene("Sports day", "School newsletter", "Sports day is on Friday. Your school calendar says Friday too.",
       ok("Keep Friday in the diary", "The school calendar gives the same day as the newsletter."),
@@ -82,7 +82,7 @@ const rounds: Record<number, Case[]> = {
     // 7A.4–5
     scene("The park picture", "Town chat", "The park is flooded today! The photo matches one in a newspaper from three years ago.",
       hmm("Share it as news about today", "When did the paper print this picture?"),
-      hmm("Share it with a note that it might be old", "A note helps, but the newspaper already shows the picture is three years old. Look for a current update first."),
+      hmm("Share it with a note that it might be old", "A note helps, but the newspaper shows the picture is at least three years old. Look for a current update first."),
       ok("Leave the post unshared for now", "An old photo can show a real flood. It can’t tell you what the park looks like today, so look for a current update.")),
     // 9B.4
     scene("Lost and found", "A number you don’t know", "I found your phone case at the park. What’s your address so I can drop it round?",
