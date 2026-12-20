@@ -31,7 +31,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can reduce an invented planning prompt to useful generic constraints or choose offline planning.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which details did the prompt really need? Who could you ask if you were not sure a detail was private? Say your plan aloud to someone."
         ]
       }
     ],
@@ -99,8 +102,16 @@
   "nodes": [
     {
       "id": "prompt",
-      "prompt": "The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also contains placeholders for a full address, a health detail and an account passcode. Choose what to do.",
+      "prompt": "Recall first: name one detail you would leave out of a message to a chatbot. The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also contains placeholders for a full address, a health detail and an account passcode. Choose what to do.",
       "choices": [
+        {
+          "id": "minimise",
+          "text": "Keep the activity constraints and remove the private details",
+          "feedback": "The broad constraints are enough to generate ideas or make a list yourself.",
+          "nextNodeId": "edit",
+          "rationale": "This preserves the purpose and reduces exposure.",
+          "kind": "preferred"
+        },
         {
           "id": "send",
           "text": "Send the whole draft",
@@ -116,14 +127,6 @@
           "nextNodeId": "edit",
           "rationale": "Task context can stay useful without identities or secrets.",
           "kind": "repair"
-        },
-        {
-          "id": "minimise",
-          "text": "Keep the activity constraints and remove the private details",
-          "feedback": "The broad constraints are enough to generate ideas or make a list yourself.",
-          "nextNodeId": "edit",
-          "rationale": "This preserves the purpose and reduces exposure.",
-          "kind": "preferred"
         },
         {
           "id": "offline",
@@ -143,20 +146,20 @@
       "prompt": "Which example would you use for practice?",
       "choices": [
         {
-          "id": "generic",
-          "text": "Suggest indoor activities for two people, taking 20 minutes, with paper and pencils",
-          "feedback": "This includes the requirements for the idea list and leaves out identifiers and secrets.",
-          "nextNodeId": "done",
-          "rationale": "The remaining details match the stated task.",
-          "kind": "preferred"
-        },
-        {
           "id": "paper",
           "text": "Use the short list of constraints on paper",
           "feedback": "You can brainstorm and compare ideas using the same constraints offline.",
           "nextNodeId": "paper",
           "rationale": "The activity does not need an external tool.",
           "kind": "alternative"
+        },
+        {
+          "id": "generic",
+          "text": "Suggest indoor activities for two people, taking 20 minutes, with paper and pencils",
+          "feedback": "This includes the requirements for the idea list and leaves out identifiers and secrets.",
+          "nextNodeId": "done",
+          "rationale": "The remaining details match the stated task.",
+          "kind": "preferred"
         },
         {
           "id": "details",
@@ -176,7 +179,7 @@
       "prompt": "The useful details remain",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example.",
+      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -184,7 +187,7 @@
       "prompt": "An offline plan",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route.",
+      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -192,7 +195,7 @@
       "prompt": "Pause the prompt",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Leave a draft unsent while anything unnecessary or private is still in it.",
+      "feedback": "Leave a draft unsent while anything unnecessary or private is still in it. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

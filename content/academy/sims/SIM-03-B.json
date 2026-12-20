@@ -31,7 +31,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can use an independent contact route before responding to a familiar-sounding request.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Why does a familiar voice not settle it? Who would you ask if the saved number does not answer? Say your plan aloud to someone."
         ]
       }
     ],
@@ -104,7 +107,7 @@
   "nodes": [
     {
       "id": "message",
-      "prompt": "Read the actor script. A familiar-sounding relative says, ‘Could you cover a transport charge today? I'll send the details.’ The message comes from a new contact. What do you do first?",
+      "prompt": "Recall first: which number would you use to check a message from a relative, one in the message or one you already have? Read the actor script. A familiar-sounding relative says, ‘Could you cover a transport charge today? I'll send the details.’ The message comes from a new contact. What do you do first?",
       "choices": [
         {
           "id": "pay",
@@ -123,20 +126,20 @@
           "kind": "repair"
         },
         {
-          "id": "known",
-          "text": "Use the relative’s usual number",
-          "feedback": "That contact is independent of the message. Ask whether they made the request and what it was for.",
-          "nextNodeId": "contact",
-          "rationale": "The route can directly corroborate the request.",
-          "kind": "preferred"
-        },
-        {
           "id": "tool",
           "text": "Ask this exercise for certainty about the voice",
           "feedback": "This exercise can help you pick a next step. The right evidence comes from a known contact route.",
           "nextNodeId": "contact",
           "rationale": "Practice cannot classify the voice or confirm identity.",
           "kind": "repair"
+        },
+        {
+          "id": "known",
+          "text": "Use the relative’s usual number",
+          "feedback": "That contact is independent of the message. Ask whether they made the request and what it was for.",
+          "nextNodeId": "contact",
+          "rationale": "The route can directly corroborate the request.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -181,7 +184,7 @@
       "prompt": "Use the separate route",
       "choices": [],
       "outcome": "completed",
-      "feedback": "If the trusted relative cannot confirm it, leave the request unresolved and keep payment pending.",
+      "feedback": "If the trusted relative cannot confirm it, leave the request unresolved and keep payment pending. Your plan: If a message from a family member asks for money, then I use the number I already have to check before I pay. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -189,7 +192,7 @@
       "prompt": "Leave the request unresolved",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Wait for the person or another independent source. Hearing a familiar voice does not settle payment authority.",
+      "feedback": "Wait for the person or another independent source. Hearing a familiar voice does not settle payment authority. Your plan: If a message from a family member asks for money, then I use the number I already have to check before I pay. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

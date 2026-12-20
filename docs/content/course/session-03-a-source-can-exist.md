@@ -196,6 +196,7 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 >
 > Every seed in the club garden grew! See the gardeners’ notebook.
 
+- “Write ‘Most seeds grew!’”
 - “Write ‘Every seed grew!’”
 - “Leave space for the headline.”
 

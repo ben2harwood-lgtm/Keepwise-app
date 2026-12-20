@@ -30,7 +30,7 @@ vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 const original = claims.slice();
 const today = new Date().toISOString().slice(0, 10);
 const guide = getGuides()[0];
-const headline = "Built by an educator and a neuroscientist, for parents.";
+const headline = "Built by an educator and a father, for families facing the AI age.";
 
 afterEach(() => {
   claims.splice(0, claims.length, ...original);
@@ -49,6 +49,16 @@ function confirmClaims() {
   });
 }
 
+// Puts every About claim back to pending, so a test can prove pending copy stays hidden.
+function pendClaims() {
+  claims.forEach((claim, i) => {
+    if (claim.owner === "KW-TRUST-A") {
+      const { approvedBy: _by, approvedOn: _on, ...rest } = claim as typeof claim & { approvedBy?: string; approvedOn?: string };
+      claims[i] = Object.assign({}, rest, { status: "pending-ben" }) as typeof claim;
+    }
+  });
+}
+
 it("holds the additions off the launch lists even with confirmed copy", () => {
   confirmClaims();
   expect(isLaunchPath("/about")).toBe(false);
@@ -61,29 +71,54 @@ it("holds the additions off the launch lists even with confirmed copy", () => {
 
 it("keeps pending copy hidden even with a reachable About page", () => {
   allowAbout();
+  pendClaims();
   const records = claims.filter(c => c.owner === "KW-TRUST-A");
   expect(records.map(c => c.wording)).toContain(headline);
-  for (const c of records) expect(c.status).toBe("pending-ben");
   const html = render(<About />);
   expect(html).toContain("AI models draft");
-  expect(html).not.toMatch(/Ben, founder|Lisa|Why we started|Research we draw on|17364736|Sources checked/);
+  expect(html).not.toMatch(/Ben, founder|Lisa|neuroscien|Why we started|What KeepWise is, exactly|See what you get|Research we draw on|17364736|Sources checked/);
 });
 
-it("shows only confirmed profiles, with a joint headline only for both and no empty story", () => {
-  const [ben, lisa] = people.map(p => ({ ...p, confirmed: true }));
-  expect(render(<People people={people} />)).toBe("");
-  const one = render(<People people={[ben, people[1]]} />);
+it("shows only confirmed profiles, with the headline for Ben and no empty story", () => {
+  const ben = { ...people[0], confirmed: true, story: "" };
+  expect(render(<People people={people.map(p => ({ ...p, confirmed: false }))} />)).toBe("");
+  const one = render(<People people={[ben]} />);
   expect(one).toContain(ben.name);
-  expect(one).not.toMatch(/Lisa|Why we started|neuroscientist|teachers/i);
-  const both = render(<People people={[{ ...ben, story: "A family story." }, { ...lisa, role: "Neuroscientist" }]} />);
-  expect(both).toContain(headline);
-  expect(both).toContain("Why we started");
-  expect(both).toContain("A family story.");
-  expect(both).toContain("Lisa");
+  expect(one).toContain(headline);
+  expect(one).toContain("Taught in international schools");
+  expect(one).not.toMatch(/Lisa|Why we started|neuroscien/i);
+  const withStory = render(<People people={[{ ...ben, story: "A family story." }]} />);
+  expect(withStory).toContain("Why we started");
+  expect(withStory).toContain("A family story.");
+});
+
+it("has one person, no Lisa and no neuroscientist wording in people, claims or alt text", () => {
+  expect(people.map(p => p.id)).toEqual(["ben"]);
+  expect(JSON.stringify([people, claims.filter(c => c.owner === "KW-TRUST-A")])).not.toMatch(/Lisa|neuroscien/i);
+  expect(fs.existsSync("public/people/lisa.jpg")).toBe(false);
+});
+
+it("renders the What KeepWise is block only once its claims are confirmed", () => {
+  allowAbout();
+  pendClaims();
+  expect(render(<About />)).not.toContain("What KeepWise is, exactly");
+  const ben = people[0];
+  const saved = ben.confirmed;
+  try {
+    ben.confirmed = true;
+    confirmClaims();
+    const html = render(<About />);
+    expect(html).toContain("What KeepWise is, exactly");
+    expect(html).toContain('href="/what-you-get"');
+    expect(html).toContain(headline);
+    expect(html).not.toMatch(/Lisa|neuroscien|accredited|approved|expert|clinically proven|£|\/checkout/i);
+  } finally {
+    ben.confirmed = saved;
+  }
 });
 
 it("withholds teaching descriptions until teaching is confirmed", () => {
-  const ben = { ...people[0], confirmed: true, story: "We were teachers." };
+  const ben = { ...people[0], hasTaught: false, confirmed: true, story: "We were teachers." };
   expect(render(<People people={[ben]} />)).not.toContain("teachers");
   expect(render(<People people={[{ ...ben, hasTaught: true }]} />)).toContain(ben.story);
 });
@@ -136,7 +171,7 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(footer).toContain("Report a mistake / see corrections");
   const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(d => d && d <= today).sort().at(-1);
   expect(footer).toContain(`Sources checked <time dateTime="${latest}"`);
-  expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736");
+  expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
   expect(footer).toContain(`mailto:${company.contactEmail}`);
   expect(about).toContain(company.registeredOffice);
   const page = render(<GuidePage guide={guide} />);
@@ -174,12 +209,14 @@ it("shows a confirmed profile only after its wording clears on the page", () => 
   const saved = ben.confirmed;
   try {
     ben.confirmed = true;
+    pendClaims();
     expect(render(<About />)).not.toContain("Ben, founder");
     confirmClaims();
     for (const html of [render(<About />), render(<PeoplePage />)]) {
       expect(html).toContain("Ben, founder");
       expect(html).toContain("Published author");
-      expect(html).not.toMatch(/Lisa|Why we started|neuroscientist/);
+      expect(html).not.toMatch(/Lisa|neuroscien/);
+      expect(html).toContain("Taught in international schools");
     }
   } finally {
     ben.confirmed = saved;
