@@ -114,6 +114,18 @@ describe("session 10 capstone", () => {
     expect(paper.match(/then I _{10,}/g)!.length).toBeGreaterThanOrEqual(27);
   });
 
+  it("prints the full names and routine values as wrapping text instead of single-line inputs", () => {
+    const player = readFileSync("components/course/SessionPlayer.tsx", "utf8");
+    const css = readFileSync("components/course/SessionPlayer.module.css", "utf8");
+    const [screen, print] = css.split("@media print");
+    expect(player).toContain('<span className={styles.planPrint}>{names}</span>');
+    expect(player).toContain('<span className={styles.planPrint}>{words[i]}</span>');
+    expect(screen).toMatch(/\.planPrint\s*\{[^}]*display:\s*none/);
+    expect(print).toMatch(/\.planInput\s*\{[^}]*display:\s*none/);
+    expect(print).toMatch(/\.planPrint\s*\{[^}]*display:\s*block/);
+    expect(print).toMatch(/\.planPrint\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  });
+
   it("keeps the script in step with the player: no claim that the family's view shows what they chose", () => {
     expect(script).not.toMatch(/family's view shows/i);
     expect(script).toContain("nothing is stored");

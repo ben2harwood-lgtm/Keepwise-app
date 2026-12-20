@@ -745,12 +745,14 @@ function PlanStep({ step, revealed, onReveal, onNext }: {
       <p className={`${styles.text} ${styles.noPrint}`}>Typing is optional. What you type stays on this page. It isn&apos;t saved or sent, and it&apos;s gone when you close the page or move on. If you print or save a PDF, that copy stays on this device.</p>
       <label className={styles.text} htmlFor="plan-names">Family first names for the top of the sheet (optional)</label>
       <input id="plan-names" className={styles.planInput} value={names} maxLength={120} autoComplete="off" onChange={(e) => setNames(e.target.value)} />
+      <span className={styles.planPrint}>{names}</span>
       <ol className={styles.plan}>
         {step.routines.map((routine, i) => (
           <li key={routine.when}>
             <label htmlFor={`plan-${i}`}><strong>{routine.when}, then I</strong></label>
             <input id={`plan-${i}`} className={styles.planInput} value={words[i]} maxLength={160} autoComplete="off"
               onChange={(e) => setWords(words.map((w, j) => (j === i ? e.target.value : w)))} />
+            <span className={styles.planPrint}>{words[i]}</span>
             {revealed && <span className={styles.planExample}>{routine.example}</span>}
           </li>
         ))}

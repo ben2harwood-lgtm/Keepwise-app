@@ -653,6 +653,10 @@
   font: inherit;
 }
 
+.planPrint {
+  display: none;
+}
+
 .planExample {
   display: block;
   margin-top: var(--kw-space-1);
@@ -660,14 +664,19 @@
 }
 
 @media print {
-  .noPrint {
+  .noPrint,
+  .planInput {
     display: none !important;
   }
-  .planInput {
-    border: 0;
+  .plan li {
+    break-inside: avoid;
+  }
+  .planPrint {
+    display: block;
+    min-height: 2.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     border-bottom: 1px solid #000;
-    border-radius: 0;
-    background: none;
     color: #000;
   }
 }
