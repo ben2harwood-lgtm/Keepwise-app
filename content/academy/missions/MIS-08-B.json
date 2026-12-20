@@ -12,7 +12,8 @@
       "mis-08-b-review-album-audience-and-rule"
     ],
     "behaviours": [
-      "Review one supported Android album setting and agree an ask-first rule with an adult commitment."
+      "Review one supported Android album setting and agree an ask-first rule with an adult commitment.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -33,7 +34,9 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Who could open the album? What will the adult do when someone asks for a change?"
         ]
       },
       {
@@ -146,9 +149,14 @@
       "id": "mark",
       "instruction": "Keep only the review category, adult-confirmed or open, and the agreed rule category and review date. Before marking, say why turning off an album link leaves earlier copies outside that change.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person who owns the album or the other adult at home. Say their name aloud; do not write it down. Pick one time: at the next family meal or on the review date. Tell them your plan: “If someone wants a photo posted or an album shared, then I ask first and check who can open it.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date.",
+  "expectedOutput": "One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop if album ownership, app scope or the audience is uncertain. Use the paper example and preserve the open mark. This mission does not need a live share.",
   "evidence": "adult-confirmed",
   "checkId": null,

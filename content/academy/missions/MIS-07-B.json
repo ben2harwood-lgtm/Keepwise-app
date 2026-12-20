@@ -14,7 +14,8 @@
     "behaviours": [
       "Find an official recovery route reachable without the usual device.",
       "Mark a preparation done or leave it pending with a dated follow-up.",
-      "Keep the factor and its private location out of the academy."
+      "Keep the factor and its private location out of the academy.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,7 +30,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Provider support and recovery vary by service, account type and device."
+          "Provider support and recovery vary by service, account type and device.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which recovery option would still work without your phone? When will you look at it again?"
         ]
       },
       {
@@ -172,9 +175,14 @@
       "id": "mark-one-step",
       "instruction": "Use ‘Marked complete by you’ only for a step you did, such as reading official instructions or locating a reachable recovery option. Leave anything else pending. Record a date to revisit after a phone, number, password manager or account changes.",
       "alternative": "Keep only the next category to revisit. You can do the review aloud and clear it without saving."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a trusted friend or family member who can help if you lose access. Say their name aloud; do not write it down. Pick one time: within two weeks, on a date you pick. Tell them your plan: “If I lose my usual phone, then I use the recovery route I found, and I ask you to help me read the official guide.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A private, adult-confirmed status for one preparation, a generic storage category if useful, and a dated review point or pending next step.",
+  "expectedOutput": "A private, adult-confirmed status for one preparation, a generic storage category if useful, and a dated review point or pending next step. One if-then plan told to a named person at a set time.",
   "safeStop": "If this is an actual lockout or you cannot determine which recovery option is yours, pause the rehearsal and use the provider's official recovery route. Ask the account owner or administrator to handle managed accounts. Keep devices enrolled and secrets private during practice.",
   "evidence": "adult-confirmed",
   "checkId": null,

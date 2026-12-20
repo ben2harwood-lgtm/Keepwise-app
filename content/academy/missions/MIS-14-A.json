@@ -12,7 +12,8 @@
       "record-minimum-ai-permissions"
     ],
     "behaviours": [
-      "Produce a fictional decision card with an allowed input, allowed action, withheld actions and a human decision point."
+      "Produce a fictional decision card with an allowed input, allowed action, withheld actions and a human decision point.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -33,7 +34,9 @@
         "region": "GB",
         "limits": [
           "AI companions and delegated actions. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which permissions did the task need? Who reviews the draft before it is used?"
         ]
       }
     ],
@@ -114,9 +117,14 @@
       "id": "optional-later-practice",
       "instruction": "On another day, try a fictional library-hours note. Choose what the pretend assistant can see and explain what stays for the person to decide.",
       "alternative": "Skip this optional practice or say the steps aloud without saving anything."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person who owns the account or decides about AI tools in your home. Say their name aloud; do not write it down. Pick one time: before the next time you try an AI tool. Tell them your plan: “If an AI tool asks for more access than the job needs, then I leave the extra permissions off and tell you.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "An AI permissions decision card generated from the simulated choices, or an equivalent paper card listing the fake input, draft and withheld actions.",
+  "expectedOutput": "An AI permissions decision card generated from the simulated choices, or an equivalent paper card listing the fake input, draft and withheld actions. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop if the task would need a real account, file, booking or a wider permission. Switch to the printed example or leave the draft incomplete.",
   "evidence": "read-reflect",
   "checkId": null,
