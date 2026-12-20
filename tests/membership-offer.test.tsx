@@ -359,6 +359,8 @@ describe("KW-A8B checkout page", () => {
         expect(html).toContain("This preview does not take payment");
       } else {
         expect(html).toContain(`name="plan" value="${plan}"`);
+        expect(html).toContain(`name="interval" value="${interval}"`);
+        expect(text(html)).toContain(`Continue to test checkout · ${amount} a ${interval}`);
         const tick = startNowWording(new Date(), plan);
         const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
         expect(form).toContain(`value="${tick.version}"`);
