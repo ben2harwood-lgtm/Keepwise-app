@@ -33,6 +33,14 @@ export async function foundingEnds(db: SupabaseClient, adult: string, now = new 
   return data?.ends_at ?? null;
 }
 
+/** Display only. A redeemed grant stays on record after it leaves the access window. */
+export async function foundingEndedAt(db: SupabaseClient, adult: string): Promise<string | null> {
+  const { data, error } = await db.from("kw_founding_grants").select("ends_at,revoked_at").eq("recipient_id", adult).maybeSingle();
+  if (error || !data) return null;
+  const end = data.revoked_at && Date.parse(data.revoked_at) < Date.parse(data.ends_at) ? data.revoked_at : data.ends_at;
+  return Date.parse(end) <= Date.now() ? end : null;
+}
+
 /** Plain-language terms shown beside the code box. Free, invited, ends by itself, never a charge. */
 export const FOUNDING_TERMS = [
   "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",

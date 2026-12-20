@@ -3,13 +3,15 @@ import { PurchaseNotes } from "./TrustNotes";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { getCurrentUser } from "../lib/access";
+import { getDb } from "../lib/db";
+import { foundingEndedAt } from "../lib/billing/founding";
 import { offer } from "../lib/offer";
 import { unpaidMessage } from "../lib/billing/membership-state";
 import { lockedMembership, type Standing, type StandingDetails } from "../lib/billing/standing";
 import { StandingNote } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
-import { salesShown } from "../lib/release";
+import { isMembersNoCheckout, salesShown } from "../lib/release";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
 
@@ -37,6 +39,11 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
       <ConfirmationGate waiting={waiting} />
     </>;
   }
+  if (user && standing === "none" && isMembersNoCheckout()) {
+    const db = getDb();
+    const endedAt = db && await foundingEndedAt(db, user.id).catch(() => null);
+    if (endedAt) return <LibraryLockedView email={user.email} standing="ended" endsAt={endedAt} />;
+  }
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
   return <LibraryLockedView record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />;
@@ -52,6 +59,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
   // r0m (members, no checkout): nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   const sales = salesShown();
+  const endedGrant = shown === "ended" && !sales && !!endsAt;
   return (
     <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
       <section className="page-hero">
@@ -63,6 +71,8 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             <p>Already a member? <Link href="/sign-in?next=/library">Sign in with your email</Link>.</p>
           ) : shown === "none" ? (
             <p role="status">Signed in as {email}. This account has no membership yet. {sales ? unpaidMessage() : "Nothing is being charged."}</p>
+          ) : endedGrant ? (
+            <p role="status">Your free year has ended. Membership can&apos;t be bought here at the moment.</p>
           ) : (
             <StandingNote standing={shown} state={state} payment={payment} />
           )}
@@ -79,8 +89,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             </div>
           )}
           {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {shown === "ended" && !sales && <p>Your free year has ended. Membership can&apos;t be bought here at the moment.</p>}
-          {email && shown === "none" && <p><Link href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
+          {email && (shown === "none" || endedGrant) && <p><Link href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>
     </main>

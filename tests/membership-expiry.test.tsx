@@ -17,7 +17,8 @@ import { databaseCheckoutIo, prepareCheckout, type CheckoutIo } from "../lib/che
 import { stripePriceId } from "../lib/billing/fulfilment";
 import { purchaseStanding } from "../lib/billing/standing";
 import { shouldServe } from "../lib/launch";
-import { LibraryLockedView } from "../components/LibraryLocked";
+import { LibraryLocked, LibraryLockedView } from "../components/LibraryLocked";
+import * as database from "../lib/db";
 import CheckoutPage from "../app/checkout/[tier]/page";
 
 const DAY = 86_400_000;
@@ -215,6 +216,48 @@ describe("KW-A8D renewal checkout", () => {
     expect(shouldServe("/checkout/stay-current", undefined, true)).toBe(true);
     expect(shouldServe("/checkout/stay-current/", undefined, true)).toBe(true);
     expect(shouldServe("/checkout/other", undefined, true)).toBe(false);
+  });
+});
+
+describe("r0m locked library after the grant leaves the access window", () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  async function lockedPage(grant: { ends_at: string; revoked_at: string | null } | null) {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    const user = await sessionWith({ purchases: [], subscriptions: [], membership: null });
+    expect(hasLibraryAccess(user)).toBe(false);
+    signedIn.user = user;
+    const db = {
+      from(table: string) {
+        const query = {
+          data: [], error: null, select: () => query,
+          eq: (key: string, value: string) => table === "kw_founding_grants"
+            ? { maybeSingle: async () => ({ data: key === "recipient_id" && value === user.id ? grant : null, error: null }) }
+            : query,
+        };
+        return query;
+      },
+    };
+    vi.spyOn(database, "getDb").mockReturnValue(db as unknown as SupabaseClient);
+    return renderToStaticMarkup(await LibraryLocked());
+  }
+
+  it.each([
+    { ends_at: ago(1), revoked_at: null },
+    { ends_at: ago(-30), revoked_at: ago(1) },
+  ])("shows the actual end of a redeemed grant without another invitation or payment offer (%o)", async grant => {
+    const html = await lockedPage(grant);
+    expect(text(html)).toContain("Your free year has ended.");
+    expect(text(html)).toContain("It ended on 31 May 2027.");
+    expect(text(html)).not.toMatch(/no membership yet|one payment|renew the membership/i);
+    expect(html).not.toMatch(/\/founding|\/checkout|data-buy-box/);
+  });
+
+  it("still offers a code to an adult who has never redeemed one", async () => {
+    const html = await lockedPage(null);
+    expect(html).toContain('href="/founding"');
+    expect(text(html)).not.toContain("Your free year has ended.");
   });
 });
 

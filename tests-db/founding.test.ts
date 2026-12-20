@@ -6,6 +6,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
+import { createClient } from "@supabase/supabase-js";
+import { foundingEndedAt } from "../lib/billing/founding";
+import { KEYS } from "../scripts/local-stack/config.mjs";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -88,8 +91,13 @@ describe("founding families", () => {
   it("ends at 12 months without any charge", async () => {
     const user = await adult(); const c = await code();
     await redeem(user, c.value);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    expect(await foundingEndedAt(db, user)).toBeNull();
     await rows("update kw_founding_grants set redeemed_at = now() - interval '13 months', ends_at = now() - interval '1 month' where id = $1", [c.id]);
     expect(await window(user)).toHaveLength(0);
+    const [grant] = await rows<{ ends_at: Date }>("select ends_at from kw_founding_grants where id = $1", [c.id]);
+    expect(Date.parse((await foundingEndedAt(db, user))!)).toBe(grant.ends_at.getTime());
+    expect(await foundingEndedAt(db, await adult())).toBeNull();
   });
 
   it("reports the free, invited line apart from sales", async () => {
