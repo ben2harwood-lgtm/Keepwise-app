@@ -110,6 +110,23 @@ describe("academy tracks", () => {
     }
   });
 
+  it("accepts both independent bank-app checks in the 17–18 practice and paper answers", () => {
+    const { track, activity } = findActivity("17-18", "payment-apps")!;
+    const { steps } = activityRoute(track, activity);
+    const bank = steps.find((s) => s.title === "A bank you know, and a deadline");
+    if (bank?.kind !== "choice") throw new Error("Missing bank text choice");
+
+    const checks = [
+      "Ignore the text and open your bank app yourself",
+      "Check your bank app for the £850 payment, and leave the text alone",
+    ];
+    expect(bank.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual(checks);
+
+    const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
+    const answers = paper.split("Answers</h3>")[1];
+    for (const check of checks) expect(answers).toContain(check);
+  });
+
   it("asks for a retry for a screenshot of J and accepts telling a grown-up without a copy", () => {
     const { track, activity } = findActivity("11-12", "first-group-chat")!;
     const { steps } = activityRoute(track, activity);
