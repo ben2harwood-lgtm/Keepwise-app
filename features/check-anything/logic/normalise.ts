@@ -72,7 +72,17 @@ export function readAsWritten(input: string): string {
   // "Se.nd me th.e 6-di.git co.de": only join whole ASCII words, never part of an internationalised host.
   const dottedWord = /(?<=(?:^|\s)(?:\d+-)?)[a-zA-Z]+(?:\.[a-zA-Z]+)+(?=[.,!?:;]*(?:\s|$))/g;
   const dotted = text.match(dottedWord)?.filter((word) => !/^www\./i.test(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? [];
-  if (dotted.length >= 2) text = text.replace(dottedWord, (word) => (dotted.includes(word) ? word.replace(/\./g, "") : word));
+  if (dotted.length >= 2) {
+    // "Se.nd" and "co.de" look like addresses too. Only join them inside a code request.
+    // Pad the trial reading so its phrase offsets still point into the original text.
+    const trial = text.replace(dottedWord, (word) => word.replace(/\./g, "").padEnd(word.length));
+    const requests = [...trial.matchAll(/\b(?:please\s+)?(?:send|give|tell|read|share|enter)\s+(?:(?:me|us|the|your|a)\s+)*(?:\d+-digit\s+)?(?:codes?|pin|otp)\b(?:\s+please)?/gi)];
+    text = text.replace(dottedWord, (word, offset: number) => {
+      if (!dotted.includes(word)) return word;
+      if (isLinkLike(word) && !requests.some((match) => offset >= match.index && offset < match.index + match[0].length)) return word;
+      return word.replace(/\./g, "");
+    });
+  }
   // Digits for letters: only when at least two words in the message are spelled that way, so "10am" and "5G" are untouched.
   const leetWords = text.match(/\p{L}[0-9@$]+\p{L}|(?<![\p{L}\p{N}])[0-9]\p{L}{2,}(?![\p{L}\p{N}])|(?<=\p{L}{2})0(?![\p{L}\p{N}])/gu) ?? [];
   if (leetWords.length >= 2) {

@@ -4,9 +4,63 @@ import { checkMode, checkModel, checkReader, checkRelease } from "../../features
 
 const verdict = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
 
-describe("Bare internationalised domains", () => {
+describe("Addresses in normalised messages", () => {
   const check = (text: string) => checkText(text, checkRelease, {
     today: "2026-12-20", mode: checkMode, reader: checkReader, model: checkModel,
+  });
+
+  it("checks both bare domains even when their suffixes are short", () => {
+    const text = "paypal.ru or paypal.fr";
+    const result = check(text);
+    expect(result.read).toBe(text);
+    expect(result.links).toMatchObject([
+      { host: "paypal.ru", level: "warning", findings: expect.arrayContaining(["brand-name-elsewhere"]) },
+      { host: "paypal.fr", level: "warning", findings: expect.arrayContaining(["brand-name-elsewhere"]) },
+    ]);
+    expect(result.verdict).toBe("check-first");
+  });
+
+  it("joins disguised prose without removing a nearby domain's dot", () => {
+    const result = check("Se.nd me th.e co.de at example.fr.");
+    expect(result.read).toBe("Send me the code at example.fr.");
+    expect(result.links).toMatchObject([{ text: "example.fr", host: "example.fr" }]);
+    expect(result.verdict).toBe("check-first");
+  });
+
+  it("keeps pairs of short domains even when joining them would spell English words", () => {
+    const result = check("ca.sh or be.st");
+    expect(result.links.map((link) => link.host)).toEqual(["ca.sh", "be.st"]);
+  });
+
+  it("keeps code-like domains when there is no request", () => {
+    expect(check("co.de or p.in").links.map((link) => link.host)).toEqual(["co.de", "p.in"]);
+    expect(check("re.ad or co.de").links.map((link) => link.host)).toEqual(["re.ad", "co.de"]);
+  });
+
+  it("keeps a short address distinct from a disguised code request", () => {
+    const result = check("Se.nd me th.e co.de at ca.sh");
+    expect(result.read).toBe("Send me the code at ca.sh");
+    expect(result.links).toMatchObject([{ host: "ca.sh" }]);
+  });
+
+  it("still reads a code request when only the verb and noun are split", () => {
+    const result = check("Se.nd me the co.de");
+    expect(result.read).toBe("Send me the code");
+    expect(result.verdict).toBe("check-first");
+  });
+
+  it.each([
+    "https://paypal.com\t%2eevil%2eexample",
+    "https://paypal.com\n%2Eevil.example/login",
+    "paypal.com\r\n%2eevil%2eexample",
+    "https://paypal.com\t.%65vil%2eexample",
+  ])("checks the whole host across a break before an escape in %j", (text) => {
+    const result = check(text);
+    expect(result.links).toMatchObject([{
+      text, host: "paypal.com.evil.example", level: "warning",
+      findings: expect.arrayContaining(["hidden-characters", "brand-name-elsewhere"]),
+    }]);
+    expect(result.verdict).toBe("check-first");
   });
 
   it.each(["páypal.me", "octópus.energy", "pa\u0301ypal.me", "pаypal。me", "shop.páypal.example"])(

@@ -197,10 +197,10 @@ export function findLinks(text: string): { start: number; end: number; text: str
     // begins with ".label" or "@host" continues the address. A plain line break before ordinary words still ends the link.
     for (;;) {
       const rest = text.slice(start + value.length);
-      // A dotted word ("evil.example") after a break also continues an address that has no path yet.
+      // A dotted word or an escaped host label ("%2eevil%2eexample") can continue a host before its path.
       const hostOnly = !/[/?#]/.test(value.replace(/^https?:\/\//i, ""));
-      const dotted = hostOnly ? "|[\\p{L}\\p{N}][\\p{L}\\p{N}-]*\\.[\\p{L}\\p{N}]" : "";
-      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.-][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${dotted})`, "u").exec(rest)?.[0];
+      const continuation = hostOnly ? String.raw`|[\p{L}\p{N}][\p{L}\p{N}-]*\.[\p{L}\p{N}]|[\p{L}\p{N}.@-]*%[\da-fA-F]{2}` : "";
+      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.-][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${continuation})`, "u").exec(rest)?.[0];
       const seg = breaks ? /^[^\s<>"'()]+/u.exec(rest.slice(breaks.length))?.[0] : undefined;
       if (!breaks || !seg) break;
       value += breaks + seg;
