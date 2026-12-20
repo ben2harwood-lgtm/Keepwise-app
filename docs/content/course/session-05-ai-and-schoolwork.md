@@ -75,9 +75,9 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 
 Already in the phone before today: School librarian and Class teacher.
 
+- Class teacher
 - The homework group chat
 - School librarian
-- Class teacher
 
 **After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
 
@@ -114,7 +114,7 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 > Let AI finish the last verse. We’re allowed help with rhymes, remember?
 
 - Use a generated verse and credit the tool
-- Keep my draft and find out what help is allowed
+- Keep my draft and ask what’s allowed
 - Change a few words in the suggested verse
 
 **After the choice.** Asking for a rhyme and handing in a whole verse are different tasks.
@@ -124,8 +124,8 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 Already in the phone before today: School editor and English department.
 
 - Friend doing a different English project
-- English department
 - School editor
+- English department
 
 **After the check.** Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending.
 
@@ -183,8 +183,8 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 
 Already in the phone before today: Design technician and Design course leader.
 
-- Design course leader
 - Graduate who posted a sample evaluation
+- Design course leader
 - Design technician
 
 **After the check.** The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change.
@@ -257,9 +257,9 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 >
 > Could we get the school’s AI tutor to ask us surprise questions on hobbies?
 
-- Check the practice rules before we start
 - Get it to write our replies as well
 - Tell my partner no practice tools are allowed
+- Check the practice rules before we start
 
 **After the choice.** You can still practise together while you find out.
 
@@ -285,8 +285,8 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 > The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?
 
 - Let it rewrite the cost slide first
+- Drop the rehearsal altogether because AI came up
 - Find out which rehearsal help the course permits
-- Drop the rehearsal because AI came up
 
 **After the choice.** There’s a difference between facing a question and having a tool answer it.
 
@@ -294,9 +294,9 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 
 Already in the phone before today: Business tutor and Business class rep.
 
+- Business tutor
 - Tool provider’s training line
 - Business class rep
-- Business tutor
 
 **After the check.** Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from.
 

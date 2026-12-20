@@ -32,9 +32,9 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "phrase", title: "The tallest tree", lead: "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
       options: [
+        ok("according to page 3 of the park guide.", "A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact."),
         hmm("The tallest tree in the park", "That’s what the answer is about. Which words make it sound like someone looked it up?"),
         hmm("is an oak by the pond", "That’s the claim to check. Which words point to a source?"),
-        ok("according to page 3 of the park guide.", "A page number sounds checked. Has anyone seen page 3? Find the guide before you use the fact."),
       ],
     },
     {
@@ -182,8 +182,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "phrase", title: "The rehearsal room", lead: "A message about a room booking arrives. Which words try to rush you?",
       options: [
-        ok("The booking closes in a minute!", "The deadline pushes you to act. Keep the code private and check with the desk on a number you already have."),
         hmm("To keep the room,", "That says what you might lose. Which part sets a time limit?"),
+        ok("The booking closes in a minute!", "The deadline pushes you to act. Keep the code private and check with the desk on a number you already have."),
         hmm("send your sign-in code.", "That’s the request to refuse. Which words try to make you act quickly?"),
       ],
     },

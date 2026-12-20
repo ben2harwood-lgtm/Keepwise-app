@@ -150,4 +150,18 @@ Review: /mnt/project-files/astra-advice-review-pr349-round5.md. Course pages sta
   - Session 10's script uses the player's routines, adds the B and C week-later cases and uses the formal return order. The session 8 script carries the payroll action. The README storage line is corrected.
 - **Notes 20 and 23.** "Of 691 claims, 499 are pending Ben's approval. The course inventory has 686 scenes. The active player and the public register still need reconciliation." CLM-901 to 904 now match `ultimate` in both wording and status.
 
-Status at this revision: tsc, content-lint, the claims check and the full suite pass (4,708 tests). Still open: full key balance (16), return testing (17), and a human comparison of print, speech and render.
+Status at that revision: tsc, content-lint, the claims check and the full suite passed (4,708 tests).
+
+### Findings 16 and 17 completed (same day)
+
+- **Key balance (16).** The model answer's position now differs by at most one within every group of session, route and option count: 37 groups, in both the core and full courses. The model answer is the single longest option at most a third of the time. This needed 119 option reorders and 8 label edits. The script option lists follow the player order. `tests/course/key-balance.test.ts` keeps both rules.
+- **Return testing (17).**
+  - From session 3, a second recall asks about a skill from two sessions earlier.
+  - Sessions 1 and 7 to 10 now have maker checks.
+  - Session 7 B and C compare three inert results, each with a publisher, date and excerpt.
+  - The tells check starts with unaided recall.
+  - With the full course on, sessions 2 to 9 get a different paper case for a real seven-day return. Some cases are genuine. There is no tracking, and the key records what changed.
+  - Code: `components/course/returns.ts`. Claims CLM-3079 to 3146 are pending-ben. CLM-232 now holds 692 scenes.
+- Still open: a human comparison of print, speech and render. The standalone plan still lacks the trigger, action, private person and day.
+
+Status at this revision: 759 claims, including 567 pending Ben's approval. tsc, content-lint, the claims check and the full suite pass.

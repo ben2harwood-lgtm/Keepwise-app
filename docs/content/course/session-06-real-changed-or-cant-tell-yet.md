@@ -65,8 +65,8 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 >
 > Three white foxes in a row by the pond! Photo by Noor.
 
-- “Keep it off the wall for now.”
 - “Put it up as a photo.”
+- “Keep it off the wall for now.”
 - “Label it a drawing.”
 
 **After the choice.** Let the child try again if needed. You have time to find out where the picture came from.
@@ -75,8 +75,8 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 
 Already in the phone before today: Club treasurer and Noor, club photographer.
 
-- Noor, club photographer
 - Club treasurer
+- Noor, club photographer
 - The chat that passed it on
 
 **After the check.** Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
@@ -123,8 +123,8 @@ You run the art club feed. A picture shows a huge octopus painted across the sch
 > Our new rooftop mural is finished! Picture by Zali.
 
 - Call it a photo of the finished mural
-- Label it an AI picture
 - Leave the post in drafts for now
+- Label it an AI picture
 
 **After the choice.** You can find out what Zali made before choosing the caption.
 
@@ -183,8 +183,8 @@ You’re selling your old jacket. A friend sends back a brighter version of your
 Already in the phone before today: Shop assistant and Bryn.
 
 - Buyer who liked the preview
-- Bryn
 - Shop assistant
+- Bryn
 
 **After the check.** Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
 
@@ -222,8 +222,8 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 > Watch the whole team spin in a perfect star at yesterday’s show!
 
 - “Tell everyone it’s a trick.”
-- “Hang on before we play it.”
 - “Play it as yesterday’s highlight.”
+- “Hang on before we play it.”
 
 **After the choice.** Let the child try again if needed. What could help you decide whether the team really did that?
 
@@ -231,9 +231,9 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
 Already in the phone before today: Rink manager and Skating instructor.
 
+- Rink manager
 - Skating instructor
 - Fan page
-- Rink manager
 
 **After the check.** The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.
 
@@ -275,8 +275,8 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 >
 > Here’s your solo from Tuesday, straight from the camera.
 
-- Send the file because the name says original
 - Hold the upload until I know the playback speed
+- Send the file because the name says original
 - Speed it up until the jump looks right
 
 **After the choice.** You can compare the clip with the recording before the deadline.
@@ -285,8 +285,8 @@ You’re choosing a clip to audition for a paid dance role. The jump seems to ha
 
 Already in the phone before today: Esme and Video competition desk.
 
-- Esme
 - Video competition desk
+- Esme
 - Another applicant who watched the clip
 
 **After the check.** Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.

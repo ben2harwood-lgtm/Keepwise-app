@@ -113,9 +113,9 @@ Grown-up, in your own words: you're glad when they ask you. And if you're not th
 >
 > Give me your password for 5 minutes and I'll share my free coins.
 
+- Ask a grown-up
 - Ignore it
 - Do it
-- Ask a grown-up
 
 **After the choice.** Let the child try again if needed. Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.
 
@@ -137,8 +137,8 @@ Grown-up, in your own words: you're glad when they ask you. And if you're not th
 >
 > I'm outside, my doorbell's broken!
 
-- Wait and see if she texts again
 - Ask an adult to check who’s there before opening
+- Wait and see if she texts again
 - Ignore it
 
 **After the choice.** A familiar name or number on screen doesn’t prove who sent this. Check a change of destination or collection separately.
@@ -181,8 +181,8 @@ Pretend a week has passed. You and your grown-up are in a bike group chat. Your 
 
 Already in the phone before today: Auntie Sal at the bike workshop and A neighbour with a bike.
 
-- Repair helper
 - Auntie Sal at the bike workshop
+- Repair helper
 - A neighbour with a bike
 
 **After the check.** Sal says, “I can’t tell who wrote it either. Let’s look at it together.” Nobody needs to sign in to anything.
@@ -220,8 +220,8 @@ Your team is travelling home after a tournament. Two different pick-up times are
 > The bus is leaving early. Pay a £2 seat fee at this link to keep your place.
 
 - Ask the chat to vote on which time to use
-- Pay the £2 to keep my seat
 - Stay with the team and ask for help
+- Pay the £2 to keep my seat
 
 **After the choice.** Let the child try again if needed. You don’t have to work out who wrote it on your own.
 
@@ -283,8 +283,8 @@ Next: five messages. Some are real. Decide each one before the hint.
 >
 > can u lend me ur login for the game, just for today
 
-- Send it, then change your password later
 - Can't tell: ask the friend in person
+- Send it, then change your password later
 - Send the login
 
 **After the choice.** Let the child try again if needed. Yes. Login is the ask.
@@ -333,8 +333,8 @@ Pretend a week has passed. You sent a short story to the school magazine. An acc
 > We’ve put your story on page six. Can you confirm the pen name you want under it?
 
 - Tell the group that someone stole my story
-- Send my full name so there’s no mix-up at all
 - Wait and ask the magazine team
+- Send my full name so there’s no mix-up at all
 
 **After the choice.** Let the child try again if needed. You can check who’s working on the page before replying.
 
@@ -381,8 +381,8 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 > I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you.
 
 - Ask what the cat is called
-- Put the key under the planter, as the message says
 - Keep the key with me and ask the owner
+- Put the key under the planter, as the message says
 
 **After the choice.** Let the child try again if needed. You can wait for clear instructions before handing over access.
 
@@ -390,8 +390,8 @@ You’re finishing a paid pet-sitting job. The owner is away and you’ve had tw
 
 Already in the phone before today: The flat next door and Flat owner.
 
-- Owner’s number supplied by the neighbour
 - Flat owner
+- Owner’s number supplied by the neighbour
 - The flat next door
 
 **After the check.** The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
@@ -433,8 +433,8 @@ Now you are the one being asked. The adult plays each family member.
 > This one's from my work email, it's just the usual payslip notice.
 
 - "Forward it to a friend and ask them to check it for you"
-- "It's definitely a scam, so delete it and don't open anything"
 - "That looks normal. If you're unsure, open payroll the way you usually do."
+- "It's definitely a scam, so delete it and don't open anything"
 
 **After the choice.** Let the child try again if needed. Yes. It's genuine, and that's still a good habit.
 
@@ -468,9 +468,9 @@ Pretend a week has passed. You’ve paid a deposit for a daytime course. You ask
 
 Already in the phone before today: Training centre bookings and A classmate on the daytime course.
 
+- Training centre bookings
 - Enquiries number in the offer
 - A classmate on the daytime course
-- Training centre bookings
 
 **After the check.** Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.
 

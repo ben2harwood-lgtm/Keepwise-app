@@ -59,9 +59,9 @@ Your grown-up is about to post this in the family group. What do you say?
 >
 > Bring any toy to the swap. It says so on the stall list!
 
-- “Hold on before you post.”
 - “Tell everyone to bring toys.”
 - “Tell them the swap is off.”
+- “Hold on before you post.”
 
 **After the choice.** Let the child try again if needed. You’ve got time to find the exact words on the list.
 
@@ -170,9 +170,9 @@ You’re about to spend £90 on tools for your apprenticeship. What do you do?
 >
 > Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs.
 
+- Wait before spending my own money
 - Buy the kit and keep my receipt
 - Assume I have to pay for everything
-- Wait before spending my own money
 
 **After the choice.** Find the sentence that covers buying your own tools.
 
@@ -180,8 +180,8 @@ You’re about to spend £90 on tools for your apprenticeship. What do you do?
 
 Already in the phone before today: Another apprentice and Apprenticeship office.
 
-- Apprenticeship office
 - Kit shop recommended in the thread
+- Apprenticeship office
 - Another apprentice
 
 **After the check.** The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
@@ -225,9 +225,9 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 >
 > Every seed in the club garden grew! See the gardeners’ notebook.
 
+- “Leave space for the headline.”
 - “Write ‘Most seeds grew!’”
 - “Write ‘Every seed grew!’”
-- “Leave space for the headline.”
 
 **After the choice.** Let the child try again if needed. You can choose the words once you know what the gardeners counted.
 
@@ -235,8 +235,8 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 
 Already in the phone before today: Club gardener and Another club member.
 
-- Club gardener
 - Replies under the garden post
+- Club gardener
 - Another club member
 
 **After the check.** The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
@@ -252,8 +252,8 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 >
 > They take black and white comics too. Look at the entry form under “Colour”.
 
-- Start colouring all the pages in, just in case they need it
 - Hold off changing the pages until I know the rule
+- Start colouring all the pages in, just in case they need it
 - Send it in because the heading matches
 
 **After the choice.** The heading tells you where to look. You still need the line beneath it.
@@ -262,8 +262,8 @@ You want to enter your comic in a local exhibition. What do you do with this adv
 
 Already in the phone before today: Exhibition team and A friend who entered last year.
 
-- Exhibition team
 - Another account sharing the drawing club post
+- Exhibition team
 - A friend who entered last year
 
 **After the check.** They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
@@ -279,8 +279,8 @@ You’re deciding whether to sell your handmade badges at a night market. Should
 >
 > Your pitch fee covers a folding table. Check the equipment section of the booking terms.
 
-- Leave the table cost open for now
 - Spend the table money on more stock
+- Leave the table cost open for now
 - Book a table elsewhere straight away
 
 **After the choice.** You need the part that says what comes with your pitch.

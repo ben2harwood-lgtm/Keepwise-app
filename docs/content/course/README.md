@@ -109,6 +109,16 @@ Read this once before session 1. It's shown again, briefly, at the start of ever
 - **Keep answers private.** Leave names, contact details, check words and worries out of the exercise.
 - **Mistakes are part of it.** If your child chooses the risky option, use the retry; never tease or score.
 
+## Return practice and answer positions (20 Dec 2026, Astra round 5 findings 16 and 17)
+
+The wording lives in `components/course/returns.ts` and applies to every format: player, paper, speech and this script set.
+
+- **Two recalls.** From session 3, every route asks one question from two sessions earlier ("And before that") after the usual "Last time" question. Session 3 recalls session 1, and so on up to session 9 recalling session 7. If they can't remember, the adult gives the first word as a clue and moves on.
+- **Maker checks.** Every session now has one. Sessions 1 and 7 to 10 were added. The learner changes one detail on a pretend item, shows the adult what changes, then puts it back.
+- **Comparing results.** Session 7 B and C add "Three results" before the week-later case. There are three inert results, each with a publisher, date and excerpt. "Leave the post. Which result repeats it? Which holds the original? Point to the line that changes your decision." The adult key is in the player and on paper.
+- **A real seven-day return.** The in-session "A week later" case is still practice on the day. With the full course on, the paper page for sessions 2 to 9 adds **Seven days later**: three new cases, used about a week later. They are not shown today, and some are genuine. The adult key records what changed: a new case, a week later, on paper. Nothing is saved, and no new tracking is added. Session 10 keeps its four-week formal return.
+- **Answer positions.** In each session, route and option count, the model answer's position differs by at most one. The model answer is the single longest option no more than a third of the time. This holds for the core and full courses (37 groups each, checked 20 Dec 2026). The option lists in these scripts follow the player order.
+
 ## Progress and privacy (requirements for the course player, Tier 2)
 
 The progress path and certificate are built (Tier 2, Codex-reviewed 7 Dec 2026); the KW152 children's privacy

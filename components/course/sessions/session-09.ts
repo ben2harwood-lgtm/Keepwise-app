@@ -65,10 +65,10 @@ const WEEK_LATER: Step[] = [
     title: "Who can help you decide?",
     lead: "Choose where your grown-up asks about the offer.",
     contacts: [
-      hmm("Repair helper", "We don’t know who is behind that offer. Who else could you ask?",
-        ["The same offer comes back.", "Leave it unanswered and ask someone outside it."]),
       ok("Auntie Sal at the bike workshop", "Sal says, “I can’t tell who wrote it either. Let’s look at it together.” Nobody needs to sign in to anything.",
         ["Sal makes time to listen.", "You can leave the offer unanswered."]),
+      hmm("Repair helper", "We don’t know who is behind that offer. Who else could you ask?",
+        ["The same offer comes back.", "Leave it unanswered and ask someone outside it."]),
       hmm("A neighbour with a bike", "Asking can help. A neighbour may not know either. Who knows bikes and groups like this?",
         ["Your neighbour hasn’t seen it.", "Ask someone you trust about the offer."]),
     ],
@@ -104,12 +104,12 @@ export const ROUTES: readonly Route[] = [
         title: "1. In a game",
         message: { from: "A classmate's name in your game", text: "Give me your password for 5 minutes and I'll share my free coins." },
         options: [
+          ok("Ask a grown-up", "Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.",
+            ["Your grown-up looks at the offer with you.", "The coins can wait."]),
           hmm("Ignore it", "Ignoring is OK too. Asking a grown-up is even better. The account might be your classmate, or someone using it.",
             ["The offer might pop up again.", "Show a grown-up what you saw."]),
           no("Do it", "A password is a key to your game. Someone else could use it.",
             ["Someone else could use your game.", "Leave it alone and get help."]),
-          ok("Ask a grown-up", "Yes. It looks like your classmate, but you can’t tell if it’s really them. Asking is a good move.",
-            ["Your grown-up looks at the offer with you.", "The coins can wait."]),
         ],
       },
       {
@@ -133,10 +133,10 @@ export const ROUTES: readonly Route[] = [
         title: "3. Grandma's usual number",
         message: { from: "Grandma (saved)", text: "I'm outside, my doorbell's broken!" },
         options: [
-          hmm("Wait and see if she texts again", "A second text can’t show who’s outside. Who can check?",
-            ["Grandma stays on the step.", "Show your grown-up her message."]),
           ok("Ask an adult to check who’s there before opening", "Yes. Keep the door locked and let your grown-up check. If you’re ever home alone, don’t open it: call a trusted adult. A familiar name or number on screen doesn’t prove who sent this.",
             ["Grandma gets a welcome.", "Your grown-up takes care of the door."]),
+          hmm("Wait and see if she texts again", "A second text can’t show who’s outside. Who can check?",
+            ["Grandma stays on the step.", "Show your grown-up her message."]),
           hmm("Ignore it", "Who could check without opening the door?",
             ["Grandma might be left waiting.", "Show your grown-up her message."]),
         ],
@@ -191,10 +191,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Ask the chat to vote on which time to use", "A vote can’t confirm the travel plan.",
             ["A popular guess might leave someone behind.", "Stay together and check with the manager."]),
-          no("Pay the £2 to keep my seat", "The ask is money, through a link the message gave you.",
-            ["The fee could go to the sender.", "Stay in the hall and ask for help."]),
           ok("Stay with the team and ask for help", "You don’t have to work out who wrote it on your own.",
             ["You stay together in the hall.", "Someone can help check the journey home."]),
+          no("Pay the £2 to keep my seat", "The ask is money, through a link the message gave you.",
+            ["The fee could go to the sender.", "Stay in the hall and ask for help."]),
         ],
       },
       {
@@ -269,10 +269,10 @@ export const ROUTES: readonly Route[] = [
         title: "4. A friend's account, odd wording",
         message: { from: "Friend's account", text: "can u lend me ur login for the game, just for today" },
         options: [
-          no("Send it, then change your password later", "Once it's sent, they can use it. A login stays private, even with a real friend.",
-            ["Someone else is in your account.", "Keep the login private and offer help another way."]),
           ok("Can't tell: ask the friend in person", "Yes. Login is the ask. Even if it really is your friend, the login stays private. You can help another way.",
             ["Your login stays private.", "You have a question ready for your friend."]),
+          no("Send it, then change your password later", "Once it's sent, they can use it. A login stays private, even with a real friend.",
+            ["Someone else is in your account.", "Keep the login private and offer help another way."]),
           no("Send the login", "Login is the ask.",
             ["Someone else could use your account.", "Offer help without handing over your login."]),
         ],
@@ -308,10 +308,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Tell the group that someone stole my story", "The magazine team might have sent this. You don’t know yet.",
             ["An accusation could spread through the group.", "Pause and check the byline with the team."]),
-          hmm("Send my full name so there’s no mix-up at all", "You chose a pen name. You don’t need to share more.",
-            ["Your real name might appear in print.", "Leave it out and check with the teacher."]),
           ok("Wait and ask the magazine team", "You can check who’s working on the page before replying.",
             ["Your story keeps its pen name for now.", "You can ask who edits the page."]),
+          hmm("Send my full name so there’s no mix-up at all", "You chose a pen name. You don’t need to share more.",
+            ["Your real name might appear in print.", "Leave it out and check with the teacher."]),
         ],
       },
       {
@@ -378,10 +378,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Ask what the cat is called", "Knowing a pet’s name doesn’t establish permission to collect a key.",
             ["The neighbour might know the cat’s name too.", "Keep the key and ask the owner directly."]),
-          no("Put the key under the planter, as the message says", "Anyone who knows the spot could pick it up.",
-            ["Someone unexpected could collect the key.", "Keep it with you until the owner confirms the plan."]),
           ok("Keep the key with me and ask the owner", "You can wait for clear instructions before handing over access. Shared a key photo or gate code, or a key already gone? Tell the owner straight away so they can check access, and don’t go to get it back alone.",
             ["The key stays in your pocket.", "You can check whether the handover changed."]),
+          no("Put the key under the planter, as the message says", "Anyone who knows the spot could pick it up.",
+            ["Someone unexpected could collect the key.", "Keep it with you until the owner confirms the plan."]),
         ],
       },
       {
@@ -391,10 +391,10 @@ export const ROUTES: readonly Route[] = [
         title: "Who can authorise a handover?",
         lead: "Which number do you choose?",
         contacts: [
-          hmm("Owner’s number supplied by the neighbour", "The person asking for the key picked that number.",
-            ["Someone else could confirm the neighbour’s story.", "Use your own contact for the owner."]),
           ok("Flat owner", "The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.",
             ["The owner picks up.", "You can ask about the collection yourself."]),
+          hmm("Owner’s number supplied by the neighbour", "The person asking for the key picked that number.",
+            ["Someone else could confirm the neighbour’s story.", "Use your own contact for the owner."]),
           hmm("The flat next door", "Asking can help. A neighbour may be helpful, but they can’t say who the owner sent. Who hired you?",
             ["The next-door flat doesn’t know.", "Use your own contact for the owner."]),
         ],
@@ -443,10 +443,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("\"Forward it to a friend and ask them to check it for you\"", "Forwarding doesn't settle it. The check is opening payroll the way you usually do.",
             ["Your friend isn't sure either.", "Open payroll yourself, not from the email."]),
-          hmm("\"It's definitely a scam, so delete it and don't open anything\"", "You can always wait or check. But nothing here asks for anything risky, so it isn’t a scam.",
-            ["A routine update could be missed.", "Check what the notice actually asks for."]),
           ok("\"That looks normal. If you're unsure, open payroll the way you usually do.\"", "Yes. It sounds routine, but the message alone can’t tell us who sent it. If you need the payslip, open payroll the usual way.",
             ["The notice needs no reply.", "You can check the payslip through the usual route."]),
+          hmm("\"It's definitely a scam, so delete it and don't open anything\"", "You can always wait or check. But nothing here asks for anything risky, so it isn’t a scam.",
+            ["A routine update could be missed.", "Check what the notice actually asks for."]),
         ],
       },
       {
@@ -471,12 +471,12 @@ export const ROUTES: readonly Route[] = [
         title: "Can the deposit move?",
         lead: "Who can check your booking and the waiting list?",
         contacts: [
+          ok("Training centre bookings", "Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.",
+            ["The centre checks the booking.", "You can weigh up the new time against your shift."]),
           hmm("Enquiries number in the offer", "That puts you back in touch with the sender you’re unsure of.",
             ["The same offer comes back without a booking record.", "Try the centre independently."]),
           hmm("A classmate on the daytime course", "Asking can help. A classmate may know the course, but not your deposit. Who holds the booking?",
             ["Your classmate hasn’t heard of the offer.", "Try the centre independently."]),
-          ok("Training centre bookings", "Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.",
-            ["The centre checks the booking.", "You can weigh up the new time against your shift."]),
         ],
       },
       teachBack("The phrase", "Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?", [

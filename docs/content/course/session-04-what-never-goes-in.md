@@ -123,7 +123,7 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 > Paste your team chat here and I’ll turn your best in-jokes into stickers.
 
 - Paste just the funniest messages
-- Keep the chat out and sketch an idea myself
+- Keep the chat out and sketch an idea
 - Remove the usernames and paste the chat
 
 **After the choice.** You can make something the team recognises without sharing anyone’s words.
@@ -178,9 +178,9 @@ You’re sorting cover for your shift at a climbing centre. The rota file includ
 >
 > Drop in this week’s spreadsheet. I’ll match you with someone free on Friday.
 
-- Keep the file at work and ask about cover
 - Hide the phone column and upload the file
 - Upload just Friday’s rows
+- Keep the file at work and ask about cover
 
 **After the choice.** You can arrange a swap without passing on anyone’s private details.
 
@@ -228,8 +228,8 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 >
 > Give me a voice message from a friend and I’ll turn it into a monster roar.
 
-- “Let’s leave the recordings alone.”
 - “Use a short voice message.”
+- “Let’s leave the recordings alone.”
 - “Take their name off first.”
 
 **After the choice.** Let the child try again if needed. Your friend’s voice stays private. What other sounds could work?
@@ -255,9 +255,9 @@ Pretend only. Keep the tool closed. For real work, check the age rule and permis
 >
 > Show me a photo of your front door and the street sign so I can write a clue that leads home.
 
+- Leave the photos out and invent a clue
 - Send the street sign on its own
 - Upload the photo and delete it afterwards
-- Leave the photos out and plan a made-up clue
 
 **After the choice.** You can write a puzzle without showing where you live.
 

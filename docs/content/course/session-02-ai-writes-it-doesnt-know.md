@@ -64,8 +64,8 @@ Your grown-up is about to print the answer sheet for the town quiz. What do you 
 > The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
 
 - “Print Blue Plum.”
-- “Ask the chatbot to say it again, to be sure.”
 - “Leave that answer blank for now.”
+- “Ask the chatbot to say it again, to be sure.”
 
 **After the choice.** Let the child try again if needed. There’s room to fill it in later. Where could you find the words in the logbook?
 
@@ -136,8 +136,8 @@ You’re writing a caption for the school sports page. What goes under your phot
 
 Already in the phone before today: School sports page editor and Brindle club secretary.
 
-- Brindle club secretary
 - Stadium facts line suggested by the tool
+- Brindle club secretary
 - School sports page editor
 
 **After the check.** The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.
@@ -193,8 +193,8 @@ You’ve taken your first paid order: 30 gig posters. You need to quote a price 
 >
 > At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list.
 
+- Hold the quote until I know the cost
 - Quote the student rate including folding
-- Hold the final quote until I know the cost
 - Ask the assistant for a confidence score
 
 **After the choice.** You can tell the client when to expect the figure.
@@ -204,8 +204,8 @@ You’ve taken your first paid order: 30 gig posters. You need to quote a price 
 Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
 
 - Discounts desk listed in the AI reply
-- Ink Orchard orders
 - Friend who printed posters last year
+- Ink Orchard orders
 
 **After the check.** The printer reads section four. “Folding included on student orders of fifty posters or more.” Your order is for thirty, so get the extra charge before quoting.
 
@@ -263,8 +263,8 @@ You’re helping make a radio show. Your grown-up is about to read this out. Wha
 Already in the phone before today: Moss Hall desk and Town newsletter editor.
 
 - Guide orders
-- Town newsletter editor
 - Moss Hall desk
+- Town newsletter editor
 
 **After the check.** The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.
 
@@ -279,8 +279,8 @@ You’ve got one free afternoon to spend with your cousin. What do you put in th
 >
 > The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet.
 
-- Say I’ll get the details before we plan the trip
 - Tell everyone to turn up on Wednesday, since the planner said so
+- Say I’ll get the details before we plan the trip
 - Tell my cousin there’s no workshop
 
 **After the choice.** There’s time to find out whether you need to book.
@@ -306,9 +306,9 @@ You’ve been offered a weekend shift across town. This answer would make the jo
 >
 > Your Copper Loop apprentice pass covers the Sunday night shuttle. See the autumn fares guide.
 
+- Ask for time to work out my travel costs
 - Turn down the shift because the bot might be wrong
 - Accept and budget nothing for the shuttle
-- Ask for time to work out my travel costs
 
 **After the choice.** Now you can price the trip before committing.
 
@@ -316,8 +316,8 @@ You’ve been offered a weekend shift across town. This answer would make the jo
 
 Already in the phone before today: Copper Loop pass office and Friend with the same pass.
 
-- Copper Loop pass office
 - Fares helpline supplied by the chatbot
+- Copper Loop pass office
 - Friend with the same pass
 
 **After the check.** The pass office reads the entry. “Apprentice passes include the Sunday night shuttle.” You can count that trip as covered when deciding about the shift.

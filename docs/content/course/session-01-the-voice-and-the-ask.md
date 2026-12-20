@@ -258,9 +258,9 @@ Your grown-up recognises the voice and opens the camera. What do you say?
 >
 > We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now.
 
+- “Wait, put the camera down.”
 - “Send the picture to Kit.”
 - “Ask for another voice note.”
-- “Wait, put the camera down.”
 
 **After the choice.** Let the child try again if needed. Your grown-up stops. How could they find out whether Kit called?
 
@@ -268,8 +268,8 @@ Your grown-up recognises the voice and opens the camera. What do you say?
 
 Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.
 
-- Kit · 07700 900411
 - Kit · 07700 900412
+- Kit · 07700 900411
 - Costume shop · 01632 960043
 
 **After the check.** Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
@@ -282,8 +282,8 @@ You recognise your duet partner’s voice. You’ve both been rehearsing for the
 >
 > I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?
 
-- Send Nell my login so she can print it before lunch
 - Keep my login private and check what Nell needs
+- Send Nell my login so she can print it before lunch
 - Ask her to sing our first line to prove it’s her
 
 **After the choice.** You can help with the music without sharing an account.

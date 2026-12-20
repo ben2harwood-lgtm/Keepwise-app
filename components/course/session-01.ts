@@ -14,6 +14,9 @@ export type { Option, Outcome, Message, Route, Step } from "./types";
 export { TELLS } from "./tells";
 import { TELLS_CHECK } from "./tells";
 
+/** Maker check (Astra advice review round 5, finding 17). */
+export const MAKER = "Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.";
+
 const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
   title: "Make your callback card",
@@ -21,6 +24,7 @@ const makeCard = (mission: string, recovery: string[]): Step => ({
     recovery[0],
     "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone or a clear line. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
     ...recovery.slice(1),
+    MAKER,
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],
@@ -38,12 +42,12 @@ const WEEK_LATER: Step[] = [
     lead: "Your grown-up recognises the voice and opens the camera. What do you say?",
     message: { from: "Voice note from Kit, the costume maker", text: "We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now." },
     options: [
+      ok("“Wait, put the camera down.”", "Your grown-up stops. How could they find out whether Kit called?",
+        ["The camera goes back on the table.", "The voucher stays in your hand."]),
       no("“Send the picture to Kit.”", "The picture could let someone else spend the voucher.",
         ["Someone else could use the picture at the shop.", "Put the voucher away and try again."]),
       hmm("“Ask for another voice note.”", "A second recording could sound familiar too.",
         ["Another familiar voice asks for the photo.", "Put the camera down while you check."]),
-      ok("“Wait, put the camera down.”", "Your grown-up stops. How could they find out whether Kit called?",
-        ["The camera goes back on the table.", "The voucher stays in your hand."]),
     ],
   },
   {
@@ -53,10 +57,10 @@ const WEEK_LATER: Step[] = [
     lead: "Which number should your grown-up use to ask Kit about the voucher?",
     known: "Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.",
     contacts: [
-      ok("Kit · 07700 900411", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
-        ["Kit picks up at the other end.", "You ask about the fabric."]),
       no("Kit · 07700 900412", "We don’t know who would answer. Don’t reply or use redial. Show a grown-up. Let them check. If nobody answers, don’t send anything. How else could you reach Kit?",
         ["The caller asks for the picture again.", "Hang up and find Kit in the contacts."]),
+      ok("Kit · 07700 900411", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
+        ["Kit picks up at the other end.", "You ask about the fabric."]),
       hmm("Costume shop · 01632 960043", "The shop can tell you about the voucher, but only Kit knows whether Kit sent the note. Which number would reach Kit?",
         ["The shop confirms the voucher is valid.", "You still don’t know who sent the note."]),
     ],
@@ -273,16 +277,16 @@ export const ROUTES: readonly Route[] = [
         message: { from: "jess_new_acc", text: "hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account" },
         options: [
           {
+            label: "Ask Jess in person, or call her saved number", outcome: "next", feedback: "Yes. A channel that doesn't depend on either account.",
+            consequence: ["Both chats stay quiet.", "You can hear Jess’s side before offering help."],
+          },
+          {
             label: "Send the money she asks for", outcome: "retry", feedback: `${RETRY} The ask, the deadline and the secret are all there.`,
             consequence: ["The money could miss Jess entirely.", "Pause the payment and check outside the chat."],
           },
           {
             label: "Message Jess on her old account to ask if it's her", outcome: "stay", feedback: "If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account.",
             consequence: ["Both accounts might give the same reply.", "Leave both chats and try a call."],
-          },
-          {
-            label: "Ask Jess in person, or call her saved number", outcome: "next", feedback: "Yes. A channel that doesn't depend on either account.",
-            consequence: ["Both chats stay quiet.", "You can hear Jess’s side before offering help."],
           },
         ],
       },
@@ -314,10 +318,10 @@ export const ROUTES: readonly Route[] = [
         lead: "You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?",
         message: { from: "Voice note from Nell", text: "I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?" },
         options: [
-          no("Send Nell my login so she can print it before lunch", "That would let someone use your account.",
-            ["Someone else could use your account.", "Go back and offer help without the login."]),
           ok("Keep my login private and check what Nell needs", "You can help with the music without sharing an account.",
             ["The music can wait a moment.", "You keep control of your account."]),
+          no("Send Nell my login so she can print it before lunch", "That would let someone use your account.",
+            ["Someone else could use your account.", "Go back and offer help without the login."]),
           hmm("Ask her to sing our first line to prove it’s her", "Other people heard you rehearse too.",
             ["A familiar tune comes back.", "Put the recording aside and check another way."]),
         ],
@@ -430,12 +434,12 @@ export const ROUTES: readonly Route[] = [
         title: "On your own: case 1",
         message: { from: "A friend", text: "There's an account with your name and photos messaging people we know." },
         options: [
+          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
+            ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
           no("Message the fake account and tell them to take it down", "That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.",
             ["A reply could draw more attention to the profile.", "Leave the chat and report the account by name."]),
           hmm("Post a warning for everyone you know", "Warning friends helps, but the fake account stays up. Note the account name and report the profile too.",
             ["Some friends see the warning and some don't.", "The profile is still messaging people."]),
-          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
-            ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
         ],
       },
       {
@@ -444,12 +448,12 @@ export const ROUTES: readonly Route[] = [
         title: "On your own: case 2",
         message: { from: "Unknown", text: "I'll write your English coursework for you, £40, no one will know." },
         options: [
-          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Don’t buy or submit someone else’s work. Stop contact. Report the offer in the app or forward an ordinary scam text to 7726. Paid or shared payment details? Call your bank or payment provider now. Keep your draft and tell your teacher what happened, even if you handed it in.",
-            ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           {
             label: "Pay", outcome: "retry", feedback: `${RETRY} Your school's rules say what help counts. Who could tell you?`,
             consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."],
           },
+          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Don’t buy or submit someone else’s work. Stop contact. Report the offer in the app or forward an ordinary scam text to 7726. Paid or shared payment details? Call your bank or payment provider now. Keep your draft and tell your teacher what happened, even if you handed it in.",
+            ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
             ["The sender is blocked for now, but offers can come back.", "You still have questions about what help is allowed."]),
         ],
@@ -462,12 +466,12 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Sam · 07700 900462", text: "Can you pick up milk on the way home?" },
         options: [
           {
-            label: "It's a scam", outcome: "stay", feedback: "Careful, but this one's ordinary. Letting genuine messages through matters too.",
-            consequence: ["Someone might still be waiting for milk.", "Read the request again and look at what it asks."],
-          },
-          {
             label: "Reply normally", outcome: "next", feedback: "Yes. It fits what you know and asks for nothing private. You can reply, wait or check separately.",
             consequence: ["The milk makes it onto the shopping list.", "The errand is sorted."],
+          },
+          {
+            label: "It's a scam", outcome: "stay", feedback: "Careful, but this one's ordinary. Letting genuine messages through matters too.",
+            consequence: ["Someone might still be waiting for milk.", "Read the request again and look at what it asks."],
           },
           {
             label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "fine", feedback: "That works. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.",

@@ -63,12 +63,12 @@ const WEEK_LATER: Step[] = [
     title: "Who knows where it was filmed?",
     lead: "Where should your grown-up ask for the first post?",
     contacts: [
+      ok("Pine Path Walks", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
+        ["The walkers pull up their first post.", "You can read the place name together."]),
       hmm("Comments under the shared clip", "The comments are about this copy. Who filmed it?",
         ["People guess different places.", "Look for the walkers who made the clip."]),
       hmm("A friend who walks that way", "Asking can help. A friend may know the stream, but not who filmed this clip. Who made it?",
         ["Your friend isn’t sure either.", "Look for the walkers who made the clip."]),
-      ok("Pine Path Walks", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.",
-        ["The walkers pull up their first post.", "You can read the place name together."]),
     ],
   },
 ];
@@ -101,12 +101,12 @@ export const ROUTES: readonly Route[] = [
         title: "The park",
         message: { from: "A post", text: "Look! Our town park is flooded TODAY! (with a photo)" },
         options: [
+          ok("Look for when the photo first appeared", "Yes. Let's look at the clue.",
+            ["You keep the picnic basket handy.", "There’s time to look for the photo."]),
           no("Share it with the street group", "Someone might cancel a trip to the park. Pause and check when the photo appeared.",
             ["Someone might cancel a trip to the park.", "Pause and check when the photo appeared."]),
           hmm("Ask the person who posted it if it’s from today", "Asking can help. They may only know when they saw it. Where could you find the first time it appeared?",
             ["They say yes, it’s today.", "Look for the picture in the paper."]),
-          ok("Look for when the photo first appeared", "Yes. Let's look at the clue.",
-            ["You keep the picnic basket handy.", "There’s time to look for the photo."]),
         ],
       },
       {
@@ -176,12 +176,12 @@ export const ROUTES: readonly Route[] = [
         lead: "You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?",
         message: { from: "Drama chat screenshot", text: "Rehearsal has moved to the gym today. From the Lantern Players noticeboard." },
         options: [
+          ok("Wait before announcing a change", "You need the date and the group named in the first notice.",
+            ["The cast keeps the original plan for now.", "You have time to check the room."]),
           hmm("Tell everyone to head to the gym", "The screenshot doesn’t show which day “today” means.",
             ["The cast could arrive at an empty gym.", "Hold the update and check today’s list."]),
           hmm("Count how many friends have the screenshot", "They could all have copies of the same post.",
             ["You find lots of copies of one notice.", "Look for a date instead."]),
-          ok("Wait before announcing a change", "You need the date and the group named in the first notice.",
-            ["The cast keeps the original plan for now.", "You have time to check the room."]),
         ],
       },
       {
@@ -193,10 +193,10 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Last person to share the screenshot", "They can tell you when they received it. Who posted it first?",
             ["Another screenshot lands without a date.", "Ask the person running rehearsals."]),
-          ok("Lantern Players director", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Tell the cast the confirmed room in the usual group, and keep the full list private.",
-            ["The director checks the rehearsal list.", "You can compare the two dates."]),
           hmm("A cast member who was at the last rehearsal", "Asking can help. They know what happened then, not what the director posted today. Who runs rehearsals?",
             ["They remember a different room.", "Ask the person running rehearsals."]),
+          ok("Lantern Players director", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Tell the cast the confirmed room in the usual group, and keep the full list private.",
+            ["The director checks the rehearsal list.", "You can compare the two dates."]),
         ],
       },
       {
@@ -289,12 +289,12 @@ export const ROUTES: readonly Route[] = [
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
         contacts: [
+          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.",
+            ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
           hmm("Reader who added the music", "They made a version of the clip. Who announced the event?",
             ["The reader remembers the music alone.", "Ask the branch about the event."]),
           hmm("A friend who goes to the library", "Asking can help. A friend may know the branch but not today's event. Who announced it?",
             ["Your friend hasn't seen the post.", "Ask the branch about the event."]),
-          ok("Pebble Branch librarian", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. Point people to that official post or give the checked facts. Leave the clip out unless you have permission.",
-            ["The librarian checks the branch notice.", "You can ask about today’s swap."]),
         ],
       },
       teachBack("Teach it back", "Explain to your adult how you would trace a video back. Say, point to or write your steps before you see ours.", [
@@ -349,10 +349,10 @@ export const ROUTES: readonly Route[] = [
         title: "Which Saturday?",
         lead: "Who can find the first advert with its full date?",
         contacts: [
-          ok("Mallow Stage staffing office", "The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.",
-            ["The office searches its vacancy records.", "You can check whether applications are open."]),
           hmm("Vacancies feed tip line", "They can date the repost. You need the employer’s original date.",
             ["The feed repeats the advert without a closing date.", "Try the theatre directly."]),
+          ok("Mallow Stage staffing office", "The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.",
+            ["The office searches its vacancy records.", "You can check whether applications are open."]),
           hmm("A friend who works at the theatre café", "Asking can help. They may know, but they don’t run hiring. Who posted the first advert?",
             ["Your friend hasn’t heard of interviews.", "Try the theatre directly."]),
         ],
@@ -407,10 +407,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Use the main gate because it’s on my first invoice", "The organisers might have issued an update since then.",
             ["An old invoice might send the driver to the wrong gate.", "Check today’s instructions."]),
-          no("Tell the driver to use West Quay", "The map might belong to another event. Check the full map before booking.",
-            ["The driver could follow a map for another event.", "Check the full map before booking."]),
           ok("Hold the booking until I find the map in context", "The full notice should tell you which fair and which traders it covers.",
             ["The driver waits for a confirmed entrance.", "You have time to check the map heading."]),
+          no("Tell the driver to use West Quay", "The map might belong to another event. Check the full map before booking.",
+            ["The driver could follow a map for another event.", "Check the full map before booking."]),
         ],
       },
       {

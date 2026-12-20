@@ -93,8 +93,8 @@ Your grown-up is about to text back. What do you say?
 
 Already in the phone before today: A friend who goes to the class and Clay Shed desk.
 
-- Clay Shed desk
 - Clay Shed bookings
+- Clay Shed desk
 - A friend who goes to the class
 
 **After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
@@ -125,7 +125,7 @@ It shows a parcel company's logo and colours. Ignore those, and read out loud wh
 >
 > Football cancelled tonight, the hall is flooded. Updates on the club website as normal.
 
-- Ask the club to prove it
+- Ask the club to prove it’s real
 - It's a trick
 - That's fine
 
@@ -167,9 +167,9 @@ Pretend a week has passed. Your grown-up has a finger over the link. What do you
 
 Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.
 
+- Wardrobe hire shop
 - Hire fees
 - A friend who hired a costume too
-- Wardrobe hire shop
 
 **After the check.** The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
 
@@ -207,8 +207,8 @@ You’re due to commentate on a school match. A sign-in code arrives while you�
 >
 > We’re testing the microphones. Send over the code on your phone so we can add you to the stream.
 
-- Ask for a picture of the microphones first
 - Keep the code and check the setup
+- Ask for a picture of the microphones first
 - Send the code to the crew so I am added
 
 **After the choice.** Let the child try again if needed. You can sort out your place on the stream without sharing a code.
@@ -235,9 +235,9 @@ Next: four messages, some with perfect logos. Ignore the look. Read the ask and 
 >
 > Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below.
 
+- Leave it and check the courier app
 - Reply "stop" to the sender to end the texts
 - Pay through the link
-- Leave it and check the courier app
 
 **After the choice.** Let the child try again if needed. Yes. The ask is money, fast, through a route the message gave you.
 
@@ -247,8 +247,8 @@ Next: four messages, some with perfect logos. Ignore the look. Read the ask and 
 >
 > Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.
 
-- Call Mum on her saved number
 - Send the code
+- Call Mum on her saved number
 - Reply to the new number to ask
 
 **After the choice.** Let the child try again if needed. Yes. The ask is a code, with "don't call". A code stays private, whoever asks.
@@ -260,8 +260,8 @@ Next: four messages, some with perfect logos. Ignore the look. Read the ask and 
 > Unusual sign-in noticed. Verify your password within 24 hours.
 
 - Ignore it and carry on as normal
-- Open the real app yourself
 - Verify through the message as it asks
+- Open the real app yourself
 
 **After the choice.** Let the child try again if needed. Yes. If something's wrong, the real app will show it.
 
@@ -283,8 +283,8 @@ Next: four messages, some with perfect logos. Ignore the look. Read the ask and 
 >
 > Your account will be banned in 1 hour. Log in here to appeal.
 
-- Check in the game itself
 - Wait for the hour to run out and see
+- Check in the game itself
 - Log in through the link
 
 **After the choice.** Let the child try again if needed. Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.
@@ -315,8 +315,8 @@ Pretend a week has passed. You’ve been collecting points in the library readin
 >
 > Your points expire at five. Use this link to sign in and move them to your new card.
 
-- Reply asking how many points I have left
 - Leave the link and check my points elsewhere
+- Reply asking how many points I have left
 - Sign in through the alert
 
 **After the choice.** Let the child try again if needed. You can find out what happens to your points without opening that link.
@@ -420,8 +420,8 @@ Show the practice shop order first. Tracking record AB · delivery tomorrow · n
 > A notification about a card payment you did make.
 
 - Leave it: it could be a scam
-- Call the bank to check it
 - Genuine
+- Call the bank to check it
 
 **After the choice.** Let the child try again if needed. Yes. It asks nothing, and it's already in the real app.
 
@@ -456,8 +456,8 @@ Pretend a week has passed. Your first wages from a new café job are due tomorro
 >
 > Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run.
 
-- Reply with the date of my first shift as a test
 - Leave the form and contact work separately
+- Reply with the date of my first shift as a test
 - Use the link before noon
 
 **After the choice.** Let the child try again if needed. You can ask about tomorrow’s pay without entering any details.
@@ -467,8 +467,8 @@ Pretend a week has passed. Your first wages from a new café job are due tomorro
 Already in the phone before today: Café payroll office and A colleague on the same shift.
 
 - New payroll line
-- A colleague on the same shift
 - Café payroll office
+- A colleague on the same shift
 
 **After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If the destination had changed without your agreement, payroll would need to stop the payment or contact its bank immediately if it had gone. If you gave bank details or money is missing, tell your bank now too.
 

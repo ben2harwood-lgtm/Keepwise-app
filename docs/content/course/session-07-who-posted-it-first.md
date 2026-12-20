@@ -107,9 +107,9 @@ Sometimes a real picture gets a wrong label. Like a photo of snow from years ago
 >
 > Look! Our town park is flooded TODAY! (with a photo)
 
+- Look for when the photo first appeared
 - Share it with the street group
 - Ask the person who posted it if it’s from today
-- Look for when the photo first appeared
 
 **After the choice.** Let the child try again if needed. Yes. Let's look at the clue.
 
@@ -171,9 +171,9 @@ Pretend a week has passed. Your grown-up wants to put this clip on the village p
 
 Already in the phone before today: Pine Path Walks and A friend who walks that way.
 
+- Pine Path Walks
 - Comments under the shared clip
 - A friend who walks that way
-- Pine Path Walks
 
 **After the check.** Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page.
 
@@ -213,9 +213,9 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 >
 > Rehearsal has moved to the gym today. From the Lantern Players noticeboard.
 
+- Wait before announcing a change
 - Tell everyone to head to the gym
 - Count how many friends have the screenshot
-- Wait before announcing a change
 
 **After the choice.** Let the child try again if needed. You need the date and the group named in the first notice.
 
@@ -224,8 +224,8 @@ You’re about to tell the cast where to meet. A screenshot lands in the group. 
 Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.
 
 - Last person to share the screenshot
-- Lantern Players director
 - A cast member who was at the last rehearsal
+- Lantern Players director
 
 **After the check.** The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast.
 
@@ -320,9 +320,9 @@ Pretend a week has passed. A clip shows boxes of graphic novels being unpacked. 
 
 Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.
 
+- Pebble Branch librarian
 - Reader who added the music
 - A friend who goes to the library
-- Pebble Branch librarian
 
 **After the check.** The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post.
 
@@ -372,8 +372,8 @@ You’d have to give up a regular shift to attend an open interview. A cropped a
 
 Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.
 
-- Mallow Stage staffing office
 - Vacancies feed tip line
+- Mallow Stage staffing office
 - A friend who works at the theatre café
 
 **After the check.** The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift.
@@ -437,8 +437,8 @@ Pretend a week has passed. You’ve paid for a pitch at a record fair. You’re 
 > All traders now unload at West Quay instead of the main gate. Map from the fair organisers.
 
 - Use the main gate because it’s on my first invoice
-- Tell the driver to use West Quay
 - Hold the booking until I find the map in context
+- Tell the driver to use West Quay
 
 **After the choice.** Let the child try again if needed. The full notice should tell you which fair and which traders it covers.
 
