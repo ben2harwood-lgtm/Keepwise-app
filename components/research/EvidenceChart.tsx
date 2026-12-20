@@ -1,5 +1,5 @@
 import React from "react";
-import { CERTAINTY, type Source } from "../../lib/research/library";
+import { CERTAINTY, isApprovedStudy, type Source } from "../../lib/research/library";
 import { LANES, designName, mainClaim } from "../../lib/research/hub";
 import styles from "./Hub.module.css";
 
@@ -8,7 +8,7 @@ import styles from "./Hub.module.css";
  * finding is. The drawing is decorative; the same facts are in a table for screen readers.
  */
 export function EvidenceChart({ studies }: { studies: Source[] }) {
-  const dated = studies.filter((s) => s.year);
+  const dated = studies.filter((s) => s.year && isApprovedStudy(s));
   if (dated.length < 2) return null;
   const years = dated.map((s) => s.year!);
   const from = Math.min(...years);

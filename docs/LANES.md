@@ -74,6 +74,8 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
+| PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |
+| `astra/kw-research-gate` | Research library | Codex | 1 | Require approved wording for each study before it appears in the hub. |
 | `astra/kw-pwa-install2` | Team 1 Gate and release | Codex | 2 | KW161 web manifest, public guides and blank household plan offline. Off by default. Native-only share intake. Independent review required. |
 | `astra/kw-ai-app-setup-guides` | Team 8 Content | Codex | 1 | Four closed AI app set-up drafts for educator review. Wording pending Ben. No routes or links. |
 | `astra/kw-programme-console` | Team 11 Programmes and academy | Codex | 1 | Consoles and gaming draft only. Closed and unlinked pending educator, safeguarding and Ben’s wording reviews. |
@@ -144,6 +146,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check merged dark (PR 43). Now: privacy guard also lists images and scripts loaded in code (`new Image()`, `el.src =`, `setAttribute("src")`); `scripts/gate/privacy-guard.mjs` is Team 1's file, changed with the coordinator's OK because Team 1's thread has finished |
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check (Cloudflare family filter test sites, "in this browser on this network"), home network check (home Wi-Fi vs mobile data) and a dated router walkthrough, as a dark capability at `/library/x/browser-check`; spike record in `docs/device-checks/` |
 | `claude/project-thread-dp8tcb` | Team 11 Programmes and academy | Claude (Opus, cloud) | 2 | Household programmes, then academy age tracks |
+| `claude/kw-entitlement` | Team 2 Money, account and legal | Claude | 2 | Inert Family Plus entitlement helper (`lib/entitlement/**`), reading membership state without changing billing |
 | `claude/kw-advlib` | Team 11 Programmes and academy | Claude | 2 | [Advanced library](ADVANCED-LIBRARY.md): teens, AI at work and grandparent tracks, dark behind `ADVANCED_LIBRARY_PREVIEW`, claims CLM-1600 to CLM-1635 pending Ben |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.
