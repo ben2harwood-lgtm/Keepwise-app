@@ -44,13 +44,26 @@ function productClaims(route, copy) {
   return problems;
 }
 
+// Register wording quotes the source, so Markdown and MDX markup can sit inside a claim. Compare the text a
+// reader sees: link text without its URL, emphasis without its markers, tags dropped. Without this, a pending
+// sentence with **bold** or a [link](...) in its source never matched the rendered page and slipped past.
+export function visibleText(text) {
+  return text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<\/?[A-Za-z][^>]*>/g, " ")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, "$2")
+    .replace(/(^|[^\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, "$1$2")
+    .replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, "$1$2");
+}
+
 export function checkRenderedClaims(route, copy, claims) {
   const text = normalise(copy);
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
   for (const claim of claims) {
-    const wording = normalise(claim.wording);
+    const wording = normalise(visibleText(claim.wording));
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);

@@ -7,7 +7,7 @@ import { claims } from "../../content/claims/register.json";
 import { assemblePlan } from "../../lib/first-phone/assemble";
 import { parseAnswersFile, STORAGE_KEY } from "../../lib/first-phone/choices";
 import { publicFacts } from "../../lib/first-phone/plan";
-import { checkPage, checkRenderedClaims, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
+import { checkPage, checkRenderedClaims, publicRoutes, visibleText } from "../../scripts/gate/rendered-claims.mjs";
 
 const claim = { id: "CLM-123", status: "approved", surfaces: ["/"], wording: "Losses rose 12.5%." };
 
@@ -26,6 +26,32 @@ describe("rendered claims gate", () => {
     const copy = "We don’t monitor,\n investigate, or intervene.";
     expect(checkRenderedClaims("/elsewhere", copy, [{ ...emergency, status }]).join()).toContain(`/elsewhere: CLM-007 is ${status}`);
     expect(checkRenderedClaims("/elsewhere", "Unrelated copy.", [{ ...emergency, status }])).toEqual([]);
+  });
+
+  it("matches pending wording that carries Markdown or MDX markup in its source", () => {
+    const pending = (wording: string) => [{ id: "CLM-900", status: "pending-ben", surfaces: ["/guides/x"], wording }];
+    const bold = "**Daily limit and Downtime:** set both in Family Link.";
+    const link = "Read [Apple's Ask to Buy help](https://support.apple.com/en-gb/105055) before you start.";
+    const italic = "Turn on *Hidden Apps* and _Locked Apps_ together.";
+    const tag = "Press <kbd>Settings</kbd> then `Screen Time`.";
+    expect(checkRenderedClaims("/guides/x", "Daily limit and Downtime: set both in Family Link.", pending(bold)).join()).toContain("CLM-900 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Read Apple’s Ask to Buy help before you start.", pending(link)).join()).toContain("CLM-900 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Turn on Hidden Apps and Locked Apps together.", pending(italic)).join()).toContain("CLM-900 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Press Settings then Screen Time.", pending(tag)).join()).toContain("CLM-900 is pending-ben");
+    // Plain-text control: no markup, still caught; unrelated copy still passes.
+    expect(checkRenderedClaims("/guides/x", "Set a weekly check-in.", pending("Set a weekly check-in.")).join()).toContain("CLM-900 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Daily limit only.", pending(bold))).toEqual([]);
+  });
+
+  it("strips markup without touching ordinary words, underscores or maths", () => {
+    expect(visibleText("**Bold** and [a link](https://x.test/a_b_c).")).toBe("Bold and a link.");
+    expect(visibleText("snake_case_name stays, 2 * 3 * 4 stays")).toBe("snake_case_name stays, 2 * 3 * 4 stays");
+    expect(visibleText("Ages <16 and 13+")).toBe("Ages <16 and 13+");
+  });
+
+  it("lets an approved claim with markup cover the figures inside it", () => {
+    const approved = [{ id: "CLM-901", status: "approved", surfaces: ["/"], wording: "**Losses** rose [12.5%](https://x.test)." }];
+    expect(checkRenderedClaims("/", "Losses rose 12.5%.", approved)).toEqual([]);
   });
 
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
