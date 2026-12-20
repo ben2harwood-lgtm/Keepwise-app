@@ -16,6 +16,9 @@ const MAX_SOURCE_PIXELS = 40_000_000;
 const OCR_SIDE = 2000;
 const QR_SIDE = 1600;
 
+// OpenNext uses webpack. Guard the import itself so it never emits Tesseract's Node worker chunk.
+const loadOcr = typeof window === "undefined" ? null : () => import("tesseract.js");
+
 export function screenshotText(raw: string, confidence: number) {
   // An empty chat bubble can look like a stray letter and punctuation to the reader.
   if (confidence < SCREENSHOT_MIN_CONFIDENCE && raw.replace(/[^\p{L}\p{N}]/gu, "").length < 2) return "";
@@ -36,6 +39,7 @@ function draw(bitmap: ImageBitmap, side: number): HTMLCanvasElement | null {
 }
 
 export async function readScreenshot(file: File, onProgress: (fraction: number) => void, signal: { cancelled: boolean }): Promise<ScreenshotRead> {
+  if (!loadOcr) return { kind: "reader-unavailable" };
   if (file.size > MAX_IMAGE_BYTES) return { kind: "too-large" };
   let bitmap: ImageBitmap;
   try {
@@ -60,7 +64,7 @@ export async function readScreenshot(file: File, onProgress: (fraction: number) 
 
     let worker: Awaited<ReturnType<typeof import("tesseract.js")["createWorker"]>> | null = null;
     try {
-      const { createWorker, OEM } = await import("tesseract.js");
+      const { createWorker, OEM } = await loadOcr();
       worker = await createWorker("eng", OEM.LSTM_ONLY, {
         workerPath: "/ocr/worker.min.js",
         corePath: "/ocr",
