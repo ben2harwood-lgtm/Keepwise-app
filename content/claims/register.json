@@ -19827,6 +19827,46 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-3429",
+      "wording": "Don’t delete anything.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352. Added after the editor's check against UKCIS 'Sharing nudes and semi-nudes' (2024: don't delete, keep for adults) and content/guides/cyberbullying.mdx (keep evidence; Childline 0800 1111).",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-20",
+      "editor": "Ben",
+      "editedOn": "2026-12-20",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3430",
+      "wording": "If you can’t reach a grown-up, you can talk to Childline free on 0800 1111.",
+      "sources": [
+        "lib/household/kids.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "PR 352. Added after the editor's check against UKCIS 'Sharing nudes and semi-nudes' (2024: don't delete, keep for adults) and content/guides/cyberbullying.mdx (keep evidence; Childline 0800 1111).",
+      "scope": "Adult-held child card and isolated print sheet. G2, KW152 and age testing outstanding.",
+      "owner": "KW-352/child",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-20",
+      "editor": "Ben",
+      "editedOn": "2026-12-20",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-1858",
       "wording": "On your iPhone or iPad, open Settings, tap your name, then Sign-In & Security.",
       "sources": [

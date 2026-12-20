@@ -37,8 +37,9 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 it("requires a complete register, Ben and a dated editor for every section", () => {
   expect(checkRegister({claims:rows})).toEqual([]);
-  expect(rows.every(c => c.status === "pending-ben")).toBe(true);
-  expect(dashboardApprovals()).toBe("");
+  // Ben signed off the child's card as editor on 20 Dec; every other section still waits for him.
+  expect(rows.every(c => c.status === (c.owner === "KW-352/child" ? "approved" : "pending-ben"))).toBe(true);
+  expect(dashboardApprovals()).toBe("child");
   const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
   expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory");
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");

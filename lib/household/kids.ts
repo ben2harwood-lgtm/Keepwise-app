@@ -33,8 +33,10 @@ export const standingHelp = [
   "If they’re part of the problem or don’t listen, tell another grown-up, like a teacher.",
   "Don’t reply or send anything else.",
   "Don’t copy or share pictures.",
+  "Don’t delete anything.",
   "You can ask for help even if you’ve already sent something.",
   "You don’t have to sort this out alone.",
+  "If you can’t reach a grown-up, you can talk to Childline free on 0800 1111.",
 ];
 export const WORRIES: Record<Worry, { button: string; steps: string[] }> = {
   upset: { button: "I saw something that upset me", steps: ["Close it, or turn the screen over.", ...standingHelp] },
