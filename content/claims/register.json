@@ -7879,7 +7879,7 @@
       "id": "CLM-3053",
       "wording": "Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, turn off Wi-Fi and mobile data on that device now.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"
@@ -7895,7 +7895,7 @@
       "id": "CLM-3054",
       "wording": "If the call was on a landline, use a different phone or wait five minutes before you call. The scammer may still be on the line.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"
@@ -7911,7 +7911,7 @@
       "id": "CLM-3055",
       "wording": "If you installed an app they asked you to use, remove it.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"
@@ -7927,7 +7927,7 @@
       "id": "CLM-3056",
       "wording": "If they controlled your device or you installed their app, do both of these things.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"
@@ -7943,7 +7943,7 @@
       "id": "CLM-3057",
       "wording": "Do not use online banking on that device until it has been checked.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"
@@ -7959,7 +7959,7 @@
       "id": "CLM-3058",
       "wording": "Use another device you trust to change your passwords.",
       "sources": [
-        "app/first-hour/page.tsx"
+        "app/first-hour/pending-precautions.tsx"
       ],
       "surfaces": [
         "/first-hour"

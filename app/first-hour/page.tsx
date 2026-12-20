@@ -6,6 +6,7 @@ import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink, FacilitatorNote, RecallPrompt, ReturnHook } from "../../components/free-tools/LearningExtras";
+import { ImmediateSteps } from "./ImmediateSteps";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -34,6 +35,9 @@ const STEPS = [
   { id: "family", title: "Tell your family" },
 ] as const;
 
+const DISCONNECT = "If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.";
+const LANDLINE = "On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.";
+const REMOVE_APP = "If you installed an app because someone asked you to, remove it. Don't use online banking on that device until it has been checked.";
 const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence.";
 
 function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
@@ -105,7 +109,7 @@ export default function FirstHourPage() {
             <ul>
               <li>Don&apos;t argue or tell them you know. Just stop.</li>
               <li>If they call back pretending to be your bank, the police or a lawyer, hang up. Real ones will never ask you to move money to keep it safe.</li>
-              <li>If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.</li>
+              <li>{DISCONNECT}</li>
             </ul>
           </Step>
 
@@ -117,7 +121,7 @@ export default function FirstHourPage() {
               159 connects you to your own bank and covers most UK current accounts. Scammers can&apos;t fake it. The sooner the bank knows, the more it may be able to do.
             </p>
             <ul>
-              <li>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</li>
+              <li>{LANDLINE}</li>
               <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
               <li>Write down the date, the time, who you spoke to and any reference number.</li>
               <li>Paid by card on a website? Call your card provider in the same way.</li>
@@ -129,7 +133,7 @@ export default function FirstHourPage() {
             <ul>
               <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
               <li>Turn on 2-step verification wherever you can.</li>
-              <li>If you installed an app because someone asked you to, remove it. Don&apos;t use online banking on that device until it has been checked.</li>
+              <li>{REMOVE_APP}</li>
               <li>If you gave card details, freeze the card in your banking app or ask the bank to cancel it.</li>
             </ul>
           </Step>
@@ -242,37 +246,11 @@ export default function FirstHourPage() {
           />
 
           <EasyRead printable intro="Short steps, in this order. Do one at a time. It is not your fault.">
-            <h3>1. Stop</h3>
-            <ul>
-              <li>Stop talking to them.</li>
-              <li>Do not send more money.</li>
-              <li>Do not argue.</li>
-              <li>If they ring back, hang up.</li>
-              <li>Did you let them control your phone or computer? Did you install an app they asked you to use? If either happened, turn off Wi-Fi and mobile data on that device now.</li>
-            </ul>
-            <h3>2. Call your bank</h3>
-            <ul>
-              <li>If the call was on a landline, use a different phone or wait five minutes before you call. The scammer may still be on the line.</li>
-              <li>Call the number on the back of your card.</li>
-              <li>Or call 159.</li>
-              <li>Say what happened.</li>
-              <li>Ask them to try to stop the payment.</li>
-              <li>Write down who you spoke to.</li>
-            </ul>
-            <h3>3. Change your passwords</h3>
-            <ul>
-              <li>If you installed an app they asked you to use, remove it.</li>
-              <li>
-                If they controlled your device or you installed their app, do both of these things.
-                <ul>
-                  <li>Do not use online banking on that device until it has been checked.</li>
-                  <li>Use another device you trust to change your passwords.</li>
-                </ul>
-              </li>
-              <li>Change your email password first.</li>
-              <li>Then your bank password.</li>
-              <li>Turn on 2-step checks if you can.</li>
-            </ul>
+            <ImmediateSteps
+              disconnect={DISCONNECT}
+              landline={LANDLINE}
+              beforePasswords={<li>{REMOVE_APP}</li>}
+            />
             <h3>4. Write down what happened</h3>
             <ul>
               <li>Never save or send a sexual picture of anyone under 18. Not even as proof.</li>

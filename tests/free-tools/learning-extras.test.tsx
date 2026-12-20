@@ -6,6 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import CodeWordPage from "../../app/code-word/page";
 import FamilyPactPage from "../../app/family-pact/page";
 import FirstHourPage from "../../app/first-hour/page";
+import { ImmediateSteps } from "../../app/first-hour/ImmediateSteps";
+import { pendingPrecautions } from "../../app/first-hour/pending-precautions";
+import { claims } from "../../content/claims/register.json";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import styles from "../../components/free-tools/FreeTools.module.css";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
@@ -44,15 +48,22 @@ describe.each(Object.entries(pages))("%s learning extras", (_route, html) => {
 });
 
 describe("first hour keeps its order in the easy-read version", () => {
-  const steps = parsePage(pages["/first-hour"]).querySelectorAll("#easy-read h3 + ul").map(
-    (list: { text: string }) => list.text.replace(/\s+/g, " "),
+  const page = parsePage(pages["/first-hour"]);
+  const lists = page.querySelectorAll("#easy-read h3 + ul").map(
+    (list: typeof page) => list.querySelectorAll("li").map((item: typeof page) => item.text.trim()),
   );
-  it("warns landline callers before either bank number", () => {
-    expect(steps[1]).toMatch(/landline.*use a different phone or wait five minutes.*scammer may still be on the line.*Call the number on the back of your card.*Or call 159/);
+  it("puts the full landline warning before both ways to call the bank", () => {
+    const warning = "On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.";
+    expect(page.querySelector("#bank").text).toContain(warning);
+    expect(lists[1].slice(0, 3)).toEqual([warning, "Call the number on the back of your card.", "Or call 159."]);
   });
-  it("disconnects a compromised device and protects replacement passwords", () => {
-    expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*turn off Wi-Fi and mobile data.*now/);
-    expect(steps[2]).toMatch(/installed an app.*remove it.*Do not use online banking on that device until it has been checked.*another device you trust.*Change your email password first.*Then your bank password/);
+  it("repeats the full device precautions before changing email and bank passwords", () => {
+    const disconnect = "If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.";
+    const removeApp = "If you installed an app because someone asked you to, remove it. Don't use online banking on that device until it has been checked.";
+    expect(page.querySelector("#stop").text).toContain(disconnect);
+    expect(page.querySelector("#secure").text).toContain(removeApp);
+    expect(lists[0]).toContain(disconnect);
+    expect(lists[2].slice(0, 3)).toEqual([removeApp, "Change your email password first.", "Then your bank password."]);
   });
   it("goes stop, bank, passwords, evidence, report", () => {
     const easy = text(pages["/first-hour"].split('id="easy-read"')[1]);
@@ -65,6 +76,27 @@ describe("first hour keeps its order in the easy-read version", () => {
     expect(easy.indexOf("sexual picture of anyone under 18")).toBeLessThan(easy.indexOf("Write down the time"));
     expect(easy).toContain("We can't say if you will get money back.");
     expect(easy).toContain("Police Scotland on 101");
+  });
+});
+
+describe("first-hour easy-read draft awaiting Ben", () => {
+  const draft = renderToStaticMarkup(<ImmediateSteps {...pendingPrecautions} />);
+  const steps = parsePage(draft).querySelectorAll("h3 + ul").map(
+    (list: { text: string }) => list.text.replace(/\s+/g, " "),
+  );
+  it("warns landline callers before either bank number", () => {
+    expect(steps[1]).toMatch(/landline.*use a different phone or wait five minutes.*scammer may still be on the line.*Call the number on the back of your card.*Or call 159/);
+  });
+  it("disconnects a compromised device and protects replacement passwords", () => {
+    expect(steps[0]).toMatch(/control your phone or computer.*install.*app.*turn off Wi-Fi and mobile data.*now/);
+    expect(steps[2]).toMatch(/installed an app.*remove it.*Do not use online banking on that device until it has been checked.*another device you trust.*Change your email password first.*Then your bank password/);
+  });
+  it("still flags all six draft instructions if rendered", () => {
+    const problems = checkRenderedClaims("/first-hour", text(draft), claims);
+    expect(problems).toHaveLength(6);
+    for (const id of ["CLM-3053", "CLM-3054", "CLM-3055", "CLM-3056", "CLM-3057", "CLM-3058"]) {
+      expect(problems.join("\n")).toContain(id + " is pending-ben");
+    }
   });
 });
 

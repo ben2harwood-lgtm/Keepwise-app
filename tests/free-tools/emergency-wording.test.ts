@@ -146,6 +146,10 @@ describe("emergency signpost and offline help", () => {
 });
 
 describe("shared instructions in first-hour help and free guides", () => {
+  it("keeps the rendered first-hour page clear of pending claims", () => {
+    expect(checkRenderedClaims("/first-hour", text(firstHour), claims)).toEqual([]);
+  });
+
   it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
       .toBe("If someone is in danger, or a crime is happening right now, call 999.");
