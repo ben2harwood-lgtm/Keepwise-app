@@ -27,7 +27,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Invented tablet behaviour with text-only screens and a sample alert."
+          "Invented tablet behaviour with text-only screens and a sample alert.",
+          "Aim: after this, you can recognise two distinct hand-back gaps and choose an action for each supported surface.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which surfaces did you check and which stayed unknown? Who owns the tablet in your home? Say your plan aloud to someone."
         ]
       }
     ],
@@ -95,16 +98,8 @@
   "nodes": [
     {
       "id": "turn-ends",
-      "prompt": "Two people take turns on a family tablet in this rehearsal. The first person saves a drawing and closes the browser tab. The next-user card shows the first practice account signed in when the browser reopens, and the lock screen displays ‘Move the sample drawing’. What comes next?",
+      "prompt": "Recall first: name two places a shared tablet can still show the last person's things. Two people take turns on a family tablet in this rehearsal. The first person saves a drawing and closes the browser tab. The next-user card shows the first practice account signed in when the browser reopens, and the lock screen displays ‘Move the sample drawing’. What comes next?",
       "choices": [
-        {
-          "id": "check-both",
-          "text": "Use the agreed sign-out or account switch and deal separately with the sample preview.",
-          "feedback": "You identified two surfaces. Do the pretend session switch and check preview behaviour from the next user's view.",
-          "nextNodeId": "recheck",
-          "rationale": "Browser state and a lock-screen preview have separate controls.",
-          "kind": "preferred"
-        },
         {
           "id": "close-again",
           "text": "Close the browser and clear that one alert from the screen.",
@@ -112,6 +107,14 @@
           "nextNodeId": "recheck",
           "rationale": "A temporary disappearance does not settle future behaviour.",
           "kind": "repair"
+        },
+        {
+          "id": "check-both",
+          "text": "Use the agreed sign-out or account switch and deal separately with the sample preview.",
+          "feedback": "You identified two surfaces. Do the pretend session switch and check preview behaviour from the next user's view.",
+          "nextNodeId": "recheck",
+          "rationale": "Browser state and a lock-screen preview have separate controls.",
+          "kind": "preferred"
         },
         {
           "id": "ask-owner",
@@ -131,20 +134,28 @@
       "prompt": "After a simulated switch, the next user sees their own browser account. The lock screen was reopened, but the rehearsal produced no new sample alert. A sample download was never opened. What belongs in the note?",
       "choices": [
         {
-          "id": "record-exact",
-          "text": "Browser account observed. Preview and download still unknown.",
-          "feedback": "That states what the exercise showed. The lack of a new alert leaves its preview behaviour unknown.",
-          "nextNodeId": "done",
-          "rationale": "Evidence applies only to checked surfaces.",
-          "kind": "preferred"
-        },
-        {
           "id": "mark-everything",
           "text": "Everything is clear because the account changed.",
           "feedback": "The browser result is only one surface. Keep the other two open.",
           "nextNodeId": "unknown",
           "rationale": "An account switch does not establish preview or file behaviour.",
           "kind": "repair"
+        },
+        {
+          "id": "recheck-assume-alert",
+          "text": "The alert will not come back, so it is fine.",
+          "kind": "repair",
+          "nextNodeId": "unknown",
+          "feedback": "The rehearsal did not show the preview setting. Note it as unknown and ask the owner.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "record-exact",
+          "text": "Browser account observed. Preview and download still unknown.",
+          "feedback": "That states what the exercise showed. The lack of a new alert leaves its preview behaviour unknown.",
+          "nextNodeId": "done",
+          "rationale": "Evidence applies only to checked surfaces.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -156,7 +167,7 @@
       "prompt": "Record the hand-back rehearsal",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Record the browser result and the remaining questions separately. The rehearsal changed no real device.",
+      "feedback": "Record the browser result and the remaining questions separately. The rehearsal changed no real device. Your plan: If I hand a shared device to someone else, then I sign out or switch accounts and check what the lock screen shows. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -164,7 +175,7 @@
       "prompt": "Pause with surfaces still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Ask the owner about the unsupported or unobserved surfaces before relying on the hand-back routine.",
+      "feedback": "Ask the owner about the unsupported or unobserved surfaces before relying on the hand-back routine. Your plan: If I hand a shared device to someone else, then I sign out or switch accounts and check what the lock screen shows. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

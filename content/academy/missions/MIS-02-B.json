@@ -12,7 +12,8 @@
       "MIS-02-B-OBJ"
     ],
     "behaviours": [
-      "Extract one claim, compare it with a primary record and explain what remains open."
+      "Extract one claim, compare it with a primary record and explain what remains open.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -26,7 +27,9 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which record answered the opening year? What was still unknown at the end?"
         ]
       }
     ],
@@ -109,9 +112,14 @@
       "id": "conclude",
       "instruction": "Use three headings on paper. Claim, Evidence, Conclusion. Decide before comparing. The programme supports public opening in 2014. The exercise index does not contain the cited review. Daily opening remains unknown because the programme covers only the opening weekend. Identify which dated record could answer the daily-opening question.",
       "alternative": "Give the same three parts aloud and name a dated timetable as a possible next source."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend, a classmate or someone at home. Say their name aloud; do not write it down. Pick one time: within three days, on a claim you both have seen. Tell them your plan: “If an answer gives me a date or a source, then I find the original record before I say it is right.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One three-part corroboration worksheet giving the match, date mismatch and remaining unknown.",
+  "expectedOutput": "One three-part corroboration worksheet giving the match, date mismatch and remaining unknown. One if-then plan told to a named person at a set time.",
   "safeStop": "If the supplied sources do not answer a claim, leave it open and write or say what evidence would help. You can finish with an unresolved item.",
   "evidence": "read-reflect",
   "checkId": null,

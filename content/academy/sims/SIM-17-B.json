@@ -27,7 +27,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Simulated screens and invented receipt details. No official pages are opened by the simulation."
+          "Simulated screens and invented receipt details. No official pages are opened by the simulation.",
+          "Aim: after this, you can identify the billing platform from the fictional receipt and tell request acknowledgement from confirmed renewal status.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did the receipt show who bills the trial? What does 'pending' tell you? Say your plan aloud to someone."
         ]
       }
     ],
@@ -93,7 +96,7 @@
   "nodes": [
     {
       "id": "find-route",
-      "prompt": "A fictional drawing app opens with its own login. The trial receipt says ‘Billed by Google Play’. You want to check renewal. Where would you start?",
+      "prompt": "Recall first: who bills you, the app or the store you bought it through? A fictional drawing app opens with its own login. The trial receipt says ‘Billed by Google Play’. You want to check renewal. Where would you start?",
       "choices": [
         {
           "id": "billing-route",
@@ -114,7 +117,7 @@
         {
           "id": "remove-app",
           "text": "Delete the app and assume renewal stops.",
-          "feedback": "Google Play says uninstalling the app does not cancel its subscription. Check the purchase on the billing platform.",
+          "feedback": "Deleting an app may not cancel a subscription. Check the purchase on the billing platform.",
           "nextNodeId": "status",
           "rationale": "Removing an app and changing billing status are separate actions.",
           "kind": "repair"
@@ -128,14 +131,6 @@
       "id": "status",
       "prompt": "The mock billing platform now says ‘Cancellation request received. Status pending.’ What can you record?",
       "choices": [
-        {
-          "id": "pending",
-          "text": "Request made. Confirmation is still pending.",
-          "feedback": "The message describes the request, and the renewal outcome is still open.",
-          "nextNodeId": "read-outcome",
-          "rationale": "An acknowledgement describes receipt, not the final outcome.",
-          "kind": "preferred"
-        },
         {
           "id": "assume-cancelled",
           "text": "Confirmation seen.",
@@ -151,6 +146,14 @@
           "nextNodeId": "unknown",
           "rationale": "Uncertainty is appropriate when the relevant record is unavailable.",
           "kind": "uncertain"
+        },
+        {
+          "id": "pending",
+          "text": "Request made. Confirmation is still pending.",
+          "feedback": "The message describes the request, and the renewal outcome is still open.",
+          "nextNodeId": "read-outcome",
+          "rationale": "An acknowledgement describes receipt, not the final outcome.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -176,6 +179,14 @@
           "nextNodeId": "unknown",
           "rationale": "Scope confirmation to the right billing record.",
           "kind": "alternative"
+        },
+        {
+          "id": "read-outcome-skip",
+          "text": "Stop reading: any notice means it is done.",
+          "kind": "repair",
+          "nextNodeId": "unknown",
+          "feedback": "A notice can be about another purchase. Check the subscription name and date first.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -187,7 +198,7 @@
       "prompt": "Finish the cancellation rehearsal",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You distinguished route, request and the fictional provider’s confirmation. No subscription changed.",
+      "feedback": "You distinguished route, request and the fictional provider’s confirmation. No subscription changed. Your plan: If I start a free trial, then I check which store bills me and look for a confirmed cancellation. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -195,7 +206,7 @@
       "prompt": "Leave the outcome open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Use the official billing route and confirm the record matches the purchase before adding an outcome.",
+      "feedback": "Use the official billing route and confirm the record matches the purchase before adding an outcome. Your plan: If I start a free trial, then I check which store bills me and look for a confirmed cancellation. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
