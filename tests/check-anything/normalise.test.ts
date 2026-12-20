@@ -1,8 +1,41 @@
 import { describe, expect, it } from "vitest";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkRelease } from "../../features/check-anything/release";
+import { checkMode, checkModel, checkReader, checkRelease } from "../../features/check-anything/release";
 
 const verdict = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" }).verdict;
+
+describe("Bare internationalised domains", () => {
+  const check = (text: string) => checkText(text, checkRelease, {
+    today: "2026-12-20", mode: checkMode, reader: checkReader, model: checkModel,
+  });
+
+  it.each(["páypal.me", "octópus.energy", "pa\u0301ypal.me", "pаypal。me", "shop.páypal.example"])(
+    "warns on the same host as the HTTPS form of %s",
+    (address) => {
+      const result = check(address);
+      const url = `https://${address}`;
+      expect(result.links).toMatchObject([{ text: address, host: new URL(url).hostname, level: "warning" }]);
+      expect(result.links[0].findings).toEqual(check(url).links[0].findings);
+      expect(result.verdict).toBe("check-first");
+    },
+  );
+
+  it("keeps a quoted domain intact alongside disguised prose", () => {
+    const result = check("Se.nd me th.e co.de (páypal.de).");
+    expect(result.read).toBe("Send me the code (páypal.de).");
+    expect(result.links).toMatchObject([{ text: "páypal.de", level: "warning" }]);
+    expect(result.verdict).toBe("check-first");
+  });
+
+  it("does not join short subdomains as dotted prose", () => {
+    const result = check("Se.nd me th.e co.de at go.to.páypal.me");
+    expect(result.read).toBe("Send me the code at go.to.páypal.me");
+  });
+
+  it.each(["paypal.me", "octopus.energy"])("still recognises the official address %s", (host) => {
+    expect(check(host).links).toMatchObject([{ host, level: "official" }]);
+  });
+});
 
 const BASES = [
   "Please send me the code you just got by text",

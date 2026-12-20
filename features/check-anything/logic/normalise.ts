@@ -1,3 +1,5 @@
+import { findLinks } from "./links";
+
 /**
  * Reads a message the way a person would, before any rule looks at it: look-alike letters, full-width letters,
  * digits for letters ("c0d3"), dots, underscores and spaces between letters, and hidden characters are all removed.
@@ -33,7 +35,9 @@ const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "
 const NOT_LEET = /^\d+(?:st|nd|rd|th|am|pm|g|gb|mb|kb|kg|km|mph|p|k|m|x|s|hrs?|mins?|d|h)$/i;
 const TLD_ENDING = /\.(?:com|net|org|uk|io|me|app|info|co|gov|edu|xyz|top|online)$/i;
 
-const isLinkLike = (token: string) => /[/\\]|:\S/.test(token) || /@\p{L}+\./u.test(token) || /^(?:www\.|[\p{L}\p{N}-]+\.(?:com|net|org|uk|io|co|gov|edu|xyz|top|online|info|app)\b)/iu.test(token);
+// Use the link checker's domain rules before folding accents or look-alikes into a different host.
+const isLinkLike = (token: string) => /[/\\]|:\S|^www\.|@\p{L}+\./iu.test(token)
+  || (/[.。．｡]/u.test(token) && findLinks(token).length > 0);
 
 function readToken(token: string): string {
   let t = token.normalize("NFD").replace(/([A-Za-z])[\u0300-\u036f]+/g, "$1").normalize("NFKC").replace(INVISIBLE, "").replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g, (c) => SMALL_CAPS[c] ?? c);
@@ -55,7 +59,7 @@ export function readAsWritten(input: string): string {
   }
   // Word by word, leaving anything that is, or sits inside, a web address as written.
   text = text.replace(/\S+/g, (token) => {
-    if (isLinkLike(token)) return token.replace(INVISIBLE, (m) => (/[./:@\\]/.test(token) ? m : ""));
+    if (isLinkLike(token)) return token;
     let t = readToken(token);
     // "s.e.n.d", "c-o-d-e", "s*e*n*d": single letters joined by a separator.
     if (/^\p{L}(?:[._\-*~]\p{L}){2,}[.,!?:;]*$/u.test(t)) t = t.replace(/(?<=\p{L})[._\-*~](?=\p{L})/gu, "");
@@ -65,9 +69,10 @@ export function readAsWritten(input: string): string {
     if (/^\p{L}[*~]\p{L}{2,}[.,!?:;]*$/u.test(t)) t = t.replace(/[*~]/g, "");
     return t;
   });
-  // "Se.nd me th.e co.de": several words with a stray dot inside a short piece of them.
-  const dotted = text.match(/(?<![\p{L}\p{N}.])\p{L}+(?:\.\p{L}+)+(?![\p{L}\p{N}@/])/gu)?.filter((word) => !isLinkLike(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? [];
-  if (dotted.length >= 2) text = text.replace(/(?<![\p{L}\p{N}.])\p{L}+(?:\.\p{L}+)+(?![\p{L}\p{N}@/])/gu, (word) => (dotted.includes(word) ? word.replace(/\./g, "") : word));
+  // "Se.nd me th.e 6-di.git co.de": only join whole ASCII words, never part of an internationalised host.
+  const dottedWord = /(?<=(?:^|\s)(?:\d+-)?)[a-zA-Z]+(?:\.[a-zA-Z]+)+(?=[.,!?:;]*(?:\s|$))/g;
+  const dotted = text.match(dottedWord)?.filter((word) => !/^www\./i.test(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? [];
+  if (dotted.length >= 2) text = text.replace(dottedWord, (word) => (dotted.includes(word) ? word.replace(/\./g, "") : word));
   // Digits for letters: only when at least two words in the message are spelled that way, so "10am" and "5G" are untouched.
   const leetWords = text.match(/\p{L}[0-9@$]+\p{L}|(?<![\p{L}\p{N}])[0-9]\p{L}{2,}(?![\p{L}\p{N}])|(?<=\p{L}{2})0(?![\p{L}\p{N}])/gu) ?? [];
   if (leetWords.length >= 2) {
