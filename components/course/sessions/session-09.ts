@@ -408,7 +408,7 @@ export const ROUTES: readonly Route[] = [
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
-          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. It's not their fault.",
+          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
             ["The details could go straight to the sender.", "Leave it closed and help find the card."]),

@@ -188,6 +188,8 @@ call them back on a number I already have.”
 cross." It never says "saved": the only save is the family's own opt-in "mark this session finished on this device",
 and the page confirms that only after the browser has kept it.
 
+**Recovery line (all routes):** "If you already did what it asked, tell a grown-up now. Telling quickly helps."
+
 ---
 
 ## Route C: Hard cases (ages 15 to 18, teen leads and guides the adult, 20 to 25 minutes)

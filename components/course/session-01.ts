@@ -17,6 +17,7 @@ const makeCard = (mission: string): Step => ({
   title: "Make your callback card",
   body: [
     "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+    "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],

@@ -104,6 +104,8 @@ it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, an
 **Ending screen:** "Hold it, then check somewhere else."
 Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.
 
+**Recovery line (Together and Alongside):** "If I already shared it, I tell the people I sent it to that it might not be right."
+
 ---
 
 ## Route B: Alongside (12 to 14)

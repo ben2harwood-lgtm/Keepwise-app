@@ -3747,7 +3747,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "83dd03578df87156520360aa7912a1d91be9ccca815a064c6f202db364a99367",
+          "fingerprint": "c066f7dac0cfa86fe302558ae960fc7de0864fb471aa92ce58798695013e73aa",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -3909,6 +3909,7 @@
                 "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\"",
                 "Make your callback card",
                 "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+                "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
                 "Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.",
                 "Use pretend contacts only. Leave out real names, numbers and your check word.",
                 "Print a blank card",
@@ -3988,7 +3989,7 @@
                 "Teach it back Without looking back, teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question. Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and call back on a number we already have. Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
                 "Your if-then plan Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
                 "Your if-then plan Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back. Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\"",
-                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. If you already did what it asked, tell a grown-up now. Telling quickly helps. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4126,6 +4127,7 @@
                 "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\"",
                 "Make your callback card",
                 "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+                "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
                 "Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.",
                 "Use pretend contacts only. Leave out real names, numbers and your check word.",
                 "Print a blank card",
@@ -4199,7 +4201,7 @@
                 "Teach it back Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Don't look back at the steps. Example: \"I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have.\" Adult, ask one question: \"What if they say there's no time?\" Let them answer in their own words.",
                 "Your if-then plan Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
                 "Your if-then plan Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\" Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\"",
-                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. If you already did what it asked, tell a grown-up now. Telling quickly helps. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4359,6 +4361,7 @@
                 "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card.\"",
                 "Make your callback card",
                 "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+                "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
                 "Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.",
                 "Use pretend contacts only. Leave out real names, numbers and your check word.",
                 "Print a blank card",
@@ -4433,7 +4436,7 @@
                 "Your if-then plan Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
                 "Your if-then plan Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\" Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card.\"",
                 "Read together or silently.",
-                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card Your rule: pause, and call back on a number you already have. You can check even if someone gets cross. If you already did what it asked, tell a grown-up now. Telling quickly helps. Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             }
           ],
@@ -4565,7 +4568,7 @@
             "We can check even if someone gets cross.",
             "Pretend contact ____________________"
           ],
-          "coreFingerprint": "1bdea0f53091fbb71358da02a49958952b954cd39d68f60a62a1075b72bf11f0",
+          "coreFingerprint": "70b55314a052d05a328ded4914d4e9707cc7ff6a74a2085f09751dae77b66717",
           "coreOnly": [
             {
               "route": "together",
@@ -6705,7 +6708,7 @@
           ]
         },
         {
-          "fingerprint": "1904eb53e402ead3ab9415037f82fe47e9779661ba00575ed451e73e4d4fce78",
+          "fingerprint": "ebd1d586cda27fb6d6df789984e2621505c44e4e1a365531e2120e95c2011715",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -6877,6 +6880,7 @@
                 "Your never-goes-in list is on paper, in your words.",
                 "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
                 "If an AI app asks me for something on our list, then I stop and show my grown-up.",
+                "If I already typed it in, I tell my grown-up straight away. We can look at deleting it together.",
                 "Child, choose first and explain why. Adult, read the choices without hints."
               ],
               "playerAndSpeech": [
@@ -6953,7 +6957,7 @@
                 "What happens next in this story? The theatre team lets you hear a roar. You can try making one too. The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.",
                 "Our never-goes-in list Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan out loud: \"If an AI app asks me for ____, then I ____.\"",
                 "Our never-goes-in list Say three to five things that never go in, in your own words. The grown-up writes them on paper. Then finish this plan out loud: \"If an AI app asks me for ____, then I ____.\" Example: \"My full name. My school. Where I live. Photos of people. Private things.\" Plan: \"If an AI app asks me for my school, then I stop and show my grown-up.\"",
-                "Stick it by the screen Your never-goes-in list is on paper, in your words. Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. If an AI app asks me for something on our list, then I stop and show my grown-up."
+                "Stick it by the screen Your never-goes-in list is on paper, in your words. Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. If an AI app asks me for something on our list, then I stop and show my grown-up. If I already typed it in, I tell my grown-up straight away. We can look at deleting it together."
               ]
             },
             {
@@ -7588,7 +7592,7 @@
             "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "90a941de683638b3af7d79af25572ab07de70e6472c1ee9a6db96320657f0c0f",
+          "coreFingerprint": "56ebe5d782f90fc5cbf949ba42d54da1f41057a58324ab41e5fb8d9bc4703b01",
           "coreOnly": [
             {
               "route": "together",
@@ -7624,7 +7628,7 @@
           ]
         },
         {
-          "fingerprint": "fcf88b12dfa5a3139b20e54836b1fa8f3c8faa4d2a65fe03fa7d6755d0f2b64b",
+          "fingerprint": "b4b62487262c4d1acf5f84c3af7a146781656c46b9835d04997f28c82dfe7ab3",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -8233,7 +8237,7 @@
                 "Adult, ask once. How would you use your test results to show that the whole evaluation is your own work?",
                 "The rules for coursework",
                 "For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
-                "Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions.",
+                "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions.",
                 "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and exam body's rules.",
                 "AI makes practice questions for revision, which the teacher said is fine",
                 "Fine",
@@ -8386,7 +8390,7 @@
                 "One way to do it. “Design course leader” The person who set the task can explain the rules for it.",
                 "What happens next in this story? You hear a second opinion. Check with the person responsible. They know the setting. Who holds the original instructions or record?",
                 "Read together or silently.",
-                "The rules for coursework For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.) Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions. JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and exam body's rules.",
+                "The rules for coursework For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.) Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions. JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and exam body's rules.",
                 "AI makes practice questions for revision, which the teacher said is fine What do you do? Fine. Ask first. Don't.",
                 "What happens next in this story? A practice question is ready. You can answer it without help. Yes. Practice, allowed by the person in charge. Answer the first question without help, then check yourself.",
                 "What happens next in this story? You might delay a useful practice round. Look back at the permission already given. Asking is never wrong. Here the teacher has already said it's fine, so you can go ahead and note it.",
@@ -8518,7 +8522,7 @@
             "Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: \"If a coursework task doesn't mention AI, then I ____.\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "c2698269b00ffe37d7655817eb8a0f53c5ec015659860d1e3e2c3f7e40608780",
+          "coreFingerprint": "cfcc823d615f020c14bfedec37d1a3be15fc0572d5fe5ee2a753eb0f058bd45d",
           "coreOnly": [
             {
               "route": "together",
@@ -8554,7 +8558,7 @@
           ]
         },
         {
-          "fingerprint": "fe68bcf7cfcb36df6171d3f9f478c169891ff181f3c82bb3e51242080a8f3757",
+          "fingerprint": "8a8f2fb666075936a125f20c18f4fb9da10ad6b9d8565eae6e052aea2c8ea342",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -8765,6 +8769,7 @@
                 "Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\"",
                 "Hold it, then check somewhere else",
                 "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
+                "If I already shared it, I tell the people I sent it to that it might not be right.",
                 "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
                 "Child, choose first and explain why. Adult, read the choices without hints."
               ],
@@ -8862,7 +8867,7 @@
                 "What happens next in this story? The manager finds another view. You can watch the spin from two sides. The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.",
                 "Our hold rule Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it.",
                 "Our hold rule Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it. Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\"",
-                "Hold it, then check somewhere else If I can't tell if a picture is real, then I hold it and ask who shared it first. Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared."
+                "Hold it, then check somewhere else If I can't tell if a picture is real, then I hold it and ask who shared it first. If I already shared it, I tell the people I sent it to that it might not be right. Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared."
               ]
             },
             {
@@ -9064,6 +9069,7 @@
                 "If I have only a repost, I leave it unshared.",
                 "Provenance, not pixels",
                 "How it looks doesn't settle it. Where it came from does.",
+                "If I already shared it, I tell the people I sent it to that it might not be right.",
                 "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
                 "If a surprising post arrives, then I hold it and check somewhere else.",
                 "Young player, decide first. Adult, give them time."
@@ -9158,7 +9164,7 @@
                 "What happens next in this story? Pip finds the full recording. You can follow the ball from start to finish. Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.",
                 "Defend your call Pick one post and say it to the adult: \"It looked ____, but the trail showed ____, so I decided ____.\" Then finish: \"If a surprising post arrives, then I ____.\"",
                 "Defend your call Pick one post and say it to the adult: \"It looked ____, but the trail showed ____, so I decided ____.\" Then finish: \"If a surprising post arrives, then I ____.\" The reports support the event. I can’t tell whether this clip was edited. If I have only a repost, I leave it unshared.",
-                "Provenance, not pixels How it looks doesn't settle it. Where it came from does. Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. If a surprising post arrives, then I hold it and check somewhere else."
+                "Provenance, not pixels How it looks doesn't settle it. Where it came from does. If I already shared it, I tell the people I sent it to that it might not be right. Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. If a surprising post arrives, then I hold it and check somewhere else."
               ]
             },
             {
@@ -9575,7 +9581,7 @@
             "· Noor says she copied one fox to make a puzzle. Ask if you can show it with a puzzle label.",
             "· A label helps, but you’d still be showing it before you know how it was made. Ask Noor first."
           ],
-          "coreFingerprint": "f7c4bab7d3a126f2d843760c72aa07e6a8a76b3d0d81a3278fe5990f9c2aed6a",
+          "coreFingerprint": "ed9c66723a7daabbc8915ae64030a4c27e604118039b0f75a1bb64ed3bb81160",
           "coreOnly": [
             {
               "route": "together",
@@ -9611,7 +9617,7 @@
           ]
         },
         {
-          "fingerprint": "dbf381205d371227bd142db679b02399980b835fa6e6b0e38a9bd65f56d0c83f",
+          "fingerprint": "72cd1af94817807ef1690fade87b2c79d1e2715d864d48d37a86ab6809a6d59a",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -9818,6 +9824,7 @@
                 "Example: \"If something surprising comes, then I check when it first appeared before I share it.\"",
                 "Trace it back before sharing it on",
                 "Before I share something surprising, I check when it first appeared.",
+                "If I already shared it, I tell the people I sent it to that it might not be right.",
                 "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
                 "In a week, say your if-then plan out loud again. Can you still say it without looking?",
                 "Child, choose first and explain why. Adult, read the choices without hints."
@@ -9912,7 +9919,7 @@
                 "Teach it back Tell your grown-up how we checked the park photo. Say what we looked for and what we found. Example: \"We looked for when the photo first appeared. It was in the paper three years ago.\" Grown-up, ask one question: \"What would you have told the group?\"",
                 "Your if-then plan Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\"",
                 "Your if-then plan Finish this plan out loud: \"If something surprising comes and I want to share it, then I ...\" Example: \"If something surprising comes, then I check when it first appeared before I share it.\"",
-                "Trace it back before sharing it on Before I share something surprising, I check when it first appeared. Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. In a week, say your if-then plan out loud again. Can you still say it without looking?"
+                "Trace it back before sharing it on Before I share something surprising, I check when it first appeared. If I already shared it, I tell the people I sent it to that it might not be right. Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. In a week, say your if-then plan out loud again. Can you still say it without looking?"
               ]
             },
             {
@@ -10090,6 +10097,7 @@
                 "If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together.",
                 "Trace it back",
                 "A new caption on old footage is an easy trick to pull.",
+                "If I already shared it, I tell the people I sent it to that it might not be right.",
                 "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
                 "In a week, say your if-then plan out loud again. Can you still say it without looking?",
                 "Young player, decide first. Adult, give them time."
@@ -10177,7 +10185,7 @@
                 "Teach it back Explain to your adult how you would trace a video back. Say your steps out loud before you see ours. Example: \"Find the first time it appeared, read what it said then, and check where it was.\" Adult, ask one question: \"What would change your mind?\"",
                 "Your if-then plan What if a clip worries you? What if it’s ordinary news?",
                 "Your if-then plan What if a clip worries you? What if it’s ordinary news? If a clip rushes or worries me, I stop. I can tell a trusted adult straight away. Before passing ordinary news on, we check the date and place together.",
-                "Trace it back A new caption on old footage is an easy trick to pull. Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. In a week, say your if-then plan out loud again. Can you still say it without looking?"
+                "Trace it back A new caption on old footage is an easy trick to pull. If I already shared it, I tell the people I sent it to that it might not be right. Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. In a week, say your if-then plan out loud again. Can you still say it without looking?"
               ]
             },
             {
@@ -10531,7 +10539,7 @@
             "Write or say: \"If I've shared something and then find it was wrong, then I ...\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "8e4cfd83ef0d9008c462ac0ad2f3969271f11154d062dcbd26e48ccf119a2624",
+          "coreFingerprint": "dc4a1a5fbf701fb09e26b10753274470eb7f755539c932ced0dc54bdf464641d",
           "coreOnly": [
             {
               "route": "together",
@@ -10567,7 +10575,7 @@
           ]
         },
         {
-          "fingerprint": "0da61640d8c4303ae01be5ef57178606d89dd6532619be5f4ea4955fe30cdf08",
+          "fingerprint": "c2cd3e268fe9abd6062d12b7e4e2b915eb8d5e3f7a130af4895b925e2dccbdcc",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -11232,7 +11240,7 @@
                 "The next message might ask you to move money.",
                 "Leave the offer and get help if you’ve agreed.",
                 "Block the number and say nothing to anyone about it",
-                "Blocking is a fair step. If you said yes already, or money has come in, tell your bank now. It's not your fault. Telling an adult helps too.",
+                "Blocking is a fair step, but not the whole fix. If you said yes already, or money has come in, don't move it. Tell your bank now. Telling an adult helps too.",
                 "The number is blocked.",
                 "If you replied before, tell your bank and an adult.",
                 "Don’t move the money. Get help now if already involved.",
@@ -11284,11 +11292,11 @@
                 "The sender might answer while the bank is still unaware.",
                 "End the call and use the number on your card.",
                 "Wait and see",
-                "Quick action helps. It's not your fault. Who can act on your account?",
+                "Quick action helps, even if you feel embarrassed. Who can act on your account?",
                 "The bank might hear about the transfer late.",
                 "Use the number on your card now.",
                 "Your bank",
-                "Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.",
+                "Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also use 159 for participating banks after an unexpected financial call.",
                 "You reach the bank directly.",
                 "You can explain what moved and when.",
                 "The rehearsal room",
@@ -11355,7 +11363,8 @@
                 "Your if-then plan",
                 "Write or say: \"If a message wants my login, a code, or my bank account, then I ...\"",
                 "Never act on a link or number the message gave you",
-                "Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault.",
+                "Check through the app, website or number you already have. If money has moved, tell your bank now, even if you feel embarrassed.",
+                "With an adult, report it too. Forward scam texts to 7726 for free. Then report the fraud to Report Fraud, online or on 0300 123 2040. In Scotland, call Police Scotland on 101.",
                 "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
                 "In a week, say your if-then plan out loud again. Can you still say it without looking?",
                 "Young player, decide first. Adult, give them time."
@@ -11391,7 +11400,7 @@
                 "What happens next in this story? The next message might ask you to move money. Leave the offer and get help if you’ve agreed. Let’s try that choice again. The ask is the use of your bank account. Replying keeps the chat going.",
                 "A clue to try. Whose account would the money pass through?",
                 "One way to do it. “Don’t move the money. Get help now if already involved.” Someone else would be using your account to move money.",
-                "What happens next in this story? The number is blocked. If you replied before, tell your bank and an adult. Blocking is a fair step. If you said yes already, or money has come in, tell your bank now. It's not your fault. Telling an adult helps too.",
+                "What happens next in this story? The number is blocked. If you replied before, tell your bank and an adult. Blocking is a fair step, but not the whole fix. If you said yes already, or money has come in, don't move it. Tell your bank now. Telling an adult helps too.",
                 "What happens next in this story? The conversation stops here. You can explain the request without moving any money. If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.",
                 "Courier message Practice shop order: Tracking record AB · delivery tomorrow · no fee listed. Made up. Courier?: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours. What do you do? Leave it; check the courier's own app. Pay the fee now to get the parcel delivered. Pay a smaller amount of the fee first.",
                 "Made up · Courier?",
@@ -11414,8 +11423,8 @@
                 "What happens next in this story? The sender might answer while the bank is still unaware. End the call and use the number on your card. That's their number. Use one you already have.",
                 "A clue to try. Which of these numbers could the caller not have chosen?",
                 "One way to do it. “Your bank” Use the bank’s phone number printed on this card instead of a number from the call or message.",
-                "What happens next in this story? The bank might hear about the transfer late. Use the number on your card now. Quick action helps. It's not your fault. Who can act on your account?",
-                "What happens next in this story? You reach the bank directly. You can explain what moved and when. Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.",
+                "What happens next in this story? The bank might hear about the transfer late. Use the number on your card now. Quick action helps, even if you feel embarrassed. Who can act on your account?",
+                "What happens next in this story? You reach the bank directly. You can explain what moved and when. Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also use 159 for participating banks after an unexpected financial call.",
                 "The rehearsal room A message about a room booking arrives. Which words try to rush you? Part 1. The booking closes in a minute! Part 2. To keep the room, Part 3. send your sign-in code.",
                 "A change to the booking A text gives you a new number to call about your practice room. How will you check it? Use Up and Down to put the steps in order. 1. Call that number with an adult to check the booking. 2. Find the number you already had for the desk. 3. Leave the message. Check my order.",
                 "Use Up and Down to put the steps in order.",
@@ -11450,7 +11459,7 @@
                 "Teach it back Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words. Wages pay for your work. If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now. Adult, ask one question: \"Which number would you use?\"",
                 "Your if-then plan Write or say: \"If a message wants my login, a code, or my bank account, then I ...\"",
                 "Your if-then plan Write or say: \"If a message wants my login, a code, or my bank account, then I ...\" If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.",
-                "Never act on a link or number the message gave you Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault. Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. In a week, say your if-then plan out loud again. Can you still say it without looking?"
+                "Never act on a link or number the message gave you Check through the app, website or number you already have. If money has moved, tell your bank now, even if you feel embarrassed. With an adult, report it too. Forward scam texts to 7726 for free. Then report the fraud to Report Fraud, online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. In a week, say your if-then plan out loud again. Can you still say it without looking?"
               ]
             }
           ],
@@ -11536,7 +11545,7 @@
             "Write or say: \"If a message wants my login, a code, or my bank account, then I ...\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "f80cf0d54a119d811e907ef6d98c94c7f39fd63c2bfa538ced525713bb8e611e",
+          "coreFingerprint": "d5d9f77cfa0b394b364b50a8b61e42934f844f1ed495c2924d99c9992bc5c4b1",
           "coreOnly": [
             {
               "route": "together",
@@ -11572,7 +11581,7 @@
           ]
         },
         {
-          "fingerprint": "fb7edd6b33f02303466df2589a5cfd5408182fe8abd6706372c2d01942215a5b",
+          "fingerprint": "e6d8b2269d32e25fdcb9c7f8ff59e091401cb654e2f93ffafbd2e0fa3d0616a4",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -12263,7 +12272,7 @@
                 "Grandparent",
                 "My bank texted, I need to confirm my details with this link.",
                 "\"Let's not tap it. Let's call the number on your card together.\"",
-                "Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. It's not their fault.",
+                "Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. Anyone can be caught out, so keep it kind.",
                 "Your grandparent finds the card.",
                 "They can lead the call with you beside them.",
                 "\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"",
@@ -12398,7 +12407,7 @@
                 "What happens next in this story? Your sibling keeps the password private. You can read the help page side by side. Keep the password private and check together.",
                 "A grandparent asks you Made up. Grandparent: My bank texted, I need to confirm my details with this link. What do you do? \"Let's not tap it. Let's call the number on your card together.\". \"Tap it and fill in the form, then tell the bank afterwards if it was wrong\". \"Reply to the text and ask the sender whether it's really the bank\".",
                 "Made up · Grandparent",
-                "What happens next in this story? Your grandparent finds the card. They can lead the call with you beside them. Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. It's not their fault.",
+                "What happens next in this story? Your grandparent finds the card. They can lead the call with you beside them. Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. Anyone can be caught out, so keep it kind.",
                 "What happens next in this story? The details could go straight to the sender. Leave it closed and help find the card. Let’s try that choice again. The link came from the message.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “\"Let's not tap it. Let's call the number on your card together.\"” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
@@ -12612,7 +12621,7 @@
             "· The club has changed a plan. There’s nothing to send and no new link to follow.",
             "· That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more."
           ],
-          "coreFingerprint": "a25ec651b7cd794dd3fea90a171e245112288c0860047645407762ff36f8f133",
+          "coreFingerprint": "94421492fd4a75cd94f4a6ea41d0c4ef91320b1e25685f30a5dff9d2b5b6d2b0",
           "coreOnly": [
             {
               "route": "together",
@@ -18699,7 +18708,7 @@
         "/course/the-voice-and-the-ask/paper"
       ],
       "kind": "sources",
-      "evidence": "Review reference, check in context before sign-off. https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+      "evidence": "Read 20 Dec 2026: Age UK, AI scams (\"AI can now copy someone's voice from as little as 3 seconds of audio\"), https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/ ; Police Scotland, Voice cloning scams (call back on their usual number; agree code words), https://www.scotland.police.uk/advice/scams-and-frauds/voice-cloning-scams/ . The course says only \"a short recording\", not a number of seconds.",
       "scope": "Session 1, Together and Alongside routes, the step that names the move. Not a claim about how often it happens.",
       "owner": "KW-EDU-S1",
       "status": "pending-ben",
@@ -18733,7 +18742,7 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Review reference, check in context before sign-off. https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/",
+      "evidence": "Read 20 Dec 2026: JCQ, AI Use in Assessments (revised 20 Nov 2026), https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ . Misuse is malpractice; sanctions for plagiarism or a false declaration can include disqualification; students keep prompts and AI output in a non-editable form (such as a screenshot), explain how they used it and submit it with the work, and keep the original if AI modified their work.",
       "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
@@ -18741,7 +18750,7 @@
     },
     {
       "id": "CLM-2701",
-      "wording": "Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions.",
+      "wording": "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions.",
       "sources": [
         "components/course/sessions/session-05.ts"
       ],
@@ -18750,7 +18759,7 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Review reference, check in context before sign-off. https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/",
+      "evidence": "Read 20 Dec 2026: JCQ, AI Use in Assessments (revised 20 Nov 2026), https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ . Misuse is malpractice; sanctions for plagiarism or a false declaration can include disqualification; students keep prompts and AI output in a non-editable form (such as a screenshot), explain how they used it and submit it with the work, and keep the original if AI modified their work.",
       "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
@@ -18767,11 +18776,131 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Review reference, check in context before sign-off. https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/",
+      "evidence": "Read 20 Dec 2026: JCQ, AI Use in Assessments (revised 20 Nov 2026), https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/ . Misuse is malpractice; sanctions for plagiarism or a false declaration can include disqualification; students keep prompts and AI output in a non-editable form (such as a screenshot), explain how they used it and submit it with the work, and keep the original if AI modified their work.",
       "scope": "Session 5 Hard cases (ages 15 to 18) reading step, England JCQ coursework. Hedged in the text: rules change, check your own school's rules.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "JCQ changes its AI guidance, or 18 Dec 2027, whichever is first."
+    },
+    {
+      "id": "CLM-2933",
+      "wording": "If you can, call from a different phone.",
+      "sources": [
+        "components/course/session-01.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Read 20 Dec 2026: NatWest, Vishing (\"Use a different phone, in case the fraudster has kept the line open\"), https://www.natwest.com/business/security/vishing.html",
+      "scope": "Session 1 Hard cases (15 to 18), the bank-callback contacts step. Hedged with \"if you can\".",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2934",
+      "wording": "With an adult, report it too. Forward scam texts to 7726 for free. Then report the fraud to Report Fraud, online or on 0300 123 2040. In Scotland, call Police Scotland on 101.",
+      "sources": [
+        "components/course/sessions/session-08.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Read 20 Dec 2026: Ofcom, What to do about a scam call, text or message (updated 24 Aug 2026): forward texts to 7726, free; \"Report to Report Fraud online or by calling 0300 123 2040. In Scotland, report to Police Scotland on 101.\" https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message ; Take Five to Stop Fraud, https://www.takefive-stopfraud.org.uk/",
+      "scope": "Session 8 Hard cases (15 to 18) ending screen, paper and speech.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Report Fraud, 7726 or the Police Scotland route changes, or 20 Dec 2027, whichever is first."
+    },
+    {
+      "id": "CLM-2935",
+      "wording": "Blocking is a fair step, but not the whole fix. If you said yes already, or money has come in, don't move it. Tell your bank now. Telling an adult helps too.",
+      "sources": [
+        "components/course/sessions/session-08.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "sources",
+      "evidence": "Read 20 Dec 2026: National Crime Agency, Money muling (break off contact, don't receive or move any money, ask someone you trust), https://nationalcrimeagency.gov.uk/what-we-do/crime-threats/fraud-and-economic-crime/money-muling . Replaces \"It's not your fault\" in the mule case, which the NCA wording does not support: moving money for others is a crime even when the person is also being exploited.",
+      "scope": "Session 8 Hard cases (15 to 18) job-offer case and the money-has-moved contacts step, including \"Quick action helps, even if you feel embarrassed\" and \"Tell them everything, even if you're worried\".",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-2936",
+      "wording": "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
+      "sources": [
+        "components/course/session-01.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Recovery step added by the 20 Dec 2026 advice audit. Matches Police Scotland and Ofcom advice to act and report quickly; it promises nothing about getting money back.",
+      "scope": "Session 1 ending screen, all routes, paper and speech.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the rule it follows changes."
+    },
+    {
+      "id": "CLM-2937",
+      "wording": "If I already typed it in, I tell my grown-up straight away. We can look at deleting it together.",
+      "sources": [
+        "components/course/sessions/session-04.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Recovery step added by the 20 Dec 2026 advice audit, matching the 12 to 18 routes (\"If you already sent details, stop and tell a trusted adult. Check how to remove them together.\"). Says \"look at\", not that deletion is always possible.",
+      "scope": "Session 4 Together (8 to 11) ending screen, paper and speech.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the rule it follows changes."
+    },
+    {
+      "id": "CLM-2938",
+      "wording": "If I already shared it, I tell the people I sent it to that it might not be right.",
+      "sources": [
+        "components/course/sessions/session-06.ts",
+        "components/course/sessions/session-07.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Recovery step added by the 20 Dec 2026 advice audit for the Together and Alongside routes; the Hard cases route already has \"I delete it, say so, and share the correction.\"",
+      "scope": "Sessions 6 and 7, Together and Alongside ending screens, paper and speech.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the rule it follows changes."
+    },
+    {
+      "id": "CLM-2939",
+      "wording": "Anyone can be caught out, so keep it kind.",
+      "sources": [
+        "components/course/sessions/session-09.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces \"It's not their fault\" (20 Dec 2026 advice audit): a supportive line that makes no claim about blame. Age UK: AI scams can fool anyone, https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/",
+      "scope": "Session 9 Hard cases (15 to 18), the grandparent link case.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the case changes."
     },
     {
       "id": "CLM-2451",
@@ -18790,7 +18919,7 @@
         "/course/our-family-plan/paper"
       ],
       "kind": "sources",
-      "evidence": "Review reference, check in context before sign-off. https://stopscamsuk.org.uk/our-programmes/159-phone-number/",
+      "evidence": "Read 20 Dec 2026: Stop Scams UK, 159 (connects you to your bank's fraud line; participating banks and phone providers only), https://stopscamsuk.org.uk/campaign/get-help-now/",
       "scope": "Participating banks after unexpected financial calls. Sessions 1, 8 and 10 including paper and speech.",
       "owner": "KW-EDU-S3",
       "status": "pending-ben",
@@ -18827,7 +18956,7 @@
         "/course/our-family-plan/paper"
       ],
       "kind": "boundary",
-      "evidence": "Review reference, check in context before sign-off. https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message",
+      "evidence": "Read 20 Dec 2026: Ofcom, Phone spoof scam (\"Scammers can change their caller ID\"; contact the person on a number you already have), https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/phone-spoof-scam ; Ofcom, What to do about a scam call, text or message, https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message",
       "scope": "Familiar sender scenarios in sessions 9 and 10, including player, read aloud and paper.",
       "owner": "KW-EDU-S4",
       "status": "pending-ben",

@@ -138,6 +138,7 @@ export const ROUTES: readonly Route[] = [
           "Your never-goes-in list is on paper, in your words.",
           "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
           "If an AI app asks me for something on our list, then I stop and show my grown-up.",
+          "If I already typed it in, I tell my grown-up straight away. We can look at deleting it together.",
         ],
       },
     ],

@@ -424,7 +424,7 @@ Now you are the one being asked. The adult plays each family member.
 - "Tap it and fill in the form, then tell the bank afterwards if it was wrong"
 - "Reply to the text and ask the sender whether it's really the bank"
 
-**After the choice.** Let the child try again if needed. Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. It's not their fault.
+**After the choice.** Let the child try again if needed. Yes. A number you already have. If they already tapped it or sent details, tell the bank straight away. Anyone can be caught out, so keep it kind.
 
 **The adult asks you**
 

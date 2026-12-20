@@ -181,6 +181,8 @@ Already in the phone before today: Pine Path Walks and A friend who walks that w
 
 Before I share something surprising, I check when it first appeared.
 
+If I already shared it, I tell the people I sent it to that it might not be right.
+
 Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.
 
 In a week, say your if-then plan out loud again. Can you still say it without looking?
@@ -327,6 +329,8 @@ Already in the phone before today: Pebble Branch librarian and A friend who goes
 **Trace it back** (ending)
 
 A new caption on old footage is an easy trick to pull.
+
+If I already shared it, I tell the people I sent it to that it might not be right.
 
 Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.
 

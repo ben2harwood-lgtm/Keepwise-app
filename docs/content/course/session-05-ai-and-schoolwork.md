@@ -216,7 +216,7 @@ tomorrow: "For [this task], may I use AI to [this one thing]?" Then the plan: "I
 
 **Paid coursework offer:** "Message the seller to ask what it covers" is a no, not a partial: replying keeps the chat going. Leave the offer and ask the teacher for real help.
 
-Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions.
+Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions.
 
 ## A week later
 

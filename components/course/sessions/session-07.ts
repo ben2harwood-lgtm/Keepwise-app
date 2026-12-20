@@ -148,6 +148,7 @@ export const ROUTES: readonly Route[] = [
         title: "Trace it back before sharing it on",
         body: [
           "Before I share something surprising, I check when it first appeared.",
+          "If I already shared it, I tell the people I sent it to that it might not be right.",
           "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
           RETURN_HOOK,
         ],
@@ -303,6 +304,7 @@ export const ROUTES: readonly Route[] = [
         title: "Trace it back",
         body: [
           "A new caption on old footage is an easy trick to pull.",
+          "If I already shared it, I tell the people I sent it to that it might not be right.",
           "Mission this week. Pick a person and a day. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared.",
           RETURN_HOOK,
         ],

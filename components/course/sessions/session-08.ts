@@ -365,7 +365,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
-          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step. If you said yes already, or money has come in, tell your bank now. It's not your fault. Telling an adult helps too.",
+          hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. If you said yes already, or money has come in, don't move it. Tell your bank now. Telling an adult helps too.",
             ["The number is blocked.", "If you replied before, tell your bank and an adult."]),
           ok("Don’t move the money. Get help now if already involved.", "If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
@@ -413,11 +413,11 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {
-            label: "Wait and see", outcome: "stay", feedback: "Quick action helps. It's not your fault. Who can act on your account?",
+            label: "Wait and see", outcome: "stay", feedback: "Quick action helps, even if you feel embarrassed. Who can act on your account?",
             consequence: ["The bank might hear about the transfer late.", "Use the number on your card now."],
           },
           {
-            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.",
+            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also use 159 for participating banks after an unexpected financial call.",
             consequence: ["You reach the bank directly.", "You can explain what moved and when."],
           },
         ],
@@ -462,7 +462,8 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Never act on a link or number the message gave you",
         body: [
-          "Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault.",
+          "Check through the app, website or number you already have. If money has moved, tell your bank now, even if you feel embarrassed.",
+          "With an adult, report it too. Forward scam texts to 7726 for free. Then report the fraud to Report Fraud, online or on 0300 123 2040. In Scotland, call Police Scotland on 101.",
           "Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.",
           RETURN_HOOK,
         ],

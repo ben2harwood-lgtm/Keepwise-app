@@ -177,6 +177,7 @@ export const ROUTES: readonly Route[] = [
         title: "Hold it, then check somewhere else",
         body: [
           "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
+          "If I already shared it, I tell the people I sent it to that it might not be right.",
           "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
         ],
       },
@@ -345,6 +346,7 @@ export const ROUTES: readonly Route[] = [
         title: "Provenance, not pixels",
         body: [
           "How it looks doesn't settle it. Where it came from does.",
+          "If I already shared it, I tell the people I sent it to that it might not be right.",
           "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],

@@ -104,6 +104,8 @@ good use."
 **Ending screen:** "Your never-goes-in list is on paper, in your words."
 Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.
 
+**Recovery line:** "If I already typed it in, I tell my grown-up straight away. We can look at deleting it together."
+
 ---
 
 ## Route B: Alongside (12 to 14)

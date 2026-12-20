@@ -347,7 +347,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 **Adult notes.**
 
-- If money or a login has ever gone to a message in real life, say: "Tell the bank now. It's not your fault, and it happens to careful people." Don't ask them to explain how.
+- If money or a login has ever gone to a message in real life, say: "Tell the bank now. You did the right thing telling me, and this happens to careful people." Don't ask them to explain how.
 - Keep it light: the job offer case is about what the job asks, not about being gullible.
 - Stop at any point. Skip the job offer case if it feels too close to home, and come back later.
 
@@ -433,7 +433,7 @@ Scene card: The number for your bank is printed on the back of your card. The me
 - Wait and see
 - Your bank
 
-**After the check.** Yes. Tell your bank now, using the number on your card. It's not your fault. You can also use 159 for participating banks after an unexpected financial call.
+**After the check.** Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also use 159 for participating banks after an unexpected financial call.
 
 **Teach it back** (say it out loud first)
 
@@ -474,7 +474,9 @@ Already in the phone before today: Café payroll office and A colleague on the s
 
 **Never act on a link or number the message gave you** (ending)
 
-Check through the app, website or number you already have. If money has moved, tell your bank now. It's not your fault.
+Check through the app, website or number you already have. If money has moved, tell your bank now, even if you feel embarrassed.
+
+With an adult, report it too. Forward scam texts to 7726 for free. Then report the fraud to Report Fraud, online or on 0300 123 2040. In Scotland, call Police Scotland on 101.
 
 Mission this week. Pick a person and a day. Use a pretend sign-in card. If a person asks for the code, share nothing and get help.
 

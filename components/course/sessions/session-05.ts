@@ -367,7 +367,7 @@ export const ROUTES: readonly Route[] = [
         title: "The rules for coursework",
         body: [
           "For coursework under JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
-          "Keep the prompts and output in a form you can’t edit. Record the tool, date and how you used it. Follow your centre’s instructions.",
+          "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. If AI changed your work, keep your original too. Follow your centre’s instructions.",
           "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and exam body's rules.",
         ],
       },

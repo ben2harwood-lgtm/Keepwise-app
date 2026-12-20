@@ -136,7 +136,7 @@ it("keeps the day, place, study and payment evidence visible before acting", () 
   expect(data(7)).toContain("Use today’s report and check tomorrow’s service separately");
   expect(data(2)).toContain("This practice catalogue doesn’t show the article.");
   expect(data(4)).toContain("If you already sent details, stop and tell a trusted adult.");
-  expect(data(5)).toContain("Keep the prompts and output in a form you can’t edit.");
+  expect(data(5)).toContain("Keep the prompts and output in a form you can’t edit, such as a screenshot.");
   const courier = routes[7][2].steps.find(s => s.title === "Courier message")!;
   expect(stepSpeech(courier,false)).toContain("Tracking record AB");
   expect(data(8)).toContain("If I agreed, shared details or received money");
