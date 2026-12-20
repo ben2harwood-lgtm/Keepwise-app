@@ -10,7 +10,7 @@ import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
-import { guideTemplateClaim } from "../../lib/trust/claims";
+import { guideTemplateClaim, templateClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
@@ -36,6 +36,8 @@ function SourceList({ heading, links, showDates = true }: { heading: string; lin
  * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
  * source and device records, and links to the pages consulted.
  */
+const URGENT = "Something happened? Get urgent help";
+
 export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshness?: boolean }) {
   const area = guideArea(guide);
   return (
@@ -56,6 +58,10 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
               )}
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
+            {/* Urgent help comes before the summary and details on every guide (Astra round 6, S5). */}
+            {templateClaim(URGENT, "components/guides/GuidePage.tsx", "/guides/[slug]") && (
+              <p className={styles.urgent}><Link href="/emergency">{URGENT}</Link></p>
+            )}
             <p className={styles.lede}>{guide.summary}</p>
             <GuideDetails guide={guide} freshness={showFreshness && (
               <FreshnessMark guide={guide} page={`/guides/${guide.slug}`} />

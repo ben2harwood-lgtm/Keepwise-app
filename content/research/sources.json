@@ -1642,7 +1642,7 @@
         },
         {
           "id": "u16-notify",
-          "statement": "If approved, services with more than one million average monthly UK users that assess themselves as covered must notify Ofcom by 29 April 2027.",
+          "statement": "If approved, regulated user-to-user services averaging more than one million monthly active UK users when this rule starts must assess whether they need to notify Ofcom. Those that qualify must notify Ofcom in writing. Both steps are due by 29 April 2027.",
           "question": "Which services must tell Ofcom?",
           "population": "Services above one million average monthly active UK users",
           "geography": "UK",

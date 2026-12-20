@@ -33,6 +33,16 @@
   letter-spacing: var(--kw-tracking-display);
 }
 
+.urgent {
+  margin: var(--kw-space-4) 0 0;
+  font-weight: 600;
+}
+
+.urgent a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .lede {
   max-width: var(--kw-measure);
   margin: var(--kw-space-5) 0 0;

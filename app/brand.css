@@ -261,6 +261,16 @@ svg {
   letter-spacing: -0.02em;
 }
 
+.urgent-line {
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+
+.urgent-line a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .page-lede {
   font-size: 20px;
   line-height: 1.45;

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Mdx } from "@/components/Mdx";
 import type { ContentDoc } from "@/lib/content";
+import { templateClaim } from "@/lib/trust/claims";
+
+const DANGER = "If anyone is in immediate danger, call 999.";
+const URGENT = "Something happened? Get urgent help";
 
 /**
  * Shared renderer for a single library document: title, the "last updated /
@@ -25,6 +29,14 @@ export function ContentArticle({
             <Link href={backHref}>{backLabel}</Link> &nbsp;/&nbsp; {kicker}
           </p>
           <h1 className="page-title">{doc.title}</h1>
+          {/* The first 999 comes before the summary and labels on incident pages; other pages get a direct link to
+              urgent help (Astra round 6, S5). Each line shows only once Ben has signed it off. */}
+          {doc.type === "playbook" && templateClaim(DANGER, "components/ContentArticle.tsx", "/library/playbooks/[slug]") && (
+            <p className="urgent-line">If anyone is in immediate danger, <a href="tel:999">call 999</a>.</p>
+          )}
+          {doc.type === "platform" && templateClaim(URGENT, "components/ContentArticle.tsx", "/library/platforms/[slug]") && (
+            <p className="urgent-line"><Link href="/emergency">{URGENT}</Link></p>
+          )}
           {doc.summary && <p className="page-lede">{doc.summary}</p>}
           <div className="trust-rail">
             {doc.type === "platform" && doc.body.trim() && <span className="chip">Full guide</span>}
