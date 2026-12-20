@@ -14979,6 +14979,8 @@
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
       "id": "CLM-4900",
       "wording": "Snapchat users can unpin or remove its My AI chatbot from their Chat feed.",
       "sources": ["content/research/library/official-help.json"],
