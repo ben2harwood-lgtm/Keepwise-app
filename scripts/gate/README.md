@@ -95,6 +95,29 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, nothing
   calls `/api/account/membership` (it talks to the payment provider), and the gate never presses a button.
 
+## Dark routes (404 until released)
+
+The browser job builds with `LAUNCH_ALL=1`, but a page built dark behind a default-off flag still answers 404 there.
+Such a page goes in `darkRoutes` in `config.json`, with a reason naming the flag that keeps it dark. A key ending in
+`/` covers only the pages below it. This is Tier 1, because the gate still checks the route:
+
+- It must answer exactly 404 in every view. Nothing else is scored, and the report marks it "dark until released".
+- A listed route that serves a page (it was released, or its flag now defaults on) fails until it is taken off the list.
+- A listed route, or key, that is on the launch list (`lib/launch.ts`) fails, in the unit tests and in the browser job.
+- A key without a reason fails.
+- Every route not listed still fails on any 404, member routes included. Member routes never go in `notYetGated`.
+
+A PR that builds a page dark adds one line, for example:
+
+```json
+"darkRoutes": {
+  "$comment": "...",
+  "/library/app-cards": "App cards (KW-APPCARDS): 404 unless APP_CARDS_PREVIEW=1 on a test server (lib/appcards/flag.ts), until Ben releases it."
+}
+```
+
+When the page is released, the same PR that adds it to the launch list or turns its flag on removes its line.
+
 ## Exceptions
 
 - `claims-allow.json`: a real deadline or a sourced line that trips a rule. Legal copy, so Tier 2.

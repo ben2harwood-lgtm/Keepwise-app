@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can choose a proportionate action that avoids circulating a fictional harmful item.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What helped the person in the story? Who could the character tell if the chat kept going? Say your plan aloud to someone."
         ]
       }
     ],
@@ -107,7 +110,7 @@
   "nodes": [
     {
       "id": "group",
-      "prompt": "A fictional group wants everyone to forward a harmful item about someone in the group. The item is omitted. You can leave this practice at any point. What could the character do?",
+      "prompt": "Recall first: what is one thing you can do in a group chat that does not pass a hurtful post on? A fictional group wants everyone to forward a harmful item about someone in the group. The item is omitted. You can leave this practice at any point. What could the character do?",
       "choices": [
         {
           "id": "amplify",
@@ -126,20 +129,20 @@
           "kind": "alternative"
         },
         {
-          "id": "support",
-          "text": "Check in with the person privately and ask what would help.",
-          "feedback": "This can offer support without repeating the item. Respect their preference about replying.",
-          "nextNodeId": "supported",
-          "rationale": "Private, optional support preserves the person’s choice.",
-          "kind": "preferred"
-        },
-        {
           "id": "report",
           "text": "Use the platform’s official report route without forwarding.",
           "feedback": "A directly relevant report is an option if the character can find the route. A moderator decides the outcome.",
           "nextNodeId": "supported",
           "rationale": "Use the original platform context and avoid circulation.",
           "kind": "alternative"
+        },
+        {
+          "id": "support",
+          "text": "Check in with the person privately and ask what would help.",
+          "feedback": "This can offer support without repeating the item. Respect their preference about replying.",
+          "nextNodeId": "supported",
+          "rationale": "Private, optional support preserves the person’s choice.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -165,6 +168,14 @@
           "nextNodeId": "help",
           "rationale": "Adult support is appropriate when the person wants help deciding.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-comment",
+          "text": "Reply in the group that the post is unkind.",
+          "kind": "uncertain",
+          "nextNodeId": "help",
+          "feedback": "Speaking up takes courage and can also bring more attention to the post. Checking in with the person privately, or telling a trusted adult, is a next step to try.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -176,7 +187,7 @@
       "prompt": "The character left",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Leaving stopped their participation and did not decide what happened elsewhere.",
+      "feedback": "Leaving stopped their participation and did not decide what happened elsewhere. Your plan: If a group asks me to forward something hurtful, then I do not forward it and I check in with the person or tell a trusted adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -184,7 +195,7 @@
       "prompt": "A proportionate option chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The character chose private support or a relevant official route while keeping the item out of a new audience.",
+      "feedback": "The character chose private support or a relevant official route while keeping the item out of a new audience. Your plan: If a group asks me to forward something hurtful, then I do not forward it and I check in with the person or tell a trusted adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -192,7 +203,7 @@
       "prompt": "Pause for support",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "The character stopped practice and chose to ask a trusted adult. UK young people can also find support through Childline.",
+      "feedback": "The character stopped practice and chose to ask a trusted adult. UK young people can also find support through Childline. Your plan: If a group asks me to forward something hurtful, then I do not forward it and I check in with the person or tell a trusted adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

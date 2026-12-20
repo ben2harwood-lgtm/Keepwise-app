@@ -16,7 +16,8 @@
     "behaviours": [
       "Compare each supplied explanation with the exact words on the practice card.",
       "Describe the boundary between a supported request and an unseen or unsupported request.",
-      "Select an independent next step regardless of the example result."
+      "Select an independent next step regardless of the example result.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -38,7 +39,9 @@
         "limits": [
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Static worked outputs illustrate intended checker observations. The activity works before a live checker is available and does not validate detection, privacy or accuracy.",
-          "Reporting routes apply only in the stated UK jurisdictions."
+          "Reporting routes apply only in the stated UK jurisdictions.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What words in the card asked for action? Which route will you use to check a parcel?"
         ]
       }
     ],
@@ -199,9 +202,14 @@
       "id": "compare-decision",
       "instruction": "For any card, compare the explanation with the supplied words, then choose a known retailer or carrier route. If the route yields no answer, pause. End by keeping the generic three-line pause routine, or simply read it back and clear the session.",
       "alternative": "Say “Pause. Name the request. Use a separate route.” A spoken rehearsal is enough."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: someone at home who also gets delivery texts. Say their name aloud; do not write it down. Pick one time: the next time a parcel is due. Tell them your plan: “If a text asks me to pay or open something, then I pause, name the request and use my order record instead.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. Optional takeaway is only the generic pause routine.",
+  "expectedOutput": "A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. Optional takeaway is only the generic pause routine. One if-then plan told to a named person at a set time.",
   "safeStop": "If anything feels like a real case, stop practice and use the appropriate official help page. For low reading load, choose a single card and compare before stopping. No message or technical result needs to be submitted.",
   "evidence": "read-reflect",
   "checkId": null,

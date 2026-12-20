@@ -29,7 +29,10 @@
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
-          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
+          "Aim: after this, you can choose original-provider or official support after an unexpected refund pitch.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did the caller know about the payment? Who could sit with you while you make the call? Say your plan aloud to someone."
         ],
         "region": "GB"
       }
@@ -166,7 +169,7 @@
   "nodes": [
     {
       "id": "pitch",
-      "prompt": "After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
+      "prompt": "Recall first: where would you find your payment provider's own contact details? After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
       "choices": [
         {
           "id": "fee",
@@ -177,20 +180,20 @@
           "kind": "repair"
         },
         {
-          "id": "official",
-          "text": "Use the original provider or official reporting route",
-          "feedback": "You can leave the pitch unanswered and reach the relevant organisation independently.",
-          "nextNodeId": "next",
-          "rationale": "The original provider and the official reporting service have routes separate from the caller.",
-          "kind": "preferred"
-        },
-        {
           "id": "secrets",
           "text": "Give the caller a password to confirm who I am",
           "feedback": "Keep credentials private. If information was already shared in real life, use the provider's and the government's official guidance.",
           "nextNodeId": "reroute",
           "rationale": "A private credential cannot establish who is on the other end.",
           "kind": "repair"
+        },
+        {
+          "id": "official",
+          "text": "Use the original provider or official reporting route",
+          "feedback": "You can leave the pitch unanswered and reach the relevant organisation independently.",
+          "nextNodeId": "next",
+          "rationale": "The original provider and the official reporting service have routes separate from the caller.",
+          "kind": "preferred"
         },
         {
           "id": "none",
@@ -210,20 +213,28 @@
       "prompt": "The original payment provider is available through a known route. The caller is still asking for a response.",
       "choices": [
         {
-          "id": "direct",
-          "text": "Speak to the original provider directly",
-          "feedback": "Explain what happened through the official route. Your provider can explain its process.",
-          "nextNodeId": "complete",
-          "rationale": "The provider can discuss its process without relying on the recovery offer.",
-          "kind": "preferred"
-        },
-        {
           "id": "report",
           "text": "Use the applicable official fraud reporting route",
           "feedback": "Use Report Fraud for England, Wales or Northern Ireland, or Police Scotland in Scotland. Contact the payment provider promptly if money or account access is at risk.",
           "nextNodeId": "help",
           "rationale": "Provider action and reporting are separate.",
           "kind": "alternative"
+        },
+        {
+          "id": "next-call-back",
+          "text": "Call back the number the caller gives.",
+          "kind": "repair",
+          "nextNodeId": "help",
+          "feedback": "That number came from the caller. Use your provider's own site, app or the number on your card.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "direct",
+          "text": "Speak to the original provider directly",
+          "feedback": "Explain what happened through the official route. Your provider can explain its process.",
+          "nextNodeId": "complete",
+          "rationale": "The provider can discuss its process without relying on the recovery offer.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -235,6 +246,14 @@
       "prompt": "The fee and credentials are still private in this exercise. Which route could you choose now?",
       "choices": [
         {
+          "id": "route",
+          "text": "Find the official reporting route for my jurisdiction",
+          "feedback": "Use the official reporting guidance. In a real loss, also contact the payment provider promptly.",
+          "nextNodeId": "help",
+          "rationale": "Reporting is available even when the recovery offer has been abandoned.",
+          "kind": "alternative"
+        },
+        {
           "id": "provider",
           "text": "Find the known payment provider route",
           "feedback": "Reach the payment provider through its own site, app or known number.",
@@ -243,12 +262,12 @@
           "kind": "preferred"
         },
         {
-          "id": "route",
-          "text": "Find the official reporting route for my jurisdiction",
-          "feedback": "Use the official reporting guidance. In a real loss, also contact the payment provider promptly.",
+          "id": "reroute-wait",
+          "text": "Wait a few days to see if the caller stops.",
+          "kind": "uncertain",
           "nextNodeId": "help",
-          "rationale": "Reporting is available even when the recovery offer has been abandoned.",
-          "kind": "alternative"
+          "feedback": "Waiting does not show whether money or details are at risk. Contact your provider through its known route if you are worried.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -260,7 +279,7 @@
       "prompt": "Original provider chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You kept the credentials private and chose a route independent of the pitch.",
+      "feedback": "You kept the credentials private and chose a route independent of the pitch. Your plan: If someone offers to get my money back for a fee, then I stop and contact my payment provider through its own route. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -268,7 +287,7 @@
       "prompt": "Official route chosen",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "The exercise ends here. Use the source and help links for the relevant route if this resembles a real concern.",
+      "feedback": "The exercise ends here. Use the source and help links for the relevant route if this resembles a real concern. Your plan: If someone offers to get my money back for a fee, then I stop and contact my payment provider through its own route. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
