@@ -103,7 +103,7 @@ it.each([undefined, "", "r0", "r1", "r2", " R3 "])("keeps account creation and d
         headers: { "user-agent": ua },
       })).status;
       const signIn = status("/sign-in");
-      expect(signIn).toBe(release && release !== "r0" ? 200 : 404);
+      expect(signIn).toBe(release?.trim().toLowerCase() === "r1" ? 200 : 404); // Unsupported releases (r2, R3) fail closed (PR 352).
       for (const path of ["/auth/request", "/library/household", "/account/delete", "/auth/delete-account"]) {
         expect(status(path), path).toBe(signIn);
       }

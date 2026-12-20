@@ -152,6 +152,8 @@ async function MemberHome() {
 
         <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
 
+        <EveningJourneys />
+
         {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
           <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
           <div className="card-grid">
