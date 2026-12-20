@@ -31,7 +31,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can interpret credential status independently from the truth of the pictured event.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did each card tell you, and what did it leave open? How would you explain the difference to someone else? Say your plan aloud to someone."
         ]
       }
     ],
@@ -113,8 +116,16 @@
   "nodes": [
     {
       "id": "card-a",
-      "prompt": "Fictional Card A depicts a library clock captioned ‘The library opened early.’ Its credential passed the checker’s signature and asset checks. The signed statement records an image export. What can you conclude?",
+      "prompt": "Recall first: what is the difference between 'this file has a credential' and 'this event happened'? Fictional Card A depicts a library clock captioned ‘The library opened early.’ Its credential passed the checker’s signature and asset checks. The signed statement records an image export. What can you conclude?",
       "choices": [
+        {
+          "id": "truth",
+          "text": "The opening time is confirmed by the credential",
+          "feedback": "The statement concerns an export. It does not record when the library opened. Keep the timing claim open.",
+          "nextNodeId": "card-b",
+          "rationale": "Validity does not extend the scope of the signed statement.",
+          "kind": "repair"
+        },
         {
           "id": "valid",
           "text": "The credential is valid for this copy. The opening time needs evidence",
@@ -124,12 +135,12 @@
           "kind": "preferred"
         },
         {
-          "id": "truth",
-          "text": "The opening time is confirmed by the credential",
-          "feedback": "The statement concerns an export. It does not record when the library opened. Keep the timing claim open.",
+          "id": "wait-notice",
+          "text": "I need a dated library notice before I say anything about the clock.",
+          "kind": "uncertain",
           "nextNodeId": "card-b",
-          "rationale": "Validity does not extend the scope of the signed statement.",
-          "kind": "repair"
+          "feedback": "Waiting for a dated notice is a good habit for the opening time. The credential can still tell you something about this copy, so read what the signed statement says it covers.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -141,20 +152,28 @@
       "prompt": "Fictional Card B is a copy in a supported format. The check completed and found no credential in this copy. How do you describe the result?",
       "choices": [
         {
-          "id": "absent",
-          "text": "Absent in the copy checked",
-          "feedback": "This check found no credential in this copy. Whether another copy has a credential remains open.",
-          "nextNodeId": "card-c",
-          "rationale": "The check completed and its absence result has limited scope.",
-          "kind": "preferred"
-        },
-        {
           "id": "fake",
           "text": "The picture must have been generated",
           "feedback": "The check found no credential. It says nothing conclusive about how this picture was made.",
           "nextNodeId": "card-c",
           "rationale": "Credentials are optional and may be missing from copies.",
           "kind": "repair"
+        },
+        {
+          "id": "say-nothing",
+          "text": "The check cannot tell me anything about this copy.",
+          "kind": "uncertain",
+          "nextNodeId": "card-c",
+          "feedback": "It tells you one thing: no credential was found in this copy. Say that, and keep the question about other copies open.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "absent",
+          "text": "Absent in the copy checked",
+          "feedback": "This check found no credential in this copy. Whether another copy has a credential remains open.",
+          "nextNodeId": "card-c",
+          "rationale": "The check completed and its absence result has limited scope.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -166,20 +185,20 @@
       "prompt": "Fictional Card C contains a credential but its binding to this file failed. The same checker says it cannot open an alternate file format. How should you label the two results?",
       "choices": [
         {
-          "id": "separate",
-          "text": "Invalid for this copy. Unavailable for the alternate file",
-          "feedback": "A check failed for this copy. The other format could not be inspected. Neither result establishes what happened at the library.",
-          "nextNodeId": "done",
-          "rationale": "A failed check and an unavailable check reflect different evidence.",
-          "kind": "preferred"
-        },
-        {
           "id": "both",
           "text": "Both files have invalid credentials",
           "feedback": "Only the inspected copy has a failed binding check. The alternate could not be checked, so its credential status remains unavailable.",
           "nextNodeId": "done",
           "rationale": "An unavailable check provides no validation result.",
           "kind": "repair"
+        },
+        {
+          "id": "separate",
+          "text": "Invalid for this copy. Unavailable for the alternate file",
+          "feedback": "A check failed for this copy. The other format could not be inspected. Neither result establishes what happened at the library.",
+          "nextNodeId": "done",
+          "rationale": "A failed check and an unavailable check reflect different evidence.",
+          "kind": "preferred"
         },
         {
           "id": "unknown",
@@ -199,7 +218,7 @@
       "prompt": "Describe the credential and the claim separately",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Valid, invalid, absent and unavailable each describe a different check state. The depicted event still needs evidence.",
+      "feedback": "Valid, invalid, absent and unavailable each describe a different check state. The depicted event still needs evidence. Your plan: If a picture comes with a credential result, then I say what the check covered and look for a dated notice about the event. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -207,7 +226,7 @@
       "prompt": "Leave the opening time unknown",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Use a dated announcement from the library if you need to check the claim.",
+      "feedback": "Use a dated announcement from the library if you need to check the claim. Your plan: If a picture comes with a credential result, then I say what the check covered and look for a dated notice about the event. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

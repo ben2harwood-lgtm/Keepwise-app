@@ -28,7 +28,10 @@
         "limits": [
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
-          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Aim: after this, you can offer a useful check while the adult chooses how much to show.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did the adult stay in charge? What would you say if they changed their mind? Say your plan aloud to someone."
         ],
         "region": "GB"
       }
@@ -119,16 +122,8 @@
   "nodes": [
     {
       "id": "text",
-      "prompt": "An older adult asks for a second opinion about a text that claims to be from a delivery company. They would like to keep the rest of the inbox private. What do you offer?",
+      "prompt": "Recall first: what is one way to help someone and leave them in charge? An older adult asks for a second opinion about a text that claims to be from a delivery company. They would like to keep the rest of the inbox private. What do you offer?",
       "choices": [
-        {
-          "id": "inbox",
-          "text": "Ask to see the whole inbox",
-          "feedback": "The adult asked for help with one message. Start by asking what part they would like to discuss.",
-          "nextNodeId": "scope",
-          "rationale": "The full inbox would bring in unrelated information.",
-          "kind": "repair"
-        },
         {
           "id": "ask",
           "text": "Ask if they want to show only the relevant words",
@@ -136,6 +131,14 @@
           "nextNodeId": "scope",
           "rationale": "This respects the adult's stated boundary.",
           "kind": "preferred"
+        },
+        {
+          "id": "inbox",
+          "text": "Ask to see the whole inbox",
+          "feedback": "The adult asked for help with one message. Start by asking what part they would like to discuss.",
+          "nextNodeId": "scope",
+          "rationale": "The full inbox would bring in unrelated information.",
+          "kind": "repair"
         },
         {
           "id": "takeover",
@@ -163,20 +166,28 @@
       "prompt": "The adult says they would prefer to read the request aloud with the identifying details left out.",
       "choices": [
         {
-          "id": "check",
-          "text": "Listen and offer a separate route to the delivery company",
-          "feedback": "Use the company's independently found site or known app. The adult decides whether to use it.",
-          "nextNodeId": "complete",
-          "rationale": "The independent source addresses the request without expanding the sharing.",
-          "kind": "preferred"
-        },
-        {
           "id": "stop",
           "text": "Offer the option to stop or check later",
           "feedback": "Leaving the choice open respects the adult's pace.",
           "nextNodeId": "unclear",
           "rationale": "A pause is a valid answer when the adult is unsure.",
           "kind": "alternative"
+        },
+        {
+          "id": "scope-screenshot",
+          "text": "Ask them to send me a screenshot to look at later.",
+          "kind": "alternative",
+          "nextNodeId": "unclear",
+          "feedback": "A screenshot can work if they choose to send one. Ask first, say where it will go, and offer to read it together instead.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "check",
+          "text": "Listen and offer a separate route to the delivery company",
+          "feedback": "Use the company's independently found site or known app. The adult decides whether to use it.",
+          "nextNodeId": "complete",
+          "rationale": "The independent source addresses the request without expanding the sharing.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -188,7 +199,7 @@
       "prompt": "A small, chosen check",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option.",
+      "feedback": "The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -196,7 +207,7 @@
       "prompt": "Help can wait",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The inbox stays private. The adult can return to the checking routine whenever they choose.",
+      "feedback": "The inbox stays private. The adult can return to the checking routine whenever they choose. Your plan: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

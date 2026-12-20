@@ -33,7 +33,10 @@
         "limits": [
           "For ages 14–17, self-directed or adult-facilitated at the learner’s choice. Age guides the examples only.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "Low-stakes logistics. All channels in the story are fictional and inert."
+          "Low-stakes logistics. All channels in the story are fictional and inert.",
+          "Aim: after this, you can choose a check that can resolve the practical room question and keep the source of the inbound message open.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: Why did the usual notice board help more than replying to the note? What would you do if the board said something different? Say your plan aloud to someone."
         ]
       }
     ],
@@ -103,7 +106,7 @@
   "nodes": [
     {
       "id": "notice",
-      "prompt": "An unfamiliar note says, “The drawing club is in the side room today.” It leaves out which session. You were expecting the event. The sender looks unfamiliar. What do you choose?",
+      "prompt": "Recall first: when a message asks you to do something, what two things can you name before you act? An unfamiliar note says, “The drawing club is in the side room today.” It leaves out which session. You were expecting the event. The sender looks unfamiliar. What do you choose?",
       "choices": [
         {
           "id": "discard-all",
@@ -122,20 +125,20 @@
           "kind": "repair"
         },
         {
-          "id": "known-route",
-          "text": "Look in the club organiser’s usual notice board.",
-          "feedback": "This route is known from before the note. See what it says about this session.",
-          "nextNodeId": "check",
-          "rationale": "Check a source with responsibility for the event.",
-          "kind": "preferred"
-        },
-        {
           "id": "wait",
           "text": "Leave the change open for now.",
           "feedback": "Waiting is reasonable if you have time to check before travelling.",
           "nextNodeId": "open",
           "rationale": "A low-stakes question can stay open without treating either message as a scam.",
           "kind": "uncertain"
+        },
+        {
+          "id": "known-route",
+          "text": "Look in the club organiser’s usual notice board.",
+          "feedback": "This route is known from before the note. See what it says about this session.",
+          "nextNodeId": "check",
+          "rationale": "Check a source with responsibility for the event.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -161,6 +164,14 @@
           "nextNodeId": "open",
           "rationale": "Delaying without claiming certainty is proportionate.",
           "kind": "uncertain"
+        },
+        {
+          "id": "try-forward",
+          "text": "Pass the note to the group so someone else can check.",
+          "kind": "repair",
+          "nextNodeId": "open",
+          "feedback": "Passing it on spreads a note nobody has checked. Look at the club's usual notice board first, then decide what to share.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -205,7 +216,7 @@
       "prompt": "Room change supported",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The normal organiser route supports the change for this session. This finding says nothing about other messages.",
+      "feedback": "The normal organiser route supports the change for this session. This finding says nothing about other messages. Your plan: If an unexpected note changes where I should go, then I check the club's usual notice board before I travel. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -213,7 +224,7 @@
       "prompt": "Decision left open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The practice ends with more checking still possible. Use your established organiser route if the detail matters.",
+      "feedback": "The practice ends with more checking still possible. Use your established organiser route if the detail matters. Your plan: If an unexpected note changes where I should go, then I check the club's usual notice board before I travel. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

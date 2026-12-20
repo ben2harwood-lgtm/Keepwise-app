@@ -13,7 +13,8 @@
     ],
     "behaviours": [
       "Practise a fixed opening line and choose an alternative role or support route if the first person is unavailable.",
-      "Use speech, signing, silent thought or pointing without writing identifying information or details."
+      "Use speech, signing, silent thought or pointing without writing identifying information or details.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -33,7 +34,9 @@
         "limits": [
           "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "Use a blank paper prompt or the text on screen. If a real concern comes up, exit the activity and use the official help route."
+          "Use a blank paper prompt or the text on screen. If a real concern comes up, exit the activity and use the official help route.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If they get stuck, say 'Good try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What will you say first? Who else could you ask if that adult is busy?"
         ]
       }
     ],
@@ -156,9 +159,14 @@
       "id": "finish",
       "instruction": "Say whether you can remember the first line and another route. Put the blank prompt away or recycle it.",
       "alternative": "Pass or finish silently. Leave the browser practice to clear it."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a parent, carer or teacher you trust. Say their name aloud; do not write it down. Pick one time: today or tomorrow, at a quiet moment. Tell them your plan: “If something online confuses me, then I say, 'Could you help me with this?'” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A rehearsed line on a neutral paper prompt and a second support route chosen aloud or silently.",
+  "expectedOutput": "A rehearsed line on a neutral paper prompt and a second support route chosen aloud or silently. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop when anyone wants to stop. If a real worry comes up, put the activity aside, speak to a trusted adult or use the separately presented official help route.",
   "evidence": "read-reflect",
   "checkId": null,

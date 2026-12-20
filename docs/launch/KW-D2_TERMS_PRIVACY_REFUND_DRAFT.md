@@ -180,7 +180,7 @@ We record your current choices and when you opted in. We send optional emails on
 
 For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.
 
-**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.
+**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. After deletion, the receipt cookie stays for up to one hour so that retrying shows the result without deleting anything again. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
 without storing who you are.]
 
@@ -190,7 +190,7 @@ without storing who you are.]
 
 Stripe (payments). [DATABASE AND SIGN-IN PROVIDER] (holds your account and sends the sign-in email, through [EMAIL SENDER]). Processing outside the UK and safeguards for accounts: [ACCOUNT TRANSFER]. Email: [EMAIL TRANSFER]. Payments: [PAYMENT TRANSFER]. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
-**How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
+**How long we keep it.** When we delete your account, we also remove Plus interest requests, quiz responses and enquiries matching your account email address. If you schedule deletion, we keep your request until you cancel it or we delete your account after your membership ends and billing is settled. Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
 accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
 is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account.
 

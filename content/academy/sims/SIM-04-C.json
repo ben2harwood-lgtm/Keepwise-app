@@ -40,7 +40,10 @@
         "limits": [
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Fictional QR encoded as a non-link plain-text training grid and matching preview. Runtime visual rendering still needs checking.",
-          "Reporting routes apply only in the stated UK jurisdictions."
+          "Reporting routes apply only in the stated UK jurisdictions.",
+          "Aim: after this, you can compare a printed menu claim with the proposed action in a decoded preview.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the label promise and what did the preview say? How would a person who cannot scan get the menu? Say your plan aloud to someone."
         ]
       }
     ],
@@ -166,16 +169,8 @@
   "nodes": [
     {
       "id": "qr-start",
-      "prompt": "A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. For text-only or read-aloud practice, skip the grid and choose the text preview below.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░",
+      "prompt": "Recall first: what would you want to read before opening anything a code shows you? A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. For text-only or read-aloud practice, skip the grid and choose the text preview below.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░",
       "choices": [
-        {
-          "id": "qr-read-preview",
-          "text": "View the decoded text preview.",
-          "feedback": "This supplies exactly the information a preview reader would show for the training card.",
-          "nextNodeId": "qr-preview",
-          "rationale": "Inspection or equivalent text preview separates looking from acting.",
-          "kind": "preferred"
-        },
         {
           "id": "qr-ask-staff",
           "text": "Ask staff to show me the menu.",
@@ -199,6 +194,14 @@
           "nextNodeId": "qr-repair",
           "rationale": "Repairs overgeneralising from an ambiguous cue.",
           "kind": "repair"
+        },
+        {
+          "id": "qr-read-preview",
+          "text": "View the decoded text preview.",
+          "feedback": "This supplies exactly the information a preview reader would show for the training card.",
+          "nextNodeId": "qr-preview",
+          "rationale": "Inspection or equivalent text preview separates looking from acting.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -224,6 +227,14 @@
           "nextNodeId": "qr-help",
           "rationale": "Provides a meaningful exit and alternative route.",
           "kind": "alternative"
+        },
+        {
+          "id": "qr-repair-other-app",
+          "text": "Open it in a different scanning app to compare.",
+          "kind": "repair",
+          "nextNodeId": "qr-preview",
+          "feedback": "Nothing opens here. In a real shop, opening is the step to hold back on, so read the decoded text instead.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -235,6 +246,14 @@
       "prompt": "The display said “View menu”. The decoded plain text is “Pay example: cashier dot invalid”. What do you notice?",
       "choices": [
         {
+          "id": "qr-unknown-preview",
+          "text": "I cannot tell why it says pay. Leave it unopened.",
+          "feedback": "You can leave that question open. Try staff or the venue’s normal menu route if you want the menu.",
+          "nextNodeId": "qr-inconclusive",
+          "rationale": "Offers a meaningful pause with a credible next option.",
+          "kind": "uncertain"
+        },
+        {
           "id": "qr-name-mismatch",
           "text": "The label promises a menu and the preview suggests a payment. Ask staff.",
           "feedback": "Exactly. The purposes differ. You can ask about the menu independently.",
@@ -243,12 +262,12 @@
           "kind": "preferred"
         },
         {
-          "id": "qr-unknown-preview",
-          "text": "I cannot tell why it says pay. Leave it unopened.",
-          "feedback": "You can leave that question open. Try staff or the venue’s normal menu route if you want the menu.",
+          "id": "qr-preview-pay",
+          "text": "It is the shop's code, so I would pay.",
+          "kind": "repair",
           "nextNodeId": "qr-inconclusive",
-          "rationale": "Offers a meaningful pause with a credible next option.",
-          "kind": "uncertain"
+          "feedback": "The label and the text disagree. Ask staff about the menu before you pay anything.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -260,20 +279,28 @@
       "prompt": "Staff offer a paper menu and point out a different menu card at the counter. They do not recognise the original card. What would you do?",
       "choices": [
         {
-          "id": "qr-paper",
-          "text": "Use the paper menu and leave the original card alone.",
-          "feedback": "Your need is met. The answer applies to the paper menu and counter card, and the original card’s purpose stays open.",
-          "nextNodeId": "qr-done",
-          "rationale": "Completes the task through a known route.",
-          "kind": "preferred"
-        },
-        {
           "id": "qr-cant-check",
           "text": "If staff are unavailable, wait or use the venue’s usual menu page.",
           "feedback": "Without a separate answer you can leave the original code unresolved.",
           "nextNodeId": "qr-inconclusive",
           "rationale": "Preserves an explicit option when the route is unavailable.",
           "kind": "uncertain"
+        },
+        {
+          "id": "qr-check-announce",
+          "text": "Tell other customers the card is fake.",
+          "kind": "repair",
+          "nextNodeId": "qr-inconclusive",
+          "feedback": "Staff did not recognise the card, which does not show who placed it. Tell staff what you saw and let them decide what to do with it.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "qr-paper",
+          "text": "Use the paper menu and leave the original card alone.",
+          "feedback": "Your need is met. The answer applies to the paper menu and counter card, and the original card’s purpose stays open.",
+          "nextNodeId": "qr-done",
+          "rationale": "Completes the task through a known route.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -285,7 +312,7 @@
       "prompt": "You found another route to the menu.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You checked the purpose and chose the known route. There was no payment or site visit.",
+      "feedback": "You checked the purpose and chose the known route. There was no payment or site visit. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -293,7 +320,7 @@
       "prompt": "The code stays unexplained.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can wait or ask staff. You do not need a verdict to leave an unexpected action alone.",
+      "feedback": "You can wait or ask staff. You do not need a verdict to leave an unexpected action alone. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -301,7 +328,7 @@
       "prompt": "You stopped and asked for the menu another way.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task.",
+      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task. Your plan: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
