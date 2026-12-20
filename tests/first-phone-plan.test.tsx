@@ -645,7 +645,7 @@ describe("KW-A2 /plan", () => {
       }
       expect(t).toContain("Agree together");
       expect(t).toContain("30-day re-check");
-      expect(t).toContain("30 days from today is 11 December 2026.");
+      expect(t).toContain("Provisional: 30 days from today is 11 December 2026.");
       expect(t).toContain("Sources last checked 11 November 2026");
       expect(html).toContain(`href="${plan.pairing.source.replace(/&/g, "&amp;")}"`);
       for (const step of plan.steps) expect(html).toContain(`href="${step.source.replace(/&/g, "&amp;")}"`);

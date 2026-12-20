@@ -40,7 +40,10 @@
         "limits": [
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Plain-text parcel rehearsal. All branches are fictional choices. The older scenario’s review hold follows the adapted exercise.",
-          "Reporting routes apply only in the stated UK jurisdictions."
+          "Reporting routes apply only in the stated UK jurisdictions.",
+          "Aim: after this, you can separate the fee request from the parcel story.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which words in the text asked you to act? What did the order record say that the text did not? Say your plan aloud to someone."
         ]
       }
     ],
@@ -200,7 +203,7 @@
   "nodes": [
     {
       "id": "parcel-start",
-      "prompt": "You are expecting a parcel. A fictional text reads, “Delivery paused. Open redelivery and pay the small fee today.” What do you choose to rehearse?",
+      "prompt": "Recall first: what is one route you already use to check on a parcel? You are expecting a parcel. A fictional text reads, “Delivery paused. Open redelivery and pay the small fee today.” What do you choose to rehearse?",
       "choices": [
         {
           "id": "parcel-inspect",
@@ -244,20 +247,28 @@
       "prompt": "The request is to pay for redelivery. The message alone leaves the fee open. You can change course. What would be useful now?",
       "choices": [
         {
-          "id": "parcel-repair-inspect",
-          "text": "Pick a separate route to check the fee.",
-          "feedback": "You can keep the original request on hold while you find out.",
-          "nextNodeId": "parcel-choose-route",
-          "rationale": "Restores an independent route.",
-          "kind": "preferred"
-        },
-        {
           "id": "parcel-repair-leave",
           "text": "Pause here and ask for help separately.",
           "feedback": "Asking for help is a valid way to stop. If this is about real card details, leave practice for your bank’s own route.",
           "nextNodeId": "parcel-help",
           "rationale": "Allows a supported exit without detail collection.",
           "kind": "alternative"
+        },
+        {
+          "id": "parcel-repair-reply",
+          "text": "Reply STOP to make the text go away.",
+          "kind": "repair",
+          "nextNodeId": "parcel-choose-route",
+          "feedback": "Replying can tell the sender your number is in use. Leave the text alone and pick a route you already know.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "parcel-repair-inspect",
+          "text": "Pick a separate route to check the fee.",
+          "feedback": "You can keep the original request on hold while you find out.",
+          "nextNodeId": "parcel-choose-route",
+          "rationale": "Restores an independent route.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -302,6 +313,14 @@
       "prompt": "The independent order status says, “Parcel due tomorrow. No payment requested in this status.” The fee text is separate. What can you conclude?",
       "choices": [
         {
+          "id": "parcel-status-unknown",
+          "text": "I’m unsure about the fee and will wait.",
+          "feedback": "That is reasonable. The status does not tie the fee text to the parcel.",
+          "nextNodeId": "parcel-unknown",
+          "rationale": "Distinguishes an unresolved request from a completed decision.",
+          "kind": "uncertain"
+        },
+        {
           "id": "parcel-status-separate",
           "text": "The order exists. Leave the separate fee on hold.",
           "feedback": "That is what the status supports. You can check with the carrier using its known route if you need more detail.",
@@ -310,12 +329,12 @@
           "kind": "preferred"
         },
         {
-          "id": "parcel-status-unknown",
-          "text": "I’m unsure about the fee and will wait.",
-          "feedback": "That is reasonable. The status does not tie the fee text to the parcel.",
+          "id": "parcel-status-pay",
+          "text": "Pay the fee in case it is real.",
+          "kind": "repair",
           "nextNodeId": "parcel-unknown",
-          "rationale": "Distinguishes an unresolved request from a completed decision.",
-          "kind": "uncertain"
+          "feedback": "The order status shows no payment request, so the fee text is not tied to your parcel. Keep the fee on hold and use the carrier's own app if you want to ask.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -327,7 +346,7 @@
       "prompt": "You checked the parcel independently.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The exercise ends with a decision to hold the fee and a source for the parcel status. The sender is still unknown.",
+      "feedback": "The exercise ends with a decision to hold the fee and a source for the parcel status. The sender is still unknown. Your plan: If a text says my delivery is paused and asks me to pay, then I check my order in the app I already use and leave the text alone. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -335,7 +354,7 @@
       "prompt": "The fee stays unresolved.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can leave the fee on hold and return to the order or carrier when a known route is available.",
+      "feedback": "You can leave the fee on hold and return to the order or carrier when a known route is available. Your plan: If a text says my delivery is paused and asks me to pay, then I check my order in the app I already use and leave the text alone. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -343,7 +362,7 @@
       "prompt": "You paused the exercise to seek help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "For a real card or payment concern, contact the relevant bank or payment provider independently. You do not need to enter any information here.",
+      "feedback": "For a real card or payment concern, contact the relevant bank or payment provider independently. You do not need to enter any information here. Your plan: If a text says my delivery is paused and asks me to pay, then I check my order in the app I already use and leave the text alone. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

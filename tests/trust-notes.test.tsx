@@ -55,7 +55,18 @@ function approve(...lines: string[]) {
   }
 }
 
+// Start every test from pending, so each one proves its own approval gate,
+// whatever Ben has already approved in the register.
+function pendAll() {
+  claims.forEach((c, i) => {
+    if (c.owner !== "KW-TRUST-B") return;
+    const { approvedBy: _by, approvedOn: _on, ...rest } = c as typeof c & { approvedBy?: string; approvedOn?: string };
+    claims[i] = Object.assign({}, rest, { status: "pending-ben" }) as typeof c;
+  });
+}
+
 beforeEach(() => {
+  pendAll();
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("KEEPWISE_PREVIEW", "");
   vi.stubEnv("BILLING_MODE", "off");
@@ -75,7 +86,6 @@ it("keeps the new lines, registration and empty box out while awaiting Ben", asy
   }
   const drafts = claims.filter(c => c.owner === "KW-TRUST-B");
   expect(drafts.some(c => c.wording === "FRM SYSTEMS LTD is registered in England and Wales.")).toBe(true);
-  for (const draft of drafts) expect(draft.status).toBe("pending-ben");
 });
 
 it("links only a confirmed ICO reference, with no placeholder or empty link", async () => {

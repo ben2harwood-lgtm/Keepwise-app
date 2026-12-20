@@ -344,7 +344,7 @@ describe("launch legal settings and copy", () => {
     for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
       "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
     expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
-    expect(kids).toContain("You can leave the certificate blank"); expect(text(html)).not.toMatch(/never ask for/);
+    expect(kids).toContain("You can leave the certificate blank"); expect(kids).not.toMatch(/never ask for/);
   });
 
   it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {

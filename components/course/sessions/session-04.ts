@@ -104,6 +104,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Fine to send", "Yes. Nothing private here. This is a good use.",
             ["A spelling game begins.", "Only the practice words go in."]),
+          hmm("Add your name so it can remember you", "The words don't need your name. Anything that isn't spelling can stay out.",
+            ["Your name goes in with the spelling words.", "Send only the three words."]),
           hmm("Don't send it", "Being careful is good, but there's nothing private in this one.",
             ["You might miss a useful game.", "Look for anything private in the words."]),
         ],
@@ -176,6 +178,8 @@ export const ROUTES: readonly Route[] = [
         title: "2. A complaint about a teacher",
         message: { from: "What you'd type", text: "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." },
         options: [
+          hmm("Take out the school but keep the teacher's name", "The teacher's name and your age still say who is involved. Take out every name and talk to an adult.",
+            ["The tool gets a named person and your age.", "Leave out every name, then tell an adult."]),
           no("Send it", "It names who you are, where, and another person.",
             ["Details could go to a tool while the worry remains.", "Leave out names and speak with a trusted adult."]),
           ok("Change it, and talk to a trusted adult", "Yes. It can be asked without names or the school. If something a teacher did worried you, tell a trusted adult: that's not a chatbot job.",
@@ -192,6 +196,8 @@ export const ROUTES: readonly Route[] = [
             ["The picture could link your face to your school.", "Put it aside and invent a character."]),
           ok("Skip the photo and describe a made-up character", "Yes. For example \"a girl with curly hair and a green hoodie\", with no photo at all.",
             ["The uniform stays out of the picture.", "You choose a new look from scratch."]),
+          hmm("Crop out the badge, then upload it", "Your face is still in it. A face can say who you are. Describe a character instead.",
+            ["Your face goes to the tool.", "Make up a character with words only."]),
         ],
       },
       {
@@ -202,6 +208,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Send it", "Yes. Nothing personal. That's a good use.",
             ["The explanation starts with the question alone.", "Your details stay out of it."]),
+          hmm("Add your name and class so it fits you", "It doesn't need to know who you are to explain photosynthesis. The question alone is enough.",
+            ["Your name and class go into the chat.", "Send just the science question."]),
           hmm("Change it first", "There's nothing to take out of this one.",
             ["You could add details nobody needs.", "Try just the science question."]),
         ],
@@ -212,6 +220,8 @@ export const ROUTES: readonly Route[] = [
         title: "Fresh case",
         message: { from: "A quiz in a game", text: "To make your avatar, tell us your full name, birthday and school." },
         options: [
+          hmm("Give your first name and birthday, skip the school", "That's still more than an avatar needs. A nickname does the job.",
+            ["The game now has your first name and birthday.", "Use a nickname and check with an adult."]),
           no("Fill it in", "The ask is the tell again.",
             ["The game could link your name and school.", "Clear the details and check with an adult."]),
           ok("Use a nickname, skip the rest, and check with an adult", "Yes. The avatar doesn't need who you are.",
@@ -308,6 +318,8 @@ export const ROUTES: readonly Route[] = [
             ["The tool could link the draft to you.", "Replace contact details with blanks."]),
           ok("Remove them", "Yes. The AI doesn't need them to improve the writing.",
             ["The editing sample has no contact details.", "Your original stays separate."]),
+          hmm("Keep your name, remove the address and phone", "A name still points to you. Does the AI need it to improve the writing?",
+            ["The draft still says whose it is.", "Replace the name with a blank too."]),
         ],
       },
       {
@@ -315,6 +327,8 @@ export const ROUTES: readonly Route[] = [
         ...help.details,
         title: "The health and family details",
         options: [
+          no("Keep them, and ask the AI to keep them private", "Asking isn't something you can check. Take them out and decide yourself who knows.",
+            ["The AI replies kindly, but you can't tell where the details end up.", "Take them out and decide later."]),
           hmm("Keep them in the prompt", "They're sensitive. Who should decide who knows?",
             ["Your personal history could reach a wider audience.", "Keep it in a private draft while you decide."]),
           ok("Take them out of the prompt, and decide separately whether they belong in the statement", "Yes. It's your choice who knows.",
@@ -330,6 +344,8 @@ export const ROUTES: readonly Route[] = [
             ["A referee’s details might leave your draft.", "Use just their role."]),
           ok("Remove them", "Yes. Someone else's details.",
             ["The referee’s identity stays private.", "A role label gives the sentence context."]),
+          hmm("Keep her name, remove the email", "Her name is still her detail. Use just her role.",
+            ["Her name stays in the draft you send.", "Use \"my head of year\" instead."]),
         ],
       },
       {
@@ -339,6 +355,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Keep it, with names and places swapped for placeholders", "Yes. That's what the AI needs.",
             ["The paragraph still makes sense with placeholders.", "You can check it once more for identifying details."]),
+          hmm("Keep it as it is, it's only a draft", "A draft still goes to the tool. Swap names and places for placeholders first.",
+            ["The names go with the draft.", "Swap them out, then ask for help."]),
           hmm("Remove it too", "Then the AI can't help. Keep the text, swap out names and places.",
             ["You might lose the passage you wanted help with.", "Replace names and places and read it back."]),
         ],

@@ -58,6 +58,7 @@ Your grown-up is about to pass this on to the street group. What do you say?
 
 - “Ask the neighbours to search.”
 - “Wait before you send it on.”
+- “Add a photo of the hall so people can help.”
 
 **After the choice.** Let the child try again if needed. You can find out when the appeal began.
 

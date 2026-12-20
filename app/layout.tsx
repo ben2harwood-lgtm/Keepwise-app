@@ -6,8 +6,11 @@ import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SkipLink } from "@/components/SkipLink";
+import { OfflineReading } from "@/components/OfflineReading";
+import { manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
+  ...(pwaEnabled() ? { manifest: manifestPath } : {}),
   title: {
     default: `${brand.name} — first-phone set-up for UK parents`,
     template: `%s — ${brand.name}`,
@@ -38,6 +41,7 @@ export default function RootLayout({
         <PreviewBanner />
         {children}
         <Analytics />
+        {pwaEnabled() && <OfflineReading />}
       </body>
     </html>
   );

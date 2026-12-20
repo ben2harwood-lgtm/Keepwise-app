@@ -16,7 +16,8 @@
     "behaviours": [
       "Prepare a generic note or adult-managed bookmark plan for known contact routes.",
       "Match a payment or account problem with the right official route.",
-      "Leave unknown routes blank and record when to revisit the note."
+      "Leave unknown routes blank and record when to revisit the note.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -38,7 +39,9 @@
         "limits": [
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Adults prepare a note or public help bookmark. Provider references are conditional. Funding, refunds and technical account changes are outside the mission.",
-          "Reporting routes apply only in the stated UK jurisdictions."
+          "Reporting routes apply only in the stated UK jurisdictions.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which route on your note was hardest to fill in? When will you look at the note again?"
         ]
       }
     ],
@@ -290,9 +293,14 @@
       "id": "routes-finish",
       "instruction": "Keep the note with the adult. Choose when to revisit it, such as after changing a provider or when a bookmark moves. If you choose completion, treat it as your own confirmation that the note or bookmarks are ready.",
       "alternative": "Read your route back and keep it offline. If you only rehearsed and made no prepared note or bookmark plan, leave the mission open."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: another adult in your home or a friend who helps with technology. Say their name aloud; do not write it down. Pick one time: this month, on a day you pick now. Tell them your plan: “If I get a problem with money, an account, a parcel or a device, then I start from the route on my note.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. Marked complete by you if prepared.",
+  "expectedOutput": "An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. Marked complete by you if prepared. One if-then plan told to a named person at a set time.",
   "safeStop": "Leave unfamiliar contact details blank. If a concern is real, stop the exercise and use the provider’s official help or the appropriate UK reporting route. Do not try a test payment, login, code disclosure or report.",
   "evidence": "adult-confirmed",
   "checkId": null,
