@@ -52,7 +52,7 @@ export default function ResearchLibrary() {
       <main>
         <HubBand eyebrow="Research hub" title="What the research says about children growing up online" lede={LEDE} aside={<HubSearch items={search} />}>
           {quick.length > 0 && (
-            <ul className={styles.chips} aria-label="Popular topics">
+            <ul className={styles.chips} aria-label="Browse topics">
               {quick.map((t) => <li key={t.id}><Link href={`/research/topics/${t.id}`}>{t.name}</Link></li>)}
             </ul>
           )}
@@ -86,7 +86,7 @@ export default function ResearchLibrary() {
                   <li key={theme.id} className={styles.tile}>
                     <div className={styles.tileHead}>
                       <h3 className={styles.tileTitle}>{theme.name}</h3>
-                      <span className={styles.note}>{studies.length} {studies.length === 1 ? "study" : "studies"}</span>
+                      <span className={styles.note}>{studies.length} {studies.length === 1 ? "source" : "sources"}</span>
                     </div>
                     {rated > 0 && (
                       <>

@@ -235,7 +235,8 @@ describe("pages", () => {
     for (const { topic } of params) {
       expect(HELD_TOPICS.has(topic), topic).toBe(false);
       const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
-      expect(html, topic).toContain("The short answer");
+      // A topic without an approved brief shows its main findings, never a placeholder summary (Astra round 6, S7).
+      expect(html, topic).toMatch(/The short answer|Main findings/);
       for (const re of G2_HELD_TERMS) expect(re.test(html.replace(/<[^>]+>/g, " ")), `${topic}: ${re}`).toBe(false);
       expect(deadLinks(html), topic).toEqual([]);
     }

@@ -85,7 +85,7 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
         <summary>Limits and the original</summary>
         {source.caveats && source.caveats.length > 0 && <ul>{source.caveats.map((c) => <li key={c}>{c}</li>)}</ul>}
         <p className={styles.cite}>
-          {source.authors ? `${source.authors}. ` : ""}{source.title}. {source.venue ?? source.publisher}.{" "}
+          {source.authors ? `${source.authors}. ` : ""}{source.title}{source.subtitle ? ` ${source.subtitle}` : ""}. {source.venue ?? source.publisher}.{" "}
           <a href={source.url} rel="noopener noreferrer">Read the original</a>
         </p>
         {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` ${READ_LINES[source.verified.read]}` : ""}</p>}

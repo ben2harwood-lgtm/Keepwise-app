@@ -21,7 +21,9 @@ import { AGE_BANDS, DESIGNS, HELD_TOPICS, TOPICS, type AgeBand, type StudyDesign
 
 /** What a source is. Shown to readers as a plain description, never as a strength rating. */
 export type SourceKind =
-  | "research-review" | "study" | "official-advice" | "policy" | "statistics" | "industry-figures" | "survey" | "charity-report" | "law";
+  | "research-review" | "study" | "official-advice" | "policy" | "statistics" | "industry-figures" | "survey" | "charity-report" | "law"
+  // Kept apart from setup instructions so a card never presents them as how-to help (Astra round 6, S6).
+  | "announcement" | "terms" | "regulator-review";
 
 export const KIND_NAMES: Record<SourceKind, string> = {
   "research-review": "Research review",
@@ -33,6 +35,9 @@ export const KIND_NAMES: Record<SourceKind, string> = {
   survey: "Survey",
   "charity-report": "Charity report",
   law: "Law or regulation",
+  announcement: "Company announcement",
+  terms: "Company terms",
+  "regulator-review": "Regulator review",
 };
 
 /** How sure we can be about a research finding. Strong and Mixed reuse the trust centre's label names. */
@@ -53,7 +58,11 @@ export const LEGAL_STATUS: Record<LegalStatus, string> = {
   "in-force": "In force",
 };
 
-export type CheckResult = "matches" | "corrected" | "not-opened";
+/**
+ * "superseded" keeps an older check in the history when it read an earlier version or a summary of the source
+ * (for example a blog post about the paper). It never counts as a check of the record as it stands (Astra round 6, S6).
+ */
+export type CheckResult = "matches" | "corrected" | "not-opened" | "superseded";
 
 export interface ClaimCheck {
   /** "claude" drafts; "astra" is the second AI model. Neither is a person. */
@@ -99,6 +108,8 @@ export interface Verified {
 export interface Source {
   id: string;
   title: string;
+  /** A descriptive subtitle printed after the page heading, kept apart from the title itself (Astra round 6, S6). */
+  subtitle?: string;
   publisher: string;
   /** YYYY, YYYY-MM or YYYY-MM-DD. "undated" for a hub record whose page gives no publication date: the card then shows the check date. */
   published: string;
@@ -341,7 +352,7 @@ export function displayLines(s: Source): string[] {
  */
 export function recordVersion(s: Source): string {
   const shown = {
-    id: s.id, title: s.title, publisher: s.publisher, published: s.published, updated: s.updated, url: s.url,
+    id: s.id, title: s.title, subtitle: s.subtitle, publisher: s.publisher, published: s.published, updated: s.updated, url: s.url,
     authors: s.authors, venue: s.venue, doi: s.doi, pmid: s.pmid, year: s.year, design: s.design, sample: s.sample,
     country: s.country, where: s.where, ages: s.ages, topics: s.topics, keyClaim: s.keyClaim, verified: s.verified,
     links: s.links, lines: displayLines(s),
@@ -543,7 +554,7 @@ export function checkLibrary(digests = getDigests(), sources = getSourcesForChec
         if (!c[f] || c[f].trim().length < 2) p.push(`${c.id}: ${f} is required`);
       }
       if (!c.checks.length) p.push(`${c.id}: at least one check`);
-      if (!c.checks.some((k) => k.result !== "not-opened")) p.push(`${c.id}: nobody has opened the original`);
+      if (!c.checks.some((k) => k.result === "matches" || k.result === "corrected")) p.push(`${c.id}: nobody has opened the original`);
       if (/\d\s?%|per cent/.test(c.statement) && !c.denominator) p.push(`${c.id}: a percentage needs its denominator recorded`);
       if (c.ben && (!DAY.test(c.ben.on) || c.ben.passage.length < 10)) p.push(`${c.id}: Ben's check needs a date and the source passage`);
     }

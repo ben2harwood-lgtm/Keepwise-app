@@ -22,16 +22,18 @@
    "design": "survey",
    "country": "United States",
    "headline": "In a US survey, parents who gave teens less independence were more likely to use monitoring apps.",
-   "authors": "Ghosh AK, Badillo-Urquiola KA, Rosson MB, Xu H, Carroll JM, Wisniewski PJ",
+   "authors": "Ghosh AK, Badillo-Urquiola K, Rosson MB, Xu H, Carroll JM, Wisniewski PJ",
    "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
    "caveats": [
+    "The survey did not establish whether monitoring reduced harm.",
     "A survey at one point in time, so it can't show whether control leads to risk or risk leads parents to step in.",
-    "The study did not test whether installing an app prevented harm.",
     "Parents assumed higher levels of online victimisation than their teens reported.",
     "The study involved 215 US parent and teenager pairs. Most participants were white. The teenagers were aged 13 to 17.",
     "Researchers recruited US parents and teenagers through an online survey panel.",
     "The US National Science Foundation partly funded this study, grant CNS-1018302.",
-    "Only age 13 in the 11 to 13 band was studied."
+    "Only age 13 in the 11 to 13 band was studied.",
+    "Author interests not verified.",
+    "Crossref showed no correction or retraction notice on 20 December 2026. We haven't checked the publisher's page for later notices."
    ],
    "verified": {
     "exists": "crossref",
@@ -46,14 +48,14 @@
      "population": "Parents and their teens aged 13 to 17",
      "geography": "United States",
      "period": "Published 2018",
-     "locator": "Abstract",
+     "locator": "Abstract, recruitment, Table 1, limitations and acknowledgements",
      "sourceVersion": "Version of record, CHI 2018, 2018-04-19",
      "checks": [
       {
        "by": "claude",
        "on": "2026-12-20",
-       "result": "matches",
-       "note": "Checked against the published abstract (Crossref and OpenAlex)."
+       "result": "superseded",
+       "note": "Checked against the published abstract (Crossref and OpenAlex). Superseded: abstract only."
       },
       {
        "by": "claude",
@@ -110,10 +112,13 @@
    "authors": "Doerfler P, Marincenko M, Ranieri J, Jiang Y, Moscicki A, McCoy D, Thomas K",
    "venue": "The World Wide Web Conference (WWW 2019)",
    "caveats": [
+    "Some account owners also had trouble signing in. These 2018 results concern Google accounts.",
     "Google assessed its own service. The targeted sample was small and these results may differ today.",
-    "The targeted sample covered 453 challenges across 214 accounts in 2018, spread across the methods tested. The study covered 14 methods and over 350,000 takeover attempts overall.",
-    "Some legitimate users also had trouble signing in.",
-    "The paper lists Google and New York University as the authors' affiliations."
+    "453 challenges across 214 targeted accounts, split across methods. Each method had fewer than 453 trials.",
+    "The paper lists Google and New York University as the authors' affiliations.",
+    "Two earlier checks read Google's blog summary, not the paper. One AI reviewer checked the paper once.",
+    "Funding information not verified beyond the authors' affiliations.",
+    "Crossref showed no correction or retraction notice on 20 December 2026. We haven't checked the publisher's page for later notices."
    ],
    "verified": {
     "exists": "crossref",
@@ -134,14 +139,14 @@
       {
        "by": "claude",
        "on": "2026-12-20",
-       "result": "matches",
-       "note": "Checked against the blog post on 20 Dec 2026."
+       "result": "superseded",
+       "note": "Checked against the blog post on 20 Dec 2026. Superseded: read Google's blog summary, not the paper."
       },
       {
        "by": "claude",
        "on": "2026-12-20",
-       "result": "matches",
-       "note": "Google security blog post read 20 Dec 2026: percentages for text codes (100, 96, 76) and on-device prompts (100, 99, 90), university partners; no count of attempts given."
+       "result": "superseded",
+       "note": "Google security blog post read 20 Dec 2026: percentages for text codes (100, 96, 76) and on-device prompts (100, 99, 90), university partners; no count of attempts given. Superseded: read Google's blog summary, not the paper."
       },
       {
        "by": "claude",
@@ -208,8 +213,9 @@
     "Parents reported phone ownership. Children reported their own AI use.",
     "The full report says 96% of children who own a mobile phone have a smartphone. The age figures are for any mobile phone.",
     "BMG Research carried out the survey for Ofcom. Ofcom published the results.",
-    "Between 19 November 2025 and 22 February 2026, 1,582 parents of children aged six months to 17 and 3,426 children aged 8 to 17 took part. The number answering each question varied.",
-    "Number answering this question not recorded here."
+    "1,582 parents and 3,426 children answered different parts of the survey.",
+    "The number answering each question varied. We haven't recorded the numbers for these four percentages.",
+    "The first check used the summary. Later checks used the report and technical report."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -230,8 +236,8 @@
       {
        "by": "claude",
        "on": "2026-12-20",
-       "result": "matches",
-       "note": "Checked against Ofcom's summary article on 20 Dec 2026; full report not read."
+       "result": "superseded",
+       "note": "Checked against Ofcom's summary article on 20 Dec 2026; full report not read. Superseded: summary only."
       },
       {
        "by": "claude",
@@ -243,7 +249,7 @@
        "by": "astra",
        "on": "2026-12-20",
        "result": "corrected",
-       "note": "Astra's round 5 review read the full report (pages 5, 14 and 26) and the technical report (page 3). The earlier checks read the summary article only."
+       "note": "Astra's round 5 review read the full report (pages 5, 14 and 26) and the technical report (page 3). This was a review of an earlier version of this record, not an approval of the current one."
       }
      ],
      "ben": null,
@@ -302,7 +308,7 @@
    "caveats": [
     "This survey was of Australian children; patterns in the UK may differ.",
     "Children were recruited through their parents using the Octopus Group online panel, with quotas for groups of children. Families weren't selected at random.",
-    "Australia's eSafety Commissioner, a government regulator, carried out and published this research. The report gives no other funder.",
+    "Published by Australia's eSafety Commissioner. Other funding has not been confirmed.",
     "Only age 10 in the 8 to 10 band was studied."
    ],
    "verified": {
@@ -318,14 +324,14 @@
      "population": "Children aged 10 to 17 in Australia",
      "geography": "Australia",
      "period": "Survey February to March 2026; report August 2026",
-     "locator": "Full report, Figure 8, pages 37 to 38 and the methods section",
+     "locator": "Full report, Figure 8 (PDF page 39), discussion on pages 37 to 38, recruitment on page 12",
      "sourceVersion": "Report, August 2026",
      "checks": [
       {
        "by": "claude",
        "on": "2026-12-20",
-       "result": "matches",
-       "note": "Checked against eSafety's research page and the report's key findings on 20 Dec 2026."
+       "result": "superseded",
+       "note": "Checked against eSafety's research page and the report's key findings on 20 Dec 2026. Superseded: research page and key findings only."
       },
       {
        "by": "claude",
@@ -337,7 +343,7 @@
        "by": "astra",
        "on": "2026-12-20",
        "result": "corrected",
-       "note": "Astra's round 5 review read the full report: Figure 8, the discussion on pages 37 to 38 and the methods."
+       "note": "Astra's round 5 review read the full report: Figure 8, the discussion on pages 37 to 38 and the methods. This was a review of an earlier version of this record, not an approval of the current one."
       }
      ],
      "ben": null,
@@ -360,13 +366,13 @@
    "links": [
     {
      "label": "Full report: Figure 8, pages 37 to 38 and methods",
-     "url": "https://www.esafety.gov.au/sites/default/files/2026-07/Talking-to-machines-Childrens-experiences-with-AI-assistants-and-companions-August2026.pdf?v=1785769448262#page=22"
+     "url": "https://www.esafety.gov.au/sites/default/files/2026-07/Talking-to-machines-Childrens-experiences-with-AI-assistants-and-companions-August2026.pdf?v=1785769448262#page=39"
     }
    ]
   },
   {
    "id": "esafety-2026-who-knows-who-helps",
-   "title": "Who knows, who helps: children's help-seeking after harmful online experiences",
+   "title": "Who knows? Who helps?",
    "publisher": "eSafety Commissioner",
    "published": "undated",
    "url": "https://www.esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
@@ -393,7 +399,10 @@
     "Based on what children and parents reported.",
     "Fieldwork ended in February 2025.",
     "Australia's eSafety Commissioner, a government regulator, carried out and published this research.",
-    "Only age 10 in the 8 to 10 band was studied."
+    "Only age 10 in the 8 to 10 band was studied.",
+    "This survey cannot tell us whether encouragement caused children to speak up.",
+    "Children aged 10 to 17 took part. 3,454 answered the first survey and 2,302 the follow-up, and the number answering each question varied. Children described their most recent or most impactful experience.",
+    "We read eSafety's summary page, not the full report. Funding information not verified."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -429,7 +438,8 @@
     "unit": "children aged 10 to 17"
    },
    "keyClaim": "esafety-2026-who-knows-who-helps-1",
-   "updated": "2026-11-12"
+   "updated": "2026-11-12",
+   "subtitle": "Children's help-seeking after harmful online experiences"
   }
  ]
 }

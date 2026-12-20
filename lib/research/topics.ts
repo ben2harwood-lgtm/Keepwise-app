@@ -105,6 +105,7 @@ export const DESIGNS = {
   report: "Report",
   guidance: "Official guidance",
   law: "Law or regulation",
+  terms: "Terms of service",
 } as const;
 
 export type StudyDesign = keyof typeof DESIGNS;

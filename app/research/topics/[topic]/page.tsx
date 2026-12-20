@@ -42,12 +42,12 @@ export default async function TopicRoute({ params }: Props) {
   const dated = studies.filter((s) => s.year);
   const scope = "topic-studies";
   const sections = [
-    ["short", "The short answer"],
+    [ "short", digest ? "The short answer" : "Main findings"],
     ...(figures.length ? [["numbers", "In numbers"]] : []),
     ...(dated.length > 1 ? [["glance", "The evidence at a glance"]] : []),
     ...(digest?.differ?.text ? [["differ", "Where findings differ"]] : []),
     ...(digest ? [["for-you", "What it means for you"]] : []),
-    ...(studies.length ? [["studies", "The studies"]] : []),
+    ...(studies.length ? [["studies", "Sources"]] : []),
   ];
   const related = publicTopics().filter((t) => t.theme === topic.theme && t.id !== topic.id && topicHasPage(t.id));
   const lead = studies.filter((s) => mainClaim(s)?.certainty).slice(0, 3);
@@ -61,9 +61,9 @@ export default async function TopicRoute({ params }: Props) {
         <HubBand
           eyebrow={<><Link href="/research">Research</Link><span aria-hidden="true"> / </span>{themeName(topic.theme)}</>}
           title={topic.question}
-          lede={empty ? topic.name : `${topic.name}: what the research found, who it applies to and how sure anyone can be.${studies.length ? ` ${studies.length} ${studies.length === 1 ? "study" : "studies"} in the library.` : ""}`}
+          lede={empty ? topic.name : `${topic.name}: what the research found, who it applies to and how sure anyone can be.${studies.length ? ` ${studies.length} ${studies.length === 1 ? "source" : "sources"} in the library.` : ""}`}
         />
-        {ages.length > 1 && <AgeFilter scope={scope} ages={ages.map((a) => ({ id: a, name: AGE_NAMES[a] }))} countLabel="study" />}
+        {ages.length > 1 && <AgeFilter scope={scope} ages={ages.map((a) => ({ id: a, name: AGE_NAMES[a] }))} countLabel={["source", "sources"]} />}
         <div className={`container ${styles.body}`}>
           <div className={styles.layout}>
             <nav className={styles.toc} aria-label="On this page">
@@ -72,21 +72,21 @@ export default async function TopicRoute({ params }: Props) {
             </nav>
             <div className={styles.main} id={scope}>
               <section id="short" className={styles.short} aria-labelledby="short-h">
-                <h2 id="short-h" className={styles.h2}>The short answer</h2>
+                <h2 id="short-h" className={styles.h2}>{digest ? "The short answer" : "Main findings"}</h2>
                 {digest ? digest.answers.map((a) => (
                   <div key={a.heading} className={styles.answer}>
                     <div><h3>{a.heading}</h3>{digest.approval.status !== "approved" && <p className={styles.note}><strong>{DRAFT_ANSWER}</strong></p>}<p className={styles.prose}>{a.text}</p></div>
                     <div className={styles.why}><Strength certainty={a.certainty} kind={a.kind} /><span>{a.why}</span></div>
                   </div>
                 )) : lead.map((s) => (
-                  <div key={s.id} className={styles.answer}>
+                  <div key={s.id} className={styles.answer} data-ages={studyAges(s).join(" ")}>
                     <div><h3>{s.headline}</h3><p className={styles.note}>{credit(s)}</p></div>
                     <div className={styles.why}><Strength certainty={mainClaim(s)!.certainty} /><span>{mainClaim(s)!.certaintyWhy}</span></div>
                   </div>
                 ))}
                 {empty && <p className={styles.note}>No approved studies to show yet.</p>}
-                {!digest && !empty && lead.length > 0 && <p className={styles.note}>We haven&apos;t written a summary across these studies yet. These are the main findings of the studies we hold that carry a strength rating.</p>}
-                {!digest && !empty && lead.length === 0 && <p className={styles.note}>The sources on this topic are official guidance and help pages, so they carry no strength rating. Each one is listed below with what it says.</p>}
+                {/* No placeholder for a missing brief: without an approved summary the section shows findings only (Astra round 6, S7). */}
+                {!digest && !empty && lead.length === 0 && <p className={styles.note}>These pages explain rules and settings. They don&apos;t measure how well a setting works.</p>}
                 {digest && <p className={styles.note}>Applies to: {digest.appliesTo}</p>}
               </section>
 
@@ -95,7 +95,7 @@ export default async function TopicRoute({ params }: Props) {
                   <h2 id="numbers-h" className={styles.h2}>In numbers</h2>
                   <div className={styles.grid}>
                     {figures.map(({ c, s }) => (
-                      <div key={c.id} className={`${styles.keyNumber} ${styles.numberTile}`}>
+                      <div key={c.id} className={`${styles.keyNumber} ${styles.numberTile}`} data-ages={studyAges(s).join(" ")}>
                         <p className={styles.keyValue} aria-hidden="true">{figureLabel(c.figure!)}</p>
                         <div className={styles.keyText}><p className={styles.keyOf}>{figureCaption(c)}</p><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{credit(s)}</a></p></div>
                       </div>
@@ -128,13 +128,13 @@ export default async function TopicRoute({ params }: Props) {
 
               {studies.length > 0 && (
                 <section id="studies" className={styles.section} aria-labelledby="studies-h">
-                  <h2 id="studies-h" className={styles.h2}>The studies</h2>
-                  <p className={styles.note}>Grouped by how each study was done, strongest kinds first, then newest.</p>
+                  <h2 id="studies-h" className={styles.h2}>Sources</h2>
+                  <p className={styles.note}>Grouped by type, then by date.</p>
                   {studies.length <= 8
                     ? <div className={styles.cards}>{studies.map((s) => <StudyCard key={s.id} source={s} />)}</div>
                     : LANES.map((l) => ({ ...l, list: studies.filter((s) => s.design && l.designs.includes(s.design)) })).filter((l) => l.list.length).map((l, i) => (
                       <details key={l.id} className={styles.lanePanel} open={i === 0}>
-                        <summary><span className={styles.laneName}>{l.name}</span><span className={styles.note}>{l.list.length} {l.list.length === 1 ? "study" : "studies"}</span></summary>
+                        <summary><span className={styles.laneName}>{l.name}</span><span className={styles.note} data-lane-count="">{l.list.length} {l.list.length === 1 ? "source" : "sources"}</span></summary>
                         <div className={styles.cards}>{l.list.map((s) => <StudyCard key={s.id} source={s} />)}</div>
                       </details>
                     ))}
@@ -149,7 +149,7 @@ export default async function TopicRoute({ params }: Props) {
                         <Link href={`/research/topics/${t.id}`}>
                           <span className={styles.kicker}>{t.name}</span>
                           <span className={styles.tileTitle}>{t.question}</span>
-                          <span className={styles.note}>{topicStudies(t.id).length} {topicStudies(t.id).length === 1 ? "study" : "studies"}</span>
+                          <span className={styles.note}>{topicStudies(t.id).length} {topicStudies(t.id).length === 1 ? "source" : "sources"}</span>
                         </Link>
                       </li>
                     ))}

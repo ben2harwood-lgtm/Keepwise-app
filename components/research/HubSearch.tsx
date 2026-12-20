@@ -18,7 +18,7 @@ export function HubSearch({ items }: { items: SearchItem[] }) {
   const hits = terms.length ? index.filter(({ hay }) => terms.every((t) => hay.includes(` ${t}`))).slice(0, 8).map((h) => h.it) : [];
   return (
     <form className={styles.search} role="search" onSubmit={(e) => e.preventDefault()}>
-      <label htmlFor={id} className={styles.searchLabel}>Search topics and studies</label>
+      <label htmlFor={id} className={styles.searchLabel}>Search topics and sources</label>
       <input id={id} type="search" className={styles.searchInput} value={q} onChange={(e) => setQ(e.target.value)}
         placeholder="For example: sleep, AI homework, loot boxes" autoComplete="off" aria-describedby={`${id}-count`} />
       <p id={`${id}-count`} className={styles.searchCount} role="status" aria-live="polite">

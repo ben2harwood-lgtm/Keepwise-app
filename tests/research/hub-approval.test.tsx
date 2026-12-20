@@ -58,9 +58,9 @@ it("sends only approved studies to search and counts them alongside the older so
 
 it("excludes pending findings from the topic brief, study count and chart", async () => {
   const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
-  expect(html).toContain("2 studies in the library");
+  expect(html).toContain("2 sources in the library");
   expect(html).toContain(`id="study-${first.id}"`);
-  expect(html).toContain("Studies on this topic by year");
+  expect(html).toContain("Sources on this topic by year");
   expect(html).not.toContain(pending.headline);
   expect(html).not.toContain(pending.id);
 });
@@ -71,7 +71,7 @@ it("keeps empty topic URLs usable without listing them as available research", a
   const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic: "gaming" }) }));
   expect(html).toContain("No approved studies to show yet.");
   expect(html).not.toContain('id="study-');
-  expect(html).not.toContain("studies in the library");
+  expect(html).not.toContain("sources in the library");
 });
 
 it("rejects a pending source even when passed directly to cards, charts or counts", () => {
