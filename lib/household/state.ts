@@ -95,7 +95,7 @@ export const isPersonId = (value: unknown): value is PersonId => typeof value ==
 /** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
 export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
 export const PERSON_ACTIONS = [
-  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "pact", "ai", "school", "phone", "bedtime", "tablet", "console", "schooldev", "aiadult",
+  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "agreement", "pact", "ai", "school", "phone", "bedtime", "tablet", "console", "schooldev", "aiadult",
 ] as const;
 /** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
 export const isActionKey = (value: unknown): value is string => {

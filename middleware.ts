@@ -29,7 +29,17 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
+/** KW-ADVLIB is dark: same rule as advancedLibraryEnabled (lib/academy/advanced.ts), kept here so the page's notFound()
+ * cannot be turned into a 200 by the streamed /library template. LAUNCH_ALL does not open it. */
+function advancedLibraryDark(path: string) {
+  if (path !== "/library/advanced" && !path.startsWith("/library/advanced/")) return false;
+  const env = process.env;
+  return !(env.ADVANCED_LIBRARY_PREVIEW === "1" && (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
+    !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW));
+}
+
 function releaseResponse(request: NextRequest) {
+  if (advancedLibraryDark(request.nextUrl.pathname)) return notFound();
   // Wider preview can show the unavailable page. Circle itself still requires a named local tester.
   if (request.nextUrl.pathname === "/circle") {
     return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
