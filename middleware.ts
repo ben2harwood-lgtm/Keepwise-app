@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { circleEnabled } from "./lib/circle/entitlement";
+import { advancedLibraryEnabled } from "./lib/academy/advanced-switch";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
@@ -30,6 +31,9 @@ function releaseResponse(request: NextRequest) {
   if (request.nextUrl.pathname === "/circle") {
     return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
   }
+  // The advanced library is dark (lib/academy/advanced.ts). Its pages call notFound(), but a streamed page has already
+  // sent 200 by then, so refuse it here with a real 404 unless the local preview flag is on.
+  if (/^\/library\/advanced(\/|$)/.test(request.nextUrl.pathname) && !advancedLibraryEnabled()) return notFound();
   // Preview build (lib/preview.ts): everything is served, nothing is indexed.
   if (isPreviewSite()) {
     if (request.nextUrl.pathname === "/robots.txt") {
