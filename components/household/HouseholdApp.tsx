@@ -179,7 +179,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         </div>
       </section>
       : null}
-    {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.root} aria-busy={!member.ready || !loaded}>
+    {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.firstRun} aria-busy={!member.ready || !loaded}>
       {firstRunView && display.view === "empty" && <FirstPhoneStart schema={schema} today={today} onDone={start} />}
       <FirstRun today={today} onDone={start} />
     </div>}

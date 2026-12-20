@@ -1,6 +1,9 @@
 /* Household map and plan (Team 3). Liquid Glass: --kw-* tokens only. */
 /* Hold the first screen while the browser's saved choices load, so what sits below doesn't jump when they appear. */
 .root { display: grid; gap: var(--kw-space-7); min-width: 0; min-height: 80svh; align-content: start; }
+/* The first-run questions. A draft stays mounted (hidden) while sharing is rechecked, so it must really hide. */
+.firstRun { display: grid; gap: var(--kw-space-7); min-width: 0; }
+.firstRun[hidden] { display: none; }
 .lede { margin: 0; color: var(--kw-color-text-muted); font-size: var(--kw-text-body-lg); line-height: var(--kw-leading-body); max-width: var(--kw-measure-text); }
 .glass {
   min-width: 0;
