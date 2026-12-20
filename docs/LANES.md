@@ -74,6 +74,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `claude/founding-families-grants` (PR 328) | Team 2 Money, account and legal / Team 1 Gate and release | Codex (repair) | 2 | Return invitees to the founding form after sign-in, count founding cover in account retention and keep member navigation visible in r0m |
+| `astra/kw-research-gate` | Research library | Codex | 1 | Require approved wording for each study before it appears in the hub. |
 | `astra/kw-pwa-install2` | Team 1 Gate and release | Codex | 2 | KW161 web manifest, public guides and blank household plan offline. Off by default. Native-only share intake. Independent review required. |
 | `astra/kw-ai-app-setup-guides` | Team 8 Content | Codex | 1 | Four closed AI app set-up drafts for educator review. Wording pending Ben. No routes or links. |
 | `astra/kw-programme-console` | Team 11 Programmes and academy | Codex | 1 | Consoles and gaming draft only. Closed and unlinked pending educator, safeguarding and Ben’s wording reviews. |
