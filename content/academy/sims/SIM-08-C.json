@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can explain why a permission is needed for the task or leave optional access off.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Why did a unit converter not need Contacts? Which other apps have you seen ask for a lot? Say your plan aloud to someone."
         ]
       }
     ],
@@ -90,16 +93,8 @@
   "nodes": [
     {
       "id": "permissions",
-      "prompt": "A fictional converter turns centimetres into inches. It asks for Contacts to suggest sharing. The example contains no device, permission prompt or contact data. What do you try?",
+      "prompt": "Recall first: what is one question to ask when an app asks for a permission? A fictional converter turns centimetres into inches. It asks for Contacts to suggest sharing. The example contains no device, permission prompt or contact data. What do you try?",
       "choices": [
-        {
-          "id": "accept",
-          "text": "Accept every permission so it can get started.",
-          "feedback": "The conversion and the sharing feature have separate purposes. Check what the converter can do with Contacts off.",
-          "nextNodeId": "scope",
-          "rationale": "Broad access is unnecessary for the described task.",
-          "kind": "repair"
-        },
         {
           "id": "inspect",
           "text": "Read what Contacts is used for.",
@@ -107,6 +102,14 @@
           "nextNodeId": "scope",
           "rationale": "Match access to the selected purpose.",
           "kind": "preferred"
+        },
+        {
+          "id": "accept",
+          "text": "Accept every permission so it can get started.",
+          "feedback": "The conversion and the sharing feature have separate purposes. Check what the converter can do with Contacts off.",
+          "nextNodeId": "scope",
+          "rationale": "Broad access is unnecessary for the described task.",
+          "kind": "repair"
         },
         {
           "id": "optional",
@@ -148,6 +151,14 @@
           "nextNodeId": "unknown",
           "rationale": "The app’s actual dependency is unresolved.",
           "kind": "uncertain"
+        },
+        {
+          "id": "scope-other-app",
+          "text": "Install another converter without reading what it asks for.",
+          "kind": "repair",
+          "nextNodeId": "unknown",
+          "feedback": "A new app can ask for its own permissions. Read what each one is for, and say no to any that the task does not need.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -159,7 +170,7 @@
       "prompt": "Minimum access chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You matched access to the task instead of making a judgement about the developer.",
+      "feedback": "You matched access to the task instead of making a judgement about the developer. Your plan: If an app asks for access it does not need, then I say no and see if it still does the job. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -167,7 +178,7 @@
       "prompt": "Permission requirement unclear",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the fictional permission unchanged. No real permission was granted.",
+      "feedback": "You left the fictional permission unchanged. No real permission was granted. Your plan: If an app asks for access it does not need, then I say no and see if it still does the job. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

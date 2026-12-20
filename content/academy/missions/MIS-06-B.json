@@ -12,7 +12,8 @@
       "mis-06-b-choose-app-by-purpose"
     ],
     "behaviours": [
-      "Compare two supported ways to watch selected videos and agree to trial or defer with a review date."
+      "Compare two supported ways to watch selected videos and agree to trial or defer with a review date.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -30,7 +31,9 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What was the purpose of the app? What would make you stop the trial early?"
         ]
       },
       {
@@ -129,9 +132,14 @@
       "id": "keep",
       "instruction": "Keep the purpose category, compared modes, trial or decline choice and review date only. An adult confirms the decision when the family has agreed it.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the other adult or older child who will use the app. Say their name aloud; do not write it down. Pick one time: on the review date you set, at the next family meal or weekend. Tell them your plan: “If the trial does not meet our purpose, then we go back to our old routine and talk about why.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A family app decision with two compared options, one trial or decline choice and a review date.",
+  "expectedOutput": "A family app decision with two compared options, one trial or decline choice and a review date. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop at the paper comparison if eligibility, authority or deployment on the intended device is unclear. Use the existing way to meet the purpose where it works.",
   "evidence": "adult-confirmed",
   "checkId": null,

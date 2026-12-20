@@ -195,8 +195,13 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
   function columnList(value, what) {
     if (!value || value === "*") return "*";
     const names = value.split(",");
-    if (!names.every((name) => NAME.test(name))) throw notHandled(`${what} "${value}"`);
-    return names.map((name) => `"${name}"`).join(", ");
+    // The one related-row lookup the app makes: a subscription's own checkout price.
+    const PRICE_OF_INTENT = "billing_intents!billing_subscriptions_intent_id_fkey(price_id)";
+    const known = (name) => NAME.test(name) || name === PRICE_OF_INTENT;
+    if (!names.every(known)) throw notHandled(`${what} "${value}"`);
+    return names.map((name) => name === PRICE_OF_INTENT
+      ? `(select json_build_object('price_id', i.price_id) from public.billing_intents i where i.id = billing_subscriptions.intent_id) as "billing_intents"`
+      : `"${name}"`).join(", ");
   }
   function rowsReply(status, rows, request) {
     if (!(request.headers.accept ?? "").includes("application/vnd.pgrst.object+json")) return { status, body: rows };

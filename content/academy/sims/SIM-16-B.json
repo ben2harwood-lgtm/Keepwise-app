@@ -27,7 +27,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Fictional album and fake viewer labels. No real links or sharing changes."
+          "Fictional album and fake viewer labels. No real links or sharing changes.",
+          "Aim: after this, you can predict how a switch from named people to anyone with the link affects a forwarded copy of the album link.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Who could open the album after the change? Who decides in your home about shared albums? Say your plan aloud to someone."
         ]
       }
     ],
@@ -95,16 +98,8 @@
   "nodes": [
     {
       "id": "setting-change",
-      "prompt": "A fictional album was open to named Viewer A only. The owner previews a switch to anyone with the link. Viewer A would forward it to Viewer B. Both are using the exercise's access model. What changes?",
+      "prompt": "Recall first: what changes when a link works for anyone who has it? A fictional album was open to named Viewer A only. The owner previews a switch to anyone with the link. Viewer A would forward it to Viewer B. Both are using the exercise's access model. What changes?",
       "choices": [
-        {
-          "id": "predict-b",
-          "text": "Viewer B could open it with the forwarded link in the new mode.",
-          "feedback": "The link now provides a route without an individual invitation. The owner may still intend to reach only Viewer A.",
-          "nextNodeId": "describe",
-          "rationale": "The new rule is possession of the link rather than membership of the named list.",
-          "kind": "preferred"
-        },
         {
           "id": "only-a",
           "text": "Only Viewer A can open it because only A is named.",
@@ -120,6 +115,14 @@
           "nextNodeId": "describe",
           "rationale": "Access and distribution are different questions.",
           "kind": "repair"
+        },
+        {
+          "id": "predict-b",
+          "text": "Viewer B could open it with the forwarded link in the new mode.",
+          "feedback": "The link now provides a route without an individual invitation. The owner may still intend to reach only Viewer A.",
+          "nextNodeId": "describe",
+          "rationale": "The new rule is possession of the link rather than membership of the named list.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -164,7 +167,7 @@
       "prompt": "Audience preview complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You recorded a prediction from the fictional rule. Any real sharing decision stays with the owner.",
+      "feedback": "You recorded a prediction from the fictional rule. Any real sharing decision stays with the owner. Your plan: If I change who can open an album, then I think about who could forward the link before I switch it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -172,7 +175,7 @@
       "prompt": "Live access remains unknown",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "A preview cannot establish who opened an album or what copies already exist.",
+      "feedback": "A preview cannot establish who opened an album or what copies already exist. Your plan: If I change who can open an album, then I think about who could forward the link before I switch it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
