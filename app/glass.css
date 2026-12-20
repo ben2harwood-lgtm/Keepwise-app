@@ -288,15 +288,16 @@ body {
 }
 
 /* A page whose first section is deep (.kw-deep--under-header) slides it up under the floating header. */
-.kw-deep--under-header {
+/* [class] lifts specificity over a component's own padding; --kw-under-header-pad keeps that padding below the header. */
+.kw-deep--under-header[class] {
   margin-top: -88px;
-  padding-top: 88px;
+  padding-top: calc(88px + var(--kw-under-header-pad, 0px));
 }
 
 @media (max-width: 720px) {
-  .kw-deep--under-header {
+  .kw-deep--under-header[class] {
     margin-top: -78px;
-    padding-top: 78px;
+    padding-top: calc(78px + var(--kw-under-header-pad, 0px));
   }
 }
 
