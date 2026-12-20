@@ -64,8 +64,13 @@ export function recheckState(map: StoredMap, record: RecheckRecord | null, today
   const reasons: RecheckReason[] = [];
   if (years >= 1 && (r.last === null || r.last < anniversary(map.madeOn, years))) reasons.push("year");
   const children = map.people.filter((p) => p.role === "child");
-  // A band set or confirmed since the last bundle counts only if it differs from the band seen then (or none was seen).
-  if (children.some((c) => c.ageBand && c.bandOn && c.bandOn > base && c.bandOn <= today && r.seen[c.id]?.band !== c.ageBand)) {
+  if (children.some((c) => {
+    if (!c.ageBand || !c.bandOn || c.bandOn < base || c.bandOn > today) return false;
+    const previousBand = r.seen[c.id]?.band;
+    if (previousBand === c.ageBand) return false;
+    // On completion day only a different recorded band proves a later change.
+    return c.bandOn > base || (c.bandOn === r.last && previousBand !== undefined);
+  })) {
     reasons.push("band");
   }
   // A phone replaced since the last bundle, or a device type the child didn't have then.

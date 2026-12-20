@@ -84,6 +84,11 @@ describe("age band and device changes", () => {
     expect(recheckState(moved, done, "2028-04-01").due).toBe(false); // not yet happened
     expect(recheckState(moved, done, "2028-04-02")).toMatchObject({ due: true, reasons: ["band"] });
   });
+  it("keeps a band change made on completion day until the 30-day window ends", () => {
+    const moved = updatePerson(map, "p3", { ageBand: "13-14", bandOn: "2028-01-15" });
+    expect(recheckState(moved, done, "2028-02-13")).toMatchObject({ due: false, reasons: ["band"], waitUntil: "2028-02-14" });
+    expect(recheckState(moved, done, "2028-02-14")).toMatchObject({ due: true, reasons: ["band"], waitUntil: null });
+  });
   it("a yearly \"still right?\" confirmation with the same band does not", () => {
     const confirmed = confirmBand(map, "p3", "2028-04-02");
     expect(recheckState(confirmed, done, "2028-04-02")).toMatchObject({ due: false, reasons: [] });
