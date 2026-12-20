@@ -1,6 +1,7 @@
 "use client";
 
 import { Disclosure } from "./Disclosure";
+import { HelpStrip } from "./help";
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
@@ -331,6 +332,7 @@ export function SessionPlayer({
         <button type="button" className={styles.textButton}
           onClick={() => chooseRoute(route, later)}>Start week-later practice</button>
       )}
+      <a href="#help-now">Help now</a>
       <a href="#for-adults">Adult notes</a>
       <a href={paperHref + paperSection}>Paper</a>
     </div>
@@ -412,6 +414,7 @@ export function SessionPlayer({
           <p>
             <Disclosure numberClass={styles.nowrap} />
           </p>
+          <HelpStrip className={styles.help} />
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"

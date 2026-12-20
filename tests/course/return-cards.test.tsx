@@ -38,8 +38,8 @@ it("ships no return messages or paper extras by default", async () => {
       // Direct component rendering bypasses middleware and includes the held practice disclosure.
       const held = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, " ");
       expect(checkRenderedClaims(path, held, claims)).toContainEqual(expect.stringContaining("CLM-171 is pending-ben"));
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, and the 20 Dec audit lines CLM-2933 to 2939), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware.
-      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(270[0-2]|2451|2750|2627|293[3-9])$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, and the 20 Dec audit and Astra review lines CLM-2933 to 2969), and education-rigour wording (owners KW-EDU-*) is registered pending-ben; both stay held by the same middleware.
+      const pendingEdu = (problem: string) => claims.some((c) => (/^KW-EDU/.test(c.owner) || c.sources.includes("components/course/two-part.ts") || /^CLM-(270[0-2]|2451|2750|2627|293[3-9]|29[4-6][0-9])$/.test(c.id)) && problem.includes(`${c.id} is pending-ben`));
       expect(checkRenderedClaims(path, held, claims).filter((p) => !pendingEdu(p))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       const response = middleware(new NextRequest("https://example.test" + path));
       expect(response.status).toBe(404);

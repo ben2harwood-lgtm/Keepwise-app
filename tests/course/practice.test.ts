@@ -135,7 +135,7 @@ it("puts the same sample on paper, with outcomes only in the adult key", () => {
   expect(challenge).toContain("No call or message is sent.");
   for (const label of ["Ask for a voice note", "Check with Pat another way", "Pat · 07700 900501",
     "Pat · 07700 900502", "Reply with my favourite design"]) expect(challenge).toContain(label);
-  expect(challenge).not.toMatch(/Pat answers|whoever sent the message/);
+  expect(challenge).not.toMatch(/Pat answers|who would answer that number/);
   expect(key).toContain("Pat answers");
-  expect(key).toContain("whoever sent the message");
+  expect(key).toContain("who would answer that number");
 });

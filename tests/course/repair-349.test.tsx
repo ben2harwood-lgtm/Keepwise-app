@@ -29,7 +29,7 @@ it("offers immediate help and a private fallback without promises", () => {
   const copy = JSON.stringify([...extra(7), ...extra(9)]) + data(7) + data(9);
   expect(copy).not.toMatch(/before I tell anyone|keep the video to yourself|won.t be in trouble|say your list/i);
   expect(copy).toContain("Don’t forward the video.");
-  expect(copy).toContain("If they can’t help, tell another.");
+  expect(copy).toContain("If they can’t help, tell another adult.");
   for (const route of routes[8]) expect(JSON.stringify(route)).toContain("You can keep their name to yourself.");
 });
 it("distinguishes changed destinations from agreed plans", () => {
@@ -41,7 +41,7 @@ it("has no family inputs, speaks the warning before routines and prints blank li
   expect(source("SessionPlayer.tsx")).not.toMatch(/<input|<textarea|stays on this device/);
   for (const route of routes[9]) {
     const plan = route.steps.find(s => s.kind === "plan")!;
-    expect(stepSpeech(plan, false)).toMatch(/Use pretend examples.*Anyone who gets a printout.*then I/);
+    expect(stepSpeech(plan, false)).toMatch(/Keep real details off this sheet.*Anyone who gets a printout.*then I/);
   }
   const html = renderToStaticMarkup(<PaperSession routes={routes[9]} number={10} title="Plan" />);
   expect(html.match(/then I _{10,}/g)).toHaveLength(27);
@@ -50,7 +50,7 @@ it("has no family inputs, speaks the warning before routines and prints blank li
 it("keeps days, scheduled service and reported outcomes qualified", () => {
   expect(data(3)).toContain("The library opens at 8am Monday to Friday.");
   expect(data(3)).toContain("The council timetable lists Route 14 from 3 March.");
-  expect(data(3)).toContain("This summary gives no exam results.");
+  expect(data(3)).toContain("this summary gives no exam results.");
 });
 it("keeps the class photo in place and distinguishes an event from clip integrity", () => {
   expect(data(6)).toContain("Leave the class photo on the school page.");
@@ -62,7 +62,7 @@ it("uses mock bank and code cards with recovery and a changed initiator", () => 
   expect(data(1)).not.toContain("0345 000");
   expect(data(8)).toContain("[practice code]");
   expect(data(8)).toContain("hadn’t asked for a reset");
-  expect(data(8)).toContain("service’s own help");
+  expect(data(8)).toContain("service’s own account recovery");
 });
 it("requires a follow-up and gives neutral previews on the three source comparisons", () => {
   const cases = routes.flatMap((rs, i) => rs.flatMap(r => exemplarSteps(i+1, r.id)));
@@ -135,11 +135,11 @@ it("keeps the day, place, study and payment evidence visible before acting", () 
   expect(data(7)).toContain("today at 7am");
   expect(data(7)).toContain("Use today’s report and check tomorrow’s service separately");
   expect(data(2)).toContain("This practice catalogue doesn’t show the article.");
-  expect(data(4)).toContain("If you already sent details, stop and tell a trusted adult.");
+  expect(data(4)).toContain("If you already sent details, stop adding more and tell a trusted adult.");
   expect(data(5)).toContain("Keep the prompts and output in a form you can’t edit, such as a screenshot.");
   const courier = routes[7][2].steps.find(s => s.title === "Courier message")!;
   expect(stepSpeech(courier,false)).toContain("Tracking record AB");
-  expect(data(8)).toContain("If I agreed, shared details or received money");
+  expect(data(8)).toContain("If I agreed, gave details or money arrived");
   expect(data(9)).not.toContain("Game staff don't usually");
   expect(source("Certificate.tsx")).not.toMatch(/<input|<textarea|names|setNames/);
 });

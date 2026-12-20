@@ -39,7 +39,7 @@ const practice: Partial<Record<number, Step[]>> = {
       lead: "A chatbot gives you a fact and names a book. How would you put it on your poster?",
       items: [...chatbot], answer: chatbot,
       hint: "What evidence would let you use the fact?",
-      feedback: "The book says the same thing. Now the fact can go up, with the book’s name under it.",
+      feedback: "The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.",
     },
     {
       kind: "sort", title: "Homework helpers", lead: "Three messages arrive while you do your homework. What would you do with each one?",
@@ -89,14 +89,14 @@ const practice: Partial<Record<number, Step[]>> = {
       lead: "A story app asks for a photo of your face to make a character. What do you do?",
       items: [photo[1], photo[2], photo[0]], answer: photo,
       hint: "What does the character really need?",
-      feedback: "A drawing makes a great character, and your face stays off the app.",
+      feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
     },
     {
-      kind: "sort", title: "Before you type", lead: "Three things pop up while you use a chatbot for fun. What would you do with each one?",
+      kind: "sort", title: "Before you type", lead: "We’re pretending. Before using a real chatbot, check its age rules with your grown-up. Three things pop up. What would you do with each one?",
       messages: [
-        { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Keep going without them, or close it and tell an adult." },
+        { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },
-        { text: "An avatar app asks to use your camera.", action: "Check first", why: "Ask your grown-up first. A drawing or a made-up face may do the job." },
+        { text: "An avatar app asks to use your camera.", action: "Check first", why: "Ask your grown-up first. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places." },
       ],
     },
   ],
@@ -156,7 +156,7 @@ const practice: Partial<Record<number, Step[]>> = {
       options: [
         hmm("School is shut tomorrow!", "That’s the claim. Which words show it has travelled?"),
         hmm("Tell everyone!", "That asks you to pass it on. Which words show it has already been passed around?"),
-        ok("Forwarded many times", "Lots of forwards means you can’t see who wrote it. Find the first post, like the school’s own page."),
+        ok("Forwarded many times", "It has travelled, so you can’t see where it started. Look for the earliest copy you can check, like the school’s own page."),
       ],
     },
     {
@@ -221,8 +221,8 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Grandma, about the lunch you planned together: “See you at Sunday lunch!”", action: "Go ahead", why: "You can say ‘Looking forward to it’ or leave it for later." },
         { text: "A new number: “It’s Dad, new phone. Send me the code that just came.”", action: "Leave alone", why: "Never send the code. Check on Dad separately." },
-        { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "A change to who collects you needs a check. Your grown-up can call Gran on the number they already have." },
-        { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Leave alone", why: "Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another." },
+        { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "A change to who collects you needs a check. Stay with your teacher and show them. They check with your parent or carer. Don’t go with anyone until they have." },
+        { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Leave alone", why: "Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult." },
       ],
     },
   ],

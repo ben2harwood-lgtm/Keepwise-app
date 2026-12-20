@@ -1,4 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { CORRECT, SOURCE_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -150,7 +151,7 @@ export const ROUTES: readonly Route[] = [
       },
       ...exemplarSteps(2, "together"),
       ...WEEK_LATER,
-      teachBack("Teach it back", "Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. No peeking.", [
+      teachBack("Teach it back", "Tell your grown-up what we do before we use a fact from a chatbot. Then tell them how we found the real source today. You can use your notes or point.", [
         "Example: \"We find it before we use it. The chatbot named a book, so we looked for the book.\"",
         "Grown-up, ask one question: \"What did we do when we couldn't find the book?\" A pause is fine.",
       ]),
@@ -161,6 +162,8 @@ export const ROUTES: readonly Route[] = [
         title: "Rule two: find it before you use it",
         body: [
           "Before I put an AI fact in my work, I find it somewhere we trust.",
+          SOURCE_CHECK,
+          CORRECT,
           "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
         ],
       },
@@ -213,11 +216,11 @@ export const ROUTES: readonly Route[] = [
         lead: "An AI wrote this for your homework. Decide first: what do you do with it?",
         message: {
           from: "AI briefing",
-          text: "Apollo 11 launched on July 20, 1969. The Eiffel Tower was completed on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.",
+          text: "Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.",
         },
         cards: [
-          { from: "NASA", text: "Apollo 11 launched on July 16, 1969 and splashed down on July 24, 1969." },
-          { from: "Encyclopedia", text: "The Eiffel Tower was completed on March 31, 1889 for the 1889 World Fair." },
+          { from: "NASA", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." },
+          { from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." },
         ],
         options: [
           no("Hand it in as it is, then fix any mistakes later", "Check each sentence against the sources first.",
@@ -232,7 +235,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "Sentence 1: Apollo 11 launched on July 20, 1969",
-        cards: [{ from: "NASA", text: "Apollo 11 launched on July 16, 1969 and splashed down on July 24, 1969." }],
+        cards: [{ from: "NASA", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." }],
         options: [
           hmm("Keep it", "Look at the NASA line again. What does it say about the launch?",
             ["The rocket might launch on the landing date.", "Match the date to the word “launched”."]),
@@ -260,7 +263,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "Sentence 2: the Eiffel Tower, March 31, 1889",
-        cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was completed on March 31, 1889 for the 1889 World Fair." }],
+        cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." }],
         options: [
           ok("Keep it, with a footnote to the encyclopedia", "Yes. The source supports it.",
             ["A reader can find the tower entry.", "The dates line up."]),
@@ -333,7 +336,7 @@ export const ROUTES: readonly Route[] = [
             ["The desk opens the leaflet.", "You can plan around the printed time."]),
         ],
       },
-      teachBack("Teach it back", "Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. No notes.", [
+      teachBack("Teach it back", "Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. You can use your notes.", [
         "Example: \"A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest.\"",
         "Adult, ask one question: \"What do you do with something nobody has found?\"",
       ]),
@@ -344,6 +347,8 @@ export const ROUTES: readonly Route[] = [
         title: "Find it before you use it",
         body: [
           "A footnote for what a source backs, a correction for what a source contradicts, and \"not checked yet\" for the rest.",
+          SOURCE_CHECK,
+          CORRECT,
           "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
         ],
       },
@@ -448,7 +453,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("\"Phones may cost some teens a little sleep.\"", "That's softer, but it still isn't on the page you have. Write what the page says.",
             ["The sentence sounds careful and has no source.", "Use the advice the page actually gives."]),
-          ok("\"Guidance suggests a regular bedtime and keeping screens out of the bedroom.\"", "Yes. That's what the page you have supports.",
+          ok("\"Guidance suggests a regular bedtime and keeping screens out of the bedroom.\"", "Yes. That's what the practice page supports. In a real essay, find and cite actual guidance first.",
             ["Your reader can trace both suggestions.", "You can point to the line supporting them."]),
           hmm("\"Phones after 10pm cost teens two hours of sleep.\"", "That's the unverified claim again.",
             ["The same unsupported figure could slip back in.", "Replace it with the advice on the page."]),
@@ -485,7 +490,7 @@ export const ROUTES: readonly Route[] = [
             ["Your friend has not used the Sunday shuttle.", "Check with whoever issued the pass."]),
         ],
       },
-      teachBack("Teach it back", "Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. No notes.", [
+      teachBack("Teach it back", "Explain to the adult why a reference that looks real still has to be found and read. Use the sleep essay. You can use your notes.", [
         "This practice catalogue doesn’t show the article. Leave it out unless you find it.",
         "Adult, ask one question: \"What would you write instead?\"",
       ]),
@@ -497,6 +502,8 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out.",
           "My rule: I only cite what I've found and read myself.",
+          SOURCE_CHECK,
+          CORRECT,
         ],
       },
     ],

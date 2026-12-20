@@ -4,6 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
+import { ACCOUNT_STEPS, PAID, PAID_YOUNG, REPORT } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, hmm, no, ok, type Route, type Step } from "./types";
@@ -12,12 +13,12 @@ export type { Option, Outcome, Message, Route, Step } from "./types";
 
 export { TELLS } from "./tells";
 
-const makeCard = (mission: string): Step => ({
+const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
   title: "Make your callback card",
   body: [
     "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
-    "If you already did what it asked, tell a grown-up now. Telling quickly helps.",
+    ...recovery,
     mission,
     "Use pretend contacts only. Leave out real names, numbers and your check word.",
   ],
@@ -182,7 +183,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [PAID_YOUNG, "If you already did what it asked, tell a grown-up now. Telling quickly helps."]),
     ],
   },
   {
@@ -226,7 +227,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Dad picks up.", "You can ask him to reach Mum."],
           },
           {
-            label: "Mum · 07700 900323", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had.",
+            label: "Mum · 07700 900323", outcome: "retry", feedback: "That's the number from the voice note. You can't tell who would answer it. Find one you already had.",
             consequence: ["The new caller could repeat the same story.", "End the call and look in your contacts."],
           },
           {
@@ -299,7 +300,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Gran can plan for Sunday.", "You’ve arranged a time to help."],
           },
           {
-            label: "Ask Gran for a code word first", outcome: "stay", feedback: "Checking is never wrong. A code word helps when a message asks for money, a code or a password. This one asks for none of those, so you can just reply.",
+            label: "Ask Gran for a code word first", outcome: "stay", feedback: "Checking is never wrong. This one asks for nothing risky, so you can just reply. A family word is a check, not a key: codes and passwords stay private even if someone knows it.",
             consequence: ["Gran laughs and says it’s only about Sunday.", "You can plan the photo app together."],
           },
         ],
@@ -340,7 +341,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan out loud: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [PAID, REPORT]),
     ],
   },
   {
@@ -378,7 +379,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Or use the bank's own app, or 159 for participating banks after an unexpected financial call. If you can, call from a different phone.",
+            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Or use the bank's own app, or dial 159 if your bank and phone provider take part. If you can, use a different phone. If you only have this one, ring someone you know first to check the line is clear.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
           {
@@ -408,7 +409,7 @@ export const ROUTES: readonly Route[] = [
         lead: "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
         options: [
           {
-            label: "Pay first so the taxi can leave, and check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Checking takes a minute.`,
+            label: "Pay first so the taxi can leave, and check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Genuine callers won’t mind you checking first.`,
             consequence: ["The fare could leave before anyone checks the journey.", "Pause payment and contact the school directly."],
           },
           {
@@ -431,7 +432,7 @@ export const ROUTES: readonly Route[] = [
             ["A reply could draw more attention to the profile.", "Leave the chat and report the account by name."]),
           hmm("Post a warning for everyone you know", "Warning friends helps, but the fake account stays up. Note the account name and report the profile too.",
             ["Some friends see the warning and some don't.", "The profile is still messaging people."]),
-          ok("Note the name, report the profile, tell an adult", "Yes. Reporting asks the app to look at the profile. Tell your friend you've done it, so they can warn others too.",
+          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
             ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
         ],
       },
@@ -486,6 +487,7 @@ export const ROUTES: readonly Route[] = [
           ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for.",
             ["The till stays closed.", "You can check the delivery records before paying."]),
         ],
+        followUp: "What if the cash had already gone? Tell Sol or the manager now on the usual number, keep any note or receipt, and report what happened.",
       },
       {
         kind: "contacts",
@@ -502,13 +504,13 @@ export const ROUTES: readonly Route[] = [
             ["The desk says they haven’t seen the delivery note.", "Look for Sol in your contacts."]),
         ],
       },
-      teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. No notes.", [
+      teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.", [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\"",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, through its app or the number on the card.",
       ]),
       ifThen("Finish this plan out loud: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card.\""),
-      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead."),
+      makeCard("Pick a person and a day. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead.", [PAID, ACCOUNT_STEPS, REPORT]),
     ],
   },
 ];

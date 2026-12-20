@@ -255,11 +255,11 @@ describe("Learning Review player", () => {
     expect(narration.text).toContain("team shirts");
     expect(narration.text).toContain("Pat · 07700 900501");
     expect(narration.text).toContain("Pat · 07700 900502");
-    expect(narration.text).not.toMatch(/Pat answers|whoever sent the message/);
+    expect(narration.text).not.toMatch(/Pat answers|who would answer that number/);
     page.click("Pat · 07700 900502");
     expect(speechSynthesis.cancel).toHaveBeenCalledOnce();
     page.click("Read aloud");
-    expect(speechSynthesis.speak.mock.calls[1][0].text).toContain("whoever sent the message");
+    expect(speechSynthesis.speak.mock.calls[1][0].text).toContain("who would answer that number");
     page.click("Pat · 07700 900501");
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -281,7 +281,7 @@ describe("Learning Review player", () => {
     expect(page.html()).toContain("team shirts");
     expect(page.html()).not.toMatch(/Pat answers|href="(?:tel|sms|mailto):/);
     page.click("Pat · 07700 900502");
-    expect(page.html()).toContain("whoever sent the message");
+    expect(page.html()).toContain("who would answer that number");
     expect(page.html()).not.toContain("Pat answers");
     page.click("Pat · 07700 900501");
     expect(page.html()).toContain("Pat answers");
@@ -782,7 +782,7 @@ describe("course hints on repeated choices", () => {
     expect(page.html()).toContain(contact);
     page.click("Call Grandma on 07700 900302");
     expect(read()).toContain("Call Grandma on 07700 900301");
-    expect(page.html()).toContain("A saved contact lets you check outside the new message.");
+    expect(page.html()).toContain("A number you already had lets you check outside the new message.");
     expect(page.html()).not.toContain("Grandma answers");
     page.click("Call Grandma");
     expect(page.html()).toContain("Grandma answers");

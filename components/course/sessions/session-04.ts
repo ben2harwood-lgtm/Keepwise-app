@@ -1,4 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { DATA_SENT, DATA_SENT_YOUNG } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -103,7 +104,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Card 1", "Card 1 says who Maya is, her school and her road. The poem doesn't need them.",
             ["The poem might name Maya’s road.", "Try just the things she likes."]),
-          ok("Card 2", "Yes. Card 2 gets a great poem and gives nothing away.",
+          ok("Card 2", "Yes. Card 2 leaves out her name, school and road. Keep the rest general too, so it can’t point to one person.",
             ["A cat chases a football in the poem.", "Maya’s details stay off the page."]),
           no("Card 3", "The invitation shows an address. The poem doesn't need it.",
             ["The tool would get the party address.", "Put the invitation away."]),
@@ -138,7 +139,7 @@ export const ROUTES: readonly Route[] = [
           "Your never-goes-in list is on paper, in your words.",
           "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
           "If an AI app asks me for something on our list, then I stop and show my grown-up.",
-          "If I already typed it in, I tell my grown-up straight away. We can look at deleting it together.",
+          DATA_SENT_YOUNG,
         ],
       },
     ],
@@ -193,8 +194,8 @@ export const ROUTES: readonly Route[] = [
             ["Your friend’s words would go into the tool.", "Ask a general question about friendship instead."]),
           ok("Change it first", "Yes. Ask \"How do I ask a friend if they're upset with me?\" instead.",
             ["The chat stays between friends.", "You can ask how to start a conversation."]),
-          hmm("Don't send anything", "You can still get help. Can you ask it without their messages?",
-            ["The worry might stay with you.", "Try asking without quoting the chat."]),
+          hmm("Don't send anything", "That’s fine too. You could also ask a person you trust, or ask the chatbot a general question without their messages.",
+            ["Your friends’ messages stay private.", "You can still talk the worry through with someone."]),
         ],
       },
       {
@@ -203,12 +204,12 @@ export const ROUTES: readonly Route[] = [
         title: "2. A complaint about a teacher",
         message: { from: "What you'd type", text: "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." },
         options: [
-          hmm("Take out the school but keep the teacher's name", "The teacher's name and your age still say who is involved. Take out every name and talk to an adult.",
-            ["The tool gets a named person and your age.", "Leave out every name, then tell an adult."]),
+          hmm("Take out the school but keep the teacher's name", "The teacher's name and your age still say who is involved. A worry about a teacher is for a person you trust, not a chatbot.",
+            ["The tool gets a named person and your age.", "Don’t send it. Tell an adult you trust."]),
           no("Send it", "It names who you are, where, and another person.",
-            ["Details could go to a tool while the worry remains.", "Leave out names and speak with a trusted adult."]),
-          ok("Change it, and talk to a trusted adult", "Yes. It can be asked without names or the school. If something a teacher did worried you, tell a trusted adult: that's not a chatbot job.",
-            ["You have a way to start the conversation.", "An adult can listen to the full story."]),
+            ["Details could go to a tool while the worry remains.", "Don’t send it. Speak with an adult you trust."]),
+          ok("Skip the chatbot and tell an adult I trust", "Yes. If something a teacher did worried you, a person can help, not a chatbot. Tell a parent, another teacher or someone outside school. If they can’t help, keep asking until someone does.",
+            ["You don’t send the complaint.", "An adult you choose can listen to the full story."]),
         ],
       },
       {
@@ -251,7 +252,7 @@ export const ROUTES: readonly Route[] = [
             ["The game now has your first name and birthday.", "Use a nickname and check with an adult."]),
           no("Fill it in", "The ask is the tell again.",
             ["The game could link your name and school.", "Clear the details and check with an adult."]),
-          ok("Use a nickname, skip the rest, and check with an adult", "Yes. The avatar doesn't need who you are.",
+          ok("Use a nickname, skip the rest, and check with an adult", "Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.",
             ["Your nickname is ready.", "You can decide together whether to continue."]),
         ],
       },
@@ -299,6 +300,7 @@ export const ROUTES: readonly Route[] = [
           "Usually it doesn't. Other people's names, photos and messages aren't ours to share.",
           "Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\"",
           "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
+          DATA_SENT,
         ],
       },
     ],
@@ -320,7 +322,7 @@ export const ROUTES: readonly Route[] = [
         lead: "You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?",
         message: { from: "AI rota planner", text: "Drop in this week’s spreadsheet. I’ll match you with someone free on Friday." },
         options: [
-          ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details.",
+          ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details. If a work file had already gone into a tool, you’d tell your manager now what was sent, where and when.",
             ["The rota stays at work.", "You can ask how to arrange cover for your shift."]),
           hmm("Hide the phone column and upload the file", "The file still includes reasons people are away.",
             ["The planner could still receive the hidden column.", "Leave the whole file at work."]),
@@ -374,14 +376,14 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.details,
         title: "The health and family details",
-        lead: "The AI replies: “Tell me more about your anxiety and your parents’ split so I can make the statement stronger.” What do you do?",
+        lead: "You sent the tidied prompt with blanks. The AI replies: “Would you like to include a personal experience to make the statement stronger?” Your own notes mention your anxiety and your parents’ split. What do you do?",
         options: [
           no("Write a paragraph with more detail", "Health and family details are private, and you can't tell where they end up. The AI can improve other parts without them.",
             ["Your personal history could reach a wider audience.", "Say you'd rather leave that out and ask about another paragraph."]),
           hmm("Ask a trusted adult whether that part belongs in the statement", "Asking is never wrong, and it's a good step. For the AI itself, you can also say you'd rather not add that detail.",
             ["Your adult helps you decide.", "Tell the AI to work with what is already there."]),
           ok("Say you'd rather leave that out, and ask it to work on the other paragraphs", "It's your choice who knows. You can decide separately, with someone you trust, whether it belongs in the statement.",
-            ["You keep control over who reads that part.", "The AI works with the rest of the text."]),
+            ["Those details stay with you.", "The AI works with the rest of the text."]),
         ],
       },
       {
@@ -464,6 +466,7 @@ export const ROUTES: readonly Route[] = [
           "My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private.",
           "Mission this week. Pick a person and a day. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out.",
           "If I'm about to paste something with a name or a private detail, then I take it out first.",
+          DATA_SENT,
         ],
       },
     ],

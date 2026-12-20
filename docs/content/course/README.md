@@ -92,10 +92,15 @@ the [speed budget](../../../scripts/gate/README.md). No learner comparison or re
 Read this once before session 1. It's shown again, briefly, at the start of every session.
 
 - **Anyone can stop or skip at any time.** Every case has a skip button and "We'll stop here" is always fine.
-- **If your child tells you something worrying** (about a person, a message, an image, or how they feel), say:
-  "Thank you for telling me. We can stop. Let's find someone who can help." Then stop the session. Don't ask for
-  details, don't ask to see images, and don't forward anything. Go to the [emergency signpost](/emergency) together
-  for the right service. You don't need to have the answer.
+- **If your child tells you something worrying** (about a person, a message, an image, or how they feel), stop the
+  activity and say: "Thank you for telling me. I'm listening. You did the right thing." Let them speak at their own
+  pace. Ask only what you need to know to check whether anyone is in danger now. Don't investigate, promise to keep it
+  secret or confront the person, don't ask to see images, and don't forward anything. Tell them who you'll tell and
+  what happens next. If you suspect abuse, contact your local children's services or the police. For advice about a
+  child, call the NSPCC Helpline on 0808 800 5000. If someone is in danger now, call 999. The
+  [emergency signpost](/emergency) lists the right service. You don't need to have the answer.
+- **If the worry is about you, the adult running it,** the child can tell a different adult they trust. The help box
+  on every screen and every printed sheet says so.
   The player, the paper version and the first-session page all show this same wording, from `components/course/Disclosure.tsx`.
   Change it there and here together.
 - **Children choose whom they trust.** In session 9, offer the example of a teacher outside home.

@@ -1,4 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { CORRECT, PRESSURE } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -67,7 +68,7 @@ const WEEK_LATER: Step[] = [
         ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Fan page", "The page posted the claim. Who else saw the show?",
         ["The fans send the same clip back.", "Ask someone at the rink."]),
-      ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.",
+      ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask before using either film.",
         ["The manager finds another view.", "You can watch the spin from two sides."]),
     ],
   },
@@ -114,9 +115,9 @@ export const ROUTES: readonly Route[] = [
         title: "2. A sunset on three sites",
         cards: [{ from: "Clue card", text: "It is on three sites. None of them names who took it." }],
         options: [
-          ok(TRAY, "Yes. Three sites is where it was copied to, not where it came from.",
+          ok(TRAY, "Yes. Three sites, and none names who took it. We can’t tell yet where it came from.",
             ["The sunset waits beside the other pictures.", "You can keep looking for the photographer."]),
-          hmm(WALL, "Three sites is where it was copied to, not where it came from.",
+          hmm(WALL, "Three sites, and none names who took it. We can’t tell yet where it came from.",
             ["A visitor asks who took the sunset.", "Put it aside and look for a name."]),
           hmm(STICKER, "We don't know it's made. We just can't tell yet.",
             ["The sticker might be a guess too.", "Keep it aside and look for who took it."]),
@@ -128,7 +129,7 @@ export const ROUTES: readonly Route[] = [
         title: "3. A mountain so perfect it looks made",
         cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
-          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Write that name on the frame.",
+          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check we can use it, and how to credit it.",
             ["The mountain goes up with a name beside it.", "Visitors can follow the park’s credit."]),
           hmm(TRAY, "Saying \"fake\" would leave a real photographer's picture off the wall. What does the clue say?",
             ["The wall could miss a real view.", "Look for the name on the park page."]),
@@ -146,7 +147,7 @@ export const ROUTES: readonly Route[] = [
             ["The sticker would say something we don't know.", "Ask who took the picture."]),
           hmm(TRAY, "We know who took this one, so it doesn't need to wait.",
             ["The robin might stay hidden.", "Look at the newsletter again."]),
-          ok(WALL, "Yes. We know who took it. Write her name on the frame.",
+          ok(WALL, "Yes. We know who took it. Ask her if we can use it, then write her name on the frame.",
             ["The robin goes up beside its credit.", "Your class can find it in the newsletter."]),
         ],
       },
@@ -177,7 +178,8 @@ export const ROUTES: readonly Route[] = [
         title: "Hold it, then check somewhere else",
         body: [
           "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
-          "If I already shared it, I tell the people I sent it to that it might not be right.",
+          PRESSURE,
+          CORRECT,
           "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
         ],
       },
@@ -345,8 +347,9 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Provenance, not pixels",
         body: [
-          "How it looks doesn't settle it. Where it came from does.",
-          "If I already shared it, I tell the people I sent it to that it might not be right.",
+          "How it looks doesn't settle it. Where it came from helps, but it can’t prove a file wasn’t changed. Say what’s still unknown.",
+          PRESSURE,
+          CORRECT,
           "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],
@@ -361,7 +364,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        example: ["Example: \"The tool, the date, my prompt and its answer. I ask the teacher who set the task.\""],
+        example: ["Example: \"The tool, the date, my prompt and its answer, handed in with my work. I ask the teacher who set the task.\""],
       },
       {
         kind: "choice",
@@ -464,7 +467,7 @@ export const ROUTES: readonly Route[] = [
         title: "How long was the take?",
         lead: "Who has the camera file to compare?",
         contacts: [
-          ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.",
+          ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Check you can submit this recording and that everyone shown agrees.",
             ["Esme lines up both takes.", "You can follow the movement against the music."]),
           hmm("Video competition desk", "They know the setting. Who holds the original instructions or record?",
             ["You hear a second opinion.", "Check with the person responsible."]),
@@ -482,6 +485,8 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
+          PRESSURE,
+          CORRECT,
           "Mission this week. Pick a person and a day. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared.",
           "If a surprising post arrives, then I hold it and check somewhere else.",
         ],

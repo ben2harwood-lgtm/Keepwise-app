@@ -37,7 +37,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
         {
           label: "Pat · 07700 900502",
           outcome: "retry",
-          feedback: "You reach whoever sent the message. Which number did you have before today?",
+          feedback: "You can’t tell who would answer that number. Which number did you have before today?",
         },
       ],
     },
@@ -57,6 +57,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       body: [
         "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
         "You can keep your reasons private.",
+        "Already sent a gift card code? Tell an adult now, and contact the shop or the card company straight away. Keep the receipt and the messages.",
       ],
     },
   ],

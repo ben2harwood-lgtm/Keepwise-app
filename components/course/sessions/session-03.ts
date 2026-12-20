@@ -1,4 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
+import { CORRECT, SOURCE_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
@@ -117,12 +118,12 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Garden Animal Facts (made up for practice)", text: "Some snails can rest for a long time, for months, when the weather is very dry." }],
         lead: "Does the page say 10 years?",
         options: [
-          ok("No. It says months", "Yes. The page is about snails resting, but it doesn't say 10 years. The post made the number bigger.",
+          ok("No. It says months", "Yes. The page says months, but not how many, and nothing about 10 years. Leave that number out.",
             ["The class changes the caption.", "It now says how long the snail can rest."]),
           hmm("It doesn't say, but it could still be true", "The page says months. A post's number needs a page that backs it, and this one doesn't.",
             ["The poster says years and nobody can show where it came from.", "Explain only what the source supports in your own words."]),
           hmm("Yes", "Read it again together. Find the words about how long.",
-            ["Your poster could say years.", "Point to the word after the number."]),
+            ["Your poster could say years.", "Point to the word ‘months’."]),
         ],
       },
       {
@@ -141,7 +142,7 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       ...WEEK_LATER,
-      teachBack("Teach it back", "Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. No peeking.", [
+      teachBack("Teach it back", "Tell your grown-up what we do when something has a link. Then show them how we checked the snail post. You can use your notes or point.", [
         "The snail card said months, not years. We found it without using the link.",
         "Grown-up, ask one question: \"What did the page really say?\"",
       ]),
@@ -152,6 +153,8 @@ export const ROUTES: readonly Route[] = [
         title: "Check the source says what the answer says",
         body: [
           "If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.",
+          SOURCE_CHECK,
+          CORRECT,
           "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },
@@ -213,9 +216,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Use it as written, since it's a real study", "Find the words about exam results in Source A.",
             ["Your homework could report grades nobody measured.", "Go back to what pupils said."]),
-          ok("Report what pupils said about reading", "In an eight-week trial with 120 pupils, pupils reported enjoying reading more. This summary gives no exam results.",
+          ok("Report what pupils said about reading", "Drop the grade claim: this summary gives no exam results. Separately, you can report what it does say: in an eight-week trial with 120 pupils, pupils said they enjoyed reading more.",
             ["The sentence now matches the question pupils answered.", "A reader can trace it to the trial."]),
-          hmm("Drop it completely, because the grade claim is wrong", "Source A does back part of it. Keep what it carries.",
+          hmm("Drop it completely, because the grade claim is wrong", "Source A backs a different finding: pupils enjoying reading. You can report that on its own.",
             ["A useful finding might disappear.", "Keep the part about enjoying reading."]),
         ],
       },
@@ -248,9 +251,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Share it as it is, because it has a link", "Read the summary: who, and what kind of words?",
             ["Readers might expect every dog to do it.", "Check which dog and which words."]),
-          ok("Narrow it: one trained dog, over 1,000 toy names", "Yes. One dog, toy names. Not dogs in general.",
+          ok("Narrow it: one trained dog, over 1,000 toy names", "Yes. One dog, toy names. Not dogs in general. Find the study itself before you cite it.",
             ["The caption follows one dog’s training.", "Readers know what the names were for."]),
-          hmm("It's fake, so I'll tell my friends not to share it", "The study is real. The caption just says more than it does.",
+          hmm("It's fake, so I'll tell my friends not to share it", "This summary is about one trained dog learning toy names. Find the study before you call it real or fake. The caption says more than the summary does.",
             ["A real finding might be lost.", "Restore the details about the trained dog."]),
         ],
       },
@@ -285,7 +288,7 @@ export const ROUTES: readonly Route[] = [
             ["Your friend remembers a colour rule.", "Go back to the exhibition team."]),
         ],
       },
-      teachBack("Teach it back", "Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B. No notes.", [
+      teachBack("Teach it back", "Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B. You can use your notes.", [
         "Example: \"Source A backs part of it, so I narrow the claim. Source B is about something else, so I drop it.\"",
         "Adult, ask one question: \"How do you know when nothing is left?\"",
       ]),
@@ -296,6 +299,8 @@ export const ROUTES: readonly Route[] = [
         title: "A source can exist and still not back the claim",
         body: [
           "Narrow the claim to what the source says. If nothing's left, drop it.",
+          SOURCE_CHECK,
+          CORRECT,
           "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },
@@ -429,7 +434,7 @@ export const ROUTES: readonly Route[] = [
             ["The team finds your pitch details.", "You can ask which terms apply indoors."]),
         ],
       },
-      teachBack("Teach it back", "Explain to the adult why [3] doesn't count even though both topics are in the article. No notes.", [
+      teachBack("Teach it back", "Explain to the adult why [3] doesn't count even though both topics are in the article. You can use your notes.", [
         "Example: \"Being in the same article isn't the same as one thing causing the other. The article never links them.\"",
         "Adult, ask one question: \"What would the article need to say?\"",
       ]),
@@ -440,6 +445,8 @@ export const ROUTES: readonly Route[] = [
         title: "Your check before a reference goes in",
         body: [
           "I read the part of the source that matters, and write only what it carries.",
+          SOURCE_CHECK,
+          CORRECT,
           "Mission this week. Pick a person and a day. Compare a claim with a book or school page you already know. Point to the words that match, or say what’s missing.",
         ],
       },

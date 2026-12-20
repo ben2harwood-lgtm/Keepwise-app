@@ -27,6 +27,8 @@ export default function PaperSessionPage() {
               <div className={styles.card}>
                 <p className={styles.cardRule}>If a message or call asks for money, a code, a password or a picture: pause, and call back on a number we already have.</p>
                 <p className={styles.cardRule}>We can check even if someone gets cross.</p>
+                <p className={styles.cardRule}>If someone threatens us or pressures us for a photo, we don’t call back, pay or send more. We tell an adult we trust now.</p>
+                <p className={styles.cardRule}>Already paid or shared a code? Call the bank or the app’s help now, then report it.</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>
                 <p className={styles.line}>Pretend contact ____________________</p>

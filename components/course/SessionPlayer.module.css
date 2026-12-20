@@ -668,3 +668,10 @@
     overflow-wrap: anywhere;
   }
 }
+
+.help {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+}

@@ -1,4 +1,5 @@
 import { Disclosure } from "./Disclosure";
+import { HelpStrip } from "./help";
 import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
@@ -23,7 +24,8 @@ const hintInstructions = "After two tries without a match, read just the clue. I
 
 function stepHtml(step: Step): string {
   // The child worksheet keeps questions, evidence cards, the break and blank routines.
-  const guidance = step.kind === "end" || (step.kind === "read" && !step.cards && !step.paperTitle);
+  // End steps print: they carry the rule and the recovery steps, not answers (Astra advice review, finding 1).
+  const guidance = step.kind === "read" && !step.cards && !step.paperTitle;
   let out = `<li class="${styles.step}${guidance ? " " + styles.noPrint : ""}"><h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} You can pass or ask for an example.`);
@@ -172,6 +174,7 @@ export function PaperSession({
           </section>
 
           <p>You can stop, skip, point, speak, think or pass. All cases are pretend.</p>
+          <HelpStrip id="help-now" className={styles.help} headingClass={styles.h2} />
           {number === 1 && <PaperSample />}
 
           {/*

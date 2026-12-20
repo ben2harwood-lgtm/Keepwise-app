@@ -258,3 +258,11 @@ details[open] > .summary {
   background: var(--kw-color-surface-sunken);
   color: var(--kw-color-text-strong);
 }
+
+.help {
+  margin-block: var(--kw-space-6);
+  padding: var(--kw-space-4);
+  border: 2px solid currentColor;
+  border-radius: var(--kw-radius-md);
+  break-inside: avoid;
+}
