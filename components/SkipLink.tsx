@@ -27,7 +27,20 @@ export function SkipLink() {
   const pathname = usePathname();
   const [target, setTarget] = useState(TARGET);
   useEffect(() => {
-    setTarget(markMainTarget()?.id || TARGET);
+    const found = markMainTarget();
+    if (found) {
+      setTarget(found.id || TARGET);
+      return;
+    }
+    // Streamed pages (such as /account and /library) put their <main> in after this runs, so wait for it.
+    const observer = new MutationObserver(() => {
+      const main = markMainTarget();
+      if (!main) return;
+      observer.disconnect();
+      setTarget(main.id || TARGET);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, [pathname]);
   return (
     <a
