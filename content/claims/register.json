@@ -7969,10 +7969,22 @@
       "id": "CLM-3109",
       "wording": "If you suspect online child sexual abuse or grooming, report it to **CEOP** at [ceop.police.uk/ceop-reporting](https://www.ceop.police.uk/ceop-reporting/).",
       "sources": [
-        "content/playbooks/crypto-finance.mdx"
+        "content/playbooks/crypto-finance.mdx",
+        "content/playbooks/livestreaming.mdx",
+        "content/agebands/5-10.mdx",
+        "content/agebands/11-12.mdx",
+        "content/agebands/13-14.mdx",
+        "content/agebands/15-16.mdx",
+        "content/agebands/17-18.mdx"
       ],
       "surfaces": [
-        "/library/playbooks/crypto-finance"
+        "/library/playbooks/crypto-finance",
+        "/library/playbooks/livestreaming",
+        "/library/age/5-10",
+        "/library/age/11-12",
+        "/library/age/13-14",
+        "/library/age/15-16",
+        "/library/age/17-18"
       ],
       "kind": "sources",
       "evidence": "PR 343 review cites https://www.ceop.police.uk/ceop-reporting/ and the suspected grooming section of app/emergency/page.tsx. Independent source check pending.",
@@ -7980,6 +7992,32 @@
       "owner": "EDU-G1",
       "status": "pending-ben",
       "withdrawWhen": "CEOP changes its reporting remit or route."
+    },
+    {
+      "id": "CLM-3110",
+      "wording": "If there are threats but no immediate danger, call the police on **101**. Report online harassment to the platform.",
+      "sources": [
+        "content/playbooks/livestreaming.mdx",
+        "content/agebands/5-10.mdx",
+        "content/agebands/11-12.mdx",
+        "content/agebands/13-14.mdx",
+        "content/agebands/15-16.mdx",
+        "content/agebands/17-18.mdx"
+      ],
+      "surfaces": [
+        "/library/playbooks/livestreaming",
+        "/library/age/5-10",
+        "/library/age/11-12",
+        "/library/age/13-14",
+        "/library/age/15-16",
+        "/library/age/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "See the police and platform reporting routes in app/emergency/page.tsx and content/playbooks/cyberbullying.mdx. Check against https://www.gov.uk/contact-police and current platform reporting guidance before sign-off.",
+      "scope": "UK non-emergency threats and online harassment in the livestreaming and age-band help lists.",
+      "owner": "EDU-G1",
+      "status": "pending-ben",
+      "withdrawWhen": "UK police contact guidance or platform reporting routes change."
     }
   ]
 }

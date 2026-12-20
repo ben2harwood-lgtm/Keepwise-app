@@ -10,7 +10,7 @@ import AiTopicPage from "../../app/topics/ai/page";
 import { WhyWeAdvise } from "../../components/trust/WhyWeAdvise";
 import { Mdx } from "../../components/Mdx";
 import { claims } from "../../content/claims/register.json";
-import { getPlaybookOrModule } from "../../lib/content";
+import { AGE_BANDS, getAgeBand, getPlaybookOrModule } from "../../lib/content";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -56,6 +56,20 @@ describe("free guides", () => {
     expect(help.split("\n").filter(line => line.includes("CEOP"))).toEqual([
       expect.stringMatching(/If you suspect online child sexual abuse or grooming.*CEOP.*https:\/\/www\.ceop\.police\.uk\/ceop-reporting\//),
     ]);
+  });
+
+  it.each(["livestreaming", ...AGE_BANDS])("separates CEOP from threats and harassment in %s", (slug) => {
+    const doc = slug === "livestreaming" ? getPlaybookOrModule(slug)! : getAgeBand(slug)!;
+    const help = doc.body.split("## When to get help")[1].split("##")[0];
+    const referrals = help.split("\n").filter(line => line.includes("CEOP"));
+    expect(referrals).toEqual([
+      expect.stringMatching(/^- If you suspect online child sexual abuse or grooming, report it to \*\*CEOP\*\*.*https:\/\/www\.ceop\.police\.uk\/ceop-reporting\//),
+    ]);
+    expect(help).toMatch(/Danger now.*999.*threats.*no immediate danger.*police.*101/is);
+    expect(help).toMatch(/Report online harassment to the platform/i);
+    if (slug === "livestreaming") {
+      expect(doc.body.split("\n").filter(line => line.includes("CEOP"))).toEqual(referrals);
+    }
   });
 
   it("renders the warning before any text-only screenshot step in both cyberbullying articles", async () => {
