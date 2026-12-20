@@ -8,7 +8,9 @@ import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib
 import { MARKS_SLICE, SLICE } from "../lib/household/state";
 import { PROGRAMMES_SLICE } from "../lib/programmes/state";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
-import { MAX_MEMBER_FILE_CHARS, emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
+import { checkMember, verifyAccount } from "../lib/household/browser-privacy";
+import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
+import { emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
@@ -61,6 +63,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const review = plan ? recheckFor(plan, progress) : null;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
+    try { if (checkMember()) await verifyAccount(); }
+    catch { setMessage("Sign in again before restoring a download."); return true; }
     const { sharingState } = await import("../lib/sync/client");
     const state = await sharingState().catch(() => "unknown" as const);
     if (state === "private") return false;
@@ -76,9 +80,13 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     setReady(true);
     setMessage("Household choices restored in this browser.");
   }
-  function download() {
-    try { const current = readBackup(schema); downloadBackup(current, schema); setBackup(current); setMessage("Download prepared from your saved choices."); }
-    catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
+  async function download() {
+    try {
+      const current = readBackup(schema);
+      await downloadBackup(current, schema);
+      setBackup(current);
+      setMessage("Download prepared from your saved choices.");
+    } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
   }
   function askToClear(value: ClearScope) {
     if (ready) setMessage("");
@@ -162,7 +170,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
     </section>
     <section className="no-print"><h2>Download and restore</h2>
-      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private.</p>
+      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
         : "There are no saved choices from additional tools in this browser."}</p>}
@@ -207,12 +215,13 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           if (!selected) return;
           const sequence = ++selection.current;
           setPendingBackup(null);
-          if (selected.size > MAX_MEMBER_FILE_CHARS) { setMessage("That file is too large. Nothing was loaded."); return; }
+          if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
           try {
             const text = await selected.text();
             if (sequence !== selection.current) return;
-            const parsed = parseBackupFile(text, schema);
-            if (!parsed) { setMessage("That file contains unsupported fields or values. Nothing was loaded."); return; }
+            const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
+            if (sequence !== selection.current) return;
+            if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
             if (schema.sliceReaders) {
               setPendingBackup(parsed);
               setMessage("Download ready to preview.");
