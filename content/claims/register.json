@@ -7946,6 +7946,86 @@
       "owner": "KW-EDU-L2",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2908",
+      "wording": "On that day, open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults/one-password-each"
+      ],
+      "kind": "sources",
+      "evidence": "PR 335 review cites https://support.apple.com/en-bw/guide/iphone/iph9e39791bd/ios for changing the password on the website or in the app. See CLM-2900 for password storage. Links not rechecked offline.",
+      "scope": "Change the password in the email account settings.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, scenario or supporting guidance changes."
+    },
+    {
+      "id": "CLM-2909",
+      "wording": "Then save the new password in your password manager. Keep it off this page and out of messages.",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults/one-password-each"
+      ],
+      "kind": "sources",
+      "evidence": "PR 335 review cites https://support.apple.com/en-bw/guide/iphone/iph9e39791bd/ios for changing the password on the website or in the app. See CLM-2900 for password storage. Links not rechecked offline.",
+      "scope": "Save the new password after changing it with the provider.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, scenario or supporting guidance changes."
+    },
+    {
+      "id": "CLM-2910",
+      "wording": "Jo’s spare tablet is signed out. To sign in now, Jo needs a code sent to the lost phone. What should Jo do?",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults/circular-recovery"
+      ],
+      "kind": "sources",
+      "evidence": "Fictional exercise in PR 335. The code is required for this sign-in. See CLM-2907 for the separate case of a device already signed in.",
+      "scope": "Jo is signed out and needs a new code.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, scenario or supporting guidance changes."
+    },
+    {
+      "id": "CLM-2911",
+      "wording": "Mark the tablet as dependent and look for a route that works without the lost phone",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults/circular-recovery"
+      ],
+      "kind": "sources",
+      "evidence": "Fictional exercise in PR 335. The code is required for this sign-in. See CLM-2907 for the separate case of a device already signed in.",
+      "scope": "Correct response for Jo’s signed-out tablet.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, scenario or supporting guidance changes."
+    },
+    {
+      "id": "CLM-2912",
+      "wording": "Jo still needs the code. Where was it sent?",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults/circular-recovery"
+      ],
+      "kind": "sources",
+      "evidence": "Fictional exercise in PR 335. The code is required for this sign-in. See CLM-2907 for the separate case of a device already signed in.",
+      "scope": "Hint for the uncertain response in Jo’s case.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, scenario or supporting guidance changes."
     }
   ]
 }

@@ -8,7 +8,7 @@
  * example then a changed setting (transfer cases), implementation intentions (“If ..., then I ...”, Gollwitzer),
  * and teach-back to another adult. Same copy rules as tracks.ts: calm, no fear as the lever, no statistics, no
  * held topics (G2). Facts about guidance from NCSC, Apple and Google are in the claims register (CLM-2900 to
- * CLM-2907) with a dated source. Menus move between versions, so each platform step says “search the setting name”.
+ * CLM-2907) with a dated source. CLM-2908 to CLM-2912 cover the password mission and spare tablet scenario.
  *
  * CUR-12-L6 (ending helper access) is held (W22) and is not built here; its JSON draft is unchanged.
  */
@@ -50,8 +50,8 @@ export const L2_ADULTS: Activity[] = [{
   ],
   mission: { title: "One account, one new password", steps: [
     "Name one person you will do this with, such as a partner, friend or sibling, and pick a day this week.",
-    "On that day, open your password settings. Search for “passwords” if you cannot find them.",
-    "Choose your email account first. Change it to a long password that nothing else uses, and keep it out of this page and out of messages.",
+    "On that day, open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
+    "Then save the new password in your password manager. Keep it off this page and out of messages.",
     "Check how you would get back into the password manager if you lost your device, and write that route down on paper.",
     "Agree one if-then: “If I am on a computer other people use, then I do not save the password.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
@@ -106,10 +106,10 @@ export const L2_ADULTS: Activity[] = [{
       "Google’s help page on losing a phone lists ways in such as another signed-in phone, a saved backup code, a security key or a passkey on another device. NCSC says to keep recovery details up to date and store backup codes somewhere secure.",
       "Two options can still depend on the same item. A second route only counts if you can reach it without the missing item. If you cannot tell, write “unknown” and check the provider’s guide. Menus move, so search “recovery options”.",
     ] },
-    { kind: "choice", title: "A spare device", lead: "Jo says: “I have a spare tablet. It can approve sign-ins.” The tablet is signed in using a code sent to the lost phone.", options: [
-      ok("Mark the tablet as dependent, and look for a route that needs no phone", "Yes. It is only useful if it works without the missing phone."),
+    { kind: "choice", title: "A spare device", lead: "Jo’s spare tablet is signed out. To sign in now, Jo needs a code sent to the lost phone. What should Jo do?", options: [
+      ok("Mark the tablet as dependent and look for a route that works without the lost phone", "Yes. It is only useful if it works without the missing phone."),
       no("Count the tablet as the way in, because it is a separate device with its own screen", "A separate device can still depend on the same phone. Follow its sign-in back one step."),
-      hmm("Leave it, because it might work", "Possibly. Writing “unknown” and checking the guide beats guessing."),
+      hmm("Leave it, because it might work", "Jo still needs the code. Where was it sent?"),
     ] },
     { kind: "choice", title: "Someone else’s account", lead: "Jo’s mum asks Jo to check her recovery setup. She starts reading out her password and a code from a text.", options: [
       hmm("Write the code down somewhere private so you can check it later", "Codes can be used by anyone who sees them. Keep passwords and codes out of notes and messages."),
