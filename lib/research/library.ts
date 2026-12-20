@@ -170,6 +170,8 @@ export const G2_CLEARANCE_LIMITS: Record<(typeof G2_CLEARED)[number], string> = 
 export const G2_HELD_TERMS = [
   /sextort/i, /nudif/i, /\bnudes?\b/i, /self[\s-]?harm/i, /suicid/i, /eating disorder/i, /groom/i, /sexual/i,
   /abuse imagery/i, /\bCSAM\b/i, /exploitation/i, /deepfake of/i,
+  // The hold covers the subject, not only the words above: reporting routes for images of children open it too.
+  /indecent image/i, /intimate image/i, /image[\s-]based abuse/i, /report remove/i, /internet watch foundation/i, /\bIWF\b/,
 ];
 
 export interface Part { text?: string; claims?: string[]; links?: { href: string; label: string }[] }

@@ -25,3 +25,12 @@ export function trustClaim(wording: string, surface: string) {
   const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
   return matches.length === 1 && signedOff(matches[0]) && matches[0].surfaces?.includes(surface);
 }
+
+// Guide date labels follow the guide template's own release path, not the closed /about gate (Astra round 6, B4).
+// Only a signed KW-TRUST-A claim for the guide template surface can show them, and only on a served guide.
+export function guideTemplateClaim(wording: string, slug: string) {
+  if (!servedPath(`/guides/${slug}`)) return false;
+  const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
+  return matches.length === 1 && signedOff(matches[0]) &&
+    matches[0].sources?.includes("components/guides/GuidePage.tsx") && matches[0].surfaces?.includes("/guides/[slug]");
+}

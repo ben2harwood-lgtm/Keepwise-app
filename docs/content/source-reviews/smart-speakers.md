@@ -19,3 +19,12 @@
 | 4 | Nest Audio microphone switch is on the back | Google Nest Help 7212130 | Match. |
 | 4 | Don't tell the speaker your name, address, school or passwords | (advice) | Advice |
 | 5 | It's an AI, not a person; check important answers | Google Nest Help 16686287 (remind children Gemini is an AI, not a person) | Match. |
+
+## Round 6 additions (same day)
+
+| Step | What the guide says | Source read | Result |
+|---|---|---|---|
+| Intro | Voice orders off first; filters can miss things; test each device | Google Nest Help 16686287 ("aren't perfect") | Rewritten after Astra round 6 (B3). |
+| 3 | Child must be a home member; filters follow Voice Match; per-device or all devices | Google Nest Help 16686287 | Added. |
+| 3 | YouTube Music videos can still play when videos are blocked | Google Nest Help 16686287 | Added. |
+| If it happened | Clicked a link or installed something: contact your mobile provider; avoid banking apps on that device until sure | Ofcom, what to do about a scam call, text or message | Added. |

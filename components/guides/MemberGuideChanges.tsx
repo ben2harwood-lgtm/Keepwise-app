@@ -16,11 +16,13 @@ function Day({ date }: { date: string }) {
 
 function NothingChanged({ today, guides }: { today: string; guides: Guide[] }) {
   const checks = freshnessSummary(today, guides).guides;
-  const next = checks.find((g) => g.state === "in-window") ?? checks.find((g) => g.state === "due");
+  // An overdue check comes before a future one (Astra round 6, B4).
+  const next = checks.find((g) => g.state === "due") ?? checks.find((g) => g.state === "in-window");
   return (
     <>
       <p>We haven’t corrected or withdrawn any published advice yet.</p>
       <NextHouseholdTask baseSchema={getMemberSchema()} sharingEnabled={syncDisclosed()} />
+      {!next?.dueOn && <p>No full guide source checks are recorded yet.</p>}
       {next?.dueOn && (
         <p>
           {next.state === "due" ? "Our check was due on" : "Our next guide check is due on"}{" "}
