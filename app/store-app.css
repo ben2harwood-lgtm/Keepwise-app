@@ -79,46 +79,49 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
   html[data-app="1"] :is(.hero, .page-hero, section.kw-backdrop, .kw-home-hero,
       .kw-glass--tinted, .kw-home-band, .kw-mk-why, .principle-band,
       main > :is(section, header):first-child:has(> .narrow > h1), .app-lesson > header) {
+    --kw-app-glass: var(--kw-deep-glass-bg);
+    --kw-app-edge: 1px solid var(--kw-deep-glass-border);
+    --kw-app-shadow: var(--kw-deep-glass-highlight), var(--kw-deep-glass-shadow);
     background: var(--kw-band-bg);
     -webkit-backdrop-filter: var(--kw-app-blur);
     backdrop-filter: var(--kw-app-blur);
     color: var(--kw-white);
   }
   html[data-app="1"] .kw-home-hero {
-    --kw-band-bg: var(--kw-b-hero);
+    --kw-band-bg: var(--kw-deep-bg);
   }
   html[data-app="1"] .kw-home-hero__aurora { display: none; }
   html[data-app="1"] :is(.hero, .page-hero, section.kw-backdrop, .kw-home-hero > div.container,
       .principle-band, main > :is(section, header):first-child:has(> .narrow > h1), .app-lesson > header) {
     --kw-color-text: var(--kw-white);
     --kw-color-text-strong: var(--kw-white);
-    --kw-color-text-muted: var(--kw-b-muted);
-    --kw-color-highlight: var(--kw-b-brass);
-    --kw-color-link: var(--kw-b-brass);
-    --kw-color-accent: var(--kw-b-brass);
-    --kw-color-surface: var(--kw-b-emerald-strong);
-    --kw-glass-bg: var(--kw-b-emerald);
-    --kw-glass-bg-strong: var(--kw-b-emerald-strong);
+    --kw-color-text-muted: var(--kw-deep-text-muted);
+    --kw-color-highlight: var(--kw-app-brass);
+    --kw-color-link: var(--kw-app-brass);
+    --kw-color-accent: var(--kw-app-brass);
+    --kw-color-surface: var(--kw-deep-glass-bg-strong);
+    --kw-glass-bg: var(--kw-deep-glass-bg);
+    --kw-glass-bg-strong: var(--kw-deep-glass-bg-strong);
     --ink: var(--kw-white);
     --text: var(--kw-white);
-    --muted: var(--kw-b-muted);
-    --kw-color-focus: var(--kw-b-brass);
-    --kw-app-accent: var(--kw-b-brass);
-    --source-blue: var(--kw-b-brass);
+    --muted: var(--kw-deep-text-muted);
+    --kw-color-focus: var(--kw-app-brass);
+    --kw-app-accent: var(--kw-brass-400);
+    --source-blue: var(--kw-app-brass);
     --emergency: var(--kw-white);
-    --surface: var(--kw-b-emerald-strong);
+    --surface: var(--kw-deep-glass-bg-strong);
   }
   html[data-app="1"] .page-hero .chip-quiet {
-    color: var(--kw-b-muted);
+    color: var(--kw-deep-text-muted);
   }
   html[data-app="1"] .kw-home-door {
     --kw-color-text-muted: var(--kw-color-text);
     --kw-color-link: var(--kw-color-accent);
   }
   html[data-app="1"] :is(.button-primary:not(:disabled), .button.kw-home-band__button) {
-    background: var(--kw-b-brass);
-    border-color: var(--kw-b-brass);
-    color: var(--kw-b-ink);
+    background: var(--kw-app-brass);
+    border-color: var(--kw-app-brass);
+    color: var(--kw-app-ink);
   }
 }
 
@@ -147,13 +150,13 @@ html[data-app="1"] .app-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 6px;
   border-radius: 34px;
-  --kw-app-accent: var(--kw-b-brass);
-  --kw-app-selected: var(--kw-b-pill);
-  --kw-app-selected-text: var(--kw-b-ink);
+  --kw-app-accent: var(--kw-brass-400);
+  --kw-app-selected: var(--kw-deep-pill-bg);
+  --kw-app-selected-text: var(--kw-deep-pill-text);
   color: var(--kw-white);
   background: var(--kw-app-dock);
-  border: 1px solid var(--kw-b-edge-dark);
-  box-shadow: var(--kw-b-shadow-dark);
+  border: 1px solid var(--kw-deep-glass-border);
+  box-shadow: var(--kw-deep-glass-highlight), var(--kw-deep-glass-shadow);
 }
 .app-tabs a {
   display: flex;
@@ -171,7 +174,7 @@ html[data-app="1"] .app-tabs {
   background: var(--kw-app-selected);
   color: var(--kw-app-selected-text);
 }
-.app-tabs [aria-disabled] { color: var(--kw-b-muted); }
+.app-tabs [aria-disabled] { color: var(--kw-deep-text-muted); }
 .learn-switch :disabled { color: var(--kw-app-muted); }
 .app-tabs :focus-visible, .app-learn :focus-visible, html[data-app="1"] .app-lesson :focus-visible {
   outline: 3px solid var(--kw-app-accent);

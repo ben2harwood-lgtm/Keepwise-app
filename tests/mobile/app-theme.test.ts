@@ -24,24 +24,32 @@ function luminance(channels: number[]) {
   return .2126 * r + .7152 * g + .0722 * b;
 }
 
+it("uses shared Version B tokens throughout the store app", () => {
+  for (const file of ["app/tokens.css", "app/store-app.css", "app/app/learn/learn.css", "components/course/SessionPlayer.module.css"]) {
+    expect(readFileSync(file, "utf8").match(/--kw-b-[\w-]+/), file).toBeNull();
+  }
+});
+
 it("keeps Version B text at 4.5:1 on the canvas, cards, controls and emerald bands", () => {
-  const mist = rgb("b-mist");
-  const night = rgb("b-night-green");
+  const mist = rgb("mist-100");
+  const night = rgb("forest-900");
+  const glow = rgb("forest-glow");
   const check = (text: string, background: number[]) => {
     const a = luminance(rgb(text));
     const b = luminance(background);
     expect((Math.max(a, b) + .05) / (Math.min(a, b) + .05), text).toBeGreaterThanOrEqual(4.5);
   };
-  for (const bg of [mist, rgb("b-glass", mist), rgb("b-solid")]) {
-    for (const text of ["b-ink", "ink-500", "brass-800"]) check(text, bg);
+  for (const bg of [mist, rgb("glass-bg", mist), rgb("white"), rgb("sand-100"), rgb("deep-pill-bg", night), rgb("sage-100")]) {
+    for (const text of ["forest-800", "ink-500", "brass-800"]) check(text, bg);
   }
-  for (const bg of [night, rgb("b-night-glass", night), rgb("b-emerald-strong"), rgb("b-emerald-solid")]) {
-    for (const text of ["white", "b-muted", "b-brass"]) check(text, bg);
+  for (const bg of [
+    night, glow, rgb("deep-glass-bg", glow), rgb("deep-glass-bg-strong"), rgb("forest-850"),
+    rgb("header-bg"), rgb("deep-chip-bg", rgb("deep-glass-bg", glow)),
+  ]) {
+    for (const text of ["white", "deep-text-muted", "brass-400"]) check(text, bg);
   }
-  check("b-ink", rgb("b-brass"));
-  check("white", rgb("b-emerald"));
-  check("b-ink", rgb("b-glass", rgb("b-emerald-strong-solid")));
-  for (const bg of [rgb("b-dock"), rgb("b-emerald-strong-solid")]) {
-    for (const text of ["white", "b-muted", "b-brass"]) check(text, bg);
-  }
+  check("forest-800", rgb("brass-400"));
+  check("white", rgb("deep-glass-bg"));
+  check("white", rgb("forest-800"));
+  check("forest-800", rgb("glass-bg", night));
 });

@@ -644,12 +644,12 @@
   padding: 8px 12px;
   gap: 0 16px;
   background: var(--kw-app-dock);
-  border: 1px solid var(--kw-b-edge-dark);
-  box-shadow: var(--kw-b-shadow-dark);
-  --kw-app-accent: var(--kw-b-brass);
-  --kw-color-link: var(--kw-b-brass);
-  --kw-color-accent: var(--kw-b-brass);
-  --kw-color-accent-tint: var(--kw-b-tint);
+  border: 1px solid var(--kw-deep-glass-border);
+  box-shadow: var(--kw-deep-glass-highlight), var(--kw-deep-glass-shadow);
+  --kw-app-accent: var(--kw-brass-400);
+  --kw-color-link: var(--kw-app-brass);
+  --kw-color-accent: var(--kw-app-brass);
+  --kw-color-accent-tint: var(--kw-deep-chip-bg);
 }
 :global(html[data-app="1"] .app-lesson) .panel :is(button, a, h2) {
   scroll-margin-top: 9rem;
@@ -661,13 +661,13 @@
   gap: 10px;
   align-items: center;
   font-size: 13px;
-  color: var(--kw-b-muted);
+  color: var(--kw-deep-text-muted);
 }
 .appProgress a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid var(--kw-b-edge-dark);
+  border: 1px solid var(--kw-deep-glass-border);
 }
 .appProgress .bar { margin: 6px 0 0; }
 :global(html[data-app="1"] .app-lesson) .topline { margin-bottom: 14px; }
@@ -675,7 +675,7 @@
   background: var(--kw-app-selected);
   color: var(--kw-app-selected-text);
   --kw-color-accent: var(--kw-app-selected-text);
-  --kw-color-accent-tint: var(--kw-b-tint);
+  --kw-color-accent-tint: var(--kw-deep-chip-bg);
 }
 :global(html[data-app="1"] .app-lesson) :is(.message, .card:not(:has(button))) {
   margin-inline: 5px;
