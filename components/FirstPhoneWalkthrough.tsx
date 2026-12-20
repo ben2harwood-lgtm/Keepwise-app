@@ -243,7 +243,7 @@ function SetupStep({
         <ul className="first-phone-list" data-limit>
           {step.limit.map((line) => <li key={line}>{line}</li>)}
         </ul>
-        <p className="first-phone-label">Check it worked</p>
+        <p className="first-phone-label">{step.checkQuestion ? "Check it worked" : "No check for this step"}</p>
         <p data-check>{step.check}</p>
         {firstHelp && (
           <p>

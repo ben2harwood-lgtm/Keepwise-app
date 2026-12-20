@@ -13,7 +13,8 @@
     ],
     "behaviours": [
       "Select broad device and service categories, exactly two priorities and one achievable next action.",
-      "Confirm the agreed plan without creating a technical result."
+      "Confirm the agreed plan without creating a technical result.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -30,7 +31,9 @@
         "limits": [
           "Adult self-directed learning. Participation and spoken responses are optional.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "An adult chooses whether to keep four kinds of household-level information in the local map. Choose paper or spoken practice on a shared device."
+          "An adult chooses whether to keep four kinds of household-level information in the local map. Choose paper or spoken practice on a shared device.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which two priorities did you pick, and why those? Who in the house will help when the map needs changing?"
         ]
       }
     ],
@@ -121,9 +124,14 @@
       "id": "confirm-map",
       "instruction": "Once you have agreed, the adult may choose to keep the broad categories, two priorities and the next action locally. Use “Marked complete by you” only for agreeing the map.",
       "alternative": "Keep the plan spoken or on paper. You can end without keeping a copy."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: another adult or older teen in your household. Say their name aloud; do not write it down. Pick one time: at your next shared session, or this weekend. Tell them your plan: “If one of us gets a request we did not expect, then we pause and ask the other before we act.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "An agreed household map with broad device and service categories, two priorities and one next action. A review trigger can be spoken.",
+  "expectedOutput": "An agreed household map with broad device and service categories, two priorities and one next action. A review trigger can be spoken. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop if you cannot agree or the device is shared. Keep the plan open, try the fictional paper version or return later. No settings or accounts need to be changed.",
   "evidence": "adult-confirmed",
   "checkId": null,
