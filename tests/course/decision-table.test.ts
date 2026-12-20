@@ -49,7 +49,7 @@ describe("session 1 decision table", () => {
     expect(accepted).toEqual([
       [["Grandma · 07700 900301"], ["Kit · 07700 900411"]],
       [["Dad · 07700 900321", "Mum · 07700 900322"], ["Nell · 07700 900431"]],
-      [["Bank · 0345 000 0003"], ["Sol · 07700 900451"]],
+      [["Practice bank card · 03069 990003 · pretend only"], ["Sol · 07700 900451"]],
     ]);
     // The labels are neutral: no label may say which contact is right. The scene card says what the family had before.
     for (const route of ROUTES) for (const step of route.steps) {

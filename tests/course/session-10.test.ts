@@ -70,12 +70,13 @@ describe("session 10 capstone", () => {
   });
 
   it("starts Together with the child's decision, before any teaching or hint, and recalls the course at the end", async () => {
-    const first = steps[0];
+    // A short recall of the course may come first (PR 349 repair); the first thing the child does is still a decision.
+    const first = steps.find((step) => step.kind !== "say")!;
     expect(first).toMatchObject({ kind: "choice", message: { text: expect.stringContaining("code") } });
     const page = text(renderToStaticMarkup(await SessionPage({ params })));
     expect(page).not.toMatch(/Send neither|call Ravi|check with Ravi/i);
     expect(stepSpeech(first, false)).not.toMatch(/saved|call Ravi|scam|pause/i);
-    expect(steps[2]).toMatchObject({ kind: "read", title: "What you just did" });
+    expect(steps[steps.indexOf(first) + 2]).toMatchObject({ kind: "read", title: "What you just did" });
     for (const route of routes) expect(route.steps.some((s) => s.kind === "say" && s.title === "Look back")).toBe(true);
   });
 

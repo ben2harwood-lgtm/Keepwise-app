@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { middleware } from "../../middleware";
 import { PRACTICE } from "../../components/course/sample";
 import { ArrangeStep } from "../../components/course/ArrangeStep";
-import type { Option, Step } from "../../components/course/types";
+import { SORT_ACTIONS, type Option, type Step } from "../../components/course/types";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { SESSION_ROUTES } from "../../components/course/sessions";
@@ -38,8 +38,8 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
       expect(response.status).toBe(404);
       const html = await response.text();
       // The private paper already carries the pending practice notice. No additional claims may appear.
-      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, CLM-2800); everything else must match the practice notice.
-      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800)\b/.test(line));
+      // Sessions 5, 8 and 9 carry their own pending claims (CLM-2700 to 2702, CLM-2451, CLM-2750, CLM-2800) and the PR 349 repair wording (CLM-2900 and up); everything else must match the practice notice.
+      const own = (list: string[]) => list.filter((line) => !/CLM-(270[0-2]|2451|2750|2800|29\d\d)\b/.test(line));
       expect(own(checkRenderedClaims(path, text(draft), claims))).toEqual(checkRenderedClaims(path, PRACTICE, claims));
       for (const step of extras(withInteractions(number, routes, true)[0].steps)) {
         expect(JSON.stringify(routes)).not.toContain(step.title);
@@ -66,11 +66,12 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
         const section = html.split(`id="route-${id}"`)[1].split("</details>")[0];
         const [questions, key] = text(section).split(`Answers for the adult: ${name}`);
         expect(phrase.options.filter(o => o.outcome === "next")).toHaveLength(1);
-        expect(order.answer).not.toEqual(order.items);
+        // Session 2 deliberately offers an order that is already right, so accepting it is a real choice (PR 349 repair).
+        if (number !== 2) expect(order.answer).not.toEqual(order.items);
         expect([...order.items].sort()).toEqual([...order.answer].sort());
         expect(sort.messages.length).toBeGreaterThanOrEqual(3);
         expect(sort.messages.length).toBeLessThanOrEqual(4);
-        expect(new Set(sort.messages.map(m => m.action))).toEqual(new Set(["Reply", "Check first", "Leave alone"]));
+        expect(new Set(sort.messages.map(m => m.action))).toEqual(new Set(SORT_ACTIONS));
         for (const step of [phrase, order, sort]) {
           const spoken = stepSpeech(step, false);
           const labels = step.kind === "phrase" ? step.options.map(o => o.label)
@@ -116,7 +117,8 @@ it("checks only complete attempts, reads changes in order and allows repairs wit
   try {
     const move = (name: string) => controls(order).find(b => b.props["aria-label"]?.startsWith(name))!
       .props.onClick({ currentTarget: { focus } });
-    expect(controls(order).at(-1)?.props.disabled).toBe(true);
+    // The starting order can be checked as it stands (PR 349 repair); it is scrambled, so it gets the hint.
+    expect(controls(order).at(-1)?.props.disabled).toBe(false);
     move("Up, step 1");
     expect(draft).toEqual([]);
     move("Down, step 1");

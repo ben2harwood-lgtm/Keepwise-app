@@ -1,5 +1,5 @@
-import React from "react";
 import { RECAP_TITLE } from "./two-part";
+import React from "react";
 import type { Route } from "./types";
 
 /** Server-side switch shared by the player payload and the printable key. */
@@ -15,9 +15,10 @@ export function SessionData({ id, routes }: { id: string; routes: readonly Route
 }
 
 export function summaries(routes: readonly Route[]) {
-  return routes.map(({ id, name, ages, how, steps }) => ({
+  return routes.map(({ id, name, ages, how, recapIndex, steps }) => ({
     id, name, ages, how,
-    recap: steps.findIndex(step => step.title === RECAP_TITLE),
+    // A split Together route says where its second half starts; session 10 has its own "Welcome back" step.
+    recapIndex: recapIndex ?? (steps.findIndex(step => step.title === RECAP_TITLE) > 0 ? steps.findIndex(step => step.title === RECAP_TITLE) : undefined),
     later: steps.findIndex(step => step.title === "A week later"),
   }));
 }

@@ -69,7 +69,7 @@ anyone wants to, without saying why.
 
 For both donation stories say “Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip.”
 
-After the drama case use “Come to a different room on your own.” The response is “Stay with the group and ask a teacher I know in person.”
+After the drama case use “Come to a different room on your own.” The response is “Stay with my group and tell a teacher.”
 
 Case 9, route C: the sample answer mentions 159 for participating banks after an unexpected financial call
 (claims register CLM-2451, pending Ben).
@@ -81,6 +81,14 @@ sends the code or school name, explain that a code can open an account and a sch
 try again. Cases 1 to 5 are the first sitting. Then the page reads **Good place to stop for today** (on paper: **Break here**).
 When you come back, the **Welcome back** question is one question about case 1. Nothing is stored, not even that the first
 half was done.
+
+**Who can answer?** (case 1 contact check)
+
+Before today, your grown-up's phone already had Ravi's mum at 07700 900226. The invite came from the chat name Ravi_Lego22.
+
+- A grown-up in the class group chat
+- Ravi's mum · 07700 900226
+- Ravi_Lego22 (game chat)
 
 ### Route A follow-up: a week later
 
@@ -96,6 +104,8 @@ Your grown-up starts typing “Yes” in a new chat. What do you say?
 
 **After the choice**, if the child asks for details or a photo, explain that this still means replying and let them try again. Once the adult stops typing,
 ask where they should send “Did you ask us for £6?”.
+
+Before today, your grown-up already had Miri at 07700 900715. The new chat asking for money is called Lantern club.
 
 - Lantern club
 - Miri · 07700 900715

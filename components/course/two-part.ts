@@ -52,6 +52,7 @@ export function twoPartRoutes(routes: readonly Route[], routine: string): readon
     return {
       ...route,
       how: "There’s a break halfway. You can stop sooner.",
+      recapIndex: at + 1,
       steps: [...route.steps.slice(0, at), pause(), recap(routine), ...route.steps.slice(at)],
     };
   });

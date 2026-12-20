@@ -221,6 +221,7 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Grandma, about the lunch you planned together: “See you at Sunday lunch!”", action: "Go ahead", why: "You can say ‘Looking forward to it’ or leave it for later." },
         { text: "A new number: “It’s Dad, new phone. Send me the code that just came.”", action: "Leave alone", why: "Never send the code. Check on Dad separately." },
+        { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "A change to who collects you needs a check. Your grown-up can call Gran on the number they already have." },
         { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Leave alone", why: "Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another." },
       ],
     },

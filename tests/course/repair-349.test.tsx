@@ -34,7 +34,7 @@ it("offers immediate help and a private fallback without promises", () => {
 });
 it("distinguishes changed destinations from agreed plans", () => {
   expect(data(10)).not.toMatch(/Room 4|nothing to scam|asks for nothing/);
-  expect(data(10)).toContain("Stay with the group and ask a teacher I know in person.");
+  expect(data(10)).toContain("Stay with my group and tell a teacher.");
   for (const route of routes[9]) expect(JSON.stringify(route)).toContain("If where I go or who meets me changes");
 });
 it("has no family inputs, speaks the warning before routines and prints blank lines", () => {
@@ -123,7 +123,7 @@ it("varies genuine controls, keeps every numbered scene and treats clicking as r
       expect(reversed.filter(o => o.outcome === "next")).toHaveLength(1);
       if (reversed.some(o => o.label.startsWith("Click it"))) {
         expect(reversed.find(o => o.label.startsWith("Click it"))?.outcome).toBe("retry");
-        expect(reversed.find(o => o.outcome === "next")?.label).toBe("Leave the refund link alone. Find the council site yourself.");
+        expect(reversed.find(o => o.outcome === "next")?.label).toBe("Leave the link; find the council site");
       }
     }
     return cases.findIndex(s => s.options.some(o => o.outcome === "next" && o.label.includes(controls[i])));

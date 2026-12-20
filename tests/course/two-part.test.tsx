@@ -44,6 +44,7 @@ describe("two-sitting split for the Together route", () => {
     expect(paper).toContain("Break here");
     const html = renderToStaticMarkup(await SessionPage({ params }));
     expect(html).toContain(PAUSE_TITLE);
+    expect(html).toContain("Start part two</button>");
     const pause = twoPartRoutes(routes, routine)[0].steps.find((s) => s.title === PAUSE_TITLE)!;
     expect(stepSpeech(pause, false)).toContain("Nothing is saved");
   });

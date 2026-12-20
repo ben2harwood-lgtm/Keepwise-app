@@ -79,6 +79,8 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 
 **3. How will you reach Grandma?** Pick a number on this pretend phone.
 
+Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.
+
 1. The paper list has "Grandma · 07700 900301", "Grandma · 07700 900302", "Granddad · 07700 900303" and "Pizza place · 01632 960040".
    The player and Read aloud name the two actions. "Reply to the new number in the message" reaches whoever
    sent the message. Ask which number the child had before today and let them try again.
@@ -145,6 +147,8 @@ back on a number I already have.” The grown-up says it back.
 
 **2. Find who to call.** These are your contacts. Find the one you'd call to check. No hints.
 
+Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
+
 - Dad · 07700 900321
 - Mum · 07700 900323
 - Mum · 07700 900322
@@ -203,6 +207,8 @@ Once the teen ends the call, give them the pretend phone.
 
 **2. Find the number yourself.** You’ve hung up. Point to the practice bank card number. Don’t make a call.
 
+Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.
+
 - Practice bank card · 03069 990003 · pretend only
 - Call back · 07700 900441
 - Caller's number · 07700 900442
@@ -258,6 +264,8 @@ Your grown-up recognises the voice and opens the camera. What do you say?
 
 **Who could you ring?** Which number should your grown-up use to ask Kit about the voucher?
 
+Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.
+
 - Kit · 07700 900411
 - Kit · 07700 900412
 - Costume shop · 01632 960043
@@ -280,6 +288,8 @@ You recognise your duet partner’s voice. You’ve both been rehearsing for the
 
 **Who gets the call?** You want to ask Nell about her copy. Which number do you pick?
 
+Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
+
 - Nell · 07700 900432
 - Music teacher · 01632 960044
 - Nell · 07700 900431
@@ -301,6 +311,8 @@ You’re at the till on your Saturday shift. The voice sounds like your manager.
 **After the choice.** You still have the cash. Now find out how this order should be paid for.
 
 **Who authorised the payment?** Which number do you use to ask about this delivery?
+
+Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452.
 
 - Sol · 07700 900451
 - Sol · 07700 900452

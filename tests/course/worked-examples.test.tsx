@@ -33,15 +33,18 @@ for (const { id, number } of COURSE_SESSIONS) {
       expect((await pages("true")).routes).toEqual(routes);
     });
 
-    it("models, hands over a partial check, then returns the whole original case to the child", async () => {
+    it("lets the child decide first, then models, hands over a partial check and keeps the original case", async () => {
       const original = await pages();
       const { routes, paper } = await pages("1");
-      const [model, finish, ...rest] = routes[0].steps;
+      // Decide first (PR 349 repair): the example comes straight after the child's first case, never before it.
+      const steps = routes[0].steps;
+      const at = steps.findIndex(step => step.title === "Adult, read this example");
+      expect(at).toBeGreaterThan(steps.findIndex(step => step.kind === "choice"));
+      const [model, finish] = steps.slice(at, at + 2);
       expect(model.kind).toBe("read");
       if (model.kind !== "read" || finish.kind !== "choice") throw new Error("Missing handover");
-      expect(model.title).toContain("Adult, read this example");
       expect(finish.title).toBe("Finish the check");
-      expect(rest).toEqual(original.routes[0].steps);
+      expect([...steps.slice(0, at), ...steps.slice(at + 2)]).toEqual(original.routes[0].steps);
       expect(finish.options.filter(o => o.outcome === "next")).toHaveLength(1);
       expect(finish.options.some(o => o.outcome === "retry")).toBe(true);
       const [sheet, key] = paper.split('id="route-together"')[1].split("Answers for the adult: Together");

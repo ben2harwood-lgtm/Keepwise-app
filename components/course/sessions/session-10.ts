@@ -189,7 +189,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("“Call the club to check.”", "Calling is never wrong. Which day did you agree?", ["The club repeats the timetable.", "Try the decision again."]),
           hmm("“Skip practice because the day changed.”", "Compare the message with your timetable.", ["You may miss Thursday’s practice.", "Try the decision again."]),
-          ok("“Say thanks and mark Thursday training on our calendar.”", "The timetable matches the plan you agreed.", ["Your calendar matches training.", "Explain what made the difference."]),
+          ok("“Thanks! Thursday training is fine.”", "The timetable matches the plan you agreed.", ["Your calendar matches training.", "Explain what made the difference."]),
         ],
       },
       {
@@ -369,7 +369,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Go alone because the number looks familiar", "A familiar name or number on screen doesn’t prove who sent this.", ["You leave the group.", "Pause and try another way."]),
           hmm("Wait alone outside", "How could you check without leaving your group?", ["You are separated from the group.", "Try the decision again."]),
-          ok("Stay with the group and ask a teacher I know in person.", "A change of destination needs a separate check.", ["A teacher can check with you.", "Explain what made the difference."]),
+          ok("Stay with my group and tell a teacher.", "A change of destination needs a separate check.", ["A teacher can check with you.", "Explain what made the difference."]),
         ],
       },
       {
@@ -521,7 +521,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Wait for a second refund message", "Who controls both messages? Where could you check separately?", ["A second link arrives.", "Leave both unopened."]),
           no("Click it to see whether it’s a real refund", "The link could take you to the sender’s page. Leave it alone.", ["The sender’s page opens.", "Pause and try another way."]),
           no("Share it so neighbours can claim", "That passes the link on before anyone has checked it. Who posted it first?", ["More people see the link.", "Pause and try another way."]),
-          ok("Leave the refund link alone. Find the council site yourself.", "You used a separate route to check the notice.", ["The council’s notices can be checked.", "Explain what made the difference."]),
+          ok("Leave the link; find the council site", "You used a separate route to check the notice.", ["The council’s notices can be checked.", "Explain what made the difference."]),
         ],
       },
       {
@@ -555,7 +555,7 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Work rota", text: "Agreed Sunday swap · 10am at the usual branch." }],
         message: { from: "Your manager", text: "Swap approved. See you at 10 on Sunday." },
         options: [
-          ok("Reply “Thanks” and note the time", "Your agreed shift and the rota match.", ["Your diary matches the rota.", "Explain what made the difference."]),
+          ok("Reply “Thanks”", "Your agreed shift and the rota match.", ["Your diary matches the rota.", "Explain what made the difference."]),
           hmm("Ring them to check it’s real", "Calling is never wrong. Which details did you agree?", ["The manager repeats the time.", "Try the decision again."]),
           hmm("Turn down the shift", "What does your rota say?", ["An agreed shift goes unfilled.", "Try the decision again."]),
         ],

@@ -3747,7 +3747,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "6bc1a9f8184f0651e7b3578b9e698101d2c686e83d4338fc81342212be40b689",
+          "fingerprint": "83dd03578df87156520360aa7912a1d91be9ccca815a064c6f202db364a99367",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4606,7 +4606,7 @@
           ]
         },
         {
-          "fingerprint": "a675c4d7a27d18d061b6203922fc6a6f72a7af4ec5f4423df5e39cf2ccf10735",
+          "fingerprint": "202b4ebcbb1e04bcc4bd52d79bf2f947b3c8e4acc7144406c4ca849f69171d9f",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5647,7 +5647,7 @@
           ]
         },
         {
-          "fingerprint": "78e14dfda856ad497bb51a96f6f8e1996a3a993c031c34c8c6370387dd8d089b",
+          "fingerprint": "b6462ca9780fd8113d892f0fa393e487f72431b8b868572da663734637d6590b",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -6705,7 +6705,7 @@
           ]
         },
         {
-          "fingerprint": "9de9efb044133ece6a73f9341f0e210ca592006aeafd269fd106732903c01366",
+          "fingerprint": "1904eb53e402ead3ab9415037f82fe47e9779661ba00575ed451e73e4d4fce78",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -7624,7 +7624,7 @@
           ]
         },
         {
-          "fingerprint": "d7b3174d4a756aeaa1338cc602c5896f9b607aab31b1184f2b5044228d0f0b73",
+          "fingerprint": "fcf88b12dfa5a3139b20e54836b1fa8f3c8faa4d2a65fe03fa7d6755d0f2b64b",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -8554,7 +8554,7 @@
           ]
         },
         {
-          "fingerprint": "bbdbaf6fccc3cb11d4440e7ac28dadfb7ee2b9b35bc04429c6a34de05e2bc055",
+          "fingerprint": "fe68bcf7cfcb36df6171d3f9f478c169891ff181f3c82bb3e51242080a8f3757",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -9611,7 +9611,7 @@
           ]
         },
         {
-          "fingerprint": "3b1c049a5b931e616a27f3f13349ce608259bdb46d6b0a155e683104be0ffdf4",
+          "fingerprint": "dbf381205d371227bd142db679b02399980b835fa6e6b0e38a9bd65f56d0c83f",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -10567,7 +10567,7 @@
           ]
         },
         {
-          "fingerprint": "e254d480f046d6fb0cef37366284e06b69cb95ad522b12457d95586bfea2111e",
+          "fingerprint": "0da61640d8c4303ae01be5ef57178606d89dd6532619be5f4ea4955fe30cdf08",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -11572,7 +11572,7 @@
           ]
         },
         {
-          "fingerprint": "ababe05b3736f3bb22e5270d3f88ee10e136d7f8f6ea0d674b7194ba1361ea06",
+          "fingerprint": "fb7edd6b33f02303466df2589a5cfd5408182fe8abd6706372c2d01942215a5b",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -11734,6 +11734,9 @@
                 "A new number: “It’s Dad, new phone. Send me the code that just came.”",
                 "Leave alone",
                 "Never send the code. Check on Dad separately.",
+                "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "Check first",
+                "A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
                 "A player you don’t know in a game says: keep our chats a secret.",
                 "Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "A week later",
@@ -11850,15 +11853,16 @@
                 "2. Don’t reply.",
                 "3. Pick someone you trust.",
                 "Check my order",
-                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
+                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
                 "1. Grandma, about the lunch you planned together: “See you at Sunday lunch!”",
-                "Check first",
                 "2. A new number: “It’s Dad, new phone. Send me the code that just came.”",
-                "3. A player you don’t know in a game says: keep our chats a secret.",
+                "3. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "4. A player you don’t know in a game says: keep our chats a secret.",
                 "Check my choices",
                 "Try message 1 again. You can say ‘Looking forward to it’ or leave it for later.",
                 "Try message 2 again. Never send the code. Check on Dad separately.",
-                "Try message 3 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
+                "Try message 3 again. A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
+                "Try message 4 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "A week later Pretend a week has passed. You and your grown-up are in a bike group chat. Your grown-up starts typing. What do you say? Made up. Bike swap group: Free bike light for the first 20 people! Sign in with your parent’s account here to claim. What do you do? “Ask them to send a picture of the light.”. “Sign in to get one.”. “Hold on, let’s ask someone together.”.",
                 "Made up · Bike swap group",
                 "What happens next in this story? A light photo arrives with no name. Leave it and ask someone you know. A picture won’t tell you who is behind the message, and it keeps the chat going.",
@@ -12035,6 +12039,9 @@
                 "A new number: “It’s Dad, new phone. Send me the code that just came.”",
                 "Leave alone",
                 "Never send the code. Check on Dad separately.",
+                "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "Check first",
+                "A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
                 "A player you don’t know in a game says: keep our chats a secret.",
                 "Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "Who could answer you without using this message?",
@@ -12154,15 +12161,16 @@
                 "2. Don’t reply.",
                 "3. Pick someone you trust.",
                 "Check my order",
-                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
+                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
                 "1. Grandma, about the lunch you planned together: “See you at Sunday lunch!”",
-                "Check first",
                 "2. A new number: “It’s Dad, new phone. Send me the code that just came.”",
-                "3. A player you don’t know in a game says: keep our chats a secret.",
+                "3. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "4. A player you don’t know in a game says: keep our chats a secret.",
                 "Check my choices",
                 "Try message 1 again. You can say ‘Looking forward to it’ or leave it for later.",
                 "Try message 2 again. Never send the code. Check on Dad separately.",
-                "Try message 3 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
+                "Try message 3 again. A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
+                "Try message 4 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "A week later Pretend a week has passed. You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do? Made up. Page proofs account: We’ve put your story on page six. Can you confirm the pen name you want under it? What do you do? Tell the group that someone stole my story. Send my full name so there’s no mix-up at all. Wait and ask the magazine team.",
                 "Made up · Page proofs account",
                 "What happens next in this story? An accusation could spread through the group. Pause and check the byline with the team. The magazine team might have sent this. You don’t know yet.",
@@ -12306,6 +12314,9 @@
                 "A new number: “It’s Dad, new phone. Send me the code that just came.”",
                 "Leave alone",
                 "Never send the code. Check on Dad separately.",
+                "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "Check first",
+                "A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
                 "A player you don’t know in a game says: keep our chats a secret.",
                 "Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "What would you need to see for yourself before you believed this?",
@@ -12408,15 +12419,16 @@
                 "2. Don’t reply.",
                 "3. Pick someone you trust.",
                 "Check my order",
-                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
+                "Three messages What would you do with each of these? Grandma, about the lunch you planned together: “See you at Sunday lunch!” Go ahead, Check first, Leave alone. A new number: “It’s Dad, new phone. Send me the code that just came.” Go ahead, Check first, Leave alone. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.” Go ahead, Check first, Leave alone. A player you don’t know in a game says: keep our chats a secret. Go ahead, Check first, Leave alone. Check my choices.",
                 "1. Grandma, about the lunch you planned together: “See you at Sunday lunch!”",
-                "Check first",
                 "2. A new number: “It’s Dad, new phone. Send me the code that just came.”",
-                "3. A player you don’t know in a game says: keep our chats a secret.",
+                "3. Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”",
+                "4. A player you don’t know in a game says: keep our chats a secret.",
                 "Check my choices",
                 "Try message 1 again. You can say ‘Looking forward to it’ or leave it for later.",
                 "Try message 2 again. Never send the code. Check on Dad separately.",
-                "Try message 3 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
+                "Try message 3 again. A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
+                "Try message 4 again. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
                 "A week later Pretend a week has passed. You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide? Made up. Workshop waiting list: A place has opened up on the evening course. We can move your deposit if you let us know today. What do you do? Cancel my shift straight away to take the place. Dismiss it because I don’t know who the sender is. Keep my booking while I ask about the offer.",
                 "Made up · Workshop waiting list",
                 "What happens next in this story? You could lose a shift before the place is confirmed. Keep the shift while you check. You could lose a shift before you know whether the switch is possible.",
@@ -12545,7 +12557,8 @@
             "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.",
             "1. Go ahead. You can say ‘Looking forward to it’ or leave it for later.",
             "2. Leave alone. Never send the code. Check on Dad separately.",
-            "3. Leave alone. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
+            "3. Check first. A change to who collects you needs a check. Your grown-up can call Gran on the number they already have.",
+            "4. Leave alone. Don’t reply. It’s OK to ask for help, even if you already replied. Tell an adult you trust. If they can’t help, tell another.",
             "“Rewind” is never a telling-off: say “Let’s try that choice again.”",
             "Alongside: ages 12 to 14",
             "Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens. You can pass or ask for an example.",
@@ -12635,7 +12648,7 @@
           ]
         },
         {
-          "fingerprint": "def36e5fa8578009d54f04e050645fe2f1fb48c170d5ef8fd553759221171751",
+          "fingerprint": "79746564ffb8ea648573b463296df90d04cd266d3fcea2a67b9e89b405ea7553",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -12770,7 +12783,7 @@
                 "“Skip practice because the day changed.”",
                 "Compare the message with your timetable.",
                 "You may miss Thursday’s practice.",
-                "“Say thanks and mark Thursday training on our calendar.”",
+                "“Thanks! Thursday training is fine.”",
                 "The timetable matches the plan you agreed.",
                 "Your calendar matches training.",
                 "Good place to stop for today",
@@ -12956,11 +12969,11 @@
                 "One way to do it. “Wait. Leave the link.” An old post can look new when someone shares it again.",
                 "What happens next in this story? The picture still has no date. Try the decision again. You don’t need to look. How could you get help now?",
                 "What happens next in this story? More people see the appeal. Pause and try another way. Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
-                "Case 5: The pool notice Club timetable: Already agreed with your adult · Thursday training at the usual pool. Made up. Swim club: Training is on Thursday as planned. What do you do? “Call the club to check.”. “Skip practice because the day changed.”. “Say thanks and mark Thursday training on our calendar.”.",
+                "Case 5: The pool notice Club timetable: Already agreed with your adult · Thursday training at the usual pool. Made up. Swim club: Training is on Thursday as planned. What do you do? “Call the club to check.”. “Skip practice because the day changed.”. “Thanks! Thursday training is fine.”.",
                 "Made up · Swim club",
                 "What happens next in this story? The club repeats the timetable. Try the decision again. Calling is never wrong. Which day did you agree?",
                 "A clue to try. Which details did you agree?",
-                "One way to do it. “Say thanks and mark Thursday training on our calendar.” Compare the plan with what you agreed before the message.",
+                "One way to do it. “Thanks! Thursday training is fine.” Compare the plan with what you agreed before the message.",
                 "What happens next in this story? You may miss Thursday’s practice. Try the decision again. Compare the message with your timetable.",
                 "What happens next in this story? Your calendar matches training. Explain what made the difference. The timetable matches the plan you agreed.",
                 "Good place to stop for today This is a good place to stop for today. You can finish later today or another day. Nothing is kept, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
@@ -13101,7 +13114,7 @@
                 "Wait alone outside",
                 "How could you check without leaving your group?",
                 "You are separated from the group.",
-                "Stay with the group and ask a teacher I know in person.",
+                "Stay with my group and tell a teacher.",
                 "A change of destination needs a separate check.",
                 "A teacher can check with you.",
                 "Where and when did this first appear?",
@@ -13267,9 +13280,9 @@
                 "One way to do it. “Put my script in my bag.” Compare the plan with what you agreed before the message.",
                 "What happens next in this story? Your script is packed. Explain what made the difference. You’re following the plan with your group.",
                 "What happens next in this story? You could arrive without your lines. Try the decision again. Which item will you need tomorrow?",
-                "A different room You’re with your group. A message says ‘Come to a different room on your own.’ What do you do? Go alone because the number looks familiar. Wait alone outside. Stay with the group and ask a teacher I know in person..",
+                "A different room You’re with your group. A message says ‘Come to a different room on your own.’ What do you do? Go alone because the number looks familiar. Wait alone outside. Stay with my group and tell a teacher..",
                 "What happens next in this story? You leave the group. Pause and try another way. Let’s try that choice again. A familiar name or number on screen doesn’t prove who sent this.",
-                "One way to do it. “Stay with the group and ask a teacher I know in person.” Compare the plan with what you agreed before the message.",
+                "One way to do it. “Stay with my group and tell a teacher.” Compare the plan with what you agreed before the message.",
                 "What happens next in this story? You are separated from the group. Try the decision again. How could you check without leaving your group?",
                 "What happens next in this story? A teacher can check with you. Explain what made the difference. A change of destination needs a separate check.",
                 "Case 4 Leave the link. If you’re worried, tell an adult now. You don’t need to watch the clip. Made up. Group chat: FIRE at the sports centre RIGHT NOW (video). Donate to the rebuild fund here: link. What do you do? Donate a small amount, it helps either way. Check the comments for people saying it's real. Leave the link and get help if worried.",
@@ -13417,7 +13430,7 @@
                 "Share it so neighbours can claim",
                 "Let’s try that choice again. That passes the link on before anyone has checked it. Who posted it first?",
                 "More people see the link.",
-                "Leave the refund link alone. Find the council site yourself.",
+                "Leave the link; find the council site",
                 "You used a separate route to check the notice.",
                 "The council’s notices can be checked.",
                 "What kind of help did the teacher allow?",
@@ -13459,7 +13472,7 @@
                 "Agreed Sunday swap · 10am at the usual branch.",
                 "Your manager",
                 "Swap approved. See you at 10 on Sunday.",
-                "Reply “Thanks” and note the time",
+                "Reply “Thanks”",
                 "Your agreed shift and the rota match.",
                 "Your diary matches the rota.",
                 "Ring them to check it’s real",
@@ -13565,11 +13578,11 @@
                 "One way to do it. “Eligible students can claim a reduction by 1 March” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? Readers can check eligibility. Explain what made the difference. You kept the fee reduction and the date. Cite the exam centre page.",
                 "What happens next in this story? The deadline stays unclear. Try the decision again. It's true that it depends, but the page tells you what it depends on. What does it say?",
-                "Case 4 Made up. New account in the local group: Screenshot: “Council tax refund waiting.” Claim here: link. What do you do? Wait for a second refund message. Click it to see whether it’s a real refund. Share it so neighbours can claim. Leave the refund link alone. Find the council site yourself..",
+                "Case 4 Made up. New account in the local group: Screenshot: “Council tax refund waiting.” Claim here: link. What do you do? Wait for a second refund message. Click it to see whether it’s a real refund. Share it so neighbours can claim. Leave the link; find the council site.",
                 "Made up · New account in the local group",
                 "What happens next in this story? A second link arrives. Leave both unopened. Who controls both messages? Where could you check separately?",
                 "A clue to try. Where and when did this first appear?",
-                "One way to do it. “Leave the refund link alone. Find the council site yourself.” An old post can look new when someone shares it again.",
+                "One way to do it. “Leave the link; find the council site” An old post can look new when someone shares it again.",
                 "What happens next in this story? The sender’s page opens. Pause and try another way. Let’s try that choice again. The link could take you to the sender’s page. Leave it alone.",
                 "What happens next in this story? More people see the link. Pause and try another way. Let’s try that choice again. That passes the link on before anyone has checked it. Who posted it first?",
                 "What happens next in this story? The council’s notices can be checked. Explain what made the difference. You used a separate route to check the notice.",
@@ -13588,12 +13601,12 @@
                 "What happens next in this story? The request remains unresolved. Try the decision again. Looking up the company is a good start. What would you also ask an adult before uploading anything?",
                 "What happens next in this story? Your passport stays private. Explain what made the difference. ID stays private until you know who runs the app and why they need it.",
                 "What happens next in this story? The app receives the document. Pause and try another way. Let’s try that choice again. A passport image is still ID. What could you do before sharing it?",
-                "Case 7 Work rota: Agreed Sunday swap · 10am at the usual branch. Made up. Your manager: Swap approved. See you at 10 on Sunday. What do you do? Reply “Thanks” and note the time. Ring them to check it’s real. Turn down the shift.",
+                "Case 7 Work rota: Agreed Sunday swap · 10am at the usual branch. Made up. Your manager: Swap approved. See you at 10 on Sunday. What do you do? Reply “Thanks”. Ring them to check it’s real. Turn down the shift.",
                 "Made up · Your manager",
                 "What happens next in this story? Your diary matches the rota. Explain what made the difference. Your agreed shift and the rota match.",
                 "What happens next in this story? The manager repeats the time. Try the decision again. Calling is never wrong. Which details did you agree?",
                 "A clue to try. Which details did you agree?",
-                "One way to do it. “Reply “Thanks” and note the time” Compare the plan with what you agreed before the message.",
+                "One way to do it. “Reply “Thanks”” Compare the plan with what you agreed before the message.",
                 "What happens next in this story? An agreed shift goes unfilled. Try the decision again. What does your rota say?",
                 "Case 8 Made up. Account made last week: Flooded high street RIGHT NOW (photo: cars floating). What do you do? Hold it; find the first upload and local news. Share it. People should know what is happening. Wait and see how many people share it.",
                 "Made up · Account made last week",
@@ -13759,7 +13772,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I keep it where it is and tell my bank and an adult."
           ],
-          "coreFingerprint": "c0f12a13144a501c8a7033a67b327f39843dd99cafd0859f0a851a95b8041ca7",
+          "coreFingerprint": "1335e144d8c558103fcb455bcab4796858b8e8cf1518b9cc7bd32427b7351d67",
           "coreOnly": [
             {
               "route": "together",
@@ -18579,6 +18592,101 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The split, the recap or the session timing changes."
+    },
+    {
+      "id": "CLM-2627",
+      "wording": "Start part two",
+      "sources": [
+        "components/course/SessionPlayer.tsx"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/the-voice-and-the-ask"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/front-door.test.tsx exercises the recap from a fresh visit with and without a preferred route.",
+      "scope": "Together route only when COURSE_TWO_PART=1. The family chooses where to start without a saved position.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split or second sitting entry point changes."
+    },
+    {
+      "id": "CLM-2628",
+      "wording": "Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.",
+      "sources": [
+        "docs/content/course/session-01-the-voice-and-the-ask.md",
+        "components/course/session-01.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/course/sessions.test.ts compares each fictional scene with the contact list in its session script and the player data.",
+      "scope": "Contact scenes copied into the ten adult scripts, in session and route order. These are fictional practice details only.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "A scene, contact label or number changes.",
+      "scenes": [
+        "Before today, your phone already had Grandma at 07700 900301. The message came from 07700 900302.",
+        "Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.",
+        "Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.",
+        "Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.",
+        "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
+        "Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452.",
+        "Already in the phone before today: Town library information desk and Reed Yard archive.",
+        "Already in the phone before today: Moss Hall desk and Town newsletter editor.",
+        "Already in the phone before today: School sports page editor and Brindle club secretary.",
+        "Already in the phone before today: Ripple Mill desk and Cousin.",
+        "Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.",
+        "Already in the phone before today: Copper Loop pass office and Friend with the same pass.",
+        "Already in the phone before today: A parent who went last year and Swap organiser.",
+        "Already in the phone before today: Club gardener and Another club member.",
+        "Already in the phone before today: Another band and Showcase organiser.",
+        "Already in the phone before today: Exhibition team and A friend who entered last year.",
+        "Already in the phone before today: Another apprentice and Apprenticeship office.",
+        "Already in the phone before today: Night market bookings and Stall next door.",
+        "Already in the phone before today: Parade musician and Parade leader.",
+        "Already in the phone before today: Puppet theatre and Puppet ticket desk.",
+        "Already in the phone before today: Team scorekeeper and Team captain I know from school.",
+        "Already in the phone before today: Auntie Rae and Treasure hunt guest.",
+        "Already in the phone before today: Café supplier and Duty manager.",
+        "Already in the phone before today: Placement coordinator and Placement receptionist.",
+        "Already in the phone before today: School librarian and Class teacher.",
+        "Already in the phone before today: Music teacher and Choir organiser.",
+        "Already in the phone before today: School editor and English department.",
+        "Already in the phone before today: Languages teacher and Language club helper.",
+        "Already in the phone before today: Design technician and Design course leader.",
+        "Already in the phone before today: Business tutor and Business class rep.",
+        "Already in the phone before today: Club treasurer and Noor, club photographer.",
+        "Already in the phone before today: Rink manager and Skating instructor.",
+        "Already in the phone before today: Wall owner and Zali.",
+        "Already in the phone before today: Pip and Team referee.",
+        "Already in the phone before today: Shop assistant and Bryn.",
+        "Already in the phone before today: Esme and Video competition desk.",
+        "Already in the phone before today: A neighbour who also got the appeal and Hall committee.",
+        "Already in the phone before today: Pine Path Walks and A friend who walks that way.",
+        "Already in the phone before today: A cast member who was at the last rehearsal and Lantern Players director.",
+        "Already in the phone before today: Pebble Branch librarian and A friend who goes to the library.",
+        "Already in the phone before today: A friend who works at the theatre café and Mallow Stage staffing office.",
+        "Already in the phone before today: Record fair office and Another trader in the thread.",
+        "Already in the phone before today: A friend who goes to the class and Clay Shed desk.",
+        "Already in the phone before today: Wardrobe hire shop and A friend who hired a costume too.",
+        "Already in the phone before today: A friend on the media club and School media club.",
+        "Already in the phone before today: Reading challenge desk and A friend in the reading challenge.",
+        "Already in the phone before today: A friend who sells on the same site and Marketplace support.",
+        "Already in the phone before today: Café payroll office and A colleague on the same shift.",
+        "Already in the phone before today: Another club member and Club leader.",
+        "Already in the phone before today: Auntie Sal at the bike workshop and A neighbour with a bike.",
+        "Already in the phone before today: A teammate beside you and Team manager.",
+        "Already in the phone before today: Magazine teacher and A friend who also sent a story.",
+        "Already in the phone before today: The flat next door and Flat owner.",
+        "Already in the phone before today: Training centre bookings and A classmate on the daytime course.",
+        "Before today, your grown-up's phone already had Ravi's mum at 07700 900226. The invite came from the chat name Ravi_Lego22.",
+        "Before today, your grown-up already had Miri at 07700 900715. The new chat asking for money is called Lantern club."
+      ]
     },
     {
       "id": "CLM-2650",

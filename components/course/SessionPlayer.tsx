@@ -183,7 +183,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean,
   };
 }
 
-export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how"> & { recap?: number; later?: number };
+export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how" | "recapIndex"> & { later?: number };
 
 /**
  * The session's steps arrive as JSON in the page (see SessionData), not as props: React then doesn't parse and hydrate
@@ -260,13 +260,13 @@ export function SessionPlayer({
     heading.current?.focus();
   }, [route, index, changing, reviewing]);
 
-  function chooseRoute(next: typeof route, start = 0) {
+  function chooseRoute(next: typeof route, startIndex = 0) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
     setRoute(next);
     setReviewing(false);
-    setIndex(start);
+    setIndex(startIndex);
     setMisses(0);
     setPicked(null);
     setRevealed(false);
@@ -392,9 +392,11 @@ export function SessionPlayer({
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
-              {option.recap !== undefined && option.recap > 0 && (
+              {!changing && option.recapIndex !== undefined && (
                 <button type="button" className={styles.textButton}
-                  onClick={() => chooseRoute(loadRoute(dataId, option.id), option.recap)}>Start part two</button>
+                  onClick={() => chooseRoute(loadRoute(dataId, option.id), option.recapIndex)}>
+                  Start part two
+                </button>
               )}
             </li>
           ))}
