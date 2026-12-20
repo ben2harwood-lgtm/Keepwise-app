@@ -12,7 +12,8 @@
       "mis-18-b-objective"
     ],
     "behaviours": [
-      "Write a trial card for an already permitted activity with agreed support, two rehearsed snags and a review."
+      "Write a trial card for an already permitted activity with agreed support, two rehearsed snags and a review.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Adult-facilitated planning for one fictional permitted task. No provider eligibility or access decisions."
+          "Adult-facilitated planning for one fictional permitted task. No provider eligibility or access decisions.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which support did the learner choose? What will the adult do when asked?"
         ]
       }
     ],
@@ -103,9 +106,14 @@
       "id": "review-and-return",
       "instruction": "Choose a review after two attempts or another agreed point. Ask which step was easy and which support to keep, change or drop. Write how either person can pause sooner and return to the previous routine.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person who will try the activity alone. Say their name aloud; do not write it down. Pick one time: on the review day, after two tries. Tell them your plan: “If the activity feels too hard or something new asks for permission, then I pause and we go back to doing it together.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A private trial card with the activity, shared step, chosen support, adult role, two fallback responses and review point.",
+  "expectedOutput": "A private trial card with the activity, shared step, chosen support, adult role, two fallback responses and review point. One if-then plan told to a named person at a set time.",
   "safeStop": "Pause if there is no agreement or the activity requires a new permission. Keep the earlier routine until the people concerned choose what to do.",
   "evidence": "read-reflect",
   "checkId": null,

@@ -29,7 +29,10 @@
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
-          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
+          "Aim: after this, you can keep the transfer on hold until the change is independently checked.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What was different about this invoice? Who would you tell at work or at home if the supplier did not answer? Say your plan aloud to someone."
         ],
         "region": "GB"
       }
@@ -89,7 +92,7 @@
   "nodes": [
     {
       "id": "invoice",
-      "prompt": "The invoice is expected and the amount is familiar. An email in the existing thread asks you to send payment to a different account. The supplier number you already use is in your records. What do you do?",
+      "prompt": "Recall first: which number would you use to check a change, one in the email or one on file? The invoice is expected and the amount is familiar. An email in the existing thread asks you to send payment to a different account. The supplier number you already use is in your records. What do you do?",
       "choices": [
         {
           "id": "pay",
@@ -133,20 +136,28 @@
       "prompt": "The transfer is still paused. Choose your next move.",
       "choices": [
         {
-          "id": "switch",
-          "text": "Try the existing supplier contact",
-          "feedback": "Use the contact you already had and ask about the change before following the normal payment process.",
-          "nextNodeId": "complete",
-          "rationale": "Changing the route addresses the evidence gap.",
-          "kind": "preferred"
-        },
-        {
           "id": "defer",
           "text": "Leave it paused and hand it to the payment team",
           "feedback": "The payment stays paused while the team checks its supplier record.",
           "nextNodeId": "unclear",
           "rationale": "Waiting and escalating through a known route are valid ways to handle uncertainty.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-forward",
+          "text": "Forward the email to a colleague so they can pay it.",
+          "kind": "repair",
+          "nextNodeId": "unclear",
+          "feedback": "Forwarding passes on an unchecked instruction. Hold the payment and call the number you already have.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "switch",
+          "text": "Try the existing supplier contact",
+          "feedback": "Use the contact you already had and ask about the change before following the normal payment process.",
+          "nextNodeId": "complete",
+          "rationale": "Changing the route addresses the evidence gap.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -158,6 +169,14 @@
       "prompt": "The known supplier number is temporarily unavailable.",
       "choices": [
         {
+          "id": "team",
+          "text": "Use the normal finance escalation route",
+          "feedback": "Tell the payment team what changed and ask it to use its existing supplier record.",
+          "nextNodeId": "complete",
+          "rationale": "Normal independent approvals preserve the separation between request and check.",
+          "kind": "alternative"
+        },
+        {
           "id": "hold",
           "text": "Keep the invoice on hold",
           "feedback": "Waiting keeps the unresolved instruction from being used.",
@@ -166,12 +185,12 @@
           "kind": "preferred"
         },
         {
-          "id": "team",
-          "text": "Use the normal finance escalation route",
-          "feedback": "Tell the payment team what changed and ask it to use its existing supplier record.",
-          "nextNodeId": "complete",
-          "rationale": "Normal independent approvals preserve the separation between request and check.",
-          "kind": "alternative"
+          "id": "contact-old-account",
+          "text": "Pay the old account as usual and tell the sender.",
+          "kind": "alternative",
+          "nextNodeId": "unclear",
+          "feedback": "Using the details already on file can be a sound fallback. Tell the payment team about the change request first so they can check it.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -183,7 +202,7 @@
       "prompt": "Independent route chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You identified a separate route before any payment. An actual payment would still follow the usual approvals.",
+      "feedback": "You identified a separate route before any payment. An actual payment would still follow the usual approvals. Your plan: If an invoice asks for a new bank account, then I hold the payment and call the number I already have. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -191,7 +210,7 @@
       "prompt": "The change is still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can end the practice with the invoice held. The missing evidence is independent confirmation from the supplier.",
+      "feedback": "You can end the practice with the invoice held. The missing evidence is independent confirmation from the supplier. Your plan: If an invoice asks for a new bank account, then I hold the payment and call the number I already have. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
