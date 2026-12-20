@@ -7,18 +7,26 @@ const release = process.env.KEEPWISE_RELEASE ?? "";
 const study = process.env.KEEPWISE_STUDY ?? "";
 const preview = process.env.KEEPWISE_PREVIEW ?? "";
 
+// Pin the individual images. The header test checks these against the browser loader's PROBE_BASES.
+const browserCheckImages = [
+  "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
+  "https://malware.testcategory.com/static/gateway-logo.svg",
+  "https://nudity.testcategory.com/static/gateway-logo.svg",
+];
+
 /** Site-wide hardening headers (red-team B1). Pages are statically rendered, so a per-request nonce is not
  * practical: script-src keeps 'unsafe-inline' for Next's inline bootstrap and the store-app class script in
  * app/layout.tsx, and style-src keeps it for React style attributes. 'wasm-unsafe-eval', blob: workers and data:
  * connects are for the in-browser content-credentials reader (@contentauth/c2pa-web/inline). No form-action:
  * checkout posts redirect to the payment provider's hosted page. */
-export function contentSecurityPolicy({ dev = false, plausible = false } = {}) {
+export function contentSecurityPolicy({ dev = false, plausible = false, browserCheck = false } = {}) {
   const analytics = plausible ? " https://plausible.io" : "";
+  const probes = browserCheck ? " " + browserCheckImages.join(" ") : "";
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval'" : ""}${analytics}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${probes}`,
     "font-src 'self' data:",
     `connect-src 'self' data: blob:${analytics}${dev ? " ws:" : ""}`,
     "worker-src 'self' blob:",
@@ -34,10 +42,13 @@ const transportHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
 ];
 
-function pageHeaders() {
+function pageHeaders(browserCheck = false) {
   return [
     { key: "Content-Security-Policy", value: contentSecurityPolicy({
-      dev: process.env.NODE_ENV === "development", plausible: Boolean(process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN) }) },
+      browserCheck,
+      dev: process.env.NODE_ENV === "development",
+      plausible: Boolean(process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN),
+    }) },
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     // No page uses these. Clipboard stays allowed: share and copy-link buttons write to it.
@@ -55,6 +66,7 @@ const baseConfig = {
       // Pages only. Route handlers under /api and /auth set their own stricter values (e.g. AUTH_HEADERS'
       // no-referrer), and a next.config header would override them.
       { source: "/:path((?!api/|auth/).*)", headers: pageHeaders() },
+      ...(launchAll ? [{ source: "/library/x/browser-check", headers: pageHeaders(true) }] : []),
       // Keep purchase IDs and signed unsubscribe links out of cross-origin referrers
       // while preserving the Origin header on same-origin form POSTs. Later rules override the site-wide value.
       ...["/account/:path*", "/emails/unsubscribe", "/library/emails"].map((source) => ({
