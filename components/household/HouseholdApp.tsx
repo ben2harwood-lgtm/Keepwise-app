@@ -143,8 +143,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       : unknownHere ? <section className={styles.glass} aria-labelledby="checking-here" aria-busy={!loaded}>
         {/* Who "you" are on a shared map, and whether edits are sent, depend on this browser's sharing record:
             nothing is shown to edit until it is read. */}
-        <h2 id="checking-here" className={styles.h2}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
-        {loaded && <p>Reload to try again, or open <a href="/library/household/sharing">Sharing</a>.</p>}
+        <h2 id="checking-here" className={loaded ? styles.h2 : styles.question}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
+        {loaded ? <p>Reload to try again, or open <a href="/library/household/sharing">Sharing</a>.</p>
+          : <p className={styles.muted}>Your household plan is kept in this browser. We’re opening it now and checking whether this browser shares it with the other adults in your household, so nothing shows that could be changed by mistake.</p>}
       </section>
       : display.view === "waiting" ? <section className={styles.glass} aria-labelledby="waiting-here">
         <h2 id="waiting-here" className={styles.h2}>Waiting for the household plan</h2>

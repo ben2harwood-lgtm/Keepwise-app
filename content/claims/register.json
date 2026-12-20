@@ -19405,6 +19405,25 @@
       ]
     },
     {
+      "id": "CLM-4178",
+      "wording": "Your household plan is kept in this browser. We’re opening it now and checking whether this browser shares it with the other adults in your household, so nothing shows that could be changed by mistake.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdApp.tsx: shown only while the browser's record and sharing state are first read; nothing is editable until then (tests/household/dashboard-release.test.tsx).",
+      "scope": "Member household page. Local adult reports only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Checking this browser’s sharing…"
+      ]
+    },
+    {
       "id": "CLM-1813",
       "wording": "Create a map to set phone times",
       "sources": [
