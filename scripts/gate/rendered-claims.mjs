@@ -24,7 +24,9 @@ export function publicRoutes(prerendered) {
 
 // The register quotes source code (including JSX entities), while innerText has decoded them.
 const normalise = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
-  .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ").trim().toLowerCase();
+  .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ")
+  // Inline tags and line breaks can leave a space before closing punctuation on either side.
+  .replace(/ ([.,;:!?)])/g, "$1").trim().toLowerCase();
 
 // Rendered guides include third-party descriptions and instructions such as "check they are safe".
 // Apply the source gate's outcome rules to product promises, including those assembled across tags.
@@ -49,7 +51,10 @@ function productClaims(route, copy) {
 // sentence with **bold** or a [link](...) in its source never matched the rendered page and slipped past.
 export function visibleText(text) {
   return text
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    // Link URLs may contain one level of balanced parentheses, as Markdown allows.
+    .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1")
+    // Inline tags add nothing to the visible text; block tags and breaks separate words.
+    .replace(/<\/?(?:a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>/gi, "")
     .replace(/<\/?[A-Za-z][^>]*>/g, " ")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, "$2")

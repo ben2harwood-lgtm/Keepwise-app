@@ -43,6 +43,14 @@ describe("rendered claims gate", () => {
     expect(checkRenderedClaims("/guides/x", "Daily limit only.", pending(bold))).toEqual([]);
   });
 
+  it("keeps punctuation next to inline tags and handles parentheses inside link URLs", () => {
+    const pending = (wording: string) => [{ id: "CLM-902", status: "pending-ben", surfaces: ["/guides/x"], wording }];
+    expect(checkRenderedClaims("/guides/x", "Press Settings.", pending("Press <kbd>Settings</kbd>.")).join()).toContain("CLM-902 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Open help.", pending("Open [help](https://example.org/a_(b)).")).join()).toContain("CLM-902 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Open help.", pending('Open [help](https://example.org/a "Title").')).join()).toContain("CLM-902 is pending-ben");
+    expect(visibleText("Line one<br/>line two")).toBe("Line one line two");
+  });
+
   it("strips markup without touching ordinary words, underscores or maths", () => {
     expect(visibleText("**Bold** and [a link](https://x.test/a_b_c).")).toBe("Bold and a link.");
     expect(visibleText("snake_case_name stays, 2 * 3 * 4 stays")).toBe("snake_case_name stays, 2 * 3 * 4 stays");
