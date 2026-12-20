@@ -35,7 +35,7 @@ it("offers immediate help and a private fallback without promises", () => {
 it("distinguishes changed destinations from agreed plans", () => {
   expect(data(10)).not.toMatch(/Room 4|nothing to scam|asks for nothing/);
   expect(data(10)).toContain("Stay with my group and tell a teacher.");
-  for (const route of routes[9]) expect(JSON.stringify(route)).toMatch(/If who collects me changes|If where I go or who meets me changes/);
+  for (const route of routes[9]) expect(JSON.stringify(route)).toMatch(/If who collects me changes|If collection changes/);
 });
 it("has no family inputs, speaks the warning before routines and prints blank lines", () => {
   expect(source("SessionPlayer.tsx")).not.toMatch(/<input|<textarea|stays on this device/);
@@ -62,7 +62,7 @@ it("uses mock bank and code cards with recovery and a changed initiator", () => 
   expect(data(1)).not.toContain("0345 000");
   expect(data(8)).toContain("[practice code]");
   expect(data(8)).toContain("hadn’t asked for a reset");
-  expect(data(8)).toContain("use its account recovery now");
+  expect(data(8)).toContain("start account recovery now");
 });
 it("requires a follow-up and gives neutral previews on the three source comparisons", () => {
   const cases = routes.flatMap((rs, i) => rs.flatMap(r => exemplarSteps(i+1, r.id)));
@@ -98,15 +98,17 @@ it("offers two known roles and another route for all 48 contact decisions", () =
     expect(s.contacts.filter(c => s.known?.includes(c.label))).toHaveLength(2);
   }
 });
-it("makes accepting the supplied order possible and varies the sorting key", () => {
+it("starts every ordering task in a wrong order, so checking untouched cards never passes, and varies the sorting key", () => {
+  // Astra advice review round 4, finding 17: a supplied order that already matches gives the answer away.
   const step = extra(2).find(s => s.kind === "order") as Extract<Step,{kind:"order"}>;
-  expect(step.items).toEqual(step.answer);
+  expect(step.items).not.toEqual(step.answer);
+  expect([...step.items].sort()).toEqual([...step.answer].sort());
   const check = vi.fn();
   const view = ArrangeStep({step, draft:[], change:vi.fn(),check,onNext:vi.fn()});
   const button = view.props.children.at(-1).props.children;
   expect(button.props.disabled).toBe(false);
   button.props.onClick();
-  expect(check).toHaveBeenCalledWith(expect.objectContaining({outcome:"next"}));
+  expect(check).toHaveBeenCalledWith(expect.objectContaining({outcome:"stay"}));
   const sort = extra(9).find(s => s.kind === "sort")!;
   if (sort.kind !== "sort") throw Error();
   expect(sort.messages.filter(m => m.action === "Leave alone").length).toBeGreaterThan(1);
@@ -174,6 +176,7 @@ it("keeps adult models and keys out of the worksheet even if examples were opene
   expect(html).toContain("Adult, read this example");
   expect(markup).toContain('step.kind === "read" && !step.cards && !step.paperTitle');
   expect(markup).toContain('guidance ? " " + styles.noPrint');
+  expect(markup).toContain('styles.printOnly');
   expect(source("PaperSession.module.css")).toMatch(/@media print[^]*\.noPrint\s*\{\s*display: none !important/);
   expect(source("SessionPlayer.module.css")).toMatch(/@media print[^]*\.planExample\s*\{\s*display: none !important/);
   expect(source("PrintSession.tsx")).toContain("main details:not(details details)");

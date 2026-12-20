@@ -116,7 +116,7 @@ Mission this week. Pick a person and a day. Replace private details in a made-up
 
 **The team stickers**
 
-Pretend only. Don’t open a tool. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. You can work on paper. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+Pretend only. Keep the tool closed. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. Paper is fine. You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
 
 > AI sticker studio
 >

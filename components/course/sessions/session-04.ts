@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { DATA_SENT, DATA_SENT_YOUNG, SHARED_DETAILS, TOOL_CHECK, WORK_DATA } from "../recovery";
+import { ACCOUNT_STEPS, DATA_SENT, DATA_SENT_YOUNG, SHARED_DETAILS, TOOL_CHECK, WORK_DATA } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -71,7 +71,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const MAKER = "Maker check: write a pretend prompt with one private detail hidden in it. Ask your partner to find it and replace it with a blank.";
+const MAKER = "Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -88,6 +88,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "read",
         title: "Some things stay with us",
+        paperTitle: "Some things stay with us",
         body: [
           "When a grown-up uses a chatbot with us, what we type often goes to the company that runs it. Settings differ from app to app.",
           "So some things stay with us: our full name, our school, where we live, photos of people, and private things.",
@@ -307,6 +308,7 @@ export const ROUTES: readonly Route[] = [
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
           DATA_SENT,
+          ACCOUNT_STEPS,
           SHARED_DETAILS,
         ],
       },
@@ -356,7 +358,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "A personal statement prompt",
         body: [
-          "You want AI help with a personal statement for college and have drafted this prompt (made up for practice). Decide each item before any hint.",
+          "You want AI help with a personal statement for college and have drafted this prompt (made up for practice). Jordan wants to study design and learnt to plan while organising a project. Decide each item before any hint.",
           "This is a pretend draft on paper. Keep the whole statement out of the tool. Check every line for details that could identify you or anyone else.",
           TOOL_CHECK,
         ],
@@ -373,7 +375,7 @@ export const ROUTES: readonly Route[] = [
         title: "Name, address and phone",
         lead: "You want the AI to tidy the writing in your draft. What goes in the first line of the prompt instead of the contact details?",
         options: [
-          hmm("Just my first name", "That is less than before, but a first name still says whose draft it is. The AI can tidy writing without knowing whose it is.",
+          hmm("Just my first name", "That is less than before, but a first name can help identify you alongside other clues. The AI can tidy writing without knowing whose it is.",
             ["The draft still says who wrote it.", "Use a blank like [name] instead."]),
           no("My initials and my town", "Initials and a town can point to one person. The AI doesn't need either to tidy the writing.",
             ["A small town and two letters can be enough to find you.", "Use blanks like [name] and [town]."]),
@@ -401,11 +403,11 @@ export const ROUTES: readonly Route[] = [
         title: "Ms Okafor's name and email",
         lead: "Your draft has one line about your referee, Ms Okafor. What can you leave out?",
         options: [
-          no("Keep her name, email and comment in the line", "Someone else's name and email aren't yours to share, and the comment is hers.",
+          no("Keep her name, email and comment in the line", "That line names your referee and gives her email. Leave the whole line out. A role can identify her too.",
             ["A referee's details could leave your draft.", "Leave the whole line out."]),
           ok("Leave the whole referee line out", "Yes. Leave out the referee’s name, email, role and comment. If the rules allow it, ask “How can I make an opening clearer?” Write your own true example privately.",
             ["The referee stays out of the tool.", "Your private draft keeps what you need."]),
-          hmm("Swap her name for “my head of year”", "A role can still identify someone, and the comment is hers. What else can you leave out?",
+          hmm("Swap her name for “my head of year”", "A role can still identify her. What else can you leave out?",
             ["Her role still points to one person.", "Leave the whole line out."]),
         ],
       },
@@ -429,7 +431,7 @@ export const ROUTES: readonly Route[] = [
         title: "On a sample settings screen",
         body: [
           "Which setting changes what you can see later? Which changes how the company may use your chats?",
-          "Real apps differ. Turning one off may leave other uses unchanged. You can skip this.",
+          "On this pretend card, past chats stay visible. Use to improve the service is off. That doesn’t tell us what else the service keeps. Real apps differ. You can skip this.",
         ],
         cards: [{ from: "Pretend app settings (made up)", text: "Keep past chats: on. Use chats to improve the service: off." }],
       },
@@ -479,6 +481,7 @@ export const ROUTES: readonly Route[] = [
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
           "If I'm about to paste something with a name or a private detail, then I take it out first.",
           DATA_SENT,
+          ACCOUNT_STEPS,
           WORK_DATA,
         ],
       },

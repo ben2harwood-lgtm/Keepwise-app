@@ -263,8 +263,8 @@ export const ROUTES: readonly Route[] = [
             ["You hear another way to tell the story.", "You choose which voice you prefer."]),
           hmm("Yes, and hand it in as your own work", "Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.",
             ["You hear another way to tell the story.", "Ask your teacher before it goes in any work."]),
-          hmm("No", "Nobody marks this. It's your choice.",
-            ["You might miss a fun experiment.", "Try a variation and keep your original too."]),
+          fine("No", "That works. You can leave the tool closed. Nobody marks this.",
+            ["Your story stays as it is.", "You can try a variation another day."]),
         ],
       },
       {
@@ -374,8 +374,9 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "read",
         title: "The rules for coursework",
+        paperTitle: "The rules for coursework",
         body: [
-          "For work covered by JCQ (GCSE, A level and other JCQ qualifications): work submitted for assessment must be your own. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
+          "Check the awarding body and the rules for this task. Where JCQ rules apply (GCSE, A level and other JCQ qualifications), hand in your own work. (Read on jcq.org.uk on 18 Dec 2026. Rules change, so check your school's current rules.)",
           "Keep the prompts and output in a form you can’t edit, such as a screenshot. Record the tool, date and how you used it, and hand that record in with your work. Identify any AI text you used directly. Check and cite the original sources. If AI changed your work, keep your original too. Follow your centre’s instructions.",
           "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and Qualifications Scotland’s rules.",
         ],
@@ -474,7 +475,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Before using AI on coursework",
         body: [
-          "My rule: for coursework I ask first. For work covered by JCQ, for allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
+          "My rule: for coursework I ask first and check the awarding body and the rules for this task. Where JCQ rules apply, for allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
           "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
           MAKER,

@@ -13,6 +13,9 @@ export function withInteractions(number: number, routes: readonly Route[], enabl
   }));
 }
 
+/** Fixed starting order that is never the answer (Astra round 4, finding 17): last step first. */
+const scramble = (steps: readonly string[]) => [steps[2], steps[0], steps[1], ...steps.slice(3)];
+
 const source = ["Pause the poster.", "Find the club’s own list.", "Match the poster to the line about paint."];
 const image = ["Hold the photo back.", "Ask the photographer for the original.", "Compare the two pictures before choosing a label."];
 const chatbot = ["Leave the fact off for now.", "Find the book the chatbot named.", "Use the fact only if the book says it."];
@@ -37,7 +40,7 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "order", title: "A fact for the poster",
       lead: "A chatbot gives you a fact and names a book. How would you put it on your poster?",
-      items: [...chatbot], answer: chatbot,
+      items: scramble(chatbot), answer: chatbot,
       hint: "What evidence would let you use the fact?",
       feedback: "The book says the same thing. Check who wrote it and that it’s up to date for your poster. Then the fact can go up, with the book’s name under it.",
     },
@@ -92,7 +95,7 @@ const practice: Partial<Record<number, Step[]>> = {
       feedback: "A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.",
     },
     {
-      kind: "sort", title: "Before you type", lead: "Pretend only. Don’t open a tool. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. You can work on paper. Three things pop up. What would you do with each one?",
+      kind: "sort", title: "Before you type", lead: "Pretend only. Keep the tool closed. In real life, check its age rules and permissions first. For schoolwork, check this exact use with your teacher. Younger children work with a grown-up. Paper is fine. Three things pop up. What would you do with each one?",
       messages: [
         { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Leave alone", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
         { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },

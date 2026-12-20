@@ -36,8 +36,9 @@ for (const article of articles) {
       expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", "101"]);
     }
     if (title === "A scam, fraud, or money lost") {
-      // Bank contact comes first on both. Spell out Northern Ireland offline.
-      instructions[1] = instructions[1].replace("Wales, NI)", "Wales, Northern Ireland)");
+      // Keep immediate bank contact first and spell out Northern Ireland offline.
+      instructions[0] = instructions[0].replace("Wales, NI)", "Wales, Northern Ireland)");
+      [instructions[0], instructions[1]] = [instructions[1], instructions[0]];
     }
     expect(card.querySelectorAll("p").map(text)).toEqual(instructions);
     expect(contacts(card)).toEqual(contacts(article));

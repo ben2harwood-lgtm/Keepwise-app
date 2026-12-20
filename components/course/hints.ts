@@ -35,5 +35,6 @@ export const help = {
   correction: prompt("Where did you share the first version?", "A correction can reach people who saw the first post."),
   app: prompt("What would you do if this message had never arrived?", "You can check with a trusted adult. Use the usual app, website or phone number instead of following the message."),
   account: prompt("Whose account would the money pass through?", "Someone else would be using your account to move money."),
+  payroll: prompt("Who can check the pay record?", "Payroll can check its own records if you contact it on the usual work number."),
   adult: prompt("Who might know more than you do about this?", "Even if you’re unsure, you can pause and ask a trusted adult for help before you act."),
 };

@@ -121,10 +121,10 @@ Before today, your grown-up already had Miri at 07700 900715. The new chat askin
 Route A's routines:
 
 1. If someone asks me for a code or my school name, then I say no, and ask a grown-up to check on a number we already had.
-2. If a chatbot tells me about my own work or place, then I go and look myself, then write my own words.
+2. If a chatbot tells me about my own work or place, then I ask the teacher or check the record together, then write my own words.
 3. If a post says more than its page says, then I say only what the page says.
 4. If a message wants money or a tap on its link, then I leave it and ask a grown-up for help.
-5. If it matches our plan and needs nothing private, I can reply. If where I go or who meets me changes, I check with someone I know first.
+5. If it matches our plan and needs nothing private, I can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan.
 6. If a form wants where I live or my face, then I stop, and ask what else could go in.
 7. If a summary and the real page don't match, then I check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure.
 8. If I can't tell where a picture came from, then I hold it and ask who posted it first.

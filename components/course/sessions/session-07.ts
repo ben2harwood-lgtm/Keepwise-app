@@ -235,7 +235,7 @@ export const ROUTES: readonly Route[] = [
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
           ok("Old video, new story", "Yes. An older video with a new caption. Sharing it could worry a lot of people.",
             ["The concert footage keeps its original story.", "The local warning stops here."]),
-          no("Old video, but share it in case it helps", "The first upload was four years ago in a different city. Sharing it as new would worry people.",
+          no("Old video, but share it in case it helps", "The earlier post is four years old. Its caption names another city. We can rule out ‘filmed today’. We haven’t verified the place. Sharing it as new would worry people.",
             ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
         ],
       },

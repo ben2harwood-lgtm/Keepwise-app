@@ -204,6 +204,11 @@ details[open] > .summary {
   line-height: var(--kw-leading-body);
 }
 
+/* Paper-only pointer to the numbered answer sheet (Astra advice review round 4, blocker 5). */
+.printOnly {
+  display: none;
+}
+
 .nowrap {
   font-weight: 700;
   white-space: nowrap;
@@ -229,6 +234,9 @@ details[open] > .summary {
   }
   .noPrint {
     display: none !important;
+  }
+  .printOnly {
+    display: list-item !important;
   }
   .page,
   .page * {

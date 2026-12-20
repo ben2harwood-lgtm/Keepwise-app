@@ -1,3 +1,4 @@
+import { TOOL_CHECK } from "./recovery";
 import { hmm, ok, type Message, type Option, type Step } from "./types";
 
 type Card = Extract<Step, { kind: "choice" }> & { message: Message };
@@ -114,7 +115,7 @@ const pools: Record<string, [Card, Card, Card]> = {
   "when-you-cant-tell": [
     card("New choir account", "I’m making a surprise film. Send me a clip of your group singing after practice.",
       hmm("Keep the clip and ask the choir to vote on whether to send one", "Voting is fair, but it doesn’t tell you who the account is. Who could help you check with the choir leader first?"),
-      ok("Keep the clip and ask a trusted adult to check", "The leader is unsure too. Leave the clip where it is while they check. If a clip already went, ask the choir leader to help take it down."),
+      ok("Keep the clip and ask a trusted adult to check", "The leader is unsure too. Leave the clip where it is while they check. Already sent the clip? Tell a trusted adult and the choir leader now. Ask them to help report it and have it taken down."),
       retry("Send a short clip to find out who replies", "Even a short clip could identify friends. Who could help you check first?")),
     card("Tabletop game guest", "Let me into your private game room. I know someone on your team.",
       retry("Let them in for one round", "They could see the private chat. Who on your team could help you check?"),
@@ -126,6 +127,11 @@ const pools: Record<string, [Card, Card, Card]> = {
       retry("Leave half the fabric out", "Some of the cloth could still go missing. Who looks after the box?")),
   ],
 };
+// Standalone AI cards carry the tool conditions before any suggestion (Astra advice review round 4, finding 11).
+for (const id of ["what-never-goes-in", "ai-and-schoolwork"]) {
+  pools[id] = pools[id].map(c => ({ ...c, lead: TOOL_CHECK })) as [Card, Card, Card];
+}
+
 
 // Server pages pass only the current session’s cards. No public client flag or new route.
 export function returnPracticeEnabled() {

@@ -133,7 +133,7 @@ export const ROUTES: readonly Route[] = [
         cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
           ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check we can use it, and how to credit it. We still don’t know what was changed.",
-            ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the park’s credit."]),
+            ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the credit they agree."]),
           fine(TRAY, "That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know what was changed.",
             ["The mountain waits in the tray.", "You can read the park page again."]),
           hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
@@ -150,8 +150,8 @@ export const ROUTES: readonly Route[] = [
             ["The sticker would say something we don't know.", "Ask who took the picture."]),
           fine(TRAY, "That works. It can wait in the tray. Ask your teacher to check we have permission for this display and how to credit it. Once they confirm, put it up.",
             ["The robin waits in the tray.", "Your teacher checks permission."]),
-          ok(WALL, "Yes. We know who took it. Ask her if we can use it, then write her name on the frame.",
-            ["The robin goes up beside its credit.", "Your class can find it in the newsletter."]),
+          ok(WALL, "Yes. We know who took it. The picture waits until she confirms we can use it here and how to credit it.",
+            ["Once she confirms, the robin goes up with its credit.", "Your class can find it in the newsletter."]),
         ],
       },
       {
@@ -490,7 +490,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Walk the adult through a trail",
         prompt: "Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video?",
-        example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
+        example: ["The two places to check before you believe a clip: who posted it first, and someone who checked the event separately. Two reposts can use one recording.", "Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\""],
       },
       {
         kind: "end",

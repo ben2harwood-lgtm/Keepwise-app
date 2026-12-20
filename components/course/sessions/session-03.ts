@@ -80,7 +80,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const MAKER = "Maker check: on our pretend poster, cover ‘10 to 12 only’. What might a visitor think? Put it back and point to the council line.";
+const MAKER = "Maker check. Council notice: free rides for under-16s on Saturday 14th from 10am to noon only. Poster: free rides for under-16s all Saturday. Point to the missing limit and put it back.";
 
 export const ROUTES: readonly Route[] = [
   {

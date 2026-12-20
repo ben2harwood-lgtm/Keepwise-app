@@ -20,14 +20,22 @@ function choices(step: Step): Option[] {
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const p = (text: string) => `<p>${esc(text)}</p>`;
-export const KEY_NOTE = "Adult, keep this separate answer sheet covered until the first choice. Read the matching feedback. They can point, try again or stop.";
+export const KEY_NOTE = "Adult, keep this separate answer sheet covered until the first choice. Read the matching feedback. Each numbered item matches the same number on the question sheet. Where the question sheet says “Adult: read this step from the answer sheet”, read that teaching point aloud before the next case. They can point, pass, ask for an example, try again or stop.";
+export const READ_FROM_KEY = "Adult: read this step from the answer sheet now. You can point, pass, ask for an example or stop.";
+export const READ_TOGETHER = "Read this together before the next case:";
+export const FINE_NOTE = "This also works. Ask for their reason before you continue.";
 const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
   // The child worksheet keeps questions, evidence cards, the break and blank routines.
   // End steps print: they carry the rule and the recovery steps, not answers (Astra advice review, finding 1).
   const guidance = step.kind === "read" && !step.cards && !step.paperTitle;
-  let out = `<li class="${styles.step}${guidance ? " " + styles.noPrint : ""}"><h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
+  // Guidance steps can give the next answer away, so the question sheet points to the numbered answer sheet, which
+  // carries the full teaching point at the same number (Astra advice review round 4, blocker 5).
+  // On screen the guidance shows in place; on paper it is replaced by a pointer to the same number in the key.
+  const heading = `<h3 class="${styles.h3}">${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</h3>`;
+  const pointer = guidance ? `<li class="${styles.step} ${styles.printOnly}">${heading}${p(READ_FROM_KEY)}</li>` : "";
+  let out = `${pointer}<li class="${styles.step}${guidance ? " " + styles.noPrint : ""}">${heading}`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} You can pass or ask for an example.`);
   if (step.kind === "plan") {
@@ -72,7 +80,7 @@ function answerHtml(step: Step, showScenes: boolean): string {
     const entries = options.map(option => {
       const scene = showScenes && option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
       const next = option.outcome === "next" ? reason + after + p("Continue")
-        : option.outcome === "fine" ? p("This also works. Ask for their reason before you continue.") + reason + after + p("Continue")
+        : option.outcome === "fine" ? p(FINE_NOTE) + reason + after + p("Continue")
         : p("Rewind and try again");
       return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
     });
@@ -80,7 +88,8 @@ function answerHtml(step: Step, showScenes: boolean): string {
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   if (step.kind === "plan") return `<li><strong>${esc(step.title)}</strong><ol>${step.routines.map(r => `<li>${esc(r.when)}, then I ${esc(r.example)}</li>`).join("")}</ol></li>`;
-  return "";
+  if (step.kind === "read" && !step.cards && !step.paperTitle) return `<li><strong>${esc(step.title)}</strong>${p(READ_TOGETHER)}${step.body.map(p).join("")}</li>`;
+  return `<li><strong>${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</strong></li>`;
 }
 
 function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
@@ -98,6 +107,7 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
             {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
               <p key={option.label}><strong>{option.label}</strong> · {option.feedback}
+                {option.outcome === "fine" && <> {FINE_NOTE}</>}
                 {(option.outcome === "next" || option.outcome === "fine") && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
                 {" "}{option.outcome === "retry" || option.outcome === "stay" ? "Try again." : "Continue."}
               </p>

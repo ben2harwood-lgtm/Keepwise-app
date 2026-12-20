@@ -372,7 +372,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.source,
         title: "Costing a print run",
-        lead: "You’ve taken your first paid order for gig posters. You need to quote a price tonight. What do you do?",
+        lead: "You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do?",
         message: { from: "AI quote assistant", text: "At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list." },
         options: [
           hmm("Quote the student rate including folding", "If folding costs extra, it comes out of your fee.",

@@ -3,7 +3,7 @@ import { TELLS_CHECK } from "../tells";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 8: The code on your phone. Script: docs/content/course/session-08-the-code-on-your-phone.md */
 
@@ -218,7 +218,7 @@ export const ROUTES: readonly Route[] = [
         title: "Message B",
         message: { from: "New number", text: "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over." },
         options: [
-          ok("Call Mum on her saved number", "Yes. The ask is a code, with \"don't call\". A code stays private, whoever asks.",
+          ok("Call Mum on her saved number", "Yes. The ask is a code, with \"don't call\". A code stays private, whoever asks. If Mum doesn’t answer, or someone else might have her phone, check face to face or ask another trusted person.",
             ["Mum’s usual phone rings.", "The code stays off the call."]),
           no("Send the code", "A code is a key to an account.",
             ["The sender could sign in as you.", "Keep the code private and check separately."]),
@@ -248,8 +248,8 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Club", text: "trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal." },
         options: [
           hmm("Reply to ask the club if it's real", "A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.",
-            ["The club says yes, it's real.", "You can wait for the next session."]),
-          hmm("It's a scam: look at the typo", "A typo doesn't make it a scam, and a clean message isn't a good one. What does it ask? Nothing.",
+            ["The reply comes from the same place.", "Check the usual club page before changing plans."]),
+          hmm("It's a scam: look at the typo", "Spelling can’t tell us who sent it. The reply still comes from the same place. Check the usual club page before changing plans.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
           ok("Check the club site first", "Yes. Spelling isn't the test. A cancellation changes the plan, so check the usual club site before changing plans. A reply is optional.",
             ["You check with the club.", "Now you know whether to pack your kit."]),
@@ -356,7 +356,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
             ["Support opens the order record.", "You can check the payment status together."]),
-          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
+          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
           hmm("A friend who sells on the same site", "Asking is never wrong. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
             ["Your friend says payouts take a day.", "Contact the marketplace you already use."]),
@@ -374,7 +374,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.account,
         title: "A job offer",
-        message: { from: "Job offer (unknown number)", text: "Easy work, earn £300 a week. We pay money into your bank account. You send it on and keep a cut." },
+        message: { from: "Job offer (text from an unknown number)", text: "Easy work, earn £300 a week. We pay money into your bank account. You send it on and keep a cut." },
         options: [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
             ["The next message might ask you to move money.", "Leave the offer and get help if you’ve agreed."]),
@@ -408,9 +408,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Leave it: it could be a scam", "It's inside your bank's own app, about a payment you made. This one is real.",
             ["An ordinary payment might cause needless worry.", "Compare it with the purchase you made."]),
-          hmm("Call the bank to check it", "Calling is never wrong. Here the notification is already in your bank's own app about a payment you made, so there's nothing to fix.",
+          fine("Call the bank to check it", "That works, using the number on your card. Which detail matches the payment you made? Point to it, say it or pass.",
             ["The bank says the payment is yours.", "Compare it with the purchase you made."]),
-          ok("Genuine", "Yes. It asks nothing, and it's already in the real app.",
+          ok("Genuine", "Yes. You opened your bank’s own app yourself and matched the payment. Nothing else is requested.",
             ["The entry matches your payment.", "There’s nothing else to send."]),
         ],
       },
@@ -423,7 +423,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
-            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Use a trusted number you found separately.",
+            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {
@@ -462,7 +462,7 @@ export const ROUTES: readonly Route[] = [
             ["The caller directs you back to the form.", "End the call and use your usual payroll contact."]),
           hmm("A colleague on the same shift", "Asking is never wrong. A colleague may have had the same message, but payroll holds the records. Who runs pay?",
             ["Your colleague got it too.", "Use your usual payroll contact."]),
-          ok("Café payroll office", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If you’d already entered your bank details, tell payroll and your bank now.",
+          ok("Café payroll office", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If you’d already entered your bank details, ask payroll to stop the payment or contact its bank immediately if it has gone. Tell your bank now too.",
             ["Payroll checks the schedule.", "You can ask whether the system has changed."]),
         ],
       },

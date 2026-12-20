@@ -1,7 +1,7 @@
 "use client";
 
 import { Disclosure } from "./Disclosure";
-import { HELP_NOW, HelpStrip } from "./help";
+import { HelpStrip, helpSpeech } from "./help";
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
@@ -462,7 +462,7 @@ export function SessionPlayer({
               <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
                 {reading.active ? "Replay" : "Read aloud"}
               </button>
-              <button type="button" className={styles.textButton} onClick={() => reading.play(HELP_NOW.join(" "))}>
+              <button type="button" className={styles.textButton} onClick={() => reading.play(helpSpeech())}>
                 Read Help now
               </button>
               {reading.active && (

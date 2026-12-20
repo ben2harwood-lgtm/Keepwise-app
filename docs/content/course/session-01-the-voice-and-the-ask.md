@@ -207,7 +207,7 @@ and the page confirms that only after the browser has kept it.
 After the choice, ask what the caller wants. Being asked to move your money to a new account is a warning sign. Knowing four digits doesn't tell you who is calling.
 Once the teen ends the call, give them the pretend phone.
 
-**2. Find the number yourself.** You’ve hung up. Point to the practice bank card number. Don’t make a call.
+**2. Find the number yourself.** You’ve hung up. Where would you find a number to check the call? Point only. Don’t dial.
 
 Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.
 

@@ -293,7 +293,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "Which messages fit our plans?",
         body: [
-          "If you'd rejected everything, message 1 would have been missed, and the message from home that fit your plan would have gone unanswered.",
+          "If you'd rejected everything, message 1 would have been missed. You can use the dinner plan without replying.",
           "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
         ],
       },
@@ -478,7 +478,7 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       teachBack("The phrase", "Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?", [
-        "Example: \"Let's check together: who sent it, what does it ask, and how can we check on a number we already have?\"",
+        "Example: \"Let's check together: who sent it, what does it ask, and how can we check on a trusted number we found separately?\"",
       ]),
       ifThen("Write or say: \"If someone asks me whether a message is real and I can't tell, then I ...\"",
         "Example: \"If someone asks me and I can't tell, then I say 'let's check together' and we use a number or app we already have.\""),

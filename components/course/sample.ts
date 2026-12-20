@@ -59,7 +59,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       body: [
         "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
         "You can keep your reasons private.",
-        "Already sent a gift card code? Tell an adult now, and contact the shop or the card company straight away. Keep the receipt and the messages.",
+        "Already sent a gift card code? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud.",
       ],
     },
   ],

@@ -187,7 +187,7 @@ Mission this week. Pick a person and a day. Use a pretend chatbot fact. Compare 
 
 **Costing a print run**
 
-You’ve taken your first paid order for gig posters. You need to quote a price tonight. What do you do?
+You’ve taken your first paid order: 30 gig posters. You need to quote a price tonight. What do you do?
 
 > AI quote assistant
 >
