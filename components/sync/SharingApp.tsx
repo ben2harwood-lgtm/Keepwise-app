@@ -45,7 +45,7 @@ const PROBLEMS: Record<string, string> = {
   not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
   use_leave: "To take this browser or your own account out, use Stop sharing below.",
   cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
-  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use Clear saved household choices on the Household page again, then stop sharing below.",
+  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
 };

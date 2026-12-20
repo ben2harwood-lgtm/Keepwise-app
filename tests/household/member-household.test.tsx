@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import React, { type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { MemberChanges } from "../../components/MemberChanges";
+import { hasLibraryAccess, type AccessUser } from "../../lib/access";
 import { setAnswers } from "../../lib/first-phone/browser";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
@@ -15,7 +18,7 @@ import { keysFor } from "../../components/FirstPhoneWalkthrough";
 import { markDone, startMap, updatePerson } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 import { readBackup, restoreBackup } from "../../lib/member/browser";
-import { getMemberSchema, getTools } from "../../lib/member/content";
+import { getCourses, getMemberSchema, getTools } from "../../lib/member/content";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY, toolDefaults } from "../../lib/member/state";
 import { EMPTY, PROGRAMMES_SLICE, start } from "../../lib/programmes/state";
 
@@ -55,9 +58,17 @@ const storage = {
 };
 const network = vi.fn();
 const session = vi.fn();
-function screen() {
+function screen(props?: {
+  courses?: { id: string; title: string; lessons: { title: string }[] }[];
+  tools?: { id: string; title: string }[];
+}) {
   hooks.cursor = 0;
-  const tree = MemberHousehold({ schema, facts: { apps, pairings, steps }, courses: [], tools: [] });
+  const tree = MemberHousehold({
+    schema,
+    facts: { apps, pairings, steps },
+    courses: props?.courses ?? [],
+    tools: props?.tools ?? [],
+  });
   const nodes: ReactElement[] = [];
   function visit(node: ReactNode) {
     React.Children.forEach(node, child => {
@@ -67,10 +78,16 @@ function screen() {
     });
   }
   visit(tree);
+  const dialogNode = nodes.find(node => node.type === "dialog")!;
   return {
     tree,
-    dialog: renderToStaticMarkup(nodes.find(node => node.type === "dialog")!),
+    html: renderToStaticMarkup(tree),
+    dialog: renderToStaticMarkup(dialogNode),
+    dialogNode,
     status: nodes.find(node => node.props["aria-live"] === "polite")!.props.children,
+    button(label: string) {
+      return nodes.find(node => node.type === "button" && node.props.children === label);
+    },
     click(label: string) {
       const button = nodes.find(node => node.type === "button" && node.props.children === label);
       expect(button, label).toBeDefined();
@@ -363,5 +380,116 @@ describe("household clear controls", () => {
     await screen().click(confirm);
     expect(sharing.markClearedHere.mock.invocationCallOrder[0]).toBeLessThan(storage.setItem.mock.invocationCallOrder[0]);
     expect(screen().status).toContain("Sharing is paused");
+  });
+
+  it("names course progress among kept items on map-only clear and cancels cleanly via Cancel or Escape", () => {
+    const before = new Map(bytes);
+    screen().click(mapOnly);
+    const opened = screen();
+    expect(opened.dialog).toContain("The household map and its done marks");
+    expect(opened.dialog).toContain("Programme progress");
+    expect(opened.dialog).toContain("You keep your lessons, course progress, first-phone answers and steps, practice, tools and academy progress.");
+    expect(opened.dialog).toContain("You keep both your account and membership");
+    opened.click("Cancel");
+    expect(screen().dialog).not.toContain("Confirm clear");
+
+    screen().click(all);
+    const preventDefault = vi.fn();
+    screen().dialogNode.props.onCancel({ preventDefault });
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(screen().dialog).not.toContain("Confirm clear");
+    expect(bytes).toEqual(before);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+    expect(sharing.markClearedHere).not.toHaveBeenCalled();
+  });
+
+  it("disables map-only clear when saved data is unreadable while keeping full clear available to recover", async () => {
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    hooks.slots = [];
+    screen();
+    const corrupt = screen();
+    expect(corrupt.button("Download household JSON")?.props.disabled).toBe(true);
+    expect(corrupt.button(mapOnly)?.props.disabled).toBe(true);
+    expect(corrupt.button(all)?.props.disabled).toBeFalsy();
+
+    corrupt.click(all);
+    const dialogView = screen();
+    expect(dialogView.button("Download first")?.props.disabled).toBe(true);
+    await dialogView.click("Confirm clear everything");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+    expect(screen().button("Download household JSON")?.props.disabled).toBe(false);
+    expect(screen().button(mapOnly)?.props.disabled).toBe(false);
+  });
+
+  it("keeps paid account cookies, session and access intact across backup, clear and restore of lessons, practice, tools and progress", async () => {
+    const courses = getCourses().map(({ id, title, lessons }) => ({ id, title, lessons: lessons.map(({ title }) => ({ title })) }));
+    const tools = getTools().map(({ id, title }) => ({ id, title }));
+    const paidUser: AccessUser = {
+      id: "adult-paid-1",
+      email: "fictional@example.test",
+      hasPaidPurchase: true,
+      isCurrent: true,
+      isAdmin: false,
+      accessEndsAt: "2027-12-10T00:00:00Z",
+    };
+    const click = vi.fn();
+    const cookieSet = vi.fn();
+    let cookieValue = "keepwise_session=paid-session-fixture";
+    const fakeDocument = { createElement: () => ({ click }) };
+    Object.defineProperty(fakeDocument, "cookie", {
+      get: () => cookieValue,
+      set: (next: string) => { cookieSet(next); cookieValue = next; },
+    });
+    vi.stubGlobal("document", fakeDocument);
+    const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:paid-backup");
+
+    const before = readBackup(schema);
+    const initial = screen({ courses, tools });
+    expect(initial.html).toContain(courses[0].lessons[0].title);
+    expect(initial.html).toContain(tools.find(tool => tool.id === "gaming-spending")!.title);
+    expect(initial.html).toContain("Fictional openings are saved for your next visit.");
+    expect(initial.html).toContain("Your set-up and conversation steps");
+
+    initial.click(all);
+    screen({ courses, tools }).click("Download first");
+    const blob = url.mock.calls[0][0];
+    if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
+    const file = new File([blob], "household-choices.json");
+
+    await screen({ courses, tools }).click("Confirm clear everything");
+    const cleared = screen({ courses, tools });
+    expect(cleared.html).toContain("No lessons marked complete in this browser.");
+    expect(cleared.html).toContain("No fictional openings chosen yet.");
+    expect(cleared.html).toContain("No saved plan is available here yet.");
+    expect(cookieSet).not.toHaveBeenCalled();
+    expect(cookieValue).toBe("keepwise_session=paid-session-fixture");
+    expect(hasLibraryAccess(paidUser)).toBe(true);
+
+    // Previewing and cancelling restore keeps storage cleared.
+    await cleared.restore(file);
+    screen({ courses, tools }).click("Cancel restore");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+
+    // Restoring the backup brings back lessons, tools, practice, first-phone plan and household slices.
+    await screen({ courses, tools }).restore(file);
+    await screen({ courses, tools }).click("Replace saved choices");
+    const restored = screen({ courses, tools });
+    expect(readBackup(schema)).toEqual(before);
+    expect(restored.html).toContain(courses[0].lessons[0].title);
+    expect(restored.html).toContain(tools.find(tool => tool.id === "gaming-spending")!.title);
+    expect(restored.html).toContain("Fictional openings are saved for your next visit.");
+    expect(restored.html).toContain("Your set-up and conversation steps");
+    expect(cookieSet).not.toHaveBeenCalled();
+    expect(hasLibraryAccess(paidUser)).toBe(true);
+  });
+
+  it("household and sharing recovery messages name the current clear controls, not the removed one-click button", () => {
+    const householdApp = readFileSync(resolve(process.cwd(), "components/household/HouseholdApp.tsx"), "utf8");
+    const sharingApp = readFileSync(resolve(process.cwd(), "components/sync/SharingApp.tsx"), "utf8");
+    expect(householdApp).not.toContain("Clear saved household choices");
+    expect(householdApp).toContain("Clear only the household map");
+    expect(sharingApp).not.toContain("Clear saved household choices");
+    expect(sharingApp).toContain("Clear only the household map");
   });
 });
