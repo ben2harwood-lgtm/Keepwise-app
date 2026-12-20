@@ -631,7 +631,7 @@
 }
 :global(html[data-app="1"] .app-lesson) :is(.controls, .routeButton, .option, .contact, .feedback) {
   background: var(--kw-app-glass);
-  color: var(--kw-app-light);
+  color: var(--kw-color-text);
   border: var(--kw-app-edge);
   border-radius: 20px;
   box-shadow: var(--kw-app-shadow);
@@ -644,6 +644,12 @@
   padding: 8px 12px;
   gap: 0 16px;
   background: var(--kw-app-dock);
+  border: 1px solid var(--kw-b-edge-dark);
+  box-shadow: var(--kw-b-shadow-dark);
+  --kw-app-accent: var(--kw-b-brass);
+  --kw-color-link: var(--kw-b-brass);
+  --kw-color-accent: var(--kw-b-brass);
+  --kw-color-accent-tint: var(--kw-b-tint);
 }
 :global(html[data-app="1"] .app-lesson) .panel :is(button, a, h2) {
   scroll-margin-top: 9rem;
@@ -655,19 +661,21 @@
   gap: 10px;
   align-items: center;
   font-size: 13px;
-  color: var(--kw-app-muted);
+  color: var(--kw-b-muted);
 }
 .appProgress a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: var(--kw-app-edge);
+  border: 1px solid var(--kw-b-edge-dark);
 }
 .appProgress .bar { margin: 6px 0 0; }
 :global(html[data-app="1"] .app-lesson) .topline { margin-bottom: 14px; }
 :global(html[data-app="1"] .app-lesson) :is(.option, .contact)[aria-pressed="true"] {
-  background: var(--kw-app-pill);
-  color: var(--kw-app-ink);
+  background: var(--kw-app-selected);
+  color: var(--kw-app-selected-text);
+  --kw-color-accent: var(--kw-app-selected-text);
+  --kw-color-accent-tint: var(--kw-b-tint);
 }
 :global(html[data-app="1"] .app-lesson) :is(.message, .card:not(:has(button))) {
   margin-inline: 5px;

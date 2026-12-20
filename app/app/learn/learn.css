@@ -15,7 +15,7 @@
   letter-spacing: -.02em;
 }
 .app-learn h1 { margin-inline: 4px; }
-.app-learn h1 span { color: var(--kw-app-brass); }
+.app-learn h1 span { color: var(--kw-app-accent); }
 .app-learn h2 { font-size: 27px; }
 .app-learn a { text-decoration: none; }
 .learn-switch {
@@ -41,7 +41,7 @@
   padding: 18px;
   color: var(--kw-app-ink);
   background: var(--kw-app-card);
-  border: 1px solid var(--kw-app-light);
+  border: 1px solid var(--kw-white);
   border-radius: 26px;
   box-shadow: var(--kw-app-shadow);
   font-size: 13px;
@@ -98,5 +98,14 @@
 }
 .learn-row b.learn-done { background: var(--kw-app-brass); color: var(--kw-app-ink); }
 .learn-row small { margin-left: auto; flex: none; color: var(--kw-app-muted); }
-.learn-row span { color: var(--kw-app-brass); font-size: 22px; }
+.learn-row span { color: var(--kw-app-accent); font-size: 22px; }
 .learn-row:active { background: var(--kw-app-tint); }
+
+html[data-app="1"] .learn-switch {
+  background: var(--kw-app-switch);
+}
+html[data-app="1"] .learn-course {
+  border: var(--kw-app-edge);
+  -webkit-backdrop-filter: var(--kw-app-blur);
+  backdrop-filter: var(--kw-app-blur);
+}

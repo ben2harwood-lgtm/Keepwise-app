@@ -53,12 +53,78 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
   }
 }
 
-.app-emerald, html[data-app="1"] .app-lesson {
-  background: var(--kw-app-wash) fixed;
-  color: var(--kw-app-light);
+@media screen {
+  html[data-app="1"] {
+    background: var(--kw-app-wash) fixed;
+  }
+  html[data-app="1"] .kw-home {
+    background: var(--kw-app-wash);
+  }
+  html[data-app="1"] :is(
+    .card, .emergency-card, .kw-glass:not(.kw-glass--tinted), .bg-kw-surface,
+    .kw-home-door, .kw-mk-step, .kw-mk-moment:not(:first-child) .kw-mk-moment__inner,
+    .fp-option:not(.is-selected, :hover)
+  ) {
+    background: var(--kw-app-glass);
+    box-shadow: var(--kw-app-shadow);
+    -webkit-backdrop-filter: var(--kw-app-blur);
+    backdrop-filter: var(--kw-app-blur);
+  }
+  html[data-app="1"] :is(.card, .kw-home-card, .kw-home-door, .kw-home-price) {
+    border: var(--kw-app-edge);
+  }
+
+  /* A section backdrop is a hero. A main backdrop is the whole page.
+     Keep the home choices on their own surface below the hero copy. */
+  html[data-app="1"] :is(.hero, .page-hero, section.kw-backdrop, .kw-home-hero,
+      .kw-glass--tinted, .kw-home-band, .kw-mk-why, .principle-band,
+      main > :is(section, header):first-child:has(> .narrow > h1), .app-lesson > header) {
+    background: var(--kw-band-bg);
+    -webkit-backdrop-filter: var(--kw-app-blur);
+    backdrop-filter: var(--kw-app-blur);
+    color: var(--kw-white);
+  }
+  html[data-app="1"] .kw-home-hero {
+    --kw-band-bg: var(--kw-b-hero);
+  }
+  html[data-app="1"] .kw-home-hero__aurora { display: none; }
+  html[data-app="1"] :is(.hero, .page-hero, section.kw-backdrop, .kw-home-hero > div.container,
+      .principle-band, main > :is(section, header):first-child:has(> .narrow > h1), .app-lesson > header) {
+    --kw-color-text: var(--kw-white);
+    --kw-color-text-strong: var(--kw-white);
+    --kw-color-text-muted: var(--kw-b-muted);
+    --kw-color-highlight: var(--kw-b-brass);
+    --kw-color-link: var(--kw-b-brass);
+    --kw-color-accent: var(--kw-b-brass);
+    --kw-color-surface: var(--kw-b-emerald-strong);
+    --kw-glass-bg: var(--kw-b-emerald);
+    --kw-glass-bg-strong: var(--kw-b-emerald-strong);
+    --ink: var(--kw-white);
+    --text: var(--kw-white);
+    --muted: var(--kw-b-muted);
+    --kw-color-focus: var(--kw-b-brass);
+    --kw-app-accent: var(--kw-b-brass);
+    --source-blue: var(--kw-b-brass);
+    --emergency: var(--kw-white);
+    --surface: var(--kw-b-emerald-strong);
+  }
+  html[data-app="1"] .page-hero .chip-quiet {
+    color: var(--kw-b-muted);
+  }
+  html[data-app="1"] .kw-home-door {
+    --kw-color-text-muted: var(--kw-color-text);
+    --kw-color-link: var(--kw-color-accent);
+  }
+  html[data-app="1"] :is(.button-primary:not(:disabled), .button.kw-home-band__button) {
+    background: var(--kw-b-brass);
+    border-color: var(--kw-b-brass);
+    color: var(--kw-b-ink);
+  }
 }
-html[data-app="1"]:has(.app-emerald, .app-lesson) {
+
+.app-emerald {
   background: var(--kw-app-wash) fixed;
+  color: var(--kw-app-text);
 }
 .app-glass {
   background: var(--kw-app-glass);
@@ -66,7 +132,7 @@ html[data-app="1"]:has(.app-emerald, .app-lesson) {
   box-shadow: var(--kw-app-shadow);
   -webkit-backdrop-filter: var(--kw-app-blur);
   backdrop-filter: var(--kw-app-blur);
-  color: var(--kw-app-light);
+  color: var(--kw-app-text);
   border-radius: 26px;
 }
 html[data-app="1"] .app-tabs {
@@ -81,7 +147,13 @@ html[data-app="1"] .app-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 6px;
   border-radius: 34px;
+  --kw-app-accent: var(--kw-b-brass);
+  --kw-app-selected: var(--kw-b-pill);
+  --kw-app-selected-text: var(--kw-b-ink);
+  color: var(--kw-white);
   background: var(--kw-app-dock);
+  border: 1px solid var(--kw-b-edge-dark);
+  box-shadow: var(--kw-b-shadow-dark);
 }
 .app-tabs a {
   display: flex;
@@ -95,13 +167,14 @@ html[data-app="1"] .app-tabs {
   border-radius: 28px;
 }
 .app-tabs [aria-current], .learn-switch [aria-pressed=true] {
-  background: var(--kw-app-pill);
-  color: var(--kw-app-ink);
   box-shadow: var(--kw-glass-highlight), var(--kw-shadow-1);
+  background: var(--kw-app-selected);
+  color: var(--kw-app-selected-text);
 }
-.app-tabs [aria-disabled], .learn-switch :disabled { color: var(--kw-app-muted); }
+.app-tabs [aria-disabled] { color: var(--kw-b-muted); }
+.learn-switch :disabled { color: var(--kw-app-muted); }
 .app-tabs :focus-visible, .app-learn :focus-visible, html[data-app="1"] .app-lesson :focus-visible {
-  outline: 3px solid var(--kw-app-brass);
+  outline: 3px solid var(--kw-app-accent);
   outline-offset: 2px;
 }
 @media print {
@@ -109,16 +182,6 @@ html[data-app="1"] .app-tabs {
 }
 
 html[data-app="1"] .app-lesson {
-  --kw-color-text: var(--kw-app-light);
-  --kw-color-text-muted: var(--kw-app-muted);
-  --kw-color-text-strong: var(--kw-app-light);
-  --kw-color-focus: var(--kw-app-brass);
-  --kw-color-highlight: var(--kw-app-brass);
-  --kw-color-link: var(--kw-app-brass);
-  --kw-color-accent: var(--kw-app-brass);
-  --kw-color-accent-tint: var(--kw-app-tint);
-  --kw-color-accent-soft: var(--kw-app-glass);
-  --kw-color-surface: var(--kw-app-glass);
   --kw-font-display: Newsreader, Georgia, serif;
 }
 html[data-app="1"] .app-lesson .narrow {
@@ -138,13 +201,10 @@ html[data-app="1"] .app-lesson .button {
   font-weight: 800;
 }
 html[data-app="1"] .app-lesson .button-primary {
-  background: var(--kw-app-brass);
-  color: var(--kw-app-ink);
-  border-color: transparent;
   margin-left: auto;
   min-width: min(140px, 100%);
 }
 html[data-app="1"] .app-lesson .button-secondary {
   background: var(--kw-app-glass);
-  color: var(--kw-app-light);
+  color: var(--kw-color-text);
 }

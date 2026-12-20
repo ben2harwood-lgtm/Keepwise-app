@@ -396,48 +396,158 @@
   }
 }
 
-/* Store WebView and Learn preview, Liquid Glass B. */
-:where(html[data-app="1"], .app-learn) {
-  --kw-app-ink: #0b392f;
-  --kw-app-brass: #efd6a7;
-  --kw-app-light: #fff;
-  --kw-app-muted: #cfe3d8;
-  --kw-app-label: #73572a;
+/* Version B light tokens, source B.css */
+:root {
+  --kw-b-mist: #edf2ec;
+  --kw-b-ink: #0b392f;
+  --kw-b-brass: #efd6a7;
+  --kw-b-muted: #cfe3d8;
+  --kw-b-glass: rgba(255,255,255,.72);
+  --kw-b-glass-soft: rgba(255,255,255,.58);
+  --kw-b-emerald: rgba(11,46,38,.72);
+  --kw-b-emerald-strong: rgba(9,40,33,.86);
+  --kw-b-hero:
+    radial-gradient(34% 46% at 12% 78%,rgba(58,170,132,.26),transparent 70%),
+    radial-gradient(28% 40% at 42% 6%,rgba(217,185,120,.16),transparent 70%),
+    radial-gradient(at 45% 4%,#16463b,transparent 72%),
+    var(--kw-b-emerald-strong);
+  --kw-b-solid: #f9fbf8;
+  --kw-b-solid-soft: #f3f7f3;
+  --kw-b-emerald-solid: #0d3128;
+  --kw-b-emerald-strong-solid: #0a2a22;
+  --kw-b-blur: blur(24px) saturate(160%);
+  --kw-b-course: linear-gradient(rgba(247,252,248,.94),rgba(232,244,237,.9));
+  --kw-b-tint: rgba(255,255,255,.14);
+  --kw-b-dock: rgba(8,38,31,.9);
+  --kw-b-edge: rgba(255,255,255,.78);
+  --kw-b-edge-dark: rgba(255,255,255,.24);
+  --kw-b-highlight: inset 0 1px 0 rgba(255,255,255,.85);
+  --kw-b-highlight-dark: inset 0 1px 0 rgba(255,255,255,.28);
+  --kw-b-shadow: var(--kw-b-highlight), 0 18px 40px -22px rgba(10,50,40,.45);
+  --kw-b-shadow-dark: var(--kw-b-highlight-dark), 0 18px 44px -14px rgba(0,0,0,.65);
+  --kw-b-pill: linear-gradient(rgba(255,255,255,.98),rgba(228,241,233,.92));
+  --kw-b-selected: linear-gradient(rgba(24,94,76,.96),rgba(10,52,43,.96));
+
+  /* Night Forest */
+  --kw-b-night-green: #124939;
+  --kw-b-night-glass: rgba(10,42,35,.55);
+  --kw-b-night-wash: radial-gradient(at 100% 0%,rgba(217,185,120,.15),transparent 48%),
+    radial-gradient(at 5% 85%,var(--kw-b-night-green),#07241e 70%);
+}
+
+/* Keep the standalone web preview on its original palette. In the
+   WebView Learn inherits the same page tokens as every other route. */
+:where(html[data-app="1"], html:not([data-app="1"]) .app-learn) {
+  --kw-app-ink: var(--kw-b-ink);
+  --kw-app-brass: var(--kw-b-brass);
+  --kw-app-text: var(--kw-white);
+  --kw-app-accent: var(--kw-b-brass);
+  --kw-app-muted: var(--kw-b-muted);
+  --kw-app-label: var(--kw-brass-800);
   --kw-app-paper: #f3ede0;
-  --kw-app-glass: rgba(10,42,35,.55);
-  --kw-app-dock: rgba(8,38,31,.9);
-  --kw-app-edge: 1px solid rgba(255,255,255,.24);
-  --kw-app-blur: blur(24px) saturate(160%);
-  --kw-app-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 18px 44px -14px rgba(0,0,0,.65);
-  --kw-app-pill: linear-gradient(rgba(255,255,255,.98),rgba(228,241,233,.92));
-  --kw-app-card: linear-gradient(rgba(247,252,248,.94),rgba(232,244,237,.9));
-  --kw-app-tint: rgba(255,255,255,.14);
+  --kw-app-glass: var(--kw-b-night-glass);
+  --kw-app-dock: var(--kw-b-dock);
+  --kw-app-edge: 1px solid var(--kw-b-edge-dark);
+  --kw-app-blur: var(--kw-b-blur);
+  --kw-app-shadow: var(--kw-b-shadow-dark);
+  --kw-app-selected: var(--kw-b-pill);
+  --kw-app-selected-text: var(--kw-b-ink);
+  --kw-app-card: var(--kw-b-course);
+  --kw-app-tint: var(--kw-b-tint);
   --kw-app-track: rgba(11,57,47,.12);
   --kw-app-wash: radial-gradient(70% 38% at 0% 88%,rgba(58,170,132,.34),transparent 70%),
     radial-gradient(60% 30% at 100% 6%,rgba(217,185,120,.22),transparent 70%),
     radial-gradient(50% 30% at 90% 60%,rgba(40,150,160,.18),transparent 70%),
     radial-gradient(at 40% 0%,#17493d,#0a2a22 78%);
 }
-@media (prefers-color-scheme: dark) {
-  :where(html[data-app="1"], .app-learn) {
-    --kw-app-wash: radial-gradient(at 100% 0%,rgba(217,185,120,.15),transparent 48%),
-      radial-gradient(at 5% 85%,#124939,#07241e 70%);
+
+@media screen {
+  :root[data-app="1"] {
+    --kw-app-wash: var(--kw-b-mist);
+    --kw-app-card: var(--kw-app-glass);
+    --kw-app-switch: var(--kw-b-glass-soft);
+    --kw-app-text: var(--kw-color-text);
+    --kw-app-accent: var(--kw-color-highlight);
+    --kw-app-glass: var(--kw-b-glass);
+    --kw-app-edge: 1px solid var(--kw-b-edge);
+    --kw-app-shadow: var(--kw-b-shadow);
+    --kw-app-muted: var(--kw-ink-500);
+    --kw-app-tint: var(--kw-sage-100);
+    --kw-app-selected: var(--kw-b-selected);
+    --kw-app-selected-text: var(--kw-white);
+    --kw-color-bg: var(--kw-b-mist);
+    --kw-color-text-strong: var(--kw-b-ink);
+    --kw-color-text: var(--kw-b-ink);
+    --kw-color-text-subtle: var(--kw-ink-500);
+    --kw-color-accent: var(--kw-b-ink);
+    --kw-backdrop: var(--kw-app-wash);
+    --kw-band-bg: var(--kw-b-emerald-strong);
+    --kw-band-label: var(--kw-b-brass);
+    --kw-glass-bg: var(--kw-app-glass);
+    --kw-glass-bg-strong: var(--kw-app-glass);
+    --kw-glass-blur: var(--kw-b-blur);
+    --kw-glass-highlight: var(--kw-b-highlight);
+    --kw-glass-border: var(--kw-b-edge);
   }
 }
+
+@media screen and (prefers-color-scheme: dark) {
+  :where(html:not([data-app="1"]) .app-learn) {
+    --kw-app-wash: var(--kw-b-night-wash);
+  }
+  :root[data-app="1"] {
+    --kw-app-wash: var(--kw-b-night-wash);
+    --kw-app-card: var(--kw-b-course);
+    --kw-app-switch: var(--kw-app-glass);
+    --kw-app-glass: var(--kw-b-night-glass);
+    --kw-app-edge: 1px solid var(--kw-b-edge-dark);
+    --kw-app-shadow: var(--kw-b-shadow-dark);
+    --kw-app-muted: var(--kw-b-muted);
+    --kw-app-tint: var(--kw-b-tint);
+    --kw-app-selected: var(--kw-b-pill);
+    --kw-app-selected-text: var(--kw-b-ink);
+    --kw-color-bg: var(--kw-b-emerald-strong-solid);
+    --kw-color-text-strong: var(--kw-white);
+    --kw-color-text: var(--kw-white);
+    --kw-color-text-muted: var(--kw-b-muted);
+    --kw-color-text-subtle: var(--kw-b-muted);
+    --kw-color-highlight: var(--kw-b-brass);
+    --kw-color-accent: var(--kw-b-brass);
+    --kw-color-link: var(--kw-b-brass);
+    --kw-glass-highlight: var(--kw-b-highlight-dark);
+    --kw-glass-border: var(--kw-b-edge-dark);
+  }
+}
+
+/* Resolve aliases at the root so the same fallback covers dark bands on
+   light pages, the tab bar, and Night Forest panels. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :where(html[data-app="1"], .app-learn) {
-    --kw-app-glass: #0d3128;
-    --kw-app-dock: #0a2a22;
-    --kw-app-pill: #f9fbf8;
-    --kw-app-card: #f3f7f3;
+  :root {
+    --kw-b-glass: var(--kw-b-solid);
+    --kw-b-glass-soft: var(--kw-b-solid-soft);
+    --kw-b-hero: var(--kw-b-emerald-strong-solid);
+    --kw-b-emerald: var(--kw-b-emerald-solid);
+    --kw-b-emerald-strong: var(--kw-b-emerald-strong-solid);
+    --kw-b-night-glass: var(--kw-b-emerald-solid);
+    --kw-b-blur: none;
+    --kw-b-dock: var(--kw-b-emerald-strong-solid);
+    --kw-b-pill: var(--kw-b-solid);
+    --kw-b-selected: var(--kw-b-emerald-solid);
+    --kw-b-course: var(--kw-b-solid-soft);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  :where(html[data-app="1"], .app-learn) {
-    --kw-app-glass: #0d3128;
-    --kw-app-dock: #0a2a22;
-    --kw-app-pill: #f9fbf8;
-    --kw-app-card: #f3f7f3;
-    --kw-app-blur: none;
+  :root {
+    --kw-b-glass: var(--kw-b-solid);
+    --kw-b-glass-soft: var(--kw-b-solid-soft);
+    --kw-b-hero: var(--kw-b-emerald-strong-solid);
+    --kw-b-emerald: var(--kw-b-emerald-solid);
+    --kw-b-emerald-strong: var(--kw-b-emerald-strong-solid);
+    --kw-b-night-glass: var(--kw-b-emerald-solid);
+    --kw-b-blur: none;
+    --kw-b-dock: var(--kw-b-emerald-strong-solid);
+    --kw-b-pill: var(--kw-b-solid);
+    --kw-b-selected: var(--kw-b-emerald-solid);
+    --kw-b-course: var(--kw-b-solid-soft);
   }
 }
