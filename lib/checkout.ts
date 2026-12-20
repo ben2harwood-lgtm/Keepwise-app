@@ -58,7 +58,7 @@ export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWo
   if (!isOfferedPlan(plan)) throw new Error("checkout_denied");
   if (startWording !== startNowWording(now, plan).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
-  if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase)) ||
+  if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase || adult.hasSubscriptionWindow)) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
   // KW-A8D: with MEMBERSHIP_ACCESS_DAYS set, renewal opens only once access has ended or is within the window.
   if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(ownEndsAt(adult))) throw new Error("checkout_denied");

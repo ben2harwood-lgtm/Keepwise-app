@@ -163,6 +163,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("It's fine, say thank you", "No rush, no secret, nothing to give. You can say thanks or just enjoy the birthday wish together.",
             ["Auntie Jo gets your thanks.", "You smile about the birthday message together."]),
+          hmm("Ask Jo for a code word to prove it's her", "A code word is a good habit, but this message asks nothing, so there's nothing to prove. Say thanks.",
+            ["Jo laughs and says it's just a birthday wish.", "You can say thanks together."]),
           hmm("It's a trick", "It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?",
             ["Jo might think you missed her wish.", "Read it again. Does Jo want anything from you?"]),
         ],

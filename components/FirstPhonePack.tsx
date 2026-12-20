@@ -36,7 +36,7 @@ export function appAgreementLine(app: PlanAppLine, ageBand: AgeBand): string {
   if (app.minAge !== null && youngest < app.minAge) {
     return `${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`;
   }
-  return `${app.name}: we set it up together and look at its privacy settings together.`;
+  return `${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`;
 }
 
 export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor>): string[] {
@@ -50,7 +50,7 @@ export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor
   ];
 }
 
-export const RECHECK_LINE = "On this date, run each step's check again. Settings can change after a software update.";
+export const RECHECK_LINE = "On this date, run the check again for each step that has one. Settings can change after a software update.";
 
 /** The locked signpost, shown as written: a heading line, its list, then the closing line. */
 export function SignpostBlock({ text }: { text: string }) {
@@ -143,7 +143,7 @@ export function FirstPhonePackView({
                 <div>
                   <strong>{step.title}</strong>
                   <p>{ticked ? tickLine(progress.completed[key]) : ""}</p>
-                  <p className="fine">Check it worked: {step.check}</p>
+                  <p className="fine">{step.checkQuestion ? `Check it worked: ${step.check}` : step.check}</p>
                   <p className="fine pack-url">Source: {step.source}</p>
                 </div>
               </li>

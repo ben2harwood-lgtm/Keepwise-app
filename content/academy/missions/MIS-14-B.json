@@ -12,7 +12,8 @@
       "record-ai-surface-states-and-limits"
     ],
     "behaviours": [
-      "Create a checklist naming separate AI data surfaces, the evidence for each selected row and a bounded next step."
+      "Create a checklist naming separate AI data surfaces, the evidence for each selected row and a bounded next step.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -33,7 +34,9 @@
         "region": "GB",
         "limits": [
           "AI companions and delegated actions. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which surface was hardest to read from the example? What is left open?"
         ]
       },
       {
@@ -214,9 +217,14 @@
       "id": "step-4",
       "instruction": "If an adult chooses to consult the directions for their own account later, check account type and exact controls first. Keep only surface labels and statuses. Distinguish an intended action, a request, an adult-observed change and anything still unknown.",
       "alternative": "Stay with the fictional example and read back the single next step and one limit."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: another adult in your household who uses the same AI service. Say their name aloud; do not write it down. Pick one time: within a week, on a day you pick. Tell them your plan: “If I want to change what an AI service keeps, then I check the official help page for the exact setting first.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A per-surface checklist for the selected service, showing the scope of a planned next step, its source and one uncertainty.",
+  "expectedOutput": "A per-surface checklist for the selected service, showing the scope of a planned next step, its source and one uncertainty. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop when the account is managed, the instructions differ or the next step would destroy something you may need. Keep the checklist at “plan only” and use current official guidance for the exact account.",
   "evidence": "read-reflect",
   "checkId": null,

@@ -59,9 +59,14 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     const session = await getAdultSession();
     if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
-    if (params.tier === "system") standing = await purchaseStanding(session.user);
-    else {
-      const user = session.user; endsAt = ownEndsAt(user);
+    const user = session.user;
+    if (params.tier === "system") standing = await purchaseStanding(user);
+    // A saved renewal link or a lapsed purchase must not send subscribers or covered adults to one-off payment.
+    if ((params.tier === "stay-current" || standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
+      redirect("/account");
+    }
+    if (params.tier === "stay-current") {
+      endsAt = ownEndsAt(user);
       if (!user.hasPaidPurchase) {
         standing = await purchaseStanding(user);
         if (standing === "none") renewalNote = "Renewal is for an account that already has the membership.";

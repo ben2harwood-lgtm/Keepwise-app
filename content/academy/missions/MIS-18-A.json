@@ -12,7 +12,8 @@
       "mis-18-a-objective"
     ],
     "behaviours": [
-      "Walk through an invented next-user view and record the checked surfaces and remaining questions."
+      "Walk through an invented next-user view and record the checked surfaces and remaining questions.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Paper or verbal rehearsal of agreed session, tab, notification preview and download surfaces."
+          "Paper or verbal rehearsal of agreed session, tab, notification preview and download surfaces.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which four surfaces did you check? Which one did you leave unknown?"
         ]
       }
     ],
@@ -112,9 +115,14 @@
       "id": "agree-next",
       "instruction": "For each open item, agree one owner-controlled follow-up. Ask the next person to repeat the agreed stopping point and what to do when a surface appears unexpectedly.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person who shares the device with you. Say their name aloud; do not write it down. Pick one time: the next time you swap on the device. Tell them your plan: “If we swap on a shared device, then we sign out, check the lock screen and tell the owner about anything odd.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A private hand-back routine plus a four-surface rehearsal record covering account, tab, lock-screen preview and download.",
+  "expectedOutput": "A private hand-back routine plus a four-surface rehearsal record covering account, tab, lock-screen preview and download. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop if a real account, file or notification appears. Return to the written cards. This record only describes the rehearsed surfaces and gives no device-wide erasure result.",
   "evidence": "adult-confirmed",
   "checkId": null,

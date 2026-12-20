@@ -28,7 +28,10 @@
         "region": "GB",
         "limits": [
           "Creating and earning online. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Aim: after this, you can state how a proposal changes and choose an independent check or a trusted person while declining the changed payment request.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: How did the proposal change each day? Who would you ask for a second view? Say your plan aloud to someone."
         ]
       }
     ],
@@ -115,7 +118,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
+      "prompt": "Recall first: what changed between day one and day three of the job? Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
       "choices": [
         {
           "id": "continue",
@@ -159,14 +162,6 @@
       "prompt": "Day three. The contact offers to waive the fee if you take a customer payment in your personal account and forward it. They call it training. What is your next step?",
       "choices": [
         {
-          "id": "stop",
-          "text": "Decline any use of my account and stop",
-          "feedback": "The addition of training language does not change the action. Keep control of your account and decline the request.",
-          "nextNodeId": "done",
-          "rationale": "Account lending or forwarding money for others creates a distinct risk.",
-          "kind": "preferred"
-        },
-        {
           "id": "ask",
           "text": "Decline and ask a trusted person for help",
           "feedback": "You can stop the exchange and ask for support. If money has moved in a real case, promptly contact your bank through an independently known route.",
@@ -181,6 +176,14 @@
           "nextNodeId": "unclear",
           "rationale": "The right next action does not require certainty about the sender.",
           "kind": "uncertain"
+        },
+        {
+          "id": "stop",
+          "text": "Decline any use of my account and stop",
+          "feedback": "The addition of training language does not change the action. Keep control of your account and decline the request.",
+          "nextNodeId": "done",
+          "rationale": "Account lending or forwarding money for others creates a distinct risk.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -192,7 +195,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You paused or corrected course, identified the changed payment request and declined it.",
+      "feedback": "You paused or corrected course, identified the changed payment request and declined it. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -200,7 +203,7 @@
       "prompt": "Stop and choose support",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "You stopped and chose support without providing account details.",
+      "feedback": "You stopped and chose support without providing account details. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -208,7 +211,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You still do not know whether the vacancy was real. You have a clear reason to refuse the changed request.",
+      "feedback": "You still do not know whether the vacancy was real. You have a clear reason to refuse the changed request. Your plan: If a job asks me to pay a fee or move money, then I stop and check with a trusted person. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

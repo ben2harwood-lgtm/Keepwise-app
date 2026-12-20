@@ -12,7 +12,8 @@
       "describe-a-help-route"
     ],
     "behaviours": [
-      "A chosen fictional route, a current-source check to make, and a backup role."
+      "A chosen fictional route, a current-source check to make, and a backup role.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [
       {
@@ -37,7 +38,9 @@
         "region": "GB",
         "limits": [
           "Examples for ages 14–17. Bands are coarse labels for editorial review.",
-          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If they get stuck, say 'Good try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: Which route did you pick for learning about support? Who is your backup role?"
         ]
       }
     ],
@@ -125,9 +128,14 @@
       "id": "privacy",
       "instruction": "Pick a backup if the information looks out of date: ask a trusted adult role for help finding a current information page.",
       "alternative": "Finish with ‘I’m still deciding which route fits.’"
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a trusted adult, such as a parent, carer or teacher. Say their name aloud; do not write it down. Pick one time: this week, when you are both free. Tell them your plan: “If someone is mocked online, then I check the support page and tell a trusted adult.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A chosen fictional route, a current-source check to make, and a backup role.",
+  "expectedOutput": "A chosen fictional route, a current-source check to make, and a backup role. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop before any contact form or account action. Use the printed route or end the activity with the choice open.",
   "evidence": "read-reflect",
   "checkId": null,

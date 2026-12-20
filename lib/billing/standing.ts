@@ -86,6 +86,8 @@ export async function lockedMembership(adult: AccessUser | null): Promise<Standi
   if (adult?.viaHousehold && !["waiting", "confirming", "pending"].includes(found.standing)) {
     return details(membershipState(adult, null));
   }
+  // A missing billing row cannot turn a verified subscription into a one-off purchase.
+  if (adult?.hasSubscriptionWindow && found.standing === "ended") return { standing: "closed", state: found.state };
   if (adult && db && found.standing === "ended") {
     // Only a one-off membership can renew manually. Use its most recent unrefunded payment.
     const purchases = await accountPurchases(db, adult).catch(() => []);
