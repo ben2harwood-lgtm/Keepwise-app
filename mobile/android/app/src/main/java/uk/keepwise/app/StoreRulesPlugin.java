@@ -10,7 +10,15 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "StoreRules")
 public class StoreRulesPlugin extends Plugin {
 
-    // Only this bundled destination, regardless of the page currently being read.
+    // These destinations are fixed. Never accept a URL from the page.
+    @PluginMethod
+    public void openHome(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
+        });
+    }
+
     @PluginMethod
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {

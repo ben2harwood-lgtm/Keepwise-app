@@ -9603,6 +9603,18 @@
       "evidence": "mcbain-2026-chatbot-advice#fig1 | McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al. (2026). AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.2015 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-4166",
+      "wording": "Learn together.",
+      "sources": ["app/app/learn/page.tsx"],
+      "surfaces": ["/app/learn"],
+      "kind": "access",
+      "evidence": "App design screen 6. The family course has adult and young player routes.",
+      "scope": "Preview heading only. Ordinary releases use the navigation label Learn.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The family course is removed from the preview."
+    },
+    {
       "id": "CLM-1403",
       "wording": "63.3% of those who had done so had not told anyone.",
       "sources": [

@@ -1,0 +1,150 @@
+@font-face {
+  font-family: Manrope;
+  src: url("./fonts/manrope-latin-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("./fonts/newsreader-latin-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@media screen {
+  html[data-app="1"] :is(.site-header, .footer) {
+    display: none !important;
+  }
+}
+html[data-app="1"] :is([data-kw-buy], [data-buy], [data-kw-store-price]) {
+  display: none !important;
+}
+/* Keep free actions, emergency help, existing commitments and member status visible. */
+html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has(> [data-buy]:only-child)) {
+  display: none;
+}
+
+@media screen {
+  html[data-app="1"] {
+    --kw-app-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block: env(safe-area-inset-top, 0px) var(--kw-app-bottom);
+    font-family: Manrope, system-ui, sans-serif;
+  }
+  html[data-app="1"] body > [aria-label="Preview site"] {
+    position: static !important;
+  }
+  html[data-app="1"] body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--kw-app-bottom) env(safe-area-inset-left);
+    overflow-wrap: anywhere;
+  }
+  html[data-app="1"] :where(a[href], button, summary, select, input:not([type=hidden]), label:has(input)) {
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+  }
+  :where(html[data-app="1"] a[href], html[data-app="1"] label:has(input)) {
+    display: inline-block;
+    align-content: center;
+    vertical-align: middle;
+  }
+  html[data-app="1"] :where(label input:is([type=checkbox], [type=radio])) {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+.app-emerald, html[data-app="1"] .app-lesson {
+  background: var(--kw-app-wash) fixed;
+  color: var(--kw-app-light);
+}
+html[data-app="1"]:has(.app-emerald, .app-lesson) {
+  background: var(--kw-app-wash) fixed;
+}
+.app-glass {
+  background: var(--kw-app-glass);
+  border: var(--kw-app-edge);
+  box-shadow: var(--kw-app-shadow);
+  -webkit-backdrop-filter: var(--kw-app-blur);
+  backdrop-filter: var(--kw-app-blur);
+  color: var(--kw-app-light);
+  border-radius: 26px;
+}
+html[data-app="1"] .app-tabs {
+  position: fixed;
+  z-index: 100;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: calc(16px + env(safe-area-inset-left));
+  right: calc(16px + env(safe-area-inset-right));
+  margin: auto;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px;
+  border-radius: 34px;
+  background: var(--kw-app-dock);
+}
+.app-tabs a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 50px;
+  text-decoration: none;
+  font: 700 .7rem/1.3 Manrope, system-ui, sans-serif;
+  border-radius: 28px;
+}
+.app-tabs [aria-current], .learn-switch [aria-pressed=true] {
+  background: var(--kw-app-pill);
+  color: var(--kw-app-ink);
+  box-shadow: var(--kw-glass-highlight), var(--kw-shadow-1);
+}
+.app-tabs [aria-disabled], .learn-switch :disabled { color: var(--kw-app-muted); }
+.app-tabs :focus-visible, .app-learn :focus-visible, html[data-app="1"] .app-lesson :focus-visible {
+  outline: 3px solid var(--kw-app-brass);
+  outline-offset: 2px;
+}
+@media print {
+  html[data-app="1"] .app-tabs { display: none; }
+}
+
+html[data-app="1"] .app-lesson {
+  --kw-color-text: var(--kw-app-light);
+  --kw-color-text-muted: var(--kw-app-muted);
+  --kw-color-text-strong: var(--kw-app-light);
+  --kw-color-focus: var(--kw-app-brass);
+  --kw-color-highlight: var(--kw-app-brass);
+  --kw-color-link: var(--kw-app-brass);
+  --kw-color-accent: var(--kw-app-brass);
+  --kw-color-accent-tint: var(--kw-app-tint);
+  --kw-color-accent-soft: var(--kw-app-glass);
+  --kw-color-surface: var(--kw-app-glass);
+  --kw-font-display: Newsreader, Georgia, serif;
+}
+html[data-app="1"] .app-lesson .narrow {
+  padding-inline: 16px;
+  max-width: 640px;
+}
+html[data-app="1"] .app-lesson :is(h1, h2) {
+  font: 400 30px/1.12 var(--kw-font-display);
+  letter-spacing: -.01em;
+}
+html[data-app="1"] .app-lesson .button {
+  min-height: 52px;
+  border-radius: 28px;
+  white-space: normal;
+  line-height: 1.35;
+  font-family: inherit;
+  font-weight: 800;
+}
+html[data-app="1"] .app-lesson .button-primary {
+  background: var(--kw-app-brass);
+  color: var(--kw-app-ink);
+  border-color: transparent;
+  margin-left: auto;
+  min-width: min(140px, 100%);
+}
+html[data-app="1"] .app-lesson .button-secondary {
+  background: var(--kw-app-glass);
+  color: var(--kw-app-light);
+}

@@ -395,3 +395,49 @@
     --kw-duration-slow: 0ms;
   }
 }
+
+/* Store WebView and Learn preview, Liquid Glass B. */
+:where(html[data-app="1"], .app-learn) {
+  --kw-app-ink: #0b392f;
+  --kw-app-brass: #efd6a7;
+  --kw-app-light: #fff;
+  --kw-app-muted: #cfe3d8;
+  --kw-app-label: #73572a;
+  --kw-app-paper: #f3ede0;
+  --kw-app-glass: rgba(10,42,35,.55);
+  --kw-app-dock: rgba(8,38,31,.9);
+  --kw-app-edge: 1px solid rgba(255,255,255,.24);
+  --kw-app-blur: blur(24px) saturate(160%);
+  --kw-app-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 18px 44px -14px rgba(0,0,0,.65);
+  --kw-app-pill: linear-gradient(rgba(255,255,255,.98),rgba(228,241,233,.92));
+  --kw-app-card: linear-gradient(rgba(247,252,248,.94),rgba(232,244,237,.9));
+  --kw-app-tint: rgba(255,255,255,.14);
+  --kw-app-track: rgba(11,57,47,.12);
+  --kw-app-wash: radial-gradient(70% 38% at 0% 88%,rgba(58,170,132,.34),transparent 70%),
+    radial-gradient(60% 30% at 100% 6%,rgba(217,185,120,.22),transparent 70%),
+    radial-gradient(50% 30% at 90% 60%,rgba(40,150,160,.18),transparent 70%),
+    radial-gradient(at 40% 0%,#17493d,#0a2a22 78%);
+}
+@media (prefers-color-scheme: dark) {
+  :where(html[data-app="1"], .app-learn) {
+    --kw-app-wash: radial-gradient(at 100% 0%,rgba(217,185,120,.15),transparent 48%),
+      radial-gradient(at 5% 85%,#124939,#07241e 70%);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(html[data-app="1"], .app-learn) {
+    --kw-app-glass: #0d3128;
+    --kw-app-dock: #0a2a22;
+    --kw-app-pill: #f9fbf8;
+    --kw-app-card: #f3f7f3;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :where(html[data-app="1"], .app-learn) {
+    --kw-app-glass: #0d3128;
+    --kw-app-dock: #0a2a22;
+    --kw-app-pill: #f9fbf8;
+    --kw-app-card: #f3f7f3;
+    --kw-app-blur: none;
+  }
+}
