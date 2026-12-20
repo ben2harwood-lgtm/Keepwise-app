@@ -143,6 +143,20 @@ describe("new-sentence gate", () => {
     }
   });
 
+  it("keeps the inventory a subset of the trusted base: no new file joins it (Astra round 6, B5)", () => {
+    let base = process.env.GATE_BASE ?? "";
+    if (!base) {
+      try { base = execFileSync("git", ["rev-parse", "--verify", "-q", "origin/ultimate"], { encoding: "utf8" }).trim(); } catch { /* reported below */ }
+    }
+    expect(base, "No base to compare with. Set GATE_BASE to the target commit, or run: git fetch origin ultimate").not.toBe("");
+    const show = (path: string) => { try { return execFileSync("git", ["show", `${base}:${path}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { return null; } };
+    const baseInventory = show("scripts/gate/sentence-inventory.json");
+    for (const file of sentenceInventory()) {
+      expect(show(file), `${file} must already exist at the base to sit on the inventory`).not.toBeNull();
+      if (baseInventory) expect(JSON.parse(baseInventory).notYetRegistered, `${file} joined the inventory`).toContain(file);
+    }
+  });
+
   it("passes on this branch against the real base: every sentence in a changed file is registered", () => {
     // CI sets GATE_BASE to the pull request's base commit (or the previous commit on a push). Locally it falls back
     // to origin/ultimate. A missing base is an error, never a silent pass.

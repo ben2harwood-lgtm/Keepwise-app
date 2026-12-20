@@ -1,5 +1,5 @@
 import React from "react";
-import { checkedLine, figureCaption, isApprovedStudy, UNDATED, type Source } from "../../lib/research/library";
+import { READ_LINES, checkedLine, figureCaption, isApprovedStudy, UNDATED, type Source } from "../../lib/research/library";
 import { AGE_NAMES, designName, figureLabel, figureScale, mainClaim, studyAges } from "../../lib/research/hub";
 import { dateLabel } from "./DigestView";
 import { Strength } from "./Strength";
@@ -10,13 +10,6 @@ import styles from "./Hub.module.css";
  * it's about, and its limits with the original. Every study fills the same slots in the same order (a slot with no
  * data is left out, never padded). Server component.
  */
-/** What the reviewer actually read, in words that don't imply a person did it. */
-const READ: Record<NonNullable<Source["verified"]>["read"], string> = {
-  "abstract": "The AI reviewer read the abstract only.",
-  "full-text": "The AI reviewer checked the figures in the full report.",
-  "summary-page": "The AI reviewer read the summary page only.",
-};
-
 export function StudyCard({ source, headingLevel = 3 }: { source: Source; headingLevel?: 2 | 3 }) {
   if (!isApprovedStudy(source)) return null;
   const H = `h${headingLevel}` as "h2" | "h3";
@@ -95,7 +88,7 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
           {source.authors ? `${source.authors}. ` : ""}{source.title}. {source.venue ?? source.publisher}.{" "}
           <a href={source.url} rel="noopener noreferrer">Read the original</a>
         </p>
-        {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` ${READ[source.verified.read]}` : ""}</p>}
+        {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` ${READ_LINES[source.verified.read]}` : ""}</p>}
       </details>
     </article>
   );

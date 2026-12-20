@@ -87,14 +87,17 @@ export function extractSentences(file, text) {
  * The routes a field of a copy file renders on, derived from the pages that actually read it (Astra round 5, B8):
  *
  * - guide title: its page, the /guides catalogue, /trust/freshness, /trust/report, its topic area, any evidence card
- *   that lists it under "used in", and /first-phone for the two first-phone guides;
+ *   that lists it under "used in", /first-phone for the two first-phone guides, and the member change pages
+ *   (/library/whats-changing shows the next check due, /library/whats-changed the next due and recent checks);
  * - guide summary: its page, the /guides catalogue, the /apps pages that open it, and /first-phone likewise;
  * - platform title and summary: its library page, its /apps page, the platform index (/library and /library/platforms)
  *   and the member age pages for each of its reader ages;
  * - playbook title and summary: its page, /library and the member age pages for each of its ages.
  *
- * Body text renders only on the page itself. Currency and research digests are dormant (no served route reads them),
- * so they have no routes here; tests/gate/new-sentences.test.ts fails if a page starts reading them.
+ * Body text renders only on the page itself. Currency and research digests are outside the launch boundary: no
+ * launch route reads them, so they have no routes here, and tests/gate/new-sentences.test.ts fails if a launch page
+ * starts reading them. The /research routes do read draft digests in preview builds; each draft answer is marked
+ * "Draft. Awaiting editorial approval." and /research stays off the launch list until every field is approved.
  */
 /** @param {Map<string, string[]> | { apps?: Map<string, string[]>, meta?: Map<string, { area: string | null, ageBands: string[] }>, evidence?: Map<string, string[]> }} [consumers] */
 export function routesFor(file, field, consumers = guideConsumers()) {
@@ -108,7 +111,8 @@ export function routesFor(file, field, consumers = guideConsumers()) {
   if (kind === "guides") {
     const firstPhone = /^first-(iphone|android)$/.test(slug) && card ? ["/first-phone"] : [];
     if (field === "title") return ["/guides/" + slug, "/guides", "/trust/freshness", "/trust/report",
-      ...(meta.area ? ["/topics/" + meta.area] : []), ...(c.evidence?.get(slug) ?? []).map((e) => "/trust/evidence/" + e), ...firstPhone];
+      ...(meta.area ? ["/topics/" + meta.area] : []), ...(c.evidence?.get(slug) ?? []).map((e) => "/trust/evidence/" + e), ...firstPhone,
+      "/library/whats-changing", "/library/whats-changed"];
     if (field === "summary") return ["/guides/" + slug, "/guides", ...(c.apps?.get(slug) ?? []).map((p) => "/apps/" + p), ...firstPhone];
     return ["/guides/" + slug];
   }

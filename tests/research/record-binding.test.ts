@@ -10,10 +10,15 @@ const record = (id: string, caveat: string): Source => ({
   claims: [{ id: `${id}-1`, statement: `Statement for ${id}.` }] as Source["claims"],
 });
 const ROUTES = ["/research", "/research/topics/ai-chatbots"];
-const approve = (wording: string, records?: string[], surfaces = ROUTES) => ({ wording, status: "approved", surfaces, ...(records ? { records } : {}) });
+const BEN = { approvedBy: "Ben", approvedOn: "2026-12-01" };
+const approve = (wording: string, records?: string[], surfaces = ROUTES) => ({ wording, status: "approved", surfaces, ...BEN, ...(records ? { records } : {}) });
+// The check line every card prints (Astra round 6, B5): approved like any other line.
+const CHECKED = "No successful source check is recorded. No human source check is recorded.";
 const SHARED = "Help pages change when the app updates.";
 // Ben approves a version of the whole record: the entry for its headline carries the record's fingerprint.
-const version = (s: Source, surfaces = ROUTES) => ({ wording: s.headline!, status: "approved", surfaces, records: [s.id], version: recordVersion(s) });
+const version = (s: Source, surfaces = ROUTES) => ({ wording: s.headline!, status: "approved", surfaces, ...BEN, records: [s.id], version: recordVersion(s) });
+
+const lf = (entries: ReturnType<typeof approve>[]) => approvedLinesFrom([...entries, approve(CHECKED, ["rec-a", "rec-b"])]);
 
 describe("research lines are approved record by record", () => {
   const a = record("rec-a", SHARED);
@@ -21,43 +26,43 @@ describe("research lines are approved record by record", () => {
   const own = (s: Source) => [approve(s.headline!), approve(s.claims[0].statement)];
 
   it("approving a shared caveat for one record doesn't approve it for another, in either direction", () => {
-    const forA = approvedLinesFrom([...own(a), ...own(b), approve(SHARED, ["rec-a"])]);
+    const forA = lf([...own(a), ...own(b), approve(SHARED, ["rec-a"])]);
     expect(isApprovedFor(a, forA)).toBe(true);
     expect(isApprovedFor(b, forA)).toBe(false);
-    const forB = approvedLinesFrom([...own(a), ...own(b), approve(SHARED, ["rec-b"])]);
+    const forB = lf([...own(a), ...own(b), approve(SHARED, ["rec-b"])]);
     expect(isApprovedFor(a, forB)).toBe(false);
     expect(isApprovedFor(b, forB)).toBe(true);
   });
 
   it("still lets an unbound entry approve its wording wherever it appears", () => {
-    const any = approvedLinesFrom([...own(a), ...own(b), approve(SHARED)]);
+    const any = lf([...own(a), ...own(b), approve(SHARED)]);
     expect(isApprovedFor(a, any, false) && isApprovedFor(b, any, false)).toBe(true);
   });
 
   it("never lets an unbound entry approve a line on a record-bound record, even when the wording matches", () => {
-    const any = approvedLinesFrom([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED)]);
+    const any = lf([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED)]);
     expect(isApprovedFor(a, any, true)).toBe(false);
-    const bound = approvedLinesFrom([version(a), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
+    const bound = lf([version(a), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
     expect(isApprovedFor(a, bound, true)).toBe(true);
   });
 
   it("treats a new line with no register entry as unapproved", () => {
-    const bound = approvedLinesFrom([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
+    const bound = lf([approve(a.headline!, ["rec-a"]), approve(a.claims[0].statement, ["rec-a"]), approve(SHARED, ["rec-a"])]);
     const changed = { ...a, caveats: [SHARED, "A new caveat nobody registered."] };
     expect(isApprovedFor(changed, bound, true)).toBe(false);
   });
 
   it("needs the topic route as well as the hub: /research alone does not approve a topic page", () => {
-    const hubOnly = approvedLinesFrom([a.headline!, a.claims[0].statement, SHARED].map((w) => approve(w, ["rec-a"], ["/research"])));
+    const hubOnly = lf([a.headline!, a.claims[0].statement, SHARED].map((w) => approve(w, ["rec-a"], ["/research"])));
     expect(isApprovedFor(a, hubOnly, true)).toBe(false);
-    const split = approvedLinesFrom([version(a), ...[a.claims[0].statement, SHARED].flatMap((w) => [approve(w, ["rec-a"], ["/research"]), approve(w, ["rec-a"], ["/research/topics/ai-chatbots"])])]);
+    const split = lf([version(a), ...[a.claims[0].statement, SHARED].flatMap((w) => [approve(w, ["rec-a"], ["/research"]), approve(w, ["rec-a"], ["/research/topics/ai-chatbots"])])]);
     expect(isApprovedFor(a, split, true)).toBe(true);
   });
 
   it("approves a version of the record: changing any shown field, link or check needs a new approval (Astra round 5, R1)", () => {
     const withFigure: Source = { ...a, claims: [{ ...a.claims[0], statement: "In the survey, 83% owned a phone.", figure: { value: 83, unit: "%", caption: "Parents reported that 83% owned a phone." } }] } as Source;
     const lines = (s: Source) => [approve(s.claims[0].statement, [s.id]), approve(SHARED, [s.id]), approve(figureCaption(s.claims[0])!, [s.id])];
-    const ok = approvedLinesFrom([version(withFigure), ...lines(withFigure)]);
+    const ok = lf([version(withFigure), ...lines(withFigure)]);
     expect(isApprovedFor(withFigure, ok, true)).toBe(true);
     const changes: Source[] = [
       { ...withFigure, url: "https://example.org/other" },

@@ -190,3 +190,33 @@ describe("rendered claims gate", () => {
     expect((await run("  ")).join()).toContain("empty");
   });
 });
+
+describe("Astra round 6, B5: block boundaries, short commands and unknown sentences", () => {
+  const entry = (id: string, wording: string, status: string, surfaces: string[], sources = ["content/guides/x.mdx"]) =>
+    ({ id, wording, status, surfaces, sources, kind: "sources", evidence: "e", scope: "s", owner: "o", withdrawWhen: "w" });
+  const run = (route: string, copy: string, list: ReturnType<typeof entry>[], unknownSentences = false) =>
+    checkRenderedClaims(route, copy, list as never, { unknownSentences });
+
+  it("treats a sentence on its own line as standing alone", () => {
+    expect(run("/guides", "Help\nStop.", [entry("CLM-001", "Stop.", "approved", ["/guides/x"])])).not.toEqual([]);
+    expect(run("/guides", "Help Stop.", [entry("CLM-001", "Stop.", "approved", ["/guides/x"])])).toEqual([]);
+  });
+
+  it("fails a pending short command that stands as its own block off its route", () => {
+    expect(run("/guides", "Help\nCall now", [entry("CLM-002", "Call now", "pending-ben", ["/guides/x"])])).not.toEqual([]);
+    expect(run("/guides", "Official help\nmore text here", [entry("CLM-003", "Official help", "approved", ["/guides/x"])])).toEqual([]);
+  });
+
+  it("finds rendered guide sentences that no entry covers", () => {
+    const list = [entry("CLM-004", "Intro here.", "approved", ["/guides/[slug]"])];
+    expect(run("/guides/x", "Intro here.\nNew advice that nobody has registered.", list, true))
+      .toEqual(['/guides/x: rendered sentence has no entry for this route: "new advice that nobody has registered."']);
+    expect(run("/guides/x", "Intro here.", list, true)).toEqual([]);
+  });
+
+  it("keeps the negative fixture: approved \"Never allow all purchases.\" doesn't cover \"Allow all purchases.\"", () => {
+    const list = [entry("CLM-006", "Never allow all purchases.", "approved", ["/guides/x"])];
+    expect(run("/guides/x", "Never allow all purchases.", list, true)).toEqual([]);
+    expect(run("/guides/x", "Allow all purchases.", list, true)).toEqual(['/guides/x: rendered sentence has no entry for this route: "allow all purchases."']);
+  });
+});

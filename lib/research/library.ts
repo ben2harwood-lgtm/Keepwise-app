@@ -246,12 +246,25 @@ export function mainClaim(s: Source): Claim | undefined {
 // records approves its lines for those records only, so a caveat shared word for word by several records is
 // approved record by record, not by its wording alone. An entry approves a line only on the routes it lists:
 // "/research" (hub and search) does not stand in for its topic pages, which each need their own route.
-type RegisterEntry = { wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[]; version?: string };
+type RegisterEntry = {
+  wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[]; version?: string;
+  approvedBy?: string; approvedOn?: string; endsOn?: string;
+};
+
+/** A real calendar day, not after `today`. */
+function pastDay(value: unknown, today: string): boolean {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(d.valueOf()) && d.toISOString().slice(0, 10) === value && value <= today;
+}
 export type LineApproval = { records: ReadonlySet<string> | "any"; surfaces: ReadonlySet<string>; version?: string };
-export function approvedLinesFrom(entries: readonly RegisterEntry[]): Map<string, LineApproval[]> {
+export function approvedLinesFrom(entries: readonly RegisterEntry[], today = new Date().toISOString().slice(0, 10)): Map<string, LineApproval[]> {
   const lines = new Map<string, LineApproval[]>();
   for (const c of entries) {
     if (c.status !== "approved" || !c.surfaces?.length) continue;
+    // Only a real decision counts at display time too: Ben, a real past day, not expired (Astra round 6, B5).
+    if (c.approvedBy !== "Ben" || !pastDay(c.approvedOn, today)) continue;
+    if (c.endsOn !== undefined && !(pastDay(c.endsOn, "9999-12-31") && c.endsOn >= today)) continue;
     const approval: LineApproval = { records: c.records ? new Set(c.records) : "any", surfaces: new Set(c.surfaces), version: c.version };
     for (const line of [c.wording, ...(c.lines ?? [])]) lines.set(line, [...(lines.get(line) ?? []), approval]);
   }
@@ -282,17 +295,43 @@ function figureText(f: NonNullable<Claim["figure"]>): string {
 export function figureCaption(c: Claim): string | null {
   if (!c.figure) return null;
   const n = figureText(c.figure);
-  if (c.figure.caption !== undefined) return c.figure.caption.includes(n) ? c.figure.caption : null;
+  if (c.figure.caption !== undefined) return containsFigure(c.figure.caption, n) ? c.figure.caption : null;
   return `${n} ${c.figure.of ?? ""}`.trim();
 }
 
-/** Every line of copy a record's card or topic tiles can print, in the order a reader meets them. */
+/**
+ * True when `text` prints `figure` as a whole number token with its unit: "20%" is in "20% said yes" and "20.0% said
+ * yes", but not in "120% said yes", "1.20%" or "20 points" (Astra round 6, B5). Trailing zeros don't change the value.
+ */
+export function containsFigure(text: string, figure: string): boolean {
+  const m = /^(\d[\d,]*(?:\.\d+)?)(.*)$/su.exec(figure);
+  if (!m) return false;
+  const want = Number(m[1].replace(/,/g, ""));
+  const unit = m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(?<![\\p{L}\\p{N}.,])(\\d[\\d,]*(?:\\.\\d+)?)${unit}(?![\\p{L}\\p{N}]|[.,]\\d)`, "gu");
+  for (const hit of text.matchAll(re)) if (Number(hit[1].replace(/,/g, "")) === want) return true;
+  return false;
+}
+
+/** What the reviewer actually read, in words that don't imply a person did it. */
+export const READ_LINES: Record<NonNullable<Source["verified"]>["read"], string> = {
+  "abstract": "The AI reviewer read the abstract only.",
+  "full-text": "The AI reviewer checked the figures in the full report.",
+  "summary-page": "The AI reviewer read the summary page only.",
+};
+
+/**
+ * Every line of copy a record's card or topic tiles can print, in the order a reader meets them, including the
+ * check line and what the reviewer read (Astra round 6, B5): each needs its own approval like any other line.
+ */
 export function displayLines(s: Source): string[] {
   const main = mainClaim(s);
   const lines = [s.headline ?? "", ...s.claims.map((c) => c.statement), ...(s.caveats ?? [])];
   if (main?.certainty) lines.push(main.certaintyWhy ?? "");
   for (const c of s.claims) if (c.figure) lines.push(figureCaption(c) ?? "");
   for (const l of s.links ?? []) lines.push(l.label);
+  if (main) lines.push(checkedLine(main));
+  if (s.verified?.read) lines.push(READ_LINES[s.verified.read]);
   return lines;
 }
 
@@ -306,8 +345,10 @@ export function recordVersion(s: Source): string {
     authors: s.authors, venue: s.venue, doi: s.doi, pmid: s.pmid, year: s.year, design: s.design, sample: s.sample,
     country: s.country, where: s.where, ages: s.ages, topics: s.topics, keyClaim: s.keyClaim, verified: s.verified,
     links: s.links, lines: displayLines(s),
+    kind: s.kind, method: s.method,
     claims: s.claims.map((c) => ({ id: c.id, figure: c.figure, certainty: c.certainty, certaintyWhy: c.certaintyWhy,
-      population: c.population, geography: c.geography, period: c.period, locator: c.locator, checks: c.checks, ben: c.ben })),
+      population: c.population, geography: c.geography, period: c.period, locator: c.locator, checks: c.checks, ben: c.ben,
+      denominator: c.denominator, sourceVersion: c.sourceVersion, question: c.question })),
   };
   return createHash("sha256").update(JSON.stringify(shown)).digest("hex").slice(0, 16);
 }
@@ -331,7 +372,8 @@ export function isApprovedFor(s: Source, approved: Map<string, LineApproval[]>, 
   // Record-bound files approve a version of the whole record, not just its lines (Astra round 5, R1).
   if (strict) {
     const version = recordVersion(s);
-    const versioned = [...approved.values()].flat().some((a) => a.records !== "any" && a.records.has(s.id) && a.version === version);
+    // The version must sit on the approval of the record's own headline, not on any matching entry (Astra round 6, B5).
+    const versioned = (approved.get(s.headline) ?? []).some((a) => a.records !== "any" && a.records.has(s.id) && a.version === version);
     if (!versioned) return false;
   }
   return lines.every((line) => {
@@ -474,6 +516,9 @@ const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
 /** A help page or report with no publication date of its own. A retrieval year is not a publication year. */
 export const UNDATED = "undated";
 
+/** Marks every draft answer wherever it shows, so a preview can never pass for approved advice (Astra round 6, B5). */
+export const DRAFT_ANSWER = "Draft. Awaiting editorial approval.";
+
 /** Problems with the library's data; the tests fail on any. */
 export function checkLibrary(digests = getDigests(), sources = getSourcesForChecks()): string[] {
   const p: string[] = [];
@@ -577,7 +622,9 @@ export function checkHubRecords(publicRecords = getLibrarySourcesForChecks(), he
     if (s.keyClaim && !s.claims.some((c) => c.id === s.keyClaim)) p.push(`${at}: keyClaim ${s.keyClaim} is not one of its claims`);
     if (/expert[\s-]reviewed|reviewed by experts/i.test(JSON.stringify(s))) p.push(`${at}: never say "expert reviewed"`);
     for (const c of s.claims) {
-      if (c.figure && !c.statement.includes(String(c.figure.value))) p.push(`${c.id}: figure ${c.figure.value} must appear in the statement`);
+      if (c.figure && !containsFigure(c.statement, figureText(c.figure)) && !containsFigure(c.statement, String(c.figure.value))) {
+        p.push(`${c.id}: figure ${c.figure.value} must appear in the statement as a whole number`);
+      }
       if (c.certainty && !(c.certainty in CERTAINTY)) p.push(`${c.id}: unknown certainty`);
       if (c.certainty && (!c.certaintyWhy || c.certaintyWhy.length < 10)) p.push(`${c.id}: certainty needs a reason`);
     }
@@ -604,7 +651,7 @@ const count = (n: number) => COUNT[n] ?? String(n);
  */
 export function checkedLine(c: Claim): string {
   if (c.ben) return `Ben checked this against the source on ${c.ben.on}.`;
-  const positive = c.checks.filter((k) => k.result === "matches" || k.result === "corrected");
+  const positive = (c.checks ?? []).filter((k) => k.result === "matches" || k.result === "corrected");
   const reviewers = new Set(positive.map((k) => k.by));
   const rows = positive.length;
   if (rows === 0) return "No successful source check is recorded. No human source check is recorded.";

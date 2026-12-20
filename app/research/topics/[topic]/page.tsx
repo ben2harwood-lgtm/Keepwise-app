@@ -14,7 +14,7 @@ import {
   AGE_NAMES, FILTER_AGES, LANES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
 } from "../../../../lib/research/hub";
 import styles from "../../../../components/research/Hub.module.css";
-import { figureCaption } from "../../../../lib/research/library";
+import { figureCaption, DRAFT_ANSWER } from "../../../../lib/research/library";
 
 /** /research/topics/[topic]: one topic brief in the hub's fixed format (docs/research/HUB.md). */
 export const dynamicParams = false;
@@ -75,7 +75,7 @@ export default async function TopicRoute({ params }: Props) {
                 <h2 id="short-h" className={styles.h2}>The short answer</h2>
                 {digest ? digest.answers.map((a) => (
                   <div key={a.heading} className={styles.answer}>
-                    <div><h3>{a.heading}</h3><p className={styles.prose}>{a.text}</p></div>
+                    <div><h3>{a.heading}</h3>{digest.approval.status !== "approved" && <p className={styles.note}><strong>{DRAFT_ANSWER}</strong></p>}<p className={styles.prose}>{a.text}</p></div>
                     <div className={styles.why}><Strength certainty={a.certainty} kind={a.kind} /><span>{a.why}</span></div>
                   </div>
                 )) : lead.map((s) => (

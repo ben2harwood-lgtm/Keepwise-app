@@ -27,10 +27,18 @@ export function publicRoutes(prerendered) {
 }
 
 // The register quotes source code (including JSX entities), while innerText has decoded them.
-const normalise = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
-  .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ")
+const normalise = (text) => normaliseLines(text).replace(/\n/g, " ");
+// The same text with block boundaries kept as single newlines, so "Help\nStop." still shows that "Stop." stands
+// alone (Astra round 6, B5). Offsets match normalise(): a newline takes the place of exactly one space.
+const normaliseLines = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
+  .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"')
+  .replace(/[^\S\n]+/g, " ").replace(/ *\n[\s]*/g, "\n")
   // Inline tags and line breaks can leave a space before closing punctuation on either side.
-  .replace(/ ([.,;:!?)])/g, "$1").trim().toLowerCase();
+  .replace(/[ \n]([.,;:!?)])/g, "$1").trim().toLowerCase();
+
+// "/guides/[slug]" on a claim covers every guide page.
+const surfaceMatches = (surface, route) => surface === route
+  || (surface.includes("[") && new RegExp(`^${surface.replace(/[.*+?^${}()|\\]/g, "\\$&").replace(/\\?\[[^\]]+\\?\]/g, "[^/]+")}$`).test(route));
 
 // Rendered guides include third-party descriptions and instructions such as "check they are safe".
 // Apply the source gate's outcome rules to product promises, including those assembled across tags.
@@ -67,8 +75,9 @@ function occurrences(text, wording) {
 const SHORT_LABEL_WORDS = 3;
 const ROUTE_SCOPED = /^content\/(?:guides|platforms|playbooks)\//;
 
-export function checkRenderedClaims(route, copy, claims) {
-  const text = normalise(copy);
+export function checkRenderedClaims(route, copy, claims, { unknownSentences = false } = {}) {
+  const lines = normaliseLines(copy);
+  const text = lines.replace(/\n/g, " ");
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
@@ -84,7 +93,7 @@ export function checkRenderedClaims(route, copy, claims) {
   // a span has been re-registered as part of newer copy (any pending text there fails on its own entry).
   const liveSpans = [];
   for (const [wording, group] of groups) {
-    if (!group.some((c) => c.status !== "withdrawn" && c.surfaces?.includes(route))) continue;
+    if (!group.some((c) => c.status !== "withdrawn" && c.surfaces?.some((sf) => surfaceMatches(sf, route)))) continue;
     for (const a of occurrences(text, wording)) liveSpans.push({ start: a, end: a + wording.length });
   }
   // Neighbouring entries can register one passage sentence by sentence, so join spans separated only by a space.
@@ -99,10 +108,13 @@ export function checkRenderedClaims(route, copy, claims) {
   for (const [wording, group] of groups) {
     const at = occurrences(text, wording);
     if (!at.length) continue;
-    const owners = group.filter((c) => c.surfaces?.includes(route));
+    const owners = group.filter((c) => c.surfaces?.some((sf) => surfaceMatches(sf, route)));
     // A label of one or two words ("Purchases", "Official help") only means something where it was registered.
     // An instruction is never a label: "Stop." and "Call 999." are checked everywhere (Astra round 5, B8).
-    if (!owners.length && wording.split(" ").length < SHORT_LABEL_WORDS && !/[.!?]$/.test(wording)) continue;
+    // A pending or withdrawn short wording that stands as a whole block ("Help\nCall now") is not furniture.
+    const wholeBlock = at.some((a) => (a === 0 || lines[a - 1] === "\n") && (a + wording.length === lines.length || lines[a + wording.length] === "\n"));
+    const shortLabel = wording.split(" ").length < SHORT_LABEL_WORDS && !/[.!?]$/.test(wording);
+    if (!owners.length && shortLabel && (group.every((c) => c.status === "approved") || !wholeBlock)) continue;
     // A withdrawn entry is superseded where a live entry re-registers the same wording; otherwise it still fails.
     const pool = owners.length ? owners : group;
     const live = pool.filter((c) => c.status !== "withdrawn");
@@ -119,7 +131,7 @@ export function checkRenderedClaims(route, copy, claims) {
       const sentence = /[.!?]["')\]]*$/.test(wording);
       // A sentence only stands alone after a sentence break: "choose your child." inside "...and choose your child."
       // is part of another sentence, which the sentence-coverage check below judges.
-      const alone = at.filter((x) => x === 0 || /[.!?:;"')\]]\s*$/.test(text.slice(Math.max(0, x - 3), x)));
+      const alone = at.filter((x) => x === 0 || lines[x - 1] === "\n" || /[.!?:;"')\]]\s*$/.test(text.slice(Math.max(0, x - 3), x)));
       if (!sentence || alone.every((x) => inside(x, x + wording.length))) continue;
       if (group.some((c) => c.sources?.some((f) => ROUTE_SCOPED.test(f)))) {
         problems.push(`${route}: ${group.map((c) => c.id).join(", ")} approved but not for this route: "${group[0].wording}"`);
@@ -140,11 +152,35 @@ export function checkRenderedClaims(route, copy, claims) {
     seen.add(o.file + "\u0000" + want);
     if (registeredFor(o.sentence, o.file, route, claims, (c) => c.status === "approved")) continue;
     if (registeredFor(o.sentence, o.file, route, claims)) {
-      if (!claims.some((c) => c.status !== "approved" && c.status !== "withdrawn" && c.sources?.includes(o.file) && c.surfaces?.includes(route)
+      if (!claims.some((c) => c.status !== "approved" && c.status !== "withdrawn" && c.sources?.includes(o.file) && c.surfaces?.some((sf) => surfaceMatches(sf, route))
         && occurrences(text, normalise(visibleText(c.wording))).length)) problems.push(`${route}: sentence not approved: "${o.sentence}" (${o.file})`);
       continue;
     }
     problems.push(`${route}: sentence not registered for this route: "${o.sentence}" (${o.file}, ${o.field})`);
+  }
+
+  // Rendered sentences that no live entry for this route covers: new template or JSX copy that no inventory knows
+  // about ("New advice that nobody has registered."). Guide pages only for now; other routes keep the source-file
+  // checks above (scripts/gate/README.md).
+  if (unknownSentences) {
+    const covered = [];
+    for (const [wording, group] of groups) {
+      if (!group.some((c) => c.status !== "withdrawn" && c.surfaces?.some((sf) => surfaceMatches(sf, route)))) continue;
+      for (const a of occurrences(text, wording)) covered.push({ start: a, end: a + wording.length });
+    }
+    let offset = 0;
+    for (const block of lines.split("\n")) {
+      for (const m of block.matchAll(/[^.!?]+[.!?]+["')\]]*/g)) {
+        const raw = m[0].trim();
+        const start = offset + m.index + (m[0].length - m[0].trimStart().length);
+        const end = start + raw.length;
+        if (raw.split(" ").length < 2 || !/[a-z]/.test(raw)) continue;
+        if (covered.some((c) => c.start <= start && end <= c.end)) continue;
+        if (covered.some((c) => c.start < end && start < c.end)) continue; // judged with its entry above
+        problems.push(`${route}: rendered sentence has no entry for this route: "${raw}"`);
+      }
+      offset += block.length + 1;
+    }
   }
 
   // Check each occurrence, not just the presence of the number somewhere in an approved sentence.
@@ -171,7 +207,8 @@ export async function checkPage(page, base, route, claims) {
   if (page.url() !== url.href) return [`${route}: landed on ${page.url()}`];
   if (route === "/plan") await page.locator("[data-pairing]").waitFor();
   const copy = await page.locator("body").innerText();
-  return checkRenderedClaims(route, copy, claims);
+  // The built-site gate also looks for rendered guide sentences that no entry covers (Astra round 6, B5).
+  return checkRenderedClaims(route, copy, claims, { unknownSentences: /^\/guides\/[^/]+$/.test(route) });
 }
 
 async function main() {

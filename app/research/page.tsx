@@ -8,7 +8,7 @@ import { HubBand } from "../../components/research/HubBand";
 import { HubSearch, type SearchItem } from "../../components/research/HubSearch";
 import { Strength } from "../../components/research/Strength";
 import { checkedLabel } from "../../components/topics/PlatformEntryPage";
-import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, getChanges, getDigests, getLibrarySources, getSources, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
+import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, getChanges, getDigests, getLibrarySources, getSources, type Certainty, type LegalStatus, type SourceKind, DRAFT_ANSWER } from "../../lib/research/library";
 import { THEMES } from "../../lib/research/topics";
 import { AGE_NAMES, DIGEST_TOPIC, themeName, FILTER_AGES, certaintyMix, evidenceMap, getTopic, publicTopics, studyAges, topicHasPage, topicStudies } from "../../lib/research/hub";
 import { legal } from "../../lib/legal";
@@ -135,6 +135,7 @@ export default function ResearchLibrary() {
                     <Link className={styles.question} href={`/research/${d.slug}`}>
                       {topic && <span className={styles.eyebrow}>{topic.name}</span>}
                       <h3 className={styles.questionTitle}>{d.question}</h3>
+                      {first && d.approval.status !== "approved" && <p><strong>{DRAFT_ANSWER}</strong></p>}
                       {first && <p>{first.text}</p>}
                       {first && <Strength certainty={first.certainty} kind={first.kind} onDark />}
                       <p>{d.approval.status === "approved" ? "Approved" : "Draft"} · Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time></p>

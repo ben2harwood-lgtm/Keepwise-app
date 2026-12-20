@@ -27,11 +27,16 @@ vi.mock("../../content/claims/register.json", async () => {
     wording: s.headline,
     lines: [...s.claims.flatMap((c) => "certaintyWhy" in c ? [c.statement, c.certaintyWhy] : [c.statement]), ...s.caveats,
       // The sentence printed beside each big number is approved like any other line (Astra round 5, R1).
-      ...s.claims.flatMap((c) => "figure" in c && c.figure ? [caption(c.figure as Fig)] : [])],
+      ...s.claims.flatMap((c) => "figure" in c && c.figure ? [caption(c.figure as Fig)] : []),
+      // So are the check line and what the reviewer read (Astra round 6, B5).
+      "One check by an AI reviewer. No human source check is recorded.", "The AI reviewer read the abstract only.",
+      "The AI reviewer read the summary page only.", "The AI reviewer checked the figures in the full report."],
     sources: ["content/research/library/ai.json"],
     // An approval covers the hub and each topic page the study shows on, never "/research" alone.
     surfaces: ["/research", ...(s.topics ?? []).map((t) => `/research/topics/${t}`)],
     status: i === 2 ? "pending-ben" : "approved",
+    // Only Ben's dated decision counts at display time (Astra round 6, B5).
+    approvedBy: "Ben", approvedOn: "2026-12-01",
   }));
   return { claims, default: { claims } };
 });
