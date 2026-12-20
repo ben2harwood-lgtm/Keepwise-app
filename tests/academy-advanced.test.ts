@@ -151,7 +151,8 @@ describe("advanced library routes", () => {
     }
     expect(sitemapPaths(true).some((p) => p.includes("advanced"))).toBe(false);
     expect(sitemapPaths(false).some((p) => p.includes("advanced"))).toBe(false);
-    for (const f of ["lib/launch.ts", "lib/release.ts", "app/sitemap.ts", "app/robots.ts", "lib/search.ts", "lib/member/ui.tsx", "app/library/page.tsx", "middleware.ts"]) {
+    // middleware.ts mentions the route only to refuse it with a real 404: tests/advanced-library-404.test.ts.
+    for (const f of ["lib/launch.ts", "lib/release.ts", "app/sitemap.ts", "app/robots.ts", "lib/search.ts", "lib/member/ui.tsx", "app/library/page.tsx"]) {
       expect(read(f), f).not.toMatch(/library\/advanced|academy-advanced|ADVANCED_LIBRARY/);
     }
   });
