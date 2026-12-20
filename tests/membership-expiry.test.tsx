@@ -114,6 +114,9 @@ describe("KW-A8D the access period setting", () => {
   });
 });
 
+const nearEnd = { access_starts: ago(360), access_ends: ago(-5) };
+const coveredAfterExpiry = { membership: { access_starts: ago(370), access_ends: ago(5) }, household: nearEnd };
+
 describe("KW-A8D renewal checkout", () => {
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   function io(user: AccessUser): CheckoutIo {
@@ -123,7 +126,19 @@ describe("KW-A8D renewal checkout", () => {
       bindSession: vi.fn(async () => {}), noteStartNow: vi.fn(async () => {}),
     };
   }
-  const gift = { access_starts: ago(360), access_ends: ago(-5), via_gift: true };
+  const gift = { ...nearEnd, via_gift: true };
+  it.each([
+    ["an annual subscription", { membership: nearEnd }],
+    ["a subscription outlasted by a gift", { membership: { ...gift, subscription_ends: ago(-2) } }],
+    ["a lapsed subscription under household cover", coveredAfterExpiry],
+  ] as const)("refuses a manual payment for %s before creating an intent", async (_, windows) => {
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    const store = io(await sessionWith({ purchases: [], subscriptions: [], ...windows }));
+    await expect(prepareCheckout("stay-current", store)).rejects.toThrow("checkout_denied");
+    expect(store.createIntent).not.toHaveBeenCalled();
+  });
+
   it("lets a gift-only recipient start a first purchase five days before expiry, without offering manual renewal", async () => {
     vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
@@ -210,6 +225,19 @@ describe("KW-A8D page words", () => {
   }
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   const banned = /\b(safe|protected|verified|certified|guarantee|hurry|last chance|only \d+ days|days left|countdown)\b/i;
+
+  it.each([
+    ["stay-current", "an annual subscriber near renewal", { membership: nearEnd }],
+    ["stay-current", "a covered adult", { household: nearEnd }],
+    ["stay-current", "a covered adult with a lapsed subscription", coveredAfterExpiry],
+    ["system", "a covered adult with a lapsed subscription", coveredAfterExpiry],
+  ] as const)("/checkout/%s sends %s to their account instead of manual renewal", async (tier, _, windows) => {
+    configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    signedIn.user = await sessionWith({ purchases: [], subscriptions: [], ...windows });
+    await expect(CheckoutPage({ params: Promise.resolve({ tier }) }))
+      .rejects.toMatchObject({ digest: expect.stringContaining(";/account;") });
+  });
 
   it("shows only the system checkout form for a gift-only recipient near expiry", async () => {
     configure(); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");

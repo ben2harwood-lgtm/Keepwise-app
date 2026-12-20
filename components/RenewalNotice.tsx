@@ -17,6 +17,9 @@ export async function renewalNotice(user: AccessUser | null) {
     if (!db) return null;
     try { sub = await memberSubscription(db, user); }
     catch { return null; }
+    if (!sub && user.hasSubscriptionWindow) {
+      return <p data-membership-end><Link href="/account">Go to your account</Link></p>;
+    }
   }
   const state = membershipState(user, sub);
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
