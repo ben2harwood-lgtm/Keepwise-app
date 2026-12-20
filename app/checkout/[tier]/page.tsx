@@ -60,9 +60,14 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     const session = await getAdultSession();
     if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
-    if (params.tier === "system") standing = await purchaseStanding(session.user);
-    else {
-      const user = session.user; endsAt = ownEndsAt(user);
+    const user = session.user;
+    if (params.tier === "system") standing = await purchaseStanding(user);
+    // A saved renewal link or a lapsed purchase must not send subscribers or covered adults to one-off payment.
+    if ((params.tier === "stay-current" || standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
+      redirect("/account");
+    }
+    if (params.tier === "stay-current") {
+      endsAt = ownEndsAt(user);
       if (!user.hasPaidPurchase) {
         standing = await purchaseStanding(user);
         if (standing === "none") renewalNote = "Renewal is for an account that already has the membership.";
@@ -72,6 +77,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
       }
     }
   }
+  const recurring = !local && params.tier === "system";
   const available = ready && standing === "none" && !renewalNote;
   const refused = searchParams?.refused === "1";
   const startMissing = searchParams?.refused === "start";
@@ -168,12 +174,17 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
               {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
-                {!local && params.tier === "system" && <input type="hidden" name="plan" value={plan} />}
+                {recurring && <input type="hidden" name="plan" value={plan} />}
                 <p className="start-now">
                   <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>
                 {!local && params.tier === "system" && <PurchaseNotes surface="/checkout/system" />}
-                <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
+                <button className="button button-primary" type="submit"
+                  name={recurring ? "interval" : undefined} value={recurring ? plans[plan].interval : undefined}
+                  aria-describedby={recurring ? "billing-interval" : undefined}>
+                  {(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}
+                </button>
+                {recurring && <strong id="billing-interval"> · {gbpPence(plans[plan].pence)} a {plans[plan].interval}</strong>}
               </form>}
               <p className={styles.actions}>
                 {pricingShown() && <><Link className="button button-secondary" href="/pricing" data-kw-buy>
