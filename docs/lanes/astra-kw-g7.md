@@ -1,0 +1,1 @@
+| `astra/kw-g7` | Team 2 Money, account and legal | Astra | 2 | G7 £11 monthly Family billing, invoice checks and checkout recovery after renewal. Family Plus stays annual only. Live charging stays closed. |
