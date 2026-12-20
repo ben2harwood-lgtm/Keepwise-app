@@ -7821,16 +7821,17 @@
     },
     {
       "id": "CLM-2850",
-      "wording": "The part of a web address before the first “/” is the site’s name.",
+      "wording": "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/academy/13-14",
+        "/academy/15-16"
       ],
       "kind": "sources",
       "evidence": "SRC-04-URI: IETF RFC 3986 section 3.2 (https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2), source record content/sources/04/SRC-04-URI.json consulted 27 Nov 2026. Simplified for teens: the host is the part after // and before the next /.",
-      "scope": "Simplified address reading, ages 13-14 only; made-up .example addresses. No statistic.",
+      "scope": "Link and QR activities for ages 13-14 and 15-16. The made-up .example addresses use a simple host and path.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
@@ -8033,6 +8034,102 @@
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2863",
+      "wording": "Look just before /student and read the name from the end.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Feedback on the first cinema address, which has no scheme.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2864",
+      "wording": "The name ends in cinema-deals.example, so skip it",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Correct choice for the fictional cinema-deals.example offer.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2865",
+      "wording": "it’s legit, I used it: https://starlight.example.tickets-now.example/student",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Fictional classmate message for the second cinema question.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2866",
+      "wording": "Skip https:// and stop before /student. The name ends in tickets-now.example.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Worked answer for the second cinema address.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2867",
+      "wording": "To starlight.example, because I can see it just after https://",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Incorrect choice for the second cinema address. The feedback explains the misleading label.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2868",
+      "wording": "https://win-fest-tickets.example/enter",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Fictional QR camera preview in the festival poster question.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
     }
   ]
 }

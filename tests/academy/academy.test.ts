@@ -79,6 +79,21 @@ describe("academy progress record", () => {
 });
 
 describe("academy tracks", () => {
+  it.each([
+    ["13-14", "read-the-address", "https://starlight.example.tickets-now.example/student", "tickets-now.example"],
+    ["15-16", "scan-before-you-open", "https://win-fest-tickets.example/enter", "win-fest-tickets.example"],
+  ])("%s skips the scheme before reading the site name in %s", (band, id, address, site) => {
+    const { activity } = findActivity(band, id)!;
+    const steps = activity.practice;
+    const lesson = steps.find((step) => step.kind === "read");
+    expect(lesson?.body.join(" ")).toMatch(/skip https:\/\/ or http:\/\/.*next “\/”/i);
+    expect(steps.flatMap(text).join(" ")).not.toContain("first “/”");
+
+    const example = steps.find((step) => step.kind === "choice" && step.cards?.some((card) => card.text.includes(address)));
+    if (example?.kind !== "choice") throw new Error(`Missing practice card for ${address}`);
+    expect(example.options.find((option) => option.outcome === "next")?.label).toContain(site);
+  });
+
   it("has a track for each age band from 8 to 18, and adults, with at least four activities each", () => {
     expect(TRACKS.map((t) => t.id)).toEqual([...TRACK_IDS]);
     expect(TRACKS.filter((t) => t.band).map((t) => t.band)).toEqual(["5-10", "11-12", "13-14", "15-16", "17-18"]);

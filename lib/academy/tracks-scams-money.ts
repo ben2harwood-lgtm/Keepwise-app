@@ -18,6 +18,8 @@ const end = (mission: string, extra: string[] = []): Step => ({
   links: [{ label: "See the mission", href: "#mission" }],
 });
 
+const addressRule = "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.";
+
 /* ---------- Ages 13 to 14 ---------- */
 
 export const L1_13_14: Activity[] = [{
@@ -25,19 +27,20 @@ export const L1_13_14: Activity[] = [{
   summary: "After this, you can point to the part of a web address that shows who it belongs to, and say what you’d do when you can’t read it.",
   practice: [
     { kind: "choice", title: "A cinema offer", lead: "A link lands in a group chat. It looks like the cinema’s offer. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
-      no("Tap it, because the address starts with “starlight”, so it must be the cinema’s own offer", "The start of an address can say anything. Look at the name just before the first “/”, and read it from the end."),
+      no("Tap it, because the address starts with “starlight”, so it must be the cinema’s own offer", "The start of an address can say anything. Look just before /student and read the name from the end."),
       hmm("Ask the chat if anyone has tried it yet", "Others may be guessing too. Read the address yourself first, then ask if you still aren’t sure."),
-      no("Look for a padlock next to the address, and tap if it’s there", "A padlock tells you the link is private on its way. It doesn’t tell you who owns the site. Read the name before the first “/”."),
-      ok("Read the name before the first “/”: it ends in cinema-deals.example, so skip it", "Yes. That name belongs to cinema-deals.example, not to the cinema. If the offer is real, it will be in the cinema’s own app or site too, so open that instead."),
+      no("Look for a padlock next to the address, and tap if it’s there", "A padlock tells you the link is private on its way. It doesn’t tell you who owns the site."),
+      ok("The name ends in cinema-deals.example, so skip it", "Yes. That name belongs to cinema-deals.example, not to the cinema. If the offer is real, it will be in the cinema’s own app or site too, so open that instead."),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "You read the address from the first “/” backwards. The part of a web address before the first “/” is the site’s name. The path after it can say anything.",
+      addressRule,
+      "The path after it can say anything.",
       "The owner’s name sits just before the ending, like cinema-deals.example. Real endings such as .com or .co.uk work the same way. Words to the left, like “starlight.”, are just labels the owner picked.",
       "Reading the address doesn’t prove a site is honest or fake. It tells you who the link goes to, and that helps you decide what to do.",
     ] },
-    { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: starlight.example.tickets-now.example/student" }], options: [
-      ok("To tickets-now.example; “starlight.example” is only a label", "Yes. Read from the end of the name before the first “/”. You can say who it belongs to in a few seconds."),
-      no("To starlight.example, because I can see it right at the start", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
+    { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: https://starlight.example.tickets-now.example/student" }], options: [
+      ok("To tickets-now.example; “starlight.example” is only a label", "Yes. Skip https:// and stop before /student. The name ends in tickets-now.example."),
+      no("To starlight.example, because I can see it just after https://", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
       hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who the first link belonged to: tickets-now.example, not the cinema."),
     ] },
     { kind: "choice", title: "When you can’t see the address", lead: "You’re on the bus with a few percent of battery. A friend sends a button that says “Claim your ticket”. You can’t see where it goes. The reading rule won’t work. What do you do?", options: [
@@ -63,7 +66,7 @@ export const L1_15_16: Activity[] = [{
   id: "scan-before-you-open", title: "Scan before you open", pillar: "spot", minutes: 15,
   summary: "After this, you can say what to check before you open a QR code, and where to go instead when the check doesn’t settle it.",
   practice: [
-    { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address at the top of the screen, and hasn’t opened anything yet. What do you do?", cards: [{ from: "Your camera (made up)", text: "win-fest-tickets.example/enter" }], options: [
+    { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address at the top of the screen, and hasn’t opened anything yet. What do you do?", cards: [{ from: "Your camera (made up)", text: "https://win-fest-tickets.example/enter" }], options: [
       no("Open it and look at the page, but don’t type anything into it", "Opening a page can be enough for it to ask you to sign in or install something. Read the address before you open it."),
       hmm("Look for the festival’s name and a company name on the poster", "A good clue to look for. A poster can copy those, so read the address too."),
       no("Enter right away, because a poster in a public place must be from a real company", "Anyone can put up a poster or stick a new code over an old one. Read the address first."),
@@ -71,7 +74,9 @@ export const L1_15_16: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "A QR code is a picture that holds a web address or other text, so you can’t tell where it goes by looking. Many phone cameras show the web address before you open it.",
-      "The rule: look first, open second. Read the name before the first “/”. Ask if it matches who the poster says it is from.",
+      "The rule: look first, open second.",
+      addressRule,
+      "Ask if it matches who the poster says it is from.",
       "A match doesn’t prove the poster is honest. It means the first check passed, and a second check may still be needed.",
     ] },
     { kind: "choice", title: "A sticker on the café table", lead: "In a café, a sticker on your table says “Scan to order and pay”. Your camera shows brightbean.example/pay, and the café is called Bright Bean. The name matches. Do you pay?", options: [
