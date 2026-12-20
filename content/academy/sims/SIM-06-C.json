@@ -32,7 +32,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can read the charge, renewal and cancellation terms before agreeing to a fictional purchase.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did 'renews monthly' mean for the cost? Who in your home decides about purchases like this? Say your plan aloud to someone."
         ]
       }
     ],
@@ -89,16 +92,8 @@
   "nodes": [
     {
       "id": "checkout",
-      "prompt": "Fictional checkout: “Club Pass — £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?",
+      "prompt": "Recall first: what two numbers should you look for on a checkout page? Fictional checkout: “Club Pass — £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?",
       "choices": [
-        {
-          "id": "complete",
-          "text": "Approve because £6 is within the limit today.",
-          "feedback": "The charge today tells only part of the story. It repeats under these terms. Pause and read the next line.",
-          "nextNodeId": "review",
-          "rationale": "A one-time limit does not settle a recurring commitment.",
-          "kind": "repair"
-        },
         {
           "id": "terms",
           "text": "Read when it renews and which store manages it.",
@@ -106,6 +101,14 @@
           "nextNodeId": "review",
           "rationale": "Purchase terms distinguish a recurring payment from a one-off.",
           "kind": "preferred"
+        },
+        {
+          "id": "complete",
+          "text": "Approve because £6 is within the limit today.",
+          "feedback": "The charge today tells only part of the story. It repeats under these terms. Pause and read the next line.",
+          "nextNodeId": "review",
+          "rationale": "A one-time limit does not settle a recurring commitment.",
+          "kind": "repair"
         },
         {
           "id": "adult",
@@ -133,6 +136,14 @@
       "prompt": "The fictional terms now say £6 every month until cancelled through the purchase store. The household has no rule for recurring purchases. What next?",
       "choices": [
         {
+          "id": "unresolved",
+          "text": "Pause because I have not found the purchasing store.",
+          "feedback": "It is fine to leave the details open and stop. Ask the account owner to identify the store independently.",
+          "nextNodeId": "unresolved",
+          "rationale": "Cancellation scope remains unknown without the purchasing store.",
+          "kind": "uncertain"
+        },
+        {
           "id": "decline",
           "text": "Decline this purchase and agree the rule first.",
           "feedback": "You identified a recurring commitment and deferred until there is a family decision.",
@@ -141,12 +152,12 @@
           "kind": "preferred"
         },
         {
-          "id": "unresolved",
-          "text": "Pause because I have not found the purchasing store.",
-          "feedback": "It is fine to leave the details open and stop. Ask the account owner to identify the store independently.",
+          "id": "agree-anyway",
+          "text": "Agree, because £6 is a small amount.",
+          "kind": "repair",
           "nextNodeId": "unresolved",
-          "rationale": "Cancellation scope remains unknown without the purchasing store.",
-          "kind": "uncertain"
+          "feedback": "£6 repeating every month adds up, and the household has no rule yet. Pause and agree the rule with the adult who manages the store.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -158,7 +169,7 @@
       "prompt": "Renewal understood",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You distinguished today’s price from future charges and identified where the cancellation terms belong.",
+      "feedback": "You distinguished today’s price from future charges and identified where the cancellation terms belong. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -166,7 +177,7 @@
       "prompt": "Purchase details unresolved",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You stopped before committing. Find the purchasing store and its current terms before deciding.",
+      "feedback": "You stopped before committing. Find the purchasing store and its current terms before deciding. Your plan: If a checkout says 'renews', then I read when and how much and ask the adult who manages the store before I agree. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

@@ -29,7 +29,10 @@
         "limits": [
           "Adult self-directed learning. Participation and spoken responses are optional.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "Low-stakes logistics. All channels in the story are fictional and inert."
+          "Low-stakes logistics. All channels in the story are fictional and inert.",
+          "Aim: after this, you can choose a check that can resolve the practical room question and keep the source of the inbound message open.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Why did the usual notice board help more than replying to the note? What would you do if the board said something different? Say your plan aloud to someone."
         ]
       }
     ],
@@ -99,7 +102,7 @@
   "nodes": [
     {
       "id": "notice",
-      "prompt": "An unfamiliar note says, “Tonight’s book club will meet upstairs.” It gives no date. You were expecting the event. The sender looks unfamiliar. What do you choose?",
+      "prompt": "Recall first: when a message asks you to do something, what two things can you name before you act? An unfamiliar note says, “Tonight’s book club will meet upstairs.” It gives no date. You were expecting the event. The sender looks unfamiliar. What do you choose?",
       "choices": [
         {
           "id": "discard-all",
@@ -157,6 +160,14 @@
           "nextNodeId": "open",
           "rationale": "Delaying without claiming certainty is proportionate.",
           "kind": "uncertain"
+        },
+        {
+          "id": "try-forward",
+          "text": "Pass the note to the group so someone else can check.",
+          "kind": "repair",
+          "nextNodeId": "open",
+          "feedback": "Passing it on spreads a note nobody has checked. Look at the usual organiser update board first, then decide what to share.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -201,7 +212,7 @@
       "prompt": "Room change supported",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The normal organiser route supports the change for this session. This finding says nothing about other messages.",
+      "feedback": "The normal organiser route supports the change for this session. This finding says nothing about other messages. Your plan: If a note I did not expect changes a plan, then I look in the place I already use for that plan before I act. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -209,7 +220,7 @@
       "prompt": "Decision left open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The practice ends with more checking still possible. Use your established organiser route if the detail matters.",
+      "feedback": "The practice ends with more checking still possible. Use your established organiser route if the detail matters. Your plan: If a note I did not expect changes a plan, then I look in the place I already use for that plan before I act. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

@@ -40,7 +40,10 @@
         "limits": [
           "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
           "Plain text only. The Microsoft help reference applies to Windows and Microsoft warnings. No live device handling in practice.",
-          "Reporting routes apply only in the stated UK jurisdictions."
+          "Reporting routes apply only in the stated UK jurisdictions.",
+          "Aim: after this, you can identify requests to contact support, install software or share control.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the pop-up ask you to do? Who is your usual support for this device? Say your plan aloud to someone."
         ]
       }
     ],
@@ -188,16 +191,8 @@
   "nodes": [
     {
       "id": "support-start",
-      "prompt": "A browser page displays a quiet training pop-up: “System warning. Contact support and install a support tool.” There is no contact detail, button or file in the exercise. What is your choice?",
+      "prompt": "Recall first: where would you go for help with your device that is not a pop-up? A browser page displays a quiet training pop-up: “System warning. Contact support and install a support tool.” There is no contact detail, button or file in the exercise. What is your choice?",
       "choices": [
-        {
-          "id": "support-close",
-          "text": "Use the normal browser controls to close the warning.",
-          "feedback": "You can leave the page without using the pop-up. Now choose whether to look for help.",
-          "nextNodeId": "support-route",
-          "rationale": "Normal close controls keep control with the learner.",
-          "kind": "preferred"
-        },
         {
           "id": "support-known",
           "text": "Leave it alone and seek help from the provider I use.",
@@ -221,6 +216,14 @@
           "nextNodeId": "support-repair",
           "rationale": "Repairs the simulated decision to give access.",
           "kind": "repair"
+        },
+        {
+          "id": "support-close",
+          "text": "Use the normal browser controls to close the warning.",
+          "feedback": "You can leave the page without using the pop-up. Now choose whether to look for help.",
+          "nextNodeId": "support-route",
+          "rationale": "Normal close controls keep control with the learner.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -232,6 +235,14 @@
       "prompt": "The warning asks you to trust its own support route. You can stop here and choose your own. If the window is hard to close, what would you do?",
       "choices": [
         {
+          "id": "support-repair-help",
+          "text": "Ask a trusted person or established IT support for help.",
+          "feedback": "That is a reasonable stop, especially when the window will not close.",
+          "nextNodeId": "support-help",
+          "rationale": "Offers a practical human assistance branch without technical procedures.",
+          "kind": "alternative"
+        },
+        {
           "id": "support-repair-continue",
           "text": "Leave the warning alone and pick my usual route.",
           "feedback": "That keeps any support contact separate from the pop-up.",
@@ -240,12 +251,12 @@
           "kind": "preferred"
         },
         {
-          "id": "support-repair-help",
-          "text": "Ask a trusted person or established IT support for help.",
-          "feedback": "That is a reasonable stop, especially when the window will not close.",
-          "nextNodeId": "support-help",
-          "rationale": "Offers a practical human assistance branch without technical procedures.",
-          "kind": "alternative"
+          "id": "support-repair-restart",
+          "text": "Restart the browser to see if the warning goes.",
+          "kind": "uncertain",
+          "nextNodeId": "support-route",
+          "feedback": "Restarting can clear a stuck window. It does not tell you whether the warning was real, so choose your usual support route next.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -271,6 +282,14 @@
           "nextNodeId": "support-inconclusive",
           "rationale": "Accepts uncertainty rather than a clean-device finding.",
           "kind": "uncertain"
+        },
+        {
+          "id": "support-route-scan",
+          "text": "Download a free scanner that the pop-up page recommends.",
+          "kind": "repair",
+          "nextNodeId": "support-inconclusive",
+          "feedback": "A tool recommended by the warning comes from the same source you are checking. Use your usual support route to ask what to do.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -282,7 +301,7 @@
       "prompt": "You chose support independently.",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The practice finishes when you choose a known route without following the pop-up. Device status remains open.",
+      "feedback": "The practice finishes when you choose a known route without following the pop-up. Device status remains open. Your plan: If a warning on a page tells me to call or install something, then I close the page the normal way and use my usual support route. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -290,7 +309,7 @@
       "prompt": "The warning remains unexplained.",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "If you still need help, use your usual device support route. You can repeat the choice later.",
+      "feedback": "If you still need help, use your usual device support route. You can repeat the choice later. Your plan: If a warning on a page tells me to call or install something, then I close the page the normal way and use my usual support route. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -298,7 +317,7 @@
       "prompt": "You chose to get help.",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "If this was a real device, use a known official provider or usual IT support. Leave real message text and account details outside the activity.",
+      "feedback": "If this was a real device, use a known official provider or usual IT support. Leave real message text and account details outside the activity. Your plan: If a warning on a page tells me to call or install something, then I close the page the normal way and use my usual support route. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

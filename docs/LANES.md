@@ -74,6 +74,15 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-pwa-install2` | Team 1 Gate and release | Codex | 2 | KW161 web manifest, public guides and blank household plan offline. Off by default. Native-only share intake. Independent review required. |
+| `astra/kw-ai-app-setup-guides` | Team 8 Content | Codex | 1 | Four closed AI app set-up drafts for educator review. Wording pending Ben. No routes or links. |
+| `astra/kw-programme-console` | Team 11 Programmes and academy | Codex | 1 | Consoles and gaming draft only. Closed and unlinked pending educator, safeguarding and Ben’s wording reviews. |
+| `astra/kw-programme-travel` | Team 11 Programmes and academy | Codex | 1 | Travelling with devices. Closed draft for educator, safeguarding and Ben review. No catalogue or progress changes. |
+| `astra/kw-kw156-spike` | Team 9 Device checks | Codex | 1 | [KW156 on-device language assist spike](device-checks/KW156-ON-DEVICE-ASSIST-SPIKE.md). Risk note only. Checker stays dark. |
+| `astra/kw-kw165-open-licence` | Team 10 Trust and sources | Codex | 1 | [KW165 publication and licence options for Ben](trust/OPEN-CHECKER-OPTIONS-DRAFT.md). Draft only. Checker preview stays closed. |
+| `astra/kw-pentest-scope` | S2 Hosting and release | Codex | 1 | [Draft penetration test scope and Cyber Essentials Plus readiness checklist](launch/PENTEST-AND-CE-PLUS-DRAFT.md) for Ben. Documentation only. |
+| `astra/kw-golive-checklist` | S2 Hosting and release | Codex | 1 | [Draft go-live checklist for Ben](launch/GO-LIVE-CHECKLIST-DRAFT.md) covering decisions and evidence by feature. No switches changed. |
+| `astra/kw-dark-routes-guard` | Gate and release | Codex | 1 | Check search, navigation and public links against release switches and capability manifests in R0 and R1 |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |
@@ -136,5 +145,6 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check merged dark (PR 43). Now: privacy guard also lists images and scripts loaded in code (`new Image()`, `el.src =`, `setAttribute("src")`); `scripts/gate/privacy-guard.mjs` is Team 1's file, changed with the coordinator's OK because Team 1's thread has finished |
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check (Cloudflare family filter test sites, "in this browser on this network"), home network check (home Wi-Fi vs mobile data) and a dated router walkthrough, as a dark capability at `/library/x/browser-check`; spike record in `docs/device-checks/` |
 | `claude/project-thread-dp8tcb` | Team 11 Programmes and academy | Claude (Opus, cloud) | 2 | Household programmes, then academy age tracks |
+| `claude/kw-advlib` | Team 11 Programmes and academy | Claude | 2 | [Advanced library](ADVANCED-LIBRARY.md): teens, AI at work and grandparent tracks, dark behind `ADVANCED_LIBRARY_PREVIEW`, claims CLM-1600 to CLM-1635 pending Ben |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.

@@ -12,7 +12,8 @@
       "MIS-12-B.make-a-private-practice-card"
     ],
     "behaviours": [
-      "Create a printable card with a checking routine, a backup route and a chosen date to revisit it."
+      "Create a printable card with a checking routine, a backup route and a chosen date to revisit it.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -28,7 +29,9 @@
         "limits": [
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
-          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What is the first line on the card? Who is the backup person, and when will you reread it?"
         ],
         "region": "GB"
       }
@@ -141,9 +144,14 @@
       "id": "revisit",
       "instruction": "Choose a later date to read the card back together. On that date, the adult can change the wording, keep it or discard it.",
       "alternative": "Skip the written date and agree a general occasion when the card might be useful again."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the family member who would use the card with you. Say their name aloud; do not write it down. Pick one time: on the revisit date you pick, within a month. Tell them your plan: “If our usual helper is away, then we use the card and the provider's own help.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A one-page or spoken card with a checking habit, independent backup route, adult commitment and revisit cue.",
+  "expectedOutput": "A one-page or spoken card with a checking habit, independent backup route, adult commitment and revisit cue. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop whenever either adult wants to. If the example resembles a real account access issue, use the relevant provider's official help.",
   "evidence": "adult-confirmed",
   "checkId": null,
