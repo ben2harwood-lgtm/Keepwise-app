@@ -80,7 +80,7 @@ const RETURN_HOOK = "In a week, think privately about who else could help if you
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.",
+    how: "Sit side by side. The adult reads aloud. You can stop after any step.",
     steps: [
       {
         kind: "say",
@@ -173,7 +173,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...ALONGSIDE,
-    how: "The young person leads, with an adult alongside. Five messages, no timer. About 18 minutes. You can stop after any step.",
+    how: "The young person leads, with an adult alongside. Five messages, no timer. You can stop after any step.",
     steps: [
       {
         kind: "say",
@@ -359,7 +359,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...HARD_CASES,
-    how: "This time you're the one being asked. The adult plays each family member. About 18 minutes. You can stop after any step.",
+    how: "This time you're the one being asked. The adult plays each family member. You can stop after any step.",
     steps: [
       {
         kind: "say",

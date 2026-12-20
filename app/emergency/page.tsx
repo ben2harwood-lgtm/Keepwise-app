@@ -106,7 +106,7 @@ export default function EmergencyPage() {
                   Report Remove
                 </a>{" "}
                 (Childline + Internet Watch Foundation) helps under-18s get an
-                image removed or pre-emptively blocked. You can also use{" "}
+                image removed, including one that might be shared. You can also use{" "}
                 <a href="https://takeitdown.ncmec.org/">Take It Down</a>.
               </p>
             </article>
@@ -254,11 +254,10 @@ export default function EmergencyPage() {
       <footer className={`footer ${styles.sources}`}>
         <div className="container footer-grid">
           <p>
-            Last checked 3 July 2026 against the National Crime Agency / CEOP,
-            Internet Watch Foundation, NSPCC, Childline, Samaritans, Shout,
-            Report Fraud, GOV.UK police guidance, and the UK Safer Internet
-            Centre. Distress routes (Childline, Shout, Samaritans, NSPCC)
-            re-checked 20 November 2026. This is general signposting, not
+            Last checked 20 December 2026 against the National Crime Agency /
+            CEOP, Internet Watch Foundation, NSPCC, Childline, Samaritans,
+            Shout, Report Fraud, Police.uk, GOV.UK, nidirect and the UK Safer
+            Internet Centre. This is general signposting, not
             professional, legal, clinical, or emergency advice. {brand.name} is
             not an emergency service, safeguarding authority, legal adviser or
             clinical service.

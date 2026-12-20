@@ -76,7 +76,7 @@ const MAKER = "Maker check: write a pretend prompt with one private detail hidde
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Sit side by side. The adult reads aloud.",
     steps: [
       {
         kind: "say",
@@ -151,7 +151,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...ALONGSIDE,
-    how: "The young person leads, with an adult alongside. About 20 minutes.",
+    how: "The young person leads, with an adult alongside.",
     steps: [
       {
         kind: "say",
@@ -314,7 +314,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...HARD_CASES,
-    how: "The young person works it out first. About 20 minutes.",
+    how: "The young person works it out first.",
     steps: [
       {
         kind: "say",

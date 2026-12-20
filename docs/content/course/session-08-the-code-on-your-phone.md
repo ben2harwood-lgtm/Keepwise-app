@@ -59,7 +59,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 ## Route A: Together (8 to 11)
 
-*Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.*
+*Sit side by side. The adult reads aloud. You can stop after any step.*
 
 **Adult notes.**
 
@@ -185,7 +185,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 ## Route B: Alongside (12 to 14)
 
-*The young person leads, with an adult alongside. About 18 minutes. You can stop after any step.*
+*The young person leads, with an adult alongside. You can stop after any step.*
 
 **Adult notes.**
 
@@ -343,7 +343,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 
 ## Route C: Hard cases (15 to 18, teen leads)
 
-*The young person works it out first, then shows the adult. About 20 minutes. You can stop after any step.*
+*The young person works it out first, then shows the adult. You can stop after any step.*
 
 **Adult notes.**
 

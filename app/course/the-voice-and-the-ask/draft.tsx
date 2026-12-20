@@ -16,7 +16,7 @@ import styles from "../../../components/free-tools/FreeTools.module.css";
 export const metadata: Metadata = {
   title: "The voice and the ask: a family session",
   description:
-    "Session 1 of AI, Fakes & What to Trust. A 15 to 20 minute session to play together. What would you do if a message sounded like someone you love?",
+    "Session 1 of AI, Fakes & What to Trust. A session to play together, with no timer. What would you do if a message sounded like someone you love?",
 };
 
 /**

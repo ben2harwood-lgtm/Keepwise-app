@@ -60,7 +60,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 
 ## Route A: Together (8 to 11)
 
-*Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.*
+*Sit side by side. The adult reads aloud. You can stop after any step.*
 
 **Adult notes.**
 
@@ -197,7 +197,7 @@ In a week, think privately about who else could help if your first choice was un
 
 ## Route B: Alongside (12 to 14)
 
-*The young person leads, with an adult alongside. Five messages, no timer. About 18 minutes. You can stop after any step.*
+*The young person leads, with an adult alongside. Five messages, no timer. You can stop after any step.*
 
 **Adult notes.**
 
@@ -358,7 +358,7 @@ In a week, think privately about who else could help if your first choice was un
 
 ## Route C: Hard cases (15 to 18, teen leads)
 
-*This time you're the one being asked. The adult plays each family member. About 18 minutes. You can stop after any step.*
+*This time you're the one being asked. The adult plays each family member. You can stop after any step.*
 
 **Adult notes.**
 

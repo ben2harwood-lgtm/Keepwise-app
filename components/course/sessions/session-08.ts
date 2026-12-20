@@ -80,7 +80,7 @@ const RETURN_HOOK = "In a week, try your if-then plan on a new made-up message. 
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step.",
+    how: "Sit side by side. The adult reads aloud. You can stop after any step.",
     steps: [
       {
         kind: "say",
@@ -151,7 +151,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...ALONGSIDE,
-    how: "The young person leads, with an adult alongside. About 18 minutes. You can stop after any step.",
+    how: "The young person leads, with an adult alongside. You can stop after any step.",
     steps: [
       {
         kind: "say",
@@ -324,7 +324,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...HARD_CASES,
-    how: "The young person works it out first, then shows the adult. About 20 minutes. You can stop after any step.",
+    how: "The young person works it out first, then shows the adult. You can stop after any step.",
     steps: [
       {
         kind: "say",

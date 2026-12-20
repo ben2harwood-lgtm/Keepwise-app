@@ -68,7 +68,7 @@ export const ROUTES: readonly Route[] = [
     id: "together",
     name: "Together",
     ages: "Ages 8 to 11",
-    how: "Adult reads aloud · 18 min, or two sittings",
+    how: "Adult reads aloud · one or two sittings",
     steps: [
       {
         kind: "choice",
@@ -192,7 +192,7 @@ export const ROUTES: readonly Route[] = [
     id: "alongside",
     name: "Alongside",
     ages: "Ages 12 to 14",
-    how: "Young person leads · 20 min",
+    how: "Young person leads · no timer",
     steps: [
       {
         kind: "choice",
@@ -350,7 +350,7 @@ export const ROUTES: readonly Route[] = [
     id: "hard-cases",
     name: "Hard cases",
     ages: "Ages 15 to 18",
-    how: "Teen guides the adult · 20 min",
+    how: "Teen guides the adult · no timer",
     steps: [
       {
         kind: "choice",

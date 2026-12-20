@@ -79,7 +79,7 @@ const MAKER = "Maker check: on a prepared practice card, cover the photographerâ
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Sit side by side. The adult reads aloud.",
     steps: [
       {
         kind: "say",
@@ -194,7 +194,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...ALONGSIDE,
-    how: "The young person leads, with an adult alongside. About 20 minutes.",
+    how: "The young person leads, with an adult alongside.",
     steps: [
       {
         kind: "say",
@@ -369,7 +369,7 @@ export const ROUTES: readonly Route[] = [
   },
   {
     ...HARD_CASES,
-    how: "The young person works it out first, then walks the adult through a trail. About 20 to 25 minutes.",
+    how: "The young person works it out first, then walks the adult through a trail.",
     steps: [
       {
         kind: "say",

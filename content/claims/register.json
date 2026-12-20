@@ -4620,12 +4620,12 @@
             "Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
             "Pretend contact ____________________"
           ],
-          "coreFingerprint": "c5c80dc735acf2389120a50ed161a55527c14ed88f52e4ec45e64c46c5f1322a",
+          "coreFingerprint": "23082a23a09f7c77802e0147257c879441fd0a664494275a802fba838aff9ca5",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Adult reads aloud · 18 min, or two sittings"
+                "Adult reads aloud · one or two sittings"
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -4634,7 +4634,7 @@
             {
               "route": "alongside",
               "json": [
-                "Young person leads · 20 min",
+                "Young person leads · no timer",
                 "These are your contacts. Find the one you'd call to check. No hints."
               ],
               "playerAndSpeech": [
@@ -4645,7 +4645,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "Teen guides the adult · 20 min"
+                "Teen guides the adult · no timer"
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -5698,12 +5698,12 @@
             "Finish this plan. Say it, point, write or pass: \"If an AI gives me a reference or a figure for my work, then I ...\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "43a863a13c8169be082dd602b4a43ab1fe92e5abe80972b761802217388f3cad",
+          "coreFingerprint": "840e0ea1d4244978e98243a461c5fedac22b66c50b0475c890ba5d5efea38de5",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 18 minutes, or two sittings."
+                "Sit side by side. The adult reads aloud. You can use two sittings."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -5712,7 +5712,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 20 minutes."
+                "The young person leads, with an adult alongside."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -5721,7 +5721,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then shows the adult. About 20 to 25 minutes."
+                "The young person works it out first, then shows the adult."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -6787,12 +6787,12 @@
             "· Someone could use that code to sign in. How could Mum reach Grandma another way? Try again.",
             "· Part of a code can still help someone sign in. How could Mum reach Grandma another way? Try again."
           ],
-          "coreFingerprint": "32680eac1c43afaf0f6b771230eebe9f3979c22d77b77b03dbe377897c131461",
+          "coreFingerprint": "4c08fa9b2a1f1cee075169b44ae9ea596b0139497a5b0381a1d9daeb6f3f5d39",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 18 minutes, or two sittings."
+                "Sit side by side. The adult reads aloud. You can use two sittings."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -6801,7 +6801,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 20 minutes."
+                "The young person leads, with an adult alongside."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -6810,7 +6810,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then explains it to the adult. About 20 to 25 minutes."
+                "The young person works it out first, then explains it to the adult."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -7741,12 +7741,12 @@
             "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "a530ba7cf8a4081c22f675c0124f8d5f4c4e3f9919f8865696998db3414a8f08",
+          "coreFingerprint": "8405eadd2e33338215ee79ee5c5c27fe69a07cf93d5ad33610e9f9b94bcc5d36",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 15 minutes."
+                "Sit side by side. The adult reads aloud."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -7755,7 +7755,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 20 minutes."
+                "The young person leads, with an adult alongside."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -7764,7 +7764,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first. About 20 minutes."
+                "The young person works it out first."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -8702,12 +8702,12 @@
             "Teach the adult your school's rule, or the question you'll ask the teacher tomorrow. Then finish: \"If a coursework task doesn't mention AI, then I ____.\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "a3c96284580feb66d9ce75ae8f180c958abedd27a564309cae6f2448da37bc45",
+          "coreFingerprint": "ebea83724685b4a3388b08f5b072fe520d70e7845c55a54c78130375457b61a7",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 15 minutes."
+                "Sit side by side. The adult reads aloud."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -8716,7 +8716,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 20 minutes."
+                "The young person leads, with an adult alongside."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -8725,7 +8725,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then tells the adult. About 20 to 25 minutes."
+                "The young person works it out first, then tells the adult."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -9800,12 +9800,12 @@
             "· Noor says she copied one fox to make a puzzle. Ask if you can show it with a puzzle label. Continue.",
             "· A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again."
           ],
-          "coreFingerprint": "4d6e80f9599c46cdd910c69f1ca0ef669fc508d221866fc67a38d722258710e9",
+          "coreFingerprint": "de9215cada0788fa1dfe4834c57d5fceee1a5eac8591a370ee47c64b7ca3d5db",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 15 minutes."
+                "Sit side by side. The adult reads aloud."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -9814,7 +9814,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 20 minutes."
+                "The young person leads, with an adult alongside."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -9823,7 +9823,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then walks the adult through a trail. About 20 to 25 minutes."
+                "The young person works it out first, then walks the adult through a trail."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -10786,12 +10786,12 @@
             "Write or say: \"If I've shared something and then find it was wrong, then I ...\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "82527c09414d8e92734140278d7a38bffbcc49e124d92e10bfe37d74466817f7",
+          "coreFingerprint": "2ca9e0b218d83c7f491aeda1c50e2e2188204b0bf83940cddcd914abd1dac341",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -10800,7 +10800,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 18 minutes. You can stop after any step."
+                "The young person leads, with an adult alongside. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -10809,7 +10809,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first. About 18 minutes. You can stop after any step."
+                "The young person works it out first. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -11833,12 +11833,12 @@
             "Write or say: \"If a message wants my login, a code, or my bank account, then I ...\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases"
           ],
-          "coreFingerprint": "3a359a503761783a77f33912aee03726d1b89c5f0a292abdff36e4ddaa34f1d9",
+          "coreFingerprint": "e525c8b2f0c77c4a0f35dab2c5cd47071a28b8a3b5dfe0126d52a1b095f6dd95",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -11847,7 +11847,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. About 18 minutes. You can stop after any step."
+                "The young person leads, with an adult alongside. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -11856,7 +11856,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then shows the adult. About 20 minutes. You can stop after any step."
+                "The young person works it out first, then shows the adult. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -12952,12 +12952,12 @@
             "· The club has changed a plan. There’s nothing to send and no new link to follow. Continue.",
             "· That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more. Try again."
           ],
-          "coreFingerprint": "81f0d9de0c82ecbb0dcac0ae1851bf5121189cc7b37a588d0c8b543d04dbaaad",
+          "coreFingerprint": "445817d466110830f7c0e96aead35d5a715237b333eab8cb320be6cd8a08c4cf",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. About 12 minutes. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first."
@@ -12966,7 +12966,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. Five messages, no timer. About 18 minutes. You can stop after any step."
+                "The young person leads, with an adult alongside. Five messages, no timer. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea."
@@ -12975,7 +12975,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "This time you're the one being asked. The adult plays each family member. About 18 minutes. You can stop after any step."
+                "This time you're the one being asked. The adult plays each family member. You can stop after any step."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why."
@@ -16747,7 +16747,7 @@
     },
     {
       "id": "CLM-901",
-      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) helps under-18s get an image removed or pre-emptively blocked. You can also use <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a>.</p>",
+      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) helps under-18s get an image removed, including one that might be shared. You can also use <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a>.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
