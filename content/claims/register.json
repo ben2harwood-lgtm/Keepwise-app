@@ -19203,7 +19203,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-4166",
+      "id": "CLM-5300",
       "wording": "Phones away.",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19225,7 +19225,7 @@
       ]
     },
     {
-      "id": "CLM-4167",
+      "id": "CLM-5301",
       "wording": "Agree tonight’s",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19244,7 +19244,7 @@
       ]
     },
     {
-      "id": "CLM-4168",
+      "id": "CLM-5302",
       "wording": "About 15 min · Everyone",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19266,7 +19266,7 @@
       ]
     },
     {
-      "id": "CLM-4169",
+      "id": "CLM-5303",
       "wording": "For calls and messages that feel wrong",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19286,7 +19286,7 @@
       ]
     },
     {
-      "id": "CLM-4170",
+      "id": "CLM-5304",
       "wording": "Practise a conversation",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19305,7 +19305,7 @@
       ]
     },
     {
-      "id": "CLM-4171",
+      "id": "CLM-5305",
       "wording": "Studies explained",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19324,7 +19324,7 @@
       ]
     },
     {
-      "id": "CLM-4172",
+      "id": "CLM-5306",
       "wording": "Apps, devices and consoles",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19343,7 +19343,7 @@
       ]
     },
     {
-      "id": "CLM-4173",
+      "id": "CLM-5307",
       "wording": " devices · ",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19364,7 +19364,7 @@
       ]
     },
     {
-      "id": "CLM-4174",
+      "id": "CLM-5308",
       "wording": "Our phone times",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19385,7 +19385,7 @@
       ]
     },
     {
-      "id": "CLM-4175",
+      "id": "CLM-5309",
       "wording": "Next family check-in",
       "sources": [
         "components/household/HouseholdGlance.tsx"
@@ -19405,7 +19405,7 @@
       ]
     },
     {
-      "id": "CLM-4178",
+      "id": "CLM-5312",
       "wording": "Your household plan is kept in this browser. We’re opening it now and checking whether this browser shares it with the other adults in your household, so nothing shows that could be changed by mistake.",
       "sources": [
         "components/household/HouseholdApp.tsx"
@@ -20299,7 +20299,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-4176",
+      "id": "CLM-5310",
       "wording": "Don’t delete anything.",
       "sources": [
         "lib/household/kids.ts"
@@ -20319,7 +20319,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-4177",
+      "id": "CLM-5311",
       "wording": "If you can’t reach a grown-up, you can talk to Childline free on 0800 1111.",
       "sources": [
         "lib/household/kids.ts"
