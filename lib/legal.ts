@@ -1,4 +1,3 @@
-import { brand } from "./brand";
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
 import { validEmail } from "./auth/policy";
@@ -24,7 +23,7 @@ export const legal = {
   // The ICO registration must be in the selling company's name.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
-  supportEmail: detail(supportAddress(brand.supportEmail)),
+  supportEmail: detail(supportAddress(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)),
   // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
   hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || VERIFIED_HOST,
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",
@@ -39,6 +38,11 @@ function companyDisclosure(email: string | null) {
     + (legal.vatLine ? ` ${legal.vatLine}` : "");
 }
 export const sellerDisclosure = companyDisclosure(legal.supportEmail);
+
+// The same supply conditions appear before payment and in the buyer's saved copy.
+export const paymentMethod = "We accept card payments only, in pounds sterling.";
+export const supplyLimits = "Online only, for one household. The buyer must be a parent or carer aged 18 or over.";
+export const libraryRequirements = "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.";
 
 /** A closed checkout doesn't end existing memberships or erase past purchases, including refunds. */
 async function hasMembershipOrPurchase() {

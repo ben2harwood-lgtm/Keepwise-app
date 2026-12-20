@@ -63,12 +63,16 @@ public class ShareImageTest {
         assertTrue(ShareImage.isReadableUri("content", "media", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("file", "", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("file", null, "uk.keepwise.app"));
-        assertFalse(ShareImage.isReadableUri("content", "uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "uk.keepwise.app.example", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "UK.KeepWise.App", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri(null, "media", "uk.keepwise.app"));
         // Android resolves "0@authority" to the provider after the "@", so a user-qualified name could hide ours.
-        assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.example", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "10@media", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "media;uk.keepwise.app.example", "uk.keepwise.app"));
+        // Older installations used this authority. It must still be rejected.
+        assertFalse(ShareImage.isReadableUri("content", "uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.fileprovider", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "media;uk.keepwise.app.fileprovider", "uk.keepwise.app"));
     }
 

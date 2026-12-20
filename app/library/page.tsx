@@ -182,7 +182,7 @@ async function MemberHome() {
   const notice = await renewalNotice(user);
   const refund = await refundablePurchase(user);
   return (
-    <main className={styles.dashboard} data-member-home>
+    <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
           <h1 className="page-title">Your family dashboard</h1>
@@ -191,19 +191,19 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <section className={styles.featured} aria-labelledby="household-heading" data-household-entry>
+        <section className={`kw-glass ${styles.featured}`} aria-labelledby="household-heading" data-household-entry>
           <div>
             <h2 id="household-heading">Your household map</h2>
             <p>Three questions draw your household: each person, their devices, apps and AI tools. Then you get this week’s three actions, kept current as things change.</p>
-            <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
           </div>
+          <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
         </section>
 
-        <section className={styles.featured} aria-labelledby="first-phone-heading">
+        <section className={`card ${styles.featured}`} aria-labelledby="first-phone-heading">
           <div>
             <h2 id="first-phone-heading">Setting up a first phone?</h2>
             <p>Answer four questions, work through the settings together and print a checklist you can keep.</p>
-            <Link className={`button button-primary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
+            <Link className={`button button-secondary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
           </div>
           <nav aria-label="First-phone journey">
             <ol>
@@ -274,7 +274,7 @@ function LibrarySection({
 }
 
 function EveningJourneys() {
-  return <section className="card" aria-labelledby="evening-heading">
+  return <section className={`card ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
     <ul>
