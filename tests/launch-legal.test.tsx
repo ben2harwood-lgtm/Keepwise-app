@@ -156,6 +156,21 @@ describe("legal notices by release", () => {
     expect(privacy).toContain("Stripe");
   });
 
+  it("discloses optional email choices without purchase notices for an r0m Founding Families grant", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    account.session.mockResolvedValue({
+      status: "authenticated", user: { id: "adult", viaGift: true, isCurrent: true, hasPaidPurchase: false },
+    });
+    const { privacy } = await notices();
+    expect(privacy).toContain("We email you a code to sign in.");
+    expect(privacy).toContain("We record your current choices and when you opted in.");
+    expect(privacy).toContain("We send optional emails only with your consent.");
+    expect(privacy).toContain("You can choose quarterly check-in reminders when available.");
+    expect(privacy).toContain("use its unsubscribe link or your email settings.");
+    expect(privacy).not.toMatch(/subscription confirmations|renewal reminders|For membership notices|Your purchase and membership|Stripe|payment record/i);
+  });
+
   it("keeps closed sales wording for an account without a purchase record", async () => {
     fixture();
     vi.stubEnv("BILLING_MODE", "off");
