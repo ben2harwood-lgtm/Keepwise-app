@@ -55,6 +55,20 @@ describe("Family Plus entitlement (pure)", () => {
     expect(check(adult, plus({ cancelAtPeriodEnd: true }))).toEqual({ holds: true });
   });
 
+  it("denies Plus from the paid cutoff when the subscription advances before the renewal invoice", () => {
+    const nextEnd = "2029-01-01T12:00:00Z";
+    const updated = plus({ currentPeriodEnd: nextEnd });
+    const cutoff = Date.parse(ends);
+    const expired = { ...adult, isCurrent: false };
+    expect(holdsFamilyPlus(adult, updated, { purchase, now: cutoff - 1 })).toBe(true);
+    expect(holdsFamilyPlus(expired, updated, { purchase, now: cutoff })).toBe(false);
+    expect(holdsFamilyPlus(gifted, updated, { purchase, now: cutoff })).toBe(false);
+
+    const renewal = payment({ invoice: "in_2", paymentId: "pi_2", renewal: true, paidAt: ends, periodEnd: nextEnd });
+    const renewed = { ...updated, payments: [renewal, payment()] };
+    expect(holdsFamilyPlus({ ...adult, accessEndsAt: nextEnd }, renewed, { purchase, now: cutoff })).toBe(true);
+  });
+
   it("grants an adult who pays for active Plus even while a gift also covers them", () => {
     expect(check(gifted, plus())).toEqual({ holds: true });
     expect(check({ ...gifted, accessEndsAt: "2029-06-01T12:00:00Z" }, plus({ cancelAtPeriodEnd: true }))).toEqual({ holds: true });
@@ -91,6 +105,11 @@ describe("Family Plus entitlement (pure)", () => {
     ["waiting for first invoice", { ...adult, hasPaidPurchase: false }, plus({ status: "incomplete", payments: [] }), { purchase: { ...purchase, paid_at: null } }, "waiting"],
     ["access not yet open", adult, plus({ accessStarts: "2027-07-01T12:00:00Z" }), { purchase }, "waiting"],
     ["no paid Plus invoice yet", adult, plus({ payments: [] }), { purchase }, "no_plus_payment"],
+    ["open access but only an old Plus invoice", adult, plus({ payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "no_plus_payment"],
+    ["Plus invoice dated in the future", adult, plus({ payments: [payment({ paidAt: "2027-07-01T12:00:00Z" })] }), { purchase }, "no_plus_payment"],
+    ["verified access has not started", { ...adult, accessStartsAt: "2027-07-01T12:00:00Z" }, plus(), { purchase }, "waiting"],
+    ["expired own access despite a current invoice and gift", { ...gifted, ownAccessEndsAt: "2027-05-01T12:00:00Z" }, plus(), { purchase }, "expired"],
+    ["gift without a verified own end", { ...gifted, ownAccessEndsAt: null }, plus(), { purchase }, "expired"],
     ["Plus refunded back to a Family period", adult, plus({ plan: "family-year", checkoutPlan: "family-year", status: "canceled", upgradeInvoice: "in_up", endedAt: "2027-12-01T12:00:00Z", payments: [payment({ plan: "family-year", amountPence: 9900 })] }), { purchase }, "not_plus"],
     ["unknown plan", adult, plus({ plan: "gold" as never }), { purchase }, "not_plus"],
   ];
