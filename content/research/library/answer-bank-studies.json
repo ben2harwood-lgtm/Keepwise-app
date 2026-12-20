@@ -1,0 +1,328 @@
+{
+ "$comment": "New research records named in the community-desk answer-bank review (COMBINED-FIX-LIST section B, 'New records needed'), added 20 Dec 2026. Each sentence is a pending-ben claim in content/claims/register.json.",
+ "sources": [
+  {
+   "id": "ghosh-2018-parental-monitoring-apps-teens",
+   "title": "A Matter of Control or Safety? Examining Parental Use of Technical Monitoring Apps on Teens' Mobile Devices",
+   "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+   "published": "2018-04-19",
+   "url": "https://doi.org/10.1145/3173574.3173768",
+   "kind": "study",
+   "where": "United States",
+   "method": "A web-based survey of 215 parents and their teens aged 13 to 17, modelling which parents used monitoring apps.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "year": 2018,
+   "design": "survey",
+   "country": "United States",
+   "headline": "Parents who gave teens the least freedom were the most likely to use monitoring apps, and more control went with more online risks, not fewer.",
+   "authors": "Ghosh AK, Badillo-Urquiola KA, Rosson MB, Xu H, Carroll JM, Wisniewski PJ",
+   "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
+   "caveats": [
+    "A survey at one point in time, so it can't show whether control leads to risk or risk leads parents to step in.",
+    "Parents and teens volunteered online and weren't a random sample."
+   ],
+   "verified": {
+    "exists": "crossref",
+    "on": "2026-12-20",
+    "read": "abstract"
+   },
+   "claims": [
+    {
+     "id": "ghosh-2018-parental-monitoring-apps-teens-1",
+     "statement": "In a survey of 215 parents and their teens aged 13 to 17, parents who granted the least autonomy were the most likely to use parental control apps, and more parental control was associated with more online risks, not fewer.",
+     "question": "Do parental controls work?",
+     "population": "Parents and their teens aged 13 to 17",
+     "geography": "United States",
+     "period": "Published 2018",
+     "locator": "Abstract",
+     "sourceVersion": "Version of record, CHI 2018, 2018-04-19",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the published abstract (Crossref and OpenAlex); full text not read. Country taken from Astra's batch 9 review."
+      }
+     ],
+     "ben": null,
+     "denominator": "215 parent and teen pairs",
+     "certainty": "limited",
+     "certaintyWhy": "One cross-sectional survey of volunteers; it shows an association, not a cause."
+    }
+   ],
+   "sample": {
+    "n": 215,
+    "unit": "parent and teen pairs"
+   },
+   "doi": "10.1145/3173574.3173768",
+   "keyClaim": "ghosh-2018-parental-monitoring-apps-teens-1"
+  },
+  {
+   "id": "thomas-2019-basic-account-security",
+   "title": "New research: How effective is basic account hygiene at preventing hijacking",
+   "publisher": "Google Security Blog",
+   "published": "2019-05-17",
+   "url": "https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html",
+   "kind": "study",
+   "where": "International",
+   "method": "Google research with New York University and the University of California, San Diego, measuring how often sign-in challenges stopped account takeover attempts.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2019,
+   "design": "report",
+   "country": "International",
+   "headline": "Even a simple extra sign-in check, such as a code sent by text, stopped most attempts to take over Google accounts, and phone prompts stopped more.",
+   "authors": "Thomas K, Moscicki A",
+   "venue": "Google Security Blog",
+   "caveats": [
+    "A company blog post about Google accounts, not a peer-reviewed paper.",
+    "The figures are from 2019, and attackers' methods have changed since."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "thomas-2019-basic-account-security-1",
+     "statement": "An SMS code sent to a recovery phone number blocked 100% of automated bots, 96% of bulk phishing attacks and 76% of targeted attacks; on-device prompts blocked 100%, 99% and 90%.",
+     "question": "How should a family secure its accounts?",
+     "population": "Google account sign-in attempts",
+     "geography": "International",
+     "period": "Published May 2019",
+     "locator": "Blog post, 17 May 2019",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the blog post on 20 Dec 2026."
+      }
+     ],
+     "ben": null,
+     "denominator": "Takeover attempts on Google accounts in the study (the post doesn't give the number)",
+     "figure": {
+      "value": 76,
+      "unit": "%",
+      "of": "of targeted attacks blocked by an SMS code"
+     },
+     "certainty": "limited",
+     "certaintyWhy": "Company figures from one service, published without peer review."
+    }
+   ],
+   "keyClaim": "thomas-2019-basic-account-security-1"
+  },
+  {
+   "id": "ofcom-2026-childrens-online-experiences",
+   "title": "Younger phone owners, the rise of AI, and consumption over creation: our latest look at UK children's media lives",
+   "publisher": "Ofcom",
+   "published": "2026-05-21",
+   "url": "https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives",
+   "kind": "survey",
+   "where": "United Kingdom",
+   "method": "Ofcom's summary of its 2026 Children's Online Experiences research, from surveys of UK children and parents.",
+   "topics": [
+    "family-media-plans",
+    "ai-chatbots"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "survey",
+   "country": "United Kingdom",
+   "headline": "Phone ownership jumps as UK children start secondary school, and more than half of children now use AI.",
+   "authors": "Ofcom",
+   "venue": "Ofcom",
+   "caveats": [
+    "Read from Ofcom's summary article, not the full report.",
+    "Based on what children and parents told researchers."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ofcom-2026-childrens-online-experiences-1",
+     "statement": "Ofcom found phone ownership rises from 56% of 10-year-olds to 83% of 11-year-olds, and that 56% of 8 to 17-year-olds use AI, rising to 66% of 16 to 17-year-olds.",
+     "question": "Do family rules and later first phones help?",
+     "population": "UK children aged 8 to 17",
+     "geography": "United Kingdom",
+     "period": "Published 21 May 2026",
+     "locator": "News article, 21 May 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against Ofcom's summary article on 20 Dec 2026; full report not read."
+      }
+     ],
+     "ben": null,
+     "denominator": "UK children surveyed by Ofcom (the summary doesn't give the sample size)",
+     "figure": {
+      "value": 83,
+      "unit": "%",
+      "of": "of 11-year-olds own a phone"
+     },
+     "certainty": "strong",
+     "certaintyWhy": "Large regular national surveys by the regulator, though self-reported."
+    }
+   ],
+   "keyClaim": "ofcom-2026-childrens-online-experiences-1"
+  },
+  {
+   "id": "esafety-2026-talking-to-machines",
+   "title": "Talking to machines: Children's experiences with AI assistants and companions",
+   "publisher": "eSafety Commissioner",
+   "published": "2026-08-01",
+   "url": "https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions",
+   "kind": "survey",
+   "where": "Australia",
+   "method": "An online survey of 1,950 children aged 10 to 17 in Australia, run from February to March 2026.",
+   "topics": [
+    "ai-chatbots",
+    "ai-companions"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "survey",
+   "country": "Australia",
+   "headline": "Most Australian children aged ten to seventeen have used an AI assistant, and one in five users had an exchange that may have been inappropriate or harmful.",
+   "authors": "eSafety Commissioner",
+   "venue": "eSafety Commissioner",
+   "caveats": [
+    "Australian children; patterns in the UK may differ.",
+    "Based on what children reported in an online survey."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "esafety-2026-talking-to-machines-1",
+     "statement": "78% of children aged 10 to 17 had used an AI assistant and 8% an AI companion; 20% of those who had used one had potentially inappropriate or harmful interactions.",
+     "question": "How are children using AI chatbots?",
+     "population": "Children aged 10 to 17 in Australia",
+     "geography": "Australia",
+     "period": "Survey February to March 2026; report August 2026",
+     "locator": "Report summary page and key findings",
+     "sourceVersion": "Report, August 2026",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against eSafety's research page and the report's key findings on 20 Dec 2026."
+      }
+     ],
+     "ben": null,
+     "denominator": "1,539 children who had used an AI assistant or companion",
+     "figure": {
+      "value": 20,
+      "unit": "%",
+      "of": "of users had potentially inappropriate or harmful interactions"
+     },
+     "certainty": "limited",
+     "certaintyWhy": "One national online survey in another country, self-reported."
+    }
+   ],
+   "sample": {
+    "n": 1950,
+    "unit": "children aged 10 to 17"
+   },
+   "keyClaim": "esafety-2026-talking-to-machines-1"
+  },
+  {
+   "id": "esafety-2026-who-knows-who-helps",
+   "title": "Who knows, who helps: children's help-seeking after harmful online experiences",
+   "publisher": "eSafety Commissioner",
+   "published": "2026-10-01",
+   "url": "https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
+   "kind": "survey",
+   "where": "Australia",
+   "method": "eSafety's Keeping Kids Safe Online survey of 3,454 children aged 10 to 17 and a parent or carer, run from December 2024 to February 2025.",
+   "topics": [
+    "talking-with-children",
+    "cyberbullying"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "survey",
+   "country": "Australia",
+   "headline": "Fewer than half of Australian children who had a harmful experience online talked to anyone about it, and they told more often when parents invited them to.",
+   "authors": "eSafety Commissioner",
+   "venue": "eSafety Commissioner",
+   "caveats": [
+    "Australian children; patterns in the UK may differ.",
+    "Based on what children and parents reported.",
+    "Fieldwork ended in February 2025."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "esafety-2026-who-knows-who-helps-1",
+     "statement": "In a national survey of 3,454 children aged 10 to 17, under half spoke with someone after their most recent or most impactful harmful online experience, and children whose parents encouraged them to talk about unsafe situations were more likely to tell.",
+     "question": "Does talking about life online make a difference?",
+     "population": "Children aged 10 to 17 in Australia and their parents or carers",
+     "geography": "Australia",
+     "period": "Fieldwork December 2024 to February 2025",
+     "locator": "Research summary page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against eSafety's research summary page on 20 Dec 2026; full report not read."
+      }
+     ],
+     "ben": null,
+     "denominator": "3,454 children aged 10 to 17",
+     "certainty": "limited",
+     "certaintyWhy": "One national survey in another country; it shows an association, not a cause."
+    }
+   ],
+   "sample": {
+    "n": 3454,
+    "unit": "children aged 10 to 17"
+   },
+   "keyClaim": "esafety-2026-who-knows-who-helps-1"
+  }
+ ]
+}
