@@ -104,7 +104,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
   if (!options.only || options.only === "confirmations") {
     const bought = await rpc<NoticeDates & { user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
-      key: string; refunded: boolean; membership: string; membership_until: string | null;
+      key: string; refunded: boolean; membership: string; membership_until: string | null; upgrade_family_end: string | null;
       start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
@@ -191,13 +191,15 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 const membershipState = (v: string | null | undefined) =>
   v === "ended" || v === "ending" || v === "collecting" || v === "family_restored" ? v : "renews" as const;
 
-/** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
+/** The confirmation for a first payment or a Family Plus upgrade. */
 export function confirmationFor(origin: string, r: NoticeDates & { plan: string; amount_pence: number; paid_at: string; renews_at: string;
+  upgrade_family_end?: string | null;
   refunded?: boolean; membership?: string | null; membership_until?: string | null; start_wording: string | null; start_requested_at: string | null },
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
     renewalPence: expectedPence(p), refunded: r.refunded === true,
+    upgradeFamilyEnd: r.upgrade_family_end ? new Date(r.upgrade_family_end) : undefined,
     membership: { state: membershipState(r.membership), until: r.membership_until ? new Date(r.membership_until) : null },
     ...noticeTiming(r, basis),
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });

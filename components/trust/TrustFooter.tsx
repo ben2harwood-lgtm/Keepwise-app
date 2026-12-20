@@ -1,0 +1,55 @@
+import React from "react";
+import Link from "next/link";
+import { company } from "../../lib/company";
+import { servedPath } from "../../lib/release";
+import { trustClaim } from "../../lib/trust/claims";
+import { freshnessSummary } from "../../lib/trust/freshness";
+import { checkedLabel, recordedDay } from "../guides/GuideLabels";
+
+const corrections = "Report a mistake / see corrections";
+const sources = "Sources checked [date]";
+
+// Exact review copy for the register, pending the certificate check. Only the matching
+// company.ts values can render. The alternative jurisdiction is not a fallback.
+// KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736
+// KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736
+function CompanyFacts({ surface }: { surface: string }) {
+  const { tradingName, legalName, number, registeredOffice, contactEmail } = company;
+  const line = `${tradingName} is a trading name of ${legalName}, registered in England, no. ${number}`;
+  if (!trustClaim(line, surface) || !trustClaim(contactEmail, surface)) return null;
+  return (
+    <p>
+      {line} · <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      {surface !== "footer" && trustClaim(registeredOffice, surface) && <>
+        <br />Registered office · {registeredOffice}
+      </>}
+    </p>
+  );
+}
+
+function SourceDate() {
+  if (!trustClaim(sources, "footer")) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(recordedDay).sort().at(-1);
+  if (!latest) return null;
+  return (
+    <> · <Link href="/trust/freshness">Sources checked <time dateTime={latest}>{checkedLabel(latest)}</time></Link></>
+  );
+}
+
+export type CompanySurface = "/about" | "/checkout/[tier]" | "/terms";
+
+export function TrustFooter({ surface }: { surface?: CompanySurface }) {
+  const about = servedPath("/about");
+  if (!about) return null;
+  return (
+    <div className="container mt-4 break-words">
+      <p>
+        <Link href={about}>Who is behind KeepWise</Link>
+        <SourceDate />
+        {trustClaim(corrections, "footer") && <> · <Link href="/trust/corrections">{corrections}</Link></>}
+      </p>
+      <CompanyFacts surface={surface ?? "footer"} />
+    </div>
+  );
+}

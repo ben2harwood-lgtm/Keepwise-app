@@ -7,10 +7,10 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { gbpPence, plans, type Plan } from "../pricing";
-import { legal, sellerDisclosure, syncLive } from "../legal";
+import { legal, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
-import { START_NOW_VERSIONS } from "../checkout";
+import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
@@ -115,10 +115,11 @@ export interface CoolingOffFacts extends NoticeTiming {
 
 /** Mail and downloadable copies use the same rule as the account. */
 function noticeDeadlines(f: ConfirmationFacts | CoolingOffFacts) {
-  const renewal = "renewedAt" in f;
-  const start = renewal ? f.renewedAt : f.paidAt;
+  // Like kwn_payment_dates, treat the upgrade as a renewal at capture within the original contract.
+  const renewal = "renewedAt" in f || !!f.upgradeFamilyEnd;
+  const start = "renewedAt" in f ? f.renewedAt : f.paidAt;
   const asOf = f.asOf ?? f.deliveredAt;
-  const ends = cancelDeadlines({ plan: f.plan, contractMade: f.contractMade, renewal, renewedAt: renewal ? f.renewedAt : undefined,
+  const ends = cancelDeadlines({ plan: f.plan, contractMade: f.contractMade, renewal, renewedAt: renewal ? start : undefined,
     paidAt: f.paidAt ?? start, dispatchedAt: f.dispatchedAt ?? asOf, cancelInfoAt: f.deliveredAt, infoDutyMet: f.infoDutyMet });
   const cutoff = ukDay(startOfUkDay(ends.correctionLastDay));
   return {
@@ -186,6 +187,8 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
 }
 
 export interface ConfirmationFacts extends NoticeTiming {
+  /** Original paid-through date of the credited Family invoice, only for an upgrade. */
+  upgradeFamilyEnd?: Date;
   contractMade?: Date;
   origin: string; plan: Plan; paidAt: Date; pence: number; renewsAt: Date; renewalPence: number;
   /** The start-straight-away request recorded at checkout: which wording version, and when. Null if none is on file. */
@@ -225,7 +228,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const paid = ukDay(f.paidAt); const price = gbpPence(f.pence);
   const contract = f.contractMade ?? f.paidAt;
   const { fixed, extended, lawDay, promiseDay: lastDay, lawExpired, expired, laterArrival } = noticeDeadlines(f);
-  const legalDeadline = `${extended ? "Your legal cancellation period has been extended. " : ""}The last day to cancel under the law ${lawExpired ? "was" : "is"} ${lawDay} (UK time).`;
+  const legalDeadline = lawDay ? `${extended ? "Your legal cancellation period has been extended. " : ""}The last day to cancel under the law ${lawExpired ? "was" : "is"} ${lawDay} (UK time). ` : "";
   const late = ukDate(f.deliveredAt) > ukDate(f.paidAt);
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
   const monthly = plans[f.plan].interval === "month"; const every = monthly ? "month" : "year";
@@ -240,7 +243,16 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];
-  const storage: Block = { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""} You need an up-to-date web browser and an internet connection to use the library.` };
+  const conditions: Block[] = [
+    { p: `${paymentMethod} The first payment covers ${monthly ? "one calendar month" : "365 days"}. ${MINIMUM_COMMITMENT}` },
+    { p: `${PRICE_CHANGES} ${CANCEL_NOTICE}` },
+    { p: `${supplyLimits} ${libraryRequirements}` },
+  ];
+  const rights: Block[] = [
+    { link: `${f.origin}/terms#cancelling`, label: "Full cancellation and refund terms" },
+    { link: `${f.origin}/terms#consumer-rights`, label: "Your consumer rights" },
+  ];
+  const storage: Block = { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""}` };
   const notThis: Block = { p: "What KeepWise is not: it is not monitoring software, not emergency help, and not legal, medical or safeguarding advice. If a child is in immediate danger, call 999." };
   const renewalRight = !monthly && underDmcc(contract)
     ? " Because you bought on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back."
@@ -260,14 +272,16 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       { p: `${outcome} If a renewal payment was taken while the refund was going through, we refund that too.`, strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
       { p: `What you bought: ${MEMBERSHIP_INCLUDES}` },
+      ...conditions,
       storage,
       notThis,
       { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.` },
       ...request,
-      { p: `${legalDeadline} Under our promise you could cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time), for a full refund, by choosing "Refund this payment" on your account page, or by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}.` },
+      { p: `${legalDeadline}Under our promise you could cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time), for a full refund, by choosing "Refund this payment" on your account page, or by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}.` },
       { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${ukDay(contract)}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
       { p: `After each ${monthly ? "renewal" : "yearly renewal"}: we promise 14 days to cancel it for a full refund of that renewal.${renewalRight} All of this is on top of your rights under UK consumer law.` },
       { p: `Complaints: if something is wrong, email ${legal.supportEmail}, or write to ${legal.name}, ${legal.address}, and tell us what happened. We will look into it and reply. Our terms are at ${f.origin}/terms.` },
+      ...rights,
     );
     return render("Your KeepWise membership: your record of purchase", "Your membership record", body,
       footer("We send this so you have a record of your purchase and its refund. Please keep it."));
@@ -280,9 +294,10 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   if (standing) body.push({ p: `${standing} The rest of this email is your contract as it was when you paid.`, strong: true });
   body.push(
     { p: `What you have bought: ${MEMBERSHIP_INCLUDES}` },
+    ...conditions,
     storage,
     notThis,
-    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. ${reminders} If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
+    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} unless you cancel. ${reminders}` },
     { p: `Cancel any time, in one step, from your account page. Your membership then runs to ${renews} and is not renewed.` },
     { p: "Your right to cancel", strong: true },
     ...request,
@@ -291,15 +306,18 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     const outcome = fixed
       ? "We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended"
       : "The refund period under our promise ended";
-    body.push({ p: `${outcome} at the end of ${lastDay} (UK time). ${legalDeadline} If you think you should have your money back, email ${legal.supportEmail}.`, strong: true });
+    body.push({ p: `${outcome} at the end of ${lastDay} (UK time). ${legalDeadline}If you think you should have your money back, email ${legal.supportEmail}.`, strong: true });
   } else {
     if (late && !fixed) body.push({ p: `Under our promise, your 14 days to cancel run from ${ukDay(f.deliveredAt)}.` });
     const deadline = fixed
-      ? `${legalDeadline} Under our promise, you can cancel without giving any reason until the end of ${lastDay} (UK time).`
-      : `${legalDeadline} ${acknowledged ? "Our own promise still applies: you" : "Under our promise, you"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time).${laterArrival}`;
+      ? `${legalDeadline}Under our promise, you can cancel without giving any reason until the end of ${lastDay} (UK time).`
+      : `${legalDeadline}${acknowledged ? "Our own promise still applies: you" : "Under our promise, you"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time).${laterArrival}`;
+    const outcome = f.upgradeFamilyEnd
+      ? `. A full refund ends Family Plus straight away. If your Family payment is still eligible for a refund when we refund Plus and your original Family period is still running, your Family access continues until ${ukDay(f.upgradeFamilyEnd)} and will not renew. Otherwise your membership ends straight away.`
+      : ", and your membership ends straight away.";
     body.push(
-      { p: `${deadline} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
-      { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message by the end of ${lastDay} or any later date under our promise. You can use the form below, but you don't have to.` },
+      { p: `${deadline} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with${outcome} Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+      { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message by the end of ${lastDay}${laterArrival ? " or any later date under our promise" : ""}. You can use the form below, but you don't have to.` },
     );
   }
   body.push(
@@ -307,6 +325,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${ukDay(contract)}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
     { p: `We promise the same 14 days after every ${monthly ? "renewal" : "yearly renewal"}: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full.${renewalRight} All of this is on top of your rights under UK consumer law. Our full terms are at ${f.origin}/terms.` },
     { p: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.` },
+    ...rights,
   );
   return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, "Your membership has started", body,
     footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
