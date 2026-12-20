@@ -8130,6 +8130,38 @@
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
       "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2869",
+      "wording": "Leave the chat and phone your friend on the number you already had. Check the details before you pay",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "CLM-2855 and content/sources/11/SRC-11-INVOICE.json cover checking changed payment details by phone using a known number.",
+      "scope": "Correct choice for the fictional group trip payment request.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2870",
+      "wording": "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "The fictional group trip exercise considers a takeover of the friend’s chat account. A voice note stays in that chat. CLM-2855 covers the independent phone check.",
+      "scope": "Feedback for the correct choice in the group trip payment exercise.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
     }
   ]
 }

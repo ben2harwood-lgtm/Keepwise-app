@@ -126,7 +126,7 @@ export const L1_17_18: Activity[] = [{
     { kind: "choice", title: "A friend’s new account", lead: "Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account.", message: { from: "Friend organising the trip (made up)", text: "sorry, my banking app is playing up. can everyone send the £60 to my mum’s account instead? details below" }, options: [
       hmm("Reply in the chat: “is this really you?”", "A fair question, but a taken-over account answers “yes”. Use a way that isn’t this chat."),
       no("Pay it, because it’s a friend and you know their mum very well and the amount is small", "A friend’s account can be taken over, and then the message comes from them. A call settles it."),
-      ok("Call or voice-note the number you already have for your friend, and ask them", "Yes. Hearing them is a check the chat can’t give. If they say it isn’t them, tell the others."),
+      ok("Leave the chat and phone your friend on the number you already had. Check the details before you pay", "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult how you’d check a message that asks you to pay a different account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
     end("write down the real phone number for three people or firms you pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Come back next month and see if the numbers still work. Nothing is stored."]),

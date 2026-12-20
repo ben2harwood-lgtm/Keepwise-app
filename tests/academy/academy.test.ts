@@ -79,6 +79,19 @@ describe("academy progress record", () => {
 });
 
 describe("academy tracks", () => {
+  it("requires a phone call outside the chat before paying a friend’s new account", () => {
+    const { track, activity } = findActivity("17-18", "new-bank-details")!;
+    const trip = activityRoute(track, activity).steps.find((step) => step.title === "A friend’s new account");
+    if (trip?.kind !== "choice") throw new Error("Missing group trip choice");
+
+    const accepted = trip.options.filter((option) => option.outcome === "next");
+    expect(accepted).toHaveLength(1);
+    const [answer] = accepted;
+    expect(answer.playerLabel ?? answer.label).not.toMatch(/voice[- ]?note/i);
+    expect(answer.playerLabel ?? answer.label).toMatch(/leave the chat and phone your friend on the number you already had/i);
+    expect(answer.feedback).toMatch(/voice note.*could reach whoever took over the account/i);
+  });
+
   it.each([
     ["13-14", "read-the-address", "https://starlight.example.tickets-now.example/student", "tickets-now.example"],
     ["15-16", "scan-before-you-open", "https://win-fest-tickets.example/enter", "win-fest-tickets.example"],
