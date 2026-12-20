@@ -7,6 +7,9 @@ import type { AccountPurchase } from "../lib/billing/account";
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
+vi.mock("../lib/billing/founding", async original => ({
+  ...await original<typeof import("../lib/billing/founding")>(), foundingEnds: vi.fn(),
+}));
 vi.mock("../lib/billing/account", async (original) => ({
   ...(await original<typeof import("../lib/billing/account")>()), accountPurchases: vi.fn(),
 }));
@@ -19,6 +22,7 @@ vi.mock("../lib/billing/membership-account", async (original) => ({
 import { confirmationWaitingFor } from "../lib/notices/waiting";
 import { getAdultSession } from "../lib/auth/session";
 import { accountPurchases } from "../lib/billing/account";
+import { foundingEnds } from "../lib/billing/founding";
 import { localBillingRequest, localBillingUrl } from "../lib/billing/local";
 import { memberSubscription, type MemberSubscription } from "../lib/billing/membership-account";
 import { membershipState } from "../lib/billing/membership-state";
@@ -235,6 +239,33 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("at £99 a year");
   });
   const expired = sub({ currentPeriodEnd: expiresNow, payments: [{ ...sub().payments[0], periodEnd: expiresNow }] });
+  it.each([
+    ["2027-06-06T12:00:00.000Z", "Your gift covers library access until 6 June 2027."],
+    ["2027-06-03T12:00:00.000Z", "Your free Founding Families year runs until 3 June 2027."],
+  ])("shows the selected access end %s on the account, plan and dashboard", async (accessEndsAt, message) => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    vi.mocked(foundingEnds).mockResolvedValue("2027-06-03T13:00:00+01:00");
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt });
+    const html = await account();
+    expect(html).toContain(message);
+    for (const page of [html, ...await memberPages()]) {
+      expect(page).toContain(message);
+      if (accessEndsAt.startsWith("2027-06-03")) expect(page).not.toContain("Your gift covers");
+      expect(page).not.toContain('href="/checkout/');
+    }
+  });
+
+  it("r0m keeps a one-off member's end date without a renewal checkout", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    signIn({ ...member, accessEndsAt: "2027-06-06T12:00:00Z" });
+    for (const page of await memberPages()) {
+      expect(page).toContain("Your library access runs until 6 June 2027.");
+      expect(page).not.toContain('href="/checkout/');
+    }
+  });
+
   it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
     signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });
     vi.mocked(accountPurchases).mockResolvedValue([]);

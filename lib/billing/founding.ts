@@ -33,6 +33,11 @@ export async function foundingEnds(db: SupabaseClient, adult: string, now = new 
   return data?.ends_at ?? null;
 }
 
+/** Both windows set viaGift. Only a later gift can extend the selected window beyond an active grant. */
+export function giftCoversAccess(accessEnd: string, foundingEnd: string | null): boolean {
+  return !foundingEnd || Date.parse(accessEnd) > Date.parse(foundingEnd);
+}
+
 /** Plain-language terms shown beside the code box. Free, invited, ends by itself, never a charge. */
 export const FOUNDING_TERMS = [
   "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",

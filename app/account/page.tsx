@@ -7,7 +7,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
-import { foundingEnds, foundingOpen } from "../../lib/billing/founding";
+import { foundingEnds, foundingOpen, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
@@ -177,7 +177,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
-    {!founding && session.user.viaGift && session.user.accessEndsAt &&
+    {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
       {purchases.length === 0 && salesShown() && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}

@@ -5,7 +5,7 @@ import { readOwnMembership } from "../lib/billing/standing";
 import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
-import { foundingEnds, foundingOpen } from "../lib/billing/founding";
+import { foundingEnds, foundingOpen, giftCoversAccess } from "../lib/billing/founding";
 import { salesShown } from "../lib/release";
 
 /** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
@@ -17,9 +17,10 @@ export async function renewalNotice(user: AccessUser | null) {
   } else {
     const db = getDb();
     if (!db) return null;
-    try { state = (await readOwnMembership(db, user)).state; }
-    catch { return null; }
-    if (!sub && user.hasSubscriptionWindow) {
+    const own = await readOwnMembership(db, user).catch(() => null);
+    if (!own) return null;
+    state = own.state;
+    if (!own.sub && user.hasSubscriptionWindow) {
       return <p data-membership-end><Link href="/account">Go to your account</Link></p>;
     }
   }
@@ -28,7 +29,7 @@ export async function renewalNotice(user: AccessUser | null) {
     if (foundingOpen()) {
       const db = getDb();
       const founding = db ? await foundingEnds(db, user.id).catch(() => null) : null;
-      if (founding) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
+      if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
     }
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
@@ -39,7 +40,7 @@ export async function renewalNotice(user: AccessUser | null) {
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     {state.kind === "active" && state.source === "automatic" && <><strong>Household membership</strong> </>}{state.message}
     {state.control && <> <Link href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
-    {"canRenew" in state && state.canRenew &&
+    {salesShown() && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
   </p>;
 }
