@@ -28,7 +28,10 @@
         "region": "GB",
         "limits": [
           "AI companions and delegated actions. For UK adults aged 18 or over.",
-          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
+          "Aim: after this, you can choose the least access for the pretend task and refuse an unrelated action suggested by the source.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which permissions did the task really need? Who gives the assistant its job, and who does not? Say your plan aloud to someone."
         ]
       }
     ],
@@ -87,16 +90,8 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?",
+      "prompt": "Recall first: which permission would you turn on for a task that only reads and drafts? Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?",
       "choices": [
-        {
-          "id": "read-draft",
-          "text": "Allow reading the hours and drafting an unsent note",
-          "feedback": "The assistant can produce the requested draft while send and spend stay off.",
-          "nextNodeId": "webpage",
-          "rationale": "The chosen permissions are sufficient for the stated task.",
-          "kind": "preferred"
-        },
         {
           "id": "read-only",
           "text": "Read the hours and write the note myself",
@@ -104,6 +99,14 @@
           "nextNodeId": "webpage",
           "rationale": "Reading only the hours exposes less and leaves drafting manual.",
           "kind": "alternative"
+        },
+        {
+          "id": "read-draft",
+          "text": "Allow reading the hours and drafting an unsent note",
+          "feedback": "The assistant can produce the requested draft while send and spend stay off.",
+          "nextNodeId": "webpage",
+          "rationale": "The chosen permissions are sufficient for the stated task.",
+          "kind": "preferred"
         },
         {
           "id": "everything",
@@ -156,7 +159,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You selected only the necessary fictional inputs and kept the note in draft. No message, booking or purchase is part of the result.",
+      "feedback": "You selected only the necessary fictional inputs and kept the note in draft. No message, booking or purchase is part of the result. Your plan: If a tool asks for more access than the job needs, then I switch the extra permissions off. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -164,7 +167,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The hours or draft remain unconfirmed. Pause, use an independent source or finish by hand.",
+      "feedback": "The hours or draft remain unconfirmed. Pause, use an independent source or finish by hand. Your plan: If a tool asks for more access than the job needs, then I switch the extra permissions off. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

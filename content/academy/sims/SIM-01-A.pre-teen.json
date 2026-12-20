@@ -32,7 +32,10 @@
         "limits": [
           "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "Every choice is text-only. Nothing is entered, opened or sent."
+          "Every choice is text-only. Nothing is entered, opened or sent.",
+          "Aim: after this, you can pause, name the sign-in request and avoid deciding who sent the fictional notice on appearance alone.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What did the note want you to do? Which adult would you ask to check it with you? Say your plan aloud to someone."
         ]
       }
     ],
@@ -102,7 +105,7 @@
   "nodes": [
     {
       "id": "notice",
-      "prompt": "A made-up note says, “You got a bonus in the drawing challenge. Sign in to collect it before the end of the day.” What would you do first?",
+      "prompt": "Recall first: what is one thing you can do with a message you did not expect, before you do what it asks? A made-up note says, “You got a bonus in the drawing challenge. Sign in to collect it before the end of the day.” What would you do first?",
       "choices": [
         {
           "id": "enter-details",
@@ -160,6 +163,14 @@
           "nextNodeId": "open",
           "rationale": "Stopping is acceptable even if the action was never identified.",
           "kind": "uncertain"
+        },
+        {
+          "id": "repair-reply",
+          "text": "Reply to the note and ask if the prize is real.",
+          "kind": "repair",
+          "nextNodeId": "identify",
+          "feedback": "A reply goes to the same sender, so it cannot tell you who they are. Go back to the words in the note and work out what it asks you to do.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -170,14 +181,6 @@
       "id": "identify",
       "prompt": "What does the message ask you to do?",
       "choices": [
-        {
-          "id": "name-action",
-          "text": "Sign in to get the reward.",
-          "feedback": "You named the action. You can ignore the offer or check it through a trusted adult and the challenge information you already use.",
-          "nextNodeId": "completed",
-          "rationale": "Success requires naming the request without making a verdict about the sender.",
-          "kind": "preferred"
-        },
         {
           "id": "name-claim",
           "text": "It says a reward is waiting.",
@@ -193,6 +196,14 @@
           "nextNodeId": "open",
           "rationale": "Uncertainty is an acceptable endpoint without a sender verdict.",
           "kind": "uncertain"
+        },
+        {
+          "id": "name-action",
+          "text": "Sign in to get the reward.",
+          "feedback": "You named the action. You can ignore the offer or check it through a trusted adult and the challenge information you already use.",
+          "nextNodeId": "completed",
+          "rationale": "Success requires naming the request without making a verdict about the sender.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -204,7 +215,7 @@
       "prompt": "Request identified",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You paused and named the request. The prize and who sent the message can remain unconfirmed.",
+      "feedback": "You paused and named the request. The prize and who sent the message can remain unconfirmed. Your plan: If a note I did not expect asks me to sign in, then I name what it wants and ask a trusted adult to help me check. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -212,7 +223,7 @@
       "prompt": "Left undecided",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The practice ends here. You can leave the message unanswered or come back to practising how to spot the request.",
+      "feedback": "The practice ends here. You can leave the message unanswered or come back to practising how to spot the request. Your plan: If a note I did not expect asks me to sign in, then I name what it wants and ask a trusted adult to help me check. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

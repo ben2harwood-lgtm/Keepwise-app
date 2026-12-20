@@ -33,7 +33,10 @@
         "limits": [
           "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
           "Use the fictional practice material. Pause, skip or leave at any point.",
-          "The fictional scene describes an ordinary mix-up and gives no personal details. The paper rehearsal is the lower-intensity option."
+          "The fictional scene describes an ordinary mix-up and gives no personal details. The paper rehearsal is the lower-intensity option.",
+          "Aim: after this, you can offer a listening response and choose an appropriate route to further support.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What did you say to your friend? Who is an adult you could go to with them? Say your plan aloud to someone."
         ]
       }
     ],
@@ -137,7 +140,7 @@
   "nodes": [
     {
       "id": "notice",
-      "prompt": "In a fictional shared drawing activity, a friend says to the group, “My drawing vanished. I’m upset.” The example ends there. What could you say?",
+      "prompt": "Recall first: what is one line you could say to ask an adult for help? In a fictional shared drawing activity, a friend says to the group, “My drawing vanished. I’m upset.” The example ends there. What could you say?",
       "choices": [
         {
           "id": "blame",
@@ -195,6 +198,14 @@
           "nextNodeId": "help",
           "rationale": "A learner can leave without continuing the sensitive scene.",
           "kind": "uncertain"
+        },
+        {
+          "id": "repair-fix",
+          "text": "Tell your friend how to fix the drawing so they stop being upset.",
+          "kind": "uncertain",
+          "nextNodeId": "support",
+          "feedback": "Fixing can help, but your friend may want to be heard first. Try saying you are here and ask what they would like.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -205,14 +216,6 @@
       "id": "support",
       "prompt": "A trusted adult is leading the activity. You can stay with your friend for a little while. What helps next?",
       "choices": [
-        {
-          "id": "offer-together",
-          "text": "Offer to go with your friend to the adult leading the activity.",
-          "feedback": "You offered support you can give and a person who can help further.",
-          "nextNodeId": "completed",
-          "rationale": "A named role offers practical support without asking for a private account.",
-          "kind": "preferred"
-        },
         {
           "id": "own-support",
           "text": "If you are unsure what to do, ask a trusted adult for guidance.",
@@ -228,6 +231,14 @@
           "nextNodeId": "open",
           "rationale": "When no next action is agreed, keep the decision open.",
           "kind": "uncertain"
+        },
+        {
+          "id": "offer-together",
+          "text": "Offer to go with your friend to the adult leading the activity.",
+          "feedback": "You offered support you can give and a person who can help further.",
+          "nextNodeId": "completed",
+          "rationale": "A named role offers practical support without asking for a private account.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -239,7 +250,7 @@
       "prompt": "Support offered",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You demonstrated listening and a route to more help. You can be a friend and leave other decisions with an adult who can help.",
+      "feedback": "You demonstrated listening and a route to more help. You can be a friend and leave other decisions with an adult who can help. Your plan: If a friend tells me they are upset, then I say I am here and ask if they want company or an adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -247,7 +258,7 @@
       "prompt": "Left open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the decision open. If you are unsure in real life, leave the practice and speak to a trusted adult.",
+      "feedback": "You left the decision open. If you are unsure in real life, leave the practice and speak to a trusted adult. Your plan: If a friend tells me they are upset, then I say I am here and ask if they want company or an adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -255,7 +266,7 @@
       "prompt": "Leave this scene",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "You can leave, try the neutral help-seeking rehearsal, or use the separate official support route for a real concern.",
+      "feedback": "You can leave, try the neutral help-seeking rehearsal, or use the separate official support route for a real concern. Your plan: If a friend tells me they are upset, then I say I am here and ask if they want company or an adult. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
