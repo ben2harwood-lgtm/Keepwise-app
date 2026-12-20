@@ -448,8 +448,8 @@ export const ROUTES: readonly Route[] = [
             label: "Pay", outcome: "retry", feedback: `${RETRY} Your school's rules say what help counts. Who could tell you?`,
             consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."],
           },
-          hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
-            ["The messages stop.", "You still have questions about what help is allowed."]),
+          ok("Ignore it and block the sender, then carry on with my coursework", "Yes. You keep your money and do your own work.",
+            ["You block the sender.", "You go back to your own notes."]),
         ],
       },
       {

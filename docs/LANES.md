@@ -73,7 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
-| `claude/course-sessions-1-3-s1x` (PR 341) | Team 8 Content | Codex (repair) | 2 | Round 1 clarifies the milk errand and history briefing choices. Wording pending Ben. |
+| `claude/course-sessions-1-3-s1x` (PR 341) | Team 8 Content | Codex (repair) | 2 | Round 1 clarifies the milk errand and history briefing choices. Round 2 accepts blocking the coursework offer and doing your own work. Wording pending Ben. |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

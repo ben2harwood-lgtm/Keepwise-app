@@ -9,6 +9,18 @@ import { claims } from "../../content/claims/register.json";
 const ALL = { "the-voice-and-the-ask": S1, ...Object.fromEntries(Object.entries(SESSION_ROUTES).map(([k, v]) => [k, v.routes])) };
 const practice = claims.find(c => c.id === "CLM-171");
 
+it("accepts blocking the coursework offer or asking a teacher, and rewinds payment", () => {
+  const step = S1.find(r => r.id === "hard-cases")!.steps.find(s => s.kind === "choice" && s.message?.text.includes("English coursework"));
+  if (step?.kind !== "choice") throw Error("Missing coursework offer");
+  const block = step.options.find(o => o.label.includes("block the sender"))!;
+  expect(block.outcome).toBe("next");
+  expect(block.feedback).toContain("your own work");
+  expect(block.consequence).toEqual(["You block the sender.", "You go back to your own notes."]);
+  expect(claims.find(c => c.wording === block.feedback)?.status).toBe("pending-ben");
+  expect(step.options.find(o => o.label.includes("ask a teacher"))?.outcome).toBe("next");
+  expect(step.options.find(o => o.label === "Pay")?.outcome).toBe("retry");
+});
+
 it("accepts an ordinary reply about the milk and distinguishes asking for proof of identity", () => {
   const step = S1.find(r => r.id === "hard-cases")!.steps.find(s => s.kind === "choice" && s.message?.text.includes("milk"));
   if (step?.kind !== "choice") throw Error("Missing milk errand");

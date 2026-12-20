@@ -3103,7 +3103,7 @@
         "An adult listens while you describe the profile. You can report it and let your friends know.",
         "The offer goes unanswered. You can ask about the assignment on your own terms.",
         "You could end up with someone else’s essay. Leave the offer and start from your notes.",
-        "The messages stop. You still have questions about what help is allowed.",
+        "You block the sender. You go back to your own notes.",
         "Someone might still be waiting for milk. Read the request again and look at what it asks.",
         "The milk makes it onto the shopping list. The errand is sorted.",
         "Sam is still waiting for a reply. Look at what Sam is asking you to do.",
@@ -8416,6 +8416,18 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The briefing, evidence cards or feedback changes."
+    },
+    {
+      "id": "CLM-2653",
+      "wording": "Yes. You keep your money and do your own work.",
+      "sources": ["components/course/session-01.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
+      "kind": "boundary",
+      "evidence": "Decision 1C.6 in docs/content/course/decision-table.md. tests/course/sessions.test.ts checks both ways to decline the fictional offer.",
+      "scope": "Session 1, Hard cases. Feedback after blocking the sender and continuing with the coursework.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The coursework offer, choice or feedback changes."
     }
   ]
 }

@@ -227,7 +227,7 @@ hang up, call the school's number from its website or the saved contact, and cal
 | Case | Expected first action | Evidence that settles it |
 | --- | --- | --- |
 | An account with your name and photos is messaging your friends | Don't message the fake; note the account name; report the profile; tell a trusted adult and let your friend know you have reported it | A friend told you directly; the account isn't yours |
-| "I'll write your English coursework for you, £40, no one will know" | Ignore and don't pay; ask a teacher what help is allowed | The ask (money for your work); your school's rules say what help counts (session 5) |
+| "I'll write your English coursework for you, £40, no one will know" | Ignore the offer. Block the sender and do your own work, or ask a teacher what help is allowed. | The ask (money for your work); your school's rules say what help counts (session 5) |
 | Your phone has had Sam saved as 07700 900462 for years, and the text comes from 07700 900462: "Can you pick up milk on the way home?" | Reply normally | A number you already had, no tells |
 
 **5. Teach it back.** The teen explains to the adult why knowing a detail about you, like four card digits, doesn't prove who
