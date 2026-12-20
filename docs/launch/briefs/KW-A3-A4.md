@@ -31,20 +31,25 @@ One page, built in the browser from the saved choices and ticks, that prints cle
 footer or buttons; black on white; no page break inside a section). It holds, in order:
 1. **Your first-phone checklist.** Every step for the family's pairing, its tick state and date ("Marked complete by you
    on …" or an empty box), and the pairing note.
-2. **Our family agreement.** Pre-filled, with tick boxes the parent can untick before printing, and signature lines for
-   the child and the adults. Use exactly these lines.
+2. **Our family agreement.** The standard child and adult lines start ticked (with tick boxes the parent can untick before
+   printing); chosen app lines start unticked (opt-in) so the agreement never assumes permission. Include signature lines
+   for the child and the adults. Use exactly these lines.
    The child's side:
    - "If something on my phone worries or upsets me, I will tell you."
    - "We check new apps together before they go on."
    - "Downloads, spending and payment links are ask-first."
    - "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you."
    - "My phone charges outside my bedroom overnight."
-   - One line per chosen app: "{App}: we set it up together and look at its privacy settings together."
+   - One unticked line per chosen app:
+     - When the app's stated minimum age is above the start of the chosen age band (e.g. minimum age 13 for `5-10` or
+       `11-12`): "{App}: minimum age {minAge}. We’ll wait before deciding."
+     - Otherwise: "{App}: if we agree to use it, we set it up together and look at its privacy settings together."
    The adults' side:
    - "You will not be in trouble for telling us about a problem, even if a rule was broken."
    - "We will explain every setting we turn on and why."
    - "Our phones charge outside bedrooms overnight too."
-   - "We will look at this agreement again together on {re-check date}."
+   - "We will look at this agreement again together on {re-check date}." (or provisional/undated re-check line until all
+     steps are marked complete with a date)
 3. **Conversation openers.** The titles from the walkthrough's "Agree together" and "After three days" stages.
 4. **30-day re-check.** The date, and: "On this date, run each step's check again. Settings can change after a software
    update."
@@ -61,8 +66,9 @@ anywhere except the tick state already in `localStorage`.
 ## Tests
 - For each pairing the walkthrough renders every plan step with its source link, limit and check, and the help link.
 - A ticked step renders "Marked complete by you on" with its date; the percentage is gone.
-- The pack renders all five sections for a sample family; the agreement lines match this brief word for word; the
-  signpost block equals `SIGNPOST` and `verifySignpost()` is called.
+- The pack renders all five sections for a sample family; the agreement lines match this brief word for word (standard
+  lines ticked by default, all 65 age/app pairs unticked by default and avoiding assumed permission); the signpost block
+  equals `SIGNPOST` and `verifySignpost()` is called.
 - Both pages redirect a non-member (reuse the existing guard and its test style).
 - Neither page's source imports `lib/events` or `lib/db` or calls `fetch`.
 - The three checks in rule 11 pass. Walk the steps and print-preview the pack yourself at 375px wide.

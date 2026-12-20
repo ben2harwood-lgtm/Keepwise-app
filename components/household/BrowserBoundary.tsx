@@ -1,0 +1,119 @@
+"use client";
+
+import React, { lazy, Suspense, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+
+// A failed connection must still leave the retry and sign-out controls available.
+const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
+// Keep the footer below the fold while a long server-rendered page streams in.
+const checking = <div role="status" style={{ minHeight: "100vh" }}>Checking saved choices…</div>;
+
+type Props = { children: React.ReactNode; checkAction: CheckSession };
+
+/** Recheck on deeper navigations that keep the same route template mounted. */
+export function BrowserBoundary(props: Props) {
+  const path = usePathname();
+  return <BrowserGate key={path} {...props} />;
+}
+
+// Server HTML contains no browser choices. Keep it in place, but hold hydration
+// (including every child's storage effects) until this navigation's check passes.
+function pageHold() {
+  let release!: () => void;
+  const checked = new Promise<void>((resolve) => { release = resolve; });
+  const Page = lazy(async () => {
+    await checked;
+    return { default: ({ children }: React.PropsWithChildren) => children };
+  });
+  return { Page, release };
+}
+
+export function BrowserGate({ children, checkAction }: Props) {
+  const [{ Page, release }] = useState(pageHold);
+  const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
+  const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
+  useEffect(() => {
+    let gone = false;
+    let timer: number | undefined;
+    let cancel: (() => void) | undefined;
+    function submit(event: SubmitEvent) {
+      if (!event.defaultPrevented && event.target instanceof HTMLFormElement &&
+          event.target.getAttribute("action") === "/auth/sign-out") beginSignOut();
+    }
+    function hide() {
+      gone = true;
+      lockBrowser();
+      document.documentElement.hidden = true;
+    }
+    function reload() {
+      hide();
+      window.location.reload();
+    }
+    function back(event: PageTransitionEvent) {
+      if (event.persisted) reload();
+    }
+    function changed(event: StorageEvent) {
+      if (event.key === OWNER_KEY || event.key === null) reload();
+    }
+    async function enter() {
+      if (gone) return;
+      const { pathname, search } = window.location;
+      const params = new URLSearchParams(search);
+      const signedOut = (pathname === "/sign-in" && params.get("signed_out") === "1") ||
+        (pathname === "/account/delete" && params.get("state") === "done");
+      const account = await openBrowser(checkAction, () => new Promise((resolve, reject) => {
+        cancel = reject;
+        setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
+      }), signedOut);
+      if (gone) return;
+      if (account === "expired") {
+        if (pathname !== "/sign-in" && pathname !== "/account/delete") {
+          setState("expired");
+          return;
+        }
+      } else if (account) timer = window.setTimeout(reload, account.expires - Date.now());
+      release();
+      setState("ready");
+    }
+    // Never revive a cached React tree.
+    window.addEventListener("submit", submit);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", back);
+    window.addEventListener("storage", changed);
+    enter().catch(() => { if (!gone) setState("blocked"); });
+    return () => {
+      gone = true;
+      cancel?.();
+      lockBrowser();
+      window.clearTimeout(timer);
+      window.removeEventListener("submit", submit);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", back);
+      window.removeEventListener("storage", changed);
+    };
+  }, [checkAction, release]);
+
+  if (!choose && (state === "checking" || state === "ready")) {
+    return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>
+      <Suspense fallback={checking}>
+        {typeof window === "undefined" ? children : <Page>{children}</Page>}
+      </Suspense>
+    </div>;
+  }
+  if (state === "blocked") return <Blocked />;
+  return <Suspense fallback={checking}>
+    <BrowserPrompt choose={choose} />
+  </Suspense>;
+}
+
+function Blocked() {
+  return <main className="section"><div className="container narrow">
+    <h1>Saved choices are unavailable</h1>
+    <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
+    <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
+    <form action="/auth/sign-out" method="post">
+      <button className="button button-secondary" type="submit">Sign out</button>
+    </form>
+  </div></main>;
+}

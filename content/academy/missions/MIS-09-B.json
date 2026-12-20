@@ -12,7 +12,8 @@
       "mis-09-b-revise-adult-commitment"
     ],
     "behaviours": [
-      "Review one adult action and agree a revised adult commitment in the existing family agreement."
+      "Review one adult action and agree a revised adult commitment in the existing family agreement.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -33,7 +34,9 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which adult commitment did you pick? What exception makes sense?"
         ]
       }
     ],
@@ -113,9 +116,14 @@
       "id": "confirm",
       "instruction": "The adult confirms their own choice in the agreement. If it is still hard to choose, keep the decision open and offer another time to talk.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the other adult or an older child in the family. Say their name aloud; do not write it down. Pick one time: at the next family meal this week. Tell them your plan: “If I break our agreement, then I say so and we talk about one change we could make.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One adult modelling commitment in the existing agreement and a date to review it.",
+  "expectedOutput": "One adult modelling commitment in the existing agreement and a date to review it. One if-then plan told to a named person at a set time.",
   "safeStop": "Pause if anyone wants to stop, or when a necessary work, care or accessibility exception is unresolved. Leave the current agreement in place until a workable update is agreed.",
   "evidence": "adult-confirmed",
   "checkId": null,

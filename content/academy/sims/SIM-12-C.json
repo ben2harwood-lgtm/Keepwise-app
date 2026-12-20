@@ -28,7 +28,10 @@
         "limits": [
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
-          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Aim: after this, you can choose a feasible fallback while leaving access and secrets with the adult.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Who was the backup in the story? What would you keep private even when you ask for help? Say your plan aloud to someone."
         ],
         "region": "GB"
       }
@@ -115,7 +118,7 @@
   "nodes": [
     {
       "id": "trip",
-      "prompt": "On a fictional trip, an adult misplaces a phone and cannot reach their usual helper. They have a preparedness card and another trusted device. Choose a next step.",
+      "prompt": "Recall first: who is the backup person in your household for a lost phone? On a fictional trip, an adult misplaces a phone and cannot reach their usual helper. They have a preparedness card and another trusted device. Choose a next step.",
       "choices": [
         {
           "id": "wait",
@@ -192,7 +195,7 @@
       "prompt": "A usable backup path",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a route the adult can use without the usual helper. The exercise did not access any account.",
+      "feedback": "You chose a route the adult can use without the usual helper. The exercise did not access any account. Your plan: If the usual helper is away and I need help with an account, then I use the agreed backup and the provider's official help. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -200,7 +203,7 @@
       "prompt": "Pause and use official guidance",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "If this resembles a real account-access problem, open the NCSC resource or the affected provider's official help.",
+      "feedback": "If this resembles a real account-access problem, open the NCSC resource or the affected provider's official help. Your plan: If the usual helper is away and I need help with an account, then I use the agreed backup and the provider's official help. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

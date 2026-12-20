@@ -39,7 +39,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can use a date and independent context to check a repost and avoid amplifying it.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did the dates tell you about the clip? What would you say to a friend who wants to forward it? Say your plan aloud to someone."
         ]
       }
     ],
@@ -123,7 +126,7 @@
   "nodes": [
     {
       "id": "repost",
-      "prompt": "Fictional news storyboard. At 0:00, volunteers move boxes outside a community hall. At 0:06, the camera pans across a yellow banner, then cuts. A 19 June repost says ‘This morning's closure’. Choose a first step.",
+      "prompt": "Recall first: what date and source would you want to see before you share a video clip? Fictional news storyboard. At 0:00, volunteers move boxes outside a community hall. At 0:06, the camera pans across a yellow banner, then cuts. A 19 June repost says ‘This morning's closure’. Choose a first step.",
       "choices": [
         {
           "id": "forward",
@@ -134,19 +137,19 @@
           "kind": "repair"
         },
         {
-          "id": "timestamp",
-          "text": "Inspect dates and what the clip actually shows",
-          "feedback": "Start by checking when the same frames appeared and what the recording date refers to.",
-          "nextNodeId": "record",
-          "rationale": "Upload time and event date are different fields.",
-          "kind": "preferred"
-        },
-        {
           "id": "original",
           "text": "Look for the source through the venue or bulletin",
           "feedback": "Use the venue log and the bulletin independently of the repost. Compare the purpose and date.",
           "nextNodeId": "record",
           "rationale": "Independent records can address the changed framing.",
+          "kind": "preferred"
+        },
+        {
+          "id": "timestamp",
+          "text": "Inspect dates and what the clip actually shows",
+          "feedback": "Start by checking when the same frames appeared and what the recording date refers to.",
+          "nextNodeId": "record",
+          "rationale": "Upload time and event date are different fields.",
           "kind": "preferred"
         },
         {
@@ -200,7 +203,7 @@
       "prompt": "The old clip cannot settle today's claim",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You can show that the clip predates the reposted claim and leave the current status pending the venue’s notice.",
+      "feedback": "You can show that the clip predates the reposted claim and leave the current status pending the venue’s notice. Your plan: If a clip claims something happened today, then I check when it was first posted and wait for a current notice before I share it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -208,7 +211,7 @@
       "prompt": "Wait without forwarding",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "If someone needs an update, say which record you found and that current status remains unconfirmed.",
+      "feedback": "If someone needs an update, say which record you found and that current status remains unconfirmed. Your plan: If a clip claims something happened today, then I check when it was first posted and wait for a current notice before I share it. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
