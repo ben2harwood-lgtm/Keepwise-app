@@ -15,6 +15,7 @@ import { legal } from "../../lib/legal";
 import { salesShown, servedPath } from "../../lib/release";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
+import { MONTHLY_BILLING } from "../../lib/offer";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
@@ -64,6 +65,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
     {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />

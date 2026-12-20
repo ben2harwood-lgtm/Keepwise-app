@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { AccessUser } from "../lib/access";
-import { memberSubscription } from "../lib/billing/membership-account";
-import { membershipState, renewalMarker } from "../lib/billing/membership-state";
+import { membershipState, renewalMarker, type MembershipState } from "../lib/billing/membership-state";
+import { readOwnMembership } from "../lib/billing/standing";
 import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
@@ -11,17 +11,18 @@ import { salesShown } from "../lib/release";
 /** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
 export async function renewalNotice(user: AccessUser | null) {
   if (!user) return null;
-  let sub = null;
-  if (!user.viaHousehold) {
+  let state: MembershipState;
+  if (user.viaHousehold) {
+    state = membershipState(user, null);
+  } else {
     const db = getDb();
     if (!db) return null;
-    try { sub = await memberSubscription(db, user); }
+    try { state = (await readOwnMembership(db, user)).state; }
     catch { return null; }
     if (!sub && user.hasSubscriptionWindow) {
       return <p data-membership-end><Link href="/account">Go to your account</Link></p>;
     }
   }
-  const state = membershipState(user, sub);
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
     // A Founding Families year is free and invited. It has its own words and never offers a purchase.
     if (foundingOpen()) {
