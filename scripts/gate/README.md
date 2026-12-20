@@ -13,6 +13,7 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 | Typecheck, tests, content lint | Green (existing `CI` workflow) | `ci.yml` |
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
+| New sentences | Every new, moved or edited sentence in a changed guide, platform page, playbook, currency page or research digest (title, summary, headings, list items, table cells) is covered by register wording that lists that file. Compared with the merge base using the same text extraction; repeats count; withdrawn wording doesn't cover. Unchanged legacy sentences are listed, never approved. | `new-sentences.mjs` |
 | Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |

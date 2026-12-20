@@ -1,5 +1,5 @@
 import React from "react";
-import { checkedLine, isApprovedStudy, type Source } from "../../lib/research/library";
+import { checkedLine, isApprovedStudy, UNDATED, type Source } from "../../lib/research/library";
 import { AGE_NAMES, designName, figureLabel, figureScale, mainClaim, studyAges } from "../../lib/research/hub";
 import { dateLabel } from "./DigestView";
 import { Strength } from "./Strength";
@@ -42,6 +42,9 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
         </div>
       )}
 
+      {/* With a certainty rating but no big number, the finding itself would otherwise never show. */}
+      {main?.certainty && !key?.figure && <p className={styles.finding}>{main.statement}</p>}
+
       {main?.certainty && (
         <div className={styles.sure}>
           <p className={styles.slotLabel}>How sure we can be</p>
@@ -64,7 +67,10 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
       <dl className={styles.who}>
         {source.sample && <div><dt>People</dt><dd>{source.sample.n.toLocaleString("en-GB")} {source.sample.unit}</dd></div>}
         {(source.country ?? source.where) && <div><dt>Where</dt><dd>{source.country ?? source.where}</dd></div>}
-        <div><dt>Published</dt><dd>{dateLabel(source.published)}</dd></div>
+        {source.published === UNDATED
+          ? source.verified && <div><dt>Checked</dt><dd>{dateLabel(source.verified.on)}</dd></div>
+          : <div><dt>Published</dt><dd>{dateLabel(source.published)}</dd></div>}
+        {source.updated && <div><dt>Updated</dt><dd>{dateLabel(source.updated)}</dd></div>}
         <div><dt>In</dt><dd>{source.venue ?? source.publisher}</dd></div>
       </dl>
 

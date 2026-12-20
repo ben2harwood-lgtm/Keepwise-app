@@ -8,6 +8,7 @@ import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import GuidesIndex from "../../app/guides/page";
 import PlatformPage from "../../app/library/platforms/[slug]/page";
+import PlatformsIndex from "../../app/library/platforms/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { GuideLabels } from "../../components/guides/GuideLabels";
 import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
@@ -24,6 +25,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+// The text a reader sees: block elements break lines, as innerText does; inline elements join their neighbours,
+// so "Set up <b>School</b>time." reads "Set up Schooltime." rather than gaining a space.
+const BLOCK = /<\/?(?:address|article|aside|blockquote|br|dd|details|div|dl|dt|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
+export function visibleCopy(html: string) {
+  return html.replace(BLOCK, "\n").replace(/<[^>]+>/g, "");
+}
+
 // Resolve the async server component before React's synchronous static render.
 async function renderGuide(guide: Guide) {
   vi.stubGlobal("React", React);
@@ -39,9 +47,7 @@ describe("catalogue evidence labels", () => {
 
   it("checks the rendered claims across every app and guide", async () => {
     function check(route: string, html: string) {
-      // Preserve block boundaries as innerText does, including the break after the site header.
-      const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
-      expect(checkRenderedClaims(route, copy, claims), route).toEqual([]);
+      expect(checkRenderedClaims(route, visibleCopy(html), claims), route).toEqual([]);
     }
     check("/guides", renderToStaticMarkup(<GuidesIndex />));
     for (const entry of getPlatformEntries()) {
@@ -59,10 +65,19 @@ describe("catalogue evidence labels", () => {
       const body = await MDXRemote(remote.props);
       vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div>{body}</div>);
       const html = renderToStaticMarkup(await PlatformPage({ params: Promise.resolve({ slug: doc.slug }) }));
-      const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
-      problems.push(...checkRenderedClaims(`/library/platforms/${doc.slug}`, copy, claims));
+      problems.push(...checkRenderedClaims(`/library/platforms/${doc.slug}`, visibleCopy(html), claims));
     }
     expect(problems).toEqual([]);
+  });
+
+  it("checks the rendered claims on the signed-in app catalogue, unfiltered", async () => {
+    const html = renderToStaticMarkup(await PlatformsIndex());
+    for (const doc of byType("platform")) expect(html, doc.slug).toContain(`/library/platforms/${doc.slug}`);
+    expect(checkRenderedClaims("/library/platforms", visibleCopy(html), claims)).toEqual([]);
+  });
+
+  it("joins inline markup without adding spaces and breaks lines at blocks", () => {
+    expect(visibleCopy("<p>Set up <b>School</b>time.</p><li>Next</li>")).toBe("\nSet up Schooltime.\n\nNext\n");
   });
 
   it("shows evidence only for guides the catalogue can open", () => {

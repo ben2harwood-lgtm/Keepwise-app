@@ -45,6 +45,14 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     }
     if (c.endsOn && c.status === "approved" && c.endsOn < today) problems.push(`${at}: expired on ${c.endsOn}; withdraw or renew`);
     if (!Array.isArray(c.sources) || c.sources.length === 0) problems.push(`${at}: list at least one source file`);
+    // "records" binds a research-library line to named records, so approving it for one card can't approve another.
+    if (c.records !== undefined) {
+      if (!Array.isArray(c.records) || c.records.length === 0) problems.push(`${at}: records must list at least one record id`);
+      else if (c.status !== "withdrawn") {
+        const texts = (c.sources ?? []).map((file) => join(root, file)).filter(existsSync).map((path) => readFileSync(path, "utf8"));
+        for (const id of c.records) if (!texts.some((t) => t.includes(`"id": "${id}"`))) problems.push(`${at}: record ${id} is not in its source files`);
+      }
+    }
     if (c.status !== "withdrawn") {
       for (const file of c.sources ?? []) {
         const path = join(root, file);

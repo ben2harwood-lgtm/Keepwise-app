@@ -51,8 +51,8 @@ function productClaims(route, copy) {
 // sentence with **bold** or a [link](...) in its source never matched the rendered page and slipped past.
 export function visibleText(text) {
   return text
-    // Link URLs may contain one level of balanced parentheses, as Markdown allows.
-    .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1")
+    // Link URLs may contain balanced parentheses (two levels deep), and a title in "double", 'single' or (round) quotes.
+    .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))*(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\)/g, "$1")
     // Inline tags add nothing to the visible text; block tags and breaks separate words.
     .replace(/<\/?(?:a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>/gi, "")
     .replace(/<\/?[A-Za-z][^>]*>/g, " ")
@@ -62,6 +62,20 @@ export function visibleText(text) {
     .replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, "$1$2");
 }
 
+// Where the wording occurs as whole words: "it resets" is not inside "the limit resets".
+const wordChar = /[\p{L}\p{N}]/u;
+function occurrences(text, wording) {
+  const found = [];
+  for (let at = text.indexOf(wording); at >= 0; at = text.indexOf(wording, at + 1)) {
+    const before = text[at - 1] ?? " ";
+    const after = text[at + wording.length] ?? " ";
+    if (wordChar.test(wording[0]) && wordChar.test(before)) continue;
+    if (wordChar.test(wording.at(-1)) && wordChar.test(after)) continue;
+    found.push(at);
+  }
+  return found;
+}
+
 export function checkRenderedClaims(route, copy, claims) {
   const text = normalise(copy);
   if (!text) return [`${route}: empty rendered page`];
@@ -69,15 +83,13 @@ export function checkRenderedClaims(route, copy, claims) {
   const spans = [];
   for (const claim of claims) {
     const wording = normalise(visibleText(claim.wording));
-    if (!wording || !text.includes(wording)) continue;
+    if (!wording || !occurrences(text, wording).length) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);
       continue;
     }
     if (!claim.surfaces?.includes(route)) continue;
-    for (let at = text.indexOf(wording); at >= 0; at = text.indexOf(wording, at + wording.length)) {
-      spans.push({ start: at, end: at + wording.length });
-    }
+    for (const at of occurrences(text, wording)) spans.push({ start: at, end: at + wording.length });
   }
 
   // Check each occurrence, not just the presence of the number somewhere in an approved sentence.

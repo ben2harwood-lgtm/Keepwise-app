@@ -95,6 +95,7 @@ export interface Source {
   id: string;
   title: string;
   publisher: string;
+  /** YYYY, YYYY-MM or YYYY-MM-DD. "undated" for a hub record whose page gives no publication date: the card then shows the check date. */
   published: string;
   updated?: string;
   url: string;
@@ -232,18 +233,39 @@ export function mainClaim(s: Source): Claim | undefined {
   return s.claims.find((c) => c.id === s.keyClaim) ?? s.claims.find((c) => c.certainty) ?? s.claims[0];
 }
 
-// An entry can cover a headline and several lines. Figures may have separate entries.
-const approvedLines = new Set(claims
-  .filter((c) => c.status === "approved" && c.surfaces?.includes("/research"))
-  .flatMap((c) => [c.wording, ...(c.lines ?? [])]));
+// An entry can cover a headline and several lines. Figures may have separate entries. An entry that lists
+// records approves its lines for those records only, so a caveat shared word for word by several records is
+// approved record by record, not by its wording alone.
+type RegisterEntry = { wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[] };
+export function approvedLinesFrom(entries: readonly RegisterEntry[]): Map<string, Set<string> | "any"> {
+  const lines = new Map<string, Set<string> | "any">();
+  for (const c of entries) {
+    if (c.status !== "approved" || !c.surfaces?.includes("/research")) continue;
+    for (const line of [c.wording, ...(c.lines ?? [])]) {
+      const had = lines.get(line);
+      if (had === "any" || !c.records) { lines.set(line, "any"); continue; }
+      lines.set(line, new Set([...(had ?? []), ...c.records]));
+    }
+  }
+  return lines;
+}
+const approvedLines = approvedLinesFrom(claims as RegisterEntry[]);
 
-export function isApprovedStudy(s: Source): boolean {
+/** True when every line of the record is approved for this record. */
+export function isApprovedFor(s: Source, approved: Map<string, Set<string> | "any">): boolean {
   if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
   if (!s.headline || !s.claims.length || !s.caveats?.length) return false;
   const main = mainClaim(s);
   const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
   if (main?.certainty) lines.push(main.certaintyWhy ?? "");
-  return lines.every((line) => approvedLines.has(line));
+  return lines.every((line) => {
+    const ok = approved.get(line);
+    return ok === "any" || (ok !== undefined && ok.has(s.id));
+  });
+}
+
+export function isApprovedStudy(s: Source): boolean {
+  return isApprovedFor(s, approvedLines);
 }
 
 const digestSourcesData = sourcesData.sources as unknown as Source[];
@@ -373,6 +395,8 @@ export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRec
 }
 
 const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+/** A help page or report with no publication date of its own. A retrieval year is not a publication year. */
+export const UNDATED = "undated";
 
 /** Problems with the library's data; the tests fail on any. */
 export function checkLibrary(digests = getDigests(), sources = getSourcesForChecks()): string[] {
@@ -384,7 +408,8 @@ export function checkLibrary(digests = getDigests(), sources = getSourcesForChec
     sourceIds.add(s.id);
     if (!/^https:\/\//.test(s.url)) p.push(`${s.id}: url must be https`);
     if (!(s.kind in KIND_NAMES)) p.push(`${s.id}: unknown kind ${s.kind}`);
-    if (!DAY.test(s.published)) p.push(`${s.id}: published must be a date`);
+    if (!DAY.test(s.published) && !(s.published === UNDATED && s.topics && s.verified)) p.push(`${s.id}: published must be a date`);
+    if (s.updated && !DAY.test(s.updated)) p.push(`${s.id}: updated must be a date`);
     for (const f of ["title", "publisher", "where", "method"] as const) if (!s[f] || s[f].trim().length < 2) p.push(`${s.id}: ${f} is required`);
     // Hub records (with topics) carry caveats instead; checkHubRecords requires them.
     if (!s.topics && (s.kind === "research-review" || s.kind === "study") && !s.appraisal) p.push(`${s.id}: reviews and studies need an appraisal (overlap, bias, precision, follow-up)`);
@@ -460,7 +485,10 @@ export function checkHubRecords(publicRecords = getLibrarySourcesForChecks(), he
     if (!s.ages?.length) p.push(`${at}: needs ages`);
     for (const a of s.ages ?? []) if (!(AGE_BANDS as readonly string[]).includes(a)) p.push(`${at}: unknown age band ${a}`);
     if (!s.design || !(s.design in DESIGNS)) p.push(`${at}: unknown design ${s.design}`);
-    if (!s.year || s.year < 1990 || s.year > 2027) p.push(`${at}: needs a year`);
+    if (s.published === UNDATED) {
+      if (s.year) p.push(`${at}: an undated record can't carry a year`);
+    } else if (!s.year || s.year < 1990 || s.year > 2027) p.push(`${at}: needs a year`);
+    else if (Number(s.published.slice(0, 4)) !== s.year) p.push(`${at}: year must match the publication date`);
     if (!s.country) p.push(`${at}: needs a country`);
     if (!s.authors || !s.venue) p.push(`${at}: needs authors and venue`);
     if (!s.headline || s.headline.length < 20) p.push(`${at}: needs a headline`);

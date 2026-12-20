@@ -48,6 +48,13 @@ describe("rendered claims gate", () => {
     expect(checkRenderedClaims("/guides/x", "Press Settings.", pending("Press <kbd>Settings</kbd>.")).join()).toContain("CLM-902 is pending-ben");
     expect(checkRenderedClaims("/guides/x", "Open help.", pending("Open [help](https://example.org/a_(b)).")).join()).toContain("CLM-902 is pending-ben");
     expect(checkRenderedClaims("/guides/x", "Open help.", pending('Open [help](https://example.org/a "Title").')).join()).toContain("CLM-902 is pending-ben");
+    // Whole words only: a withdrawn "It resets each month." is not inside "The limit resets each month."
+    expect(checkRenderedClaims("/guides/x", "The limit resets each month.", [{ id: "CLM-903", status: "withdrawn", surfaces: [], wording: "It resets each month." }])).toEqual([]);
+    expect(checkRenderedClaims("/guides/x", "So it resets each month.", [{ id: "CLM-903", status: "withdrawn", surfaces: [], wording: "It resets each month." }]).join()).toContain("CLM-903 is withdrawn");
+    // Round 3 regressions: a single-quoted or bracketed title, and parentheses two levels deep.
+    expect(checkRenderedClaims("/guides/x", "Open help.", pending("Open [help](https://example.org/a 'details').")).join()).toContain("CLM-902 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Open help.", pending("Open [help](https://example.org/a (details)).")).join()).toContain("CLM-902 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", "Open help.", pending("Open [help](https://example.org/a_(b_(c))).")).join()).toContain("CLM-902 is pending-ben");
     expect(visibleText("Line one<br/>line two")).toBe("Line one line two");
   });
 

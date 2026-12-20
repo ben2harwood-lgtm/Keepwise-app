@@ -40,7 +40,7 @@ describe("free guides", () => {
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
       expect(before).not.toMatch(/screenshot|keep the evidence/i);
-      expect(after).toMatch(/Note usernames and links instead\..*For text-only messages[^.]*no image visible, take screenshots/s);
+      expect(after).toMatch(/(?:Note usernames and links instead|Write down the account name and link only)\..*For text-only messages[^.]*no image visible, take screenshots/s);
     }
   });
 
