@@ -1,90 +1,6 @@
 {
-  "$comment": "Research hub records, theme 'safety'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "$comment": "Research hub records, theme 'safety'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2). The heldForG2 records below are internal source notes. Keep them outside sources until safeguarding clearance.",
   "sources": [
-    {
-      "id": "li-2024-bullying-cyberbullying-meta",
-      "title": "Traditional bullying and cyberbullying in the digital age and its associated mental health problems in children and adolescents: a meta-analysis",
-      "publisher": "European Child & Adolescent Psychiatry",
-      "published": "2024-09",
-      "url": "https://doi.org/10.1007/s00787-022-02128-x",
-      "kind": "research-review",
-      "where": "International",
-      "method": "Pooled studies on how often children are bullied in person and online, and links with mental health problems.",
-      "topics": [
-        "cyberbullying"
-      ],
-      "ages": [
-        "8-10",
-        "11-13",
-        "14-17"
-      ],
-      "year": 2024,
-      "design": "meta-analysis",
-      "country": "International",
-      "headline": "About one in ten young people are cyberbullied, most of them are also bullied in person, and being bullied both ways is linked with the most distress.",
-      "authors": "Li C, Wang P, Martin-Moratinos M, Bella-Fernández M, Blasco-Fontecilla H",
-      "venue": "European Child & Adolescent Psychiatry",
-      "caveats": [
-        "Studies defined and measured bullying in different ways.",
-        "Observational studies, so links are not proof of cause."
-      ],
-      "verified": {
-        "exists": "crossref",
-        "on": "2026-12-19",
-        "read": "abstract"
-      },
-      "claims": [
-        {
-          "id": "li-2024-bullying-cyberbullying-meta-1",
-          "statement": "The average victimisation rate was 24.32% for traditional bullying and 11.10% for cyberbullying.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Children and adolescents in studies of bullying victims",
-          "geography": "International",
-          "period": "Published 2022",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, European Child & Adolescent Psychiatry, 2024-09",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "denominator": "Children and adolescents in the pooled studies",
-          "figure": {
-            "value": 11.1,
-            "unit": "%",
-            "of": "cyberbullied"
-          }
-        },
-        {
-          "id": "li-2024-bullying-cyberbullying-meta-2",
-          "statement": "Only about a third of cyberbullying victims were not also bullied in person, and young people bullied both ways had the highest odds of depression.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Children and adolescents in studies of bullying victims",
-          "geography": "International",
-          "period": "Published 2022",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, European Child & Adolescent Psychiatry, 2024-09",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Pooled observational studies; being bullied and distress may each lead to the other."
-        }
-      ],
-      "lastSearch": "Not stated in the abstract",
-      "doi": "10.1007/s00787-022-02128-x",
-      "keyClaim": "li-2024-bullying-cyberbullying-meta-1"
-    },
     {
       "id": "polanin-2022-cyberbullying-programmes-meta",
       "title": "A Systematic Review and Meta-analysis of Interventions to Decrease Cyberbullying Perpetration and Victimization",
@@ -232,7 +148,7 @@
       "year": 2020,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "Being cyberbullied comes before later depression and anxiety, and low mood also makes young people more likely to be targeted.",
+      "headline": "Being targeted online was linked to later anxiety and depression.",
       "authors": "Marciano L, Schulz PJ, Camerini AL",
       "venue": "Journal of Computer-Mediated Communication",
       "caveats": [
@@ -247,7 +163,7 @@
       "claims": [
         {
           "id": "marciano-2020-cyberbullying-longitudinal-meta-1",
-          "statement": "Being cyberbullied predicted later depression and anxiety, and depression and anxiety also predicted later cyberbullying.",
+          "statement": "Young people reporting these symptoms were also more likely to report being targeted later.",
           "question": "How common is cyberbullying and what helps?",
           "population": "Children and adolescents in 56 longitudinal studies",
           "geography": "International",
@@ -263,12 +179,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Many longitudinal studies, but study quality and measures varied."
+          "certainty": "limited",
+          "certaintyWhy": "Following young people over time showed links in both directions but could not establish cause."
         },
         {
           "id": "marciano-2020-cyberbullying-longitudinal-meta-2",
-          "statement": "Cyberbullying others was followed by later behaviour problems, and online and offline bullying fed into each other.",
+          "statement": "Bullying others online predicted later behaviour problems. Online and offline bullying were linked over time in both directions.",
           "question": "How common is cyberbullying and what helps?",
           "population": "Children and adolescents in 56 longitudinal studies",
           "geography": "International",
@@ -284,8 +200,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Based on longitudinal but observational studies."
+          "certainty": "limited",
+          "certaintyWhy": "Other differences between young people could explain these links over time."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -313,7 +229,7 @@
       "year": 2019,
       "design": "rct",
       "country": "United States",
-      "headline": "A whole-school restorative programme did not change outcomes overall, but students who actually experienced restorative practices reported less cyberbullying.",
+      "headline": "Across the schools, researchers found no clear benefit from the restorative practices programme.",
       "authors": "Acosta J, Chinman M, Ebener P, Malone PS, Phillips A, Wilks A",
       "venue": "Journal of Youth and Adolescence",
       "caveats": [
@@ -328,28 +244,7 @@
       "claims": [
         {
           "id": "acosta-2019-restorative-practices-rct-1",
-          "statement": "The programme did not produce significant changes in treatment schools overall.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Middle school students in grades six and seven",
-          "geography": "United States",
-          "period": "Two-year trial, published 2019",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2019-05",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A randomised trial across 13 schools."
-        },
-        {
-          "id": "acosta-2019-restorative-practices-rct-2",
-          "statement": "Students who reported more experience of restorative practices had better school climate and less cyberbullying victimisation.",
+          "statement": "Across the schools, researchers found no clear benefit from the restorative practices programme.",
           "question": "How common is cyberbullying and what helps?",
           "population": "Middle school students in grades six and seven",
           "geography": "United States",
@@ -366,7 +261,28 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "This part is observational within the trial."
+          "certaintyWhy": "Only 13 schools were randomly assigned, so the trial could have missed a benefit."
+        },
+        {
+          "id": "acosta-2019-restorative-practices-rct-2",
+          "statement": "Pupils who said they experienced more restorative practices also reported less online bullying.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Middle school students in grades six and seven",
+          "geography": "United States",
+          "period": "Two-year trial, published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2019-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Pupils reported both their experience of the programme and bullying. This comparison was not randomised."
         }
       ],
       "sample": {
@@ -384,7 +300,7 @@
       "url": "https://doi.org/10.3390/ijerph16040580",
       "kind": "study",
       "where": "Spain",
-      "method": "Schools were assigned to a peer-tutoring anti-bullying programme or to a control group and compared before and after.",
+      "method": "Researchers compared pupils aged eleven to sixteen in Spanish schools before and after peer tutoring, using other schools for comparison.",
       "topics": [
         "cyberbullying"
       ],
@@ -393,7 +309,7 @@
         "14-17"
       ],
       "year": 2019,
-      "design": "experiment",
+      "design": "report",
       "country": "Spain",
       "headline": "A peer-tutoring programme in Spanish schools was followed by less bullying and cyberbullying and a better school climate.",
       "authors": "Ferrer-Cascales R, Albaladejo-Blázquez N, Sánchez-SanSegundo M, Portilla-Tamarit I, Lordan O, Ruiz-Robledillo N",
@@ -437,174 +353,6 @@
       "doi": "10.3390/ijerph16040580"
     },
     {
-      "id": "hamm-2015-cyberbullying-prevalence-review",
-      "title": "Prevalence and Effect of Cyberbullying on Children and Young People",
-      "publisher": "JAMA Pediatrics",
-      "published": "2015-08-01",
-      "url": "https://doi.org/10.1001/jamapediatrics.2015.0944",
-      "kind": "research-review",
-      "where": "International",
-      "method": "Systematic review of studies on cyberbullying through social media and health, described rather than pooled.",
-      "topics": [
-        "cyberbullying"
-      ],
-      "ages": [
-        "11-13",
-        "14-17"
-      ],
-      "year": 2015,
-      "design": "systematic-review",
-      "country": "International",
-      "headline": "Around one in four young people reported cyberbullying, and it was consistently linked with depression.",
-      "authors": "Hamm MP, Newton AS, Chisholm A, Shulhan J, Milne A, Sundar P et al.",
-      "venue": "JAMA Pediatrics",
-      "caveats": [
-        "Results not pooled.",
-        "Over half the studies were from the United States."
-      ],
-      "verified": {
-        "exists": "crossref",
-        "on": "2026-12-19",
-        "read": "abstract"
-      },
-      "claims": [
-        {
-          "id": "hamm-2015-cyberbullying-prevalence-review-1",
-          "statement": "The median reported prevalence of cyberbullying across studies was 23.0%.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
-          "geography": "International",
-          "period": "Studies from 2000 to 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "denominator": "36 studies of children and teenagers",
-          "figure": {
-            "value": 23.0,
-            "unit": "%",
-            "of": "median reported prevalence of cyberbullying"
-          },
-          "certainty": "mixed",
-          "certaintyWhy": "Many studies, but definitions and measures varied widely."
-        },
-        {
-          "id": "hamm-2015-cyberbullying-prevalence-review-2",
-          "statement": "Across studies there was a consistent link between cyberbullying and depression; links with other mental health problems were inconsistent.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
-          "geography": "International",
-          "period": "Studies from 2000 to 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A systematic review of mostly snapshot studies."
-        },
-        {
-          "id": "hamm-2015-cyberbullying-prevalence-review-3",
-          "statement": "Young people most often responded passively, with a widespread lack of awareness or confidence that anything could be done.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
-          "geography": "International",
-          "period": "Studies from 2000 to 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "Drawn from a subset of studies."
-        }
-      ],
-      "lastSearch": "Studies from 2000 to 2014",
-      "sample": {
-        "n": 36,
-        "unit": "studies"
-      },
-      "doi": "10.1001/jamapediatrics.2015.0944",
-      "keyClaim": "hamm-2015-cyberbullying-prevalence-review-1"
-    },
-    {
-      "id": "kowalski-2014-cyberbullying-meta",
-      "title": "Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.",
-      "publisher": "Psychological Bulletin",
-      "published": "2014-07",
-      "url": "https://doi.org/10.1037/a0035618",
-      "kind": "research-review",
-      "where": "International",
-      "method": "A critical review and meta-analysis of what is linked with cyberbullying and being cyberbullied.",
-      "topics": [
-        "cyberbullying"
-      ],
-      "ages": [
-        "8-10",
-        "11-13",
-        "14-17"
-      ],
-      "year": 2014,
-      "design": "meta-analysis",
-      "country": "International",
-      "headline": "Young people who cyberbully others tend to see aggression as normal, while those targeted report more stress and distress.",
-      "authors": "Kowalski RM, Giumetti GW, Schroeder AN, Lattanner MR",
-      "venue": "Psychological Bulletin",
-      "caveats": [
-        "The direction of the links is unclear.",
-        "Some estimates rest on few studies."
-      ],
-      "verified": {
-        "exists": "crossref",
-        "on": "2026-12-19",
-        "read": "abstract"
-      },
-      "claims": [
-        {
-          "id": "kowalski-2014-cyberbullying-meta-1",
-          "statement": "Among the strongest links with cyberbullying others were beliefs that aggression is normal and moral disengagement; being cyberbullied was strongly linked with stress.",
-          "question": "How common is cyberbullying and what helps?",
-          "population": "Young people in cyberbullying studies",
-          "geography": "International",
-          "period": "Published 2014",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Psychological Bulletin, 2014-07",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "The authors note the direction of these links is unclear."
-        }
-      ],
-      "lastSearch": "Not stated in the abstract",
-      "doi": "10.1037/a0035618"
-    },
-    {
       "id": "modecki-2014-bullying-prevalence-contexts",
       "title": "Bullying Prevalence Across Contexts: A Meta-analysis Measuring Cyber and Traditional Bullying",
       "publisher": "Journal of Adolescent Health",
@@ -612,7 +360,7 @@
       "url": "https://doi.org/10.1016/j.jadohealth.2014.06.007",
       "kind": "research-review",
       "where": "International",
-      "method": "Pooled 80 studies that measured both online and in-person bullying in the same young people.",
+      "method": "The review combined 80 studies comparing online and in-person bullying and included measures of aggression.",
       "topics": [
         "cyberbullying"
       ],
@@ -623,12 +371,12 @@
       "year": 2014,
       "design": "meta-analysis",
       "country": "International",
-      "headline": "In-person bullying is about twice as common as cyberbullying, and the two usually go together.",
+      "headline": "Across these studies, bullying in person was more common than bullying online.",
       "authors": "Modecki KL, Minchin J, Harbaugh AG, Guerra NG, Runions KC",
       "venue": "Journal of Adolescent Health",
       "caveats": [
         "Published in 2014; online life has changed since.",
-        "Prevalence depended a lot on how bullying was measured."
+        "The review included measures of aggression. A close link does not tell us how many pupils experienced both forms of bullying."
       ],
       "verified": {
         "exists": "crossref",
@@ -638,7 +386,7 @@
       "claims": [
         {
           "id": "modecki-2014-bullying-prevalence-contexts-1",
-          "statement": "Traditional bullying was about twice as common as cyberbullying, and the two were highly correlated.",
+          "statement": "Bullying in person was about twice as common as online bullying. The two were closely linked.",
           "question": "How common is cyberbullying and what helps?",
           "population": "Adolescents in 80 studies",
           "geography": "International",
@@ -655,7 +403,7 @@
           ],
           "ben": null,
           "certainty": "strong",
-          "certaintyWhy": "Consistent across 80 studies."
+          "certaintyWhy": "The overall pattern comes from eighty studies, but the estimates depended on how researchers asked."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -686,7 +434,7 @@
       "year": 2019,
       "design": "cross-sectional",
       "country": "Hong Kong",
-      "headline": "About one in ten secondary students had taken part in doxing, and girls and boys tended to look for different kinds of information.",
+      "headline": "Some Hong Kong pupils said they had taken part in doxing, which involves sharing someone’s personal details without permission.",
       "authors": "Chen M, Cheung ASY, Chan KL",
       "venue": "International Journal of Environmental Research and Public Health",
       "caveats": [
@@ -701,7 +449,7 @@
       "claims": [
         {
           "id": "chen-2019-adolescent-doxing-1",
-          "statement": "Just over one in ten students had engaged in doxing.",
+          "statement": "Just over one in ten pupils surveyed said they had taken part in doxing.",
           "question": "What can strangers learn from what children post?",
           "population": "A representative sample of Hong Kong secondary school students",
           "geography": "Hong Kong",
@@ -722,7 +470,7 @@
         },
         {
           "id": "chen-2019-adolescent-doxing-2",
-          "statement": "Girls were more likely to seek social information about others, while boys were more likely to seek identifying details and where someone lives.",
+          "statement": "Girls more often sought social information and boys more often sought identifying details or information about living arrangements.",
           "question": "What can strangers learn from what children post?",
           "population": "A representative sample of Hong Kong secondary school students",
           "geography": "Hong Kong",
@@ -739,7 +487,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One survey; small differences."
+          "certaintyWhy": "Pupils in one city described their own behaviour."
         }
       ],
       "sample": {
@@ -903,18 +651,18 @@
         "doxxing"
       ],
       "ages": [
-        "parents",
-        "14-17"
+        "parents"
       ],
       "year": 2017,
       "design": "cross-sectional",
       "country": "Not stated in the abstract",
-      "headline": "Researchers measured doxing at scale and found revenge and justice were the most common motives.",
+      "headline": "Researchers found files that shared personal details without permission on the sites they studied.",
       "authors": "Snyder P, Doerfler P, Kanich C, McCoy D",
       "venue": "Proceedings of the 2017 Internet Measurement Conference",
       "caveats": [
-        "Three sites only.",
-        "Adults and young people not separated."
+        "The study counted files on three sites. It cannot tell us how many teenagers were targeted.",
+        "Google and the US National Science Foundation (NSF) funded the research. Amazon Web Services (AWS) provided research credits.",
+        "Family suggestion — Check which personal details strangers can see on your family’s profiles."
       ],
       "verified": {
         "exists": "crossref",
@@ -924,7 +672,7 @@
       "claims": [
         {
           "id": "snyder-2017-doxing-measured-1",
-          "statement": "About 0.3% of files shared on the sites studied were doxes.",
+          "statement": "About 0.3% of the files on three sites shared someone’s personal details without permission.",
           "question": "What can strangers learn from what children post?",
           "population": "Over 1.7 million text files posted to three sites often used to share doxes",
           "geography": "Not stated in the abstract",
@@ -947,11 +695,11 @@
             "of": "of shared files were doxes"
           },
           "certainty": "limited",
-          "certaintyWhy": "Three sites over about thirteen weeks."
+          "certaintyWhy": "The study covered three sites over about thirteen weeks and counted files rather than people."
         },
         {
           "id": "snyder-2017-doxing-measured-2",
-          "statement": "Justice and revenge were the most often cited motives, and recent anti-abuse efforts by social networks reduced how often victims closed or restricted their accounts.",
+          "statement": "Revenge and justice were the motives most often given. Fewer linked accounts were closed or restricted after new measures appeared, but we cannot tell why.",
           "question": "What can strangers learn from what children post?",
           "population": "Over 1.7 million text files posted to three sites often used to share doxes",
           "geography": "Not stated in the abstract",
@@ -968,12 +716,12 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same study."
+          "certaintyWhy": "The researchers had no comparison group to separate the effects of the platform changes from other changes."
         }
       ],
       "sample": {
         "n": 1700000,
-        "unit": "text files"
+        "unit": "text files (lower bound)"
       },
       "doi": "10.1145/3131365.3131385",
       "keyClaim": "snyder-2017-doxing-measured-1"
@@ -998,12 +746,12 @@
       "year": 2024,
       "design": "cross-sectional",
       "country": "Finland",
-      "headline": "Misinformation is the threat young people meet most often on social media, and frequent exposure to threats goes with poorer health and mood.",
+      "headline": "Of the risks listed, Finnish pupils most often reported seeing misinformation.",
       "authors": "Lahti H, Kokkonen M, Hietajärvi L, Lyyra N, Paakkari L",
       "venue": "Child and Adolescent Psychiatry and Mental Health",
       "caveats": [
-        "One country, one survey wave.",
-        "Cannot show whether threats cause poorer health."
+        "Pupils reported both exposure and symptoms themselves.",
+        "One survey cannot show whether the risks caused poorer health."
       ],
       "verified": {
         "exists": "crossref",
@@ -1013,7 +761,7 @@
       "claims": [
         {
           "id": "lahti-2024-social-media-threats-finland-1",
-          "statement": "The most common social media threat, met daily or weekly, was misinformation.",
+          "statement": "Finnish pupils aged eleven, thirteen and fifteen most often reported seeing misinformation among the risks listed.",
           "question": "How often do children see harmful content, and what does it do?",
           "population": "Nationally representative Finnish 11, 13 and 15 year olds (HBSC study)",
           "geography": "Finland",
@@ -1030,11 +778,11 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One national survey."
+          "certaintyWhy": "Pupils in one Finnish survey chose from a set list of risks."
         },
         {
           "id": "lahti-2024-social-media-threats-finland-2",
-          "statement": "Daily and weekly exposure to social media threats was linked with poorer self-rated health, frequent low mood and anxiety, while family support was linked with meeting threats less often.",
+          "statement": "Pupils reporting frequent risks also reported poorer health and mood.",
           "question": "How often do children see harmful content, and what does it do?",
           "population": "Nationally representative Finnish 11, 13 and 15 year olds (HBSC study)",
           "geography": "Finland",
@@ -1051,7 +799,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A snapshot; cannot show cause."
+          "certaintyWhy": "The survey measured reported risks and symptoms together, so it cannot show which came first."
         }
       ],
       "sample": {
@@ -1080,7 +828,7 @@
       "year": 2021,
       "design": "cross-sectional",
       "country": "Czech Republic, Finland and Spain",
-      "headline": "Young people with emotional problems or a taste for risk see more harmful content online, and good family relationships seem to protect them.",
+      "headline": "Young people reporting closer family relationships also reported seeing less harmful material.",
       "authors": "Kvardova N, Smahel D, Machackova H, Subrahmanyam K",
       "venue": "Journal of Youth and Adolescence",
       "caveats": [
@@ -1095,7 +843,7 @@
       "claims": [
         {
           "id": "kvardova-2021-harmful-content-risk-factors-1",
-          "statement": "In all three countries, emotional problems and sensation seeking were risk factors for seeing harmful online content, while good family relationships were protective.",
+          "statement": "In all three countries, young people reporting closer family relationships also reported seeing less harmful material. Those reporting emotional difficulties or a liking for excitement reported seeing more.",
           "question": "How often do children see harmful content, and what does it do?",
           "population": "Young people aged 12 to 16 in three European countries",
           "geography": "Czech Republic, Finland and Spain",
@@ -1183,7 +931,7 @@
       "published": "2017-03-04",
       "url": "https://doi.org/10.1080/01639625.2016.1196985",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "Finland, Germany, the UK and the US",
       "method": "Surveys comparing who saw hateful material online, within and between countries.",
       "topics": [
         "harmful-content",
@@ -1196,8 +944,8 @@
       ],
       "year": 2017,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
-      "headline": "How much hateful material young people saw online varied by country, and laws against hate speech may help explain why.",
+      "country": "Finland, Germany, the UK and the US",
+      "headline": "The share of young people who said they saw hate online differed between countries.",
       "authors": "Hawdon J, Oksanen A, Räsänen P",
       "venue": "Deviant Behavior",
       "caveats": [
@@ -1212,10 +960,10 @@
       "claims": [
         {
           "id": "hawdon-2017-online-hate-four-nations-1",
-          "statement": "Exposure varied significantly between countries even after allowing for individual habits, and the data best fitted the idea that anti-hate-speech laws offer some protection against exposure.",
+          "statement": "Across Finland, Germany, the UK and the US, teenagers and young adults reported different levels of exposure to hate online. The study could not establish whether the law explained this.",
           "question": "How often do children see harmful content, and what does it do?",
           "population": "Young people and young adults in four countries",
-          "geography": "Not stated in the abstract",
+          "geography": "Finland, Germany, the UK and the US",
           "period": "Published 2017",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Deviant Behavior, 2017-03-04",
@@ -1229,7 +977,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Four countries; the law explanation is the best fit, not proven."
+          "certaintyWhy": "The surveys could not separate the influence of laws from other differences between countries."
         }
       ],
       "doi": "10.1080/01639625.2016.1196985"
@@ -1253,12 +1001,13 @@
       "year": 2014,
       "design": "cross-sectional",
       "country": "Finland",
-      "headline": "Most Finnish teenagers on Facebook had seen hateful material online, and about one in five had been targeted.",
+      "headline": "Most of the Finnish Facebook users surveyed said they had seen hate online.",
       "authors": "Oksanen A, Hawdon J, Holkeri E, Näsi M, Räsänen P",
       "venue": "Sociological Studies of Children and Youth",
       "caveats": [
         "One country.",
-        "Facebook users only."
+        "Facebook users only.",
+        "Family suggestion — Ask who they could tell and look together for the report button."
       ],
       "verified": {
         "exists": "crossref",
@@ -1268,7 +1017,7 @@
       "claims": [
         {
           "id": "oksanen-2014-online-hate-young-finns-1",
-          "statement": "67% of respondents had been exposed to hateful material online, and 21% had been targeted by it.",
+          "statement": "Of 723 Finnish Facebook users aged 15–18, 67% said they had seen hate online and 21% said they had been targeted.",
           "question": "How often do children see harmful content, and what does it do?",
           "population": "723 Finnish Facebook users aged 15 to 18",
           "geography": "Finland",
@@ -1291,7 +1040,7 @@
             "of": "had seen hateful material online"
           },
           "certainty": "limited",
-          "certaintyWhy": "One national sample of social media users."
+          "certaintyWhy": "The survey only included Finnish Facebook users aged 15–18."
         },
         {
           "id": "oksanen-2014-online-hate-young-finns-2",
@@ -1312,7 +1061,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Snapshot survey."
+          "certaintyWhy": "The survey cannot show whether family relationships or offline experiences came before exposure online."
         }
       ],
       "sample": {
@@ -1342,12 +1091,13 @@
       "year": 2023,
       "design": "cross-sectional",
       "country": "Not stated in the abstract",
-      "headline": "Teenagers who remembered junk food marketing on game livestreams were more likely to buy and eat the foods promoted.",
+      "headline": "Teenagers who remembered seeing food adverts on game streams also reported buying and eating more of the types of food advertised.",
       "authors": "Evans R, Christiansen P, Masterson T, Pollack C, Albadri S, Boyland E",
       "venue": "Appetite",
       "caveats": [
         "Self-reported recall and eating.",
-        "A snapshot survey cannot show cause."
+        "A snapshot survey cannot show cause.",
+        "Participants averaged nearly seventeen years old and about three in ten were girls."
       ],
       "verified": {
         "exists": "crossref",
@@ -1357,7 +1107,7 @@
       "claims": [
         {
           "id": "evans-2023-livestream-food-marketing-1",
-          "statement": "Recall of unhealthy food marketing on game livestreaming platforms was linked with buying and eating the marketed foods.",
+          "statement": "Teenagers who remembered seeing food adverts on game streams also reported buying and eating more of the types of food advertised.",
           "question": "What are the risks of children livestreaming?",
           "population": "Adolescents, average age about 17",
           "geography": "Not stated in the abstract",
@@ -1390,7 +1140,7 @@
       "published": "2021-02-10",
       "url": "https://doi.org/10.3390/healthcare9020192",
       "kind": "survey",
-      "where": "Not stated in the abstract",
+      "where": "Spain",
       "method": "Surveyed young people about how they watch and stream games on platforms like Twitch, and grouped them by habits.",
       "topics": [
         "livestreaming",
@@ -1401,13 +1151,13 @@
       ],
       "year": 2021,
       "design": "survey",
-      "country": "Not stated in the abstract",
-      "headline": "Most young people use game-streaming platforms casually or socially, but a smaller group shows signs of problematic use.",
+      "country": "Spain",
+      "headline": "Researchers grouped viewers and gamers by how they used game streams.",
       "authors": "Cabeza-Ramírez LJ, Muñoz-Fernández GA, Santos-Roldán L",
       "venue": "Healthcare",
       "caveats": [
-        "A single survey sample.",
-        "Covers watching game streams, not young people streaming themselves."
+        "The researchers used self-reports from a convenience sample in Spain that included adults up to age 24.",
+        "The researchers assigned these labels to describe habits. They are not clinical diagnoses."
       ],
       "verified": {
         "exists": "crossref",
@@ -1417,10 +1167,10 @@
       "claims": [
         {
           "id": "cabeza-ram-rez-2021-game-streaming-youth-1",
-          "statement": "The survey identified four groups of gamers and viewers: casual, social, hobby and problematic, with heavier users more often in the hobby and problematic groups.",
+          "statement": "Of the 580 people surveyed, 338 were in the casual or social groups. Heavier use was more common in the hobby and problem-use groups.",
           "question": "What are the risks of children livestreaming?",
           "population": "Young people aged 14 to 24 who use game streaming platforms",
-          "geography": "Not stated in the abstract",
+          "geography": "Spain",
           "period": "Published 2021",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Healthcare, 2021-02-10",
@@ -1461,12 +1211,11 @@
       "year": 2018,
       "design": "survey",
       "country": "China",
-      "headline": "Reward systems, gifting and fan group chats were central to what kept live stream viewers engaged.",
+      "headline": "People surveyed in China described rewards and fan chats as part of the appeal of live streams.",
       "authors": "Lu Z, Xia H, Heo S, Wigdor D",
       "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
-        "One country.",
-        "Adults and young people not separated."
+        "Participants described their experiences in China. The researchers did not test the effects of gifts in an experiment."
       ],
       "verified": {
         "exists": "crossref",
@@ -1476,7 +1225,7 @@
       "claims": [
         {
           "id": "lu-2018-live-streaming-china-practices-1",
-          "statement": "Reward systems and fan group chats played a big role in engaging live stream users, who wanted deeper ways to interact beyond comments and gifts.",
+          "statement": "Some viewers wanted more ways to take part in live streams.",
           "question": "What are the risks of children livestreaming?",
           "population": "527 live streaming users in China, plus 14 interviews",
           "geography": "China",
@@ -1516,18 +1265,17 @@
         "in-app-spending"
       ],
       "ages": [
-        "14-17",
         "parents"
       ],
       "year": 2018,
       "design": "survey",
       "country": "Not stated in the abstract",
-      "headline": "Viewers who felt a one-sided bond with a live streamer were more likely to support them, including with money.",
+      "headline": "Among adults who had paid a streamer, those who felt closer to them reported giving more support, including money.",
       "authors": "Wohn DY, Freeman G, McLaughlin C",
       "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
-        "Paying viewers only.",
-        "Ages not given in the abstract."
+        "Everyone had already paid a streamer, so this study cannot show who starts paying.",
+        "Most respondents were men."
       ],
       "verified": {
         "exists": "crossref",
@@ -1537,12 +1285,12 @@
       "claims": [
         {
           "id": "wohn-2018-why-viewers-pay-streamers-1",
-          "statement": "A one-sided (parasocial) relationship with the streamer was consistently linked with emotional, practical and financial support.",
+          "statement": "Among adults who had paid a streamer, those who felt closer to them reported giving more support, including money.",
           "question": "What are the risks of children livestreaming?",
-          "population": "230 live stream viewers who had given money to a streamer",
+          "population": "Adults aged 18–57 who had paid a streamer",
           "geography": "Not stated in the abstract",
           "period": "Published 2018",
-          "locator": "Abstract",
+          "locator": "Abstract and methods, page 4",
           "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-21",
           "checks": [
             {
@@ -1554,13 +1302,13 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One survey of paying viewers."
+          "certaintyWhy": "The survey included only adults who had already paid. It cannot show who starts paying."
         },
         {
           "id": "wohn-2018-why-viewers-pay-streamers-2",
           "statement": "Lonely viewers were more likely to give practical support.",
           "question": "What are the risks of children livestreaming?",
-          "population": "230 live stream viewers who had given money to a streamer",
+          "population": "Adults aged 18–57 who had paid a streamer",
           "geography": "Not stated in the abstract",
           "period": "Published 2018",
           "locator": "Abstract",
@@ -1575,12 +1323,12 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Same survey."
+          "certaintyWhy": "Paying viewers described their own loneliness and the practical support they gave."
         }
       ],
       "sample": {
         "n": 230,
-        "unit": "viewers who had paid a streamer"
+        "unit": "paying viewers aged 18–57"
       },
       "doi": "10.1145/3173574.3174048"
     },
@@ -1592,20 +1340,19 @@
       "url": "https://doi.org/10.1145/2556288.2557048",
       "kind": "study",
       "where": "Not stated in the abstract",
-      "method": "Ethnographic study of how communities form around game streams.",
+      "method": "Ethnography of communities on early Twitch streams.",
       "topics": [
         "livestreaming",
         "gaming",
         "friendship-and-belonging"
       ],
       "ages": [
-        "14-17",
         "parents"
       ],
       "year": 2014,
-      "design": "qualitative",
+      "design": "report",
       "country": "Not stated in the abstract",
-      "headline": "Game live streams worked as online hangouts where informal communities formed around shared interests.",
+      "headline": "Researchers studying early Twitch streams saw informal groups form around shared interests.",
       "authors": "Hamilton WA, Garretson O, Kerne A",
       "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
       "caveats": [
@@ -1620,7 +1367,7 @@
       "claims": [
         {
           "id": "hamilton-2014-twitch-communities-ethnography-1",
-          "statement": "Live game streams acted as virtual third places where informal communities formed, socialised and built shared identities.",
+          "statement": "Researchers studying early Twitch streams saw informal groups form around shared interests.",
           "question": "What are the risks of children livestreaming?",
           "population": "Live streams of video games on a large streaming site",
           "geography": "Not stated in the abstract",
@@ -1637,217 +1384,10 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One ethnographic study."
+          "certaintyWhy": "The researchers observed communities on one platform early in its development."
         }
       ],
       "doi": "10.1145/2556288.2557048"
-    },
-    {
-      "id": "al-2024-tiktok-eye-challenges",
-      "title": "An Emerging Ophthalmology Challenge: A Narrative Review of TikTok Trends Impacting Eye Health Among Children and Adolescents",
-      "publisher": "Ophthalmology and Therapy",
-      "published": "2024-04",
-      "url": "https://doi.org/10.1007/s40123-024-00885-3",
-      "kind": "research-review",
-      "where": "International",
-      "method": "Narrative review of online trends that put children's and teenagers' eyes at risk.",
-      "topics": [
-        "online-challenges"
-      ],
-      "ages": [
-        "11-13",
-        "14-17"
-      ],
-      "year": 2024,
-      "design": "systematic-review",
-      "country": "International",
-      "headline": "Eye specialists warn that some online trends, such as putting substances in eyes or sun-gazing, can seriously damage teenagers' sight.",
-      "authors": "Al Hassan S, Bou Ghannam A, S.Saade J",
-      "venue": "Ophthalmology and Therapy",
-      "caveats": [
-        "A narrative review, not a systematic count.",
-        "Does not estimate how many children are harmed."
-      ],
-      "verified": {
-        "exists": "crossref",
-        "on": "2026-12-19",
-        "read": "abstract"
-      },
-      "claims": [
-        {
-          "id": "al-2024-tiktok-eye-challenges-1",
-          "statement": "Most internet challenges are harmless, but some eye-related trends pose serious risks to teenagers seeking peer approval.",
-          "question": "Are online challenges a real risk?",
-          "population": "Children and teenagers exposed to eye-related online trends",
-          "geography": "International",
-          "period": "Published 2024",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, Ophthalmology and Therapy, 2024-04",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A narrative review drawing on case reports, not a measure of how common harm is."
-        }
-      ],
-      "lastSearch": "Not stated in the abstract",
-      "doi": "10.1007/s40123-024-00885-3"
-    },
-    {
-      "id": "doh-2024-tiktok-challenge-burns",
-      "title": "Burn Injuries From TikTok Challenges: A Brief Report",
-      "publisher": "The American Surgeon™",
-      "published": "2024-05",
-      "url": "https://doi.org/10.1177/00031348231220568",
-      "kind": "study",
-      "where": "Not stated in the abstract",
-      "method": "A brief report of three cases of burns after social media challenges involving boiling water or flame.",
-      "topics": [
-        "online-challenges"
-      ],
-      "ages": [
-        "14-17",
-        "parents"
-      ],
-      "year": 2024,
-      "design": "qualitative",
-      "country": "Not stated in the abstract",
-      "headline": "Doctors reported serious burns in young people who attempted social media challenges involving boiling water or fire.",
-      "authors": "Doh CY, Maluso PJ, Kohler CL, Dvorak JE",
-      "venue": "The American Surgeon™",
-      "caveats": [
-        "Only three cases.",
-        "Cannot show how common such injuries are."
-      ],
-      "verified": {
-        "exists": "crossref",
-        "on": "2026-12-19",
-        "read": "abstract"
-      },
-      "claims": [
-        {
-          "id": "doh-2024-tiktok-challenge-burns-1",
-          "statement": "Burns from challenges ranged from superficial to full-thickness burns covering almost a quarter of the body.",
-          "question": "Are online challenges a real risk?",
-          "population": "Three patients treated for burns after social media challenges",
-          "geography": "Not stated in the abstract",
-          "period": "Published 2024",
-          "locator": "Abstract",
-          "sourceVersion": "Version of record, The American Surgeon™, 2024-05",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
-            }
-          ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "Three case reports show what can happen, not how often."
-        }
-      ],
-      "sample": {
-        "n": 3,
-        "unit": "patients"
-      },
-      "doi": "10.1177/00031348231220568"
-    },
-    {
-      "id": "praesidio-2021-online-challenges-and-hoaxes",
-      "title": "Exploring effective prevention education responses to dangerous online challenges",
-      "publisher": "Praesidio Safeguarding",
-      "published": "2021-11-17",
-      "url": "https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA",
-      "kind": "survey",
-      "where": "Ten countries including the UK and US",
-      "method": "A survey of more than ten thousand teens, parents and teachers, commissioned and paid for by TikTok and reviewed by a panel of youth experts.",
-      "topics": [
-        "online-challenges"
-      ],
-      "ages": [
-        "11-13",
-        "14-17",
-        "parents"
-      ],
-      "year": 2021,
-      "design": "survey",
-      "country": "Ten countries including the UK and US",
-      "headline": "Most teens see online challenges as fun or low-risk, and very few say they have joined one they thought was very dangerous.",
-      "authors": "Hilton Z (Praesidio Safeguarding)",
-      "venue": "Praesidio Safeguarding, commissioned by TikTok",
-      "caveats": [
-        "The research was commissioned and paid for by TikTok; we read the company's summary, not the full report.",
-        "Teens rated how dangerous challenges were themselves, so the most risky ones may be under-reported."
-      ],
-      "verified": {
-        "exists": "publisher-page",
-        "on": "2026-12-19",
-        "read": "summary-page"
-      },
-      "claims": [
-        {
-          "id": "praesidio-2021-online-challenges-and-hoaxes-1",
-          "statement": "Just 0.3% of teens said they had taken part in a challenge they rated as very dangerous.",
-          "question": "Are online challenges a real risk?",
-          "population": "Teens, parents and teachers in ten countries",
-          "geography": "Ten countries including the UK and US",
-          "period": "Published November 2021",
-          "locator": "Summary page",
-          "sourceVersion": "Published page, Praesidio Safeguarding, commissioned by TikTok, 2021-11-17",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the publisher's summary page; full report not read in full."
-            }
-          ],
-          "ben": null,
-          "denominator": "Teens surveyed in ten countries",
-          "figure": {
-            "value": 0.3,
-            "unit": "%",
-            "of": "joined a challenge they rated very dangerous"
-          }
-        },
-        {
-          "id": "praesidio-2021-online-challenges-and-hoaxes-2",
-          "statement": "46% of teens said they wanted good information on risks more widely.",
-          "question": "Are online challenges a real risk?",
-          "population": "Teens, parents and teachers in ten countries",
-          "geography": "Ten countries including the UK and US",
-          "period": "Published November 2021",
-          "locator": "Summary page",
-          "sourceVersion": "Published page, Praesidio Safeguarding, commissioned by TikTok, 2021-11-17",
-          "checks": [
-            {
-              "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the publisher's summary page; full report not read in full."
-            }
-          ],
-          "ben": null,
-          "denominator": "Teens surveyed in ten countries",
-          "figure": {
-            "value": 46,
-            "unit": "%",
-            "of": "wanted better information on risks"
-          }
-        }
-      ],
-      "sample": {
-        "n": 10000,
-        "unit": "teens, parents and teachers (more than)"
-      },
-      "keyClaim": "praesidio-2021-online-challenges-and-hoaxes-1"
     },
     {
       "id": "colnago-2018-two-factor-adoption",
@@ -1857,18 +1397,17 @@
       "url": "https://doi.org/10.1145/3173574.3174030",
       "kind": "study",
       "where": "United States",
-      "method": "Followed the rollout of two-step login at a university, with surveys and interviews before and after a deadline.",
+      "method": "Researchers examined adoption records and two surveys during the compulsory rollout of two-step login at Carnegie Mellon University.",
       "topics": [
         "passwords-and-accounts"
       ],
       "ages": [
-        "parents",
-        "14-17"
+        "parents"
       ],
       "year": 2018,
-      "design": "qualitative",
+      "design": "survey",
       "country": "United States",
-      "headline": "People find two-step login a little annoying but easy, and once they have used it they are more likely to switch it on elsewhere.",
+      "headline": "Some staff and students said using two-step login at university encouraged them to switch it on elsewhere.",
       "authors": "Colnago J, Devlin S, Oates M, Swoopes C, Bauer L, Cranor L et al.",
       "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
@@ -1883,12 +1422,12 @@
       "claims": [
         {
           "id": "colnago-2018-two-factor-adoption-1",
-          "statement": "Two-factor authentication users found it annoying but fairly easy to use, believed it made accounts more secure, and positive experience sometimes led them to turn it on for other accounts.",
+          "statement": "Some staff and students said using two-step login at university encouraged them to switch it on elsewhere.",
           "question": "How should a family secure its accounts?",
-          "population": "Students and staff at one US university during a two-step login rollout",
+          "population": "Staff and students at Carnegie Mellon University",
           "geography": "United States",
           "period": "Published 2018",
-          "locator": "Abstract",
+          "locator": "Abstract and methods, adoption records and surveys",
           "sourceVersion": "Version of record, Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 2018-04-21",
           "checks": [
             {
@@ -1900,7 +1439,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One university's rollout."
+          "certaintyWhy": "Staff and students at one university described how the rollout influenced their choices."
         }
       ],
       "doi": "10.1145/3173574.3174030"
@@ -1913,7 +1452,7 @@
       "url": "https://doi.org/10.1145/3133956.3134067",
       "kind": "study",
       "where": "International",
-      "method": "A year-long measurement of logins stolen through data breaches, phishing kits and keylogging software.",
+      "method": "Researchers counted credentials exposed through data breaches, phishing and malware and checked for matches with Google accounts.",
       "topics": [
         "passwords-and-accounts",
         "scams"
@@ -1924,12 +1463,14 @@
       "year": 2017,
       "design": "longitudinal",
       "country": "International",
-      "headline": "Billions of usernames and passwords from data breaches were traded online, and some still opened people's email accounts.",
+      "headline": "Researchers found some leaked passwords still matched Google accounts.",
       "authors": "Thomas K, Li F, Zand A, Barrett J, Ranieri J, Invernizzi L et al.",
       "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
       "caveats": [
-        "Co-written by staff of the email provider studied.",
-        "Data from 2016 and 2017."
+        "Google staff co-wrote the study and used Google accounts for the comparison.",
+        "A matching password alone does not show a successful login.",
+        "The data came from 2016 and 2017.",
+        "Family suggestion — Change any reused passwords and turn on two-step login for email."
       ],
       "verified": {
         "exists": "crossref",
@@ -1955,12 +1496,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A large measurement study by a major email provider."
+          "certainty": "limited",
+          "certaintyWhy": "The researchers could only count credentials they found in the sources they monitored."
         },
         {
           "id": "thomas-2017-stolen-credentials-ecosystem-2",
-          "statement": "Adding extra risk signals, such as a user's usual locations and devices, to sign-in checks helped reduce the risk of accounts being taken over.",
+          "statement": "Some leaked passwords still matched Google accounts. A match alone does not tell us whether anyone got into an account.",
           "question": "How should a family secure its accounts?",
           "population": "Stolen usernames and passwords traded online, with Google accounts as a case study",
           "geography": "International",
@@ -1977,7 +1518,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One provider's case study."
+          "certaintyWhy": "Findings from one provider may not apply to other services."
         }
       ],
       "doi": "10.1145/3133956.3134067"
@@ -2000,12 +1541,12 @@
       "year": 2007,
       "design": "cross-sectional",
       "country": "Not stated in the abstract",
-      "headline": "A study of half a million people measured how many passwords they juggle, how weak they are and how often they reuse them.",
+      "headline": "Microsoft researchers recorded how volunteers used and reused passwords over several months.",
       "authors": "Florencio D, Herley C",
       "venue": "Proceedings of the 16th international conference on World Wide Web",
       "caveats": [
-        "Data from 2007.",
-        "Describes habits rather than harm."
+        "Volunteers opted in through the Windows Live Toolbar in 2006.",
+        "These habits may have changed since then."
       ],
       "verified": {
         "exists": "crossref",
@@ -2015,12 +1556,12 @@
       "claims": [
         {
           "id": "florencio-2007-web-password-habits-1",
-          "statement": "Recording real password use across half a million users gave detailed measures of password strength, re-use across sites and how often passwords were forgotten.",
+          "statement": "Microsoft researchers recorded how volunteers used and reused passwords over three months.",
           "question": "How should a family secure its accounts?",
           "population": "Half a million computer users over three months",
           "geography": "Not stated in the abstract",
-          "period": "Published 2007",
-          "locator": "Abstract",
+          "period": "Recruited in 2006 and followed for three months",
+          "locator": "Methods, recruitment and observation period",
           "sourceVersion": "Version of record, Proceedings of the 16th international conference on World Wide Web, 2007-05-08",
           "checks": [
             {
@@ -2032,7 +1573,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "Large but old data, before password managers were common."
+          "certaintyWhy": "The sample was large but restricted to volunteers using one toolbar in 2006."
         }
       ],
       "sample": {
@@ -2059,12 +1600,11 @@
       "year": 2021,
       "design": "systematic-review",
       "country": "International",
-      "headline": "Little research looks at young children's privacy, or at how companies rather than friends use children's data.",
+      "headline": "The review found little research on younger children or on how children understand companies’ use of their data.",
       "authors": "Stoilova M, Nandagiri R, Livingstone S",
       "venue": "Information, Communication & Society",
       "caveats": [
-        "Maps research, not children directly.",
-        "Published in 2019."
+        "It covered English-language research from 2007 to 2019. It appeared online in 2019 and in a 2021 issue."
       ],
       "verified": {
         "exists": "crossref",
@@ -2074,11 +1614,11 @@
       "claims": [
         {
           "id": "stoilova-2021-privacy-evidence-map-1",
-          "statement": "Very few studies included younger children, and most research looked at privacy between people rather than with companies or institutions.",
+          "statement": "The review found little research on younger children or on how children understand companies’ use of their data.",
           "question": "What happens to children's data online?",
           "population": "Research on children's understanding of personal data",
           "geography": "International",
-          "period": "Published 2019",
+          "period": "2007–2019",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Information, Communication & Society, 2021-03-12",
           "checks": [
@@ -2104,7 +1644,7 @@
       "published": "2020-11-10",
       "url": "https://doi.org/10.17645/mac.v8i4.3407",
       "kind": "study",
-      "where": "Not stated in the abstract",
+      "where": "UK",
       "method": "Group discussions with children about privacy with friends, with institutions like school, and with companies.",
       "topics": [
         "privacy-and-data"
@@ -2115,8 +1655,8 @@
       ],
       "year": 2020,
       "design": "qualitative",
-      "country": "Not stated in the abstract",
-      "headline": "Children think of privacy as choosing what to tell friends, and often misunderstand how schools and companies collect and use their data.",
+      "country": "UK",
+      "headline": "In UK focus groups, children mainly talked about privacy with friends and family.",
       "authors": "Stoilova M, Livingstone S, Nandagiri R",
       "venue": "Media and Communication",
       "caveats": [
@@ -2131,10 +1671,10 @@
       "claims": [
         {
           "id": "stoilova-2020-digital-by-default-1",
-          "statement": "Children mainly thought about privacy in terms of friends and family, which led to misunderstandings about how organisations collect, infer and use their data.",
+          "statement": "Some children misunderstood how schools and companies use data.",
           "question": "What happens to children's data online?",
-          "population": "Secondary school children aged 11 to 16",
-          "geography": "Not stated in the abstract",
+          "population": "169 UK children aged 11–16",
+          "geography": "UK",
           "period": "Published 2020",
           "locator": "Abstract",
           "sourceVersion": "Version of record, Media and Communication, 2020-11-10",
@@ -2151,7 +1691,11 @@
           "certaintyWhy": "Qualitative research with a small group of children."
         }
       ],
-      "doi": "10.17645/mac.v8i4.3407"
+      "doi": "10.17645/mac.v8i4.3407",
+      "sample": {
+        "n": 169,
+        "unit": "children aged 11–16"
+      }
     },
     {
       "id": "pangrazio-2019-personal-data-literacies",
@@ -2160,7 +1704,7 @@
       "published": "2019-02",
       "url": "https://doi.org/10.1177/1461444818799523",
       "kind": "policy",
-      "where": "Not stated in the abstract",
+      "where": "No participant sample",
       "method": "A conceptual framework for teaching people to understand and manage their personal data.",
       "topics": [
         "privacy-and-data",
@@ -2173,8 +1717,8 @@
       ],
       "year": 2019,
       "design": "report",
-      "country": "Not stated in the abstract",
-      "headline": "Understanding your own data is now part of being literate online, and can be taught in five parts, from spotting data to using it tactically.",
+      "country": "No participant sample",
+      "headline": "The authors propose teaching children how to recognise and manage personal data.",
       "authors": "Pangrazio L, Selwyn N",
       "venue": "New Media & Society",
       "caveats": [
@@ -2189,10 +1733,10 @@
       "claims": [
         {
           "id": "pangrazio-2019-personal-data-literacies-1",
-          "statement": "The framework sets out five areas of personal data literacy: identifying data, understanding it, reflecting on it, using it, and tactics for managing it.",
+          "statement": "The authors suggest five things to learn about personal data, from recognising it to deciding how to manage it.",
           "question": "What happens to children's data online?",
-          "population": "Young people and citizens generally",
-          "geography": "Not stated in the abstract",
+          "population": "Proposed teaching framework with no participant sample",
+          "geography": "No participant sample",
           "period": "Published 2019",
           "locator": "Abstract",
           "sourceVersion": "Version of record, New Media & Society, 2019-02",
@@ -2229,7 +1773,7 @@
       "year": 2019,
       "design": "qualitative",
       "country": "United Kingdom",
-      "headline": "Children as young as six could spot some privacy risks, like oversharing or using their real name, but missed tracking and in-game promotions.",
+      "headline": "Children in these UK groups recognised oversharing more readily than tracking or promotions in games.",
       "authors": "Zhao J, Wang G, Dally C, Slovak P, Edbrooke-Childs J, Van Kleek M et al.",
       "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
       "caveats": [
@@ -2244,7 +1788,7 @@
       "claims": [
         {
           "id": "zhao-2019-young-children-privacy-risks-1",
-          "statement": "Children aged 6 to 10 could identify risks such as oversharing or revealing their real identity, but were less aware of online tracking and game promotions.",
+          "statement": "Children in these UK groups recognised oversharing more readily than tracking or promotions in games.",
           "question": "What happens to children's data online?",
           "population": "Children aged 6 to 10 from UK schools",
           "geography": "United Kingdom",
@@ -2261,7 +1805,7 @@
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "A small focus group study."
+          "certaintyWhy": "The researchers heard from 29 children in UK focus groups."
         }
       ],
       "sample": {
@@ -2288,12 +1832,12 @@
       "year": 2018,
       "design": "cross-sectional",
       "country": "United States and United Kingdom",
-      "headline": "Most apps contained third-party trackers, and apps aimed at children were among the worst.",
+      "headline": "Most of the Android apps checked contained tracking tools.",
       "authors": "Binns R, Lyngs U, Van Kleek M, Zhao J, Libert T, Shadbolt N",
       "venue": "Proceedings of the 10th ACM Conference on Web Science",
       "caveats": [
-        "Android only.",
-        "Before newer privacy rules for children's apps."
+        "Finding code does not prove it sent data about any particular child.",
+        "The scan covered Android apps only."
       ],
       "verified": {
         "exists": "crossref",
@@ -2303,7 +1847,7 @@
       "claims": [
         {
           "id": "binns-2018-app-third-party-tracking-1",
-          "statement": "Most apps contained third-party tracking, with a few dominant trackers covering a large share.",
+          "statement": "Most of the Android apps checked contained tracking tools.",
           "question": "What happens to children's data online?",
           "population": "959,000 apps from the US and UK Google Play stores",
           "geography": "United States and United Kingdom",
@@ -2319,12 +1863,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A very large automated scan, but of one app store in 2017 to 2018."
+          "certainty": "limited",
+          "certaintyWhy": "The scan covered one app store in 2017 and 2018."
         },
         {
           "id": "binns-2018-app-third-party-tracking-2",
-          "statement": "News apps and apps targeted at children appeared to be among the worst for the number of trackers.",
+          "statement": "News and children’s apps were among those with the most tools per app.",
           "question": "What happens to children's data online?",
           "population": "959,000 apps from the US and UK Google Play stores",
           "geography": "United States and United Kingdom",
@@ -2340,8 +1884,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Same scan."
+          "certainty": "limited",
+          "certaintyWhy": "This comparison counted tools per app in a single scan."
         }
       ],
       "sample": {
@@ -2371,12 +1915,12 @@
       "year": 2018,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "Most popular free children's apps tested appeared to break US children's privacy law, mainly through the tracking tools built into them.",
+      "headline": "Tests of free Android apps for children found possible privacy breaches involving third-party tools.",
       "authors": "Reyes I, Wijesekera P, Reardon J, On AEB, Razaghpanah A, Vallina-Rodriguez N et al.",
       "venue": "Proceedings on Privacy Enhancing Technologies",
       "caveats": [
-        "Android apps tested around 2017; practices may have changed.",
-        "A potential violation was not a legal finding."
+        "The researchers did not decide whether any app broke the law.",
+        "The tests took place around 2017 and apps may have changed."
       ],
       "verified": {
         "exists": "crossref",
@@ -2386,7 +1930,7 @@
       "claims": [
         {
           "id": "reyes-2018-childrens-apps-tracking-1",
-          "statement": "A majority of 5,855 popular free children's apps were potentially in violation of US children's privacy law, mainly through third-party tracking tools.",
+          "statement": "Tests of free Android apps for children found possible privacy breaches involving third-party tools.",
           "question": "What happens to children's data online?",
           "population": "Popular free children's Android apps",
           "geography": "United States",
@@ -2407,7 +1951,7 @@
         },
         {
           "id": "reyes-2018-childrens-apps-tracking-2",
-          "statement": "19% of children's apps collected identifiers or other personal information through tools whose own terms banned use in children's apps.",
+          "statement": "Of 5,855 free Android apps for children, 19% collected identifiers or other personal information through tools whose terms barred this use.",
           "question": "What happens to children's data online?",
           "population": "Popular free children's Android apps",
           "geography": "United States",
@@ -2427,7 +1971,7 @@
           "figure": {
             "value": 19,
             "unit": "%",
-            "of": "of children's apps"
+            "of": "used tools whose terms barred this use"
           }
         }
       ],
@@ -2437,6 +1981,473 @@
       },
       "doi": "10.1515/popets-2018-0021",
       "keyClaim": "reyes-2018-childrens-apps-tracking-2"
+    }
+  ],
+  "heldForG2": [
+    {
+      "id": "li-2024-bullying-cyberbullying-meta",
+      "title": "Traditional bullying and cyberbullying in the digital age and its associated mental health problems in children and adolescents: a meta-analysis",
+      "publisher": "European Child & Adolescent Psychiatry",
+      "published": "2024-09",
+      "url": "https://doi.org/10.1007/s00787-022-02128-x",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on how often children are bullied in person and online, and links with mental health problems.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Many children who reported online bullying also reported bullying in person.",
+      "authors": "Li C, Wang P, Martin-Moratinos M, Bella-Fernández M, Blasco-Fontecilla H",
+      "venue": "European Child & Adolescent Psychiatry",
+      "caveats": [
+        "Studies defined and measured bullying in different ways.",
+        "Observational studies, so links are not proof of cause.",
+        "The paper appeared online in 2022 and in a 2024 issue."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "li-2024-bullying-cyberbullying-meta-1",
+          "statement": "Across the studies, an estimated 11.10% of children and adolescents reported online bullying.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and adolescents in the bullying studies",
+          "geography": "International",
+          "period": "Published online in 2022 and in the September 2024 issue",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, European Child & Adolescent Psychiatry, 2024-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Children and adolescents in the pooled studies",
+          "figure": {
+            "value": 11.1,
+            "unit": "%",
+            "of": "cyberbullied"
+          }
+        },
+        {
+          "id": "li-2024-bullying-cyberbullying-meta-2",
+          "statement": "Children reporting both forms of bullying had the highest estimated odds of depression, though the groups were hard to tell apart.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and adolescents in the bullying studies",
+          "geography": "International",
+          "period": "Published online in 2022 and in the September 2024 issue",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, European Child & Adolescent Psychiatry, 2024-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The estimates had wide, overlapping confidence intervals, so the ranking is uncertain."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1007/s00787-022-02128-x",
+      "keyClaim": "li-2024-bullying-cyberbullying-meta-1"
+    },
+    {
+      "id": "hamm-2015-cyberbullying-prevalence-review",
+      "title": "Prevalence and Effect of Cyberbullying on Children and Young People",
+      "publisher": "JAMA Pediatrics",
+      "published": "2015-08-01",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.0944",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Scoping review of studies of cyberbullying on social media and health.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2015,
+      "design": "report",
+      "country": "International",
+      "headline": "Across the surveys, reported rates of cyberbullying varied widely.",
+      "authors": "Hamm MP, Newton AS, Chisholm A, Shulhan J, Milne A, Sundar P et al.",
+      "venue": "JAMA Pediatrics",
+      "caveats": [
+        "This scoping review did not pool the children into one group.",
+        "Over half the studies were from the United States."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-1",
+          "statement": "The median rate of cyberbullying was 23% across studies reporting rates. The middle half of estimates ranged from 11.0% to 42.6%.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract, median and interquartile range",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Studies reporting cyberbullying rates",
+          "figure": {
+            "value": 23,
+            "unit": "%",
+            "of": "Median rate across studies"
+          },
+          "certainty": "mixed",
+          "certaintyWhy": "Surveys found widely different rates and used different definitions."
+        },
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-2",
+          "statement": "Young people who reported cyberbullying also tended to report depression. Links with other mental health outcomes varied across studies.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Studies differed in what they found for mental health outcomes other than depression."
+        },
+        {
+          "id": "hamm-2015-cyberbullying-prevalence-review-3",
+          "statement": "Young people most often responded passively, with a widespread lack of awareness or confidence that anything could be done.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Children and teenagers, mostly aged 12 to 18, in 36 studies",
+          "geography": "International",
+          "period": "Studies from 2000 to 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Pediatrics, 2015-08-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Drawn from a subset of studies."
+        }
+      ],
+      "lastSearch": "Studies from 2000 to 2014",
+      "sample": {
+        "n": 36,
+        "unit": "studies"
+      },
+      "doi": "10.1001/jamapediatrics.2015.0944",
+      "keyClaim": "hamm-2015-cyberbullying-prevalence-review-1"
+    },
+    {
+      "id": "kowalski-2014-cyberbullying-meta",
+      "title": "Bullying in the digital age: A critical review and meta-analysis of cyberbullying research among youth.",
+      "publisher": "Psychological Bulletin",
+      "published": "2014-07",
+      "url": "https://doi.org/10.1037/a0035618",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A critical review and meta-analysis of what is linked with cyberbullying and being cyberbullied.",
+      "topics": [
+        "cyberbullying"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2014,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Young people who reported bullying others online often saw aggression as normal, while those targeted reported more stress.",
+      "authors": "Kowalski RM, Giumetti GW, Schroeder AN, Lattanner MR",
+      "venue": "Psychological Bulletin",
+      "caveats": [
+        "The direction of the links is unclear.",
+        "Some estimates rest on few studies."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "kowalski-2014-cyberbullying-meta-1",
+          "statement": "Among the strongest links with cyberbullying others were beliefs that aggression is normal and moral disengagement; being cyberbullied was strongly linked with stress.",
+          "question": "How common is cyberbullying and what helps?",
+          "population": "Young people in cyberbullying studies",
+          "geography": "International",
+          "period": "Published 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Psychological Bulletin, 2014-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "These studies cannot show which came first, and some estimates rely on few studies.",
+          "discrepancy": "The 2014 correction (doi:10.1037/a0036634) swaps the perpetration and victimisation captions for figures 2 and 3. The abstract supports the directions used here."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1037/a0035618"
+    },
+    {
+      "id": "al-2024-tiktok-eye-challenges",
+      "title": "An Emerging Ophthalmology Challenge: A Narrative Review of TikTok Trends Impacting Eye Health Among Children and Adolescents",
+      "publisher": "Ophthalmology and Therapy",
+      "published": "2024-04",
+      "url": "https://doi.org/10.1007/s40123-024-00885-3",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Narrative review of online trends that put children's and teenagers' eyes at risk.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "report",
+      "country": "International",
+      "headline": "Eye doctors have described injuries linked to some online challenges.",
+      "authors": "Al Hassan S, Bou Ghannam A, S.Saade J",
+      "venue": "Ophthalmology and Therapy",
+      "caveats": [
+        "The reports cannot tell us how often this happens.",
+        "Family suggestion — Ask your child to pause and check with you before joining a challenge."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "al-2024-tiktok-eye-challenges-1",
+          "statement": "Eye doctors have described injuries linked to some online challenges.",
+          "question": "Are online challenges a real risk?",
+          "population": "Children and teenagers exposed to eye-related online trends",
+          "geography": "International",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmology and Therapy, 2024-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review drawing on case reports, not a measure of how common harm is."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1007/s40123-024-00885-3"
+    },
+    {
+      "id": "doh-2024-tiktok-challenge-burns",
+      "title": "Burn Injuries From TikTok Challenges: A Brief Report",
+      "publisher": "The American Surgeon™",
+      "published": "2024-05",
+      "url": "https://doi.org/10.1177/00031348231220568",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Clinical report of three patients treated for burns after online challenges.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2024,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "Doctors described patients with burns after online challenges.",
+      "authors": "Doh CY, Maluso PJ, Kohler CL, Dvorak JE",
+      "venue": "The American Surgeon™",
+      "caveats": [
+        "These cases cannot tell us how common injuries are.",
+        "Family suggestion — Agree that your child can show you a worrying challenge without having to try it."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "doh-2024-tiktok-challenge-burns-1",
+          "statement": "Doctors described three patients with burns after online challenges.",
+          "question": "Are online challenges a real risk?",
+          "population": "Three patients treated for burns after social media challenges",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The American Surgeon™, 2024-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Three case reports show what can happen, not how often."
+        }
+      ],
+      "sample": {
+        "n": 3,
+        "unit": "patients"
+      },
+      "doi": "10.1177/00031348231220568"
+    },
+    {
+      "id": "praesidio-2021-online-challenges-and-hoaxes",
+      "title": "TikTok newsroom summary of “Exploring effective prevention education responses to dangerous online challenges” by Hilton Z (Praesidio Safeguarding)",
+      "publisher": "TikTok",
+      "published": "2021-11-17",
+      "url": "https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA",
+      "kind": "survey",
+      "where": "Ten countries including the UK and US",
+      "method": "TikTok commissioned a survey of more than 10,000 teens, parents and teachers in ten countries. Teens described a recent challenge they had seen.",
+      "topics": [
+        "online-challenges"
+      ],
+      "ages": [
+        "11-13",
+        "14-17",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "Ten countries including the UK and US",
+      "headline": "Most teens rated the challenge they described as low risk.",
+      "authors": "TikTok",
+      "venue": "TikTok newsroom summary of Hilton’s report for Praesidio Safeguarding",
+      "caveats": [
+        "TikTok commissioned and paid for Hilton’s report. The source here is TikTok’s November 2021 newsroom summary.",
+        "Teens included 18- and 19-year-olds. They rated the risk of a recent challenge they had seen.",
+        "Family suggestion — Ask what would make them stop and check with someone."
+      ],
+      "verified": {
+        "exists": "publisher-page",
+        "on": "2026-12-19",
+        "read": "summary-page"
+      },
+      "claims": [
+        {
+          "id": "praesidio-2021-online-challenges-and-hoaxes-1",
+          "statement": "Of the teens surveyed, 0.3% said they had tried a challenge they considered very dangerous.",
+          "question": "Are online challenges a real risk?",
+          "population": "Teens surveyed in ten countries, including ages 18–19",
+          "geography": "Ten countries including the UK and US",
+          "period": "Published November 2021",
+          "locator": "TikTok newsroom summary of the teen responses",
+          "sourceVersion": "TikTok newsroom summary, November 2021",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "Teens surveyed in ten countries",
+          "figure": {
+            "value": 0.3,
+            "unit": "%",
+            "of": "joined a challenge they rated very dangerous"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "Teens rated the risk themselves in a survey paid for by TikTok."
+        },
+        {
+          "id": "praesidio-2021-online-challenges-and-hoaxes-2",
+          "statement": "Of the teens surveyed, 46% said they wanted good information on risks to be more widely available.",
+          "question": "Are online challenges a real risk?",
+          "population": "Teens surveyed in ten countries, including ages 18–19",
+          "geography": "Ten countries including the UK and US",
+          "period": "Published November 2021",
+          "locator": "TikTok newsroom summary of the teen responses",
+          "sourceVersion": "TikTok newsroom summary, November 2021",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the publisher's summary page; full report not read in full."
+            }
+          ],
+          "ben": null,
+          "denominator": "Teens surveyed in ten countries",
+          "figure": {
+            "value": 46,
+            "unit": "%",
+            "of": "wanted information on risks to be more widely available"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "The sponsor’s summary reports the views of the teens surveyed."
+        }
+      ],
+      "sample": {
+        "n": 10000,
+        "unit": "teens, parents and teachers (more than)"
+      },
+      "keyClaim": "praesidio-2021-online-challenges-and-hoaxes-1"
     }
   ]
 }
