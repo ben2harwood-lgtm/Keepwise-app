@@ -209,7 +209,10 @@ describe("catalogue evidence labels", () => {
     const iphone = getGuide("first-iphone")!;
     expect(iphone.sourceLinks.find((s) => s.makerHelp)?.url).toBe("https://support.apple.com/en-gb/108806");
     expect(labels(iphone)).toContain("Pointer to the maker’s help");
-    expect(labels(getGuide("reddit-for-teens")!)).not.toContain("Pointer to the maker’s help");
+    // Reddit's guide now cites Reddit's own help pages, marked as maker help. A guide citing only news and
+    // government pages (growing up online) still shows no pointer.
+    expect(labels(getGuide("reddit-for-teens")!)).toContain("Pointer to the maker’s help");
+    expect(labels(getGuide("growing-up-online")!)).not.toContain("Pointer to the maker’s help");
     const pointer = { title: "Example help", url: "https://example.org/help", makerHelp: true };
     const html = labels({ body: " ", sourceLinks: [pointer] });
     expect(html).toContain("Pointer to the maker’s help");

@@ -235,32 +235,49 @@ export function mainClaim(s: Source): Claim | undefined {
 
 // An entry can cover a headline and several lines. Figures may have separate entries. An entry that lists
 // records approves its lines for those records only, so a caveat shared word for word by several records is
-// approved record by record, not by its wording alone.
+// approved record by record, not by its wording alone. An entry approves a line only on the routes it lists:
+// "/research" (hub and search) does not stand in for its topic pages, which each need their own route.
 type RegisterEntry = { wording: string; status: string; surfaces?: string[]; lines?: string[]; records?: string[] };
-export function approvedLinesFrom(entries: readonly RegisterEntry[]): Map<string, Set<string> | "any"> {
-  const lines = new Map<string, Set<string> | "any">();
+export type LineApproval = { records: ReadonlySet<string> | "any"; surfaces: ReadonlySet<string> };
+export function approvedLinesFrom(entries: readonly RegisterEntry[]): Map<string, LineApproval[]> {
+  const lines = new Map<string, LineApproval[]>();
   for (const c of entries) {
-    if (c.status !== "approved" || !c.surfaces?.includes("/research")) continue;
-    for (const line of [c.wording, ...(c.lines ?? [])]) {
-      const had = lines.get(line);
-      if (had === "any" || !c.records) { lines.set(line, "any"); continue; }
-      lines.set(line, new Set([...(had ?? []), ...c.records]));
-    }
+    if (c.status !== "approved" || !c.surfaces?.length) continue;
+    const approval: LineApproval = { records: c.records ? new Set(c.records) : "any", surfaces: new Set(c.surfaces) };
+    for (const line of [c.wording, ...(c.lines ?? [])]) lines.set(line, [...(lines.get(line) ?? []), approval]);
   }
   return lines;
 }
 const approvedLines = approvedLinesFrom(claims as RegisterEntry[]);
 
-/** True when every line of the record is approved for this record. */
-export function isApprovedFor(s: Source, approved: Map<string, Set<string> | "any">): boolean {
+/** Record files whose lines must each be approved for the exact record: an unbound entry never counts for them. */
+export const RECORD_BOUND_FILES = ["official-help.json", "answer-bank-studies.json"] as const;
+const recordBoundIds = new Set(
+  RECORD_BOUND_FILES.flatMap((f) => {
+    const file = path.join(process.cwd(), "content", "research", "library", f);
+    return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as { sources: { id: string }[] }).sources.map((s) => s.id) : [];
+  }),
+);
+
+/** Every route a library record renders on: the hub and search, and the page for each of its topics. */
+export function recordRoutes(s: Source): string[] {
+  return ["/research", ...(s.topics ?? []).map((t) => `/research/topics/${t}`)];
+}
+
+/**
+ * True when every line of the record is approved for this record on every route it renders on. With
+ * `strict` (the default for the record-bound files), an entry that doesn't name the record never counts.
+ */
+export function isApprovedFor(s: Source, approved: Map<string, LineApproval[]>, strict = recordBoundIds.has(s.id)): boolean {
   if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
   if (!s.headline || !s.claims.length || !s.caveats?.length) return false;
   const main = mainClaim(s);
   const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
   if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  const routes = recordRoutes(s);
   return lines.every((line) => {
-    const ok = approved.get(line);
-    return ok === "any" || (ok !== undefined && ok.has(s.id));
+    const forRecord = (approved.get(line) ?? []).filter((a) => (a.records === "any" ? !strict : a.records.has(s.id)));
+    return routes.every((route) => forRecord.some((a) => a.surfaces.has(route)));
   });
 }
 
@@ -518,10 +535,17 @@ export function benCheckedAll(d: Digest): boolean {
   return ids.length > 0 && d.answers.every((a) => a.claims.length > 0) && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
 }
 
-/** Plain words for how a claim was checked. Honest about what a second AI model can and can't do. */
+/**
+ * Plain words for how a claim was checked. Honest about what an AI model can and can't do: only checks that opened
+ * the source and found it matching (or corrected the wording to match) count, and they are counted by distinct
+ * reviewer, not by row. Two checks by the same model are still one reviewer.
+ */
 export function checkedLine(c: Claim): string {
   if (c.ben) return `Ben checked this against the source on ${c.ben.on}.`;
-  const opened = c.checks.filter((k) => k.result !== "not-opened");
-  const models = opened.length > 1 ? "two AI models" : "one AI model";
-  return `AI source check recorded by ${models}; not yet checked by a person.`;
+  const positive = c.checks.filter((k) => k.result === "matches" || k.result === "corrected");
+  const reviewers = new Set(positive.map((k) => k.by));
+  if (positive.length === 0) return "No successful source check is recorded. No human source check is recorded.";
+  if (reviewers.size > 1) return "Source checks by two different AI models. No human source check is recorded.";
+  if (positive.length > 1) return "Two checks by the same AI reviewer. No human source check is recorded.";
+  return "One check by an AI reviewer. No human source check is recorded.";
 }

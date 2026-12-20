@@ -9,6 +9,7 @@ import { EvidenceChart } from "../../../../components/research/EvidenceChart";
 import { HubBand } from "../../../../components/research/HubBand";
 import { StudyCard } from "../../../../components/research/StudyCard";
 import { Strength } from "../../../../components/research/Strength";
+import { dateLabel } from "../../../../components/research/DigestView";
 import {
   AGE_NAMES, FILTER_AGES, LANES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
 } from "../../../../lib/research/hub";
@@ -37,17 +38,21 @@ export default async function TopicRoute({ params }: Props) {
   const empty = !digest && !studies.length;
   const figures = studies.flatMap((s) => s.claims.filter((c) => c.figure && c.id === s.keyClaim).map((c) => ({ c, s }))).slice(0, 4);
   const ages = FILTER_AGES.filter((a) => studies.some((s) => studyAges(s).includes(a)));
+  const dated = studies.filter((s) => s.year);
   const scope = "topic-studies";
   const sections = [
     ["short", "The short answer"],
     ...(figures.length ? [["numbers", "In numbers"]] : []),
-    ...(studies.length > 1 ? [["glance", "The evidence at a glance"]] : []),
+    ...(dated.length > 1 ? [["glance", "The evidence at a glance"]] : []),
     ...(digest?.differ?.text ? [["differ", "Where findings differ"]] : []),
     ...(digest ? [["for-you", "What it means for you"]] : []),
     ...(studies.length ? [["studies", "The studies"]] : []),
   ];
   const related = publicTopics().filter((t) => t.theme === topic.theme && t.id !== topic.id && topicHasPage(t.id));
   const lead = studies.filter((s) => mainClaim(s)?.certainty).slice(0, 3);
+  // Undated guidance shows when we checked it, never a bare trailing comma.
+  const when = (s: (typeof studies)[number]) => (s.year ? String(s.year) : s.verified ? `checked ${dateLabel(s.verified.on)}` : "");
+  const credit = (s: (typeof studies)[number]) => [s.venue ?? s.publisher, when(s)].filter(Boolean).join(", ");
   return (
     <>
       <SiteHeader descriptor="Research" />
@@ -74,12 +79,13 @@ export default async function TopicRoute({ params }: Props) {
                   </div>
                 )) : lead.map((s) => (
                   <div key={s.id} className={styles.answer}>
-                    <div><h3>{s.headline}</h3><p className={styles.note}>{s.venue ?? s.publisher}, {s.year}</p></div>
+                    <div><h3>{s.headline}</h3><p className={styles.note}>{credit(s)}</p></div>
                     <div className={styles.why}><Strength certainty={mainClaim(s)!.certainty} /><span>{mainClaim(s)!.certaintyWhy}</span></div>
                   </div>
                 ))}
                 {empty && <p className={styles.note}>No approved studies to show yet.</p>}
-                {!digest && !empty && <p className={styles.note}>A summary across these studies is being written. Until then, these are the main findings of the strongest studies we hold.</p>}
+                {!digest && !empty && lead.length > 0 && <p className={styles.note}>We haven&apos;t written a summary across these studies yet. These are the main findings of the studies we hold that carry a strength rating.</p>}
+                {!digest && !empty && lead.length === 0 && <p className={styles.note}>The sources on this topic are official guidance and help pages, so they carry no strength rating. Each one is listed below with what it says.</p>}
                 {digest && <p className={styles.note}>Applies to: {digest.appliesTo}</p>}
               </section>
 
@@ -89,15 +95,15 @@ export default async function TopicRoute({ params }: Props) {
                   <div className={styles.grid}>
                     {figures.map(({ c, s }) => (
                       <div key={c.id} className={`${styles.keyNumber} ${styles.numberTile}`}>
-                        <p className={styles.keyValue}>{figureLabel(c.figure!)}</p>
-                        <div className={styles.keyText}><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{s.venue ?? s.publisher}, {s.year}</a></p></div>
+                        <p className={styles.keyValue} aria-hidden="true">{figureLabel(c.figure!)}</p>
+                        <div className={styles.keyText}><p className={styles.keyOf}>{figureLabel(c.figure!)} {c.figure!.of}</p><p>{c.statement}</p><p><a href={`#study-${s.id}`} className={styles.eyebrow}>{credit(s)}</a></p></div>
                       </div>
                     ))}
                   </div>
                 </section>
               )}
 
-              {studies.length > 1 && (
+              {dated.length > 1 && (
                 <section id="glance" className={styles.section} aria-labelledby="glance-h">
                   <h2 id="glance-h" className={styles.h2}>The evidence at a glance</h2>
                   <EvidenceChart studies={studies} />

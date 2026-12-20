@@ -20,7 +20,8 @@ vi.mock("../../content/claims/register.json", async () => {
     wording: s.headline,
     lines: [...s.claims.flatMap((c) => "certaintyWhy" in c ? [c.statement, c.certaintyWhy] : [c.statement]), ...s.caveats],
     sources: ["content/research/library/ai.json"],
-    surfaces: ["/research"],
+    // An approval covers the hub and each topic page the study shows on, never "/research" alone.
+    surfaces: ["/research", ...(s.topics ?? []).map((t) => `/research/topics/${t}`)],
     status: i === 2 ? "pending-ben" : "approved",
   }));
   return { claims, default: { claims } };

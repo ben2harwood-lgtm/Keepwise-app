@@ -159,13 +159,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "updated": "2026-10-05"
   },
   {
    "id": "apple-help-ask-to-buy",
    "title": "Use Ask to Buy",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-09-15",
    "url": "https://support.apple.com/en-gb/105055",
    "kind": "official-advice",
    "where": "International",
@@ -216,13 +217,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "apple-help-block-in-app-purchases",
    "title": "Prevent purchases with Screen Time",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-09-17",
    "url": "https://support.apple.com/en-gb/102470",
    "kind": "official-advice",
    "where": "International",
@@ -271,13 +273,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "apple-help-unpair-watch",
    "title": "Unpair your Apple Watch",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-09-16",
    "url": "https://support.apple.com/en-gb/102542",
    "kind": "official-advice",
    "where": "International",
@@ -322,13 +325,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "apple-help-iphone-alarms",
    "title": "How to set and change alarms on your iPhone",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-12-02",
    "url": "https://support.apple.com/en-gb/118444",
    "kind": "official-advice",
    "where": "International",
@@ -373,13 +377,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "apple-help-find-my",
    "title": "How to turn on Find My on your iPhone, iPad or Mac",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-09-16",
    "url": "https://support.apple.com/en-gb/102648",
    "kind": "official-advice",
    "where": "International",
@@ -424,13 +429,14 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "apple-help-stolen-device-protection",
    "title": "About Stolen Device Protection for iPhone",
    "publisher": "Apple Support",
-   "published": "undated",
+   "published": "2026-12-01",
    "url": "https://support.apple.com/en-gb/120340",
    "kind": "official-advice",
    "where": "International",
@@ -476,7 +482,8 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "year": 2026
   },
   {
    "id": "google-help-family-link-search",
@@ -558,7 +565,8 @@
    "authors": "Google For Families Help",
    "venue": "Google For Families Help",
    "caveats": [
-    "Help pages change when the app updates, so menus and options may differ."
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Google's Family Link app help says apps already installed or approved and apps in your Play Family Library can download again without a new request."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -568,7 +576,7 @@
    "claims": [
     {
      "id": "google-help-family-link-purchases-1",
-     "statement": "Approval can be set to all content, paid content only, in-app purchases only or never, and it applies only to purchases through Google Play's billing. Previously approved apps and Family Library apps can download without another request.",
+     "statement": "Approval can be set to all content, paid content only, in-app purchases only or never, and it applies only to purchases through Google Play's billing.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -1642,7 +1650,8 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "updated": "2026-08-24"
   },
   {
    "id": "moneyhelper-section-75-chargeback",
@@ -1728,7 +1737,7 @@
    "claims": [
     {
      "id": "vinted-help-seller-paid-1",
-     "statement": "For a private sale, Vinted says the order completes when the buyer selects Everything is OK or two days after delivery if no problem is reported. Resolve any dispute first. Allow up to two more days for the balance to update. Payments are processed on working days. Pro sales differ.",
+     "statement": "For a private sale, Vinted says the order completes when the buyer selects Everything is OK or two days after delivery if no problem is reported. Resolve any dispute first. After the order completes, allow up to two days for your available balance to update. A transfer to your bank is separate. Vinted processes withdrawals on business days. Pro sales differ.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -1959,7 +1968,8 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "updated": "2026-12-07"
   },
   {
    "id": "ncsc-recovering-hacked-account",
@@ -1980,7 +1990,7 @@
    "year": 2018,
    "design": "guidance",
    "country": "United Kingdom",
-   "headline": "The NCSC sets out the steps to take back a hacked account, in order.",
+   "headline": "The NCSC sets out steps to take back a hacked account and stop it being taken over again.",
    "authors": "National Cyber Security Centre",
    "venue": "National Cyber Security Centre",
    "caveats": [
@@ -1994,7 +2004,7 @@
    "claims": [
     {
      "id": "ncsc-recovering-hacked-account-1",
-     "statement": "The NCSC's steps include contacting the provider, changing passwords, logging out all devices, setting up two-step verification and updating your devices. Use the provider's official recovery process if you can't sign in.",
+     "statement": "Start with the provider's recovery process. Check for email filters or forwarding rules you didn't set up. Remove those rules. Change the password and any reused copies. Sign out other sessions, switch on two-step verification and update your devices. Warn your contacts and check bank and shopping accounts for anything unexpected.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
@@ -2668,7 +2678,7 @@
    ],
    "design": "guidance",
    "country": "International",
-   "headline": "Epic's parental controls can stop friend requests reaching a child.",
+   "headline": "Fortnite's Friend Invite Permission controls who can send a player friend requests, separately from Epic's parental PIN.",
    "authors": "Epic Games Help",
    "venue": "Epic Games Help",
    "caveats": [
@@ -2682,7 +2692,7 @@
    "claims": [
     {
      "id": "epic-help-friend-invites-1",
-     "statement": "Epic's help says setting Friend Invite Permission to No One stops incoming Epic friend requests; a separate parental PIN controls sending or accepting them.",
+     "statement": "Fortnite's Friend Invite Permission controls who can send requests. Select No One and choose Apply. A separate parental PIN can restrict sending or accepting requests.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "International",
@@ -2885,7 +2895,8 @@
    "authors": "Report Harmful Content (SWGfL)",
    "venue": "Report Harmful Content (SWGfL)",
    "caveats": [
-    "A reply isn't assured while capacity is limited."
+    "A reply isn't assured while capacity is limited.",
+    "The site's age wording differs between pages. If you're not sure whether you can use it, ask an adult to help."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -2895,12 +2906,12 @@
    "claims": [
     {
      "id": "report-harmful-content-what-to-remember-1",
-     "statement": "Report Harmful Content says it has run on a limited basis since 1 April 2025 and takes reports from UK residents over 13. Report to the platform first: the form asks you to wait at least 48 hours before asking this service to review it. In immediate danger, call 999 now.",
+     "statement": "If anyone is in immediate danger or a crime is happening now, call 999. For a non-emergency, report the post to the platform now. Report Harmful Content asks you to wait at least 48 hours after that report before using its review form. Its capacity is limited. It says it takes reports from UK residents over 13. If you're under 13, ask a parent or guardian to complete the form for you.",
      "question": "What does the official help say?",
      "population": "People using this service or guidance",
      "geography": "United Kingdom",
      "period": "Page as read on 2026-12-20",
-     "locator": "Advice page and reporting form",
+     "locator": "Advice page and the reporting form at reportharmfulcontent.com/report/where-is-the-content-posted/",
      "sourceVersion": "Web page as read on 2026-12-20",
      "checks": [
       {
@@ -3178,7 +3189,8 @@
      ],
      "ben": null
     }
-   ]
+   ],
+   "updated": "2026-02-10"
   },
   {
    "id": "dsit-2026-u16-explanatory-memorandum",
@@ -3601,7 +3613,7 @@
      "population": "People using this service or guidance",
      "geography": "Scotland",
      "period": "Page as read on 2026-12-20",
-     "locator": "News page, 1 February 2026",
+     "locator": "Opening paragraph, transition on 1 February 2026.",
      "sourceVersion": "Web page as read on 2026-12-20",
      "checks": [
       {

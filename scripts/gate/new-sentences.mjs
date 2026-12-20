@@ -12,7 +12,8 @@
  *   node scripts/gate/new-sentences.mjs --base <git ref>
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import matter from "gray-matter";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -21,40 +22,40 @@ import { visibleText } from "./rendered-claims.mjs";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 export const COPY = /^content\/(?:guides|platforms|playbooks|currency)\/[^/]+\.mdx$|^content\/research\/digests\/[^/]+\.json$/;
 // Frontmatter fields that render as copy. The rest (slugs, dates, tags, source titles) are data.
-const FRONTMATTER_COPY = new Set(["title", "summary"]);
+const FRONTMATTER_COPY = ["title", "summary"];
 // Digest fields that hold identifiers or dates rather than copy.
 const DIGEST_DATA = new Set(["id", "slug", "sourceId", "sources", "url", "kind", "date", "published", "updated", "reviewBy",
-  "lastReviewed", "status", "certainty", "shelf", "order", "topics", "ages", "next"]);
-const MIN_WORDS = 3;
+  "lastReviewed", "status", "certainty", "shelf", "order", "topics", "ages", "next", "checkedOn", "recheckStarted", "on", "claims", "alsoSources", "href", "territory"]);
 
 export const normalise = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
   .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ").replace(/ ([.,;:!?)])/g, "$1").trim().toLowerCase();
 
-/** Split one block of visible text into sentences. */
+/** Split one block of visible text into sentences. Every sentence counts, however short: "Call 999." is copy. */
 export function sentencesOf(block) {
-  return block.split(/(?<=[.!?:])\s+(?=["'“‘(]?[A-Z0-9£])/)
-    .map((s) => s.trim())
-    .filter((s) => s.split(/\s+/).length >= MIN_WORDS);
+  const parts = block.split(/(?<=[.!?:])\s+(?=["'“‘(]?[A-Z0-9£])/).map((s) => s.trim());
+  // A step number ("1. Sit down together") belongs to the words after it.
+  const merged = [];
+  for (const part of parts) {
+    if (merged.length && /^\d+\.$/.test(merged.at(-1))) merged[merged.length - 1] += ` ${part}`;
+    else merged.push(part);
+  }
+  return merged.filter((s) => /[\p{L}\p{N}]/u.test(s));
 }
 
+/** Copy blocks of an MDX file, each tagged with the field it renders in. Frontmatter uses the pages' own parser. */
 function mdxBlocks(text) {
   const blocks = [];
-  let body = text;
-  const fm = /^---\n([\s\S]*?)\n---\n?/.exec(text);
-  if (fm) {
-    body = text.slice(fm[0].length);
-    for (const line of fm[1].split("\n")) {
-      const m = /^([A-Za-z]+):\s*"(.*)"\s*$/.exec(line);
-      if (m && FRONTMATTER_COPY.has(m[1])) blocks.push(m[2].replace(/\\"/g, '"'));
-    }
-  }
+  const { data, content } = matter(text);
+  for (const field of FRONTMATTER_COPY) if (typeof data[field] === "string") blocks.push({ field, text: data[field] });
   let fenced = false;
-  for (const raw of body.split("\n")) {
+  for (const raw of content.split("\n")) {
     if (/^\s*```/.test(raw)) { fenced = !fenced; continue; }
-    if (fenced || /^\s*(?:import|export)\s/.test(raw) || /^\s*\|\s*-{3}/.test(raw)) continue;
+    if (fenced || /^\s*(?:import|export)\s/.test(raw) || /^\s*\|?\s*:?-{3}/.test(raw)) continue;
+    const field = /^\s*#{1,6}\s/.test(raw) ? "heading" : /^\s*>/.test(raw) ? "quote" : /^\s*(?:[-*+]|\d+\.)\s/.test(raw) ? "list"
+      : /^\s*\|/.test(raw) ? "cell" : "body";
     const line = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/^\s*(?:#{1,6}\s+|>\s*|[-*+]\s+|\d+\.\s+)/, "");
-    const cells = line.includes("|") && /^\s*\|/.test(raw) ? line.split("|") : [line];
-    for (const cell of cells) if (cell.trim()) blocks.push(visibleText(cell).trim());
+    const cells = field === "cell" ? line.split("|") : [line];
+    for (const cell of cells) if (cell.trim()) blocks.push({ field, text: visibleText(cell).trim() });
   }
   return blocks;
 }
@@ -62,7 +63,7 @@ function mdxBlocks(text) {
 function jsonBlocks(text) {
   const blocks = [];
   const walk = (value, key) => {
-    if (typeof value === "string") { if (!DIGEST_DATA.has(key) && !/^https?:\/\//.test(value)) blocks.push(value); }
+    if (typeof value === "string") { if (!DIGEST_DATA.has(key) && !/^https?:\/\//.test(value)) blocks.push({ field: key || "text", text: value }); }
     else if (Array.isArray(value)) for (const v of value) walk(v, key);
     else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, k);
   };
@@ -70,34 +71,89 @@ function jsonBlocks(text) {
   return blocks;
 }
 
+/** Every visible sentence in a copy file, in order, duplicates kept, with the field it renders in. */
+export function extractOccurrences(file, text) {
+  if (!text) return [];
+  return (file.endsWith(".json") ? jsonBlocks(text) : mdxBlocks(text))
+    .flatMap(({ field, text: block }) => sentencesOf(block).map((sentence) => ({ field, sentence })));
+}
+
 /** Every visible sentence in a copy file, in order, duplicates kept. */
 export function extractSentences(file, text) {
-  if (!text) return [];
-  return (file.endsWith(".json") ? jsonBlocks(text) : mdxBlocks(text)).flatMap(sentencesOf);
+  return extractOccurrences(file, text).map((o) => o.sentence);
 }
 
-function covered(sentence, file, claims) {
+/**
+ * The public routes a field of a copy file renders on. A guide's summary also shows on the /apps page that opens
+ * that guide, and a platform's title and summary on its /apps page. Research and dormant files have no route yet:
+ * they stay off the launch list.
+ */
+export function routesFor(file, field, appsForGuide = guideApps()) {
+  const m = /^content\/(guides|platforms|playbooks)\/([^/]+)\.mdx$/.exec(file);
+  if (!m) return [];
+  const [, kind, slug] = m;
+  if (kind === "guides") return ["/guides/" + slug, ...(field === "summary" ? (appsForGuide.get(slug) ?? []).map((p) => "/apps/" + p) : [])];
+  if (kind === "platforms") return ["/library/platforms/" + slug, ...(field === "summary" || field === "title" ? ["/apps/" + slug] : [])];
+  return ["/library/playbooks/" + slug];
+}
+
+/** Which /apps pages show each guide's summary: the same choice as guideForPlatform in lib/guides.ts. */
+export function guideApps(root = ROOT) {
+  const dir = (d) => { try { return readdirSync(join(root, d)).filter((f) => f.endsWith(".mdx")); } catch { return []; } };
+  const guides = dir("content/guides").map((f) => ({ slug: f.slice(0, -4), ...matter(readFileSync(join(root, "content/guides", f), "utf8")).data }))
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  const map = new Map();
+  for (const p of dir("content/platforms").map((f) => f.slice(0, -4))) {
+    const matches = guides.filter((g) => (g.platforms ?? []).includes(p));
+    const g = matches.find((x) => x.kind !== "Scam guide") ?? matches[0];
+    if (g) map.set(g.slug, [...(map.get(g.slug) ?? []), p]);
+  }
+  return map;
+}
+
+/**
+ * True when a live register entry for this file holds the sentence as one of its own whole sentences and lists
+ * every route it renders on. "Allow all purchases." is not covered by "Never allow all purchases."
+ */
+function covered(sentence, file, routes, claims) {
   const want = normalise(sentence);
-  return claims.some((c) => c.status !== "withdrawn" && c.sources?.includes(file) && normalise(visibleText(c.wording)).includes(want));
+  return claims.some((c) => c.status !== "withdrawn" && c.sources?.includes(file)
+    && routes.every((r) => c.surfaces?.includes(r))
+    && sentencesOf(visibleText(c.wording)).some((s) => normalise(s) === want));
 }
 
-/** New or edited sentences in a file that no register entry for that file covers. */
-export function uncoveredSentences(file, baseText, candidateText, claims) {
+const key = (o) => `${o.field}\u0000${normalise(o.sentence)}`;
+
+/** New, moved or edited sentences in a file that no register entry for that file and route covers. */
+export function uncoveredOccurrences(file, baseText, candidateText, claims, appsForGuide = guideApps()) {
   const before = new Map();
-  for (const s of extractSentences(file, baseText)) before.set(normalise(s), (before.get(normalise(s)) ?? 0) + 1);
+  for (const o of extractOccurrences(file, baseText)) before.set(key(o), (before.get(key(o)) ?? 0) + 1);
   const problems = [];
-  for (const s of extractSentences(file, candidateText)) {
-    const key = normalise(s);
-    if (before.get(key)) { before.set(key, before.get(key) - 1); continue; }
-    if (!covered(s, file, claims)) problems.push(s);
+  for (const o of extractOccurrences(file, candidateText)) {
+    const k = key(o);
+    if (before.get(k)) { before.set(k, before.get(k) - 1); continue; }
+    const routes = routesFor(file, o.field, appsForGuide);
+    if (!covered(o.sentence, file, routes, claims)) problems.push({ file, ...o, routes });
   }
   return problems;
 }
 
-/** Unchanged sentences that were never registered: reported, never approved. */
-export function legacyOmissions(file, candidateText, claims) {
-  return extractSentences(file, candidateText).filter((s) => !covered(s, file, claims));
+export function uncoveredSentences(file, baseText, candidateText, claims, appsForGuide) {
+  return uncoveredOccurrences(file, baseText, candidateText, claims, appsForGuide).map((o) => o.sentence);
 }
+
+/** Every sentence in the file that no register entry covers: reported with its field and routes, never approved. */
+export function legacyOccurrences(file, candidateText, claims, appsForGuide = guideApps()) {
+  return extractOccurrences(file, candidateText)
+    .map((o) => ({ file, ...o, routes: routesFor(file, o.field, appsForGuide) }))
+    .filter((o) => !covered(o.sentence, file, o.routes, claims));
+}
+
+export function legacyOmissions(file, candidateText, claims, appsForGuide) {
+  return legacyOccurrences(file, candidateText, claims, appsForGuide).map((o) => o.sentence);
+}
+
+const line = (o) => `${o.file} [${o.field}${o.routes.length ? " on " + o.routes.join(", ") : ""}] "${o.sentence}"`;
 
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" });
 function showAt(ref, file) {
@@ -105,26 +161,32 @@ function showAt(ref, file) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { base: { type: "string" } } });
+  const { values } = parseArgs({ options: { base: { type: "string" }, list: { type: "boolean" }, strict: { type: "boolean" } } });
   if (!values.base) throw new Error("Pass --base <git ref> (the branch the change will merge into).");
   const base = git("merge-base", values.base, "HEAD").trim();
   const files = git("diff", "--name-only", "--diff-filter=AMR", base).split("\n").filter((f) => COPY.test(f));
   const { claims } = JSON.parse(readFileSync(join(ROOT, "content/claims/register.json"), "utf8"));
+  const apps = guideApps();
   const problems = [];
-  let legacy = 0;
+  const legacy = [];
   for (const file of files) {
     const path = join(ROOT, file);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, "utf8");
-    for (const s of uncoveredSentences(file, showAt(base, file), text, claims)) problems.push(`${file}: unregistered new sentence "${s}"`);
-    const old = legacyOmissions(file, text, claims).length - problems.filter((p) => p.startsWith(`${file}:`)).length;
-    if (old > 0) { legacy += old; console.log(`  · ${file}: ${old} unchanged sentence(s) not yet registered (legacy, not approved)`); }
+    const fresh = uncoveredOccurrences(file, showAt(base, file), text, claims, apps);
+    problems.push(...fresh);
+    const all = legacyOccurrences(file, text, claims, apps);
+    const old = all.length - fresh.length;
+    if (old > 0) legacy.push(...all.filter((o) => !fresh.some((f) => f.field === o.field && f.sentence === o.sentence)));
   }
-  if (problems.length) {
-    console.error(`New-sentence gate FAILED (${problems.length}):\n${problems.map((p) => `  ✖ ${p}`).join("\n")}`);
+  // The occurrence list is the evidence: every unregistered sentence in a changed file, with its field and route.
+  if (values.list || legacy.length) for (const o of legacy) console.log(`  · legacy, not approved: ${line(o)}`);
+  if (problems.length || (values.strict && legacy.length)) {
+    const all = [...problems, ...(values.strict ? legacy : [])];
+    console.error(`New-sentence gate FAILED (${all.length}):\n${all.map((o) => `  ✖ unregistered: ${line(o)}`).join("\n")}`);
     process.exitCode = 1;
   } else {
-    console.log(`✓ Every new sentence in ${files.length} changed copy file(s) is registered. ${legacy} legacy sentence(s) still to register.`);
+    console.log(`✓ Every new sentence in ${files.length} changed copy file(s) is registered for its routes. ${legacy.length} legacy sentence(s) in changed files still to register.`);
   }
 }
 

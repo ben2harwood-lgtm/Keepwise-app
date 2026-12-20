@@ -76,20 +76,53 @@ function occurrences(text, wording) {
   return found;
 }
 
+const SHORT_LABEL_WORDS = 3;
+const ROUTE_SCOPED = /^content\/(?:guides|platforms|playbooks)\//;
+
 export function checkRenderedClaims(route, copy, claims) {
   const text = normalise(copy);
   if (!text) return [`${route}: empty rendered page`];
   const problems = productClaims(route, copy);
   const spans = [];
+  // Entries that share wording are judged together. On a route one of them lists, only those listing it decide:
+  // an approved owner is not vetoed by an unrelated pending twin elsewhere. Where none lists the route, the owner
+  // is ambiguous, so any pending or withdrawn twin fails it, and approved wording still needs this route listed.
+  const groups = new Map();
   for (const claim of claims) {
     const wording = normalise(visibleText(claim.wording));
-    if (!wording || !occurrences(text, wording).length) continue;
-    if (claim.status !== "approved") {
-      problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);
+    if (wording) groups.set(wording, [...(groups.get(wording) ?? []), claim]);
+  }
+  // Live entries listing this route mark out the text they register. Withdrawn wording that sits wholly inside such
+  // a span has been re-registered as part of newer copy (any pending text there fails on its own entry).
+  const liveSpans = [];
+  for (const [wording, group] of groups) {
+    if (!group.some((c) => c.status !== "withdrawn" && c.surfaces?.includes(route))) continue;
+    for (const a of occurrences(text, wording)) liveSpans.push({ start: a, end: a + wording.length });
+  }
+  const inside = (start, end) => liveSpans.some((span) => span.start <= start && end <= span.end && (span.end - span.start) > (end - start));
+  for (const [wording, group] of groups) {
+    const at = occurrences(text, wording);
+    if (!at.length) continue;
+    const owners = group.filter((c) => c.surfaces?.includes(route));
+    // A label of one or two words ("Purchases", "Official help") only means something where it was registered.
+    if (!owners.length && wording.split(" ").length < SHORT_LABEL_WORDS) continue;
+    // A withdrawn entry is superseded where a live entry re-registers the same wording; otherwise it still fails.
+    const pool = owners.length ? owners : group;
+    const live = pool.filter((c) => c.status !== "withdrawn");
+    if (!live.length && at.every((a) => inside(a, a + wording.length))) continue;
+    const judged = live.length ? live : pool;
+    const unapproved = judged.filter((c) => c.status !== "approved");
+    for (const c of unapproved) problems.push(`${route}: ${c.id} is ${c.status}: "${c.wording}"`);
+    if (unapproved.length) continue;
+    if (!owners.length) {
+      // Guide, platform and playbook copy must be approved for each route it shows on. Other site copy keeps the
+      // older rule for now: its owners haven't listed every route yet (see scripts/gate/README.md).
+      if (group.some((c) => c.sources?.some((f) => ROUTE_SCOPED.test(f)))) {
+        problems.push(`${route}: ${group.map((c) => c.id).join(", ")} approved but not for this route: "${group[0].wording}"`);
+      }
       continue;
     }
-    if (!claim.surfaces?.includes(route)) continue;
-    for (const at of occurrences(text, wording)) spans.push({ start: at, end: at + wording.length });
+    for (const a of at) spans.push({ start: a, end: a + wording.length });
   }
 
   // Check each occurrence, not just the presence of the number somewhere in an approved sentence.

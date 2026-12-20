@@ -86,8 +86,14 @@ describe("library data", () => {
 
   it("says plainly how each claim was checked, and never that a person checked it until one has", () => {
     const { claim } = getClaim("ons-fraud-total")!;
-    expect(checkedLine(claim)).toBe("AI source check recorded by two AI models; not yet checked by a person.");
-    expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toContain("Ben checked this");
+    const base = { ...claim, ben: null };
+    const k = (by: "claude" | "astra", result: "matches" | "corrected" | "not-opened") => ({ by, on: "2026-12-20", result });
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches")] })).toBe("Two checks by the same AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "corrected")] })).toBe("Source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "not-opened")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "not-opened")] })).toBe("No successful source check is recorded. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [] })).toBe("No successful source check is recorded. No human source check is recorded.");
+    expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toBe("Ben checked this against the source on 2026-12-12.");
   });
 });
 

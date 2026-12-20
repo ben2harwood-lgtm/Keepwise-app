@@ -30,11 +30,12 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
 
       {key?.figure && (
         <div className={styles.keyNumber}>
-          <p className={styles.keyValue}>{figureLabel(key.figure)}</p>
+          <p className={styles.keyValue} aria-hidden="true">{figureLabel(key.figure)}</p>
           <div className={styles.keyText}>
+            <p className={styles.keyOf}>{figureLabel(key.figure)} {key.figure.of}</p>
             <p>{key.statement}</p>
             {scale !== null && (
-              <span className={styles.scale} role="img" aria-label={`${figureLabel(key.figure)} of a full bar`}>
+              <span className={styles.scale} aria-hidden="true">
                 <span className={styles.scaleFill} style={{ width: `${scale}%` }} />
               </span>
             )}

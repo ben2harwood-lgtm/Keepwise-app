@@ -49,7 +49,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha }}
-        run: node scripts/gate/new-sentences.mjs --base "$BASE_REF"
+        run: node scripts/gate/new-sentences.mjs --base "$BASE_REF" --list
       - name: Privacy guard (network calls, storage keys, analytics events)
         run: node scripts/gate/privacy-guard.mjs
       - name: Glossary lint

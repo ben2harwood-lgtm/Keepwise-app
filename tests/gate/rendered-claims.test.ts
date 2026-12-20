@@ -11,6 +11,57 @@ import { checkPage, checkRenderedClaims, publicRoutes, visibleText } from "../..
 
 const claim = { id: "CLM-123", status: "approved", surfaces: ["/"], wording: "Losses rose 12.5%." };
 
+describe("rendered claims gate: owners, routes and twins", () => {
+  const W = "Turn on purchase approval before the first game.";
+  const own = (id: string, status: string, surfaces: string[]) => ({ id, status, surfaces, wording: W });
+
+  it("lets an approved owner on this route stand even when a pending twin is registered for another page", () => {
+    expect(checkRenderedClaims("/guides/a", W, [own("CLM-1", "approved", ["/guides/a"]), own("CLM-2", "pending-ben", ["/guides/b"])])).toEqual([]);
+  });
+
+  it("fails when a pending twin also lists this route", () => {
+    expect(checkRenderedClaims("/guides/a", W, [own("CLM-1", "approved", ["/guides/a"]), own("CLM-2", "pending-ben", ["/guides/a"])]).join()).toContain("CLM-2 is pending-ben");
+  });
+
+  it("treats withdrawn wording inside a longer live entry on this route as re-registered, and fails it anywhere else", () => {
+    const old = { id: "CLM-6", status: "withdrawn", surfaces: ["/guides/a"], wording: "Turn location off." };
+    const newer = { id: "CLM-7", status: "approved", surfaces: ["/guides/a"], wording: "Turn location off. Photos can show where they were taken." };
+    const copy = "Turn location off. Photos can show where they were taken.";
+    expect(checkRenderedClaims("/guides/a", copy, [old, newer])).toEqual([]);
+    expect(checkRenderedClaims("/guides/a", "Turn location off. Then go.", [old, newer]).join()).toContain("CLM-6 is withdrawn");
+  });
+
+  it("fails closed when no entry lists the route and any twin is unapproved", () => {
+    expect(checkRenderedClaims("/guides/c", W, [own("CLM-1", "approved", ["/guides/a"]), own("CLM-2", "pending-ben", ["/guides/b"])]).join()).toContain("CLM-2 is pending-ben");
+  });
+
+  it("fails approved ordinary wording on a route its entry doesn't list", () => {
+    expect(checkRenderedClaims("/guides/c", "Read the whole thing.", [{ id: "CLM-3", status: "approved", surfaces: ["/guides/a"], sources: ["content/guides/a.mdx"], wording: "Read the whole thing." }]).join())
+      .toContain("approved but not for this route");
+  });
+
+  it("lets a live re-registration supersede a withdrawn entry with the same wording", () => {
+    expect(checkRenderedClaims("/guides/a", W, [own("CLM-1", "withdrawn", ["/guides/a"]), own("CLM-2", "approved", ["/guides/a"])])).toEqual([]);
+    expect(checkRenderedClaims("/guides/a", W, [own("CLM-1", "withdrawn", ["/guides/a"]), own("CLM-2", "pending-ben", ["/guides/a"])]).join()).toContain("CLM-2 is pending-ben");
+  });
+
+  it("fails when the only covering entry is withdrawn, even if the copy didn't change", () => {
+    expect(checkRenderedClaims("/guides/a", W, [own("CLM-1", "withdrawn", ["/guides/a"])]).join()).toContain("CLM-1 is withdrawn");
+  });
+
+  it("judges a one- or two-word label only where it was registered", () => {
+    const label = { id: "CLM-4", status: "pending-ben", surfaces: ["/guides/a"], wording: "Purchases" };
+    expect(checkRenderedClaims("/plan", "Purchases need approval later.", [label])).toEqual([]);
+    expect(checkRenderedClaims("/guides/a", "Purchases", [label]).join()).toContain("CLM-4 is pending-ben");
+  });
+
+  it("does not let a longer negative entry stand in for a shorter positive sentence", () => {
+    // The pending "Never allow all purchases." doesn't occur in "Allow all purchases." as whole words at its start, and
+    // the shorter sentence must be registered on its own (the new-sentence gate enforces that).
+    expect(checkRenderedClaims("/guides/a", "Allow all purchases.", [{ id: "CLM-5", status: "approved", surfaces: ["/guides/a"], wording: "Never allow all purchases." }])).toEqual([]);
+  });
+});
+
 describe("rendered claims gate", () => {
   it("covers the public sitemap including generated pages beyond gate samples", () => {
     const pages = sitemapPaths(true);

@@ -26,7 +26,11 @@
    "venue": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
    "caveats": [
     "A survey at one point in time, so it can't show whether control leads to risk or risk leads parents to step in.",
-    "Researchers recruited US parents and teenagers through an online survey panel."
+    "The study did not test whether installing an app prevented harm.",
+    "Parents assumed higher levels of online victimisation than their teens reported.",
+    "Most participating families were white and lived in the US.",
+    "Researchers recruited US parents and teenagers through an online survey panel.",
+    "The US National Science Foundation partly funded this study, grant CNS-1018302."
    ],
    "verified": {
     "exists": "crossref",
@@ -37,7 +41,7 @@
     {
      "id": "ghosh-2018-parental-monitoring-apps-teens-1",
      "statement": "In a US survey of 215 parents and their teens aged 13 to 17, parents who gave teens less independence were more likely to use parental control apps. In teens' accounts, those reporting online victimisation and problems with peers were more likely to be monitored.",
-     "question": "Do parental controls work?",
+     "question": "Which families reported using monitoring apps?",
      "population": "Parents and their teens aged 13 to 17",
      "geography": "United States",
      "period": "Published 2018",
@@ -55,6 +59,12 @@
        "on": "2026-12-20",
        "result": "matches",
        "note": "Checked against the authors' full paper: Data Collection and Recruitment, and Limitations."
+      },
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Author-hosted paper read 20 Dec 2026: sample of 215 parent-teen pairs, limitations (predominantly Caucasian US families, cross-sectional) and NSF grant CNS-1018302 in the acknowledgements."
       }
      ],
      "ben": null,
@@ -89,11 +99,13 @@
    "year": 2019,
    "design": "report",
    "country": "International",
-   "headline": "In Google's research on its own accounts, phone prompts stopped a larger share of targeted attacks than text codes.",
+   "headline": "In Google's study of attempts to take over Google accounts, phone prompts blocked a larger share of targeted attacks than text codes.",
    "authors": "Thomas K, Moscicki A",
    "venue": "Google Security Blog",
    "caveats": [
-    "A company blog summary of research on Google accounts.",
+    "A company blog summary of research on Google's own accounts. Google evaluated its own service.",
+    "Google carried out the study with researchers from New York University and the University of California, San Diego.",
+    "The summary doesn't say how many attempts or accounts were in the comparison.",
     "These figures may be different today."
    ],
    "verified": {
@@ -104,7 +116,7 @@
    "claims": [
     {
      "id": "thomas-2019-basic-account-security-1",
-     "statement": "For automated attacks, bulk phishing and targeted attacks, text codes sent to a recovery number blocked 100%, 96% and 76% respectively. Phone prompts blocked 100%, 99% and 90%.",
+     "statement": "In Google's 2019 study of attempts to take over Google accounts, phone prompts blocked 90% of targeted attacks and text codes blocked 76%. For automated attacks and bulk phishing, text codes blocked 100% and 96%, and phone prompts blocked 100% and 99%. Google's summary does not say how many attempts were in this comparison.",
      "question": "How should a family secure its accounts?",
      "population": "Google account sign-in attempts",
      "geography": "International",
@@ -117,6 +129,12 @@
        "on": "2026-12-20",
        "result": "matches",
        "note": "Checked against the blog post on 20 Dec 2026."
+      },
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Google security blog post read 20 Dec 2026: percentages for text codes (100, 96, 76) and on-device prompts (100, 99, 90), university partners; no count of attempts given."
       }
      ],
      "ben": null,
@@ -124,7 +142,7 @@
      "figure": {
       "value": 76,
       "unit": "%",
-      "of": "of targeted attacks blocked by a text code"
+      "of": "of targeted attacks were blocked by a text code, compared with 90% by a phone prompt"
      },
      "certainty": "limited",
      "certaintyWhy": "Google reported these results for its own accounts in 2019. Results today may differ."
@@ -140,7 +158,7 @@
    "url": "https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives",
    "kind": "survey",
    "where": "United Kingdom",
-   "method": "Ofcom's summary of its 2026 Children's Online Experiences research, from surveys of UK children and parents.",
+   "method": "Ofcom's 2026 Children and Parents: Media Use and Attitudes report, from surveys of UK children aged 8 to 17 and parents. Read in the full report as well as Ofcom's summary article.",
    "topics": [
     "family-media-plans",
     "ai-chatbots"
@@ -154,12 +172,14 @@
    "year": 2026,
    "design": "survey",
    "country": "United Kingdom",
-   "headline": "In Ofcom's UK survey, smartphone ownership was higher among eleven-year-olds than ten-year-olds, and more than half of eight- to seventeen-year-olds said they used AI.",
+   "headline": "In Ofcom's UK survey, parents reported that more eleven-year-olds than ten-year-olds owned a mobile phone, and more than half of eight- to seventeen-year-olds said they had used AI.",
    "authors": "Ofcom",
    "venue": "Ofcom",
    "caveats": [
-    "Read from Ofcom's summary article, not the full report.",
-    "Based on what children and parents told researchers."
+    "Parents reported phone ownership. Children reported their own AI use.",
+    "The full report says 96% of children who own a mobile phone have a smartphone. The age figures are for any mobile phone.",
+    "Each question was asked of a different group within the survey. We have not quoted a sample size for these figures.",
+    "Ofcom, the UK communications regulator, carried out and published this research."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -169,8 +189,8 @@
    "claims": [
     {
      "id": "ofcom-2026-childrens-online-experiences-1",
-     "statement": "In Ofcom's UK survey, 56% of 10-year-olds and 83% of 11-year-olds owned a smartphone. Among 8- to 17-year-olds, 56% used AI, rising to 66% among 16- and 17-year-olds.",
-     "question": "Do family rules and later first phones help?",
+     "statement": "In the UK survey, parents reported that 56% of ten-year-olds and 83% of eleven-year-olds owned a mobile phone. Among children aged 8 to 17, 56% said they had used AI. For 16- and 17-year-olds the figure was 66%.",
+     "question": "How common are mobile phones and AI use at these ages?",
      "population": "UK children aged 8 to 17",
      "geography": "United Kingdom",
      "period": "Published 21 May 2026",
@@ -182,6 +202,12 @@
        "on": "2026-12-20",
        "result": "matches",
        "note": "Checked against Ofcom's summary article on 20 Dec 2026; full report not read."
+      },
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Full report PDF read 20 Dec 2026: p.14 mobile phone ownership 56% at 10 and 83% at 11 (parents), 96% of mobile owners have a smartphone; p.5 and p.26 AI use 56% of 8-17s and 66% of 16-17s (children)."
       }
      ],
      "ben": null,
@@ -189,10 +215,10 @@
      "figure": {
       "value": 83,
       "unit": "%",
-      "of": "of 11-year-olds own a smartphone"
+      "of": "of 11-year-olds owned a mobile phone, as reported by parents"
      },
-     "certainty": "strong",
-     "certaintyWhy": "These UK figures rely on answers from children and parents."
+     "certainty": "limited",
+     "certaintyWhy": "Families reported their own use. The figures describe different age groups and cannot tell us when a child should get a phone."
     }
    ],
    "keyClaim": "ofcom-2026-childrens-online-experiences-1"
@@ -224,7 +250,8 @@
    "venue": "eSafety Commissioner",
    "caveats": [
     "This survey was of Australian children; patterns in the UK may differ.",
-    "Based on what children reported in an online survey."
+    "Based on what children reported in an online survey, recruited through an online panel.",
+    "Australia's eSafety Commissioner, a government regulator, carried out and published this research. The report gives no other funder."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -234,7 +261,7 @@
    "claims": [
     {
      "id": "esafety-2026-talking-to-machines-1",
-     "statement": "Of the Australian children aged 10 to 17 surveyed, 78% had used an AI assistant and 8% had used an AI companion. Among those who had used either, 20% reported a potentially harmful or inappropriate interaction.",
+     "statement": "Of the Australian children aged 10 to 17 surveyed, 78% had used an AI assistant and 8% had used an AI companion. Among the 1,539 children who had used either, 20% reported a potentially harmful or inappropriate interaction.",
      "question": "How are children using AI chatbots?",
      "population": "Children aged 10 to 17 in Australia",
      "geography": "Australia",
@@ -247,6 +274,12 @@
        "on": "2026-12-20",
        "result": "matches",
        "note": "Checked against eSafety's research page and the report's key findings on 20 Dec 2026."
+      },
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "August 2026 report PDF read 20 Dec 2026: 1,950 children surveyed 2 February to 4 March 2026; 78% used an AI assistant, 8% an AI companion; 20% of the 1,539 who had used either reported a potentially harmful or inappropriate interaction."
       }
      ],
      "ben": null,
@@ -254,7 +287,7 @@
      "figure": {
       "value": 20,
       "unit": "%",
-      "of": "of children who had used either reported a potentially harmful or inappropriate interaction"
+      "of": "of the 1,539 children who had used either tool reported a potentially harmful or inappropriate interaction"
      },
      "certainty": "limited",
      "certaintyWhy": "Children in Australia described their experiences in one online survey."
@@ -293,7 +326,8 @@
    "caveats": [
     "These were Australian children; patterns in the UK may differ.",
     "Based on what children and parents reported.",
-    "Fieldwork ended in February 2025."
+    "Fieldwork ended in February 2025.",
+    "Australia's eSafety Commissioner, a government regulator, carried out and published this research."
    ],
    "verified": {
     "exists": "publisher-page",
@@ -307,7 +341,7 @@
      "question": "Does talking about life online make a difference?",
      "population": "Children aged 10 to 17 in Australia and their parents or carers",
      "geography": "Australia",
-     "period": "Fieldwork December 2024 to February 2025; report November 2026",
+     "period": "Fieldwork December 2024 to February 2025. Page updated 12 November 2026.",
      "locator": "Research summary page",
      "sourceVersion": "Web page as read on 2026-12-20",
      "checks": [

@@ -533,6 +533,10 @@
   line-height: 1;
 }
 
+.keyOf {
+  font-weight: 600;
+}
+
 .keyText {
   display: grid;
   flex: 1 1 14rem;
