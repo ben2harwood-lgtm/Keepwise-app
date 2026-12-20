@@ -5829,7 +5829,7 @@
           ]
         },
         {
-          "fingerprint": "85f93c10cc735bd2cc5301fe30ff20451a062a7ba0e9d5c4b09da735ec1a0c78",
+          "fingerprint": "433028f57c1ade5137e0ca1edda442c631c8e86f3254339465a0008f894bbe4a",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -6958,7 +6958,7 @@
             "· Tidy is nice, but the sheet says where the stop goes. What comes after the pond on the sheet?",
             "· Readers could miss the cart. What comes after the pond on the sheet?"
           ],
-          "coreFingerprint": "b07d9c58201b4a80038f49ee87ae5974aafcf0ee3352d3970ef591eb11ad032d",
+          "coreFingerprint": "21f63c30c3ec30ae344a9b817dd65106b813f52332c7561123fd281587ad3efc",
           "coreOnly": [
             {
               "route": "together",
