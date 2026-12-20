@@ -20196,7 +20196,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-3429",
+      "id": "CLM-4176",
       "wording": "Don’t delete anything.",
       "sources": [
         "lib/household/kids.ts"
@@ -20216,7 +20216,7 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
-      "id": "CLM-3430",
+      "id": "CLM-4177",
       "wording": "If you can’t reach a grown-up, you can talk to Childline free on 0800 1111.",
       "sources": [
         "lib/household/kids.ts"
