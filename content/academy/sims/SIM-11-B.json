@@ -29,7 +29,10 @@
           "For adults aged 18 and over.",
           "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
-          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
+          "Aim: after this, you can check the organisation and its process while keeping documents private.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which part of the offer worried you most? Who could you talk it through with? Say your plan aloud to someone."
         ],
         "region": "GB"
       }
@@ -98,16 +101,8 @@
   "nodes": [
     {
       "id": "offer",
-      "prompt": "A recruiter offers a fictional part-time role and asks for an administration fee and an ID image before giving you interview details. A public careers page is independently available. What would you do?",
+      "prompt": "Recall first: what would you check before you send an ID image to anyone? A recruiter offers a fictional part-time role and asks for an administration fee and an ID image before giving you interview details. A public careers page is independently available. What would you do?",
       "choices": [
-        {
-          "id": "comply",
-          "text": "Pay the fee and send the image",
-          "feedback": "This would share money and a document before the vacancy or process was established. Hold both while you check.",
-          "nextNodeId": "repair",
-          "rationale": "The requested payment and document are beyond the evidence available.",
-          "kind": "repair"
-        },
         {
           "id": "check-recruitment",
           "text": "Contact the recruitment team through the official careers page",
@@ -115,6 +110,14 @@
           "nextNodeId": "details",
           "rationale": "The contact route can be reached independently.",
           "kind": "preferred"
+        },
+        {
+          "id": "comply",
+          "text": "Pay the fee and send the image",
+          "feedback": "This would share money and a document before the vacancy or process was established. Hold both while you check.",
+          "nextNodeId": "repair",
+          "rationale": "The requested payment and document are beyond the evidence available.",
+          "kind": "repair"
         },
         {
           "id": "accuse",
@@ -142,20 +145,28 @@
       "prompt": "The organisation lists a similar role. You cannot confirm the sender or find that payment step.",
       "choices": [
         {
-          "id": "ask",
-          "text": "Ask recruitment to confirm the sender and process",
-          "feedback": "Ask who carries out the check and how its official process works. The image and fee stay on hold.",
-          "nextNodeId": "complete",
-          "rationale": "A similar vacancy alone leaves the specific sender and fee unresolved.",
-          "kind": "preferred"
-        },
-        {
           "id": "pause",
           "text": "Pause here and keep the document private",
           "feedback": "You can stop with the sender and fee still open.",
           "nextNodeId": "unclear",
           "rationale": "An applicant can choose to end an unconfirmed process.",
           "kind": "alternative"
+        },
+        {
+          "id": "details-fee-only",
+          "text": "Pay the fee but keep the ID image back.",
+          "kind": "repair",
+          "nextNodeId": "unclear",
+          "feedback": "The fee is still money for a role you cannot confirm. Hold both until the careers page team confirms the process.",
+          "rationale": "Added so the node has three or more plausible options."
+        },
+        {
+          "id": "ask",
+          "text": "Ask recruitment to confirm the sender and process",
+          "feedback": "Ask who carries out the check and how its official process works. The image and fee stay on hold.",
+          "nextNodeId": "complete",
+          "rationale": "A similar vacancy alone leaves the specific sender and fee unresolved.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -181,6 +192,14 @@
           "nextNodeId": "unclear",
           "rationale": "Stopping avoids acting on incomplete information.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-ask-friends",
+          "text": "Ask friends if they have heard of the recruiter.",
+          "kind": "uncertain",
+          "nextNodeId": "unclear",
+          "feedback": "Friends may know something, but they cannot confirm the vacancy. Use the careers page route to check.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -192,7 +211,7 @@
       "prompt": "A recruitment check is ready",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a route that can explain whether the fee and document belong to the process.",
+      "feedback": "You chose a route that can explain whether the fee and document belong to the process. Your plan: If a job asks for a fee or my ID before an interview, then I pause and check through the company's own careers page. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -200,7 +219,7 @@
       "prompt": "The offer can wait",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You can stop with the request unresolved. No information needs to leave the exercise.",
+      "feedback": "You can stop with the request unresolved. No information needs to leave the exercise. Your plan: If a job asks for a fee or my ID before an interview, then I pause and check through the company's own careers page. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

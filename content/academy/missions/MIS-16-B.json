@@ -12,7 +12,8 @@
       "mis-16-b-objective"
     ],
     "behaviours": [
-      "Record the intended audience, predicted sharing scope and a next check for one chosen fictional item."
+      "Record the intended audience, predicted sharing scope and a next check for one chosen fictional item.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "An inert card based on one fictional album or file. All selected changes remain proposals."
+          "An inert card based on one fictional album or file. All selected changes remain proposals.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Who did you want to see the album? What could a forwarded link change?"
         ]
       }
     ],
@@ -106,9 +109,14 @@
       "id": "review-one-thing",
       "instruction": "Write one selected audience or invitation to check later. Example: ‘Owner to check whether Viewer A is the only invited role and whether a link is enabled’. Mark the result ‘preview only’.",
       "alternative": "If the sharing mode is unclear, write ‘Access unclear’ and use the provider's official help to identify the relevant setting. No sign-in is needed for the exercise."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person who owns the album, or the friend you share with. Say their name aloud; do not write it down. Pick one time: the next time you share an album. Tell them your plan: “If I share an album, then I check who can open it and whether a link is on before I send it.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One private permission card with purpose, intended audience, predicted scope, unknown and next check.",
+  "expectedOutput": "One private permission card with purpose, intended audience, predicted scope, unknown and next check. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop when the card records a next check. Leave real permissions unchanged and skip any screen that asks for a live link or account details.",
   "evidence": "read-reflect",
   "checkId": null,

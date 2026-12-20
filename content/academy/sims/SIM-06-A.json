@@ -29,7 +29,10 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Aim: after this, you can choose independent verification or disengage from an offer asking for a login code.",
+          "Adult or facilitator note: sit beside them and read aloud if they prefer. If a choice goes wrong, say 'Good one to try. What would you look at next?' Keep it light, praise the pause, and stop if they are upset or if it matches something real.",
+          "Talk questions: What did the card ask you to send? Which adult could you show an offer like this to? Say your plan aloud to someone."
         ]
       },
       {
@@ -97,7 +100,7 @@
   "nodes": [
     {
       "id": "offer",
-      "prompt": "Fictional card: “Free game currency for the next five players. Send your sign-in code.” There is no address or login field in this exercise. What would you do?",
+      "prompt": "Recall first: who should ever see your sign-in code? Fictional card: “Free game currency for the next five players. Send your sign-in code.” There is no address or login field in this exercise. What would you do?",
       "choices": [
         {
           "id": "enter",
@@ -155,6 +158,14 @@
           "nextNodeId": "open-question",
           "rationale": "Disengaging is a valid response even when the claim is unresolved.",
           "kind": "alternative"
+        },
+        {
+          "id": "repair-reply-back",
+          "text": "Reply and ask whether the offer is real.",
+          "kind": "repair",
+          "nextNodeId": "open-question",
+          "feedback": "A reply goes to the same sender, so it cannot show who they are. Check in the game or store you already know instead.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -166,7 +177,7 @@
       "prompt": "Independent check chosen",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose the official route and kept the sign-in code private. Practise the same move if the next offer uses a different reward.",
+      "feedback": "You chose the official route and kept the sign-in code private. Practise the same move if the next offer uses a different reward. Your plan: If an offer asks for my sign-in code, then I keep it private and check in the game or store I already use. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -174,7 +185,7 @@
       "prompt": "Offer unconfirmed",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You stopped without passing along the offer or its request. There is too little evidence here to establish whether a promotion exists.",
+      "feedback": "You stopped without passing along the offer or its request. There is too little evidence here to establish whether a promotion exists. Your plan: If an offer asks for my sign-in code, then I keep it private and check in the game or store I already use. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],
