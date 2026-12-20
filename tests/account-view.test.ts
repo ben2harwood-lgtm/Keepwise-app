@@ -126,6 +126,7 @@ it("keeps a prepaid gift separate from the buyer’s membership and renewal date
   expect(receipt).toContain("Gift membership");
   expect(receipt).toContain("365 days from redemption. No automatic renewal.");
   expect(receipt).not.toContain("Paid until:");
+  expect(receipt).not.toContain("data-membership-state");
 });
 
 it("prints the company's registration, separate trading address, email and VAT line on the receipt", async () => {
@@ -446,12 +447,37 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it("dates a paid checkout before its invoice arrives without guessing a deadline or asking for payment", async () => {
-    signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
+    const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
+    signIn(adult);
     vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "incomplete", payments: [] }));
-    for (const page of [await account(), await receiptForPurchase()]) {
+    for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
       expect(page).toContain('data-membership-state="waiting"');
       expect(page).toContain("Paid on 1 May 2027. We cannot confirm the refund deadline yet.");
       expect(page).not.toMatch(/No payment is confirmed|Refund deadline:|href="\/checkout\//);
+    }
+  });
+
+  it("keeps a bound annual checkout waiting if its own payment date cannot be read", async () => {
+    const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ plan: "family-year", payments: [] }));
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, id: "other", refunded: true }]);
+    for (const unavailable of [false, true]) {
+      if (unavailable) vi.mocked(accountPurchases).mockRejectedValue(new Error("offline"));
+      for (const page of await lockedPages(adult)) {
+        expect(page).toContain('data-membership-state="waiting"');
+        expect(page).not.toMatch(/Paid on|Refund deadline:|data-buy-box|href="\/checkout\//);
+      }
+    }
+  });
+
+  it("shows the same pending annual payment when gift access already opens the plan and dashboard", async () => {
+    signIn({ ...member, viaGift: true, hasPaidPurchase: false, accessEndsAt: "2027-07-01" });
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ plan: "family-year", status: "incomplete", payments: [] }));
+    for (const page of [...await memberPages(), await account(), await receiptForPurchase()]) {
+      expect(page).toContain('data-membership-state="waiting"');
+      expect(page).toContain("Paid on 1 May 2027. We cannot confirm the refund deadline yet.");
+      expect(page).not.toMatch(/It renews on|when it renews|stay-current|Refund deadline:/);
     }
   });
 
@@ -529,6 +555,20 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).toContain("Your library access ended on 31 May 2027.");
       expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
       expect(page).not.toContain("/checkout/system");
+    }
+  });
+
+  it("keeps a later gift purchase out of the expired manual membership's payment and deadline", async () => {
+    const adult = { ...member, accessEndsAt: "2027-05-31", isCurrent: false };
+    signIn(adult);
+    vi.mocked(accountPurchases).mockResolvedValue([
+      { ...purchase, id: "gift", tier: "gift", paid_at: "2027-06-01T09:00:00Z" }, purchase,
+    ]);
+    for (const page of [await receiptForPurchase(), ...await lockedPages(adult)]) {
+      expect(page).toContain('data-membership-state="expired"');
+      expect(page).toContain("Paid: 1 May 2027");
+      expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
+      expect(page).not.toContain("Paid: 1 June 2027");
     }
   });
 
@@ -636,6 +676,19 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(receipt).not.toMatch(/1 July 2027|Another adult|when it renews/);
   });
 
+  it("shows household cover on both member pages but only the adult's own expired manual term on their receipt", async () => {
+    signIn({ ...member, viaHousehold: true, accessEndsAt: "2027-07-01", ownAccessEndsAt: "2027-05-31" });
+    for (const page of await memberPages()) {
+      expect(page).toContain('data-membership-state="active"');
+      expect(page).toContain("Another adult in your household covers your library access until 1 July 2027");
+      expect(page).not.toMatch(/31 May 2027|stay-current|Cancel renewal/);
+    }
+    const receipt = await receiptForPurchase();
+    expect(receipt).toContain('data-membership-state="expired"');
+    expect(receipt).toContain("Your library access ended on 31 May 2027.");
+    expect(receipt).not.toMatch(/1 July 2027|Another adult|when it renews/);
+  });
+
   it("keeps the verified access window when only a manual extension was refunded", async () => {
     signIn({ ...member, accessEndsAt: "2027-06-30" });
     vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "stay-current", refunded: true }]);
@@ -670,6 +723,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const receipt = await receiptForPurchase();
     expect(receipt).toContain(`${name} · £${amount / 100} GBP`);
     expect(receipt).toContain(`Your next payment is £${amount / 100}.`);
+    if (plan === "family-month") expect(receipt).toContain("£11 GBP · monthly");
   });
 
   it.each([
@@ -783,6 +837,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("the end of 3 June 2027 (UK time)");
     expect(html).toContain("You can cancel and get this payment back in full until");
     expect(html).toContain("the end of 8 June 2027 (UK time)");
+  });
+  it("shows the monthly charge and UK date when the UTC renewal crosses midnight", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month", currentPeriodEnd: "2027-06-30T23:30:00Z",
+      payments: [{ ...sub().payments[0], amountPence: 1100, periodEnd: "2027-06-30T23:30:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("It renews on 1 July 2027 at £11 a month unless you cancel.");
+    expect(html).toContain("If a month is shorter, we use its last day");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));

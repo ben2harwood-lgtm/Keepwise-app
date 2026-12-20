@@ -352,6 +352,8 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(refunded.text).toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     const monthly = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "family-month", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 1100, renewsAt: new Date("2027-04-01T10:00:00Z"), renewalPence: 1100, startRequest: null });
+    expect(monthly.text).toContain("If a month is shorter, we use its last day");
+    expect(monthly.text).toContain("UK clocks change");
     expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
     expect(monthly.text).not.toMatch(/30 days|about £|12 months/);
   });
@@ -531,6 +533,16 @@ describe("notices job", () => {
       expect(body).toContain(`Your ${name} membership renews`);
       expect(body).toContain(`every ${interval} at ${amount} until you cancel`);
     }
+  });
+
+  it("keeps a January order's original day after late capture, leap February and the UK clock change", async () => {
+    const { db } = fakeDb({ renewals: [{ ...renewalRow(1), plan: "family-month", kind: "renewal_monthly",
+      contract_made: "2028-01-31T23:59:00Z", anchor_at: "2028-02-01T00:01:00Z", renews_at: "2028-02-29T23:59:00Z" }] });
+    const sent: EmailMessage[] = [];
+    await runNotices(db, { name: "outbox", async send(message) { sent.push(message); return { id: "test" }; } },
+      { origin: "https://keepwise.uk", now: new Date("2028-02-25T12:00:00Z"), dryRun: false, env: {} });
+    expect(sent[0].text).toContain("renews on 29 February 2028");
+    expect(sent[0].text).toContain("the renewal after this one is on 1 April 2028");
   });
 
   it("skips a renewal notice once every deadline has passed, and holds deadline notices near UK midnight", async () => {

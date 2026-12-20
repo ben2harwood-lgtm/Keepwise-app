@@ -12,7 +12,7 @@ import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCR
 import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
-import { offer } from "../offer";
+import { MONTHLY_BILLING, offer } from "../offer";
 
 export { followingRenewal };
 export type { Plan } from "../pricing";
@@ -65,7 +65,7 @@ export interface RenewalFacts {
   origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
   /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
-  /** The billing anchor (the original payment for monthly plans), so the following renewal keeps its day after a short month. */
+  /** The billing anchor (the original subscription start for monthly plans), so the following renewal keeps its day after a short month. */
   anchor?: Date | null;
 }
 
@@ -238,7 +238,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   // The loss-of-rights acknowledgement only ever applies to a contract made before 1 Jan 2027.
   const acknowledged = !!wording && /does not apply/.test(wording) && !underDmcc(contract);
   const reminders = monthly
-    ? MONTHLY_REMINDERS
+    ? `${MONTHLY_BILLING} ${MONTHLY_REMINDERS}`
     : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
