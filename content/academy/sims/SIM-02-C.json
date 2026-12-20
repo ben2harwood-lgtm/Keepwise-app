@@ -31,7 +31,10 @@
           "en-GB"
         ],
         "limits": [
-          "Adult-led fictional practice."
+          "Adult-led fictional practice.",
+          "Aim: after this, you can pause a consequential action and consult the person responsible for the decision.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Why does a confident answer not settle a booking? Who decides in your own home or club? Say your plan aloud to someone."
         ]
       }
     ],
@@ -108,7 +111,7 @@
   "nodes": [
     {
       "id": "recommendation",
-      "prompt": "A fictional event-planning chatbot confidently says a community hall can take twice the number of people in your booking. It says you should send invitations today. Choose a next step.",
+      "prompt": "Recall first: who is the person who can say yes or no to a booking? A fictional event-planning chatbot confidently says a community hall can take twice the number of people in your booking. It says you should send invitations today. Choose a next step.",
       "choices": [
         {
           "id": "obey",
@@ -127,20 +130,20 @@
           "kind": "repair"
         },
         {
-          "id": "venue",
-          "text": "Ask the venue team using the booking contact",
-          "feedback": "The venue team can confirm which room is booked and what conditions apply on the date.",
-          "nextNodeId": "route",
-          "rationale": "The route reaches the party responsible for the terms.",
-          "kind": "preferred"
-        },
-        {
           "id": "decline",
           "text": "Pause and keep planning for the original group",
           "feedback": "You can keep the smaller plan within the known booking or pause all changes while you wait.",
           "nextNodeId": "defer",
           "rationale": "A reversible smaller plan avoids relying on an unconfirmed claim.",
           "kind": "alternative"
+        },
+        {
+          "id": "venue",
+          "text": "Ask the venue team using the booking contact",
+          "feedback": "The venue team can confirm which room is booked and what conditions apply on the date.",
+          "nextNodeId": "route",
+          "rationale": "The route reaches the party responsible for the terms.",
+          "kind": "preferred"
         }
       ],
       "outcome": null,
@@ -185,7 +188,7 @@
       "prompt": "Use the conditions you have",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Keep suggestions separate from commitments that depend on a responsible person's decision.",
+      "feedback": "Keep suggestions separate from commitments that depend on a responsible person's decision. Your plan: If a chatbot tells me to do something that costs money or affects others, then I check with the person who decides before I act. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -193,7 +196,7 @@
       "prompt": "Wait for the venue",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Leave the increase pending until you have the applicable conditions.",
+      "feedback": "Leave the increase pending until you have the applicable conditions. Your plan: If a chatbot tells me to do something that costs money or affects others, then I check with the person who decides before I act. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

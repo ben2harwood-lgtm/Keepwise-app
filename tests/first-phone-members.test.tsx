@@ -84,8 +84,11 @@ describe("KW-A3 set-up steps", () => {
         for (const line of [...step.how, ...step.limit, step.check]) expect(text(own), `${step.id}: ${line}`).toContain(line);
         expect(own, step.id).toContain(`href="${attr(step.help[0].url)}"`);
         expect(text(own), step.id).toContain("My screen looks different");
-        const order = ["What it is for", "How to do it", `Open ${maker}'s instructions`, "What this cannot do", "Check it worked", "My screen looks different"]
+        const checkLabel = step.checkQuestion ? "Check it worked" : "No check for this step";
+        if (!step.checkQuestion) expect(text(own), step.id).not.toContain("Check it worked");
+        const order = ["What it is for", "How to do it", `Open ${maker}'s instructions`, "What this cannot do", checkLabel, "My screen looks different"]
           .map((label) => text(own).indexOf(label));
+        expect(order.every((i) => i > -1), step.id).toBe(true);
         expect([...order].sort((a, b) => a - b), step.id).toEqual(order);
       }
     }
@@ -217,7 +220,7 @@ describe("KW-A4 printable pack", () => {
     "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
     "My phone charges outside my bedroom overnight.",
     "WhatsApp: minimum age 13. We’ll wait before deciding.",
-    "Roblox: we set it up together and look at its privacy settings together.",
+    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together.",
   ];
   const ADULTS = [
     "You will not be in trouble for telling us about a problem, even if a rule was broken.",
@@ -250,6 +253,23 @@ describe("KW-A4 printable pack", () => {
     expect(html.match(/class="pack-box"/g)).toHaveLength(plan.steps.length - 1);
   });
 
+  it("omits the 'Check it worked:' prefix for steps with no check on both phones", () => {
+    for (const childPhone of ["iphone", "android"] as const) {
+      const p = buildFirstPhonePlan({ ...family, childPhone }, "2026-11-14");
+      const html = printPack(p, EMPTY_PROGRESS);
+      for (const step of p.steps) {
+        const start = html.indexOf(`data-pack-step="${step.id}"`);
+        const own = text(html.slice(start, html.indexOf("</li>", start)));
+        expect(own, step.id).toContain(step.check);
+        if (step.checkQuestion) {
+          expect(own, step.id).toContain(`Check it worked: ${step.check}`);
+        } else {
+          expect(own, step.id).not.toContain("Check it worked");
+        }
+      }
+    }
+  });
+
   it("preselects only the standard lines and lets the family untick one or opt into an app", () => {
     const html = pack();
     const side = (name: string) => {
@@ -268,8 +288,17 @@ describe("KW-A4 printable pack", () => {
     expect(text(html)).toMatch(/Signed \(child\).*Signed \(adult\)/);
   });
 
+  it("keeps the KW-A4 brief aligned with opt-in, age-aware app lines", () => {
+    const brief = read("docs/launch/briefs/KW-A3-A4.md");
+    expect(brief).not.toContain('"{App}: we set it up together and look at its privacy settings together."');
+    expect(brief).toContain('"{App}: minimum age {minAge}. We’ll wait before deciding."');
+    expect(brief).toContain('"{App}: if we agree to use it, we set it up together and look at its privacy settings together."');
+    expect(brief).toMatch(/unticked/i);
+    expect(AGE_BANDS.length * apps.length).toBe(65);
+  });
+
   it.each(AGE_BANDS.flatMap((ageBand) => apps.map((app) => ({ ageBand, app }))))(
-    "leaves $app.name unticked and respects its minimum age for $ageBand",
+    "leaves $app.name unticked and avoids assumed permission for $ageBand",
     ({ ageBand, app }) => {
       const p = buildFirstPhonePlan({ ...family, ageBand, apps: [app.id] }, "2026-12-11");
       const html = printPack(p, EMPTY_PROGRESS);
@@ -278,12 +307,15 @@ describe("KW-A4 printable pack", () => {
       expect(row).toBeDefined();
       expect(row![1]).toContain('type="checkbox"');
       expect(row![1]).not.toContain("checked");
-      if (app.minAge === 13 && (ageBand === "5-10" || ageBand === "11-12")) {
-        expect(row![2]).toBe(`${app.name}: minimum age 13. We’ll wait before deciding.`);
+      const youngest = Number(ageBand.split("-")[0]);
+      if (app.minAge !== null && youngest < app.minAge) {
+        expect(row![2]).toBe(`${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`);
         expect(html).not.toMatch(/we set it up/i);
       } else {
-        expect(row![2]).toBe(`${app.name}: we set it up together and look at its privacy settings together.`);
+        expect(row![2]).toBe(`${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`);
+        expect(row![2]).not.toMatch(/^[^:]+: we set it up together/i);
       }
+      expect(lintText(row![2])).toEqual([]);
     },
   );
 
@@ -291,7 +323,8 @@ describe("KW-A4 printable pack", () => {
     const t = text(pack());
     for (const stage of CONVERSATION_STAGES) for (const task of stage.tasks) expect(t).toContain(task.title);
     expect(t).toContain("14 December 2026");
-    expect(RECHECK_LINE).toBe("On this date, run each step's check again. Settings can change after a software update.");
+    expect(RECHECK_LINE).toBe("On this date, run the check again for each step that has one. Settings can change after a software update.");
+    expect(RECHECK_LINE).not.toMatch(/each step's check/i);
     expect(t).toContain(RECHECK_LINE);
     const shown = text(renderToStaticMarkup(<SignpostBlock text={SIGNPOST} />).replace(/<\/?strong>/g, "")).trim();
     expect(shown).toBe(SIGNPOST.replace(/\*\*/g, "").replace(/^- /gm, "").replace(/\s+/g, " ").trim());
@@ -326,7 +359,10 @@ describe("KW-A3/A4 members only, nothing sent", () => {
 
   it("a member gets both pages; they wait for the device's answers", async () => {
     process.env.LIBRARY_PREVIEW = "1";
-    expect(renderToStaticMarkup(await FirstPhonePage())).toContain("data-walkthrough-waiting");
+    const walkthroughHtml = renderToStaticMarkup(await FirstPhonePage());
+    expect(walkthroughHtml).toContain("data-walkthrough-waiting");
+    expect(text(walkthroughHtml)).toContain("Where a step has a check, run it as you go.");
+    expect(text(walkthroughHtml)).not.toMatch(/each step's check/i);
     expect(renderToStaticMarkup(await FirstPhonePackPage())).toContain("data-pack-waiting");
   });
 

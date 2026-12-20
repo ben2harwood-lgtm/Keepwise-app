@@ -7,6 +7,7 @@ import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
+import { workerPath } from "./lib/pwa/config";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -23,6 +24,8 @@ export function middleware(request: NextRequest) {
       status: 429, headers: { "Retry-After": "60", "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
+  // Keep the retirement script reachable on rollback, including in R0.
+  if (request.nextUrl.pathname === workerPath) return NextResponse.next();
   // Block purchases before any release or preview exceptions, including client-side navigations.
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
