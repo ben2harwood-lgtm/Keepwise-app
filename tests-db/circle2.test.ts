@@ -104,7 +104,7 @@ describe("Circle phase 2 database", () => {
         expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`)
           .toBe(role === "service_role");
       }
-      for (const fn of ["kw_circle2_purge()", "kw_circle2_view(uuid)", "kw_circle2_keys(jsonb,text[])", "kw_circle2_can_start(uuid)"]) {
+      for (const fn of ["kw_circle_purge_pairs()", "kw_circle2_purge()", "kw_circle2_view(uuid)", "kw_circle2_keys(jsonb,text[])", "kw_circle2_can_start(uuid)"]) {
         expect((await stack.sql("select has_function_privilege($1,$2,'execute') as ok", [role, fn])).rows[0].ok, `${role} ${fn}`).toBe(false);
       }
       for (const table of ["kw_circle2_groups", "kw_circle2_members", "kw_circle2_invites", "kw_circle2_drills", "kw_circle2_checkins"]) {
@@ -317,6 +317,26 @@ describe("Circle phase 2 database", () => {
     expect((await stack.sql("select count(*)::int as n from kw_circle2_groups where payer=$1", [payer.id])).rows[0].n).toBe(0);
   });
 
+  it.each([true, false])("deletes on a refunded renewal even inside the previous period's grace (renewal seen: %s)", async seen => {
+    const { payer, members: [a] } = await circle();
+    await call(a.id, "checkin", { name: "code-word" });
+    await stack.sql(`update billing_payments set period_end=now()-interval '1 day'
+      where subscription_id in (select id from billing_subscriptions where user_id=$1)`, [payer.id]);
+    expect((await call(a.id, "state")).phase).toBe("grace");
+
+    const { rows: [sub] } = await stack.sql("select provider_subscription from billing_subscriptions where user_id=$1", [payer.id]);
+    const invoice = { version: 1, subscription: sub.provider_subscription, invoice: "in_" + digest(), paymentId: "pi_" + digest() };
+    const paidAt = new Date(Date.now() - 86_400_000).toISOString();
+    await stack.sql("select kws_apply_event($1,$2)", [{ ...invoice, id: "evt_" + digest(), kind: "invoice_paid",
+      renewal: true, currency: "GBP", amountPence: 9900, paidAt, occurredAt: paidAt, periodEnd: ukDay(364) }, digest()]);
+    if (seen) expect((await call(a.id, "state")).phase).toBe("active");
+    await stack.sql("select kws_apply_event($1,$2)", [{ ...invoice, id: "evt_" + digest(), kind: "invoice_refunded",
+      occurredAt: new Date().toISOString() }, digest()]);
+    expect(await call(a.id, "state")).toEqual({ status: "none" });
+    expect(await rowsFor(a.id)).toEqual({ members: 0, drills: 0, checkins: 0 });
+    expect((await stack.sql("select id from kw_circle2_groups where payer=$1", [payer.id])).rows).toEqual([]);
+  });
+
   it.each(["payer", "adult"] as const)("cascades %s account erasure and keeps the other accounts", async role => {
     const { payer, members: [a, b] } = await circle([2, 3]);
     await call(a.id, "checkin", { name: "code-word" });
@@ -350,6 +370,20 @@ describe("Circle phase 2 database", () => {
     const invite = digest();
     await call(payer.id, "invite", { hash: invite, household: "2" });
     expect((await call(guest.id, "accept", { hash: invite })).status).toBe("denied");
+    // Even if the owner renewed, the phase 1 pair expires at its original boundary.
+    await stack.sql("update kw_circles set window_end=now() where payer=$1", [owner.id]);
+    expect(await call(guest.id, "accept", { hash: invite })).toMatchObject({ status: "member", role: "adult" });
+    expect((await stack.sql("select id from kw_circles where payer=$1", [owner.id])).rows).toEqual([]);
+  });
+
+  it("offers and creates a Circle after a phase 1 invitation expires without another phase 1 call", async () => {
+    const owner = await adult(true);
+    await stack.sql("select kw_circle($1,'invite',$2,$3)", [owner.id, digest(), (await preparePlan(["callback"])).sealed]);
+    expect(await call(owner.id, "state")).toEqual({ status: "none" });
+    await stack.sql("update kw_circles set invite_until=now() where payer=$1", [owner.id]);
+    expect(await call(owner.id, "state")).toEqual({ status: "none", canStart: true });
+    expect((await call(owner.id, "create")).role).toBe("payer");
+    expect((await stack.sql("select id from kw_circles where payer=$1", [owner.id])).rows).toEqual([]);
   });
 
   it("sends drill reminders only to adults who opted in, once, and never during grace", async () => {

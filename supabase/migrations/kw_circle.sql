@@ -19,8 +19,20 @@ create table if not exists public.kw_circles (
 alter table public.kw_circles enable row level security;
 revoke all on public.kw_circles from public, anon, authenticated, service_role;
 
+-- Both phases check pair membership under the same lock. Keep it until the
+-- transaction ends so concurrent invitations and accepts cannot build chains.
+create or replace function public.kw_circle_purge_pairs() returns void
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  lock table kw_circles in share row exclusive mode;
+  -- The original paid window is a hard limit, even on renewal.
+  delete from kw_circles x where x.invite_until <= now() or x.window_end <= now()
+    or not exists (select 1 from kws_subscription_window(x.payer) w
+      where w.access_starts = x.window_start and w.access_starts <= now() and w.access_ends > now());
+end $$;
+revoke all on function public.kw_circle_purge_pairs() from public, anon, authenticated, service_role;
+
 -- The caller is the server, after verification of the tester and explicit consent.
--- Serialize the two slots across BOTH roles so concurrent accepts cannot build chains.
 create or replace function public.kw_circle(p_actor uuid, p_action text, p_hash text default null,
   p_sealed jsonb default null, p_id uuid default null) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -33,13 +45,7 @@ declare
 begin
   if p_actor is null or not exists(select 1 from users where id = p_actor and auth_subject is not null)
     then return denied; end if;
-  lock table kw_circles in share row exclusive mode;
-
-  -- Restrict this test to the original paid window. Recheck refunds and early ends
-  -- on every read/write. A later purchase must never revive an old invitation.
-  delete from kw_circles x where x.invite_until <= now() or x.window_end <= now()
-    or not exists (select 1 from kws_subscription_window(x.payer) w
-      where w.access_starts = x.window_start and w.access_starts <= now() and w.access_ends > now());
+  perform kw_circle_purge_pairs();
 
   if p_action = 'remove' then
     delete from kw_circles where id = p_id and p_actor in (payer, guest);
@@ -174,13 +180,22 @@ create or replace function public.kw_circle2_purge() returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare today date := (now() at time zone 'Europe/London')::date;
 begin
-  delete from kw_circle2_groups g where not exists (select 1 from kws_subscription_window(g.payer) w
-    where w.access_starts = g.window_start and w.access_starts <= now())
-    -- The window is capped at ended_at. Only a paid invoice extending past that
-    -- effective end distinguishes an early termination from a natural expiry.
-    or exists (select 1 from billing_subscriptions s join billing_payments p on p.subscription_id = s.id
-      where s.user_id = g.payer and s.access_starts = g.window_start and s.ended_at <= now()
-        and not p.refunded and p.period_end > s.ended_at);
+  delete from kw_circle2_groups g where not exists (
+    select 1 from kws_subscription_window(g.payer) w
+    where w.access_starts = g.window_start and w.access_starts <= now()
+      and not exists (
+        select 1 from billing_subscriptions s join billing_payments p on p.subscription_id = s.id
+        where s.user_id = g.payer and s.access_starts = g.window_start
+          and (
+            -- An effective early end cuts short a paid invoice.
+            (s.ended_at <= now() and not p.refunded and p.period_end > s.ended_at)
+            -- A renewal can be paid and refunded between Circle visits. Compare
+            -- its end with surviving cover even if window_end never advanced.
+            or (p.renewal and p.refunded and p.period_end > w.access_ends
+              and (w.access_ends <= now() or w.access_ends < g.window_end))
+          )
+      )
+  );
   update kw_circle2_groups g set window_end = w.access_ends
     from (select x.id, (select s.access_ends from kws_subscription_window(x.payer) s) as access_ends
           from kw_circle2_groups x) w
@@ -271,6 +286,7 @@ declare
 begin
   if p_actor is null or p_action is null or p_args is null or jsonb_typeof(p_args) <> 'object'
     or not exists(select 1 from users where id = p_actor and auth_subject is not null) then return denied; end if;
+  perform kw_circle_purge_pairs();
   lock table kw_circle2_groups in share row exclusive mode;
   perform kw_circle2_purge();
 
