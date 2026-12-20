@@ -15,7 +15,8 @@ export async function renewalNotice(user: AccessUser | null) {
   } else {
     const db = getDb();
     if (!db) return null;
-    try { state = (await readOwnMembership(db, user)).state; }
+    let sub;
+    try { ({ sub, state } = await readOwnMembership(db, user)); }
     catch { return null; }
     if (!sub && user.hasSubscriptionWindow) {
       return <p data-membership-end><Link href="/account">Go to your account</Link></p>;
