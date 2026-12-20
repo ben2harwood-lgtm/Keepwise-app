@@ -1,7 +1,7 @@
 "use client";
 /**
  * KW-RECHECK: the yearly re-check card on the household page (dark, lib/recheck/flag.ts). Worked out in this browser
- * from the household map; the only thing it can send is the adult's own email choice, when they press Save.
+ * from the household map; the only thing it can send is the adult's own email choice, when they press Save or Stop.
  */
 import React, { useEffect, useMemo, useState, useTransition } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
@@ -10,7 +10,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
 import { setRecheckEmail, type RecheckEmailResult } from "../../lib/recheck/actions";
-import { loadRecheck, saveRecheck } from "../../lib/recheck/browser";
+import { loadRecheck, RECHECK_KEY, saveRecheck } from "../../lib/recheck/browser";
 import { buildBundle, type ChangedPage } from "../../lib/recheck/bundle";
 import { RECHECK_COPY as C } from "../../lib/recheck/copy";
 import { finishRecheck, recheckState, setStopped, type RecheckRecord } from "../../lib/recheck/schedule";
@@ -28,7 +28,17 @@ export function YearlyRecheckCard({ baseSchema, changed, email }: { baseSchema: 
   const [emailOn, setEmailOn] = useState(email?.on ?? false);
   const [emailNote, setEmailNote] = useState("");
   const [pending, start] = useTransition();
-  useEffect(() => { setRecord(loadRecheck()); setLoaded(true); }, []);
+  useEffect(() => {
+    function onStorage(event: StorageEvent) {
+      if (event.key !== RECHECK_KEY && event.key !== null) return;
+      setRecord(loadRecheck());
+      setNote("");
+    }
+    window.addEventListener("storage", onStorage);
+    setRecord(loadRecheck());
+    setLoaded(true);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const slices = state.version === 2 ? state.slices : {};
   const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
@@ -51,10 +61,18 @@ export function YearlyRecheckCard({ baseSchema, changed, email }: { baseSchema: 
   }
   return <RecheckView map={map} record={record} today={today} changed={changed} email={email} emailOn={emailOn} pending={pending}
     note={note} emailNote={emailNote} actions={{
-      done: () => keep(finishRecheck(map, record, today), "Marked done by you."),
-      // One press stops the card here and, if it was on, the yearly email too.
-      stop: () => { keep(setStopped(record, true), ""); if (email?.on || emailOn) saveEmail(false); },
-      resume: () => keep(setStopped(record, false), ""),
+      // Another tab may have written the record before its storage event reaches us.
+      done: () => {
+        const latest = loadRecheck();
+        if (!recheckState(map, latest, today).due) {
+          setRecord(latest);
+          setNote("");
+          return;
+        }
+        keep(finishRecheck(map, latest, today), "Marked done by you.");
+      },
+      stop: () => { keep(setStopped(loadRecheck(), true), ""); saveEmail(false); },
+      resume: () => keep(setStopped(loadRecheck(), false), ""),
       toggleEmail: setEmailOn,
       saveEmail: () => saveEmail(emailOn),
     }} />;
