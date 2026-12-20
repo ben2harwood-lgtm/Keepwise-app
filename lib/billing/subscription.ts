@@ -12,11 +12,21 @@ export function isRunningSubscriptionStatus(status: unknown): status is "active"
   return status === "active" || status === "trialing";
 }
 
-/** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
+/** A provider billing date in the target UTC month. Clamp only this month, never the original anchor. */
+export function billingDate(anchor: Date, month: Date, offset: number): Date {
+  const year = month.getUTCFullYear();
+  const target = month.getUTCMonth() + offset;
+  const last = new Date(Date.UTC(year, target + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, target, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(),
+    anchor.getUTCMinutes(), anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
+}
+
+/** Monthly checkout estimates the provider cycle. The verified invoice supplies the actual date. */
 export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
+  if (interval === "month") return billingDate(paidAt, paidAt, 1);
   const day = ukDate(paidAt);
   const intoDay = paidAt.getTime() - startOfUkDay(day).getTime();
-  const renewalDay = interval === "month" ? addMonths(day, 1) : addDays(day, FIRST_YEAR_DAYS);
+  const renewalDay = addDays(day, FIRST_YEAR_DAYS);
   // A 25-hour day (clocks back) could push a late payment past midnight: keep it on the renewal day.
   return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
 }
@@ -24,14 +34,10 @@ export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"):
 /**
  * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
  * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
- * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the verified UTC cycle start.
  */
 export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
-  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
-  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
-  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
-    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
+  return billingDate(anchor, renewsAt, monthly ? 1 : 12);
 }
 
 import type { Plan } from "../pricing";
