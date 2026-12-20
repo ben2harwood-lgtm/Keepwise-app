@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAuthClient } from "../../../lib/auth/session";
+import { isReviewerEmail } from "../../../lib/auth/reviewer";
 import {
   appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, FLOW_MAX_AGE,
   newFlowNonce, readAuthForm, safeReturnPath, sameOriginPost, validEmail,
@@ -28,10 +29,13 @@ export async function POST(request: Request) {
     const callback = new URL("/auth/callback", origin);
     callback.searchParams.set("state", nonce);
     callback.searchParams.set("next", next);
-    const { error } = await client.auth.signInWithOtp({
-      email, options: { shouldCreateUser: true, emailRedirectTo: callback.toString() },
-    });
-    if (error) throw new Error("unavailable");
+    // The store-review address gets no email: its reviewers type the fixed code (lib/auth/reviewer.ts).
+    if (!isReviewerEmail(email)) {
+      const { error } = await client.auth.signInWithOtp({
+        email, options: { shouldCreateUser: true, emailRedirectTo: callback.toString() },
+      });
+      if (error) throw new Error("unavailable");
+    }
     // A provider acknowledgement is a request, never evidence of inbox delivery.
     resultUrl.searchParams.set("sent", "1");
     const response = NextResponse.redirect(resultUrl, { status: 303, headers: AUTH_HEADERS });
