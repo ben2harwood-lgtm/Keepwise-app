@@ -1,4 +1,4 @@
-import { getDigests, getLibrarySources, type Certainty, type Claim, type Digest, type Source } from "./library";
+import { getDigests, getLibrarySources, isApprovedStudy, mainClaim, type Certainty, type Claim, type Digest, type Source } from "./library";
 import { AGE_BANDS, DESIGNS, THEMES, TOPICS, type AgeBand, type StudyDesign, type ThemeId } from "./topics";
 
 /**
@@ -63,7 +63,7 @@ export function themeName(id: ThemeId): string {
 export function topicStudies(topicId: string, sources = getLibrarySources()): Source[] {
   const rank = (s: Source) => LANES.findIndex((l) => s.design && l.designs.includes(s.design));
   return sources
-    .filter((s) => (s.topics as string[] | undefined)?.includes(topicId))
+    .filter((s) => (s.topics as string[] | undefined)?.includes(topicId) && isApprovedStudy(s))
     .sort((a, b) => rank(a) - rank(b) || (b.year ?? 0) - (a.year ?? 0) || a.id.localeCompare(b.id));
 }
 
@@ -72,15 +72,12 @@ export function topicDigest(topicId: string): Digest | undefined {
   return slug ? getDigests().find((d) => d.slug === slug) : undefined;
 }
 
-/** A topic has a page once it has at least one study or an older digest. */
+/** Link and count only topics with an approved study or an older digest. */
 export function topicHasPage(topicId: string, sources = getLibrarySources()): boolean {
   return topicStudies(topicId, sources).length > 0 || Boolean(topicDigest(topicId));
 }
 
-/** The study's main finding: its key claim, else its first claim with a certainty, else its first claim. */
-export function mainClaim(s: Source): Claim | undefined {
-  return s.claims.find((c) => c.id === s.keyClaim) ?? s.claims.find((c) => c.certainty) ?? s.claims[0];
-}
+export { mainClaim } from "./library";
 
 /** Ages a study covers. A study marked "all" matches every filter. */
 export function studyAges(s: Source): AgeBand[] {
@@ -91,14 +88,19 @@ export function studyAges(s: Source): AgeBand[] {
 /** The mix of how sure each study's main finding is, for a set of studies. */
 export function certaintyMix(sources: Source[]): Record<Certainty, number> {
   const mix: Record<Certainty, number> = { strong: 0, mixed: 0, limited: 0 };
-  for (const s of sources) { const c = mainClaim(s)?.certainty; if (c) mix[c] += 1; }
+  for (const s of sources) {
+    if (!isApprovedStudy(s)) continue;
+    const c = mainClaim(s)?.certainty;
+    if (c) mix[c] += 1;
+  }
   return mix;
 }
 
 /** Studies held for each theme and age: the hub's evidence map. */
 export function evidenceMap(sources = getLibrarySources()): { theme: ThemeId; name: string; counts: number[] }[] {
+  const studies = sources.filter(isApprovedStudy);
   return THEMES.map((t) => {
-    const inTheme = sources.filter((s) => (s.topics ?? []).some((id) => getTopic(id)?.theme === t.id));
+    const inTheme = studies.filter((s) => (s.topics ?? []).some((id) => getTopic(id)?.theme === t.id));
     return { theme: t.id, name: t.name, counts: FILTER_AGES.map((a) => inTheme.filter((s) => studyAges(s).includes(a)).length) };
   });
 }
