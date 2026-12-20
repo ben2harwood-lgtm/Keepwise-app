@@ -12,7 +12,8 @@
       "mis-16-a-objective"
     ],
     "behaviours": [
-      "Create an independent sharing copy from an invented sample, preserving the original and documenting the limited checks."
+      "Create an independent sharing copy from an invented sample, preserving the original and documenting the limited checks.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Synthetic PNG rehearsal only, using an offline image editor that can create and reopen PNG. Other formats are outside the exercise."
+          "Synthetic PNG rehearsal only, using an offline image editor that can create and reopen PNG. Other formats are outside the exercise.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What was different between the original and the copy? What did you not check?"
         ]
       }
     ],
@@ -102,9 +105,14 @@
       "id": "record-scope",
       "instruction": "Record whether you reopened both files and what you saw. If an offline inspector can show the exact copy’s location field, note the field you inspected and its result. Otherwise write ‘Location metadata not examined’. Do not treat the exercise as a check of all metadata or file contents.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: the next time either of you shares a picture. Tell them your plan: “If I share a picture, then I check the copy I am sending and not just the original.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A local PNG copy plus a note of the visible checks and the status of the location metadata field. A text-only rehearsal produces a draft description and an explicit record that no files were tested.",
+  "expectedOutput": "A local PNG copy plus a note of the visible checks and the status of the location metadata field. A text-only rehearsal produces a draft description and an explicit record that no files were tested. One if-then plan told to a named person at a set time.",
   "safeStop": "Stop the image task if PNG creation or reopening is unavailable, either file cannot be read, or you are unsure which file is the copy. Use the written rehearsal and keep any unexamined fields unknown.",
   "evidence": "adult-confirmed",
   "checkId": null,

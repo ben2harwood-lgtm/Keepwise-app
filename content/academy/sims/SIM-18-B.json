@@ -27,7 +27,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Fictional family agreement about an already permitted activity."
+          "Fictional family agreement about an already permitted activity.",
+          "Aim: after this, you can agree a bounded independent task, chosen supports, adult responsibilities and a review point.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What support did the learner pick? When would you review the trial together? Say your plan aloud to someone."
         ]
       }
     ],
@@ -85,16 +88,8 @@
   "nodes": [
     {
       "id": "choose-task",
-      "prompt": "A young person wants to start the family's first independent session in a previously permitted puzzle. They can choose the puzzle but sometimes miss the last step to return to the family home screen. What could the family agree?",
+      "prompt": "Recall first: what is one thing a person might want help with when they try something alone? A young person wants to start the family's first independent session in a previously permitted puzzle. They can choose the puzzle but sometimes miss the last step to return to the family home screen. What could the family agree?",
       "choices": [
-        {
-          "id": "specific-task",
-          "text": "Try opening and finishing one approved puzzle. Ask which finish reminder they want.",
-          "feedback": "The activity has a clear start and end. The learner can choose a reminder or a worked example.",
-          "nextNodeId": "snags",
-          "rationale": "A specific, small responsibility is easier to practise and discuss.",
-          "kind": "preferred"
-        },
         {
           "id": "shared-first",
           "text": "Run the first round together and let the learner choose one step to take over.",
@@ -102,6 +97,14 @@
           "nextNodeId": "snags",
           "rationale": "A shorter supported rehearsal can meet the same purpose.",
           "kind": "alternative"
+        },
+        {
+          "id": "specific-task",
+          "text": "Try opening and finishing one approved puzzle. Ask which finish reminder they want.",
+          "feedback": "The activity has a clear start and end. The learner can choose a reminder or a worked example.",
+          "nextNodeId": "snags",
+          "rationale": "A specific, small responsibility is easier to practise and discuss.",
+          "kind": "preferred"
         },
         {
           "id": "allow-all",
@@ -135,6 +138,14 @@
           "nextNodeId": "unknown",
           "rationale": "Without agreement the trial has no reliable fallback.",
           "kind": "uncertain"
+        },
+        {
+          "id": "snags-no-plan",
+          "text": "Skip the plan and see how it goes.",
+          "kind": "repair",
+          "nextNodeId": "unknown",
+          "feedback": "Without roles and a review point it is hard to learn from the trial. Agree who helps and when you will look again.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -146,7 +157,7 @@
       "prompt": "Trial agreement ready to discuss",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access.",
+      "feedback": "Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access. Your plan: If someone tries a new online activity alone, then we agree who helps, what support they choose and when we look again. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -154,7 +165,7 @@
       "prompt": "Agreement still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Choose a smaller shared task or return to the existing routine until there is an agreed plan.",
+      "feedback": "Choose a smaller shared task or return to the existing routine until there is an agreed plan. Your plan: If someone tries a new online activity alone, then we agree who helps, what support they choose and when we look again. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

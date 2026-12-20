@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import ts from "typescript";
 import { expect, it } from "vitest";
 import { checkoutPath } from "../../lib/checkout";
@@ -119,7 +119,9 @@ function audit(file: string, source: string) {
 
 it("checks buying controls throughout app and components", () => {
   const files = ["app", "components"].flatMap(root => readdirSync(root, { recursive: true, encoding: "utf8" })
-    .filter(name => /\.[jt]sx?$/.test(name)).map(name => root + "/" + name));
+    .filter(name => /\.[jt]sx?$/.test(name)).map(name => root + "/" + name)
+    // Route folders such as app/kw-offline.js/ end in .js too.
+    .filter(file => statSync(file).isFile()));
   expect(files.flatMap(file => audit(file, readFileSync(file, "utf8")))).toEqual([]);
 });
 

@@ -27,7 +27,10 @@
         ],
         "region": "GB",
         "limits": [
-          "Only invented text descriptions. The exercise makes no attempt to identify a person or address."
+          "Only invented text descriptions. The exercise makes no attempt to identify a person or address.",
+          "Aim: after this, you can select a proportionate edit to a set of fictional posts and explain which inference changes.",
+          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which clue mattered most? Who could read your posts with you before they go up? Say your plan aloud to someone."
         ]
       }
     ],
@@ -85,16 +88,8 @@
   "nodes": [
     {
       "id": "three-posts",
-      "prompt": "Three invented posts about the same project say: A, ‘Rehearsal at Lantern Hall’; B, ‘Thursday at 6’; C, ‘Everyone will be away from the usual meeting room during rehearsal’. The group wants to share a picture of its work without advertising when the room is empty. Which edit addresses that purpose?",
+      "prompt": "Recall first: what three kinds of clue could a set of posts show together? Three invented posts about the same project say: A, ‘Rehearsal at Lantern Hall’; B, ‘Thursday at 6’; C, ‘Everyone will be away from the usual meeting room during rehearsal’. The group wants to share a picture of its work without advertising when the room is empty. Which edit addresses that purpose?",
       "choices": [
-        {
-          "id": "edit-absence",
-          "text": "Post the picture and replace the line about the empty room with a caption about the work.",
-          "feedback": "The replacement breaks the absence inference while preserving the update. A time and place can still be visible.",
-          "nextNodeId": "compare",
-          "rationale": "The absence caption is the clue needed to conclude the room will be empty.",
-          "kind": "preferred"
-        },
         {
           "id": "remove-time",
           "text": "Remove the rehearsal time and share the picture.",
@@ -102,6 +97,14 @@
           "nextNodeId": "compare",
           "rationale": "Removing the only time clue reduces the precision of the disclosure.",
           "kind": "alternative"
+        },
+        {
+          "id": "edit-absence",
+          "text": "Post the picture and replace the line about the empty room with a caption about the work.",
+          "feedback": "The replacement breaks the absence inference while preserving the update. A time and place can still be visible.",
+          "nextNodeId": "compare",
+          "rationale": "The absence caption is the clue needed to conclude the room will be empty.",
+          "kind": "preferred"
         },
         {
           "id": "remove-file-info",
@@ -135,6 +138,14 @@
           "nextNodeId": "unclear",
           "rationale": "Unknown material cannot be assessed from these posts.",
           "kind": "uncertain"
+        },
+        {
+          "id": "compare-remove-all",
+          "text": "Ask the group to take down all three posts.",
+          "kind": "uncertain",
+          "nextNodeId": "unclear",
+          "feedback": "Taking posts down is one option. The smaller edit may be just the line about the empty room, so name the clue that matters most.",
+          "rationale": "Added so the node has three or more plausible options."
         }
       ],
       "outcome": null,
@@ -146,7 +157,7 @@
       "prompt": "Review the edited post",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Re-read the whole set after the selected edit. State which clue is gone and which details remain.",
+      "feedback": "Re-read the whole set after the selected edit. State which clue is gone and which details remain. Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     },
     {
@@ -154,7 +165,7 @@
       "prompt": "End with a question",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Check the exact version you intend to share before deciding. The three posts only support a bounded comparison.",
+      "feedback": "Check the exact version you intend to share before deciding. The three posts only support a bounded comparison. Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty. Tell one person your plan this week, and try it again on a new example next time.",
       "assetIds": []
     }
   ],

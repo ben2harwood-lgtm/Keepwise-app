@@ -12,7 +12,8 @@
       "mis-17-b-objective"
     ],
     "behaviours": [
-      "Choose a private review task and optional reminder, preserving the exact stage reached."
+      "Choose a private review task and optional reminder, preserving the exact stage reached.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -27,7 +28,9 @@
         ],
         "region": "GB",
         "limits": [
-          "Adult-controlled planning rehearsal. No subscription request or change."
+          "Adult-controlled planning rehearsal. No subscription request or change.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which route bills the trial? What stage did you reach, and what is still open?"
         ]
       }
     ],
@@ -106,9 +109,14 @@
       "id": "choose-reminder",
       "instruction": "Optionally choose a date you would review the task and write it in a private diary. Keep the label general, such as ‘Review renewal’.",
       "alternative": "Leave the reminder blank and do the rehearsal now if that suits you."
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: another adult in your home, or a friend who also has trials. Say their name aloud; do not write it down. Pick one time: on the reminder date you pick, before the trial ends. Tell them your plan: “If I start a free trial, then I check who bills me and look for a confirmed cancellation.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A private review task with a billing route or an unknown, the current stage and an optional reminder.",
+  "expectedOutput": "A private review task with a billing route or an unknown, the current stage and an optional reminder. One if-then plan told to a named person at a set time.",
   "safeStop": "End after planning the check. If an official page asks you to sign in or change anything, stop for this exercise.",
   "evidence": "read-reflect",
   "checkId": null,

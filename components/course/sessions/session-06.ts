@@ -213,6 +213,8 @@ export const ROUTES: readonly Route[] = [
         title: "2. \"SCHOOL CLOSED TOMORROW\" with the school crest",
         cards: [{ from: "Trail", text: "Forwarded twice. Nothing on the school's website." }],
         options: [
+          hmm("Ask in the group chat if it's true", "Asking is fair, but the chat can't settle it. Check the school's own site or ask a teacher.",
+            ["Three people say they heard it too.", "Nobody has the school's own word yet."]),
           no("Forward", "A crest can be copied.",
             ["Families could change plans overnight.", "Leave the post and check with school."]),
           ok("Check the school's own site or ask a teacher; don't forward", "Yes. The school's own channel is the check.",
@@ -229,6 +231,8 @@ export const ROUTES: readonly Route[] = [
             ["The shark gains another audience.", "Hold the picture and trace the first post."]),
           ok("Hold it", "Yes.",
             ["The ferry picture stays put.", "You can look beyond the reposts."]),
+          hmm("Zoom in to check if the shark is a model", "Looking at the picture alone can't settle it. Who posted it first?",
+            ["You zoom in and argue about the fins.", "Look for the first post instead."]),
         ],
       },
       {
@@ -240,6 +244,8 @@ export const ROUTES: readonly Route[] = [
           { from: "Elsewhere", text: "Two other news outlets report the same event today, with their own reporters' footage." },
         ],
         options: [
+          hmm("Ask a friend what they think", "A friend's guess is a guess. The trail already shows a named first source and independent reports.",
+            ["Your friend isn't sure either.", "Look at the first source and the other outlets."]),
           hmm("Hold it: it looks fake", "How it looks doesn't settle it. What does the trail show?",
             ["A real report might get dismissed.", "Compare the other crews’ footage."]),
           ok("It's genuine", "Yes. It looked odd, but the trail settles it: a named first source, and independent outlets with their own footage.",
@@ -262,6 +268,8 @@ export const ROUTES: readonly Route[] = [
             ["A rumour about the supermarket could spread.", "Look for the first witness before sharing."]),
           ok("Hold it", "Yes. Provenance, not pixels.",
             ["The sighting stays unconfirmed.", "Nobody needs to act on it yet."]),
+          hmm("Reply \"lol is that real?\"", "Replying spreads it to more people. Hold it and look for who posted it first.",
+            ["Others join in with guesses.", "The sighting is still unconfirmed."]),
         ],
       },
       {
@@ -357,6 +365,8 @@ export const ROUTES: readonly Route[] = [
           { from: "Elsewhere", text: "The town council's account posted its own photos of the same street flooding today, and a local paper's reporter filmed it separately from another angle." },
         ],
         options: [
+          hmm("Ask the person who posted it if it's real", "They named themselves, but the council and a local reporter already give independent proof. Use those.",
+            ["The resident says yes, it's real.", "The other sources already show the flood."]),
           hmm("Hold: the colours look wrong", "How it looks doesn't settle it. What does the trail show?",
             ["A real flood might go unrecognised.", "Compare the street with independent pictures."]),
           ok("It's genuine", "Yes. It looked odd, but independent sources with their own pictures show the same flood. (Two outlets sharing one person's video wouldn't count as two.)",
@@ -374,6 +384,8 @@ export const ROUTES: readonly Route[] = [
             ["A friend could set off without money for a fare.", "Check the operator’s terms before sharing."]),
           ok("Hold", "Yes. No trustworthy first source.",
             ["Your travel budget still includes the fare.", "You can check the offer first."]),
+          hmm("Share it with \"is this real??\"", "Sharing with a question still spreads it. Hold it and check the operator's site.",
+            ["Friends pass it on without the question.", "The operator's site says nothing."]),
         ],
       },
       {

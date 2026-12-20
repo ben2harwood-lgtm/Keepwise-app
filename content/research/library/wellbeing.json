@@ -1,0 +1,2093 @@
+{
+  "$comment": "Research hub records, theme 'wellbeing'. Generated from verified sources (DOIs checked against Crossref on 2026-12-19); every finding is pending Ben's check (ben: null) and registered in content/claims/register.json. Held records stay off public pages until the safeguarding review (G2).",
+  "sources": [
+    {
+      "id": "zhou-2022-online-social-support",
+      "title": "Relationship between online social support and adolescents’ mental health: A systematic review and meta‐analysis",
+      "publisher": "Journal of Adolescence",
+      "published": "2022-04",
+      "url": "https://doi.org/10.1002/jad.12031",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of online social support and adolescent mental health.",
+      "topics": [
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Support from others online goes with higher self-esteem in teenagers, though support from people they know offline seems to matter more.",
+      "authors": "Zhou Z, Cheng Q",
+      "venue": "Journal of Adolescence",
+      "caveats": [
+        "Cross-sectional studies.",
+        "Support from online-only acquaintances may help less than from real-life friends."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "zhou-2022-online-social-support-1",
+          "statement": "Online social support had a moderate positive correlation with self-esteem, and a small, non-significant link with lower depression.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "Adolescents aged 10 to 19 in 14 studies",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescence, 2022-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Fourteen cross-sectional studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 11616,
+        "unit": "adolescents in 14 studies"
+      },
+      "doi": "10.1002/jad.12031"
+    },
+    {
+      "id": "craig-2021-lgbtq-social-media-benefits",
+      "title": "Can Social Media Participation Enhance LGBTQ+ Youth Well-Being? Development of the Social Media Benefits Scale",
+      "publisher": "Social Media + Society",
+      "published": "2021-01",
+      "url": "https://doi.org/10.1177/2056305121988931",
+      "kind": "survey",
+      "where": "Not stated in the abstract",
+      "method": "Online survey developing a measure of the benefits LGBTQ+ young people get from social media.",
+      "topics": [
+        "friendship-and-belonging",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2021,
+      "design": "survey",
+      "country": "Not stated in the abstract",
+      "headline": "LGBTQ+ young people described real benefits from social media, including emotional support, learning and finding information about their identity.",
+      "authors": "Craig SL, Eaton AD, McInroy LB, Leung VWY, Krishnan S",
+      "venue": "Social Media + Society",
+      "caveats": [
+        "Self-selected online sample.",
+        "Measures benefits only, by design."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "craig-2021-lgbtq-social-media-benefits-1",
+          "statement": "LGBTQ+ young people used social media for emotional support, education, entertainment and identity-related information, and younger adolescents were generally more likely to report these benefits.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "LGBTQ+ young people aged 14 to 29",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Social Media + Society, 2021-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A large but self-selected online survey."
+        }
+      ],
+      "sample": {
+        "n": 6178,
+        "unit": "LGBTQ+ young people aged 14 to 29"
+      },
+      "doi": "10.1177/2056305121988931"
+    },
+    {
+      "id": "fish-2020-lgbtq-online-support-pandemic",
+      "title": "“I'm Kinda Stuck at Home With Unsupportive Parents Right Now”: LGBTQ Youths' Experiences With COVID-19 and the Importance of Online Support",
+      "publisher": "Journal of Adolescent Health",
+      "published": "2020-09",
+      "url": "https://doi.org/10.1016/j.jadohealth.2020.06.002",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed 31 text-based group chats from an online support service during the first pandemic lockdowns.",
+      "topics": [
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "For LGBTQ young people stuck at home with unsupportive families, online chat spaces offered a place to find support.",
+      "authors": "Fish JN, McInroy LB, Paceley MS, Williams ND, Henderson S, Levine DS et al.",
+      "venue": "Journal of Adolescent Health",
+      "caveats": [
+        "Pandemic lockdown period.",
+        "Small qualitative sample."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fish-2020-lgbtq-online-support-pandemic-1",
+          "statement": "LGBTQ young people faced isolation with unsupportive families and loss of in-person support, and text-based online platforms let them seek support from home.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "LGBTQ young people using a national online chat support programme",
+          "geography": "Not stated in the abstract",
+          "period": "Spring 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Adolescent Health, 2020-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A small qualitative study during an unusual period."
+        }
+      ],
+      "doi": "10.1016/j.jadohealth.2020.06.002",
+      "pmid": "32591304"
+    },
+    {
+      "id": "lee-2020-fewer-likes",
+      "title": "Getting Fewer “Likes” Than Others on Social Media Elicits Emotional Distress Among Victimized Adolescents",
+      "publisher": "Child Development",
+      "published": "2020-11-01",
+      "url": "https://doi.org/10.1111/cdev.13422",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly gave teenagers few or many likes in a standardised social media task, and followed some through the school year.",
+      "topics": [
+        "friendship-and-belonging",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "Teenagers who received fewer likes than others felt more rejected, and those already bullied at school were hit hardest.",
+      "authors": "Lee HY, Jamieson JP, Reis HT, Beevers CG, Josephs RA, Mullarkey MC et al.",
+      "venue": "Child Development",
+      "caveats": [
+        "A simulated social media task.",
+        "Short-term feelings, though one study linked reactions to later symptoms."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lee-2020-fewer-likes-1",
+          "statement": "Adolescents randomly assigned to receive few likes felt more strongly rejected and reported more negative mood and thoughts about themselves.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "Adolescents (mean age 14) in three studies",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2020-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Replicated across two experiments, but in a lab-style social media task."
+        },
+        {
+          "id": "lee-2020-fewer-likes-2",
+          "statement": "Adolescents already experiencing peer victimisation at school were the most affected.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "Adolescents (mean age 14) in three studies",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child Development, 2020-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Replicated in the third study."
+        }
+      ],
+      "sample": {
+        "n": 613,
+        "unit": "adolescents in the first study"
+      },
+      "doi": "10.1111/cdev.13422"
+    },
+    {
+      "id": "primack-2017-social-media-isolation-young-adults",
+      "title": "Social Media Use and Perceived Social Isolation Among Young Adults in the U.S.",
+      "publisher": "American Journal of Preventive Medicine",
+      "published": "2017-07",
+      "url": "https://doi.org/10.1016/j.amepre.2017.01.010",
+      "kind": "study",
+      "where": "United States",
+      "method": "National survey comparing time and frequency of social media use with feeling socially isolated.",
+      "topics": [
+        "friendship-and-belonging",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2017,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Young adults who used social media the most felt the most socially isolated, though it is unclear which comes first.",
+      "authors": "Primack BA, Shensa A, Sidani JE, Whaite EO, Lin Ly, Rosen D et al.",
+      "venue": "American Journal of Preventive Medicine",
+      "caveats": [
+        "Young adults, not teenagers.",
+        "Cannot show which came first."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "primack-2017-social-media-isolation-young-adults-1",
+          "statement": "Young adults in the highest quarter of social media time had twice the odds of feeling more socially isolated than those in the lowest.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "A nationally representative sample of US adults aged 19 to 32",
+          "geography": "United States",
+          "period": "Survey October to November 2014",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Journal of Preventive Medicine, 2017-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A national snapshot survey; direction unknown."
+        }
+      ],
+      "sample": {
+        "n": 1787,
+        "unit": "adults aged 19 to 32"
+      },
+      "doi": "10.1016/j.amepre.2017.01.010",
+      "pmid": "28279545"
+    },
+    {
+      "id": "uhls-2014-screen-free-camp",
+      "title": "Five days at outdoor education camp without screens improves preteen skills with nonverbal emotion cues",
+      "publisher": "Computers in Human Behavior",
+      "published": "2014-10",
+      "url": "https://doi.org/10.1016/j.chb.2014.05.036",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Compared preteens who spent five days at a screen-free nature camp with matched peers at school on reading emotions from faces and scenes.",
+      "topics": [
+        "friendship-and-belonging",
+        "screen-time-5-12"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2014,
+      "design": "experiment",
+      "country": "Not stated in the abstract",
+      "headline": "After five screen-free days at camp, preteens got better at reading emotions from faces and body language.",
+      "authors": "Uhls YT, Michikyan M, Morris J, Garcia D, Small GW, Zgourou E et al.",
+      "venue": "Computers in Human Behavior",
+      "caveats": [
+        "Not randomised.",
+        "Camp changed many things besides screens."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "uhls-2014-screen-free-camp-1",
+          "statement": "After five days of face-to-face interaction without screens, preteens' recognition of nonverbal emotion cues improved more than the control group's.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "Preteens at an outdoor camp and matched school controls",
+          "geography": "Not stated in the abstract",
+          "period": "Five days",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Computers in Human Behavior, 2014-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Not randomised, small, and camp changed many things at once."
+        }
+      ],
+      "sample": {
+        "n": 105,
+        "unit": "preteens"
+      },
+      "doi": "10.1016/j.chb.2014.05.036"
+    },
+    {
+      "id": "valkenburg-2007-online-communication-friend-closeness",
+      "title": "Preadolescents' and adolescents' online communication and their closeness to friends.",
+      "publisher": "Developmental Psychology",
+      "published": "2007",
+      "url": "https://doi.org/10.1037/0012-1649.43.2.267",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Survey of online chat, closeness to friends and social anxiety.",
+      "topics": [
+        "friendship-and-belonging"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2007,
+      "design": "cross-sectional",
+      "country": "Not stated in the abstract",
+      "headline": "Chatting online with existing friends went with closer friendships, but chatting mainly with strangers did not.",
+      "authors": "Valkenburg PM, Peter J",
+      "venue": "Developmental Psychology",
+      "caveats": [
+        "Before social media apps.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "valkenburg-2007-online-communication-friend-closeness-1",
+          "statement": "Online communication was linked with closer friendships, but only for young people who mainly talked with existing friends rather than strangers.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "794 preteens and teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Psychology, 2007",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey from the instant messaging era."
+        },
+        {
+          "id": "valkenburg-2007-online-communication-friend-closeness-2",
+          "statement": "Socially anxious young people went online to talk less often, but valued the internet more for sharing personal things.",
+          "question": "Do screens help or harm children's friendships?",
+          "population": "794 preteens and teenagers",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2007",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Developmental Psychology, 2007",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same survey."
+        }
+      ],
+      "sample": {
+        "n": 794,
+        "unit": "preteens and teenagers"
+      },
+      "doi": "10.1037/0012-1649.43.2.267"
+    },
+    {
+      "id": "champion-2023-health4life-trial",
+      "title": "Health4Life eHealth intervention to modify multiple lifestyle risk behaviours among adolescent students in Australia: a cluster-randomised controlled trial",
+      "publisher": "The Lancet Digital Health",
+      "published": "2023-05",
+      "url": "https://doi.org/10.1016/s2589-7500(23)00028-6",
+      "kind": "study",
+      "where": "Australia",
+      "method": "Cluster-randomised trial of a web and app programme targeting six lifestyle habits, including screen time and sleep.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13"
+      ],
+      "year": 2023,
+      "design": "rct",
+      "country": "Australia",
+      "headline": "A digital school programme targeting screen time, sleep, activity and diet did not change teenagers' habits over two years.",
+      "authors": "Champion KE, Newton NC, Gardner LA, Chapman C, Thornton L, Slade T et al.",
+      "venue": "The Lancet Digital Health",
+      "caveats": [
+        "Outcomes were self-reported.",
+        "Some schools withdrew."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "champion-2023-health4life-trial-1",
+          "statement": "The programme made no significant difference to recreational screen time, physical activity, sugary drinks or sleep after 24 months.",
+          "question": "When does heavy use become a problem?",
+          "population": "Year 7 students aged 11 to 13 in three Australian states",
+          "geography": "Australia",
+          "period": "Recruited 2019, followed 24 months",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Digital Health, 2023-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large, well-run cluster-randomised trial."
+        }
+      ],
+      "sample": {
+        "n": 6640,
+        "unit": "students at 71 schools"
+      },
+      "doi": "10.1016/s2589-7500(23)00028-6"
+    },
+    {
+      "id": "dibben-2023-device-use-sleep-mental-health",
+      "title": "Adolescents’ interactive electronic device use, sleep and mental health: a systematic review of prospective studies",
+      "publisher": "Journal of Sleep Research",
+      "published": "2023-10",
+      "url": "https://doi.org/10.1111/jsr.13899",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of studies that followed teenagers over time on device use, sleep and mental health.",
+      "topics": [
+        "healthy-habits",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2023,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "It is problem use, such as overuse or feeling pressure to reply, that harms teenagers' sleep, and poor sleep helps explain links with mental health.",
+      "authors": "Dibben GO, Martin A, Shore CB, Johnstone A, McMellon C, Palmer V et al.",
+      "venue": "Journal of Sleep Research",
+      "caveats": [
+        "A small number of studies.",
+        "Different measures of device use."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "dibben-2023-device-use-sleep-mental-health-1",
+          "statement": "Overuse, problematic use, pressure to respond and online victimisation affected sleep quality and duration, while links with other device use were unclear.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adolescents in prospective studies",
+          "geography": "International",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sleep Research, 2023-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Prospective studies, but a small body of evidence."
+        },
+        {
+          "id": "dibben-2023-device-use-sleep-mental-health-2",
+          "statement": "A small but consistent body of evidence showed sleep helps explain the link between device use and adolescent mental health.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adolescents in prospective studies",
+          "geography": "International",
+          "period": "Published 2023",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sleep Research, 2023-10",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Few studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1111/jsr.13899"
+    },
+    {
+      "id": "allcott-2022-digital-addiction-experiment",
+      "title": "Digital Addiction",
+      "publisher": "American Economic Review",
+      "published": "2022-07-01",
+      "url": "https://doi.org/10.1257/aer.20210867",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Randomly offered payments to cut social media use and tools to set future screen time limits.",
+      "topics": [
+        "healthy-habits",
+        "social-media-mental-health"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2022,
+      "design": "rct",
+      "country": "Not stated in the abstract",
+      "headline": "Paying people to cut social media had lasting effects, and letting them set limits cut use, signs of habit and self-control problems.",
+      "authors": "Allcott H, Gentzkow M, Song L",
+      "venue": "American Economic Review",
+      "caveats": [
+        "Adults.",
+        "The share figure depends on the model."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "allcott-2022-digital-addiction-experiment-1",
+          "statement": "Temporary incentives to reduce social media use had persistent effects, and letting people set limits on future screen time substantially reduced use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adult smartphone users in a randomised experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2022-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A randomised experiment in a leading journal."
+        },
+        {
+          "id": "allcott-2022-digital-addiction-experiment-2",
+          "statement": "The authors' model suggests self-control problems cause 31 percent of social media use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adult smartphone users in a randomised experiment",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, American Economic Review, 2022-07-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "Adult smartphone users in the experiment",
+          "figure": {
+            "value": 31,
+            "unit": "%",
+            "of": "of social media use due to self-control problems (model estimate)"
+          },
+          "certainty": "limited",
+          "certaintyWhy": "A model-based estimate."
+        }
+      ],
+      "doi": "10.1257/aer.20210867",
+      "keyClaim": "allcott-2022-digital-addiction-experiment-2"
+    },
+    {
+      "id": "radtke-2022-digital-detox-review",
+      "title": "Digital detox: An effective solution in the smartphone era? A systematic literature review",
+      "publisher": "Mobile Media & Communication",
+      "published": "2022-05",
+      "url": "https://doi.org/10.1177/20501579211028647",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of breaks from smartphones or social media and their effects.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2022,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Taking breaks from phones or social media had mixed results: some studies found benefits, others did not.",
+      "authors": "Radtke T, Apel T, Schenkel K, Keller J, von Lindern E",
+      "venue": "Mobile Media & Communication",
+      "caveats": [
+        "Mostly adults.",
+        "Detox lengths and types varied."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "radtke-2022-digital-detox-review-1",
+          "statement": "Effects of digital detox on health and wellbeing, relationships, self-control and performance varied across studies, with some positive and some not.",
+          "question": "When does heavy use become a problem?",
+          "population": "3,625 participants in 21 studies, 12 of them randomised trials",
+          "geography": "International",
+          "period": "Published 2022",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Mobile Media & Communication, 2022-05",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review including randomised trials, with varied designs."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 21,
+        "unit": "studies"
+      },
+      "doi": "10.1177/20501579211028647"
+    },
+    {
+      "id": "lyngs-2019-digital-self-control-tools",
+      "title": "Self-Control in Cyberspace",
+      "publisher": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "published": "2019-05-02",
+      "url": "https://doi.org/10.1145/3290605.3300361",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Analysed the design features of tools meant to help people control their device use.",
+      "topics": [
+        "healthy-habits",
+        "parental-controls"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Hundreds of digital self-control tools share a few common designs, and some useful approaches are rarely used.",
+      "authors": "Lyngs U, Lukoff K, Slovak P, Binns R, Slack A, Inzlicht M et al.",
+      "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Does not test whether tools work.",
+        "Tools change."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lyngs-2019-digital-self-control-tools-1",
+          "statement": "Analysing 367 tools revealed common design features and showed some self-control mechanisms that current tools under-use.",
+          "question": "When does heavy use become a problem?",
+          "population": "367 digital self-control apps and browser extensions from three stores",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems, 2019-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A design review, not a test of effects."
+        }
+      ],
+      "sample": {
+        "n": 367,
+        "unit": "apps and browser extensions"
+      },
+      "doi": "10.1145/3290605.3300361"
+    },
+    {
+      "id": "malinauskas-2019-internet-addiction-interventions",
+      "title": "A meta-analysis of psychological interventions for Internet/smartphone addiction among adolescents",
+      "publisher": "Journal of Behavioral Addictions",
+      "published": "2019-12-31",
+      "url": "https://doi.org/10.1556/2006.8.2019.72",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis of psychological interventions for internet and smartphone addiction in adolescents.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Psychological and educational programmes may reduce problematic internet use in teenagers, but more good trials are needed.",
+      "authors": "Malinauskas R, Malinauskiene V",
+      "venue": "Journal of Behavioral Addictions",
+      "caveats": [
+        "Few high-quality trials.",
+        "Definitions of internet addiction vary."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "malinauskas-2019-internet-addiction-interventions-1",
+          "statement": "Included randomised trials and educational programmes showed significant effects in reducing internet addiction severity.",
+          "question": "When does heavy use become a problem?",
+          "population": "Adolescents in intervention studies",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Behavioral Addictions, 2019-12-31",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "The authors call for more trials."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1556/2006.8.2019.72"
+    },
+    {
+      "id": "monge-2019-digital-wellbeing-apps-study",
+      "title": "The Race Towards Digital Wellbeing",
+      "publisher": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "published": "2019-05-02",
+      "url": "https://doi.org/10.1145/3290605.3300616",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Reviewed app features, analysed user reviews and ran a three-week real-world trial of one app.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "parents"
+      ],
+      "year": 2019,
+      "design": "qualitative",
+      "country": "Not stated in the abstract",
+      "headline": "Digital wellbeing apps helped in some situations but did not build new habits.",
+      "authors": "Monge Roffarello A, De Russis L",
+      "venue": "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+      "caveats": [
+        "Small field study.",
+        "Adults."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "monge-2019-digital-wellbeing-apps-study-1",
+          "statement": "Digital wellbeing apps were appreciated and useful in specific situations, but did not promote new habits and were seen as not restrictive enough.",
+          "question": "When does heavy use become a problem?",
+          "population": "42 digital wellbeing apps, 1,128 user reviews and a 3-week study with 38 people",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems, 2019-05-02",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Small field study plus reviews."
+        }
+      ],
+      "sample": {
+        "n": 42,
+        "unit": "apps"
+      },
+      "doi": "10.1145/3290605.3300616"
+    },
+    {
+      "id": "sohn-2019-problematic-smartphone-use",
+      "title": "Prevalence of problematic smartphone usage and associated mental health outcomes amongst children and young people: a systematic review, meta-analysis and GRADE of the evidence",
+      "publisher": "BMC Psychiatry",
+      "published": "2019-12",
+      "url": "https://doi.org/10.1186/s12888-019-2350-x",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of problematic smartphone use (use that feels out of control) and mental health.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "About a quarter of young people show signs of problematic smartphone use, and they are more likely to report anxiety, low mood and poor sleep.",
+      "authors": "Sohn SY, Rees P, Wildridge B, Kalk NJ, Carter B",
+      "venue": "BMC Psychiatry",
+      "caveats": [
+        "Measures of problematic use differ and are self-reported.",
+        "Cannot tell whether phone use or mental health problems come first."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "sohn-2019-problematic-smartphone-use-1",
+          "statement": "The median prevalence of problematic smartphone usage among children and young people was 23.3%.",
+          "question": "When does heavy use become a problem?",
+          "population": "Children and young people in pooled studies",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Psychiatry, 2019-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "41,871 children and young people in the included studies",
+          "figure": {
+            "value": 23.3,
+            "unit": "%",
+            "of": "show problematic use"
+          }
+        },
+        {
+          "id": "sohn-2019-problematic-smartphone-use-2",
+          "statement": "Problematic smartphone use was associated with higher odds of depression, anxiety, stress and poor sleep.",
+          "question": "When does heavy use become a problem?",
+          "population": "Children and young people in pooled studies",
+          "geography": "International",
+          "period": "Published 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, BMC Psychiatry, 2019-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Cross-sectional studies with varied measures."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 41871,
+        "unit": "children and young people"
+      },
+      "doi": "10.1186/s12888-019-2350-x",
+      "keyClaim": "sohn-2019-problematic-smartphone-use-1"
+    },
+    {
+      "id": "panova-2018-smartphone-addiction-question",
+      "title": "Is smartphone addiction really an addiction?",
+      "publisher": "Journal of Behavioral Addictions",
+      "published": "2018-06-12",
+      "url": "https://doi.org/10.1556/2006.7.2018.49",
+      "kind": "charity-report",
+      "where": "Not stated in the abstract",
+      "method": "A review of whether research supports calling heavy smartphone use an addiction.",
+      "topics": [
+        "healthy-habits"
+      ],
+      "ages": [
+        "all"
+      ],
+      "year": 2018,
+      "design": "report",
+      "country": "Not stated in the abstract",
+      "headline": "A review found too little support to call heavy smartphone use an addiction, suggesting 'problematic use' instead.",
+      "authors": "Panova T, Carbonell X",
+      "venue": "Journal of Behavioral Addictions",
+      "caveats": [
+        "A narrative review.",
+        "The debate continues."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "panova-2018-smartphone-addiction-question-1",
+          "statement": "The authors did not find sufficient support to confirm smartphone addiction exists, and suggest describing the behaviour as problematic or maladaptive use.",
+          "question": "When does heavy use become a problem?",
+          "population": "Quantitative and qualitative studies of 'smartphone addiction'",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2018",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Behavioral Addictions, 2018-06-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A narrative review; researchers disagree."
+        }
+      ],
+      "doi": "10.1556/2006.7.2018.49"
+    },
+    {
+      "id": "walsh-2018-movement-guidelines-cognition",
+      "title": "Associations between 24 hour movement behaviours and global cognition in US children: a cross-sectional observational study",
+      "publisher": "The Lancet Child & Adolescent Health",
+      "published": "2018-11",
+      "url": "https://doi.org/10.1016/S2352-4642(18)30278-5",
+      "kind": "study",
+      "where": "United States",
+      "method": "Compared how many of the activity, screen time and sleep guidelines children met with their thinking skills.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-5-12",
+        "sleep-and-screens"
+      ],
+      "ages": [
+        "8-10",
+        "11-13"
+      ],
+      "year": 2018,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Children who met more of the guidelines for sleep, activity and two hours or less of screen time scored higher on thinking tests.",
+      "authors": "Walsh JJ, Barnes JD, Cameron JD, Goldfield GS, Chaput JP, Gunnell KE et al.",
+      "venue": "The Lancet Child & Adolescent Health",
+      "caveats": [
+        "A single point in time.",
+        "Screen time was self-reported."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "walsh-2018-movement-guidelines-cognition-1",
+          "statement": "Only 37% of children met the recommendation of two hours or less of recreational screen time a day.",
+          "question": "When does heavy use become a problem?",
+          "population": "US children aged 8 to 11 in the ABCD study",
+          "geography": "United States",
+          "period": "2016 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "4,520 US children aged 8 to 11",
+          "figure": {
+            "value": 37,
+            "unit": "%",
+            "of": "met the screen time recommendation"
+          }
+        },
+        {
+          "id": "walsh-2018-movement-guidelines-cognition-2",
+          "statement": "Each additional guideline met was linked with higher global cognition scores.",
+          "question": "When does heavy use become a problem?",
+          "population": "US children aged 8 to 11 in the ABCD study",
+          "geography": "United States",
+          "period": "2016 to 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Child & Adolescent Health, 2018-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot analysis that cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 4520,
+        "unit": "children aged 8 to 11"
+      },
+      "doi": "10.1016/S2352-4642(18)30278-5",
+      "pmid": "30268792",
+      "keyClaim": "walsh-2018-movement-guidelines-cognition-1"
+    },
+    {
+      "id": "elhai-2017-problematic-smartphone-use-review",
+      "title": "Problematic smartphone use: A conceptual overview and systematic review of relations with anxiety and depression psychopathology",
+      "publisher": "Journal of Affective Disorders",
+      "published": "2017-01",
+      "url": "https://doi.org/10.1016/j.jad.2016.08.030",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of problematic smartphone use and depression, anxiety, stress and self-esteem.",
+      "topics": [
+        "healthy-habits",
+        "screen-time-teens"
+      ],
+      "ages": [
+        "14-17",
+        "parents"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Problematic smartphone use went consistently with depression and, more weakly, with anxiety.",
+      "authors": "Elhai JD, Dvorak RD, Levine JC, Hall BJ",
+      "venue": "Journal of Affective Disorders",
+      "caveats": [
+        "Correlational studies only.",
+        "Cannot show cause."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "elhai-2017-problematic-smartphone-use-review-1",
+          "statement": "Depression severity was consistently related to problematic smartphone use, with at least medium effects; anxiety was related with small effects.",
+          "question": "When does heavy use become a problem?",
+          "population": "23 peer-reviewed papers",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Affective Disorders, 2017-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Consistent, but all the studies were correlational."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 23,
+        "unit": "papers"
+      },
+      "doi": "10.1016/j.jad.2016.08.030",
+      "pmid": "27736736"
+    },
+    {
+      "id": "abrahamsson-2026-smartphone-bans-outcomes",
+      "title": "Smartphone Bans, Student Outcomes and Mental Health",
+      "publisher": "Journal of Human Resources",
+      "published": "2026-03-11",
+      "url": "https://doi.org/10.3368/jhr.0224-13403r2",
+      "kind": "study",
+      "where": "Not stated in the abstract",
+      "method": "Used administrative and survey data to compare outcomes before and after middle schools introduced smartphone bans.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "natural-experiment",
+      "country": "Not stated in the abstract",
+      "headline": "School smartphone bans had no average effect, but reduced bullying and helped girls, especially those from disadvantaged backgrounds.",
+      "authors": "Abrahamsson S",
+      "venue": "Journal of Human Resources",
+      "caveats": [
+        "One country's schools.",
+        "Average effects hide differences between groups."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "abrahamsson-2026-smartphone-bans-outcomes-1",
+          "statement": "Banning smartphones in middle schools had no average effect on education or mental health, but reduced bullying for both genders and improved girls' grades and mental health care use.",
+          "question": "Do school phone bans work?",
+          "population": "Middle school students in schools that introduced bans at different times",
+          "geography": "Not stated in the abstract",
+          "period": "Published 2026",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Human Resources, 2026-03-11",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A strong design with administrative data, in one country."
+        }
+      ],
+      "doi": "10.3368/jhr.0224-13403r2"
+    },
+    {
+      "id": "bonilla-2026-iceland-school-phone-bans",
+      "title": "School Phone Bans and Adolescent Mental Health in Iceland",
+      "publisher": "JAMA Network Open",
+      "published": "2026-10-27",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.40893",
+      "kind": "study",
+      "where": "Iceland",
+      "method": "Compared changes at 22 schools that introduced a phone ban with changes at schools that did not, using national survey data.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "natural-experiment",
+      "country": "Iceland",
+      "headline": "Schoolwide phone bans in Iceland were not followed by meaningful changes in pupils' depression, anxiety or wellbeing.",
+      "authors": "Bonilla Aparicio E, Sigmarsdottir B, Haskell E, Sirotina U, Sveinbjornsdottir B, Asgeirsdottir BB et al.",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "Schools chose whether to introduce a ban.",
+        "Measures came from a school survey with years between waves."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "bonilla-2026-iceland-school-phone-bans-1",
+          "statement": "Schools that introduced phone bans saw no meaningful change in depressive symptoms, anxiety, hostility or wellbeing compared with schools that did not.",
+          "question": "Do school phone bans work?",
+          "population": "Pupils aged 13 to 15 at 70 Icelandic schools",
+          "geography": "Iceland",
+          "period": "2016, 2018 and 2023 survey waves",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2026-10-27",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A strong national design comparing before and after, though schools chose whether to ban."
+        }
+      ],
+      "sample": {
+        "n": 23938,
+        "unit": "pupil survey responses"
+      },
+      "doi": "10.1001/jamanetworkopen.2026.40893"
+    },
+    {
+      "id": "vanluydt-2026-full-vs-partial-phone-bans",
+      "title": "Disconnect To Reconnect: How Variations between Types of Smartphone Bans Influence Students’ Well-being and Social Connectedness in Dutch Secondary Education",
+      "publisher": "Journal of Youth and Adolescence",
+      "published": "2026-03",
+      "url": "https://doi.org/10.1007/s10964-025-02313-6",
+      "kind": "study",
+      "where": "Netherlands",
+      "method": "Compared students at schools that banned phones only in class with students at schools that banned them across the whole site.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "14-17"
+      ],
+      "year": 2026,
+      "design": "cross-sectional",
+      "country": "Netherlands",
+      "headline": "Stricter whole-school phone bans did not improve wellbeing or bullying compared with classroom-only bans, and may weaken connection with teachers.",
+      "authors": "Vanluydt E, van den Eijnden R, Vonk L, Putrik P, van Amelsvoort T, Delespaul P et al.",
+      "venue": "Journal of Youth and Adolescence",
+      "caveats": [
+        "Compares types of ban, not a ban with no ban.",
+        "Schools were not randomly assigned to their policy."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "vanluydt-2026-full-vs-partial-phone-bans-1",
+          "statement": "Students at full-ban schools did not differ in wellbeing or bullying from students at classroom-only ban schools.",
+          "question": "Do school phone bans work?",
+          "population": "Students at 24 Dutch secondary schools with partial or full phone bans",
+          "geography": "Netherlands",
+          "period": "2024 to 2025 school year",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2026-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "One snapshot comparison of 24 schools; schools choosing stricter bans may differ in other ways."
+        },
+        {
+          "id": "vanluydt-2026-full-vs-partial-phone-bans-2",
+          "statement": "Full bans were linked with weaker connection to teachers and, for girls, a weaker sense of belonging at school.",
+          "question": "Do school phone bans work?",
+          "population": "Students at 24 Dutch secondary schools with partial or full phone bans",
+          "geography": "Netherlands",
+          "period": "2024 to 2025 school year",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Youth and Adolescence, 2026-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A single study that cannot show cause."
+        }
+      ],
+      "sample": {
+        "n": 1398,
+        "unit": "secondary school students"
+      },
+      "doi": "10.1007/s10964-025-02313-6"
+    },
+    {
+      "id": "goodyear-2025-school-phone-policies",
+      "title": "School phone policies and their association with mental wellbeing, phone use, and social media use (SMART Schools): a cross-sectional observational study",
+      "publisher": "The Lancet Regional Health - Europe",
+      "published": "2025-04",
+      "url": "https://doi.org/10.1016/j.lanepe.2025.101211",
+      "kind": "study",
+      "where": "United Kingdom (UK-funded; country of schools not stated in the abstract)",
+      "method": "Compared schools with restrictive and permissive phone policies on pupils' wellbeing, phone use and other outcomes.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "11-13",
+        "14-17"
+      ],
+      "year": 2025,
+      "design": "cross-sectional",
+      "country": "United Kingdom (UK-funded; country of schools not stated in the abstract)",
+      "headline": "Pupils at schools with strict phone policies used phones less during the school day, but their overall use and wellbeing were no different.",
+      "authors": "Goodyear VA, Randhawa A, Adab P, Al-Janabi H, Fenton S, Jones K et al.",
+      "venue": "The Lancet Regional Health - Europe",
+      "caveats": [
+        "Compared existing school policies, not a randomised trial.",
+        "The authors say the policies themselves may need further development."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "goodyear-2025-school-phone-policies-1",
+          "statement": "There was no evidence of a difference in mental wellbeing between pupils at schools with restrictive and permissive phone policies.",
+          "question": "Do school phone bans work?",
+          "population": "Pupils aged 12 to 15 in 30 secondary schools",
+          "geography": "United Kingdom (UK-funded; country of schools not stated in the abstract)",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Regional Health - Europe, 2025-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A comparison between schools, not a trial."
+        },
+        {
+          "id": "goodyear-2025-school-phone-policies-2",
+          "statement": "Restrictive policies were linked with less phone and social media time during school, but not on weekdays overall or at weekends.",
+          "question": "Do school phone bans work?",
+          "population": "Pupils aged 12 to 15 in 30 secondary schools",
+          "geography": "United Kingdom (UK-funded; country of schools not stated in the abstract)",
+          "period": "Published 2025",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Regional Health - Europe, 2025-04",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Same study."
+        }
+      ],
+      "sample": {
+        "n": 1227,
+        "unit": "pupils aged 12 to 15 in 30 schools"
+      },
+      "doi": "10.1016/j.lanepe.2025.101211"
+    },
+    {
+      "id": "b-ttger-2024-smartphone-bans-review",
+      "title": "To Ban or Not to Ban? A Rapid Review on the Impact of Smartphone Bans in Schools on Social Well-Being and Academic Performance",
+      "publisher": "Education Sciences",
+      "published": "2024-08-20",
+      "url": "https://doi.org/10.3390/educsci14080906",
+      "kind": "research-review",
+      "where": "International",
+      "method": "A rapid review and small meta-analysis of studies on school smartphone bans.",
+      "topics": [
+        "phones-in-schools"
+      ],
+      "ages": [
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2024,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "A small review found school smartphone bans have a modest benefit, more for behaviour such as bullying than for grades.",
+      "authors": "Böttger T, Zierer K",
+      "venue": "Education Sciences",
+      "caveats": [
+        "Only five studies were included.",
+        "Other studies have found no benefit for wellbeing."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "b-ttger-2024-smartphone-bans-review-1",
+          "statement": "Across five studies, smartphone bans had a significant but modest effect, more pronounced for social wellbeing than academic performance.",
+          "question": "Do school phone bans work?",
+          "population": "Pupils in five studies of school smartphone bans",
+          "geography": "International",
+          "period": "Published 2024",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Education Sciences, 2024-08-20",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only five studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 5,
+        "unit": "studies"
+      },
+      "doi": "10.3390/educsci14080906"
+    },
+    {
+      "id": "tapia-serrano-2022-movement-guidelines-adherence",
+      "title": "Prevalence of meeting 24-Hour Movement Guidelines from pre-school to adolescence: A systematic review and meta-analysis including 387,437 participants and 23 countries",
+      "publisher": "Journal of Sport and Health Science",
+      "published": "2022-07",
+      "url": "https://doi.org/10.1016/j.jshs.2022.01.005",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Pooled studies on how many children meet all three daily guidelines for physical activity, screen time and sleep.",
+      "topics": [
+        "physical-health",
+        "healthy-habits"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2022,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Very few children worldwide meet the daily guidelines for activity, screen time and sleep all together.",
+      "authors": "Tapia-Serrano MA, Sevil-Serrano J, Sánchez-Miguel PA, López-Gil JF, Tremblay MS, García-Hermoso A",
+      "venue": "Journal of Sport and Health Science",
+      "caveats": [
+        "Most measures were self- or parent-reported.",
+        "Countries measured activity and sleep in different ways."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tapia-serrano-2022-movement-guidelines-adherence-1",
+          "statement": "Only 7.12% of children and teenagers met all three guidelines for physical activity, screen time and sleep.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children aged 3 to 18 in 23 countries",
+          "geography": "International",
+          "period": "Studies January 2016 to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sport and Health Science, 2022-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "387,437 children aged 3 to 18 in 63 studies",
+          "figure": {
+            "value": 7.12,
+            "unit": "%",
+            "of": "met all three guidelines"
+          }
+        },
+        {
+          "id": "tapia-serrano-2022-movement-guidelines-adherence-2",
+          "statement": "Girls were less likely than boys to meet all three guidelines.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children aged 3 to 18 in 23 countries",
+          "geography": "International",
+          "period": "Studies January 2016 to May 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Journal of Sport and Health Science, 2022-07",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A large pooled sample, though countries measured these habits differently."
+        }
+      ],
+      "lastSearch": "Studies January 2016 to May 2021",
+      "sample": {
+        "n": 387437,
+        "unit": "children and teenagers in 63 studies"
+      },
+      "doi": "10.1016/j.jshs.2022.01.005",
+      "keyClaim": "tapia-serrano-2022-movement-guidelines-adherence-1"
+    },
+    {
+      "id": "foreman-2021-smart-devices-myopia",
+      "title": "Association between digital smart device use and myopia: a systematic review and meta-analysis",
+      "publisher": "The Lancet Digital Health",
+      "published": "2021-12",
+      "url": "https://doi.org/10.1016/s2589-7500(21)00135-7",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review and meta-analysis of smartphone and tablet use and short-sightedness (myopia).",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "More time on smartphones and tablets is linked with a higher chance of short-sightedness in children.",
+      "authors": "Foreman J, Salim AT, Praveen A, Fonseka D, Ting DSW, Guang He M et al.",
+      "venue": "The Lancet Digital Health",
+      "caveats": [
+        "No study used a reliable measure of screen time.",
+        "Outdoor time, which protects eyesight, may explain part of the link."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "foreman-2021-smart-devices-myopia-1",
+          "statement": "Smart device screen time alone was associated with higher odds of myopia, and the link was stronger when combined with computer use.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children and young people in 33 studies (study mean ages 3 to 16)",
+          "geography": "International",
+          "period": "Published 2021",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, The Lancet Digital Health, 2021-12",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "None of the 33 studies measured screen time reliably, and results varied a lot."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 33,
+        "unit": "studies"
+      },
+      "doi": "10.1016/s2589-7500(21)00135-7"
+    },
+    {
+      "id": "tandon-2021-activity-screens-mental-health-pandemic",
+      "title": "Association of Children’s Physical Activity and Screen Time With Mental Health During the COVID-19 Pandemic",
+      "publisher": "JAMA Network Open",
+      "published": "2021-10-01",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2021.27892",
+      "kind": "study",
+      "where": "United States",
+      "method": "National survey of children's physical activity, screen time and mental health during the pandemic.",
+      "topics": [
+        "physical-health",
+        "screen-time-5-12",
+        "healthy-habits"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2021,
+      "design": "cross-sectional",
+      "country": "United States",
+      "headline": "Children who were active more days a week and spent less time on screens had better mental health during the pandemic.",
+      "authors": "Tandon PS, Zhou C, Johnson AM, Gonzalez ES, Kroshus E",
+      "venue": "JAMA Network Open",
+      "caveats": [
+        "A single point in time during the pandemic.",
+        "Self- and parent-reported measures."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tandon-2021-activity-screens-mental-health-pandemic-1",
+          "statement": "Only 20.9% of children got at least 60 minutes of physical activity every day.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "A weighted national sample of US children aged 6 to 17",
+          "geography": "United States",
+          "period": "October to November 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2021-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "denominator": "1,000 US children aged 6 to 17",
+          "figure": {
+            "value": 20.9,
+            "unit": "%",
+            "of": "were active an hour every day"
+          }
+        },
+        {
+          "id": "tandon-2021-activity-screens-mental-health-pandemic-2",
+          "statement": "More physical activity and less screen time were each linked with fewer emotional and behaviour difficulties, after allowing for pandemic stress.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "A weighted national sample of US children aged 6 to 17",
+          "geography": "United States",
+          "period": "October to November 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, JAMA Network Open, 2021-10-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "A snapshot survey during the pandemic."
+        }
+      ],
+      "sample": {
+        "n": 1000,
+        "unit": "children aged 6 to 17"
+      },
+      "doi": "10.1001/jamanetworkopen.2021.27892",
+      "keyClaim": "tandon-2021-activity-screens-mental-health-pandemic-1"
+    },
+    {
+      "id": "lanca-2020-screen-time-myopia-review",
+      "title": "The association between digital screen time and myopia: A systematic review",
+      "publisher": "Ophthalmic and Physiological Optics",
+      "published": "2020-03",
+      "url": "https://doi.org/10.1111/opo.12657",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of screen time and short-sightedness, with a meta-analysis of five studies.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "0-4",
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2020,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Evidence linking screen time with short-sightedness in children was mixed, though newer studies leaned towards a link.",
+      "authors": "Lanca C, Saw S",
+      "venue": "Ophthalmic and Physiological Optics",
+      "caveats": [
+        "Mostly snapshot studies.",
+        "Time outdoors and schoolwork also matter."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "lanca-2020-screen-time-myopia-review-1",
+          "statement": "Seven of 15 studies found an association between screen time and short-sightedness, with more recent studies showing a trend towards a link.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "49,789 children aged 3 to 19 in 15 studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmic and Physiological Optics, 2020-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "A systematic review of mostly snapshot studies."
+        },
+        {
+          "id": "lanca-2020-screen-time-myopia-review-2",
+          "statement": "A pooled analysis of five studies found screen time was not associated with short-sightedness.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "49,789 children aged 3 to 19 in 15 studies",
+          "geography": "International",
+          "period": "Published 2020",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Ophthalmic and Physiological Optics, 2020-03",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "limited",
+          "certaintyWhy": "Only five studies could be pooled."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "sample": {
+        "n": 15,
+        "unit": "studies"
+      },
+      "doi": "10.1111/opo.12657"
+    },
+    {
+      "id": "fang-2019-screen-time-obesity",
+      "title": "Screen time and childhood overweight/obesity: A systematic review and meta‐analysis",
+      "publisher": "Child: Care, Health and Development",
+      "published": "2019-09",
+      "url": "https://doi.org/10.1111/cch.12701",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Meta-analysis of screen time and overweight in children.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2019,
+      "design": "meta-analysis",
+      "country": "International",
+      "headline": "Children with two or more hours of screen time a day are more likely to be overweight.",
+      "authors": "Fang K, Mu M, Liu K, He Y",
+      "venue": "Child: Care, Health and Development",
+      "caveats": [
+        "Observational studies.",
+        "Diet and activity may explain much of the link."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "fang-2019-screen-time-obesity-1",
+          "statement": "Two or more hours of screen time a day was linked with higher odds of overweight or obesity compared with under two hours.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children under 18 in 16 studies",
+          "geography": "International",
+          "period": "Studies to May 2019",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Child: Care, Health and Development, 2019-09",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Observational studies of mixed quality."
+        }
+      ],
+      "lastSearch": "Studies to May 2019",
+      "sample": {
+        "n": 16,
+        "unit": "studies"
+      },
+      "doi": "10.1111/cch.12701"
+    },
+    {
+      "id": "robinson-2017-screen-media-obesity",
+      "title": "Screen Media Exposure and Obesity in Children and Adolescents",
+      "publisher": "Pediatrics",
+      "published": "2017-11-01",
+      "url": "https://doi.org/10.1542/peds.2016-1758K",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Review of research on screen media and obesity, including trials that reduced screen time.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2017,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Screen time is one of the clearest causes of weight gain in children, through eating while watching, food adverts and lost sleep.",
+      "authors": "Robinson TN, Banda JA, Hale L, Lu AS, Fleming-Milici F, Calvert SL et al.",
+      "venue": "Pediatrics",
+      "caveats": [
+        "Most trials focused on television.",
+        "Newer mobile media need more study."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "robinson-2017-screen-media-obesity-1",
+          "statement": "Trials that reduced children's screen time in community settings reduced weight gain, showing cause and effect.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children and adolescents",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2017-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Supported by randomised trials, though mostly of television."
+        },
+        {
+          "id": "robinson-2017-screen-media-obesity-2",
+          "statement": "Screens appear to drive weight gain through eating while watching, exposure to food marketing, and shorter sleep.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "Children and adolescents",
+          "geography": "International",
+          "period": "Published 2017",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, Pediatrics, 2017-11-01",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "mixed",
+          "certaintyWhy": "Mechanisms are supported by different kinds of studies."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1542/peds.2016-1758K"
+    },
+    {
+      "id": "tremblay-2011-sedentary-behaviour-review",
+      "title": "Systematic review of sedentary behaviour and health indicators in school-aged children and youth",
+      "publisher": "International Journal of Behavioral Nutrition and Physical Activity",
+      "published": "2011",
+      "url": "https://doi.org/10.1186/1479-5868-8-98",
+      "kind": "research-review",
+      "where": "International",
+      "method": "Systematic review of sedentary behaviour, including TV, and health in children, with a meta-analysis of trials to reduce sitting time.",
+      "topics": [
+        "physical-health"
+      ],
+      "ages": [
+        "5-7",
+        "8-10",
+        "11-13",
+        "14-17"
+      ],
+      "year": 2011,
+      "design": "systematic-review",
+      "country": "International",
+      "headline": "Long hours of TV go with poorer fitness and health in children, and programmes that cut sitting time reduced body weight.",
+      "authors": "Tremblay MS, LeBlanc AG, Kho ME, Saunders TJ, Larouche R, Colley RC et al.",
+      "venue": "International Journal of Behavioral Nutrition and Physical Activity",
+      "caveats": [
+        "Mostly about television, published in 2011.",
+        "Underpinned earlier screen time guidelines."
+      ],
+      "verified": {
+        "exists": "crossref",
+        "on": "2026-12-19",
+        "read": "abstract"
+      },
+      "claims": [
+        {
+          "id": "tremblay-2011-sedentary-behaviour-review-1",
+          "statement": "TV viewing of more than 2 hours a day was associated with less favourable body composition, lower fitness and lower self-esteem, and trials that reduced sedentary time lowered body mass index.",
+          "question": "What do screens do to activity, weight and eyesight?",
+          "population": "School-aged children and youth aged 5 to 17",
+          "geography": "International",
+          "period": "Published 2011",
+          "locator": "Abstract",
+          "sourceVersion": "Version of record, International Journal of Behavioral Nutrition and Physical Activity, 2011",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-19",
+              "result": "matches",
+              "note": "Checked against the published abstract; full text not read."
+            }
+          ],
+          "ben": null,
+          "certainty": "strong",
+          "certaintyWhy": "A large body of evidence from many designs, though old and TV-focused."
+        }
+      ],
+      "lastSearch": "Not stated in the abstract",
+      "doi": "10.1186/1479-5868-8-98"
+    }
+  ]
+}
