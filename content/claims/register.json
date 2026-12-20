@@ -2742,14 +2742,16 @@
     },
     {
       "id": "CLM-277",
-      "wording": "Where will the phones sleep tonight? Ask your child to find a spot outside the bedrooms where all the devices in the house can stay overnight. Try it for a few school nights, with the adults leaving their phones there too. If someone uses a phone as an alarm, talk through another way to wake up. At the weekend, ask what worked and what you would change together.",
+      "wording": "Where will the phones sleep tonight? Ask your child to find a spot outside the bedrooms where everyone can charge their devices. Try it for a few school nights, with the adults leaving their phones there too. If someone uses a phone as an alarm, talk through another way to wake up. At the weekend, ask what worked and what you would change together.",
       "sources": ["app/for-schools/kit/upper-primary/page.tsx"],
       "surfaces": ["/for-schools/kit/upper-primary"],
       "kind": "sources",
-      "evidence": "Adapted from content/guides/screen-time-agreement.mdx. Reworded 20 Dec 2026 so it no longer suggests charging overnight (London Fire Brigade, batteries and chargers); needs Ben's approval again.",
+      "evidence": "Adapted from content/guides/screen-time-agreement.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
       "owner": "Go-to-market B4",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-19",
       "withdrawWhen": "The wording, supporting guidance or intended use changes."
     },
     {

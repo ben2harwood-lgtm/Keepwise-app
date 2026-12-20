@@ -145,7 +145,7 @@ describe("review dates", () => {
 
   it("puts the law digest's next review before Ofcom's consultation closes", () => {
     const law = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    expect(reviewFor(law, "2026-12-11", []).reviewBy).toBe("2027-01-10");
+    expect(reviewFor(law, "2026-12-20", []).reviewBy).toBe("2027-01-19");
   });
 
   it("tells a changed source apart from a recheck a person has started", () => {
@@ -209,12 +209,12 @@ describe("pages", () => {
 
   it("the served page flags the Q8 deadline on the reader's clock, with no rebuild", () => {
     const q8 = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    const review = reviewFor(q8, "2026-12-11");
-    expect(review.reviewBy).toBe("2027-01-10");
-    expect(isOverdue(review.reviewBy, new Date("2027-01-10T12:00:00"))).toBe(false);
-    expect(isOverdue(review.reviewBy, new Date("2027-01-11T09:00:00"))).toBe(true);
+    const review = reviewFor(q8, "2026-12-20");
+    expect(review.reviewBy).toBe("2027-01-19");
+    expect(isOverdue(review.reviewBy, new Date("2027-01-19T12:00:00"))).toBe(false);
+    expect(isOverdue(review.reviewBy, new Date("2027-01-20T09:00:00"))).toBe(true);
     // The static build (rendered "today") carries the client check beside every checked status.
-    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
+    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-20" />);
     expect(html).toContain("Review due by");
     expect(html).not.toContain("data-overdue");
   });

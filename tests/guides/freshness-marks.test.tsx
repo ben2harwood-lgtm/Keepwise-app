@@ -17,7 +17,7 @@ vi.mock("next/server", () => ({ connection: vi.fn() }));
 const guide = getGuide("roblox-chat-and-spending")!;
 const entry = getPlatformEntry("roblox")!;
 const source = guide.sourceLinks.find(s => s.consultedOn)!;
-const on = "2026-12-15";
+const on = "2026-12-20";
 const run = { on, total: 3, firstRecorded: 0, compared: 3, failures: [], lastSuccessOn: on };
 const baseline = { recordedOn: "2026-12-10", fingerprint: "0123456789abcdef" };
 const guideHtml = (changes: Partial<Guide> = {}) =>
@@ -33,7 +33,7 @@ function rechecking(html: string) {
 describe("public source checks", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-12-16T12:00:00Z"));
+    vi.setSystemTime(new Date("2026-12-21T12:00:00Z"));
     vi.spyOn(watch, "getLastWatchRun").mockReturnValue(run);
     vi.spyOn(watch, "getRechecks").mockReturnValue([]);
     vi.spyOn(state, "sources", "get").mockReturnValue({ [source.url]: baseline });
@@ -46,6 +46,8 @@ describe("public source checks", () => {
 
   it.each([undefined, "1"])("keeps pending wording off both routes with flag %s", async flag => {
     vi.stubEnv("KEEPWISE_FRESHNESS_MARKS", flag);
+    // Before the mark's wording was approved.
+    vi.setSystemTime(new Date("2026-12-16T12:00:00Z"));
     const page = await GuideRoute({ params: Promise.resolve({ slug: guide.slug }) });
     const app = await AppRoute({ params: Promise.resolve({ slug: entry.slug }) });
     for (const html of [renderToStaticMarkup(page), renderToStaticMarkup(app)]) {
@@ -75,7 +77,7 @@ describe("public source checks", () => {
   });
 
   it("keeps links without a date when the check is missing, invalid, future or overdue", () => {
-    for (const consultedOn of [undefined, "2026-02-30", "2026-12-17", "2026-09-16"]) {
+    for (const consultedOn of [undefined, "2026-02-30", "2026-12-22", "2026-09-16"]) {
       const html = guideHtml({ sourceLinks: [{ ...source, consultedOn }] });
       rechecking(html);
       expect(html).toContain(source.url);
@@ -86,9 +88,9 @@ describe("public source checks", () => {
   });
 
   it("uses the guide kind's inclusive deadline", () => {
-    const changes = { kind: "AI guide", sourceLinks: [{ ...source, consultedOn: "2026-10-17" }] };
-    expect(guideHtml(changes)).toContain("17 October 2026");
-    vi.setSystemTime(new Date("2026-12-17T00:00:00Z"));
+    const changes = { kind: "AI guide", sourceLinks: [{ ...source, consultedOn: "2026-10-22" }] };
+    expect(guideHtml(changes)).toContain("22 October 2026");
+    vi.setSystemTime(new Date("2026-12-22T00:00:00Z"));
     rechecking(guideHtml(changes));
   });
 
