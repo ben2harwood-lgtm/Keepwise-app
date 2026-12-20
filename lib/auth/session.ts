@@ -167,6 +167,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
       return { status: "authenticated", ...timing, expiresAt: expiry, user: {
         id: adult.id, email: verified.email, isAdmin: adult.is_admin === true,
         hasPaidPurchase: paid, isCurrent: isOpen(window),
+        ...(subscriptionEnd ? { hasSubscriptionWindow: true } : {}),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
         ...(viaGift ? { viaGift: true } : {}),
         ...(shared ? { viaHousehold: true } : {}),
