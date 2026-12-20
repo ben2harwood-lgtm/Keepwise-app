@@ -4,8 +4,14 @@ import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdultSession } from "../lib/auth/session";
 import { middleware } from "../middleware";
-import { isLaunchPath } from "../lib/launch";
-import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath } from "../lib/release";
+import { isLaunchPath, LAUNCH_PATHS, RENEWAL_PATH } from "../lib/launch";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
+import { checkoutPath, SUBSCRIPTION_BILLING_READY } from "../lib/checkout";
+import { localBillingUrl } from "../lib/billing/local";
+import { isOfferedPlan, isPlan, plans } from "../lib/pricing";
+import { syncDisclosed, syncLive } from "../lib/sync/switch";
+import type { CapabilityManifest } from "../contracts/capability";
+import { capabilityVisible } from "../features/_shell/catalogue";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -13,15 +19,20 @@ import { getConversations, getCourses, getTools } from "../lib/member/content";
 import { getPlatformEntries } from "../lib/topics/platforms";
 import { getEvidenceCards } from "../lib/trust/evidence";
 import { MemberFrame } from "../lib/member/ui";
+import RootLayout from "../app/layout";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
-import { sitemapPaths } from "../app/sitemap";
+import { SiteHeader } from "../components/SiteHeader";
+import { SiteFooter } from "../components/SiteFooter";
+import robots from "../app/robots";
+import sitemap, { sitemapPaths } from "../app/sitemap";
 import { FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
 import { publicFacts } from "../lib/first-phone/plan";
 import { claims } from "../content/claims/register.json";
 import { checkRegister } from "../scripts/claims-check.mjs";
 import { checkRenderedClaims, publicRoutes } from "../scripts/gate/rendered-claims.mjs";
+import { affectedRoutes, routeFromPageFile } from "../scripts/gate/routes.mjs";
 import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 
 // Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
@@ -29,6 +40,8 @@ vi.mock("next/navigation", async original => ({
   ...await original<typeof import("next/navigation")>(),
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
+// Static R1 rendering includes the deletion page. This adult has no erasure receipt.
+vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
@@ -184,6 +197,71 @@ async function renderScreen(screen: string, release: string, guest = false) {
   return parsePage(html);
 }
 
+// Family guides cover school devices and schoolwork. Guard the institutional offer.
+const schoolRoute = /[/-](?:school(?!-devices$)|schools|ptas?)\b/i;
+const schoolOffer = [
+  /\b(?:for schools and ptas|parent readiness offer|community briefing|school-wide access)\b/i,
+  /\b(?:schools?|ptas?)[ -](?:offers?|services?|packs?|plans?|memberships?|subscriptions?|licences?|briefings?|workshops?|partnerships?|programmes?|pricing|enquir(?:y|ies))\b/i,
+  /\b(?:keepwise|offers?|services?|support|training|workshops?|talks?|briefings?|packs?|memberships?) (?:for|to) (?:your )?(?:schools?|ptas?)\b/i,
+  /\b(?:we|keepwise) (?:offer|provide|deliver|support|serve|work with|partner with)\b[^.!?]{0,80}\b(?:schools?|ptas?)\b/i,
+  /\b(?:schools?|ptas?) can (?:book|join|subscribe|sign up|request)\b/i,
+];
+
+function promisesSchoolService(text: string) {
+  const copy = text.replace(/\s+/g, " ");
+  return schoolOffer.some(pattern => pattern.test(copy));
+}
+
+describe("school services stay on hold", () => {
+  it.each(["/schools", "/for-schools/enquire", "/api/schools", "/school-offer", "/pricing/for-schools"])(
+    "recognises a school destination at %s", path => expect(path).toMatch(schoolRoute),
+  );
+
+  it.each(["Request the school pack", "KeepWise for schools", "We offer workshops to schools", "See what we offer schools",
+    "For schools and PTAs", "Schools can book a session"])(
+    "recognises school service copy: %s", text => expect(promisesSchoolService(text)).toBe(true),
+  );
+
+  it.each(["r0", "r1"])("%s excludes school routes from both lists, middleware and search", release => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const paths = [
+      ...FREE_SITE_PATHS, ...FREE_SITE_PREFIXES, ...LAUNCH_PATHS,
+      ...sitemapPaths(release === "r1"), ...sitemap().map(entry => new URL(entry.url).pathname),
+    ];
+    expect(paths.filter(path => schoolRoute.test(path))).toEqual([]);
+    for (const path of ["/schools", "/schools/offer", "/school-offer", "/for-schools", "/for-schools/enquire",
+      "/for-schools/family-challenge", "/api/schools", "/skins/schools"]) {
+      expect(isFreeSitePath(path), path).toBe(false);
+      expect(isLaunchPath(path), path).toBe(false);
+      expect(servedPath(path), path).toBeUndefined();
+      const method = path === "/api/schools" ? "POST" : "GET";
+      expect(middleware(new NextRequest(new URL(path, origin), { method })).status, path).toBe(404);
+    }
+  });
+
+  it("renders the held free challenge with five labelled days and a printable checklist", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
+      const page = await renderScreen("/for-schools/family-challenge", "r0", true);
+      expect(page.querySelector("main h1")?.text).toBe("The family week");
+      expect(page.structuredText).toMatch(/free for any school.*no sign-up/i);
+      expect(page.querySelector("form, input, textarea, select")).toBeNull();
+      const days = page.querySelectorAll('nav[aria-label="The five days"] a');
+      expect(days).toHaveLength(5);
+      for (const [index, link] of days.entries()) {
+        expect(link.getAttribute("href")).toMatch(/^#[a-z-]+$/);
+        const section = page.querySelector(link.getAttribute("href"));
+        const heading = section.querySelector("h2");
+        expect(heading.id).toBeTruthy();
+        expect(section.getAttribute("aria-labelledby")).toBe(heading.id);
+        expect(heading.text).toMatch(new RegExp(`^Day ${index + 1}: .+`));
+        expect(page.structuredText).toContain("☐ " + heading.text);
+      }
+      expect(page.querySelector('button[type="button"]:not([disabled])')?.text).toBe("Print the family week");
+    });
+  });
+});
+
 it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
@@ -196,6 +274,7 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release === "r1");
   expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
@@ -218,20 +297,94 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
 });
 
-// The link audit uses a paid adult. Check the signed-out branches separately, including
-// public pages with no incoming link and generated slugs beyond the gate's samples.
+// Include pages with no incoming link and generated slugs beyond the gate's samples.
+function signedOutRoutes(release: string) {
+  const generated = Object.entries(slugs).flatMap(([base, ids]) => ids.map(id => [base + "/" + id, {}]));
+  return publicRoutes(Object.fromEntries(generated)).filter(path => release === "r1" || isFreeSitePath(path));
+}
+
+// The generated index deliberately omits dark features. Read their metadata only, never their screens.
+const manifests = import.meta.glob<CapabilityManifest>("../features/*/manifest.ts", { eager: true, import: "manifest" });
+const darkCapabilities = new Set(Object.values(manifests)
+  .filter(manifest => !capabilityVisible(manifest, false))
+  .map(manifest => `/library/x/${manifest.slug}`));
+
+function isDark(url: URL) {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (!servedPath(path) || darkCapabilities.has(path)) return true;
+  // Some destinations have a second switch after middleware admits the path.
+  if (path === "/gift" || path === "/api/billing/gift") return !SUBSCRIPTION_BILLING_READY;
+  if (path === "/api/billing/local") return !localBillingUrl();
+  if (path === "/api/account/household") return !syncDisclosed();
+  if (path === "/library/household/sharing") return !syncLive();
+  return path === "/checkout/system" && url.searchParams.has("plan") && !isOfferedPlan(url.searchParams.get("plan"));
+}
+
+// Robots Allow is a prefix unless it ends in $. Check wildcards against real routes,
+// including capability paths, dynamic samples and handlers outside the public walk.
+function robotsLeaks({ rules }: ReturnType<typeof robots>, dark: string[]) {
+  const allows = [rules].flat().flatMap(rule => rule.allow ?? []);
+  const leaks: string[] = [];
+  for (const allow of allows) {
+    const literal = allow.replace(/\$$/, "");
+    const pattern = literal.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
+    const match = new RegExp("^" + pattern + (allow.endsWith("$") ? "$" : ""));
+    const target = dark.find(path => match.test(path));
+    if (target) leaks.push(`Allow: ${allow} -> ${target}`);
+    else if (!literal.includes("*") && isDark(new URL(literal, origin))) leaks.push(`Allow: ${allow}`);
+  }
+  return leaks;
+}
+
+it("checks every robot's Allow prefixes, wildcards and end markers", () => {
+  const rules = [
+    { userAgent: "*", allow: ["/$", "/guides", "/course/"] },
+    { userAgent: "Example", allow: "/library/*/draft$" },
+  ];
+  expect(robotsLeaks({ rules }, ["/course/record", "/library/x/draft"])).toEqual([
+    "Allow: /course/ -> /course/record", "Allow: /library/*/draft$ -> /library/x/draft",
+  ]);
+});
+
+it.each(["r0", "r1"])("%s keeps dark routes out of search, navigation and signed-out hrefs", async release => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  vi.stubEnv("BILLING_MODE", "off");
+  for (const flag of ["MEMBERSHIP_ACCESS_DAYS", "SYNC_PAUSED", "PLUS_ON_SALE", "LOCAL_BILLING"]) vi.stubEnv(flag, "");
+  const screens = new Set(signedOutRoutes(release));
+  const { routes, notYetGated } = affectedRoutes("all");
+  const handlers = Object.keys(import.meta.glob("../app/**/route.ts")).map(file => routeFromPageFile(file.slice(3)));
+  const checkouts = Object.keys(plans).filter(isPlan).map(plan => checkoutPath("system", plan));
+  const candidates = new Set([...routes, ...notYetGated.map(item => item.route), ...handlers,
+    ...LAUNCH_PATHS, RENEWAL_PATH, ...checkouts, ...darkCapabilities]);
+  for (const href of checkouts) if (!isDark(new URL(href, origin))) screens.add(href);
+  const dark = [...candidates].filter((path): path is string => !!path && isDark(new URL(path, origin)));
+  expect(Object.keys(manifests).length).toBeGreaterThan(0);
+  const failures = robotsLeaks(robots(), dark);
+  for (const href of [...sitemapPaths(release === "r1"), ...sitemap().map(entry => entry.url)]) {
+    if (isDark(new URL(href, origin))) failures.push(`sitemap -> ${href}`);
+  }
+  function checkLinks(source: string, page: ReturnType<typeof parsePage>) {
+    for (const el of page.querySelectorAll("[href]")) {
+      const href = el.getAttribute("href");
+      const url = new URL(href, origin + source);
+      if (url.origin === origin && isDark(url)) failures.push(`${source} -> ${href}`);
+    }
+  }
+  checkLinks("/", parsePage(renderToStaticMarkup(<RootLayout><SiteHeader /><SiteFooter /></RootLayout>)));
+  await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
+    for (const route of screens) checkLinks(route, await renderScreen(route, release, true));
+  });
+  expect(failures).toEqual([]);
+});
+
+// The link audit uses a paid adult. Check the signed-out branches separately.
 it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async release => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   vi.stubEnv("BILLING_MODE", "off");
   expect(checkRegister({ claims })).toEqual([]);
-  const generated = Object.entries(slugs).flatMap(([base, ids]) => ids.map(id => [base + "/" + id, {}]));
-  const routes = publicRoutes(Object.fromEntries(generated)).filter(path => release === "r1" || isFreeSitePath(path));
+  const routes = signedOutRoutes(release);
   expect(routes).toEqual(expect.arrayContaining([...sitemapPaths(), "/plan", ...(release === "r1" ? ["/gift", "/checkout/system"] : [])]));
 
-  // CLM-037 contains JSX expressions. Its unchanged lead-in is present even after
-  // rendering substitutes the retention period and provider details.
-  const scan = claims.map(c => c.id === "CLM-037" && c.status !== "approved"
-    ? { ...c, wording: c.wording.split("{")[0] } : c);
   const copy = new Map<string, string>();
   await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
     for (const route of routes) {
@@ -242,7 +395,13 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
         labels.push(el.getAttribute("aria-label"), el.getAttribute("alt"), el.getAttribute("title"));
       }
       const text = [page.structuredText, ...labels].filter(Boolean).join("\n");
-      expect(checkRenderedClaims(route, text, scan), route).toEqual([]);
+      expect(route).not.toMatch(schoolRoute);
+      expect(promisesSchoolService(text), route).toBe(false);
+      for (const el of page.querySelectorAll("a[href], form[action]")) {
+        const target = new URL(el.getAttribute("href") ?? el.getAttribute("action"), origin + route);
+        if (target.origin === origin) expect(target.pathname, route).not.toMatch(schoolRoute);
+      }
+      expect(checkRenderedClaims(route, text, claims), route).toEqual([]);
       copy.set(route, page.structuredText.replace(/\s+/g, " ").trim());
       // CLM-009: check the actual outgoing links, including links from MDX.
       if (route.startsWith("/guides/")) {

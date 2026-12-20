@@ -5,6 +5,9 @@ import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
 import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
 import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
+import { upgradeToPlus } from "../../../../lib/billing/upgrade";
+import { START_NOW_FIELD } from "../../../../lib/checkout";
+import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
@@ -14,9 +17,14 @@ export async function POST(request: Request): Promise<Response> {
   let form: URLSearchParams;
   try { form = await readAuthForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
   const action = form.get("action") ?? "";
+  if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
+    return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
+  }
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
-    ? keys.length === 1 : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
+    ? keys.length === 1
+    : action === "upgrade" ? keys.length === 3 && form.has("quote") && form.has(START_NOW_FIELD)
+    : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
   if (!shapeOk) return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS });
   try {
     const session = await getAdultSession();
@@ -28,6 +36,12 @@ export async function POST(request: Request): Promise<Response> {
     // Ownership comes only from our records for this signed-in adult; the form names nothing else.
     const sub = await memberSubscription(db, session.user);
     if (!sub) return back("held");
+    if (action === "upgrade") {
+      const config = stripeConfig();
+      if (!config || session.user.viaHousehold || !session.user.isCurrent || !session.user.hasPaidPurchase) return back("held");
+      await upgradeToPlus(db, config, sub, form.get("quote")!, form.get(START_NOW_FIELD)!);
+      return back("upgrading");
+    }
     if (action === "resume") {
       const config = stripeConfig();
       if (!config) return back("held");
@@ -35,7 +49,9 @@ export async function POST(request: Request): Promise<Response> {
       return back("resumed");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
-    await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    if (completed !== true) return back("held");
+    if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund");
     return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
     if (action === "end-now" && error instanceof Error &&

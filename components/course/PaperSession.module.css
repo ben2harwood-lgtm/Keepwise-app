@@ -172,6 +172,11 @@ details[open] > .summary {
   margin: var(--kw-space-1) 0;
 }
 
+.scene {
+  margin-bottom: var(--kw-space-3);
+  break-inside: avoid;
+}
+
 .card {
   max-width: 148mm;
   padding: var(--kw-space-5);

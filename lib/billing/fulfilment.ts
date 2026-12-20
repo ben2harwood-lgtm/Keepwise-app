@@ -3,7 +3,7 @@ import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "../notices/schedule";
-import { cancelDeadlines } from "./subscription";
+import { commercialRefundEnds } from "./subscription";
 import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
@@ -69,13 +69,10 @@ export async function readBillingBody(request: Request): Promise<string> {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
 }
 export async function persistBillingEvent(db: SupabaseClient, event: BillingEvent, sourceDigest = eventHash(event)): Promise<void> {
-  // Gift buyers acknowledge the refund terms before payment. Use the verified
-  // capture day for on-time information, never the webhook delivery date.
+  // Capture sets the minimum refund period. Only the saved gift confirmation can release the code.
   const e: BillingEvent & { giftRefundUntil?: string } = { ...event };
   if (event.tier === "gift" && event.capturedAt) {
-    const paidAt = new Date(event.capturedAt);
-    const { promised } = cancelDeadlines({ paidAt, cancelInfoAt: paidAt });
-    e.giftRefundUntil = promised.toISOString();
+    e.giftRefundUntil = commercialRefundEnds(new Date(event.capturedAt)).toISOString();
   }
   const result = await db.rpc("kw005_apply_event", { e, digest: sourceDigest });
   if (result.error) throw new Error("billing_unavailable");
@@ -151,7 +148,7 @@ export function list(value: unknown): Record<string, unknown>[] {
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
-function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
+export function validatePrice(value: unknown, intent: Pick<CheckoutIntent, "plan" | "priceId" | "amountPence">, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
   const termsMatch = recurring
     ? isPlan(intent.plan) && price.type === "recurring" && object(price.recurring).interval === plans[intent.plan].interval && object(price.recurring).interval_count === 1 &&
@@ -185,9 +182,11 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== intent.amountPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== 0 || item.amount_tax !== 0) throw new Error("stripe_package");
 }
-/** Durable request context prevents an ambiguous unbound create crossing request versions, mode or origin. */
+/** Stamp the offer catalogue in the existing intent digest. The selected plan and the
+ * buyer's dated start request are recorded separately. No clock or buyer data here. */
 export function checkoutContext(config: StripeConfig, origin: string): string {
-  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v3", config.mode, origin])).digest("hex");
+  const offers = (Object.keys(plans) as Plan[]).sort().map(plan => [plan, plans[plan], renewalSummary(plan)]);
+  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v4", config.mode, origin, offers])).digest("hex");
 }
 /** Stripe can stay open past midnight, so give the rule here and the date on our checkout and receipt. */
 export function renewalSummary(plan: Plan = "family-year"): string {
@@ -418,7 +417,7 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
       if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
-    const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
+    const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is

@@ -7,8 +7,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createHash, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { createClient } from "@supabase/supabase-js";
+import { startNowWording, upgradeStartWording } from "../lib/checkout";
 
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -59,9 +61,40 @@ insert into kws_start_requests(intent_id, requested_at, wording)
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.intent_id is not null
     and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`;
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
-const window = async (user: string) => rows<{ access_starts: Date; access_ends: Date }>("select * from kws_access_window($1)", [user]);
+async function window(user: string) {
+  const windows = await rows<{ access_starts: Date; access_ends: Date; via_gift: boolean; subscription_ends: Date }>(
+    "select * from kws_access_window($1)", [user]);
+  // These adults own their subscriptions. Check the gift metadata as well as the exact paid period.
+  return windows.map(({ via_gift, subscription_ends, ...period }) => {
+    expect(via_gift).toBe(false);
+    expect(subscription_ends).toEqual(period.access_ends);
+    return period;
+  });
+}
 
 describe("kws_subscriptions", () => {
+  it.each(["2026-12-31T23:59:59Z", "2027-01-01T00:00:00Z"])("matches the checkout plan and UK wording at %s", async (at) => {
+    const date = new Date(at);
+    const other = new Date(date.getUTCFullYear() === 2026 ? "2027-01-01" : "2026-12-31");
+    for (const plan of ["family-year", "family-month", "plus-year"] as const) {
+      const wording = startNowWording(date, plan).version;
+      const wrongPlan = plan === "family-year" ? "plus-year" : "family-year";
+      expect(await rows(`select kwn_start_wording_fits($1,$2,$3) as matching,
+        kwn_start_wording_fits($1,$2,$4) as mismatched,
+        kwn_start_wording_fits($1,$5,$3) as stale,
+        kwn_start_wording_fits($1,$2) as gift,
+        kwn_start_wording_fits($1,$2,'upgrade') as checkout_for_upgrade,
+        kwn_start_wording_fits($6,$2,'upgrade') as upgrade`,
+      [wording, at, plan, wrongPlan, other, upgradeStartWording(date).version])).toEqual([{
+        matching: true, mismatched: false, stale: false, gift: plan === "family-year", checkout_for_upgrade: false, upgrade: true,
+      }]);
+    }
+  });
+
+  it("keeps access during an upgrade, blocks past_due, and restores only eligible Family time on a Plus refund", async () => {
+    await stack.sql(readFileSync("tests-db/plus-upgrade.sql", "utf8"));
+  });
+
   it.each([
     ["family-year", 9900, "family", "2026-01-31"],
     ["family-month", 1100, "family", "2025-02-28"],
@@ -473,6 +506,139 @@ describe("kws_subscriptions", () => {
       const [binding] = await rows<{ ok: boolean }>(`select has_function_privilege($1,
         'kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text)', 'execute') as ok`, [role]);
       expect(binding.ok).toBe(false);
+      const [upgrade] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_prepare_upgrade(uuid,text,date,integer,text,text)', 'execute') as ok", [role]);
+      expect(upgrade.ok).toBe(false);
     }
+  });
+});
+
+describe("requested erasure (migration 32)", () => {
+  async function member(status: string, stopped = false) {
+    const subject = randomUUID();
+    const { user, intent } = await adultWithIntent(subject);
+    const provider = id("sub");
+    const start = ago(366);
+    const end = new Date(Date.parse(start) + 365 * 86400_000).toISOString();
+    await bind(intent, provider, start, end);
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: provider, invoice: id("in"), paymentId: id("pi"),
+      amountPence: 9900, currency: "GBP", renewal: false, paidAt: start, periodEnd: end, occurredAt: ago(365) });
+    const project = (state: string, endedAt: string | null, when: string) => apply({ id: id("evt"), kind: "subscription_state",
+      subscription: provider, status: state, periodEnd: end, cancelAtPeriodEnd: stopped, endedAt, occurredAt: when });
+    await project(status, null, ago(364));
+    const [{ id: sub }] = await rows<{ id: string }>("select id from billing_subscriptions where intent_id = $1", [intent]);
+    const hash = digest(randomUUID());
+    const queue = () => rows("select kwe_queue_deletion($1,$2,$3,now()) as cancel", [user, sub, end]);
+    const erase = () => rows("select kwe_erase_account($1,$2)", [subject, hash]);
+    const consume = () => rows("select kws_erase_lapsed($1,$2,now())", [subject, hash]);
+    const finish = () => rows("select kwn_complete_cancellation(key,null,false) as done from notice_acknowledgements where user_id=$1", [user]);
+    const ended = () => project("canceled", end, ago(0.5));
+    return { user, sub, subject, queue, finish, ended, consume, erase };
+  }
+
+  it.each([true, false])("queues once, waits for terminal webhook and runs in retention (already cancelled %s)", async stopped => {
+    const m = await member("active", stopped);
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await rows("select 1 from kwe_deletion_queue where user_id=$1", [m.user])).toHaveLength(1);
+    expect(await rows("select kwn_resume($1,$2,gen_random_uuid()) as resumed", [m.user, m.sub])).toEqual([{ resumed: false }]);
+    expect(await m.finish()).toEqual([{ done: true }]);
+    await expect(m.consume()).rejects.toThrow(/not_lapsed/);
+    await m.ended();
+    expect(await rows("select 1 from kws_lapsed_members(now(),500) where user_id=$1", [m.user])).toHaveLength(1);
+    await m.consume();
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
+    expect(await rows("select 1 from kwe_erasure_jobs where subject=$1", [m.subject])).toHaveLength(1);
+  });
+
+  async function completedStopBeforeRelease() {
+    const m = await member("active", true);
+    const [{ key }] = await rows("select key from kwn_request_cancellation($1,$2,'cancel','account',now(),null,null,true)", [m.user, m.sub]);
+    const claim = randomUUID();
+    expect(await rows("select kwn_claim_renewal($1,$2,$3) as claimed", [m.sub, claim, key])).toEqual([{ claimed: true }]);
+    expect(await m.finish()).toEqual([{ done: true }]);
+    return { ...m, claim, key };
+  }
+
+  it("records a new provider stop when deletion follows resume before its webhook", async () => {
+    const m = await completedStopBeforeRelease();
+    const release = (claim: string) => rows("select kwn_release_renewal($1,$2) as released", [m.sub, claim]);
+    expect(await release(m.claim)).toEqual([{ released: true }]);
+    const resume = randomUUID();
+    expect(await rows("select kwn_resume($1,$2,$3) as resumed", [m.user, m.sub, resume])).toEqual([{ resumed: true }]);
+    // The provider accepted renewal. Release the claim without projecting its webhook.
+    expect(await release(resume)).toEqual([{ released: true }]);
+    expect(await rows("select cancel_at_period_end from billing_subscriptions where id=$1", [m.sub]))
+      .toEqual([{ cancel_at_period_end: true }]);
+
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await rows(`select action, key <> $2 as new_request from kwn_cancellation_work(now())
+      where subscription_id=$1 and billing_pending`, [m.sub, m.key])).toEqual([{ action: "cancel", new_request: true }]);
+  });
+
+  it("blocks deletion on a fresh renewal claim but allows it after the five-minute lease expires", async () => {
+    const m = await completedStopBeforeRelease();
+    // Simulate a worker crash after completion, before kwn_release_renewal.
+    await expect(m.queue()).rejects.toThrow(/membership_changed/);
+    expect(await rows("select 1 from kwe_deletion_queue where user_id=$1", [m.user])).toHaveLength(0);
+    await rows("update billing_subscriptions set renewal_claimed_at=clock_timestamp()-interval '5 minutes 1 second' where id=$1", [m.sub]);
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await rows("select subscription_id from kwe_deletion_queue where user_id=$1", [m.user]))
+      .toEqual([{ subscription_id: m.sub }]);
+  });
+
+  it("withdrawal between listing and consumption prevents erasure", async () => {
+    const m = await member("active", true);
+    await m.queue();
+    expect(await m.finish()).toEqual([{ done: true }]);
+    await m.ended();
+    expect(await rows("select kwe_cancel_deletion($1) as removed", [m.user])).toEqual([{ removed: true }]);
+    await expect(m.consume()).rejects.toThrow(/not_lapsed/);
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(1);
+  });
+
+  it.each(["paused", "unpaid", "incomplete", "past_due"])("preserves %s end-now recovery before erasing", async status => {
+    const m = await member(status);
+    expect(await rows("select * from kwn_request_cancellation($1,$2,'end-now','account',now(),null,null,true)", [m.user, m.sub])).toHaveLength(1);
+    await m.ended();
+    await expect(m.erase()).rejects.toThrow(/cancellation_pending/);
+    expect(await rows("select action from kwn_cancellation_work(now()) where user_id=$1 and billing_pending", [m.user])).toEqual([{ action: "end-now" }]);
+    expect(await m.finish()).toEqual([{ done: true }]);
+    await m.erase();
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
+  });
+
+  it("holds a queued erasure through a pending refund and removes only matching contact data", async () => {
+    const m = await member("active", true);
+    await m.queue();
+    expect(await m.finish()).toEqual([{ done: true }]);
+    expect(await rows(`select a.key from billing_payments p cross join lateral
+      kwn_request_cancellation($1,$2,'refund','account',now(),p.invoice_id,null,true) a where p.subscription_id=$2`,
+      [m.user, m.sub])).toHaveLength(1);
+    const email = `s-${m.subject}@example.test`;
+    const other = `s-${randomUUID()}@example.test`;
+    for (const address of [email, other]) {
+      await rows("insert into plus_interest(email, consent_text, sender_from) values($1,'fixture','fixture')", [address]);
+      await rows("insert into quiz_responses(email) values(upper($1))", [address]);
+      await rows("insert into enquiries(email, kind, contact_name) values(upper($1),'school','fixture')", [address]);
+    }
+    await m.ended();
+    await expect(m.consume()).rejects.toThrow(/cancellation_pending/);
+    await m.finish();
+    await m.consume();
+    for (const table of ["plus_interest", "quiz_responses", "enquiries"]) {
+      expect(await rows(`select lower(email) as email from ${table} where lower(email) in ($1,$2)`, [email, other])).toEqual([{ email: other }]);
+    }
+  });
+
+  it("requires the exact billing-off proof and retains the provider id", async () => {
+    const subject = randomUUID();
+    const { intent } = await adultWithIntent(subject);
+    const [{ session_id }] = await rows("select session_id from billing_intents where id=$1", [intent]);
+    const erase = (provider_session: unknown) => rows("select kwe_erase_account($1,$2,$3::jsonb)",
+      [subject, digest(randomUUID()), JSON.stringify([{ intent, billing_off: true, provider_session }])]);
+    await expect(erase(null)).rejects.toThrow(/payment_in_progress/);
+    await erase(session_id);
+    expect(await rows("select user_id, session_id, retired_at is not null as retired from billing_intents where id=$1", [intent]))
+      .toEqual([{ user_id: null, session_id, retired: true }]);
   });
 });

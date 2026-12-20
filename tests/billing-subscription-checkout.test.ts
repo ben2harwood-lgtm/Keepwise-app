@@ -67,14 +67,15 @@ function fixture() {
     throw new Error(`unexpected fixture request ${path}`);
   });
   const rpc = vi.fn(async (_name: string, _args: Record<string, unknown>) => ({ error: null, data: null }));
+  const binding = { plan: "family-year", checkout_plan: "family-year", access_starts: PAID_ISO, provider_subscription: "sub_new" };
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({
     single: vi.fn(async () => ({ error: null, data: table === "billing_intents" ? row
       : table === "users" ? { id: "adult", auth_subject: "subject" }
-      : { plan: "family-year", access_starts: PAID_ISO, provider_subscription: "sub_new" } })),
+      : binding })),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { intent, row, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc };
+  return { intent, row, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc, binding };
 }
 function completed(type = "checkout.session.completed", created = seconds - 30) {
   const event = { object: "event", livemode: false, id: "evt_done", created, type,
@@ -222,6 +223,33 @@ describe("membership subscription checkout", () => {
     expect((await POST(completed())).status).toBe(204);
     expect(f.posts).toHaveLength(0);
     expect(f.rpc.mock.calls[1][1]).toMatchObject({ access_starts: PAID_ISO, period_end: RENEWAL_ISO });
+  });
+  it("replays the original checkout after a paid Plus upgrade without moving the Plus term", async () => {
+    const f = fixture(); paidSession(f);
+    expect((await POST(completed())).status).toBe(204);
+    const [originalBind] = f.rpc.mock.calls;
+    Object.assign(f.row, { payment_id: f.payment.id });
+    Object.assign(f.binding, { plan: "plus-year", family_invoice: f.invoice.id, upgrade_invoice: "in_plus", upgrade_price: "price_plus" });
+    f.subscription.latest_invoice = "in_plus";
+    f.subscription.items.data[0].price.id = "price_plus";
+    f.subscription.items.data[0].current_period_end += 120;
+    const upgraded = structuredClone(f.subscription);
+
+    expect((await POST(completed())).status).toBe(204);
+    expect(f.rpc.mock.calls).toEqual([originalBind, originalBind]);
+    expect(f.posts).toHaveLength(0);
+    expect(f.subscription).toEqual(upgraded);
+
+    f.binding.checkout_plan = "family-month";
+    expect((await POST(completed())).status).toBe(503);
+    f.binding.checkout_plan = "family-year";
+    Object.assign(f.row, { payment_id: "pi_other" });
+    expect((await POST(completed())).status).toBe(503);
+    Object.assign(f.row, { payment_id: f.payment.id });
+    f.invoice.amount_paid--;
+    expect((await POST(completed())).status).toBe(503);
+    expect(f.rpc).toHaveBeenCalledTimes(2);
+    expect(f.posts).toHaveLength(0);
   });
   it.each([
     ["a first invoice for another amount", (f: ReturnType<typeof fixture>) => { f.invoice.amount_paid = 7900; }],

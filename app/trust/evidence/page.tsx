@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,6 +10,7 @@ import styles from "../../../components/trust/Trust.module.css";
 const LEDE = "The research and official guidance behind KeepWise's main advice, how strong it is, and what nobody knows yet.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust/evidence"),
   title: "Why we advise this",
   description: LEDE,
 };

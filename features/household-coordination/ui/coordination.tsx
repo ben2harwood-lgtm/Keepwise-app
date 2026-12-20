@@ -68,7 +68,7 @@ function Agreement({ current, send }: { current: Coordination; send: Send }) {
     <section className={styles.section}>
       <h2>Living household agreement</h2>
       <p>{latest ? `Agreed version ${latest.version} · ${latest.day}` : "Choose the first rules to agree together."}</p>
-      <fieldset className={styles.fields}>
+      <fieldset className={`card ${styles.fields}`}>
         <legend>Choose the rules to accept</legend>
         {ruleIds.map((id) => (
           <label key={id} className={styles.check}>
@@ -87,7 +87,7 @@ function Agreement({ current, send }: { current: Coordination; send: Send }) {
         </label>
         {!hasAdult && <p>Choose at least one adult commitment.</p>}
         <div className={styles.actions}>
-          <button type="button" className={button} disabled={!hasAdult || current.history.length >= maxDecisions}
+          <button type="button" className="button button-primary" disabled={!hasAdult || current.history.length >= maxDecisions}
                   onClick={() => send({ type: "accept", reason, rules: draft })}>Accept and save revision</button>
           {current.history.length > 1 && current.history.length < maxDecisions && <button type="button" className={button}
             onClick={() => send({ type: "undo" })}>Return to the previous rules</button>}
@@ -105,7 +105,7 @@ function TaskEditor({ task, send }: { task: BoardTask; send: Send }) {
   const [status, setStatus] = useState(task.state);
 
   return (
-    <fieldset className={styles.fields}>
+    <fieldset className={`card ${styles.fields}`}>
       <legend>{taskLabels[task.id]}</legend>
       {task.completedOn && <p>{taskStateLabels["marked-complete"]} on <time dateTime={task.completedOn}>{task.completedOn}</time>.</p>}
       <div className={styles.inline}>
@@ -200,7 +200,7 @@ function PrintableSheets({ twoHomeLines }: { twoHomeLines: string[][] }) {
         <button type="button" className={button} onClick={() => window.print()}>Print selected sheet</button>
         {sheet === "two-home" && <p><a href="/library/tools/caregiver-sheet">Choose different wording in the Caregiver and Two-Home tool</a></p>}
       </div>
-      <article className={styles.sheet}>
+      <article className={`card ${styles.sheet}`}>
         <h3>{sheetTitles[sheet]}</h3>
         {sheet === "checking" && <ol>
           <li>Pause and say what the message asks you to do.</li>
@@ -246,7 +246,7 @@ export default function HouseholdCoordination({ schema, twoHomeLines }: {
     <>
       <div className="no-print">
         <p>Choose from the shared wording below. Your choices stay in this browser.</p>
-        <fieldset disabled={!ready} className={styles.workspace}>
+        <fieldset disabled={!ready} className={`kw-glass ${styles.workspace}`}>
           <legend>Household choices</legend>
           <Agreement key={JSON.stringify(latestAgreement)} current={current} send={send} />
           <section className={styles.section} id="household-role-board">

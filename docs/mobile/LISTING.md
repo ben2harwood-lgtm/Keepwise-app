@@ -8,8 +8,12 @@ prices, memberships and buying, because Apple doesn't allow app metadata to poin
 **Hold:** the share-to-check lines (promotional text, "CHECK SOMETHING BEFORE YOU ACT", the short description and
 What's New) describe the scam checker at `/library/check`, which isn't live yet (Team 5 PR 41). Don't submit them until
 the checker is live on keepwise.uk and the app is built with `--checker-live` (RELEASE.md). If the apps go first,
-use the emergency, check-in and code word lines only. Before submission, open the support, privacy and deletion
-links below on the live site and confirm each one loads.
+use the emergency, check-in and code word lines only.
+
+**Submission held.** The deletion wording in Data safety below is unverified draft copy. The bundled app
+links to the R1 deletion page. No deletion URL or support process has been verified for submission.
+Follow the [real-device handoff](RELEASE.md#real-device-handoff-pending) and verify support and privacy
+on the release site before submission.
 
 ## Both stores
 
@@ -61,8 +65,8 @@ links below on the live site and confirm each one loads.
 
 ## Screenshots
 
-Made by `mobile/store/shots.cjs` from the app's own screens and saved in `mobile/store/screenshots/` (copies are in
-the project files under `store-apps/screenshots/`).
+Hold the old screenshots and project copies. Follow the [signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots)
+before using `mobile/store/shots.cjs` to frame the new captures.
 
 | File | Store | Size |
 | --- | --- | --- |
