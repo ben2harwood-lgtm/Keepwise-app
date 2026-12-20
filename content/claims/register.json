@@ -9662,6 +9662,54 @@
       "evidence": "mcbain-2026-chatbot-advice#fig2 | McBain RK, Cantor JH, Breslau J, Diliberti M, Zhang LA, Zhang F et al. (2026). AI Chatbot Use and Disclosure for Mental Health Among US Adolescents and Young Adults. JAMA Pediatrics. doi:10.1001/jamapediatrics.2026.2015 Existence checked via crossref on 2026-12-19; findings checked against the abstract by Claude. Ben has not checked them yet."
     },
     {
+      "id": "CLM-2550",
+      "wording": "an Apple Recovery Contact, who can give her a code to reset her password but can’t open her account",
+      "sources": ["lib/academy/tracks.ts"],
+      "surfaces": ["/library/academy/adults/[activity]"],
+      "kind": "sources",
+      "evidence": "https://support.apple.com/en-gb/102641 (Apple Support, “recovery contact”), read 2026-12-18: a recovery contact gives a six-digit code to enter on your own device; they can’t access the account directly.",
+      "scope": "Describes Apple’s Recovery Contact only. Other accounts use their own recovery options, which the practice round says to agree together.",
+      "owner": "KW-EDU-K4",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple changes the feature or its support page, or the wording changes."
+    },
+    {
+      "id": "CLM-2551",
+      "wording": "Purchases need my OK so nothing gets bought by accident.",
+      "sources": ["lib/academy/tracks.ts"],
+      "surfaces": ["/library/academy/adults/[activity]"],
+      "kind": "sources",
+      "evidence": "No external source. Example of one parent’s own reason for a setting, written as a made-up example in a say step; makes no claim about apps or how they work.",
+      "scope": "Example only. Not a statement about how in-game buying works.",
+      "owner": "KW-EDU-K4",
+      "status": "pending-ben",
+      "withdrawWhen": "The example is presented as a general statement about apps."
+    },
+    {
+      "id": "CLM-2552",
+      "wording": "Some children have photos online before they own a phone, shared by the adults around them.",
+      "sources": ["lib/academy/tracks.ts"],
+      "surfaces": ["/library/academy/adults/[activity]"],
+      "kind": "sources",
+      "evidence": "No statistic and no source consulted. Softened to “some”, as an everyday observation prompting a choice; no figure given.",
+      "scope": "Soft statement for a reflection prompt only. Withdraw if challenged or if a figure is added.",
+      "owner": "KW-EDU-K4",
+      "status": "pending-ben",
+      "withdrawWhen": "A number is added, or a reviewer asks for a dated source."
+    },
+    {
+      "id": "CLM-2553",
+      "wording": "if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "sources": ["lib/academy/tracks.ts"],
+      "surfaces": ["/library/academy/adults/[activity]"],
+      "kind": "sources",
+      "evidence": "https://www.takefive-stopfraud.org.uk/advice/ (Take Five, Stop Fraud), read 2026-12-18: its check asks whether you can verify the request using contact details you found yourself.",
+      "scope": "Advice to hang up and use contact details you found yourself. Takes no position on any one bank or number.",
+      "owner": "KW-EDU-K4",
+      "status": "pending-ben",
+      "withdrawWhen": "Take Five or UK Finance change their advice."
+    },
+    {
       "id": "CLM-1443",
       "wording": "Parents whose phones often interrupted time with their child reported more behaviour problems in that child.",
       "lines": [
