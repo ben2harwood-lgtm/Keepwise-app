@@ -3450,6 +3450,219 @@
      "ben": null
     }
    ]
+  },
+  {
+   "id": "apple-help-lock-hide-app",
+   "title": "Lock or hide an app on iPhone",
+   "publisher": "Apple Support",
+   "published": "2026",
+   "url": "https://support.apple.com/en-gb/guide/iphone/iph00f208d05/27/ios/27",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "privacy-and-data"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "International",
+   "headline": "An iPhone user can lock an app behind Face ID or hide it in a hidden folder.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Locking and hiding apply only to that iPhone."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-lock-hide-app-1",
+     "statement": "Apple says a hidden app moves to a Hidden folder in the App Library that needs Face ID, Touch ID or the passcode to open, and hidden apps can be seen in Settings under Apps, then Hidden Apps.",
+     "question": "What does the official help say?",
+     "population": "People using this service or guidance",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "iPhone User Guide, iOS 27",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the live page (or its stored copy) on 20 Dec 2026; summary page only."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "tiktok-2026-safety-forum-family-pairing",
+   "title": "Updates from the 2026 TikTok Safety and Innovation Forum",
+   "publisher": "TikTok Newsroom",
+   "published": "2026-11-23",
+   "url": "https://newsroom.tiktok.com/TikTok-updates-from-the-2026-tiktok-safety-and-innovation-forum?lang=en-150",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from TikTok Newsroom, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "International",
+   "headline": "TikTok announced a redesigned Family Pairing that gives parents more insight into how teens use the app.",
+   "authors": "TikTok Newsroom",
+   "venue": "TikTok Newsroom",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "A company announcement; the post doesn't confirm UK availability."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "tiktok-2026-safety-forum-family-pairing-1",
+     "statement": "TikTok said in November 2026 that its redesigned Family Pairing gives parents greater visibility into how their teens use the platform.",
+     "question": "What does the official help say?",
+     "population": "People using this service or guidance",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Newsroom post, 23 November 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the live page (or its stored copy) on 20 Dec 2026; summary page only."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "uk-online-safety-act-2023-s239",
+   "title": "Online Safety Act 2023, section 239 (extent)",
+   "publisher": "legislation.gov.uk",
+   "published": "2023",
+   "url": "https://www.legislation.gov.uk/ukpga/2023/50/section/239",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from legislation.gov.uk, read on 2026-12-20.",
+   "topics": [
+    "law-and-regulation"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2023,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "The Online Safety Act applies across the whole United Kingdom, with some parts limited to particular nations.",
+   "authors": "legislation.gov.uk",
+   "venue": "legislation.gov.uk",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "uk-online-safety-act-2023-s239-1",
+     "statement": "Section 239 says the Act extends to England and Wales, Scotland and Northern Ireland, subject to provisions that apply only in some nations.",
+     "question": "What does the official help say?",
+     "population": "People using this service or guidance",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Section 239",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the live page (or its stored copy) on 20 Dec 2026; summary page only."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "qualifications-scotland-2026-launch",
+   "title": "Launching our new digital service",
+   "publisher": "Qualifications Scotland",
+   "published": "2026-02-01",
+   "url": "https://qualifications.gov.scot/launching-our-new-digital-services",
+   "kind": "official-advice",
+   "where": "Scotland",
+   "method": "Official help or guidance page from Qualifications Scotland, read on 2026-12-20.",
+   "topics": [
+    "phones-in-schools",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "Scotland",
+   "headline": "Qualifications Scotland has replaced the Scottish Qualifications Authority.",
+   "authors": "Qualifications Scotland",
+   "venue": "Qualifications Scotland",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "qualifications-scotland-2026-launch-1",
+     "statement": "Qualifications Scotland replaced the SQA on 1 February 2026, and some materials still carry SQA branding during the changeover.",
+     "question": "What does the official help say?",
+     "population": "People using this service or guidance",
+     "geography": "Scotland",
+     "period": "Page as read on 2026-12-20",
+     "locator": "News page, 1 February 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Checked against the live page (or its stored copy) on 20 Dec 2026; summary page only."
+      }
+     ],
+     "ben": null
+    }
+   ]
   }
  ]
 }
