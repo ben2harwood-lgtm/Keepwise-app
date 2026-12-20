@@ -1,11 +1,11 @@
 "use client";
-import React, { useMemo } from "react";
+import React, { useMemo, type ReactNode } from "react";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES } from "../../lib/household/catalogue";
-import { allActions, buildPlan, nextReview } from "../../lib/household/plan";
+import { allActions, buildPlan, checkInState, nextReview, type Pillar } from "../../lib/household/plan";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
@@ -16,6 +16,7 @@ import { householdDisplay, useLocalDay } from "./display";
 import styles from "./glance.module.css";
 
 const home = "/library/household";
+const longDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const shortDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export function HouseholdGlance({ baseSchema, childCard = false }: { baseSchema: MemberSchema; childCard?: boolean }) {
@@ -45,70 +46,148 @@ function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; chil
   </section>;
 }
 
+/** "21:30" as people say it on the dashboard: "9.30 pm". */
+export function spokenTime(time: string) {
+  const [h, m] = time.split(":").map(Number);
+  const hour = h % 12 || 12;
+  return `${hour}${m ? "." + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`;
+}
+const TONIGHT = { school: "School night", weekend: "Weekend", holiday: "Holiday" } as const;
+const agreed = (time: string | undefined) => time && time !== "not-decided" ? time : undefined;
+
+/** Line icons for a step, by what kind of step it is (spot a risk, set something up, grow together). */
+const PILLAR_ICONS: Record<Pillar, ReactNode> = {
+  spot: <><path d="M4 6h16v10H9l-5 4z" /><path d="M9 11l2 2 4-4" /></>,
+  setup: <><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></>,
+  grow: <><circle cx="9" cy="9" r="3" /><circle cx="16" cy="10" r="2.5" /><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15c2.6-.4 5 .9 5.8 4" /></>,
+};
+function StepIcon({ pillar }: { pillar: Pillar }) {
+  return <span className={styles.stepIcon} data-pillar={pillar} aria-hidden="true"><svg viewBox="0 0 24 24">{PILLAR_ICONS[pillar]}</svg></span>;
+}
+
+/** Picture tiles under the plan. Only pages switched on in this release appear. */
+const TILES = [
+  { href: "/code-word", picture: "scam", title: "Family code word", text: "For calls and messages that feel wrong" },
+  { href: "/library/practice", picture: "book", title: "Learning", text: "Practise a conversation" },
+  { href: "/research", picture: "research", title: "Research", text: "Studies explained" },
+  { href: "/library/platforms", picture: "research", title: "Guides", text: "Apps, devices and consoles" },
+] as const;
+
 export function Glance({ map, viewer, today, childCard = false }: {
   map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean;
 }) {
   if (!approved("dashboard") || !servedPath(home)) return null;
   const plan = buildPlan(map, today, allActions(map, viewer));
   const { reviewDue, deferred, next } = nextReview(map, plan, today);
-  const first = plan.thisWeek[0];
   const mode = modeOf(map);
-  const tonight = map.times?.[nightOf(today, mode)];
-  const target = reviewDue ? "#check-in" : first ? "#this-week" : "";
-  const ring = 2 * Math.PI * 28;
-  const share = plan.total ? plan.done / plan.total : 0;
+  const night = nightOf(today, mode);
+  const tonight = agreed(map.times?.[night]);
+  const school = agreed(map.times?.school);
+  const weekend = agreed(map.times?.weekend);
+  const checkIn = checkInState(map, today);
+  const name = (id: PersonId) => {
+    const person = map.people.find(p => p.id === id);
+    return person ? personLabel(map, person, viewer) : null;
+  };
+  const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
+  const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
+    deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
+  const tiles = TILES.filter(t => servedPath(t.href)).slice(0, 3);
   return <div className={styles.stack} data-household-entry>
-    <section className={`kw-glass ${styles.today}`} aria-labelledby="today-heading">
-      <div className={styles.todayText}>
-        <p className={styles.eyebrow}>Today</p>
-        <h2 id="today-heading">{reviewDue ? "Family check-in" : first ? first.title :
-          <>Nothing to do today. Your next step returns on {shortDay(next)}</>}</h2>
+    <div className={styles.top}>
+      <section className={styles.hero} aria-labelledby="tonight-heading">
+        <p className={styles.kicker}>Tonight <span aria-hidden="true">/</span> {TONIGHT[night]}</p>
+        <h2 id="tonight-heading">{approved("times") && tonight
+          ? <>{spokenTime(tonight)}. <br />Phones away.</>
+          : <>Agree tonight’s <br />phone time.</>}</h2>
+        {approved("times") && <p className={styles.now}>
+          Phone times now: {modeLabel(mode).toLowerCase()} · {shortDay(today)}{tonight ? "" : " · no time agreed yet"}
+        </p>}
+        {approved("times") && <NextLink className={styles.heroLink} href={home + "#routines"}>
+          Change phone times<span aria-hidden="true"> →</span></NextLink>}
+      </section>
+
+      <section className={`kw-glass ${styles.week}`} aria-labelledby="today-heading">
+        <header>
+          <div>
+            <p className={styles.eyebrow}>Today</p>
+            <h2 id="today-heading">This week</h2>
+          </div>
+          <p className={styles.count}>{plan.done} of {plan.total} things done</p>
+        </header>
+        <progress className={styles.bar} max={Math.max(plan.total, 1)} value={plan.done} aria-hidden="true" />
+        {reviewDue ? <ol className={styles.steps}><li>
+          <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
+            <span><b>Family check-in</b><small>About 15 min · Everyone</small></span><span aria-hidden="true">→</span></NextLink>
+        </li></ol> : plan.thisWeek.length > 0 ? <ol className={styles.steps}>
+          {plan.thisWeek.map(a => {
+            const owner = a.owner ? name(a.owner) : null;
+            return <li key={a.key}>
+              <NextLink href={home + "#this-week"}><StepIcon pillar={a.pillar} />
+                <span><b>{a.title}</b><small>About {a.minutes} min{owner ? " · " + owner : ""}</small></span>
+                <span aria-hidden="true">→</span></NextLink>
+            </li>;
+          })}
+        </ol> : <p className={styles.quiet}>Nothing to do today. Your next step returns on {shortDay(next)}</p>}
         {deferred > 0 && <p className={styles.muted}>{deferred} set aside</p>}
-        <NextLink className="button button-primary" href={home + target}>
-          {reviewDue ? "Family check-in" : first ? "See this week’s steps" : "Open your household"}
-        </NextLink>
-      </div>
-      <label className={styles.progress}>
-        <svg className={styles.ring} viewBox="0 0 66 66" aria-hidden="true">
-          <circle cx="33" cy="33" r="28" />
-          <circle cx="33" cy="33" r="28" strokeDasharray={ring} strokeDashoffset={ring * (1 - share)} />
-        </svg>
-        <span className={styles.count} aria-hidden="true">{plan.done}</span>
-        <span>{plan.done} of {plan.total} things done</span>
-        <progress className="visually-hidden" max={Math.max(plan.total, 1)} value={plan.done} />
-      </label>
-    </section>
-    <section className={`kw-glass ${styles.glance}`}>
-      {approved("times") && <p className={styles.now}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-        Phone times now: {modeLabel(mode).toLowerCase()} · {shortDay(today)} · {tonight && tonight !== "not-decided" ? tonight : "no time agreed yet"}
-      </p>}
+        {!reviewDue && plan.thisWeek.length > 0 && <NextLink className={styles.more} href={home + "#this-week"}>See this week’s steps</NextLink>}
+      </section>
+    </div>
+
+    {tiles.length > 0 && <nav className={styles.tools} aria-label="Family tools">
+      {tiles.map(t => <NextLink key={t.href} href={t.href} className={styles.tool} data-picture={t.picture}>
+        <img src={`/images/dashboard/${t.picture}.webp`} alt="" width={92} height={100} />
+        <span><b>{t.title}</b><small>{t.text}</small></span>
+        <span className={styles.arrow} aria-hidden="true">↗</span>
+      </NextLink>)}
+    </nav>}
+
+    <section className={`kw-glass ${styles.household}`} aria-labelledby="household-heading">
+      <header>
+        <h2 id="household-heading">Your household</h2>
+        <p className={styles.summary}>{map.people.length} people · {devices} devices · {toCheck} to check</p>
+      </header>
+      <ul className={styles.tiles} aria-label="Everyone in your household">
+        {map.people.map(person => {
+          const label = personLabel(map, person, viewer);
+          return <li key={person.k ?? person.id} className={styles.tile}>
+            <span className={styles.avatar} data-role={person.role} aria-hidden="true">{label.slice(0, 1)}</span>
+            <div>
+              <h3>{label}</h3>
+              {person.ageBand && <p className={styles.age}>Age {AGE_BAND_LABELS[person.ageBand]}</p>}
+              {deviceStatuses(plan, person).map(d => <p key={d.device} className={styles.device} data-state={d.state}>
+                <span className={styles.dot} aria-hidden="true" />{d.label} · {DEVICE_STATE_WORDS[d.state]}
+                {d.state === "checked" && d.marked && " " + shortDay(d.marked)}
+                {d.state === "checked" && d.nextLook && " · Review " + shortDay(d.nextLook)}
+              </p>)}
+              {uncoveredDevices(plan, person).map(device => <p key={device} className={styles.device} data-state="not-checked">
+                <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
+              </p>)}
+            </div>
+          </li>;
+        })}
+      </ul>
       <div className={styles.links}>
-        {approved("times") && <NextLink href={home + "#routines"}>Change phone times</NextLink>}
         <NextLink href={home + "#the-map"}>Open the household map</NextLink>
         {approved("child") && childCard && map.people.some(p => p.role === "child") &&
           <NextLink href={home + "#child-cards"}>Open your child’s card</NextLink>}
       </div>
-      <ul className={styles.tiles} aria-label="Everyone in your household">
-        {map.people.map(person => {
-          const name = personLabel(map, person, viewer);
-          return <li key={person.k ?? person.id} className={styles.tile}>
-            <span className={styles.avatar} aria-hidden="true">{name.slice(0, 1)}</span>
-            <div>
-              <h3>{name}</h3>
-              {person.ageBand && <p className={styles.age}>Age {AGE_BAND_LABELS[person.ageBand]}</p>}
-            </div>
-            {deviceStatuses(plan, person).map(d => <p key={d.device} className={styles.device} data-state={d.state}>
-              <span className={styles.dot} aria-hidden="true" />{d.label} · {DEVICE_STATE_WORDS[d.state]}
-              {d.state === "checked" && d.marked && " " + shortDay(d.marked)}
-              {d.state === "checked" && d.nextLook && " · Review " + shortDay(d.nextLook)}
-            </p>)}
-            {uncoveredDevices(plan, person).map(device => <p key={device} className={styles.device} data-state="not-checked">
-              <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
-            </p>)}
-          </li>;
-        })}
-      </ul>
     </section>
+
+    <div className={styles.bottom}>
+      {approved("times") && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">
+        <h2 id="agreement-heading" className={styles.eyebrow}>Our phone times</h2>
+        <p className={styles.paper}>Phones away by {[
+          school && `${spokenTime(school)} on school nights`,
+          weekend && `${spokenTime(weekend)} at weekends`,
+        ].filter(Boolean).join(" and ")}.</p>
+      </section>}
+      <section className={`kw-glass ${styles.review}`} aria-labelledby="review-heading">
+        <h2 id="review-heading" className={styles.eyebrow}>Next family check-in</h2>
+        <p className={styles.reviewDate}>{longDay(checkIn.dueOn)}</p>
+        <p>Fifteen minutes together to keep the plan current.</p>
+        <NextLink href={home + "#check-in"}>Open the check-in</NextLink>
+      </section>
+    </div>
   </div>;
 }

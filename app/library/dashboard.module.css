@@ -161,8 +161,9 @@
 .title {
   font-family: var(--kw-font-display);
   font-weight: 400;
-  font-size: var(--kw-text-display-xl);
-  line-height: var(--kw-leading-tight);
+  font-size: var(--kw-text-title-1);
+  line-height: var(--kw-leading-title);
+  margin: 0;
   letter-spacing: var(--kw-tracking-display);
 }
 .area { gap: var(--kw-space-2); transition: transform var(--kw-duration) var(--kw-ease), border-color var(--kw-duration) var(--kw-ease); }

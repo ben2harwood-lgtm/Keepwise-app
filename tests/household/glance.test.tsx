@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
-import { Glance } from "../../components/household/HouseholdGlance";
+import { Glance, spokenTime } from "../../components/household/HouseholdGlance";
 import { MEMBER_AREAS } from "../../lib/member/areas";
 import { isLaunchPath } from "../../lib/launch";
 import { OUTSIDE_VIEWER, markDone, setLater, setFamilyTime, startMap, updatePerson } from "../../lib/household/state";
@@ -16,19 +16,40 @@ describe("family dashboard", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
   });
   afterEach(() => { vi.unstubAllEnvs(); });
-  it("leads with one thing to do today, then a tile per person with tonight's phone time", () => {
+  it("leads with tonight's phone time, this week's steps, then a tile per person", () => {
     const map = setFamilyTime(family(), "weekend", "21:30");
     const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />));
     expect(page).toContain("Today");
     expect(page).toContain("See this week's steps");
     expect(page).toMatch(/\d+ of \d+ things done/);
     expect(page).toContain("Phone times now: term time");
-    expect(page).toContain("11 Dec · 21:30");
-    expect(page.match(/21:30/g)).toHaveLength(1);
-    expect(page).not.toContain("20:00");
+    expect(page).toContain("Tonight / Weekend 9.30 pm. Phones away.");
+    expect(page).toContain("Phone times now: term time · 11 Dec");
+    expect(page).toContain("Phones away by 9.30 pm at weekends.");
+    expect(page).not.toMatch(/21:30|20:00|8 pm/);
     expect(page).toContain("You");
     expect(page).toContain("Grandparent");
     expect(page).not.toMatch(/\b(safe|safer|protected|guarantee)\b/i);
+  });
+
+  it("says the time as people say it", () => {
+    expect(["06:00", "07:15", "12:00", "19:00", "20:30", "21:45", "00:00"].map(spokenTime))
+      .toEqual(["6 am", "7.15 am", "12 pm", "7 pm", "8.30 pm", "9.45 pm", "12 am"]);
+  });
+
+  it("asks for a phone time when none is agreed for tonight", () => {
+    const page = text(renderToStaticMarkup(<Glance map={family()} viewer={null} today={day} />));
+    expect(page).toContain("Agree tonight's phone time.");
+    expect(page).toContain("no time agreed yet");
+    expect(page).not.toContain("Our phone times");
+  });
+
+  it("shows only picture tiles whose pages are switched on", () => {
+    const html = renderToStaticMarkup(<Glance map={family()} viewer={null} today={day} />);
+    const hrefs = [...html.matchAll(/data-picture="\w+" href="([^"]+)"|href="([^"]+)"[^>]*data-picture/g)].map(m => m[1] ?? m[2]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.length).toBeLessThanOrEqual(3);
+    for (const href of hrefs) expect(isLaunchPath(href), href).toBe(true);
   });
 
   it("calls nobody \"You\" until a sharing adult has said who they are", () => {

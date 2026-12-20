@@ -18988,6 +18988,208 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-4166",
+      "wording": "Phones away.",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Tonight",
+        "School night",
+        "Weekend",
+        "Holiday"
+      ]
+    },
+    {
+      "id": "CLM-4167",
+      "wording": "Agree tonight’s",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "phone time."
+      ]
+    },
+    {
+      "id": "CLM-4168",
+      "wording": "About 15 min · Everyone",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "This week",
+        "Family check-in",
+        "About",
+        "min"
+      ]
+    },
+    {
+      "id": "CLM-4169",
+      "wording": "For calls and messages that feel wrong",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Family code word",
+        "Family tools"
+      ]
+    },
+    {
+      "id": "CLM-4170",
+      "wording": "Practise a conversation",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Learning"
+      ]
+    },
+    {
+      "id": "CLM-4171",
+      "wording": "Studies explained",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Research"
+      ]
+    },
+    {
+      "id": "CLM-4172",
+      "wording": "Apps, devices and consoles",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Guides"
+      ]
+    },
+    {
+      "id": "CLM-4173",
+      "wording": " devices · ",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Your household",
+        "people",
+        "to check"
+      ]
+    },
+    {
+      "id": "CLM-4174",
+      "wording": "Our phone times",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phones away by",
+        "on school nights",
+        "at weekends"
+      ]
+    },
+    {
+      "id": "CLM-4175",
+      "wording": "Next family check-in",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved dashboard mockup (20 Dec 2026), lib/household/plan.ts and tests/household/glance.test.tsx. Check held, empty and shared states.",
+      "scope": "Member dashboard. Local adult reports and dates only.",
+      "owner": "KW-352/dashboard",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Fifteen minutes together to keep the plan current.",
+        "Open the check-in"
+      ]
+    },
+    {
       "id": "CLM-1813",
       "wording": "Create a map to set phone times",
       "sources": [
