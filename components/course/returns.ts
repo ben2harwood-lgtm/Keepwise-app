@@ -10,7 +10,7 @@ import { hmm, ok, type Route, type Step } from "./types";
  */
 
 const EARLIER: Record<number, { session: number; prompt: string; example: string }> = {
-  3: { session: 1, prompt: "A message asks for money, a code or a password and says hurry. What do we do?", example: "We leave it and check on a number we already have." },
+  3: { session: 1, prompt: "A message asks for money, a code or a password, and gives a deadline. What do we do?", example: "We leave it and check on a number we already have." },
   4: { session: 2, prompt: "A chatbot gives us a fact and names a book. What do we do before we use the fact?", example: "We find it somewhere we trust first." },
   5: { session: 3, prompt: "A post gives us a link as its proof. What do we do?", example: "We leave the link, find the source ourselves and look for the words." },
   6: { session: 4, prompt: "An AI app asks for something private. What do we do?", example: "We leave it out, or use a blank or a made-up detail." },
