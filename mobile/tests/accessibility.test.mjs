@@ -55,3 +55,15 @@ test("extension results remain readable at large sizes until Done", () => {
   assert.match(ext, /func dismissResult\(\)[^{]*\{\s*extensionContext\?\.completeRequest/);
   assert.match(ext, /UIAccessibility.post\(notification: \.layoutChanged, argument: label\)/);
 });
+
+test("all four pages allow only local fonts and support solid glass fallbacks", () => {
+  for (const page of ["index", "emergency", "check-in", "account-deletion"]) {
+    const html = read("www/" + page + ".html");
+    assert.match(html, /Content-Security-Policy" content="[^"]*font-src 'self';/);
+    assert.doesNotMatch(html, /unsafe-inline|unsafe-eval|style=|@import/i);
+  }
+  assert.match(css, /prefers-reduced-transparency: reduce/);
+  assert.match(css, /prefers-color-scheme: light/);
+  assert.match(css, /Newsreader, Georgia, serif/);
+  assert.match(css, /Manrope, system-ui, sans-serif/);
+});
