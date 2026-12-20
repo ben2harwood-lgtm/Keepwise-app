@@ -1,5 +1,5 @@
 // KW-APPCARDS: dark route. Default-OFF flag, never in production, noindex, not on the launch list, sitemap or robots,
-// and new wording registered as pending-ben claims in CLM-1500 and up.
+// and new wording registered as pending-ben claims in CLM-4401 and up.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -52,7 +52,7 @@ describe("app cards route", () => {
 });
 
 describe("app cards claims", () => {
-  const ours = register.claims.filter((c) => /^CLM-(\d{4})$/.test(c.id) && Number(c.id.slice(4)) >= 1500 && Number(c.id.slice(4)) < 1600);
+  const ours = register.claims.filter((c) => /^CLM-(\d{4})$/.test(c.id) && Number(c.id.slice(4)) >= 4401 && Number(c.id.slice(4)) < 4500);
 
   it("registers each page line as a pending-ben claim in its own range", () => {
     const lines = [appCardsCopy.intro, appCardsCopy.checkInApp, appCardsCopy.sourceRead, appCardsCopy.sourceFetched,

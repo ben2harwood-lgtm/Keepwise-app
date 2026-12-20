@@ -92,11 +92,11 @@ The state file starts empty: no source has been fetched yet (there was no networ
 
 | Flag | Default | What it opens | Owning lane | PRs | Go-live checks | Who approves |
 |---|---|---|---|---|---|---|
-| `APP_CARDS_PREVIEW` | Off | `/library/app-cards` on local development or test servers only; production, R0 and preview refuse it | KW-APPCARDS | this PR | Ben approves CLM-1500 to CLM-1506; first live watcher run and confirm; each card rechecked against its sources; decide entitlement and launch-list entry | Ben + T2 |
+| `APP_CARDS_PREVIEW` | Off | `/library/app-cards` on local development or test servers only; production, R0 and preview refuse it | KW-APPCARDS | this PR | Ben approves CLM-4401 to CLM-4407; first live watcher run and confirm; each card rechecked against its sources; decide entitlement and launch-list entry | Ben + T2 |
 
 ## Claims
 
-Page wording is in `lib/appcards/copy.ts`, registered as CLM-1500 to CLM-1506, all `pending-ben`. Card content
+Page wording is in `lib/appcards/copy.ts`, registered as CLM-4401 to CLM-4407, all `pending-ben`. Card content
 is not separately registered: each card cites the guide that already carries the same advice.
 
 ## Cards

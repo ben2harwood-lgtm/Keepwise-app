@@ -1,5 +1,5 @@
 /**
- * KW-APPCARDS page wording. Each line is a claim in content/claims/register.json (CLM-1500 to CLM-1506), pending
+ * KW-APPCARDS page wording. Each line is a claim in content/claims/register.json (CLM-4401 to CLM-4407), pending
  * Ben's approval: the page is dark until then. "[date]" is replaced with a formatted date when shown.
  */
 export const appCardsCopy = {
