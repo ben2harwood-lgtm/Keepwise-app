@@ -62,6 +62,8 @@ export function commercialRefundEnds(paidAt: Date): Date {
 }
 
 export interface CancellationPeriod {
+  /** A prepaid gift is never a renewing subscription, even after commencement. */
+  oneOffGift?: boolean;
   paidAt: Date;
   contractMade?: Date;
   renewal?: boolean;
@@ -110,7 +112,7 @@ export function cancelDeadlines(period: CancellationPeriod) {
   const contract = period.contractMade ?? paidAt;
   const start = renewal ? period.renewedAt ?? paidAt : contract;
   const startDay = ukDate(start);
-  const dmcc = underDmcc(contract);
+  const dmcc = !period.oneOffGift && underDmcc(contract);
   const qualifying = !renewal || (dmcc && period.plan !== "family-month");
   const correctionLastDay = lastDayOfYearBeginning(addDays(startDay, 1));
   const ordinary = coolingOffEnds(start);

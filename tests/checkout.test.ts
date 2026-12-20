@@ -232,8 +232,8 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
     expect(body.get("mode")).toBe("payment");
     expect(body.get("line_items[0][price]")).toBe(gift.priceId);
-    expect(body.get("custom_text[submit][message]")).toContain("cannot download or use the gift code until your 14-day refund window closes");
-    expect(body.get("custom_text[submit][message]")).toContain("never renews automatically");
+    expect(body.get("custom_text[submit][message]")).toContain("You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended.");
+    expect(body.get("custom_text[submit][message]")).toContain("The gift doesn’t renew. Any existing subscription continues separately.");
     expect(body.has("discounts[0][coupon]")).toBe(false);
     expect(body.get("success_url")).toBe("https://keepwise.test/gift?result=returned");
     f.session.mode = "subscription";

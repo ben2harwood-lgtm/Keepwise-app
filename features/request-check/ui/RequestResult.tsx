@@ -68,14 +68,14 @@ function MatchedRequests({ matches, onSelect }: {
   onSelect: (span: TextSpan) => void;
 }) {
   return (
-    <section className={styles.matches}>
+    <section className={`card ${styles.matches}`}>
       <h3>Exact words matched</h3>
       <ol className={styles.requests}>
         {matches.requests.map((request, index) => (
           <li key={`${request.start}:${request.end}`}>
-            <p><mark dir="auto">{request.quote}</mark></p>
+            <p><mark dir="auto" className="kw-mark">{request.quote}</mark></p>
             {request.explanations.map((explanation) => <p key={explanation}>{explanation}</p>)}
-            <button type="button" onClick={() => onSelect(request)}>Select request {index + 1} in text</button>
+            <button type="button" className="button button-secondary" onClick={() => onSelect(request)}>Select request {index + 1} in text</button>
           </li>
         ))}
       </ol>

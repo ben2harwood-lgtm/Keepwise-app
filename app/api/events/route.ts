@@ -1,52 +1,46 @@
-import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
-import { EVENT_TYPES, type EventType } from "@/lib/events";
-import { checkNoChildPii } from "@/lib/pii";
+import { readRecord } from "../../../contracts/primitives";
+import { getDb } from "../../../lib/db";
+import { countableEvent, measurementEnabled, type EventType } from "../../../lib/events";
+import { isFunnelEvent } from "../../../lib/funnel";
+import { recordFunnelEvent } from "../../../lib/funnel-server";
 
-/**
- * POST /api/events — funnel event sink (spec §7.12). Cookieless. Persists to the
- * `events` table when the DB is configured; otherwise no-ops with 200 so the app
- * works locally/in preview without secrets.
- *
- * GUARDRAIL: rejects any payload carrying a child-PII field (spec §2).
- */
 export const runtime = "nodejs";
 
+// A valid single string field never contains a comma. Reject duplicate keys before
+// JSON.parse can collapse them, and preserve the 4 KiB limit for streamed bodies.
+async function readEvent(req: Request) {
+  const reader = req.body?.getReader();
+  if (!reader) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 4096) { await reader.cancel(); return null; }
+    chunks.push(value);
+  }
+  const raw = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
+  return raw.includes(",") ? null : JSON.parse(raw);
+}
+
 export async function POST(req: Request) {
-  let body: unknown;
+  if (!measurementEnabled()) return new Response(null, { status: 404 });
+
+  const body = await readEvent(req).catch(() => null);
+  const event = readRecord<{ type: EventType }>(body, { type: countableEvent });
+  if (!event) return Response.json({ ok: false, error: "invalid_event" }, { status: 400 });
+
+  if (isFunnelEvent(event.type)) return recordFunnelEvent(event.type, req);
+
   try {
-    body = await req.json();
+    const db = getDb();
+    if (db) {
+      const { error } = await db.from("events").insert({ type: event.type });
+      if (!error) return Response.json({ ok: true }, { status: 202 });
+    }
   } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+    // Never pass database details into logs or the response.
   }
-
-  const pii = checkNoChildPii(body);
-  if (!pii.ok) {
-    return NextResponse.json(
-      { ok: false, error: "child_pii_rejected", keys: pii.offendingKeys },
-      { status: 422 },
-    );
-  }
-
-  const { type, sessionId, props } = (body ?? {}) as {
-    type?: string;
-    sessionId?: string;
-    props?: Record<string, unknown>;
-  };
-
-  if (!type || !EVENT_TYPES.includes(type as EventType)) {
-    return NextResponse.json({ ok: false, error: "unknown_type" }, { status: 400 });
-  }
-
-  const db = getDb();
-  if (db) {
-    await db.from("events").insert({
-      type,
-      session_id: sessionId ?? null,
-      props_jsonb: props ?? {},
-    });
-  }
-
-  // 202 whether or not a DB is wired — analytics is best-effort.
-  return NextResponse.json({ ok: true }, { status: 202 });
+  return Response.json({ ok: false, error: "unavailable" }, { status: 503 });
 }

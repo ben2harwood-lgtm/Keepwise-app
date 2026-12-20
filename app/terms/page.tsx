@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
 
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Terms, in plain English" };
+export const metadata: Metadata = { ...searchMetadata("/terms"), title: "Terms, in plain English" };
 
 export default async function TermsPage() {
   const { accounts, membershipProposed, membership, identity, seller, email } = await noticeDetails();
@@ -46,7 +47,7 @@ export default async function TermsPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter companySurface="/terms" />
     </>
   );
 }
@@ -94,7 +95,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>4. Price and payment.</h2>
-        <p>{planPrices()} {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+        <p><span data-kw-buy>{planPrices()}</span> {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>
@@ -111,7 +112,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>7. Your account.</h2>
-        <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "Only the paying adult gets library access through this membership. Other adults need their own access to use the library separately."}</p>
+        <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access."}</p>
         <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
       </section>
       <section>

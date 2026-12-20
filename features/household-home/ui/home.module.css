@@ -1,0 +1,110 @@
+.home {
+  margin-block: var(--kw-space-6);
+  overflow-wrap: anywhere;
+}
+
+.home .planner,
+.home .record,
+.plan li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(var(--kw-space-3), 4vw, var(--kw-space-5));
+}
+
+.home legend,
+.home h2 {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font: 700 var(--kw-text-title-2)/var(--kw-leading-title) var(--kw-font-display);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.home label,
+.home a,
+.home summary {
+  font-weight: 650;
+}
+
+.home a,
+.home summary {
+  color: var(--kw-color-link);
+  text-underline-offset: 0.16em;
+}
+
+.home summary,
+.home nav a {
+  min-height: var(--kw-tap);
+  align-content: center;
+  cursor: pointer;
+}
+
+.home nav a {
+  display: inline-block;
+}
+
+.home :is(select, input) {
+  height: var(--kw-space-7);
+  margin-block: var(--kw-space-2);
+  border-color: var(--kw-color-text-muted);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+}
+
+.home .next {
+  padding: var(--kw-space-4);
+  border-inline-start: var(--kw-space-1) solid var(--kw-color-accent);
+  background: var(--kw-color-accent-soft);
+  border-radius: var(--kw-radius-sm);
+}
+
+.plan :is(ol, ul) {
+  padding-inline-start: var(--kw-space-5);
+}
+
+.plan ol > li::marker {
+  color: var(--kw-color-accent);
+  font-weight: 700;
+}
+
+.plan li + li,
+.plan details,
+.home .record,
+.home nav {
+  margin-top: var(--kw-space-4);
+}
+
+.plan li p,
+.record li p {
+  margin-bottom: var(--kw-space-3);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+}
+
+.plan li .recheck {
+  padding: var(--kw-space-3);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-caution-soft);
+  color: var(--kw-color-caution);
+}
+
+.record ul {
+  padding: 0;
+  list-style: none;
+}
+
+.record li {
+  padding-block: var(--kw-space-4);
+  border-top: 1px solid var(--kw-color-border);
+}
+
+.record details {
+  margin-top: var(--kw-space-4);
+  padding-inline: var(--kw-space-3);
+  background: var(--kw-color-surface-2);
+  border-radius: var(--kw-radius-sm);
+}
+
+.home button {
+  overflow-wrap: anywhere;
+  margin-block: var(--kw-space-1);
+}

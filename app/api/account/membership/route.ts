@@ -7,6 +7,7 @@ import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/a
 import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
+import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
@@ -16,6 +17,9 @@ export async function POST(request: Request): Promise<Response> {
   let form: URLSearchParams;
   try { form = await readAuthForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
   const action = form.get("action") ?? "";
+  if ((action === "upgrade" || action === "resume") && isStoreApp(request.headers.get("user-agent"))) {
+    return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
+  }
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
     ? keys.length === 1

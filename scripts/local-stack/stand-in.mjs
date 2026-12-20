@@ -19,9 +19,13 @@ import path from "node:path";
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
-const FUNCTIONS = ["kws_prepare_upgrade", "kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
-  "kws_upgrade_request",
-  "kws_gifts_for", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
+const FUNCTIONS = [
+  ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
+  "kws_prepare_upgrade", "kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion",
+  "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
+  "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
+  "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
@@ -271,7 +275,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     };
     const found = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given) ?? candidates.find(fits);
     const fn = found && { ...found, ...(() => {
-      const keep = found.names.map((arg, i) => [arg, found.types[i]]).filter(([arg]) => arg in args);
+      const keep = (found.names ?? []).map((arg, i) => [arg, found.types[i]]).filter(([arg]) => arg in args);
       return { names: keep.map(([arg]) => arg), types: keep.map(([, type]) => type) };
     })() };
     if (!fn) throw new Reply(404, { code: "PGRST202", message: `Could not find the function public.${name}(${given}) in the schema cache`, details: null, hint: null });

@@ -28,33 +28,8 @@
 
         </activity>
 
-        <!-- "Check with KeepWise" in the share sheet: text, links and screenshots. -->
-        <activity-alias
-            android:name=".CheckThis"
-            android:targetActivity=".MainActivity"
-            android:label="@string/share_label"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="image/*" />
-            </intent-filter>
-        </activity-alias>
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths"></meta-data>
-        </provider>
+        <!-- send-alias -->
+        <!-- /send-alias -->
     </application>
 
     <!-- Permissions -->

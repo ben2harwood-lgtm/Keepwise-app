@@ -1,35 +1,80 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { AccessUser } from "../../../lib/access";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdultSession, getAuthClient, verifyProviderIdentity } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
-import { ERASURE_COOKIE, erasureReceipt, eraseAccount, finishErasure } from "../../../lib/account-erasure";
+import { canEndNow, memberSubscription } from "../../../lib/billing/membership-account";
+import { requestCancellation } from "../../../lib/notices/acknowledgement";
+import { ERASURE_COOKIE, freshForDeletion, erasureReceipt, eraseAccount, finishErasure } from "../../../lib/account-erasure";
 import { appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, readAuthForm, sameOriginPost, SESSION_COOKIE } from "../../../lib/auth/policy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+async function changeMembership(db: SupabaseClient, user: AccessUser, action: string, period: string | null, notifiedAt: Date) {
+  const adult = user.id;
+  const sub = await memberSubscription(db, user);
+  if (!sub || sub.endedAt) return "membership";
+  if (action === "queue") {
+    if (period !== sub.currentPeriodEnd || !["active", "trialing"].includes(sub.status)) return "membership";
+    const queue = await db.rpc("kwe_queue_deletion", {
+      adult, sub: sub.id, period_end: sub.currentPeriodEnd, sent_at: notifiedAt.toISOString(),
+    });
+    if (queue.error || typeof queue.data !== "boolean") return "held";
+    if (queue.data) await requestCancellation(db, adult, sub, "cancel", null, notifiedAt);
+    return "queued";
+  }
+  if (!canEndNow(sub.status)) return "membership";
+  await requestCancellation(db, adult, sub, "end-now", null, notifiedAt);
+  return "ending";
+}
+
 export async function POST(request: NextRequest) {
   if (!sameOriginPost(request)) return NextResponse.json({ error: "request_not_allowed" }, { status: 403, headers: AUTH_HEADERS });
+  const notifiedAt = new Date();
   let receipt = request.cookies.get(ERASURE_COOKIE)?.value;
   if (receipt && !/^[a-f0-9]{64}$/.test(receipt)) receipt = undefined;
   const back = (state: string) => NextResponse.redirect(new URL(`/account/delete?state=${state}`, appOrigin()!), { status: 303, headers: AUTH_HEADERS });
-  const signInRequired = () => NextResponse.json({ error: "sign_in_required" }, { status: 401, headers: AUTH_HEADERS });
+  const signIn = "/sign-in?next=/account/delete";
+  const reauthenticate = () => NextResponse.redirect(new URL(signIn, appOrigin()!), { status: 303, headers: AUTH_HEADERS });
+  const signInRequired = () => new NextResponse(`<main><p><a href="${signIn}">Sign in again</a> to review and confirm deletion.</p></main>`,
+    { status: 401, headers: { ...AUTH_HEADERS, "Content-Type": "text/html; charset=utf-8" } });
   try {
     const form = await readAuthForm(request);
-    if (form.get("confirm") !== "delete" || [...form.keys()].some(key => key !== "confirm")) return back("confirm");
+    const action = form.get("confirm");
+    const keys = [...form.keys()];
+    if (!action || !["delete", "queue", "unqueue", "end-now"].includes(action) ||
+        (action === "queue" ? keys.length !== 2 || !form.has("period") : keys.length !== 1)) return back("confirm");
     const db = getDb();
     if (!db) return back("retry");
     // The retry receipt is issued only after a freshly verified adult requests erasure.
     const session = await getAdultSession();
     if (session.status === "unavailable") return back("retry");
+    if (session.status !== "authenticated" && (action !== "delete" ||
+        (!receipt && (session.status === "expired" || session.status === "absent")))) return reauthenticate();
     if (session.status === "authenticated") {
+      const adult = session.user.id;
+      if (action === "unqueue") {
+        const result = await db.rpc("kwe_cancel_deletion", { adult });
+        return back(!result.error && result.data === true ? "cancelled" : "held");
+      }
+      if (!freshForDeletion(session.issuedAt)) return reauthenticate();
       const identity = await db.from("users").select("auth_subject").eq("id", session.user.id).single();
       if (identity.error || !identity.data?.auth_subject) return back("retry");
       const expected = erasureReceipt(identity.data.auth_subject);
       if (receipt && receipt !== expected) return signInRequired();
+      if (action !== "delete") {
+        try {
+          const result = await changeMembership(db, session.user, action, form.get("period"), notifiedAt);
+          return back(result);
+        } catch { return back("held"); }
+      }
       receipt = expected;
       try {
         await eraseAccount(db, session.user.id, identity.data.auth_subject, receipt);
       } catch (error) {
         if (error instanceof Error && error.message === "payment_in_progress") return back("payment");
+        if (error instanceof Error && error.message === "cancellation_pending") return back("ending");
         if (error instanceof Error && error.message === "subscription_live") return back("membership");
         throw error;
       }

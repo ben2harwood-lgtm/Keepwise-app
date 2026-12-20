@@ -3,7 +3,7 @@ import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "../notices/schedule";
-import { cancelDeadlines } from "./subscription";
+import { commercialRefundEnds } from "./subscription";
 import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
@@ -69,13 +69,10 @@ export async function readBillingBody(request: Request): Promise<string> {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
 }
 export async function persistBillingEvent(db: SupabaseClient, event: BillingEvent, sourceDigest = eventHash(event)): Promise<void> {
-  // Gift buyers acknowledge the refund terms before payment. Use the verified
-  // capture day for on-time information, never the webhook delivery date.
+  // Capture sets the minimum refund period. Only the saved gift confirmation can release the code.
   const e: BillingEvent & { giftRefundUntil?: string } = { ...event };
   if (event.tier === "gift" && event.capturedAt) {
-    const paidAt = new Date(event.capturedAt);
-    const { promised } = cancelDeadlines({ paidAt, cancelInfoAt: paidAt });
-    e.giftRefundUntil = promised.toISOString();
+    e.giftRefundUntil = commercialRefundEnds(new Date(event.capturedAt)).toISOString();
   }
   const result = await db.rpc("kw005_apply_event", { e, digest: sourceDigest });
   if (result.error) throw new Error("billing_unavailable");

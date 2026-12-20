@@ -1,4 +1,6 @@
 import React from "react";
+import { PurchaseNotes } from "../../../components/TrustNotes";
+import styles from "../../member.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -95,9 +97,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   return (
     <>
       <SiteHeader descriptor="Checkout" />
-      <main>
-        <section className="page-hero">
-          <div className="container narrow">
+      <main className={`kw-backdrop ${styles.screen}`}>
+        <section className="container narrow">
+          <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
             <p className="eyebrow">Checkout setup</p>
             <h1 className="page-title">{config.label} checkout</h1>
             <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
@@ -110,18 +112,18 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section>
           <div className="container narrow">
-            {standing !== "none" || renewalNote ? <article className="card" data-standing={standing !== "none" ? standing : "renewal-closed"}>
+            {standing !== "none" || renewalNote ? <article className="kw-glass" data-standing={standing !== "none" ? standing : "renewal-closed"}>
               <h2>{config.label}</h2>
               {standing === "refunded" && <RefundedHelp />}
-              <p>
+              <p className={styles.actions}>
                 {standing === "member" ? <Link className="button button-primary" href="/library/first-phone">Go to your set-up steps</Link>
                   : standing === "ended" ? <Link className="button button-primary" href={RENEWAL_PATH} data-kw-buy>Renew the membership</Link>
                   : <Link className="button button-primary" href="/account">Go to your account</Link>}
                 {" "}<Link className="button button-secondary" href="/">Back to the home page</Link>
               </p>
-            </article> : <article className="card">
+            </article> : <article className="kw-glass">
               <h2>{available ? "Your membership" : "Before this goes live"}</h2>
               {available && params.tier === "system" && <>
                 <p>{paymentMethod} {supplyLimits}</p>
@@ -170,6 +172,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p className="start-now">
                   <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>
+                {!local && params.tier === "system" && <PurchaseNotes surface="/checkout/system" />}
                 <button className="button button-primary" type="submit"
                   name={recurring ? "interval" : undefined} value={recurring ? plans[plan].interval : undefined}
                   aria-describedby={recurring ? "billing-interval" : undefined}>
@@ -177,8 +180,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 </button>
                 {recurring && <strong id="billing-interval"> · {gbpPence(plans[plan].pence)} a {plans[plan].interval}</strong>}
               </form>}
-              <p style={{ marginTop: 24 }}>
-                <Link className="button button-primary" href="/pricing" data-kw-buy>
+              <p className={styles.actions}>
+                <Link className="button button-secondary" href="/pricing" data-kw-buy>
                   Back to pricing
                 </Link>{" "}
                 <Link className="button button-secondary" href="/start">
@@ -190,6 +193,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
         </section>
       </main>
       <SiteFooter
+        companySurface="/checkout/[tier]"
         note={ready ? `${brand.name} household membership.` : `${brand.name} live checkout is unavailable. Test-mode payments do not establish live fulfilment.`}
       />
     </>
