@@ -618,7 +618,7 @@ const AGES_17_18: Activity[] = [{
       hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. Plan to move it."),
       ok("Add your own number first, then agree with them when theirs comes off", "Yes. Your own number first, so you’re never without a way in."),
       no("Delete the recovery number and add nothing", "Then there is no way back in if you forget your password. Add your own before you remove theirs."),
-      hmm("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it."),
+      ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Leaving home often means a family account becomes yours, or you join a new shared house.",
