@@ -66,6 +66,10 @@ describe("W33 sign-in and account readiness", () => {
     expect(html).toContain("Practice ticks");
     expect(html).toContain("Google’s recovery options");
     expect(html).toContain("Source checked");
+    expect(html).toContain('href="/guides/hacked-account-or-lost-phone"');
+    expect(html).toContain('class="button button-secondary"');
+    expect(html).not.toContain("private browser profile");
+    expect(html).not.toMatch(/style="/);
     expect(html).not.toMatch(/<form|<textarea|type="(?:text|email|password|file)"/);
   });
 });

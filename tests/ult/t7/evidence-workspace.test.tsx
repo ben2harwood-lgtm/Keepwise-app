@@ -52,6 +52,9 @@ describe("evidence workspace", () => {
     expect(page).toContain('accept=".jpeg,.jpg,image/jpeg"');
     expect(page).toContain("Signer trust, current revocation status");
     expect(page).not.toMatch(/type="(?:url|text)"|<textarea|<iframe|<form/);
+    const buttons = [...page.matchAll(/<button\b[^>]*>/g)].map((match) => match[0]);
+    expect(buttons).toHaveLength(4);
+    expect(buttons.every((tag) => tag.includes('class="button button-secondary"'))).toBe(true);
     expect([...page.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual([imageSearch.url, c2pa.url]);
   });
 });
