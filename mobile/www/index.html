@@ -3,32 +3,54 @@
 <head>
   <meta charset="utf-8">
   <!-- The style hash permits the buying guard injected at document start (store-guard.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-XcGqDkEMT/M3SdQHIBKRAiOOCHrSzHHOn90m2JNWmEc='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-XcGqDkEMT/M3SdQHIBKRAiOOCHrSzHHOn90m2JNWmEc='; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KeepWise</title>
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <header class="top">
-    <p class="brand">KeepWise</p>
-    <p class="lede">Family safety for the AI age.</p>
-  </header>
-
   <main>
-    <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
-    <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
+    <header class="hero">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v7l6.5-7H20l-7 7.6L20.5 21h-5L10 13.5l-1 1V21H5z"/></svg>
+        KeepWise
+        <button type="button" disabled aria-label="App lock unavailable">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+        </button>
+      </div>
+      <p class="eyebrow" id="today"></p>
+      <p id="greeting"></p>
+      <p class="note" id="checker-soon-note" role="status" hidden>Checking shared messages and screenshots in the app opens soon. What you shared wasn't checked and wasn't kept. For now, look through "Something happening now?" below.</p>
+      <p class="note" id="offline-note" role="status" hidden>You're offline. Website links need a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
 
-    <section class="card card--urgent" aria-labelledby="now-title">
-      <h1 id="now-title">Something happening now?</h1>
-      <p>Who to contact for scams, blackmail, images and distress. Works without a connection.</p>
-      <a class="button button--urgent" href="emergency.html">Who to contact</a>
-    </section>
+      <section class="card urgent" aria-labelledby="now-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <div>
+          <h1 id="now-title">Something happening now?</h1>
+          <a class="button--urgent" href="emergency.html">Who to contact</a>
+          <span>Works without a connection.</span>
+        </div>
+      </section>
+    </header>
 
-    <section class="card card--accent" aria-labelledby="remind-title">
-      <h2 id="remind-title">Family check-in reminder</h2>
-      <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
+    <section class="card reminder" aria-labelledby="remind-title">
+      <div class="next">
+        <div class="ring">
+          <svg viewBox="0 0 66 66" aria-hidden="true">
+            <path d="M22 24h22v20H22zM27 21v6m12-6v6M22 31h22m-16 6h3m4 0h3"/>
+            <circle cx="33" cy="33" r="28"/>
+            <circle id="ring-arc" cx="33" cy="33" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+          </svg>
+          <strong id="ring-count"></strong>
+          <span id="ring-unit"></span>
+        </div>
+        <div>
+          <h2 id="remind-title">Next family check-in</h2>
+          <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
+        </div>
+      </div>
       <fieldset class="choices">
-        <legend class="visually-hidden">How often</legend>
+        <legend>Family check-in reminder</legend>
         <label><input type="radio" name="remind" value="off"> Off</label>
         <label><input type="radio" name="remind" value="monthly"> Every month</label>
         <label><input type="radio" name="remind" value="quarterly"> Every 3 months</label>
@@ -52,17 +74,13 @@
     </template>
 
     <nav class="tiles" aria-label="KeepWise">
-      <a class="tile" data-account hidden data-site="/library/household">
-        <strong>Your household plan</strong><span>This week's actions and check-ins</span>
-      </a>
-      <a class="tile" data-site="/code-word">
-        <strong>Family code word</strong><span>A word only your family knows, for calls that ask for money</span>
+      <a class="tile" data-site="/first-hour">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        The first hour after a scam
       </a>
       <a class="tile" data-site="/guides">
-        <strong>Guides</strong><span>Phones, apps, AI and scams, step by step</span>
-      </a>
-      <a class="tile" data-site="/first-hour">
-        <strong>The first hour after a scam</strong><span>What to do, in order</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm4-14h7"/></svg>
+        Guides for phones, apps and AI
       </a>
     </nav>
   </main>
@@ -72,6 +90,24 @@
     <a data-site="/privacy">Privacy</a>
     <span data-account hidden><a href="account-deletion.html">Delete my account</a></span>
   </footer>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="index.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4Z"/></svg>Home
+    </a>
+    <a data-account hidden data-site="/library/household">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6m-6 4h6m-6 4h3"/></svg>Plan
+    </a>
+    <a class="local-tab" href="check-in.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M9 14l2 2 4-5"/></svg>Check-in
+    </a>
+    <a data-site="/guides">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/></svg>Learn
+    </a>
+    <a href="emergency.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.2"/></svg>Help
+    </a>
+  </nav>
 
   <script src="site.js"></script>
   <script src="logic.js"></script>
