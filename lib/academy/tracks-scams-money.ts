@@ -121,7 +121,7 @@ export const L1_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "Your housemates already paid", lead: "The email went to all of you. Two housemates paid the new account this morning. You haven’t. The only phone number in the email is the one in its signature. What do you do?", options: [
       no("Call the number in the email signature, because it’s the only number you have for them, and it’s quick", "It is the number the message gave you, so it can’t check the message. Find another route."),
-      ok("Find the agency another way, tell your housemates, and ask anyone who has paid to call their bank", "Yes. Use your tenancy agreement, or its own website typed in yourself. Anyone who has paid can call their bank on the number on their card or 159. The sooner your bank knows, the more it may be able to do. In the UK, 159 connects you to your own bank, if your bank takes part."),
+      ok("Find the agency another way, tell your housemates, and ask anyone who has paid to call their bank", "Yes. Use your tenancy agreement, or its own website typed in yourself. Anyone who has paid, or shared card or bank details, should call their bank straight away on the number on their card. The sooner your bank knows, the more it may be able to do. In the UK, 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you."),
       hmm("Wait and see if the agency emails again before you decide anything else", "Waiting costs time that a bank may need. Your housemates can call their bank today."),
     ] },
     { kind: "choice", title: "A friend’s new account", lead: "Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account.", message: { from: "Friend organising the trip (made up)", text: "sorry, my banking app is playing up. can everyone send the £60 to my mum’s account instead? details below" }, options: [
@@ -135,7 +135,7 @@ export const L1_17_18: Activity[] = [{
   mission: { title: "Your trusted numbers", steps: [
     "Pick a time this week and sit with your housemates, family or whoever you share payments with.",
     "Write down the number for three people or firms you pay, such as rent, phone and a driving instructor, from a letter, contract or their own site. Keep it on paper or in your contacts, not in an email.",
-    "Save the number on the back of your bank card in your phone. In the UK, 159 connects you to your own bank, if your bank takes part.",
+    "Save the number on the back of your bank card in your phone. In the UK, 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you.",
     "Agree one if-then: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”",
   ] },
   talk: ["Who do you pay each month, and where is their number?", "What would you say if a friend asked you to pay someone else’s account?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
@@ -156,13 +156,13 @@ export const L1_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "Who first?", lead: "You haven’t told your bank about the £90 yet. Where do you start?", options: [
       no("Post about it online to warn others and see if anyone can help with it", "Replies to a post like this can include more recovery offers. Tell your bank and someone you trust first."),
-      ok("Your bank first, on the number on your card or 159. Then report it", "Yes. Then report it to the right place for where you are. The sooner your bank knows, the more it may be able to do. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree."),
+      ok("Your bank first, on the number on your card, or 159 if your bank takes part. Then report it", "Yes. Dial 159 yourself: 159 will never call you. Then report it to the right place for where you are. The sooner your bank knows, the more it may be able to do. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree."),
       hmm("Report it to the police first, because it’s a crime", "Reporting helps and you should do it. Your bank is the one that can try to stop a payment, so call it first."),
     ] },
     { kind: "choice", title: "A code on a call", lead: "A day later, someone phones. They know your name and the £90.", message: { from: "Caller (made up)", text: "To release your refund we’ve just texted you a 6-digit code. Read it out so we can prove you can receive the money." }, options: [
       no("Read it out, because it’s only to receive money and you want it back", "A code from your own phone opens something of yours. Never read it to a caller."),
       no("Ask them to send the code to your email instead, so you can check it", "That keeps the call going and the code is still yours. Hang up instead."),
-      ok("Hang up, and call your bank if you shared anything", "Yes. Hanging up is allowed. Call your bank on the number on your card or 159, and tell them someone called about your loss."),
+      ok("Hang up, and call your bank if you shared anything", "Yes. Hanging up is allowed. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. Tell them someone called about your loss."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you’d do if someone offered to get your money back. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number I already have.”"] },
     end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
@@ -199,8 +199,8 @@ export const L1_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "A call from the solicitor’s office", lead: "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?", options: [
       no("Write down the new details and pay, because they clearly know all the case details", "Knowing the case details doesn’t show who is calling. Hang up and check."),
-      ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. A number from its own website, typed in yourself, also works. If they rang your landline, use a different phone. If it’s your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank on the number on your card or 159."),
-      hmm("Ask the caller to email the details", "That adds another message from the same source. Call back instead."),
+      ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes. A number from its own website, typed in yourself, also works. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank straight away on the number on your card, or dial 159 yourself if your bank takes part. 159 will never call you."),
+      hmm("Ask the caller to email the details", "That adds another message from the same source. Hang up and call the firm on a number you already had. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust how you’d check a change of account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
     end("write down the real number for the next firm you’re due to pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Next time a bill arrives, glance at the account first. Nothing is stored."]),
@@ -219,12 +219,12 @@ export const L1_ADULTS: Activity[] = [{
     { kind: "choice", title: "A second message", lead: "Last week you paid £120 by bank transfer for a second-hand bike that never turned up. Now a message arrives. What do you do?", cards: [{ from: "Recovery service (made up)", text: "We have your case details: £120, last Tuesday. We can recover it, no risk to you. Send a £30 processing charge to begin." }], options: [
       no("Ask for a letter or a company number", "Asking keeps the conversation going, and they have answers ready. Stopping the chat is the check."),
       no("Pay, because they know the amount and the date", "Details like these can come from many places. They don’t show who is writing."),
-      ok("Don’t reply or pay. Call your bank on the number on your card or 159", "Yes. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
+      ok("Don’t reply or pay. Call your bank on the number on your card, or 159 if your bank takes part", "Yes. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
       no("Reply asking them to prove who they are by sending a photo of their ID", "A photo can be copied. Stopping the chat is the check."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "People who have lost money can be targeted again. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam.",
-      "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Real help doesn’t start with a fee to a stranger.",
+      "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you. Real help doesn’t start with a fee to a stranger.",
     ] },
     { kind: "choice", title: "Which route?", lead: "You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?", options: [
       ok("Report Fraud, online or on 0300 123 2040", "Yes. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree."),
@@ -241,7 +241,7 @@ export const L1_ADULTS: Activity[] = [{
   ],
   mission: { title: "Your first-hour page", steps: [
     "Choose a time this week and open the first-hour guide.",
-    "Save the number on the back of your bank card, and 159, in your phone.",
+    "Save the number on the back of your bank card in your phone. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "Tell one person you trust where that page is. No blame: these scams are built to fool careful people.",
     "Agree one if-then: “If someone offers to get my money back, then I stop and call my bank.”",
   ], link: { href: "/first-hour", label: "Open: the first hour after a scam" } },

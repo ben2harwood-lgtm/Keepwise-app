@@ -503,7 +503,7 @@ const AGES_15_16: Activity[] = [{
   mission: { title: "Bank app check", steps: [
     "Open your bank app’s security settings together.",
     "Turn on payment notifications and check the app lock.",
-    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
+    "Save the number on the back of your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "Next week, look at the job posts in your feed and sort them: pays you, or asks for money.",
     "Agree one if-then: “If a job asks me to pay or to pass money on, then I stop and tell my bank and a grown-up.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
@@ -668,7 +668,7 @@ const AGES_17_18: Activity[] = [{
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save the number on your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
+    "Save the number on your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "Tell one person you trust, such as a parent, carer or flatmate, by the weekend what you changed.",
     "Agree one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
@@ -708,7 +708,7 @@ const AGES_17_18: Activity[] = [{
     "Show the page to one friend by Friday, so you both know where to go.",
     "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 15,
   summary: "New accounts, shared houses and shared streaming logins. After this, you can name two accounts to move to your own details, and the first thing to change in a shared house.",
@@ -764,8 +764,8 @@ const AGES_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
       no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes."),
-      no("Read the code to him so he can check it’s her", "She shouldn’t read a code out to someone who rang her. Hang up, and call the bank yourself."),
-      no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. Hang up, and call the bank yourself."),
+      no("Read the code to him so he can check it’s her", "She shouldn’t read a code out to someone who rang her. She should hang up, use a different phone if she can, and call the bank on the number on her card."),
+      no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. She should hang up, use a different phone if she can, and call the bank on the number on her card."),
       ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have. If the landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”"] },
@@ -931,8 +931,8 @@ const ADULTS: Activity[] = [{
     { kind: "choice", title: "The phone call", lead: "Your grandad rings you, worried. Someone said they’re from his bank and told him to move his money to a “safe account”. You’re not there. What do you say?", options: [
       miss("“You should never answer your phone to numbers you don’t know”", "That blames him, and it makes him less likely to ring you next time. Try again: tell him what to do right now."),
       miss("“Ask for their name and a number you can ring them back on”", "A number a caller gives you can lead straight back to them. Try again: use a number you found yourself, such as the one on the back of his card."),
-      ok("“Hang up, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. He feels backed up, and the callback rule does the work."),
-      hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up and calls the bank on a number he already has."),
+      ok("“Hang up, use a different phone if you can, and ring the number on your card. I’ll ring too.”", "Yes. A real bank won’t mind. If the landline is his only phone, he should first ring someone whose voice he knows, or wait at least 10 to 15 minutes. He feels backed up, and the callback rule does the work."),
+      hmm("“Stay on the line and tell me what they’re saying to you”", "Staying close is kind. The key step is that he hangs up, uses a different phone if he can, and calls the bank on a number he already has. If the landline is his only phone, he should first ring someone whose voice he knows, or wait at least 10 to 15 minutes."),
     ] },
     { kind: "choice", title: "“I can do it myself”", lead: "A week later, he says, “I can do it myself, I don’t want you looking over my shoulder.” What do you say?", options: [
       hmm("“Okay, I’ll leave you to it then, if that’s what you want”", "You’re respecting him. But he may not know where to turn when stuck. Add that you’re at the end of the phone."),
