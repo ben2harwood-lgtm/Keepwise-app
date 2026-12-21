@@ -9,7 +9,7 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  CONSOLES, PHONES, ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
+  CONSOLES, PHONES, ACCOUNTS, type Homes, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
   type AccountId, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
@@ -52,6 +52,8 @@ export type Person = {
   routine?: Routine;
   /** Private legacy list. Never displayed, synchronised or included in downloads. */
   trusted?: Trusted[];
+  /** A child who also spends time in another home. Absent means one home; only "two" is stored. Children only. */
+  homes?: "two";
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
@@ -162,8 +164,9 @@ function readPerson(value: unknown): Person | null {
     account: oneOf(keys(ACCOUNTS)),
     recovery: isLink,
     checksWith: isLink,
+    homes: oneOf(["two"]),
     k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
-  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "routine", "trusted", "k"]);
+  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "routine", "trusted", "homes", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -172,6 +175,7 @@ function readPerson(value: unknown): Person | null {
     if (person.role === "you" || person.role === "child" || !RELATIONS_FOR[person.role].includes(person.relation)) return null;
   }
   if (person.trusted !== undefined && (!child || person.trusted.includes(person.id))) return null;
+  if (person.homes !== undefined && !child) return null;
   if (person.recovery === "outside" || person.recovery === person.id || person.checksWith === "self" || person.checksWith === person.id) return null;
   return person;
 }
@@ -660,6 +664,15 @@ export function addDays(day: string, days: number): string {
 export function finishCheckIn(map: HouseholdMap, today: string): HouseholdMap {
   const earlier = map.checkIns.filter((day) => day < today);
   return { ...map, checkIns: [...earlier, today].slice(-MAX_CHECK_INS) };
+}
+
+/** Say whether a child also spends time in another home. One home is stored as no field at all. */
+export function setHomes(map: HouseholdMap, id: PersonId, homes: Homes): HouseholdMap {
+  return { ...map, people: map.people.map((p) => {
+    if (p.id !== id || p.role !== "child") return p;
+    const { homes: _old, ...rest } = p;
+    return homes === "two" ? { ...rest, homes: "two" as const } : rest;
+  }) };
 }
 
 /** The adult says a child's age band is still right; it is asked again in a year. */

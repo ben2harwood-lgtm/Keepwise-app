@@ -2,13 +2,13 @@
 import NextLink from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import {
-  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
-  type AgeBand, type Relation, type Role,
+  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, AWAY_TIMES, CHARGE_PLACES, DEVICES, HOMES, RELATIONS, RELATIONS_FOR, SHARED, keys,
+  type AgeBand, type Homes, type Relation, type Role,
 } from "../../lib/household/catalogue";
 import { approved } from "../../lib/household/copy";
 import { allActions, buildPlan, nextReview, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setLater, setOwner, toggleIn,
+  addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
@@ -17,6 +17,8 @@ import { CheckIn } from "./CheckIn";
 import { Routines } from "./Routines";
 import { AgreementLines } from "./FirstPhoneStart";
 import { RelativeView } from "./RelativeView";
+import { CarerBrief, SharedRules } from "./CarerBrief";
+import { twoHomeChildren } from "../../lib/household/carer";
 import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
@@ -25,7 +27,9 @@ import styles from "./household.module.css";
 type Save = (next: HouseholdMap | null) => boolean;
 type Apply = (next: HouseholdMap) => unknown;
 
-export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
+export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] }: { onOpen?: (child: Person) => void; map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void>;
+  /** Saved answers from the caregiver and two-home sheet, as question and answer (lib/household/carer.ts sheetLines). */
+  sheet?: [string, string][] }) {
   const { viewer, label, phrase, me } = useViewer(map);
   const { shared, pausedHere, unknownHere, clearedHere, childCard } = usePageFlags();
   // Clearing here also stops sharing (or leaves the household) on this browser.
@@ -36,6 +40,14 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [relative, setRelative] = useState<Person["id"] | null>(null);
+  // The carer brief and the shared rules for both homes. The Today dashboard opens the brief with #carer-brief.
+  const [brief, setBrief] = useState<"carer" | "homes" | null>(null);
+  const homes = approved("w3-homes");
+  useEffect(() => {
+    if (homes && window.location.hash === "#carer-brief" && map.people.some((p) => p.role === "child")) setBrief("carer");
+    // Only on arrival: a later change of map never reopens it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const review = nextReview(map, plan, today);
 
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
@@ -50,6 +62,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
   };
   const olderPeople = map.people.filter((p) => p.role === "older");
   const children = map.people.filter((p) => p.role === "child");
+  const twoHomes = twoHomeChildren(map);
+  const closeBrief = (id: string) => () => {
+    setBrief(null);
+    requestAnimationFrame(() => document.getElementById(id)?.focus());
+  };
+  if (homes && brief === "carer" && children.length > 0) return <CarerBrief map={map} today={today} onClose={closeBrief("open-carer-brief")} />;
+  if (homes && brief === "homes" && twoHomes.length > 0) return <SharedRules map={map} sheet={sheet} onClose={closeBrief("open-shared-rules")} />;
   const showing = relative && olderPeople.find((p) => p.id === relative);
   if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
     practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
@@ -152,6 +171,18 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
       <p className={styles.muted}>A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.</p>
       <div className={styles.row}>{olderPeople.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
         onClick={() => { setRelative(p.id); window.scrollTo(0, 0); }}>{me(p) ? "Open your large-type view" : `Open the view for ${phrase(p)}`}</button>)}</div>
+    </section>}
+
+    {homes && children.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="carers-and-homes">
+      <h2 id="carers-and-homes" className={styles.h2}>Carers and other homes</h2>
+      <p className={styles.muted}>Print a one-page brief for a babysitter, grandparent or carer, made from the choices on your map.</p>
+      <div className={styles.row}>
+        <button type="button" id="open-carer-brief" className={`button button-primary ${styles.button}`}
+          onClick={() => { setBrief("carer"); window.scrollTo(0, 0); }}>Open the carer brief</button>
+        {twoHomes.length > 0 && <button type="button" id="open-shared-rules" className={`button button-secondary ${styles.button}`}
+          onClick={() => { setBrief("homes"); window.scrollTo(0, 0); }}>Open the shared rules for both homes</button>}
+      </div>
+      {twoHomes.length === 0 && <p className={styles.small}>If a child also spends time in another home, choose that when you edit them on the map. The shared rules for both homes then open from here.</p>}
     </section>}
 
     <section aria-labelledby="whole-plan">
@@ -351,6 +382,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
       <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
       {person.account !== "none" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
+      {approved("w3-homes") && person.homes === "two" && <p className={styles.line}>{HOMES.two}</p>}
       <PhoneChange map={map} person={person} today={today} save={save} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
@@ -361,6 +393,10 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
       {person.role === "child" && <label className={styles.field}>Age band
         <select className={styles.select} value={person.ageBand} onChange={(e) => set({ ageBand: e.target.value as AgeBand, bandOn: today })}>
           {AGE_BANDS.map((b) => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
+        </select></label>}
+      {person.role === "child" && approved("w3-homes") && <label className={styles.field}>Homes
+        <select className={styles.select} value={person.homes ?? "one"} onChange={(e) => save(setHomes(map, person.id, e.target.value as Homes))}>
+          {keys(HOMES).map((h) => <option key={h} value={h}>{HOMES[h]}</option>)}
         </select></label>}
       {(person.role === "adult" || person.role === "older") && <label className={styles.field}>Shown as
         <select className={styles.select} value={person.relation} onChange={(e) => set({ relation: e.target.value as Relation })}>
