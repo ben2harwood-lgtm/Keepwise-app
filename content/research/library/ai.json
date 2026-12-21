@@ -5986,7 +5986,7 @@
         },
         {
           "id": "groh-2022-people-vs-machines-fake-videos-2",
-          "statement": "After seeing the model’s prediction, people changed their answer in 24% of trials, and overall accuracy rose from 66% to 73%. When the model was wrong or unsure, their answers became slightly less accurate on average.",
+          "statement": "After seeing the model’s prediction, people adjusted their confidence in 24% of trials and changed their answer in 12%, and overall accuracy rose from 66% to 73%. When the model was confidently wrong, accuracy fell sharply: on two political deepfakes, from 56% to 34% and from 70% to 55%.",
           "question": "Can children tell what is real online?",
           "population": "Members of the public judging short videos online",
           "geography": "Not stated in the abstract",
@@ -5998,7 +5998,7 @@
               "by": "claude",
               "on": "2026-12-21",
               "result": "corrected",
-              "note": "Checked against the full text in PMC (Results, experiment 2): responses updated in 24% of trials; accuracy rose from 66% to 73%; on the 10 videos where the model was wrong or equivocal, accuracy fell by 2.7% on average."
+              "note": "Checked against the full text in PMC (Results, experiment 2): confidence updated in 24% of trials, crossing the 50% line in 12%; accuracy rose from 66% to 73% on 50 holdout videos; on two political deepfakes outside that set, confidently wrong predictions cut accuracy from 56% to 34% and from 70% to 55%."
             }
           ],
           "ben": null,
