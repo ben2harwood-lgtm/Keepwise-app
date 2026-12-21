@@ -33154,6 +33154,200 @@
       ]
     },
     {
+      "id": "CLM-7200",
+      "wording": "Note what each school has told you about AI and school devices.",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "School",
+        "AI for homework",
+        "School device comes home",
+        "Not answered yet"
+      ]
+    },
+    {
+      "id": "CLM-7201",
+      "wording": "You choose from fixed answers, so no school name or detail is saved.",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7202",
+      "wording": "Add the school laptop or tablet to their devices on the map to get the school device step.",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7203",
+      "wording": "Make an AI homework agreement",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Read the AI and schoolwork guide"
+      ]
+    },
+    {
+      "id": "CLM-7204",
+      "wording": "Allowed with the school’s rules",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Allowed",
+        "Not allowed",
+        "Not sure yet",
+        "Yes, it comes home",
+        "No, it stays at school",
+        "No school device"
+      ]
+    },
+    {
+      "id": "CLM-7205",
+      "wording": "Agree one rule for spending in apps and games for each child.",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Spending rules",
+        "in-app spending"
+      ]
+    },
+    {
+      "id": "CLM-7206",
+      "wording": "KeepWise doesn’t see or stop any purchase.",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7207",
+      "wording": "Plan a spending limit and how to ask",
+      "sources": [
+        "components/household/SchoolLink.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7208",
+      "wording": "Monthly allowance up to £5",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/SchoolLink.tsx, lib/household/state.ts (readHouseholdMap) and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "No in-app spending",
+        "Ask first every time",
+        "Monthly allowance up to £10",
+        "Monthly allowance up to £20",
+        "Monthly allowance over £20",
+        "Not decided yet"
+      ]
+    },
+    {
+      "id": "CLM-7209",
+      "wording": "Open the school card",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx and tests/household/school-link.test.tsx.",
+      "scope": "Household school and spending rules per child. Fixed choices only; no school name, amount typed in or purchase data. Adult-held.",
+      "owner": "KW-352/w3-school",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Agree spending rules",
+        "Plan a spending limit",
+        "Spending"
+      ]
+    },
+    {
       "id": "CLM-1813",
       "wording": "Create a map to set phone times",
       "sources": [

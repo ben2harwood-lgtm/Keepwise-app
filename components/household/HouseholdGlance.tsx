@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
-import { AGE_BAND_LABELS, DEVICES } from "../../lib/household/catalogue";
+import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
 import { allActions, buildPlan, checkInState, nextReview, type Pillar } from "../../lib/household/plan";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
@@ -13,6 +13,7 @@ import { approved } from "../../lib/household/copy";
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
+import { SPENDING_TOOL } from "./SchoolLink";
 import styles from "./glance.module.css";
 
 const home = "/library/household";
@@ -93,6 +94,10 @@ export function Glance({ map, viewer, today, childCard = false }: {
   const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
   const tiles = TILES.filter(t => servedPath(t.href)).slice(0, 3);
+  // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
+  const rules = approved("w3-school");
+  const kids = map.people.some(p => p.role === "child");
+  const spendingTool = servedPath(SPENDING_TOOL);
   return <div className={styles.stack} data-household-entry>
     <div className={styles.top}>
       <section className={styles.hero} aria-labelledby="tonight-heading">
@@ -163,6 +168,7 @@ export function Glance({ map, viewer, today, childCard = false }: {
               {uncoveredDevices(plan, person).map(device => <p key={device} className={styles.device} data-state="not-checked">
                 <span className={styles.dot} aria-hidden="true" />{DEVICES[device]} · No check recorded
               </p>)}
+              {rules && person.spend && <p className={styles.device} data-spend={person.spend}>Spending · {SPEND_RULES[person.spend]}</p>}
             </div>
           </li>;
         })}
@@ -171,6 +177,9 @@ export function Glance({ map, viewer, today, childCard = false }: {
         <NextLink href={home + "#the-map"}>Open the household map</NextLink>
         {approved("child") && childCard && map.people.some(p => p.role === "child") &&
           <NextLink href={home + "#child-cards"}>Open your child’s card</NextLink>}
+        {rules && kids && <NextLink href={home + "#school"}>Open the school card</NextLink>}
+        {rules && kids && <NextLink href={home + "#spending"}>Agree spending rules</NextLink>}
+        {rules && spendingTool && map.people.some(p => p.spend) && <NextLink href={spendingTool}>Plan a spending limit</NextLink>}
       </div>
     </section>
 

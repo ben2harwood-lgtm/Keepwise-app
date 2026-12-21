@@ -15,6 +15,7 @@ import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
 import { Routines } from "./Routines";
+import { SchoolCard, SpendingRules } from "./SchoolLink";
 import { AgreementLines } from "./FirstPhoneStart";
 import { RelativeView } from "./RelativeView";
 import { usePageFlags, useViewer } from "./viewer";
@@ -105,6 +106,10 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
     }} />
 
     <Routines map={map} today={today} save={save} />
+
+    <SchoolCard map={map} plan={plan} today={today} save={save} />
+
+    <SpendingRules map={map} save={save} />
 
     <section aria-labelledby="the-map">
       <h2 tabIndex={-1} id="the-map" className={styles.h2}>The map</h2>
