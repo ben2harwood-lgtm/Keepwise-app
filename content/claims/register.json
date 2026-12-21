@@ -11917,7 +11917,7 @@
           ]
         },
         {
-          "fingerprint": "391063a72c58fc52531f82f953e6098386ce348bdd008c3c77f2c6cf20e2c6a4",
+          "fingerprint": "3f66201404e6cf305bfdcf8ccf662237c6788517185667b938b4683d324fb32b",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12309,7 +12309,7 @@
                 "Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
                 "The sender knows your number is active.",
                 "Pay through the link",
-                "Let’s try that choice again. The ask is pay, within 12 hours, through its own link. The bank call comes first.",
+                "Let’s try that choice again. The ask is pay, within 12 hours, through its own link. Leave it and check the courier’s own app.",
                 "The sender might collect the fee and your card details.",
                 "The parcel can wait.",
                 "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.",
@@ -12517,7 +12517,7 @@
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it and check the courier app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
                 "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
-                "What happens next in this story? The sender might collect the fee and your card details. The parcel can wait. Let’s try that choice again. The ask is pay, within 12 hours, through its own link. The bank call comes first.",
+                "What happens next in this story? The sender might collect the fee and your card details. The parcel can wait. Let’s try that choice again. The ask is pay, within 12 hours, through its own link. Leave it and check the courier’s own app.",
                 "Message B Made up. New number: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over. What do you do? Send the code. Call Mum on her saved number. Reply to the new number to ask.",
                 "Made up · New number",
                 "What happens next in this story? The sender could sign in as you. Keep the code private and check separately. Let’s try that choice again. A code is a key to an account.",
@@ -12677,12 +12677,12 @@
                 "You have the shop’s tracking number handy.",
                 "You can compare the records before paying.",
                 "Pay the fee now to get the parcel delivered",
-                "Let’s try that choice again. Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
+                "Let’s try that choice again. Pay is the ask, through their route. Leave it and check the courier’s own app. The parcel can wait.",
                 "The fee and your card details could go to the wrong person.",
                 "The parcel can wait.",
                 "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card.",
                 "Pay a smaller amount of the fee first",
-                "Let’s try that choice again. The ask is the problem, not the amount. The bank call comes first. The parcel can wait.",
+                "Let’s try that choice again. The ask is the problem, not the amount. Leave it and check the courier’s own app. The parcel can wait.",
                 "The sender has your card details.",
                 "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What are you being asked to give away?",
@@ -12850,10 +12850,10 @@
                 "Made up · Courier?",
                 "What happens next in this story? You have the shop’s tracking number handy. You can compare the records before paying. Yes. You have the shop’s tracking number to compare.",
                 "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
-                "What happens next in this story? The fee and your card details could go to the wrong person. The parcel can wait. Let’s try that choice again. Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
+                "What happens next in this story? The fee and your card details could go to the wrong person. The parcel can wait. Let’s try that choice again. Pay is the ask, through their route. Leave it and check the courier’s own app. The parcel can wait.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it; check the courier's own app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
-                "What happens next in this story? The sender has your card details. The parcel can wait. Let’s try that choice again. The ask is the problem, not the amount. The bank call comes first. The parcel can wait.",
+                "What happens next in this story? The sender has your card details. The parcel can wait. Let’s try that choice again. The ask is the problem, not the amount. Leave it and check the courier’s own app. The parcel can wait.",
                 "Bank app notification You opened your usual bank app yourself. Your receipt and the entry both say £4.20 at the café. There’s no request to approve anything. Made up. Your bank's own app: A notification about a card payment you did make. What do you do? Leave it: it could be a scam. Genuine. Call the bank to check it.",
                 "Made up · Your bank's own app",
                 "What happens next in this story? An ordinary payment might cause needless worry. Compare it with the purchase you made. It's inside your bank's own app, about a payment you made. This one is real.",
@@ -13083,7 +13083,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "28d0acea4e74d18eb5041309e728377357720cd9032c6928f53c829af3336be9",
+          "coreFingerprint": "aab1f347345be18a5806bd977072d3ac46a78887b1fee2e82ece902395124271",
           "coreOnly": [
             {
               "route": "together",
