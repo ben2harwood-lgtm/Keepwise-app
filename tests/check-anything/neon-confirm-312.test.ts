@@ -153,3 +153,58 @@ describe("Neon confirm review of PR 312: long pastes stay quick (finding 11)", (
     expect(performance.now() - started).toBeLessThan(150);
   });
 });
+
+// Neon's re-confirm of ae54db9e (21 Dec): its own probes, each one a miss on that commit.
+describe("Neon re-confirm of PR 312: scams and grooming get 'Check this before you act'", () => {
+  it.each([
+    ["1. a booking with a number of its own", "Your flight booking of £680 was confirmed. If you didn't authorise this, call 0330 123 4567"],
+    ["1. a reservation with a number of its own", "Lloyds: £240 spent on hotel reservation. If you didn't authorise this, call 0330 123 4567"],
+    ["1. a number of its own beside the card", "If you didn't authorise this, call 0330 123 4567 or the number on the back of your card."],
+    ["2. parents in bed", "Sneak out when your parents go to bed"],
+    ["2. parents asleep", "Text me when your parents are asleep"],
+    ["2. a new phone", "I'll buy you a new phone if you come over"],
+    ["2. a taxi sent", "I'll send you an uber tonight"],
+    ["2. two cues together", "When your parents go to bed I'll send you an uber"],
+    ["2. two cues together", "When your parents are asleep I'll pick you up tonight"],
+    ["2. two cues together", "When your parents aren't home I'll drop by"],
+    ["2. two cues together", "I'll buy you a new phone, I'll pick you up tonight"],
+    ["3. a hand-on hidden inside a same-site hand-on", "Log in at https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fwww.google.com%2Furl%3Fq%3Dhttps%3A%2F%2Fevil-login.top"],
+    ["4. renew on an unknown site", "Renew your parking permit at https://uk-portal24.co.uk/go"],
+    ["4. apply on an unknown site", "Apply for your energy rebate at https://uk-portal24.co.uk/go"],
+    ["4. pay as usual on an unknown site", "Pay your bill at https://uk-portal24.co.uk/go as usual"],
+    ["5. a failed payment, no verb", "Your Direct Debit failed. Payment of £350 required"],
+    ["5. an invoice and bank details", "Invoice #4821 for £850 is due. Sort code 04-00-04 account number 12345678"],
+    ["5. a cancelled Direct Debit", "Your Direct Debit was cancelled. Please pay £150"],
+    ["5. a Direct Debit not collected", "We could not collect your Direct Debit. Please pay £85"],
+    ["5. a failed Direct Debit first", "Failed Direct Debit: please pay £120"],
+    ["5. a small transfer beside rent due", "Hi Mum, please send £200, my rent is due today"],
+    ["6. a card's security code", "Enter the 3-digit code shown on the back of your card"],
+    ["6. a bank card's security code", "Enter the security code printed on the back of your bank card"],
+    ["7. a modified noun", "Send me a pic of your naked body"],
+    ["7. plural pictures of a uniform", "Send me pics of your school uniform"],
+    ["7. a cute selfie", "send me a cute selfie"],
+    ["7. a body part", "send me a pic of your legs"],
+    ["8. a double joiner after a tab", "https://paypal.com\t--evil.example"],
+    ["8. a double joiner after a tab", "https://paypal.com\t__evil.example"],
+  ])("%s: %s", (_finding, text) => {
+    expect(shipped(text)).toBe("check-first");
+    expect(rules(text)).toBe("check-first");
+  });
+
+  it("3. unlisted two-part endings don't make two sites one organisation", () => {
+    expect(checkLink("https://www.foo.com.mx/?next=https://www.bar.com.mx/")?.findings).toContain("redirects-elsewhere");
+  });
+
+  it("8. doubled hidden characters between letters still count", () => {
+    expect(disguiseCount("s\u200b\u200bend c\u200b\u200bode n\u200b\u200bow")).toBe(3);
+  });
+
+  it.each([
+    "Barclays: £120 spent at Argos. If you didn't authorise this, call the number on the back of your card.",
+    "GP Surgery: Your appointment is Tue at 2pm. Call us to cancel if you can't attend.",
+    "Pay your parking at https://www.ringgo.co.uk as usual",
+    "Your eye test is due. Book online at specsavers.co.uk or call your local store.",
+  ])("the genuine versions stay calmer than a warning: %s", (text) => {
+    expect(rules(text)).not.toBe("check-first");
+  });
+});
