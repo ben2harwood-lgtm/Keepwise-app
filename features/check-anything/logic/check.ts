@@ -87,7 +87,7 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   const merged = typeof text === "string" && text.length <= 16_000
     ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
     : [];
-  const publicOnly = govUkOnly(merged, linkCheck.links);
+  const publicOnly = govUkOnly(text, merged, linkCheck.links);
   let signals = weighBareMoneyAsk(text, publicOnly, linkCheck.links);
   // The money ask was the only thing in the message, and it was a plain one.
   const bareMoneyOnly = signals !== publicOnly;
@@ -239,6 +239,8 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
  */
 const BILL_NOTICE = /\b(?:is|are|was|will be|has been|have been) (?:due|taken|collected|paid|debited|charged)\b|\bdirect debit\b|\bminimum payment\b|\busual (?:login|log-in|link|account|app|sign-?in)\b|\bis now open\b/i;
+const ACTIVE_MONEY_ASK = /^(?:please\s+)?(?:pay|send|transfer|wire|move|deposit|bank transfer)\b/i;
+const FAILED_PAYMENT = /\b(?:direct debit|payment|instalment)\b[^.!?\n]{0,25}\b(?:failed|bounced|declined|unsuccessful|was returned|was rejected|did not go through|didn'?t go through)\b/i;
 const CHANGED_PAYEE = /\b(?:new|changed|updated) (?:bank|account|payee|details|sort code)\b|\bpay(?:ing)? (?:into|to) (?:this|the following|our new)\b/i;
 const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
 
@@ -250,7 +252,11 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
   const others = signals.filter((signal) => signal !== money && signal.id !== "asks-to-act");
   const strongOthers = others.filter((signal) => signal.level === "warning");
   // "Your payment of £25 is due on 5 Jan", "£31.60 will be taken by Direct Debit": a notice of a payment already arranged, not an ask.
-  if (!strongOthers.length && BILL_NOTICE.test(text) && !CHANGED_PAYEE.test(text) && !links.some((link) => link.level === "warning" || link.level === "check")) {
+  // Only a notice: an outright "pay £1,200 now" beside "council tax is due", a failed payment or a payee is still a
+  // demand (Neon review, PR 312 finding 5).
+  const activeDemand = ACTIVE_MONEY_ASK.test(text.slice(money.start, money.end))
+    && (LARGE_SUM.test(text) || FAILED_PAYMENT.test(text) || BUSINESS_PAYMENT.test(text));
+  if (!strongOthers.length && !activeDemand && BILL_NOTICE.test(text) && !CHANGED_PAYEE.test(text) && !links.some((link) => link.level === "warning" || link.level === "check")) {
     return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
   }
   if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
@@ -266,11 +272,22 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
  * is worth a second look, not a warning, when every place the message gives is one of those.
  */
 const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
-function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
+const ERRAND_ASK = /^(?:book|renew|apply)\b/i;
+function govUkOnly(text: string, signals: Signal[], links: LinkResult[]): Signal[] {
   // "Log in to your account to top up" with no link given points at no place we can judge, so it is a note, not a warning.
   if (!links.length) return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" && signal.level === "warning" ? { ...signal, level: "check" } : signal));
-  if (!links.length || !links.every((link) => link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official" || (link.level === "unknown" && !link.findings.length)) && link.level !== "warning")) return signals;
-  return signals.map((signal) => ((signal.id === "asks-to-log-in-or-pay-by-link" || signal.id === "pressure") ? { ...signal, level: "check" } : signal));
+  const vouched = (link: LinkResult) => Boolean(link.host && (PUBLIC_SUFFIX.test(link.host) || link.level === "official") && link.level !== "warning");
+  // Only addresses we can vouch for calm a log-in or payment ask: an unknown site with nothing odd in its name is
+  // still a site we can't judge, so "Log in at uk-portal24.co.uk" stays a warning (Neon review, PR 312 finding 1).
+  // "Book online at specsavers.co.uk" is an errand, not a log-in or payment, so a plain unknown site calms that one,
+  // and so does paying "as usual" (the reader's own habit, such as their parking app).
+  if (!links.every(vouched)) {
+    if (!links.every((link) => vouched(link) || (link.host && link.level === "unknown" && !link.findings.length))) return signals;
+    return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" && (ERRAND_ASK.test(text.slice(signal.start, signal.end))
+      || (/^pay\b/i.test(text.slice(signal.start, signal.end)) && /^[^\n!?]{0,120}?\bas (?:usual|normal|always)\b/i.test(text.slice(signal.start)))) ? { ...signal, level: "check" } : signal));
+  }
+  // Pressure that only scams use ("stay on the line while you walk to the cashpoint") is never calmed by a real link.
+  return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" || (signal.id === "pressure" && signal.level === "check") ? { ...signal, level: "check" } : signal));
 }
 
 // Asks in everyday words, any sum, and a code someone was sent ("the number they sent your phone"): a request for a
