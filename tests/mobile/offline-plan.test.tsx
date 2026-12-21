@@ -5,8 +5,15 @@ import { afterEach, expect, it, vi } from "vitest";
 import { claims } from "@/content/claims/register.json";
 import { OFFLINE_PLAN_COPY, offlinePlanCopy } from "@/lib/household/offline-copy";
 
-const page = vi.hoisted(() => ({ path: "/library/household", states: [] as unknown[], at: 0, cleanup: [] as (() => void)[] }));
+const page = vi.hoisted(() => ({ path: "/library/household", states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], open: true, timers: [] as (() => void)[] }));
 vi.mock("next/navigation", () => ({ usePathname: () => page.path }));
+// The library's browser check: open for a member, or refused (expired pass, signed out, lock not passed).
+vi.mock("@/lib/household/browser-privacy", () => ({
+  checkMember: () => { if (!page.open) throw new Error("Sign in first"); return { owner: "a" }; },
+}));
+vi.mock("../../lib/household/browser-privacy", () => ({
+  checkMember: () => { if (!page.open) throw new Error("Sign in first"); return { owner: "a" }; },
+}));
 // Run mount effects during render and show their state on the next render.
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
@@ -39,7 +46,9 @@ function stubWindow(userAgent: string, onLine: boolean) {
 
 afterEach(() => {
   for (const cleanup of page.cleanup.splice(0)) cleanup();
+  page.timers = [];
   page.states = [];
+  page.open = true;
   page.path = "/library/household";
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -96,6 +105,14 @@ it("updates the note when the phone goes offline and back", async () => {
   expect(renderToStaticMarkup(<SavedOnPhone copy={copy} />)).not.toContain(copy.offline);
 });
 
+function appWindow(rules: object = {}) {
+  vi.stubGlobal("window", Object.assign(new EventTarget(), {
+    navigator: globalThis.navigator, location: globalThis.location,
+    setTimeout: (fn: () => void) => { page.timers.push(fn); return page.timers.length; }, clearTimeout: () => {},
+    Capacitor: { Plugins: { StoreRules: rules } },
+  }));
+}
+
 function serviceWorkers() {
   const postMessage = vi.fn();
   const register = vi.fn(async () => {});
@@ -112,6 +129,7 @@ it.each([
   const { postMessage, register, serviceWorker } = serviceWorkers();
   vi.stubGlobal("navigator", { userAgent: APP, serviceWorker });
   vi.stubGlobal("location", new URL(origin + path));
+  appWindow();
   renderToStaticMarkup(<OfflineReading web={false} app={["/library/household", "/library/first-phone/pack"]} />);
   await Promise.resolve();
   await Promise.resolve();
@@ -124,8 +142,9 @@ it("keeps web browsers out when only the app flag is on, and the app out when on
   const { OfflineReading } = await import("@/components/OfflineReading");
   for (const [userAgent, web, app] of [["Mobile Safari", false, ["/library/household"]], [APP, true, []]] as const) {
     const { postMessage, register, serviceWorker } = serviceWorkers();
-    vi.stubGlobal("navigator", { userAgent, serviceWorker });
+    vi.stubGlobal("navigator", { userAgent, serviceWorker: Object.assign(serviceWorker, { getRegistrations: async () => [] }) });
     vi.stubGlobal("location", new URL(origin + page.path));
+    appWindow();
     renderToStaticMarkup(<OfflineReading web={web} app={app} />);
     await Promise.resolve();
     expect(register).not.toHaveBeenCalled();
@@ -139,9 +158,81 @@ it("adds the household page and worker flag to the layout only when the app flag
   const { register, serviceWorker } = serviceWorkers();
   vi.stubGlobal("navigator", { userAgent: APP, serviceWorker });
   vi.stubGlobal("location", new URL(origin + page.path));
+  appWindow();
   vi.stubGlobal("React", React);
   const { default: Layout, metadata } = await import("@/app/layout");
   renderToStaticMarkup(<Layout>Plan</Layout>);
   expect(register).toHaveBeenCalledTimes(1);
   expect(metadata.manifest).toBeUndefined(); // The installable website stays a separate switch.
+});
+
+it("shows neither chip nor note when the library check refused the plan", async () => {
+  const { SavedOnPhone } = await import("@/components/household/SavedOnPhone");
+  page.open = false;
+  stubWindow(APP, false);
+  expect(render(<SavedOnPhone copy={copy} syncOn />)).toBe("");
+});
+
+it("web rollback: with the web flag off, a browser drops a worker it installed earlier and its copies", async () => {
+  const { OfflineReading } = await import("@/components/OfflineReading");
+  const unregister = vi.fn(async () => true);
+  const other = vi.fn(async () => true);
+  const { register, serviceWorker } = serviceWorkers();
+  const registrations = [
+    { active: { scriptURL: origin + "/kw-offline.js" }, unregister },
+    { active: { scriptURL: origin + "/other-worker.js" }, unregister: other },
+  ];
+  vi.stubGlobal("navigator", { userAgent: "Mobile Safari", serviceWorker: Object.assign(serviceWorker, { getRegistrations: async () => registrations }) });
+  vi.stubGlobal("location", new URL(origin + "/guides"));
+  const names = ["kw-offline-v1", "kw-offline-app-v1", "someone-else"];
+  vi.stubGlobal("caches", { keys: async () => [...names], delete: vi.fn(async (name: string) => names.splice(names.indexOf(name), 1).length > 0) });
+  appWindow();
+  renderToStaticMarkup(<OfflineReading web={false} app={["/library/household"]} />);
+  await vi.waitFor(() => expect(names).toEqual(["someone-else"]));
+  expect(unregister).toHaveBeenCalled();
+  expect(other).not.toHaveBeenCalled();
+  expect(register).not.toHaveBeenCalled();
+});
+
+it.each([true, false])("tells the app whether a saved plan exists (%s), and nothing else", async saved => {
+  const { OfflineReading } = await import("@/components/OfflineReading");
+  const { serviceWorker } = serviceWorkers();
+  const setPlanSaved = vi.fn(async () => {});
+  vi.stubGlobal("navigator", { userAgent: APP, serviceWorker });
+  vi.stubGlobal("location", new URL(origin + "/sign-in"));
+  const match = vi.fn(async (_url: string, _options: object) => saved ? new Response("plan") : undefined);
+  vi.stubGlobal("caches", { match });
+  appWindow({ setPlanSaved });
+  page.path = "/sign-in";
+  renderToStaticMarkup(<OfflineReading web={false} app={["/library/household"]} />);
+  await vi.waitFor(() => expect(setPlanSaved).toHaveBeenCalledWith({ saved }));
+  expect(match).toHaveBeenCalledWith(origin + "/library/household", { cacheName: "kw-offline-app-v1" });
+  page.timers.forEach(fn => fn()); // The second look after this visit's save.
+  await vi.waitFor(() => expect(setPlanSaved).toHaveBeenCalledTimes(2));
+});
+
+it("in the app, Help and every /emergency link open the bundled contacts; other links and older apps are left alone", async () => {
+  class FakeElement { constructor(public link: unknown) {} closest() { return this.link; } }
+  class FakeAnchor { constructor(public href: string) {} }
+  vi.stubGlobal("Element", FakeElement);
+  vi.stubGlobal("HTMLAnchorElement", FakeAnchor);
+  vi.stubGlobal("location", new URL(origin + "/library/household"));
+  const openEmergency = vi.fn(async () => {});
+  const { emergencyClick } = await import("@/components/StoreTabs");
+  const click = (href: string | null, fields: object = {}) => {
+    const event = { button: 0, defaultPrevented: false, preventDefault: vi.fn(), ...fields,
+      target: new FakeElement(href === null ? null : new FakeAnchor(new URL(href, origin).href)) };
+    emergencyClick(event as unknown as MouseEvent);
+    return event.preventDefault;
+  };
+  appWindow({ openEmergency });
+  for (const href of ["/emergency", "/emergency/", origin + "/emergency"]) expect(click(href), href).toHaveBeenCalled();
+  expect(openEmergency).toHaveBeenCalledTimes(3);
+  for (const href of ["/emergency?from=x", "/emergency-extra", "/first-hour", "https://elsewhere.test/emergency", null]) {
+    expect(click(href), String(href)).not.toHaveBeenCalled();
+  }
+  expect(click("/emergency", { defaultPrevented: true })).not.toHaveBeenCalled(); // The Help tab's own handler ran.
+  appWindow({}); // An older app without the native method keeps the website page.
+  expect(click("/emergency")).not.toHaveBeenCalled();
+  expect(openEmergency).toHaveBeenCalledTimes(3);
 });

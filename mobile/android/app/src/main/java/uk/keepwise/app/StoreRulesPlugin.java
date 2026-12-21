@@ -77,6 +77,32 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
+    // Help from any website page opens the bundled contacts, which work with no connection.
+    @PluginMethod
+    public void openEmergency(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
+        });
+    }
+
+    // A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
+    private static final String PLAN_SAVED = "kw.planSaved";
+
+    @PluginMethod
+    public void setPlanSaved(PluginCall call) {
+        boolean saved = Boolean.TRUE.equals(call.getBoolean("saved"));
+        getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).edit().putBoolean(PLAN_SAVED, saved).apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void planSaved(PluginCall call) {
+        JSObject result = new JSObject();
+        result.put("saved", getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).getBoolean(PLAN_SAVED, false));
+        call.resolve(result);
+    }
+
     @Override public Boolean shouldOverrideLoad(Uri url) {
         String target = url == null ? null : url.toString();
         if (StoreRules.isBlocked(target)) return Boolean.TRUE;

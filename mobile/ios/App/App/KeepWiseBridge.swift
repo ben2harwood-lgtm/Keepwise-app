@@ -424,7 +424,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setPlanSaved", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func openHome(_ call: CAPPluginCall) {
@@ -450,6 +453,28 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             self.supersedeQueuedLock()
             webView.load(URLRequest(url: target))
         }
+    }
+
+    /// Help from any website page opens the bundled contacts, which work with no connection.
+    @objc func openEmergency(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let bridge = self?.bridge, let webView = bridge.webView else {
+                call.reject("Web view unavailable")
+                return
+            }
+            call.resolve()
+            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html")))
+        }
+    }
+
+    /// A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
+    @objc func setPlanSaved(_ call: CAPPluginCall) {
+        UserDefaults.standard.set(call.getBool("saved") == true, forKey: "kw.planSaved")
+        call.resolve()
+    }
+
+    @objc func planSaved(_ call: CAPPluginCall) {
+        call.resolve(["saved": UserDefaults.standard.bool(forKey: "kw.planSaved")])
     }
 
     private let preference = "kw.lockDisabled"

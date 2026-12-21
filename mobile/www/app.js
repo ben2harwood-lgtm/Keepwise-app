@@ -8,8 +8,10 @@
 
   var accounts = window.KW_ACCOUNTS === true;
   // A4: the site keeps the household plan for offline use, so its link may stay live with no connection.
+  // Only once the website has told the app it holds a saved plan (StoreRules.planSaved); unknown means no.
   var planOffline = accounts && window.KW_PLAN_OFFLINE === true;
-  function offlineOk(a) { return planOffline && a.hasAttribute("data-offline-plan"); }
+  var planSaved = false;
+  function offlineOk(a) { return planOffline && planSaved && a.hasAttribute("data-offline-plan"); }
   document.querySelectorAll("[data-account]").forEach(function (item) { item.hidden = !accounts; });
   var siteLinks = document.querySelectorAll("[data-site]");
   function updateConnection() {
@@ -38,6 +40,13 @@
   window.addEventListener("offline", updateConnection);
   window.addEventListener("pageshow", updateConnection);
   updateConnection();
+  var rules = planOffline && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StoreRules;
+  if (rules && typeof rules.planSaved === "function") {
+    Promise.resolve().then(function () { return rules.planSaved(); }).then(function (result) {
+      planSaved = !!result && result.saved === true;
+      updateConnection();
+    }, function () { /* Unknown: the Plan link stays offline-disabled. */ });
+  }
   if (!document.getElementById("checker-soon-note")) return; // Everything below is home-only.
 
   // Keep the form out of the OFF document, even before scripts run.
