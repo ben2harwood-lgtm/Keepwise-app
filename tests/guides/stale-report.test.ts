@@ -15,7 +15,7 @@ describe("editorial calendar", () => {
     ["Setup guide", 90, "2027-03-12", 4],
     ["Scam guide", 90, "2027-03-12", 4],
     ["AI guide", 60, "2027-02-10", 6],
-    ["Family guide", 180, "2027-06-10", 2],
+    ["Family guide", 90, "2027-03-12", 4],
   ] as const)("plans the %s window and recurring checks", (kind, windowDays, dueOn, checks) => {
     expect(schedule({ ...article, kind }, "2026-12-13")).toMatchObject({ windowDays, dueOn, checks, status: "Upcoming" });
   });
@@ -28,8 +28,9 @@ describe("editorial calendar", () => {
   });
 
   it("excludes a check exactly 365 days away and leaves unknown dates unscheduled", () => {
-    const guide = { ...article, kind: "Family guide", updatedAt: "2026-06-21" };
-    expect(schedule(guide, "2026-12-13")).toMatchObject({ dueOn: "2026-12-18", checks: 2 });
+    // Family guides are rechecked within 90 days (Astra round 6, B4): the fifth check lands exactly 365 days away.
+    const guide = { ...article, kind: "Family guide", updatedAt: "2026-09-19" };
+    expect(schedule(guide, "2026-12-13")).toMatchObject({ dueOn: "2026-12-18", checks: 4 });
     for (const updatedAt of ["", "2026-02-30"]) {
       expect(schedule({ ...guide, updatedAt }, "2026-12-13")).toMatchObject({ status: "UNKNOWN", dueOn: null, checks: 0 });
     }
@@ -99,7 +100,7 @@ describe("editorial calendar", () => {
   it("flags an open change and a failed fetch even before the next deadline", () => {
     const pages = ["/guides/ai-chatbots"];
     const url = "https://example.org/source";
-    const on = "2026-12-15";
+    const on = "2026-12-21"; // After the guide's 20 Dec full source check, so the check is in its window.
     vi.spyOn(watch, "getRechecks").mockReturnValue([{ pages, url, raisedOn: on, bits: 10, reason: "changed" }]);
     vi.spyOn(watch, "getLastWatchRun").mockReturnValue({
       on, total: 2, firstRecorded: 0, compared: 1, failures: [{ pages, url: url + "2", status: 404 }], lastSuccessOn: null,

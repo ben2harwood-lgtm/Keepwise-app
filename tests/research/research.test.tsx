@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, CHECKED_LINES, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -97,6 +97,11 @@ describe("library data", () => {
     expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "not-opened")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
     expect(checkedLine({ ...base, checks: [k("claude", "not-opened")] })).toBe("No successful source check is recorded. No human source check is recorded.");
     expect(checkedLine({ ...base, checks: [] })).toBe("No successful source check is recorded. No human source check is recorded.");
+    // Every line it can print for up to five checks is written out, so each can be registered (Astra round 6, B5).
+    for (let n = 0; n <= 5; n++) for (const second of [false, true]) {
+      const checks = Array.from({ length: n }, (_, i) => k(second && i === 0 ? "astra" : "claude", "matches"));
+      expect(CHECKED_LINES as readonly string[]).toContain(checkedLine({ ...base, checks }));
+    }
     expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toBe("Ben checked this against the source on 2026-12-12.");
   });
 });

@@ -29,7 +29,8 @@ vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
 
 const original = claims.slice();
 const today = new Date().toISOString().slice(0, 10);
-const guide = getGuides()[0];
+// A guide with no recorded full source check: the checked-date lines are tested separately below.
+const guide = { ...getGuides()[0], sourcesCheckedOn: undefined };
 const headline = "Built by an educator and a father, for families facing the AI age.";
 
 afterEach(() => {

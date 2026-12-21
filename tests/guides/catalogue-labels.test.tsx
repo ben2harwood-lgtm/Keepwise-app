@@ -114,7 +114,8 @@ describe("catalogue evidence labels", () => {
     const stop = { id: "CLM-9102", wording: "Stop.", status: "pending-ben", sources: ["x"], surfaces: ["/elsewhere"] };
     expect(checkRenderedClaims("/somewhere", "Stop.\nKeep going", [stop]).join("\n")).toContain("CLM-9102 is pending-ben");
     const label = { id: "CLM-9103", wording: "Official help", status: "pending-ben", sources: ["x"], surfaces: ["/elsewhere"] };
-    expect(checkRenderedClaims("/somewhere", "Official help\nKeep going", [label])).toEqual([]);
+    // A pending short label standing alone as its own block is public copy, so it fails too (Astra round 6, B5).
+    expect(checkRenderedClaims("/somewhere", "Official help\nKeep going", [label]).join("\n")).toContain("CLM-9103 is pending-ben");
   });
 
   it("joins inline markup without adding spaces and breaks lines at blocks", () => {
@@ -153,13 +154,14 @@ describe("catalogue evidence labels", () => {
     const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
     const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
     const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
-    const checked = html.split("Checked against</h2>")[1].split("</ul>")[0];
+    // "Checked against" needs a recorded full source check; otherwise the dated list is "Sources consulted" (Astra round 6, B4).
+    const checked = html.split(/(?:Checked against|Sources consulted)<\/h2>/)[1].split("</ul>")[0];
     expect(checked).toContain(dated.url);
     expect(checked).not.toContain(help.url);
     expect(checked).not.toContain(later.url);
     const undated = await renderGuide({ ...roblox, sourceLinks: [help, later] });
     expect(undated).toContain(later.url);
-    expect(undated).not.toMatch(/Checked against|Source consulted|Device-tested/);
+    expect(undated).not.toMatch(/Checked against|Sources? consulted<|Device-tested/);
   });
 
   it("ties each dated source to the recorded audit and makes no current device claim", () => {
@@ -185,17 +187,18 @@ describe("catalogue evidence labels", () => {
       const finalUrl = repair.match(/\((https:[^)]+)\)/)![1];
       for (const slug of guides.replace(/`/g, "").split(", ")) {
         const links = getGuide(slug)!.sourceLinks;
-        expect(links.find(s => s.url === finalUrl)?.consultedOn, `${slug} ${finalUrl}`).toBe("2026-12-12");
+        // The 12 Dec repair, or a later full source review (20 Dec) that consulted the same final page again.
+        expect(links.find(s => s.url === finalUrl)?.consultedOn ?? "", `${slug} ${finalUrl}`).toMatch(/^2026-12-(12|20)$/);
         if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);
       }
     }
   });
 
-  it("keeps the UK Xbox link undated when only the US page opened", async () => {
+  it("dates the UK Xbox link only once the UK page itself was opened (20 Dec full source review)", async () => {
     const guide = getGuide("game-consoles")!;
-    const [checked, further] = (await renderGuide(guide)).split("Further reading</h2>");
-    expect(checked).not.toContain("www.xbox.com/en-GB/family-hub");
-    expect(further).toContain("www.xbox.com/en-GB/family-hub");
+    expect(guide.sourceLinks.find((s) => s.url === "https://www.xbox.com/en-GB/family-hub")?.consultedOn).toBe("2026-12-20");
+    const [checked] = (await renderGuide(guide)).split("Further reading</h2>");
+    expect(checked).toContain("www.xbox.com/en-GB/family-hub");
     expect(guide.summary + guide.body).not.toMatch(/console has a free family app/i);
   });
 
@@ -207,7 +210,7 @@ describe("catalogue evidence labels", () => {
 
   it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
     const guide = getGuide("steam-families")!;
-    const [intro, sources] = (await renderGuide(guide)).split("Checked against</h2>");
+    const [intro, sources] = (await renderGuide(guide)).split(/(?:Checked against|Sources consulted)<\/h2>/);
     const [checked, further] = sources.split("Further reading</h2>");
     expect(intro).toContain("Pointer to the maker’s help");
     expect(intro).toContain("help.steampowered.com");

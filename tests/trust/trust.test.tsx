@@ -26,7 +26,7 @@ describe("freshness", () => {
   it("uses each kind's window, with a default", () => {
     expect(windowFor("Setup guide")).toBe(90);
     expect(windowFor("AI guide")).toBe(60);
-    expect(windowFor("Family guide")).toBe(180);
+    expect(windowFor("Family guide")).toBe(90);
     expect(windowFor("Something new")).toBe(DEFAULT_FRESHNESS_DAYS);
   });
 

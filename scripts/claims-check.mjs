@@ -59,7 +59,11 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     if (c.records !== undefined) {
       if (!Array.isArray(c.records) || c.records.length === 0) problems.push(`${at}: records must list at least one record id`);
       else if (c.status !== "withdrawn") {
-        const texts = (c.sources ?? []).map((file) => join(root, file)).filter(existsSync).map((path) => readFileSync(path, "utf8"));
+        // A line the card template writes for each record (the check line, what the reviewer read) is sourced to the
+        // template, lib/research/library.ts; its records then live in the record-bound library files (Astra round 6, B5).
+        const recordFiles = (c.sources ?? []).includes("lib/research/library.ts")
+          ? ["content/research/library/official-help.json", "content/research/library/answer-bank-studies.json"] : [];
+        const texts = [...(c.sources ?? []), ...recordFiles].map((file) => join(root, file)).filter(existsSync).map((path) => readFileSync(path, "utf8"));
         for (const id of c.records) if (!texts.some((t) => t.includes(`"id": "${id}"`))) problems.push(`${at}: record ${id} is not in its source files`);
       }
     }

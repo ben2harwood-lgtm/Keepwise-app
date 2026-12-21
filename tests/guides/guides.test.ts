@@ -40,7 +40,8 @@ describe("free guides", () => {
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
       expect(before).not.toMatch(/screenshot|keep the evidence/i);
-      expect(after).toMatch(/(?:Note usernames and links instead|Write down the account name and link only)\..*For text-only messages[^.]*no image visible, take screenshots/s);
+      // Round 6 (B2): don't ask for a copy, and note the account and link only without opening the image.
+      expect(after).toMatch(/Don&#x27;t ask for a copy\. Note the account and link only if you can do that without opening the image\..*For text-only messages[^.]*no image visible, take screenshots/s);
     }
   });
 

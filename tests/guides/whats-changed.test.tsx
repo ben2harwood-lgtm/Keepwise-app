@@ -17,6 +17,14 @@ import * as corrections from "../../lib/trust/corrections";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+// The member page's rewritten lines (Astra round 6, B4) show only once Ben signs them off. These tests check the page
+// as it will be after that sign-off, so they approve exactly those template lines and nothing else.
+vi.mock("../../content/claims/register.json", async (importOriginal) => {
+  const m = await importOriginal<{ claims: { sources?: string[]; owner?: string; status: string }[] }>();
+  const claims = m.claims.map((c) => c.owner === "KW-TRUST-A" && c.sources?.includes("components/guides/MemberGuideChanges.tsx")
+    ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-01" } : c);
+  return { claims, default: { claims } };
+});
 const entries = vi.hoisted(() => [] as corrections.Correction[]);
 vi.mock("../../content/corrections/log.json", () => ({ default: { entries } }));
 
@@ -190,9 +198,10 @@ describe("member guide changes", () => {
     entries.push({ ...householdCorrection, fixedOn: "2027-02-11" });
     const html = await renderChanges();
     expect(html).toContain("haven’t corrected or withdrawn");
-    expect(html).toContain('Our next guide check is due on <time dateTime="2027-02-10">10 February 2027</time> for <strong>AI and homework</strong>');
+    // An overdue check comes before a future one (Astra round 6, B4).
+    expect(html).toContain('Our check was due on <time dateTime="2027-02-08">8 February 2027</time> for <strong>Already overdue</strong>');
     expect(html).not.toContain(householdCorrection.what);
-    expect(html).not.toContain("Already overdue");
+    expect(html).not.toContain("AI and homework</strong>");
   });
 
   it("does not invent a date when there are no recorded checks", async () => {

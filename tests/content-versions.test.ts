@@ -16,6 +16,7 @@ const UPDATED_2026_12_20 = [
   "content/playbooks/gambling-loot-boxes.mdx", "content/currency/whats-changing.mdx",
   "content/platforms/ai-chatbots.mdx", "content/platforms/fortnite.mdx", "content/platforms/game-consoles.mdx", "content/platforms/google-family-link.mdx",
   "content/platforms/minecraft.mdx", "content/platforms/school-devices.mdx", "content/platforms/steam.mdx",
+  "content/playbooks/cyberbullying.mdx",
 ];
 const UPDATED_2026_12_11 = [
   "content/agebands/5-10.mdx", "content/agebands/11-12.mdx", "content/agebands/13-14.mdx", "content/agebands/15-16.mdx", "content/playbooks/age-up-cards.mdx",

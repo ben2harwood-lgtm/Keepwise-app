@@ -652,6 +652,23 @@ export function benCheckedAll(d: Digest): boolean {
   return ids.length > 0 && d.answers.every((a) => a.claims.length > 0) && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
 }
 
+/**
+ * Every check line a card can print for up to five checks, written out in full so that each one can be registered
+ * and approved like any other line (Astra round 6, B5). checkedLine() must only ever return one of these.
+ */
+export const CHECKED_LINES = [
+  "No successful source check is recorded. No human source check is recorded.",
+  "One check by an AI reviewer. No human source check is recorded.",
+  "Two checks by the same AI reviewer. No human source check is recorded.",
+  "Three checks by the same AI reviewer. No human source check is recorded.",
+  "Four checks by the same AI reviewer. No human source check is recorded.",
+  "Five checks by the same AI reviewer. No human source check is recorded.",
+  "Two source checks by two different AI models. No human source check is recorded.",
+  "Three source checks by two different AI models. No human source check is recorded.",
+  "Four source checks by two different AI models. No human source check is recorded.",
+  "Five source checks by two different AI models. No human source check is recorded.",
+] as const;
+
 const COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const count = (n: number) => COUNT[n] ?? String(n);
 

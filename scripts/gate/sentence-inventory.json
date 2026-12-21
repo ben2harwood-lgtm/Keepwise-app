@@ -1,16 +1,8 @@
 {
   "$comment": "Copy files not yet registered sentence by sentence for every route they render on. Every other guide, platform and playbook is held to full sentence coverage by the rendered-claims check. This list may only shrink. Regenerate with care: a file leaves the list once every sentence is registered.",
   "notYetRegistered": [
-    "content/guides/ai-and-schoolwork.mdx",
     "content/guides/ai-companions.mdx",
     "content/guides/deepfake-of-your-child.mdx",
-    "content/guides/hacked-account-or-lost-phone.mdx",
-    "content/guides/hi-mum-texts.mdx",
-    "content/guides/nudify-apps.mdx",
-    "content/guides/parcel-texts.mdx",
-    "content/guides/tablets.mdx",
-    "content/guides/what-a-photo-gives-away.mdx",
-    "content/guides/windows-pc.mdx",
     "content/playbooks/age-up-cards.mdx",
     "content/playbooks/ai-companions.mdx",
     "content/playbooks/ai-nudify.mdx",

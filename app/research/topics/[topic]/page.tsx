@@ -86,7 +86,7 @@ export default async function TopicRoute({ params }: Props) {
                 ))}
                 {empty && <p className={styles.note}>No approved studies to show yet.</p>}
                 {/* No placeholder for a missing brief: without an approved summary the section shows findings only (Astra round 6, S7). */}
-                {!digest && !empty && lead.length === 0 && <p className={styles.note}>These pages explain rules and settings. They don&apos;t measure how well a setting works.</p>}
+                {!digest && !empty && lead.length === 0 && <p className={styles.note}>{"These pages explain rules and settings. They don't measure how well a setting works."}</p>}
                 {digest && <p className={styles.note}>Applies to: {digest.appliesTo}</p>}
               </section>
 
