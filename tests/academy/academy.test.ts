@@ -79,10 +79,10 @@ describe("academy progress record", () => {
 });
 
 describe("academy tracks", () => {
-  it("has a track for each age band from 8 to 18, and adults, with four activities each", () => {
+  it("has a track for each age band from 8 to 18, and adults, with at least four activities each", () => {
     expect(TRACKS.map((t) => t.id)).toEqual([...TRACK_IDS]);
     expect(TRACKS.filter((t) => t.band).map((t) => t.band)).toEqual(["5-10", "11-12", "13-14", "15-16", "17-18"]);
-    for (const t of TRACKS) expect(t.activities, t.id).toHaveLength(4);
+    for (const t of TRACKS) expect(t.activities.length, t.id).toBeGreaterThanOrEqual(4);
     expect(new Set(ACTIVITY_KEYS).size).toBe(ACTIVITY_KEYS.length);
   });
 
@@ -143,6 +143,24 @@ describe("academy tracks", () => {
     const answers = paper.split("Answers</h3>")[1];
     expect(answers).toContain(backup);
     expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
+  });
+
+  it("changes the email password with the provider before saving it in the manager", () => {
+    const { mission } = findActivity("adults", "one-password-each")!.activity;
+    const change = mission.steps.findIndex((step) => /email provider’s (app|website).*change your email password/i.test(step));
+    expect(change).toBeGreaterThanOrEqual(0);
+    expect(mission.steps[change + 1]).toMatch(/save the new password in your password manager/i);
+  });
+
+  it("marks the spare tablet dependent because signing in now needs the lost phone", () => {
+    const { track, activity } = findActivity("adults", "circular-recovery")!;
+    const tablet = activityRoute(track, activity).steps.find((step) => step.title === "A spare device");
+    if (tablet?.kind !== "choice") throw new Error("Missing spare device choice");
+
+    expect(tablet.lead).toMatch(/tablet is signed out.*sign in now.*needs a code sent to the lost phone/i);
+    expect(tablet.options.filter((option) => option.outcome === "next").map((option) => option.label))
+      .toEqual([expect.stringMatching(/mark the tablet as dependent/i)]);
+    expect(tablet.options.find((option) => option.outcome === "stay")?.feedback).toMatch(/needs the code/i);
   });
 
   it("asks for a retry for a screenshot of J and accepts telling a grown-up without a copy", () => {
