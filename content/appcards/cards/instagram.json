@@ -1,0 +1,47 @@
+{
+  "slug": "instagram",
+  "name": "Instagram",
+  "kind": "social",
+  "whatItIs": "Photos, short videos (Reels) and messages, with AI features including chats with AI.",
+  "whoUsesIt": "Anyone 13 or over can have an account. Teens are put into a Teen Account with stricter settings.",
+  "settings": [
+    {
+      "name": "Teen Account defaults",
+      "where": "Set by the date of birth on the account",
+      "what": "A private account, messages only from people they follow or are connected to, tags and mentions only from people they follow, content in line with a 13+ setting, and Sleep Mode from 10pm to 7am. Under 16s need a parent's permission to change these.",
+      "sources": ["meta-family-center-instagram"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Supervision",
+      "where": "Your own Instagram account, Settings, Family Center",
+      "what": "You can see who they have messaged in the past week (not what was said), set a daily time limit and block the app at night.",
+      "sources": ["meta-family-center-instagram"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Limited Content",
+      "where": "Supervision settings",
+      "what": "A stricter setting with fewer posts shown and no comments.",
+      "sources": ["meta-family-center-instagram"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Who follows you, and would you know each of them in real life?",
+    "What is fine to post, and what would give away where you are?",
+    "If someone asks for photos, personal details, money, a login code or to move to another app, what will you do?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "meta-family-center-instagram",
+      "title": "Meta Family Center: Instagram",
+      "publisher": "Meta",
+      "url": "https://familycenter.meta.com/uk/our-products/instagram/",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/instagram-teen-accounts.mdx"
+    }
+  ]
+}

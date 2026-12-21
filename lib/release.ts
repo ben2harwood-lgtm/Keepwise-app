@@ -41,6 +41,8 @@ export function pricingShown(release: string | undefined = process.env.KEEPWISE_
 export function isFreeSitePath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true;
+  if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
+  if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures
   if (FREE_SITE_PREFIXES.some((p) => path.startsWith(`${p}/`) && /^\/[a-z0-9/-]+$/.test(path))) return true;
   return (FREE_SITE_PATHS as readonly string[]).includes(path);
 }

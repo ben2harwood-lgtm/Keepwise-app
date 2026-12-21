@@ -1,3 +1,4 @@
+import { supportedRelease } from "../../lib/account-release.mjs";
 import assert from "node:assert/strict";
 import { sitemapPaths } from "../../app/sitemap";
 import { isLaunchPath, LAUNCH_PATHS } from "../../lib/launch";
@@ -6,7 +7,7 @@ import { publicRoutes } from "./rendered-claims.mjs";
 
 // Compare Next's compiled flags with the requested build before opening the browser.
 export function releaseWalk(release: string | undefined, env: Record<string, string>, prerendered: object) {
-  assert(release === "r0" || release === "r1", "Expected an explicit r0 or r1 build");
+  assert(supportedRelease(release), "Expected an explicit r0 or r1 build");
   assert.equal(env.KEEPWISE_RELEASE, release);
   for (const flag of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"]) assert.equal(env[flag], "", flag);
   assert(!isLaunchPath("/request-check"), "Request checker must stay closed");

@@ -26,6 +26,8 @@ export const EXACT_ONLY: readonly string[] = ["/", "/library", "/api/billing/che
 export function isLaunchPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true; // root static files only
+  if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
+  if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));

@@ -16,11 +16,13 @@ export function Tag({ f }: { f: DisplayStatus }) {
 }
 
 /** Fear-led "why now" band. Only claims from content/claims/register.json; the figure is CLM-008. */
-export function WhyNow() {
+/** tone "light" sets the band on a light field, for pages where it would otherwise follow another deep band. */
+export function WhyNow({ tone = "deep" }: { tone?: "deep" | "light" }) {
+  const look = tone === "light" ? "kw-mk-why kw-mk-why--light kw-field--check" : "kw-mk-why kw-deep kw-deep--band";
   return (
-    <section className="kw-mk-why" aria-labelledby="kw-why-title">
+    <section className={look} aria-labelledby="kw-why-title">
       <div className="container">
-        <p className="kw-home-label kw-home-label--on-dark">Why now</p>
+        <p className="kw-kicker">Why now</p>
         <h2 id="kw-why-title" className="kw-mk-why__title">The scams changed. Most family rules didn&apos;t.</h2>
         <div className="kw-mk-why__grid">
           <div>

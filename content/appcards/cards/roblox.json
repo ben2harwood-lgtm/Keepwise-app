@@ -1,0 +1,54 @@
+{
+  "slug": "roblox",
+  "name": "Roblox",
+  "kind": "game",
+  "whatItIs": "A platform of games made by other users, with chat and an in-game currency, Robux, that costs real money.",
+  "whoUsesIt": "Children from 5 upwards. Roblox places each user in an age group (5 to 8, 9 to 15, 16 and over) after an age check, and chat follows that group.",
+  "settings": [
+    {
+      "name": "Link a parent account",
+      "where": "Your child's Roblox settings, then Parental Controls",
+      "what": "Roblox says a linked parent can see games, playtime and friends, set screen time and spending limits, block or allow games and friends, and manage chat.",
+      "sources": ["roblox-kids-select"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Age group and birthdate",
+      "where": "Parental Controls",
+      "what": "If the age check puts your child in the wrong group, a linked parent can correct the birthdate once.",
+      "sources": ["roblox-kids-select"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Who they can chat with",
+      "where": "Parental Controls",
+      "what": "Chat depends on the age group. For ages 5 to 8 chat is off unless a linked parent allows it where available. From 13, age-checked users can add Trusted Connections.",
+      "sources": ["roblox-kids-select"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Monthly spend limit",
+      "where": "Parental Controls",
+      "what": "Sets a monthly limit on spending. Robux from an app store also goes through that store's approvals.",
+      "sources": ["roblox-kids-select"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Who do you chat with on Roblox, and how do you know them?",
+    "If someone in a game asks for Robux, a password, a photo or to move to another app, what will you do?",
+    "Which games do you like most, and can you show me one?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "roblox-kids-select",
+      "title": "What families should know about Roblox Kids and Roblox Select",
+      "publisher": "Roblox",
+      "url": "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/roblox-chat-and-spending.mdx"
+    }
+  ]
+}
