@@ -5,10 +5,10 @@
  * latest from another adult. Pure and deterministic. The result is re-read with Team 3's strict
  * readers; if it fails, the remote record is kept whole and the screen says so.
  */
-import { readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
+import { checkSubject, readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, withoutTrusted, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
 
 export interface SyncedHousehold { map: StoredMap; marks: StoredMarks }
-export type Notice = "person-kept-theirs" | "kept-theirs";
+export type Notice = "mode-conflict" | "person-kept-theirs" | "kept-theirs";
 /** `renames` lists this browser's own additions that moved to a fresh id (from, to), in order. */
 export interface Merged { value: SyncedHousehold; notices: Notice[]; renames: Array<[string, string]> }
 
@@ -66,6 +66,7 @@ function renumber(value: SyncedHousehold, from: string, to: string): SyncedHouse
   const map = { ...value.map } as StoredMap & { log?: string[] };
   map.people = value.map.people.map((person) => ({
     ...person, id: link(person.id), recovery: link(person.recovery), checksWith: link(person.checksWith),
+    ...(person.trusted ? { trusted: person.trusted.map(link) } : {}),
   }));
   if (Array.isArray(map.log)) map.log = map.log.map(swap);
   const marks: Record<string, string> = {};
@@ -162,9 +163,11 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   }
   const ids = new Set<string>(people.map(({ id }) => id));
   const present = (text: string) => personsIn(text).every((id) => ids.has(id));
+  // A trusted grown-up removed by either side leaves every child's list (an emptied list is dropped).
+  const grownUps = new Set<string>(people.filter(({ role }) => role !== "child").map(({ id }) => id));
   for (const [index, person] of people.entries()) {
     people[index] = {
-      ...person,
+      ...withoutTrusted(person, (t) => !isPersonId(t) || grownUps.has(t)),
       recovery: isPersonId(person.recovery) && !ids.has(person.recovery) ? "unsure" : person.recovery,
       checksWith: isPersonId(person.checksWith) && !ids.has(person.checksWith) ? "unsure" : person.checksWith,
     };
@@ -175,6 +178,10 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   for (const key of keys) {
     const at = (value: SyncedHousehold) => (value.map as Record<string, unknown>)[key];
     if (key === "people") map.people = people;
+    else if (key === "free") {
+      const free = mergeSet(b.map.free ?? [], local.map.free ?? [], remote.map.free ?? []);
+      if (free.length) map.free = free;
+    }
     else if (key === "shared") map.shared = mergeSet(b.map.shared, local.map.shared, remote.map.shared);
     else if (key === "checkIns") map.checkIns = [...new Set([...local.map.checkIns, ...remote.map.checkIns])].sort().slice(-MAX_CHECK_INS);
     else if (key === "madeOn") map.madeOn = [local.map.madeOn, remote.map.madeOn].sort()[0];
@@ -186,23 +193,41 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
       if (kept.length) map.log = kept;
     } else {
       const merged = three(at(b), at(local), at(remote));
+      if (merged.clash && (key === "mode" || key === "times")) notices.add("mode-conflict");
       if (merged.value !== undefined) map[key] = merged.value;
     }
   }
 
+  const readMap = readHouseholdMap(map);
+  if (!readMap) return { value: theirs, notices: ["kept-theirs"], renames: [] };
   const marks: Record<string, string> = {};
   const [bm, lm, rm] = [b.marks.marks, local.marks.marks, remote.marks.marks];
   for (const key of new Set([...Object.keys(rm), ...Object.keys(lm)])) {
     if (!present(key)) continue;
-    const merged = mergeMark(bm[key], lm[key], rm[key]);
+    const subject = checkSubject(readMap, key);
+    const matches = (branch: SyncedHousehold) => checkSubject(branch.map, key) === subject;
+    let merged = mergeMark(bm[key], lm[key], rm[key]);
+    if (!matches(local) || !matches(remote) || !matches(b)) {
+      // Never promote a tick or deferral from the other subject. Merge the owner independently.
+      const owner = three(readMark(bm[key])?.owner, readMark(lm[key])?.owner, readMark(rm[key])?.owner).value;
+      // Two same-day replacements can return to the original model. A later explicit
+      // reopen is a reset, never evidence of completion on the other device.
+      const winner = readMark(merged);
+      const evidence = matches(local) && matches(remote) ? mergeMark(undefined, lm[key], rm[key])
+        : matches(local) ? lm[key] : matches(remote) ? rm[key] : undefined;
+      const valid = readMark(evidence);
+      // A reset can invalidate both branches, but a deferral is specific to its own device.
+      merged = writeMark(winner?.reopen && !winner.done
+        ? { reopen: winner.reopen, until: valid?.until, owner }
+        : { ...valid, owner }) || undefined;
+    }
     if (merged === undefined) continue;
     const owner = /@(p\d+)$/.exec(merged)?.[1];
     marks[key] = owner && !ids.has(owner) ? merged.slice(0, -(owner.length + 1)) : merged;
     if (marks[key] === "") delete marks[key];
   }
 
-  const readMap = readHouseholdMap(map);
   const readMarks = readHouseholdMarks({ version: 1, marks });
-  if (!readMap || !readMarks) return { value: theirs, notices: ["kept-theirs"], renames: [] };
+  if (!readMarks) return { value: theirs, notices: ["kept-theirs"], renames: [] };
   return { value: { map: readMap, marks: readMarks }, notices: [...notices], renames };
 }

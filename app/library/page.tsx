@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AGE_BANDS, byType } from "@/lib/content";
@@ -11,6 +12,12 @@ import { RefundRequest } from "@/components/RefundRequest";
 import { refundablePurchase } from "@/lib/billing/refund";
 import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
+import { HouseholdGlance } from "@/components/household/HouseholdGlance";
+import { getMemberSchema } from "@/lib/member/content";
+import { approved } from "@/lib/household/copy";
+import { servedPath } from "@/lib/release";
+import { MEMBER_AREAS } from "@/lib/member/areas";
+import { childCardShown } from "@/lib/household/kids";
 
 export const metadata: Metadata = { title: "Guidance library" };
 
@@ -125,58 +132,22 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
   );
 }
 
-const FAMILY_ACTIONS = [
-  {
-    title: "Check something",
-    text: "Work through a decision about a new app or game.",
-    links: [
-      { href: "/library/tools/new-app-decision", label: "Check a new app or game" },
-      { href: "/library/tools", label: "Browse household tools" },
-    ],
-  },
-  {
-    title: "Set something up",
-    text: "Work through phone settings or find instructions for an app, device or console.",
-    links: [
-      { href: "/library/first-phone", label: "First-phone set-up" },
-      { href: "/library/platforms", label: "Find an app or device guide" },
-    ],
-  },
-  {
-    title: "Learn and practise",
-    text: "Take a short parent course or try a conversation with fictional replies.",
-    links: [
-      { href: "/library/courses", label: "Browse parent courses" },
-      { href: "/library/practice", label: "Practise a conversation" },
-    ],
-  },
-  {
-    title: "Our family plan",
-    text: "Open the household planner to see the progress saved in this browser.",
-    links: [{ href: "/library/household", label: "Open household planner" }],
-  },
-  {
-    title: "What’s changed",
-    text: "Read dated updates and see what you may want to check again.",
-    links: [{ href: "/library/whats-changing", label: "Read the updates" }],
-  },
-  {
-    title: "Get help",
-    text: "Find official help when something has happened or you’re worried about immediate harm.",
-    links: [{ href: "/emergency", label: "Find official help" }],
-  },
-];
-
-const MEMBER_CARDS = [
-  { href: "/plan", title: "Your plan" },
-  { href: "/library/first-phone", title: "Set-up steps" },
-  { href: "/library/first-phone/pack", title: "Your printable pack" },
-];
 
 /**
  * Show the same membership status as the plan, including the legacy one-off renewal window.
  * The refund request shows only during the promised UK refund window (KW-REFUND-REQ).
  */
+/** Decorative line icons for the member areas (stroke drawn in dashboard.module.css). */
+const AREA_ICONS: Record<string, ReactNode> = {
+  rhythm: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  devices: <><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></>,
+  ai: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />,
+  money: <><circle cx="12" cy="12" r="9" /><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v1.5M12 17v1.5" /></>,
+  growing: <path d="M5 19c0-6 3-10 9-11M14 8c0 4 2 6 5 6M14 8c-1 4-4 6-9 6" />,
+  household: <path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5" />,
+  help: <><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16v.5" /></>,
+};
+
 async function MemberHome() {
   const user = await getCurrentUser();
   const notice = await renewalNotice(user);
@@ -185,48 +156,43 @@ async function MemberHome() {
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
-          <h1 className="page-title">Your family dashboard</h1>
-          <Link href="/account">Your account</Link>
+          <h1 className={`page-title ${styles.title}`}>Your family dashboard</h1>
+          {servedPath("/account") && <Link href="/account">Your account</Link>}
         </div>
         {notice}
         <RefundRequest purchase={refund} />
 
-        <section className={`kw-glass ${styles.featured}`} aria-labelledby="household-heading" data-household-entry>
-          <div>
-            <h2 id="household-heading">Your household map</h2>
-            <p>Three questions draw your household: each person, their devices, apps and AI tools. Then you get this week’s three actions, kept current as things change.</p>
-          </div>
-          <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
-        </section>
-
-        <section className={`card ${styles.featured}`} aria-labelledby="first-phone-heading">
-          <div>
-            <h2 id="first-phone-heading">Setting up a first phone?</h2>
-            <p>Answer four questions, work through the settings together and print a checklist you can keep.</p>
-            <Link className={`button button-secondary ${styles.sample}`} href="/sample">Try a sample family plan</Link>
-          </div>
-          <nav aria-label="First-phone journey">
-            <ol>
-              {MEMBER_CARDS.map(({ href, title }) => (
-                <li key={href}><Link href={href}>{title}</Link></li>
-              ))}
-            </ol>
-          </nav>
-        </section>
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
 
         <EveningJourneys />
 
-        <div className="card-grid">
-          {FAMILY_ACTIONS.map(({ title, text, links }) => (
-            <article className={`card ${styles.action}`} key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
-              <ul>
-                {links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
+        {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
+          <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
+          <div className="card-grid">
+            {MEMBER_AREAS.map(({ id, title, text, links }) => {
+              const [primary, ...others] = links.filter(link => servedPath(link.href));
+              if (!primary) return null;
+              return <article className={`kw-glass ${styles.action} ${styles.area}`} key={id} aria-labelledby={`area-${id}`}>
+                <span className={styles.icon} aria-hidden="true"><svg viewBox="0 0 24 24">{AREA_ICONS[id]}</svg></span>
+                <h3 id={`area-${id}`}>{title}</h3>
+                <p>{text}</p>
+                <Link className={styles.primary} href={primary.href}>{primary.label}<span aria-hidden="true">→</span></Link>
+                {others.length > 0 && <details>
+                  <summary>More · {title}</summary>
+                  <ul>{others.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+                </details>}
+              </article>;
+            })}
+          </div>
+        </section> : <div className={styles.featured}>
+          {[
+            ["/plan", "Your plan"], ["/library/first-phone", "Set-up steps"],
+            ["/library/first-phone/pack", "Your printable pack"], ["/library/tools", "Browse household tools"],
+            ["/library/platforms", "Find an app or device guide"],
+            ["/library/courses", "Browse parent courses"], ["/library/practice", "Practise a conversation"],
+            ["/library/whats-changing", "Read the updates"], ["/emergency", "Find official help"],
+          ].map(([href, label]) => servedPath(href) && <Link key={href} href={href}>{label}</Link>)}
+        </div>}
       </div>
     </main>
   );
@@ -274,7 +240,7 @@ function LibrarySection({
 }
 
 function EveningJourneys() {
-  return <section className={`card ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
+  return <section className={`kw-glass ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
     <ul>
