@@ -335,6 +335,22 @@ describe("drill reminders", () => {
     expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drills[1], p_sent: true });
   });
 
+  it("keep a reminder open when the provider took it but the ledger could not record it", async () => {
+    const drill = crypto.randomUUID(), send = crypto.randomUUID();
+    mocks.rpc.mockImplementation(async (name: string) => name === "kw_circle2_due_reminders"
+      ? { data: [{ drill, lease: drill, reminder_id: drill, member: adult.id, email: "adult@example.test", due: "2026-12-19" }] }
+      : name === "kw_circle2_reminder_claim" ? { data: send, error: null }
+      : name === "kwn_finish" ? { data: null, error: { message: "down" } } : { data: null, error: null });
+    const s = sender();
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await sendDrillReminders({ rpc: mocks.rpc } as never, s, origin, { env: secret, limit: 5 }))
+      .toEqual({ due: 1, sent: 0, failed: 1 });
+    expect(s.send).toHaveBeenCalledTimes(1);
+    expect(mocks.rpc).toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drill, p_sent: false });
+    expect(mocks.rpc).not.toHaveBeenCalledWith("kw_circle2_reminder_done", { p_drill: drill, p_sent: true });
+    logged.mockRestore();
+  });
+
   it("run from the daily notices run, on the send run only, and only while the switch is on", async () => {
     const job = "j".repeat(40);
     vi.stubEnv("NOTICES_JOB_SECRET", job);

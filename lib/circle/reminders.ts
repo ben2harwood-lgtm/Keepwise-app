@@ -79,8 +79,11 @@ export async function sendDrillReminders(db: SupabaseClient, sender: EmailSender
         outcome = definitelyNotSent(error) ? "failed" : "unknown";
       }
       const { error: finishError } = await db.rpc("kwn_finish", { send: claim, outcome, provider, at: new Date().toISOString() });
-      if (finishError) console.error("circle_reminder_ledger_failed");
-      if (delivered && provider) {
+      // Until the ledger records the outcome, the reminder stays open: released below, so a later run claims the same
+      // ledger row again and resends under the same provider key (deduplicated), and the daily cap still counts it.
+      const recorded = !finishError;
+      if (!recorded) { console.error("circle_reminder_ledger_failed"); sent = false; }
+      if (recorded && delivered && provider) {
         const at = new Date().toISOString();
         await db.rpc("kwn_delivery_event", { provider, event: "sent", at });
         await db.rpc("kwn_delivery_event", { provider, event: "delivered", at });
