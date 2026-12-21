@@ -213,7 +213,7 @@ const AGES_11_12: Activity[] = [{
       hmm("Ask your friend to delete it", "That’s a good start. You can still tell a grown-up, even if they delete it."),
       ok("Tell a grown-up what you saw", "Yes. It’s harder when it’s a friend, and telling a grown-up is still right."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share the picture, and I tell a grown-up I trust.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share pictures or videos of them, and I tell a grown-up I trust.”"] },
     end("check the group settings on your messaging app together."),
   ],
   mission: { title: "Group chat settings, together", steps: [
@@ -424,7 +424,7 @@ const AGES_13_14: Activity[] = [{
     "Choose a time this week to open privacy settings on your main app with your adult nearby.",
     "Check who can see stories, posts and your friends list.",
     "Remove any followers you don’t actually know.",
-    "Agree one if-then: “If someone sends me a photo or message that isn’t theirs, then I don’t pass it on and I tell them why.”",
+    "Agree one if-then: “If someone sends me a photo, video or message that isn’t theirs, then I don’t pass it on and I tell them why.”",
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
   talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
 }, {
