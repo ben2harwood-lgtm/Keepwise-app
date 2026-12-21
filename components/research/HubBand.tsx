@@ -10,7 +10,7 @@ export function HubBand({ eyebrow, title, lede, aside, children }: {
   children?: React.ReactNode;
 }) {
   return (
-    <section className={styles.band}>
+    <section className={`${styles.band} kw-deep--under-header`}>
       <div className={`container ${styles.bandInner}`}>
         <div className={aside ? styles.bandSplit : undefined}>
           <div className={styles.bandText}>
