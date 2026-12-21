@@ -22181,6 +22181,118 @@
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
       "withdrawWhen": "The course wording, a number or opening hours change."
+    },
+    {
+      "id": "CLM-9035",
+      "wording": "If Kai won’t stop, move back, don’t film, and get a grown-up right away. If someone is badly hurt, call 999.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "999 for serious injury: North West Ambulance Service, “When to call 999”, found by the reviewer 2026-12-21. Moving back, not filming and getting an adult is KeepWise’s own judgement, with no official source.",
+      "scope": "Ages 11 to 12, the-dare-everyone-is-doing. A friend, Kai, is about to do a risky dare and no grown-up is near. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9036",
+      "wording": "If you’re in danger now, call 999. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "The signed-off KeepWise /emergency page: call 999 if a child is in immediate danger.",
+      "scope": "Ages 15 to 16, someone-posted-your-details. Your home address has been posted online after a row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9037",
+      "wording": "“Thank you for telling me. I can’t promise not to tell. Let’s find someone to help”",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC Learning, bullying page, read 2026-12-21, on informing parents and on 999. No official page the reviewer opened uses the words “do not promise”; judgement on that part.",
+      "scope": "Longer session for grandparents, ask-dont-fix. A grandchild says “Don’t tell Mum”. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9038",
+      "wording": "“If something worries me, then I tell their parents that day. If the worry is about someone at home, I call the NSPCC on 0808 800 5000. If a child is in danger now, I call 999.”",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday).",
+      "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9039",
+      "wording": "Show it to an adult at home or school today, and nobody else",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC Learning, same page, read 2026-12-21. “Nobody else” is KeepWise’s own judgement.",
+      "scope": "Longer session for teens, group-chat-screenshots. A friend, Kit, has sent a worrying message. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9040",
+      "wording": "if chat turns unkind, stop replying and tell a grown-up you trust. You don’t have to save anything. Just say what happened.",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10"
+      ],
+      "kind": "sources",
+      "evidence": "Childline, bullying and cyberbullying, read 2026-12-21: don’t reply, tell someone. Childline also suggests screenshots of unkind messages; the lesson takes that pressure off younger children on purpose.",
+      "scope": "Ages 8 to 10, someone-is-unkind-in-a-game. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9041",
+      "wording": "Don’t save the picture. Tell a grown-up what happened instead.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages.",
+      "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     }
   ]
 }
