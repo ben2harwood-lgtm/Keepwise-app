@@ -176,7 +176,16 @@ export function checkRenderedClaims(route, copy, claims, { unknownSentences = fa
         const end = start + raw.length;
         if (raw.split(" ").length < 2 || !/[a-z]/.test(raw)) continue;
         if (covered.some((c) => c.start <= start && end <= c.end)) continue;
-        if (covered.some((c) => c.start < end && start < c.end)) continue; // judged with its entry above
+        const overlapping = covered.filter((c) => c.start < end && start < c.end);
+        if (overlapping.length) {
+          // Partly covered: every letter or digit must sit inside some entry, so extending a registered label
+          // ("Official help" -> "Official help says to disable every restriction.") can't skip the gate.
+          const uncovered = [...text.slice(start, end)].some((ch, i) =>
+            /[\p{L}\p{N}]/u.test(ch) && !overlapping.some((c) => c.start <= start + i && start + i < c.end));
+          if (!uncovered) continue;
+          problems.push(`${route}: rendered sentence is only partly covered by entries for this route: "${raw}"`);
+          continue;
+        }
         problems.push(`${route}: rendered sentence has no entry for this route: "${raw}"`);
       }
       offset += block.length + 1;

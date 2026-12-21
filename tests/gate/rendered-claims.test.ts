@@ -214,6 +214,14 @@ describe("Astra round 6, B5: block boundaries, short commands and unknown senten
     expect(run("/guides/x", "Intro here.", list, true)).toEqual([]);
   });
 
+  it("doesn't let a registered label carry unregistered advice in the same sentence (Codex, PR 366)", () => {
+    const list = [entry("CLM-007", "Official help", "approved", ["/guides/[slug]"])];
+    expect(run("/guides/x", "Official help says to disable every restriction.", list, true))
+      .toEqual(['/guides/x: rendered sentence is only partly covered by entries for this route: "official help says to disable every restriction."']);
+    const both = [...list, entry("CLM-008", "says to disable every restriction.", "approved", ["/guides/[slug]"])];
+    expect(run("/guides/x", "Official help says to disable every restriction.", both, true)).toEqual([]);
+  });
+
   it("keeps the negative fixture: approved \"Never allow all purchases.\" doesn't cover \"Allow all purchases.\"", () => {
     const list = [entry("CLM-006", "Never allow all purchases.", "approved", ["/guides/x"])];
     expect(run("/guides/x", "Never allow all purchases.", list, true)).toEqual([]);
