@@ -105,7 +105,7 @@ describe("return state words", () => {
     expect(before).toContain("We practised together");
     expect(before).not.toMatch(/<input|<textarea|<select|Practised together on/);
     const after = relative(markDone(family, "practised:p4", 1, day));
-    for (const html of [before, after]) expect(html).toContain("Call back using a number you already know.");
+    for (const html of [before, after]) expect(html).toContain("Call back on a number you already know.");
     expect(after).toContain("Practised together on 11 December 2026");
     expect(after).not.toContain("We practised together");
   });

@@ -43,6 +43,8 @@ export function isLaunchPath(pathname: string): boolean {
   if (path === CHECKER_PATH || path.startsWith(`${CHECKER_PATH}/`) || OCR_ASSETS.includes(path)) {
     return CHECKER_OPEN; // the checker and its screenshot reader (scripts/check-anything/copy-ocr.mjs) open together
   }
+  if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
+  if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));

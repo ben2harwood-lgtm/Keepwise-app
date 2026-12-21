@@ -30,7 +30,7 @@ function home(saved = "off", overrides = {}, App) {
     addEventListener: listen,
     document: {
       addEventListener: listen, visibilityState: "visible",
-      getElementById(id) { return elements[id] ??= { addEventListener() {} }; },
+      getElementById(id) { return elements[id] ??= { addEventListener() {}, setAttribute(k, v) { this[k] = v; } }; },
       querySelectorAll(selector) { return selector === "[data-site]" ? [] : radios; },
     },
   });
@@ -39,7 +39,7 @@ function home(saved = "off", overrides = {}, App) {
     vm.runInContext(read("www/" + file), context);
   }
   return {
-    context, plugin, pending, events,
+    context, plugin, pending, events, elements,
     saved: () => saved,
     status: () => elements["remind-status"].textContent,
     choose(value) {
@@ -271,4 +271,21 @@ test("a retained tap and subsequent taps work in a non-home document with no hom
   assert.equal(opens, 1);
   tap({ notification: { id: 1005 } });
   assert.equal(opens, 2);
+});
+
+test("the ring counts calendar days to the first verified reminder and clears on revocation", async () => {
+  for (const choice of ["monthly", "quarterly"]) {
+    const app = home(choice);
+    await settle();
+    const date = app.pending.get(1001).schedule.at;
+    const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const days = (day(date) - day(new Date())) / 86400000;
+    assert.equal(app.elements["ring-count"].textContent, String(days));
+    assert.equal(app.elements["ring-unit"].textContent, days === 1 ? "day" : "days");
+    app.plugin.checkPermissions = async () => ({ display: "denied" });
+    app.events.visibilitychange();
+    await settle();
+    assert.equal(app.elements["ring-count"].textContent, "");
+    assert.equal(app.elements["ring-unit"].textContent, "");
+  }
 });

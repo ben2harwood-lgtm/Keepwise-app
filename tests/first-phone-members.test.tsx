@@ -1,3 +1,4 @@
+import { MEMBER_AREAS } from "../lib/member/areas";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -406,11 +407,14 @@ describe("member home and launch list", () => {
     expect(read("app/library/family-agreement/page.tsx")).toMatch(/requireLibraryAccess\(\)/);
   });
 
-  it("a member's /library shows three cards only, with the July hub left behind LAUNCH_ALL", () => {
+  it("a member's /library leads with the household, then every area, with the July hub left behind LAUNCH_ALL", () => {
     const src = read("app/library/page.tsx");
-    const home = src.slice(src.indexOf("const MEMBER_CARDS"), src.indexOf("function MemberHome"));
-    expect([...home.matchAll(/href: "([^"]+)"/g)].map((m) => m[1])).toEqual(["/plan", "/library/first-phone", "/library/first-phone/pack"]);
-    expect([...home.matchAll(/title: "([^"]+)"/g)].map((m) => m[1])).toEqual(["Your plan", "Set-up steps", "Your printable pack"]);
+    const home = src.slice(src.indexOf("async function MemberHome"), src.indexOf("function LibrarySection"));
+    expect(home.indexOf("<HouseholdGlance")).toBeGreaterThan(-1);
+    expect(home.indexOf("<HouseholdGlance")).toBeLessThan(home.indexOf("MEMBER_AREAS.map"));
+    // The first-phone journey stays one tap away from the member home.
+    const hrefs = MEMBER_AREAS.flatMap((area) => area.links.map((link) => link.href));
+    expect(hrefs).toEqual(expect.arrayContaining(["/plan", "/library/first-phone", "/library/first-phone/pack"]));
     const gate = 'if (process.env.LAUNCH_ALL !== "1") return <MemberHome />;';
     expect(src.indexOf(gate)).toBeGreaterThan(src.indexOf("canAccessLibrary())) return <LibraryLocked"));
     expect(src.indexOf(gate)).toBeLessThan(src.indexOf("const platforms = getPlatformCatalogue()"));
