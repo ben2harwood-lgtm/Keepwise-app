@@ -120,3 +120,34 @@ it("saves published course sessions only, as public copies", async () => {
   expect([...open.store.keys()]).toEqual(["https://family.test/course/a-source-can-exist", "https://family.test/course/a-source-can-exist/paper"]);
   expect(open.network).toHaveBeenCalledWith("https://family.test/course/a-source-can-exist", expect.objectContaining({ credentials: "omit" }));
 });
+
+it("forgetting progress also clears the number the app keeps for its home", async () => {
+  const { forgetCourseProgress } = await import("@/lib/course/progress");
+  const forgetCourse = vi.fn(async () => {});
+  vi.stubGlobal("window", { Capacitor: { Plugins: { StoreRules: { forgetCourse } } }, localStorage: { getItem: () => null } });
+  expect(forgetCourseProgress()).toBe(true);
+  expect(forgetCourse).toHaveBeenCalledOnce();
+  vi.stubGlobal("window", { localStorage: { getItem: () => null } });
+  expect(forgetCourseProgress()).toBe(true); // On the web there is nothing else to clear.
+});
+
+it("Help opens the bundled contacts in the app, and /emergency in older builds", async () => {
+  const { openEmergency } = await import("@/components/StoreTabs");
+  const help = vi.fn(async () => {});
+  const preventDefault = vi.fn();
+  vi.stubGlobal("window", { Capacitor: { Plugins: { StoreRules: { openEmergency: help } } } });
+  await openEmergency({ preventDefault });
+  expect(preventDefault).toHaveBeenCalledOnce();
+  expect(help).toHaveBeenCalledWith();
+  const older = vi.fn();
+  vi.stubGlobal("window", { Capacitor: { Plugins: { StoreRules: {} } } });
+  await openEmergency({ preventDefault: older });
+  expect(older).not.toHaveBeenCalled(); // The link's own href, /emergency, is followed.
+});
+
+it("leaves the web fonts to tokens.css, so the preloaded files are the ones used", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  expect(readFileSync("app/store-app.css", "utf8")).not.toMatch(/@font-face/);
+  expect(readFileSync("app/tokens.css", "utf8")).toMatch(/font-family: "Manrope";\s*src: url\("\/fonts\/manrope-var\.woff2"\)/);
+  for (const file of ["manrope-latin-var.woff2", "newsreader-latin-var.woff2"]) expect(existsSync("app/fonts/" + file)).toBe(false);
+});

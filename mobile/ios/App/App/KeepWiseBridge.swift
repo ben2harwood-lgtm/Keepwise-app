@@ -404,30 +404,42 @@ enum StoreRules {
     }
 }
 
+/// A6: the one course number the bundled home shows ("Continue where you left off"). 0 to 10 only, 0 = none.
+/// The website sets it when its Home tab opens the bundled home, and clears it when progress is forgotten.
+enum CourseResume {
+    static let key = "kw.course"
+    static var saved: Int {
+        let value = UserDefaults.standard.integer(forKey: key)
+        return (0...10).contains(value) ? value : 0
+    }
+    static func save(_ value: Int) {
+        if value >= 1 && value <= 10 { UserDefaults.standard.set(value, forKey: key) }
+        else { UserDefaults.standard.removeObject(forKey: key) }
+    }
+}
+
 @objc(StoreRulesPlugin)
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "openHome", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openEmergency", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "courseResume", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func openHome(_ call: CAPPluginCall) {
+        // A6: only a session number from 0 to 10 is kept, for the home's resume card. Never a URL.
+        if let course = call.getInt("course"), (0...10).contains(course) { CourseResume.save(course) }
         DispatchQueue.main.async { [weak self] in
             guard let bridge = self?.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
                 return
             }
-            // A6: only a session number from 0 to 10 passes, as a fragment the bundled home reads. Never a URL.
-            var home = URLComponents(url: bridge.config.appStartServerURL.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
-            if let course = call.getInt("course"), (0...10).contains(course) { home?.fragment = "course=\(course)" }
-            guard let target = home?.url else {
-                call.reject("Home unavailable")
-                return
-            }
             call.resolve()
-            webView.load(URLRequest(url: target))
+            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
         }
     }
 
@@ -441,6 +453,27 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             call.resolve()
             webView.load(URLRequest(url: target))
         }
+    }
+
+    /// Help from any website page opens the bundled contacts, which work with no connection.
+    @objc func openEmergency(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let bridge = self?.bridge, let webView = bridge.webView else {
+                call.reject("Web view unavailable")
+                return
+            }
+            call.resolve()
+            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("emergency.html")))
+        }
+    }
+
+    @objc func courseResume(_ call: CAPPluginCall) {
+        call.resolve(["course": CourseResume.saved])
+    }
+
+    @objc func forgetCourse(_ call: CAPPluginCall) {
+        CourseResume.save(0)
+        call.resolve()
     }
 
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
