@@ -95,7 +95,7 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
   "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
   "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
-  "authority-story": "Says it's from the police, a fraud team or tech support. Hang up and contact them on a number you find yourself.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. Hang up. On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer. Then contact them on a number you find yourself.",
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
@@ -595,7 +595,8 @@ function TrustedAdult() {
       <ul className={styles.report}>
         <li>You are not in trouble, and it is not your fault. Don&apos;t reply, and don&apos;t meet them.</li>
         <li>Tell a parent, carer, teacher or another adult you trust, today. Show them this message.</li>
-        <li>Keep the messages and screenshots. Don&apos;t delete them.</li>
+        <li>Keep the messages. Don&apos;t delete them.</li>
+        <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
         <li>Childline is free and private, any time: <strong>0800 1111</strong>. It won&apos;t show on a phone bill.</li>
         <li>Report it to the police&apos;s child protection team at <a href="https://www.ceop.police.uk/safety-centre/">CEOP</a>.</li>
         <li>If someone is in danger right now, call <strong>999</strong>.</li>
@@ -607,11 +608,11 @@ function TrustedAdult() {
 function ReportIt() {
   return (
     <>
+      <p className={styles.stepStrong}>Already paid or shared details? Call your bank on <strong>159</strong> now, then see <a href="/first-hour">the first hour after a scam</a>.</p>
       <h3 className={styles.h3}>Report it (optional)</h3>
       <ul className={styles.report}>
         <li>Scam text: forward it to <strong>7726</strong>, free on most UK networks.</li>
         <li>Scam email: forward it to <strong>report@phishing.gov.uk</strong>.</li>
-        <li>Already paid or shared details? Call your bank on <strong>159</strong> now, then see <a href="/first-hour">the first hour after a scam</a>.</li>
       </ul>
     </>
   );

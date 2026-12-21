@@ -10873,7 +10873,7 @@
       "withdrawWhen": "The checker inputs, limits or recommended action change."
     },
     {
-      "id": "CLM-025",
+      "id": "CLM-2025",
       "wording": "Ring your bank on the number on your card.",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
@@ -11207,6 +11207,48 @@
       "approvedBy": null,
       "approvedOn": null,
       "withdrawWhen": "Childline or CEOP details change, or the grooming wording changes."
+    },
+    {
+      "id": "CLM-2049",
+      "wording": "On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer. Then call them back on a number you already have, not one they gave you. For your bank, call 159 or the number on your card.",
+      "sources": ["features/check-anything/ui/next-step.ts"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 items 21 and 25: the calling-back ruling puts the wait or different-phone step before any callback or bank call. The first sentence is copied word for word from /first-hour (app/first-hour/page.tsx on ultimate). See tests/check-anything/results.test.tsx.",
+      "scope": "Do-this-now line in the call or voice note result, after \"Hang up, or don't reply to the voice note.\" (CLM-2030).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The calling-back ruling, the wait length or the 159 wording changes."
+    },
+    {
+      "id": "CLM-2050",
+      "wording": "Says it's from the police, a fraud team or tech support. Hang up. On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer. Then contact them on a number you find yourself.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 items 21 and 25: the calling-back ruling puts the wait or different-phone step before any callback or bank call. The first sentence is copied word for word from /first-hour (app/first-hour/page.tsx on ultimate). See tests/check-anything/results.test.tsx.",
+      "scope": "Signal line when a message or call claims to be the police, a fraud team or tech support.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "The calling-back ruling, the wait length or the authority-story signal changes."
+    },
+    {
+      "id": "CLM-2051",
+      "wording": "Keep the messages.",
+      "sources": ["components/check-anything/CheckAnything.tsx"],
+      "surfaces": ["/library/check"],
+      "kind": "boundary",
+      "evidence": "Emergency wording sign-off (21 Dec 2026), PR 312 note on the trusted-adult block: the old line said to keep screenshots, next to child sexual contact. It now keeps the messages only, followed by the /emergency line copied word for word: \"Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.\"",
+      "scope": "Trusted-adult block shown for grooming-style messages. Full line: \"Keep the messages. Don't delete them.\"",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "/emergency changes its rule on saving or screenshotting images of under-18s, or the trusted-adult wording changes."
     },
     {
       "id": "CLM-1356",
