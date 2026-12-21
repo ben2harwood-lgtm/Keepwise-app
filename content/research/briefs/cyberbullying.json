@@ -1,29 +1,23 @@
 {
   "topic": "cyberbullying",
-  "appliesTo": "Children and teenagers aged about eight to seventeen, mostly in pooled studies from many countries, with single studies from the UK, US, Spain, the Netherlands and Hong Kong. Some reviews are now over a decade old, and we read only the abstracts or summary pages.",
+  "appliesTo": "Children and teenagers aged about eight to seventeen, mostly in pooled studies from many countries, with single studies from England, the US and Spain, and experiments with adults. Some reviews are over a decade old, and we read only the abstracts.",
   "answers": [
     {
       "heading": "How common is cyberbullying compared with bullying in person?",
       "certainty": "limited",
-      "why": "Large pooled studies agree that bullying in person is more common and that the two usually go together. But how often bullying is found depends a lot on how studies asked about it, and some reviews are old.",
-      "text": "Bullying in person is about twice as common as cyberbullying, and the two usually go together. Only about a third of children who were cyberbullied were not also bullied in person.",
+      "why": "One large pooled study, read as an abstract only and now over a decade old. How often bullying is found depends a lot on how studies asked about it.",
+      "text": "In one large pooled study, bullying in person was about twice as common as cyberbullying, and the two often went together.",
       "claims": [
-        "modecki-2014-bullying-prevalence-contexts-1",
-        "li-2024-bullying-cyberbullying-meta-1",
-        "li-2024-bullying-cyberbullying-meta-2",
-        "hamm-2015-cyberbullying-prevalence-review-1"
+        "modecki-2014-bullying-prevalence-contexts-1"
       ]
     },
     {
       "heading": "Is being cyberbullied linked with low mood and anxiety?",
       "certainty": "limited",
-      "why": "Several large reviews agree on the link, and studies that followed children over time show it runs both ways. But they observed children rather than testing anything, measured bullying in different ways and cannot prove cause.",
-      "text": "Yes. Being cyberbullied is consistently linked with depression and came before later depression and anxiety, but low mood and anxiety also came before being targeted, so each may feed the other. Children bullied both online and in person had the highest odds of depression. In England, cyberbullying, lost sleep and too little exercise together accounted for much of the link between very frequent social media use and later distress in girls.",
+      "why": "One large review of studies that followed children over time, and one English study. They observed children rather than testing anything, measured bullying in different ways and cannot show cause.",
+      "text": "Yes. In studies that followed children over time, being cyberbullied came before later depression and anxiety, but depression and anxiety also came before being targeted, so each may feed the other. In England, cyberbullying, too little sleep and too little exercise together accounted for most of the link between very frequent social media use and later distress in girls.",
       "claims": [
         "marciano-2020-cyberbullying-longitudinal-meta-1",
-        "hamm-2015-cyberbullying-prevalence-review-2",
-        "li-2024-bullying-cyberbullying-meta-2",
-        "kowalski-2014-cyberbullying-meta-1",
         "viner-2019-our-futures-social-media-2"
       ]
     },
@@ -40,12 +34,11 @@
       ]
     },
     {
-      "heading": "What do children do when they are cyberbullied?",
+      "heading": "Does it help when someone steps in?",
       "certainty": "limited",
-      "why": "The first finding comes from part of one review. The second comes from short online experiments with adults, not children, that measured attitudes rather than behaviour.",
-      "text": "Young people most often responded passively, and many did not know or feel confident that anything could be done. In experiments with adults, seeing someone step in made harassment seem less justified.",
+      "why": "Short online experiments with adults, not children, that measured attitudes rather than behaviour.",
+      "text": "In experiments with adults, seeing someone step in made online harassment seem less justified. People also saw harassment as more deserved when the target had done something wrong.",
       "claims": [
-        "hamm-2015-cyberbullying-prevalence-review-3",
         "blackwell-2018-harassment-perceived-justified-1",
         "blackwell-2018-harassment-perceived-justified-2"
       ]
@@ -62,7 +55,7 @@
   "uncertainty": "Nobody can say yet whether cyberbullying causes later depression or whether children who are already struggling are more often targeted, as both seem to happen. It is also unclear which kind of school programme works best.",
   "forYou": {
     "text": "From about age eight, tell your child that if someone is unkind to them online they can come to you and you will decide together what to do, and ask their school what anti-bullying programme it runs.",
-    "why": "Many young people who were cyberbullied did nothing because they did not think anything could be done, and school programmes reduced cyberbullying a little. The step of telling your child is our suggestion, and no study here tested it."
+    "why": "School programmes reduced cyberbullying a little, and in experiments seeing someone step in made harassment seem less justified. The step of telling your child is our suggestion, and no study here tested it."
   },
   "changeMind": "Newer studies that follow UK children over time with the same measure of cyberbullying, or trials showing which parts of school programmes make the difference.",
   "checkedOn": "2026-12-21",

@@ -1,6 +1,6 @@
 {
   "topic": "family-media-plans",
-  "appliesTo": "Families with children from toddlers to older teenagers, and young adults looking back. Most of the research comes from the United States and Europe, and we read the abstracts only.",
+  "appliesTo": "Families with children from toddlers to older teenagers. Most of the research comes from the United States and Europe, and we read the abstracts only.",
   "answers": [
     {
       "heading": "Do family rules about screens make a difference?",
@@ -21,15 +21,6 @@
       "claims": [
         "martin-2021-screen-sleep-interventions-1",
         "perrault-2019-screens-off-9pm-1"
-      ]
-    },
-    {
-      "heading": "Is there a right age for a first smartphone?",
-      "certainty": "limited",
-      "why": "One international survey that asked young adults to remember when they got their first phone. It cannot show cause, and families who give phones earlier may differ in other ways.",
-      "text": "One survey found young adults who got a smartphone before thirteen reported poorer mental wellbeing, especially young women. No study here tested a particular age, so this is a reason for caution rather than a firm rule.",
-      "claims": [
-        "thiagarajan-2025-first-smartphone-age-1"
       ]
     },
     {

@@ -4,9 +4,9 @@
   "answers": [
     {
       "heading": "Can people tell AI-made faces, voices and writing from real ones?",
-      "certainty": "strong",
-      "why": "Many separate experiments in several countries agree, including large representative samples, and the AI tools have improved since. Nearly all were with adults, not children.",
-      "text": "Mostly not. Adults were at or barely above guessing for AI faces, videos and writing, often rated fakes as more human or more trustworthy, missed many cloned voices, and felt confident even when wrong. Simple tips, warnings and rewards didn't help. People only did better when the AI output was weak.",
+      "certainty": "limited",
+      "why": "Many separate experiments agree that people often struggle, but most used online volunteers, hand-picked or now-dated AI examples and tasks without real-life context. We could read only some of the studies in full, and nearly all were with adults.",
+      "text": "Often not. Adults were at or barely above guessing for AI-made faces and writing, and often rated them as more human or trustworthy than real ones. People did better with videos and synthetic voices, but still missed many fakes and felt confident when wrong. Simple tips and rewards made little difference.",
       "claims": [
         "nightingale-2022-ai-faces-1",
         "frank-2024-detecting-ai-media-three-countries-1",

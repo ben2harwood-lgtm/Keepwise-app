@@ -11031,22 +11031,22 @@
       "id": "CLM-6410",
       "wording": "How common is cyberbullying compared with bullying in person?",
       "lines": [
-        "Bullying in person is about twice as common as cyberbullying, and the two usually go together. Only about a third of children who were cyberbullied were not also bullied in person.",
-        "Large pooled studies agree that bullying in person is more common and that the two usually go together. But how often bullying is found depends a lot on how studies asked about it, and some reviews are old.",
+        "In one large pooled study, bullying in person was about twice as common as cyberbullying, and the two often went together.",
+        "One large pooled study, read as an abstract only and now over a decade old. How often bullying is found depends a lot on how studies asked about it.",
         "Is being cyberbullied linked with low mood and anxiety?",
-        "Yes. Being cyberbullied is consistently linked with depression and came before later depression and anxiety, but low mood and anxiety also came before being targeted, so each may feed the other. Children bullied both online and in person had the highest odds of depression. In England, cyberbullying, lost sleep and too little exercise together accounted for much of the link between very frequent social media use and later distress in girls.",
-        "Several large reviews agree on the link, and studies that followed children over time show it runs both ways. But they observed children rather than testing anything, measured bullying in different ways and cannot prove cause.",
+        "Yes. In studies that followed children over time, being cyberbullied came before later depression and anxiety, but depression and anxiety also came before being targeted, so each may feed the other. In England, cyberbullying, too little sleep and too little exercise together accounted for most of the link between very frequent social media use and later distress in girls.",
+        "One large review of studies that followed children over time, and one English study. They observed children rather than testing anything, measured bullying in different ways and cannot show cause.",
         "Do school anti-bullying programmes help?",
         "Yes, modestly. School programmes reduced both cyberbullying and being cyberbullied, and wider anti-bullying programmes reduced bullying and improved mental health, with small effects that did not fade. A US whole-school restorative programme made no clear difference overall.",
         "Two large pooled analyses point the same way, one of cyberbullying programmes that included unpublished studies and one of randomised trials of anti-bullying programmes in general. We read only their abstracts, they may share some studies, the effects per child were small, and one US trial found no overall change.",
-        "What do children do when they are cyberbullied?",
-        "Young people most often responded passively, and many did not know or feel confident that anything could be done. In experiments with adults, seeing someone step in made harassment seem less justified.",
-        "The first finding comes from part of one review. The second comes from short online experiments with adults, not children, that measured attitudes rather than behaviour.",
-        "Applies to: Children and teenagers aged about eight to seventeen, mostly in pooled studies from many countries, with single studies from the UK, US, Spain, the Netherlands and Hong Kong. Some reviews are now over a decade old, and we read only the abstracts or summary pages.",
+        "Does it help when someone steps in?",
+        "In experiments with adults, seeing someone step in made online harassment seem less justified. People also saw harassment as more deserved when the target had done something wrong.",
+        "Short online experiments with adults, not children, that measured attitudes rather than behaviour.",
+        "Applies to: Children and teenagers aged about eight to seventeen, mostly in pooled studies from many countries, with single studies from England, the US and Spain, and experiments with adults. Some reviews are over a decade old, and we read only the abstracts.",
         "Pooled studies find school programmes reduce cyberbullying a little, but a US whole-school restorative trial found no change overall. Pupils who reported more experience of its practices also reported less cyberbullying, which suggests how well a programme is delivered may matter.",
         "Nobody can say yet whether cyberbullying causes later depression or whether children who are already struggling are more often targeted, as both seem to happen. It is also unclear which kind of school programme works best.",
         "From about age eight, tell your child that if someone is unkind to them online they can come to you and you will decide together what to do, and ask their school what anti-bullying programme it runs.",
-        "Many young people who were cyberbullied did nothing because they did not think anything could be done, and school programmes reduced cyberbullying a little. The step of telling your child is our suggestion, and no study here tested it.",
+        "School programmes reduced cyberbullying a little, and in experiments seeing someone step in made harassment seem less justified. The step of telling your child is our suggestion, and no study here tested it.",
         "Newer studies that follow UK children over time with the same measure of cyberbullying, or trials showing which parts of school programmes make the difference."
       ],
       "sources": [
@@ -11060,7 +11060,7 @@
       "owner": "Research hub (topic briefs)",
       "status": "pending-ben",
       "withdrawWhen": "A cited study is corrected, retracted or superseded, a recheck changes a cited finding, or the brief's wording changes.",
-      "evidence": "content/research/briefs/cyberbullying.json cites library claims modecki-2014-bullying-prevalence-contexts-1, li-2024-bullying-cyberbullying-meta-1, li-2024-bullying-cyberbullying-meta-2, hamm-2015-cyberbullying-prevalence-review-1, marciano-2020-cyberbullying-longitudinal-meta-1, hamm-2015-cyberbullying-prevalence-review-2, kowalski-2014-cyberbullying-meta-1, viner-2019-our-futures-social-media-2, polanin-2022-cyberbullying-programmes-meta-1, fraguas-2021-anti-bullying-rcts-1, acosta-2019-restorative-practices-rct-1, ferrer-cascales-2019-peer-tutoring-bullying-programme-1, hamm-2015-cyberbullying-prevalence-review-3, blackwell-2018-harassment-perceived-justified-1, blackwell-2018-harassment-perceived-justified-2, acosta-2019-restorative-practices-rct-2. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
+      "evidence": "content/research/briefs/cyberbullying.json cites library claims modecki-2014-bullying-prevalence-contexts-1, marciano-2020-cyberbullying-longitudinal-meta-1, viner-2019-our-futures-social-media-2, polanin-2022-cyberbullying-programmes-meta-1, fraguas-2021-anti-bullying-rcts-1, acosta-2019-restorative-practices-rct-1, ferrer-cascales-2019-peer-tutoring-bullying-programme-1, blackwell-2018-harassment-perceived-justified-1, blackwell-2018-harassment-perceived-justified-2, acosta-2019-restorative-practices-rct-2. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
     },
     {
       "id": "CLM-6411",
@@ -11092,34 +11092,6 @@
       "status": "pending-ben",
       "withdrawWhen": "A cited study is corrected, retracted or superseded, a recheck changes a cited finding, or the brief's wording changes.",
       "evidence": "content/research/briefs/harmful-content.json cites library claims ofcom-2025-children-media-literacy-3, kvardova-2021-harmful-content-risk-factors-1, oksanen-2014-online-hate-young-finns-2, lahti-2024-social-media-threats-finland-2, lahti-2024-social-media-threats-finland-1. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
-    },
-    {
-      "id": "CLM-6412",
-      "wording": "Do many teenagers take part in dangerous challenges?",
-      "lines": [
-        "Very few teens in the survey said they had joined a challenge they rated as very dangerous. Because teens rated the danger themselves, the riskiest challenges may be under-reported.",
-        "One large survey across several countries, but it was commissioned and paid for by TikTok, we read only the company's summary, and teens judged the danger themselves.",
-        "Have children been hurt by challenges?",
-        "Doctors have reported serious burns in young people who tried challenges involving boiling water or fire. Eye specialists warned that some eye-related trends carry serious risks, while noting that most internet challenges are harmless. Nobody has counted how many children are hurt.",
-        "This rests on a handful of case reports and one narrative review, read as abstracts only. They show what can happen, not how often it happens.",
-        "Applies to: Teenagers, their parents and teachers. The only survey covered ten countries including the UK, and the medical reports do not say where the patients lived.",
-        "We have very little research on this topic. Nobody can yet say how many children try risky challenges, which children are most likely to, or how often they are hurt.",
-        "If your teenager mentions a challenge, ask what it involves and talk through what could go wrong, without assuming they will join in.",
-        "Nearly half of teens in the survey paid for by TikTok said they wanted good information on risks, and eye specialists noted that most challenges are harmless. The step itself is our suggestion, and no study here tested it.",
-        "Independent studies that follow children over time and count how often challenges lead to injury, especially in the UK."
-      ],
-      "sources": [
-        "content/research/briefs/online-challenges.json"
-      ],
-      "surfaces": [
-        "/research"
-      ],
-      "kind": "sources",
-      "scope": "Research hub topic brief: Online challenges, as shown on /research/topics/online-challenges. A summary of the library studies it cites. Not medical, legal or financial advice.",
-      "owner": "Research hub (topic briefs)",
-      "status": "pending-ben",
-      "withdrawWhen": "A cited study is corrected, retracted or superseded, a recheck changes a cited finding, or the brief's wording changes.",
-      "evidence": "content/research/briefs/online-challenges.json cites library claims praesidio-2021-online-challenges-and-hoaxes-1, doh-2024-tiktok-challenge-burns-1, al-2024-tiktok-eye-challenges-1. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
     },
     {
       "id": "CLM-6413",
@@ -11354,8 +11326,8 @@
       "id": "CLM-6420",
       "wording": "Can people tell AI-made faces, voices and writing from real ones?",
       "lines": [
-        "Mostly not. Adults were at or barely above guessing for AI faces, videos and writing, often rated fakes as more human or more trustworthy, missed many cloned voices, and felt confident even when wrong. Simple tips, warnings and rewards didn't help. People only did better when the AI output was weak.",
-        "Many separate experiments in several countries agree, including large representative samples, and the AI tools have improved since. Nearly all were with adults, not children.",
+        "Often not. Adults were at or barely above guessing for AI-made faces and writing, and often rated them as more human or trustworthy than real ones. People did better with videos and synthetic voices, but still missed many fakes and felt confident when wrong. Simple tips and rewards made little difference.",
+        "Many separate experiments agree that people often struggle, but most used online volunteers, hand-picked or now-dated AI examples and tasks without real-life context. We could read only some of the studies in full, and nearly all were with adults.",
         "Does teaching people to spot misinformation work?",
         "Some approaches do. Short videos and games that explain common manipulation tricks helped adults spot misinformation, a nudge to think about accuracy improved what people shared, and US teenagers taught to check sources like fact-checkers judged online content better. Trying to spot fakes by eye did not improve with tips.",
         "Well-run trials in adults agree that learning manipulation tricks helps, and one trial in US high schools found source-checking lessons helped. But effects were measured soon after, tips failed in one rural Indian sample, and few studies involved children.",
@@ -11597,13 +11569,10 @@
         "Does cutting evening screens help my child sleep?",
         "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who stopped screens after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
         "One review pooled a small number of trials of mixed quality, and the programmes changed several things at once. The Swiss study had no comparison group and students reported their own screen time.",
-        "Is there a right age for a first smartphone?",
-        "One survey found young adults who got a smartphone before thirteen reported poorer mental wellbeing, especially young women. No study here tested a particular age, so this is a reason for caution rather than a firm rule.",
-        "One international survey that asked young adults to remember when they got their first phone. It cannot show cause, and families who give phones earlier may differ in other ways.",
         "Are time limits enough on their own?",
         "American paediatricians now say screen limits alone are not enough. Apps built to hold attention tend to encourage long use that can push out movement and sleep, so how apps are designed matters as well as how long children use them.",
         "This is professional advice from the American Academy of Pediatrics, drawn from research. It was written for the US and UK advice differs in places.",
-        "Applies to: Families with children from toddlers to older teenagers, and young adults looking back. Most of the research comes from the United States and Europe, and we read the abstracts only.",
+        "Applies to: Families with children from toddlers to older teenagers. Most of the research comes from the United States and Europe, and we read the abstracts only.",
         "Nobody can yet say which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Almost all the evidence is from snapshot surveys or small studies, and little of it is from the UK.",
         "Agree a few house rules together, such as no screens at meals or in bedrooms and screens off in the evening on school nights, and try not to use screens as a reward or punishment.",
         "Limits, screen-free meals and bedrooms went with less problem use in a large survey, and cutting evening screens went with a little more sleep, though neither shows cause.",
@@ -11620,7 +11589,7 @@
       "owner": "Research hub (topic briefs)",
       "status": "pending-ben",
       "withdrawWhen": "A cited study is corrected, retracted or superseded, a recheck changes a cited finding, or the brief's wording changes.",
-      "evidence": "content/research/briefs/family-media-plans.json cites library claims nagata-2025-media-parenting-practices-2, nagata-2025-media-parenting-practices-1, coyne-2017-parenting-and-digital-media-review-1, martin-2021-screen-sleep-interventions-1, perrault-2019-screens-off-9pm-1, thiagarajan-2025-first-smartphone-age-1, aap-2026-digital-ecosystems-policy-1, aap-2026-digital-ecosystems-policy-2. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
+      "evidence": "content/research/briefs/family-media-plans.json cites library claims nagata-2025-media-parenting-practices-2, nagata-2025-media-parenting-practices-1, coyne-2017-parenting-and-digital-media-review-1, martin-2021-screen-sleep-interventions-1, perrault-2019-screens-off-9pm-1, aap-2026-digital-ecosystems-policy-1, aap-2026-digital-ecosystems-policy-2. Drafted by Claude from the library records (mostly abstracts), reviewed by a separate Claude reviewer against docs/STANDARD.md R2-R11 on 2026-12-21. Ben has not checked it yet."
     },
     {
       "id": "CLM-6428",
