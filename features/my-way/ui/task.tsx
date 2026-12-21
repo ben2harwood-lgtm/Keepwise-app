@@ -47,7 +47,7 @@ export function MyWayTask({ schema }: { schema: MemberSchema }) {
   const support = (option: typeof supports[number]) => saved.supports.includes(option);
   const shareOptions = [formatLabels[saved.format], ...saved.supports.map((option) => supportLabels[option])];
 
-  return <div className={styles.task}>
+  return <div className={simple ? `${styles.task} ${styles.simple}` : styles.task}>
     <h2>{reviewTask.title}</h2>
     <p role="status">{offline ? "This browser reports that it is offline. This open page can save choices in this browser. Other pages might need a connection."
       : "This task saves choices in this browser only."}</p>
@@ -88,18 +88,18 @@ export function MyWayTask({ schema }: { schema: MemberSchema }) {
       </li>)}
     </ol>
     {oneStep && <div className={styles.actions}>
-      <button type="button" disabled={!ready || saved.step === 0} onClick={() => {
+      <button type="button" className="button button-secondary" disabled={!ready || saved.step === 0} onClick={() => {
         focusStep.current = true; save((current) => ({ ...current, step: Math.max(0, current.step - 1) }));
       }}>Back one step</button>
-      <button type="button" disabled={!ready || saved.step === reviewTask.steps.length - 1} onClick={() => {
+      <button type="button" className={saved.step === reviewTask.steps.length - 1 ? "button button-secondary" : "button button-primary"} disabled={!ready || saved.step === reviewTask.steps.length - 1} onClick={() => {
         focusStep.current = true; save((current) => ({ ...current, step: Math.min(reviewTask.steps.length - 1, current.step + 1) }));
       }}>Next step</button>
     </div>}
     {(!oneStep || saved.step === reviewTask.steps.length - 1) && <div className={styles.actions}>
-      <button type="button" disabled={!ready} onClick={() => save((current) => ({ ...current, reviewOn: firstPhoneReviewDate(todayLocal()) }))}>
+      <button type="button" className="button button-primary" disabled={!ready} onClick={() => save((current) => ({ ...current, reviewOn: firstPhoneReviewDate(todayLocal()) }))}>
         Save a date in 30 days
       </button>
-      <button type="button" disabled={!ready || !saved.reviewOn} onClick={() => save((current) => ({ ...current, reviewOn: null }))}>
+      <button type="button" className="button button-secondary" disabled={!ready || !saved.reviewOn} onClick={() => save((current) => ({ ...current, reviewOn: null }))}>
         Clear saved date
       </button>
     </div>}
@@ -115,7 +115,7 @@ export function MyWayTask({ schema }: { schema: MemberSchema }) {
           }} /> {label}
         </label>)}
       </fieldset>
-      <button type="button" disabled={!sharing.length} onClick={() => setShare(true)}>Show note to copy</button>
+      <div className={styles.actions}><button type="button" className="button button-secondary" disabled={!sharing.length} onClick={() => setShare(true)}>Show note to copy</button></div>
       {share && sharing.length > 0 && <p role="status">{sharing.join(". ")}.</p>}
     </details>
   </div>;
