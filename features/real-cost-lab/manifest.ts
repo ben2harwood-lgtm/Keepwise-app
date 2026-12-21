@@ -5,7 +5,7 @@ export const manifest = {
   id: "KW120",
   slug: "real-cost-lab",
   title: "Real Cost Lab",
-  audience: ["adult", "pre-teen", "teen"],
+  audience: ["adult"],
   jobToBeDone: "Work out what a pretend purchase could cost and practise keeping track of subscription exits.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "self-reported",

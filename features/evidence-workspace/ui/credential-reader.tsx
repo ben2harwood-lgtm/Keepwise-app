@@ -71,8 +71,8 @@ export function CredentialReader() {
         setImage(chosen);
       }} />
     </label>
-    <p><button type="button" disabled={!image || busy} onClick={() => void examine()}>Examine JPEG locally</button>{" "}
-      <button type="button" onClick={clear}>{busy ? "Cancel check" : "Clear"}</button></p>
+    <p className={styles.actions}><button type="button" className="button button-secondary" disabled={!image || busy} onClick={() => void examine()}>Examine JPEG locally</button>
+      <button type="button" className="button button-secondary" onClick={clear}>{busy ? "Cancel check" : "Clear"}</button></p>
     <div role="status">
       {busy && <p>Checking the file in this browser…</p>}
       {result && <>
