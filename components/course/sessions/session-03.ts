@@ -233,7 +233,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Use it: it's about phones", "Being on a nearby topic isn't backing.",
             ["A reader might expect grade results.", "Look for what the study measured."]),
-          hmm("Narrow it", "What's left to narrow? Source B never mentions grades.",
+          hmm("Narrow it", "What's left to narrow? Source B does not report on grades.",
             ["Even a smaller claim could link phones to grades.", "Remove the link and check the topic."]),
           ok("Drop it", "Yes. It's about screens and sleep. It doesn't support the claim at all.",
             ["The paragraph no longer promises evidence about grades.", "The source can stand on its own."]),
@@ -291,7 +291,7 @@ export const ROUTES: readonly Route[] = [
             ["Your friend remembers a colour rule.", "Go back to the exhibition team."]),
         ],
       },
-      teachBack("Teach it back", "Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B. You can use your notes.", [
+      teachBack("Teach it back", "Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B for dropping, and the dog example for narrowing. You can use your notes.", [
         "Example: \"I drop both claims about grades. Source A says pupils enjoyed reading more. That’s a different finding. Source B talks about screens and sleep. For a narrower claim, try the dog example: how many dogs did the summary cover?\"",
         "Adult, ask one question: \"How do you know when nothing is left?\"",
       ]),

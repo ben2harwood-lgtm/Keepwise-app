@@ -59,6 +59,8 @@ for (const { number, id, title } of COURSE_SESSIONS.filter(s => [2, 3, 4, 5, 6, 
         expect(problems.join()).toContain(entry!.id);
       }
       withInteractions(number, routes, true).forEach(({ steps, name, id }, index) => {
+        // Hard cases skips the primary-school rounds in sessions 4 and 5 (15-18 age-group review, 21 Dec).
+        if (id === "hard-cases" && [4, 5].includes(number)) { expect(steps).toEqual(routes[index].steps); return; }
         const later = steps.findIndex(step => step.title === "A week later");
         expect(steps.slice(later)).toEqual(routes[index].steps.slice(later - 3));
         const [phrase, order, sort] = extras(steps);

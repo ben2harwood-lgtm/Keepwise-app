@@ -262,7 +262,7 @@ export const ROUTES: readonly Route[] = [
           fine("Hold it", "That works. You leave it unshared. How many separate reports have you seen? One. You can take note without passing it on.",
             ["You leave it unshared.", "You can take note without passing it on."]),
           ok("Fine to believe, no need to forward", "Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.",
-            ["The street matches the report on the news site.", "You can show where the news came from."]),
+            ["You believe the outlet’s report for now.", "You can show where the news came from."]),
         ],
       },
       {

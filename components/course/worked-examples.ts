@@ -19,7 +19,7 @@ const openings: Record<number, Opening> = {
     options: [
       retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?", ["The sender answers again.", "Pause and try another way."]),
       hmm("Look the dog walker up online and ring the number on their website", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]),
-      ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell the person responsible for the door or gate straight away so they can check access.", ["The walker can check the request.", "Explain what made the difference."]),
+      ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.", ["The walker can check the request.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. What would you do if the first person you rang didn’t answer?",
     "hard-cases": "Adult, ask once. How do you know the caller didn’t choose the number you rang?",
@@ -51,7 +51,7 @@ const openings: Record<number, Opening> = {
     lead: "We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?",
     options: [
       ok("A made-up shop with a stripy roof", "The stripes give us a design without telling anyone where we live.", ["The shop stays imaginary.", "Explain what made the difference."]),
-      retry("Our street name and house number", "Those details point to our home. What could we invent for the picture?", ["Your address leaves the page.", "Pause and try another way."]),
+      retry("Our street name and house number", "Those details point to our home. What could we invent for the picture?", ["Your address goes to the drawing tool.", "Pause and try another way."]),
       hmm("A drawing of our own street with the house number left off", "Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?", ["Neighbours could recognise the street.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. What could you describe without copying the chat?",

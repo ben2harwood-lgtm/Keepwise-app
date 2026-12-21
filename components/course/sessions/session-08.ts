@@ -191,7 +191,7 @@ export const ROUTES: readonly Route[] = [
         title: "What you just did",
         body: [
           "You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.",
-          "Next: four messages, some with perfect logos. Ignore the look. Read the ask and the deadline, then decide what you'd do.",
+          "Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.",
         ],
       },
       {
@@ -248,7 +248,7 @@ export const ROUTES: readonly Route[] = [
             ["You check with the club.", "Now you know whether to pack your kit."]),
           hmm("Reply to ask the club if it's real", "A reply goes back to the same sender, so it can’t prove who they are. Before you change plans, open the club site the usual way to check.",
             ["The reply comes from the same place.", "Check the usual club page before changing plans."]),
-          hmm("It's a scam: look at the typo", "Spelling can’t tell us who sent it. The reply still comes from the same place. Check the usual club page before changing plans.",
+          hmm("It's a scam: look at the typo", "Spelling can’t tell us who sent it. Check the usual club page before changing plans.",
             ["You might turn up for cancelled training.", "Look past the typo at what the club asks."]),
         ],
       },

@@ -73,7 +73,7 @@ const ALONGSIDE_PLAN: Step = {
     { when: "If a site asks for ID or a photo I don't think it needs", example: "stop and ask the school or an adult." },
     { when: "If a group wants to share AI work as our own", example: "say I'd like to write mine, and ask the teacher what's allowed." },
     { when: "If I can't tell whether a picture is real", example: "say \"can't tell yet\" and look for who had it first." },
-    { when: "If a message asks me to pay, tap a link or give a code", example: "don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check." },
+    { when: "If a message asks me to pay, tap a link or give a code", example: "don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check. A code stays private, even if the check says yes." },
   ],
 };
 

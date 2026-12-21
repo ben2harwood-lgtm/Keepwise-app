@@ -77,9 +77,9 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       options: [
         hmm("Institute • About our work", "The institute describes its aims. What could confirm who paid?", ["The page lists its aims.", "There are no accounts here."]),
         hmm("Education news • Study lamp report", "The report quotes the institute alone.", ["The quotation matches.", "Find an independent record."]),
-        ok("Research directory • Institute profile", "The seller gave the institute a grant. We still need to check who paid for this study. The grant doesn’t show teenagers need the lamp. This is a fictional advert.", ["Linked accounts list the lamp seller’s grant.", "The grant says nothing about results."]),
+        ok("Research directory • Institute profile", "The seller gave the institute a grant. We still need to check who paid for this study. The grant doesn’t show teenagers need the lamp.", ["Linked accounts list the lamp seller’s grant.", "The grant says nothing about results."]),
       ],
-      followUp: "What does the grant change about how you’d use the advert? What would you still need to know?",
+      followUp: "What does the grant change about how you’d use the institute’s claim? What would you still need to know?",
     }],
   },
   4: {
@@ -95,9 +95,9 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
     }],
     "hard-cases": [{
       kind: "choice", ...help.details, title: "Your opening line",
-      lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. If you want feedback on your opening sentence, which extract would you use? You can also edit alone.",
+      lead: "For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your real statement stays out of the tool. If you want feedback on how to open a statement, which example would you give it? You can also edit alone.",
       options: [
-        ok("I’ve spent two summers helping at a busy café.", "Use only the general sentence in an allowed tool. Check the suggestion is still true.", ["The draft stays general.", "You can compare the edit with your experience."]),
+        ok("I’ve spent two summers helping at a busy café.", "Use only a general example like this in an allowed tool. Your real statement stays out.", ["The draft stays general.", "You can compare the edit with your experience."]),
         no("I was the only trainee at the Pier Café last July.", recovery, ["That combination could identify one worker.", "Remove the place and date."]),
         hmm("Please review my first line.", "The request leaves out the sentence.", ["There is no line to review.", "Try the general version or edit alone."]),
       ],

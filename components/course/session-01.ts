@@ -525,7 +525,7 @@ export const ROUTES: readonly Route[] = [
       },
       teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.", [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone, or wait at least 10 to 15 minutes first.",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\""),

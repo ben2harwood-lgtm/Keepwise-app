@@ -11,4 +11,4 @@ export const TELLS = [
  */
 export const TELLS_CHECK = "Which warning signs can you remember? Point, say them or pass.";
 export const TELLS_CLUE = "Need a clue? Think about what a message wants you to do, and how fast.";
-export const TELLS_REVEAL = ["Trouble · a deadline · a secret · an ask.", "For example, ‘before the bell’ sets a deadline. Which fact still needs checking?"];
+export const TELLS_REVEAL = ["Trouble · a deadline · a secret · an ask.", "For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?"];

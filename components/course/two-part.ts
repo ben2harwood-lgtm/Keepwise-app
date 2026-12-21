@@ -40,7 +40,7 @@ function recap(): Step {
     kind: "say",
     title: RECAP_TITLE,
     prompt: "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.",
-    example: ["Example: name a message from the first half, what it asked for, and how you checked it."],
+    example: ["Example: name a message or post from the first half, what it said, and how you checked it."],
   };
 }
 

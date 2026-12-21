@@ -42,7 +42,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
 - A · Think again — “Look the dog walker up online and ring the number on their website” A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
-- A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell the person responsible for the door or gate straight away so they can check access.
+- A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up straight away so they can check who can get in.
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
 

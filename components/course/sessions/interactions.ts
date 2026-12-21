@@ -7,11 +7,14 @@ const interactionsEnabled = () => process.env.KEEPWISE_COURSE_INTERACTIONS === "
 export function withInteractions(number: number, routes: readonly Route[], enabled = interactionsEnabled()): readonly Route[] {
   const extra = practice[number];
   if (!enabled || !extra) return routes;
-  return routes.map(route => ({
+  return routes.map(route => (route.id === "hard-cases" && YOUNG_ROUNDS.has(number) ? route : {
     ...route,
     steps: route.steps.flatMap(step => step.title === "A week later" ? [...extra, step] : [step]),
   }));
 }
+
+// Sessions 4 and 5 rounds use primary-school scenes; the 15-18 age-group review (21 Dec) found them unsuited, so Hard cases skips them.
+const YOUNG_ROUNDS = new Set([4, 5]);
 
 /** Fixed starting order that is never the answer (Astra round 4, finding 17): last step first. */
 const scramble = (steps: readonly string[]) => [steps[2], steps[0], steps[1], ...steps.slice(3)];
@@ -124,7 +127,7 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
-        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Paid or shared payment details? Call your bank or payment provider now. Show a trusted adult and report the offer in the app. Used the work? Tell the teacher now." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Leave alone", why: "Don’t reply or pay. Paid or shared payment details? Tell a trusted adult now, and call the bank or payment provider together on the number on the card. Report the offer in the app. Used the work? Tell the teacher now." },
       ],
     },
   ],

@@ -31,7 +31,7 @@ const OPENING: Step[] = [
     title: "Who could tell you about the picture?",
     lead: "Who should your grown-up ask how it was made?",
     contacts: [
-      hmm("Club treasurer", "They know the setting. Who holds the original instructions or record?",
+      hmm("Club treasurer", "They know a bit about it, but they didn’t set this up. Who did?",
         ["You hear a second opinion.", "Check with the person responsible."]),
       ok("Noor, club photographer", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.",
         ["Noor opens the first picture.", "You can compare the foxes together."]),
@@ -66,7 +66,7 @@ const WEEK_LATER: Step[] = [
     contacts: [
       ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.",
         ["The manager finds another view.", "You can watch the spin from two sides."]),
-      hmm("Skating instructor", "They know the setting. Who holds the original instructions or record?",
+      hmm("Skating instructor", "They know a bit about it, but they didn’t set this up. Who did?",
         ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Fan page", "The page posted the claim. Who else saw the show?",
         ["The fans send the same clip back.", "Ask someone at the rink."]),
@@ -74,7 +74,7 @@ const WEEK_LATER: Step[] = [
   },
 ];
 
-const MAKER = "Maker check: on a prepared practice card, cover the photographer’s credit. Ask your partner where the picture should go. Uncover it and compare.";
+const MAKER = "Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it and compare.";
 
 export const ROUTES: readonly Route[] = [
   {
@@ -132,11 +132,11 @@ export const ROUTES: readonly Route[] = [
         title: "3. A mountain so perfect it looks made",
         cards: [{ from: "Clue card", text: "A national park's own website shows it, with a photographer's name next to it." }],
         options: [
-          fine(TRAY, "That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know what was changed.",
+          fine(TRAY, "That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know whether it was changed.",
             ["The mountain waits in the tray.", "You can read the park page again."]),
           hmm(STICKER, "Nothing here says it was made. Look at what the park's page shows.",
             ["The sticker would tell visitors something we don't know.", "Read the park page again."]),
-          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns the original and the edit, whether we can show them here and how to credit them. We still don’t know what was changed.",
+          ok(WALL, "Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns it, whether we can show it here and how to credit the photographer. We still don’t know whether it was changed.",
             ["Your teacher checks permission first.", "Once they confirm, the mountain goes up with the credit they agree."]),
         ],
       },
@@ -228,7 +228,7 @@ export const ROUTES: readonly Route[] = [
             ["Zali opens the original picture.", "You can ask about the octopus."]),
           hmm("Fan who reposted the picture", "They saw a copy. Who made the image?",
             ["The fan only has a copy.", "Go back to the person who made it."]),
-          hmm("Wall owner", "They know the setting. Who holds the original instructions or record?",
+          hmm("Wall owner", "They know a bit about it, but they didn’t set this up. Who did?",
             ["You hear a second opinion.", "Check with the person responsible."]),
         ],
       },
@@ -237,7 +237,7 @@ export const ROUTES: readonly Route[] = [
         title: "The four checks",
         body: [
           "Use only the supplied public practice image and prepared results. Don’t upload a private picture or go looking for something upsetting. Ask an adult if you’re worried.",
-          "Four posts arrive in a group chat. Decide each one: forward · hold it · hold it and check somewhere else.",
+          "Four posts arrive in a group chat. Decide what to do with each one before you pass it on.",
         ],
       },
       {
@@ -336,7 +336,7 @@ export const ROUTES: readonly Route[] = [
         title: "Can you see the full take?",
         lead: "Who could show you the recording from before the throw?",
         contacts: [
-          hmm("Team referee", "They know the setting. Who holds the original instructions or record?",
+          hmm("Team referee", "They know a bit about it, but they didn’t set this up. Who did?",
             ["You hear a second opinion.", "Check with the person responsible."]),
           hmm("Account running a trick shot poll", "A vote tells you what people think they saw.",
             ["The vote is split.", "Find the person who filmed it."]),
@@ -375,7 +375,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        example: ["Example: \"I follow the rules for my qualification. For JCQ assessment: the tool, the date, a fixed copy of my prompts and its answers, how I used them and any original it changed. I check and cite sources. For Qualifications Scotland, I explain permitted use to my teacher and cite reliable published sources.\""],
+        example: ["Example: \"I follow the rules for my qualification. For JCQ assessment, I hand in the tool, the date, a fixed copy of my prompts and its answers, how I used them and any original it changed. I check and cite sources. For Qualifications Scotland, I explain permitted use to my teacher and cite reliable published sources.\""],
       },
       {
         kind: "choice",
@@ -401,7 +401,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           hmm("Buyer who liked the preview", "They’ve only seen the preview.",
             ["The buyer can only describe the preview.", "Ask whoever edited it."]),
-          hmm("Shop assistant", "They know the setting. Who holds the original instructions or record?",
+          hmm("Shop assistant", "They know a bit about it, but they didn’t set this up. Who did?",
             ["You hear a second opinion.", "Check with the person responsible."]),
           ok("Bryn", "Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.",
             ["Bryn opens the earlier version.", "You can compare the cuff before and after."]),
@@ -478,7 +478,7 @@ export const ROUTES: readonly Route[] = [
         title: "How long was the take?",
         lead: "Who has the camera file to compare?",
         contacts: [
-          hmm("Video competition desk", "They know the setting. Who holds the original instructions or record?",
+          hmm("Video competition desk", "They know a bit about it, but they didn’t set this up. Who did?",
             ["You hear a second opinion.", "Check with the person responsible."]),
           ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Ask the teacher or organiser to check you can submit this recording, and make sure everyone shown agrees.",
             ["Esme lines up both takes.", "You can follow the movement against the music."]),

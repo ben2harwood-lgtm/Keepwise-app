@@ -15,13 +15,13 @@ type Recall = { session: number; prompt: string; clue: string; answer: string; o
 // The clue comes before the reveal; the answer is shown on request and in the adult key (Astra round 6, addendum 17).
 const EARLIER: Record<number, Recall> = {
   3: { session: 1, prompt: "A message asks for money, a code or a password, and gives a deadline. What do you do?", clue: "Which number would you trust?",
-    answer: "Leave the message. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives." },
+    answer: "Leave the message and tell a grown-up you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives." },
   4: { session: 2, prompt: "A chatbot gives you a fact and names a book. What do you do before you use the fact?", clue: "Who wrote the book?",
     answer: "Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check." },
   5: { session: 3, prompt: "A post gives a link as its proof. What do you do?", clue: "Where could you search for yourself?",
     answer: "Leave the link. Find the source yourself and look for the words that back the story." },
   6: { session: 4, prompt: "An AI app asks for something private. What do you do?", clue: "What could go in its place?",
-    answer: "Leave it out. Use a blank or a made-up detail, or don’t use the tool." },
+    answer: "Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool." },
   7: { session: 5, prompt: "Before you use AI for schoolwork, what do you check?", clue: "Who sets the rule for this task?",
     answer: "What the teacher allows for this exact task. Do the work yourself and say how you used any tool.",
     older: "For assessed work, ask which awarding body’s rules apply. Submit your own work. If AI is allowed, check what to keep and how to acknowledge it." },
