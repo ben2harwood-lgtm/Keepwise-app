@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Checks exact versions and publication dates where those records exist.",
   limitations: ["Coverage remains unknown when the exact setup is unavailable."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by household-changes (#household-coverage).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

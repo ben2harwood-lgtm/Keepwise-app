@@ -33154,6 +33154,63 @@
       ]
     },
     {
+      "id": "CLM-7800",
+      "wording": "Choose an invented situation and an opening line to see a follow-up question and one next step.",
+      "sources": [
+        "components/ConversationOpeningPicker.tsx"
+      ],
+      "surfaces": [
+        "/library/conversations"
+      ],
+      "kind": "boundary",
+      "evidence": "components/ConversationOpeningPicker.tsx reads lib/member/data/conversations.json (the lines /library/practice serves); app/library/conversations/page.tsx shows it only once these rows are approved or under LAUNCH_ALL=1.",
+      "scope": "Conversation library opening picker, carried over from the retired supportive-conversation tool (KW048). Adult-held, invented situations, nothing saved.",
+      "owner": "KW-tools/conversation-picker",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Invented situation",
+        "Choose a situation",
+        "Opening line",
+        "Choose an opening",
+        "Open with",
+        "Follow up with",
+        "Try next"
+      ]
+    },
+    {
+      "id": "CLM-7801",
+      "wording": "Try an opening line before you talk",
+      "sources": [
+        "components/ConversationOpeningPicker.tsx"
+      ],
+      "surfaces": [
+        "/library/conversations"
+      ],
+      "kind": "boundary",
+      "evidence": "components/ConversationOpeningPicker.tsx reads lib/member/data/conversations.json (the lines /library/practice serves); app/library/conversations/page.tsx shows it only once these rows are approved or under LAUNCH_ALL=1.",
+      "scope": "Conversation library opening picker, carried over from the retired supportive-conversation tool (KW048). Adult-held, invented situations, nothing saved.",
+      "owner": "KW-tools/conversation-picker",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-7802",
+      "wording": "Practise the whole invented conversation",
+      "sources": [
+        "components/ConversationOpeningPicker.tsx"
+      ],
+      "surfaces": [
+        "/library/conversations"
+      ],
+      "kind": "boundary",
+      "evidence": "components/ConversationOpeningPicker.tsx reads lib/member/data/conversations.json (the lines /library/practice serves); app/library/conversations/page.tsx shows it only once these rows are approved or under LAUNCH_ALL=1.",
+      "scope": "Conversation library opening picker, carried over from the retired supportive-conversation tool (KW048). Adult-held, invented situations, nothing saved.",
+      "owner": "KW-tools/conversation-picker",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [

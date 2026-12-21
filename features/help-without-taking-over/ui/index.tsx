@@ -37,7 +37,6 @@ export default function HelpWithoutTakingOver() {
         {folder === "pictures" && <p>You chose Pictures. Helper: ask where you would look to find the Letter later, then let the person choose again.</p>}
       </div>
     </section>}
-    <p><a href="/library/x/ask-trusted-person">Prepare a generic request for help</a></p>
     <p><a href="https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/">NSPCC guidance on listening and showing by example</a> · Consulted 27 November 2026</p>
   </div>;
 }

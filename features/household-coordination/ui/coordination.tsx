@@ -267,7 +267,7 @@ export default function HouseholdCoordination({ schema, twoHomeLines }: {
                 <ul>{entry.rules.map((id) => <li key={id}>{ruleLabels[id]}</li>)}</ul>
               </li>
             ))}</ol>
-            <p><a href="/library/x/household-data">Download or restore household choices</a></p>
+            <p><a href="/library/household">Download or restore household choices</a></p>
             {current.history.length + current.tasks.length > 0 || current.review ? (
               confirmClear
                 ? <div className={styles.actions}>

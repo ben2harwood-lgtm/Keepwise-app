@@ -53,7 +53,6 @@ export default async function LibraryHubPage(props: { searchParams?: Promise<{ c
             Everything is navigable by age band. Open your band first — your plan
             links straight to the guides and playbooks that apply to your child.
           </p>
-          <p><Link href="/library/x/ultimate-demo">Browse the KeepWise Ultimate preview</Link></p>
         </div>
       </section>
 
