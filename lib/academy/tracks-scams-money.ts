@@ -233,8 +233,8 @@ export const L1_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. You’re not sure which route to use. What do you do?", options: [
       hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud."),
-      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. The official site goes by where you are based, not where the seller says they are. You live in Wales, so report it to Report Fraud online or on 0300 123 2040. If you were based in Scotland, you’d call Police Scotland on 101."),
-      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it. The official site goes by where you are based."),
+      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, online or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101."),
+      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it to start. Call your bank, then report it to Report Fraud, because you live in Wales."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust what you’d do after a loss, in order. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay, and call my bank on the number I already have. Then I report it.”"] },
     end("write down your own first-hour steps.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored."]),
