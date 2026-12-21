@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { askEnabled } from "./lib/ask/flag";
 import { appCardsEnabled } from "./lib/appcards/flag";
 import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
@@ -56,6 +57,10 @@ function releaseResponse(request: NextRequest) {
   // Wider preview can show the unavailable page. Circle itself still requires a named local tester.
   if (request.nextUrl.pathname === "/circle") {
     return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
+  }
+  // Ask KeepWise (KW-ASK1) follows the same pattern: dark unless ASK_KEEPWISE=1 and a named local tester.
+  if (request.nextUrl.pathname === "/ask") {
+    return askEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();
   }
   // Preview build (lib/preview.ts): everything is served, nothing is indexed.
   if (isPreviewSite()) {
