@@ -11,6 +11,9 @@ import { checkRegister } from "../claims-check.mjs";
 import { isMemberRoute } from "./browser.mjs";
 import { FIGURES, NEGATION, NEVER } from "./claims-lint.mjs";
 import { affectedRoutes, ROOT } from "./routes.mjs";
+import { visibleText } from "./visible-text.mjs";
+
+export { visibleText };
 
 const read = (file) => JSON.parse(readFileSync(join(ROOT, file), "utf8"));
 
@@ -50,7 +53,7 @@ export function checkRenderedClaims(route, copy, claims) {
   const problems = productClaims(route, copy);
   const spans = [];
   for (const claim of claims) {
-    const wording = normalise(claim.wording);
+    const wording = normalise(visibleText(claim.wording));
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);

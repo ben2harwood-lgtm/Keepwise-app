@@ -81,6 +81,11 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   waits for the plan. Pending and withdrawn wording fails anywhere, including shared components.
   Each numeric match from the claims lint must occur inside an approved claim on one of its `surfaces`. The
   script also checks common forbidden product promises. Reviewers still need to judge new wording and paraphrases.
+- Rendered claims compares the text a reader sees, so a claim registered with Markdown, MDX or HTML around it still
+  matches the page (`visible-text.mjs`).
+- The exact r1 build job in `ci.yml` runs the same check signed in as the made-up paid member (`signed-in-claims.mjs`),
+  on every PR. It covers every member page on the launch list, following links from the gate's samples, and public
+  pages built on each request, such as `/terms`. Closed sections and content behind a click are not checked.
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.

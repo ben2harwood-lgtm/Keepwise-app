@@ -9546,7 +9546,9 @@
       "evidence": "G7. tests/family-pricing.test.ts and tests/billing-subscription-webhook.test.ts cover UTC cycles and UK display. Hosted clock rehearsal remains open.",
       "scope": "Family monthly subscriptions only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The billing anchor, calendar or display timezone changes."
     },
     {
@@ -18391,7 +18393,9 @@
       "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     },
     {
@@ -18409,7 +18413,9 @@
       "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The erasure scope or shared household rules change."
     },
     {

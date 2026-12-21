@@ -28,6 +28,15 @@ describe("rendered claims gate", () => {
     expect(checkRenderedClaims("/elsewhere", "Unrelated copy.", [{ ...emergency, status }])).toEqual([]);
   });
 
+  it.each([
+    ["bold and italics", "**If** a friend gets a _strange_ message, **then** I warn them.", "If a friend gets a strange message, then I warn them."],
+    ["a link", "Report it to [the bank](https://example.test/a_(b)) today.", "Report it to the bank today."],
+    ["HTML", '<h2>Call</h2>\n <p><strong>Ring <a href="tel:101">101</a></strong>, then wait.</p>', "Call\n\nRing 101, then wait."],
+  ])("finds pending wording registered with %s", (_name, wording, copy) => {
+    expect(checkRenderedClaims("/guides/x", copy, [{ ...claim, wording, status: "pending-ben" }]).join()).toContain("CLM-123 is pending-ben");
+    expect(checkRenderedClaims("/guides/x", copy, [{ ...claim, wording }])).toEqual([]);
+  });
+
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
     const copy = renderToStaticMarkup(FirstHour()).replace(/<[^>]+>/g, " ");
     expect(copy).toContain("£576.4 million");

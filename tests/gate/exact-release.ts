@@ -11,6 +11,7 @@ import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
 import { releaseWalk } from "../../scripts/gate/release";
 import { checkPage } from "../../scripts/gate/rendered-claims.mjs";
 import { CONFIG } from "../../scripts/gate/routes.mjs";
+import { checkSignedIn, signedInSeeds } from "../../scripts/gate/signed-in-claims.mjs";
 import { isClosedCheckoutPage } from "../../scripts/hosted-rehearsal/settings.mjs";
 
 const base = "http://localhost:3101";
@@ -97,3 +98,22 @@ if (release === "r1") it("matches the signed-in account, receipt and export for 
     await page.close();
   }
 });
+
+if (release === "r1") it("shows a signed-in member no unapproved wording on any page they can reach", async () => {
+  const { outboxUrl, purchase } = read("gate-out/member/member.json");
+  const cookie = await memberCookie({ server: base, outboxUrl });
+  const seeds = signedInSeeds(read(".next/prerender-manifest.json").routes);
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  try {
+    await context.addCookies([{ name: SESSION_COOKIE, value: cookie, url: base, httpOnly: true, secure: true, sameSite: "Lax" }]);
+    const { pages, problems } = await checkSignedIn({
+      newPage: () => context.newPage(), base, seeds, claims, query: { "/account/receipt": "?purchase=" + purchase },
+    });
+    console.log(pages.length, "pages checked signed in");
+    expect(problems).toEqual([]);
+    // Links lead past the gate's samples, so a walk that never got into the library can't pass.
+    expect(pages.length).toBeGreaterThan(seeds.length);
+  } finally {
+    await context.close();
+  }
+}, 600_000);
