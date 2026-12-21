@@ -1,0 +1,28 @@
+{
+  "topic": "online-challenges",
+  "appliesTo": "Teenagers, their parents and teachers. The only survey covered ten countries including the UK, and the medical reports do not say where the patients lived.",
+  "answers": [
+    {
+      "heading": "Do many teenagers take part in dangerous challenges?",
+      "kind": "survey",
+      "why": "One large survey across several countries, but it was commissioned and paid for by TikTok, we read only the company's summary, and teens judged the danger themselves.",
+      "text": "Very few teens in the survey said they had joined a challenge they rated as very dangerous. Because teens rated the danger themselves, the riskiest challenges may be under-reported.",
+      "claims": ["praesidio-2021-online-challenges-and-hoaxes-1"]
+    },
+    {
+      "heading": "Have children been hurt by challenges?",
+      "certainty": "limited",
+      "why": "This rests on a handful of case reports and one narrative review, read as abstracts only. They show what can happen, not how often it happens.",
+      "text": "Doctors have reported serious burns in young people who tried challenges involving boiling water or fire. Eye specialists warned that some eye-related trends carry serious risks, while noting that most internet challenges are harmless. Nobody has counted how many children are hurt.",
+      "claims": ["doh-2024-tiktok-challenge-burns-1", "al-2024-tiktok-eye-challenges-1"]
+    }
+  ],
+  "uncertainty": "We have very little research on this topic. Nobody can yet say how many children try risky challenges, which children are most likely to, or how often they are hurt.",
+  "forYou": {
+    "text": "If your teenager mentions a challenge, ask what it involves and talk through what could go wrong, without assuming they will join in.",
+    "why": "Nearly half of teens in the survey paid for by TikTok said they wanted good information on risks, and eye specialists noted that most challenges are harmless. The step itself is our suggestion, and no study here tested it."
+  },
+  "changeMind": "Independent studies that follow children over time and count how often challenges lead to injury, especially in the UK.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6412"
+}

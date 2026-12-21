@@ -1,0 +1,68 @@
+{
+  "topic": "phones-in-schools",
+  "appliesTo": "Secondary school pupils aged about eleven to seventeen, in studies from Iceland, the Netherlands and a UK-funded study, plus others where the country is not stated and small experiments with university students. We read only the published summaries of these studies, not the full papers.",
+  "answers": [
+    {
+      "heading": "Do school phone bans improve children's wellbeing?",
+      "certainty": "limited",
+      "why": "Several studies compared schools with different rules, but none randomly assigned schools, and a small review that found a benefit pooled only a handful of studies.",
+      "text": "A large Icelandic study, a UK-funded study comparing school phone policies, and a Dutch study of stricter and looser bans found no clear difference in pupils' wellbeing or mental health. One study found no average effect on mental health but some gains for girls. A small review found a modest benefit, mostly for social wellbeing.",
+      "claims": [
+        "bonilla-2026-iceland-school-phone-bans-1",
+        "goodyear-2025-school-phone-policies-1",
+        "vanluydt-2026-full-vs-partial-phone-bans-1",
+        "abrahamsson-2026-smartphone-bans-outcomes-1",
+        "b-ttger-2024-smartphone-bans-review-1"
+      ]
+    },
+    {
+      "heading": "Do bans reduce bullying or change how pupils feel about school?",
+      "certainty": "limited",
+      "why": "Only one study in one country found less bullying, the Dutch comparison found none, and the link with weaker teacher connection comes from a single snapshot study.",
+      "text": "One study of middle school bans found less bullying for both boys and girls. A Dutch study found no difference in bullying between full bans and classroom-only bans, and full bans were linked with weaker connection to teachers and, for girls, a weaker sense of belonging.",
+      "claims": [
+        "abrahamsson-2026-smartphone-bans-outcomes-1",
+        "vanluydt-2026-full-vs-partial-phone-bans-1",
+        "vanluydt-2026-full-vs-partial-phone-bans-2"
+      ]
+    },
+    {
+      "heading": "Do children use their phones less overall when school bans them?",
+      "certainty": "limited",
+      "why": "This comes from one study comparing existing school policies at a single point in time.",
+      "text": "Pupils at schools with strict rules used phones and social media less during the school day. Their use on weekdays overall and at weekends was no different.",
+      "claims": [
+        "goodyear-2025-school-phone-policies-2"
+      ]
+    },
+    {
+      "heading": "Does having a phone nearby make it harder to learn?",
+      "certainty": "limited",
+      "why": "These were small experiments with university students, later work found no reliable overall effect of a phone on the desk, and the note-taking study was corrected and not clearly repeated.",
+      "text": "In some experiments, students did worse on thinking tasks with their phone on the desk, and students taking notes on laptops sometimes did worse on questions about ideas. Other studies did not find these effects, and none tested schoolchildren.",
+      "claims": [
+        "ward-2017-brain-drain-phone-presence-1",
+        "mueller-2014-laptop-versus-longhand-notes-1",
+        "mueller-2014-laptop-versus-longhand-notes-2"
+      ]
+    }
+  ],
+  "differ": {
+    "text": "Most school studies found no average change, while one study and a small review found some benefits, especially for bullying, social wellbeing and girls. Averages can hide gains for some groups, and the review pooled only a few studies.",
+    "claims": [
+      "abrahamsson-2026-smartphone-bans-outcomes-1",
+      "b-ttger-2024-smartphone-bans-review-1",
+      "bonilla-2026-iceland-school-phone-bans-1",
+      "goodyear-2025-school-phone-policies-1",
+      "vanluydt-2026-full-vs-partial-phone-bans-1"
+    ]
+  },
+  "uncertainty": "No study randomly assigned schools to a ban, so schools that chose bans may differ in other ways. Nobody can yet say whether bans help over many years, how they work for primary school children, or which kind of ban works best.",
+  "forYou": {
+    "text": "If your secondary school child's school has a phone ban, no change at home is needed because of it, but the ban will not cover after school and weekends, so agree your own family plan for those times.",
+    "why": "Pupils at schools with strict phone rules used their phones less during the school day but no less on weekdays overall or at weekends, and most studies found no clear change in wellbeing."
+  },
+  "changeMind": "Trials that randomly assign schools to different phone rules and follow pupils for several years, reporting results for girls, boys and younger children separately.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6423"
+}

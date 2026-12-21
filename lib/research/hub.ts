@@ -1,3 +1,4 @@
+import { approvedBrief } from "./briefs";
 import { getDigests, getLibrarySources, isApprovedStudy, mainClaim, type Certainty, type Claim, type Digest, type Source } from "./library";
 import { AGE_BANDS, DESIGNS, THEMES, TOPICS, type AgeBand, type StudyDesign, type ThemeId } from "./topics";
 
@@ -72,9 +73,9 @@ export function topicDigest(topicId: string): Digest | undefined {
   return slug ? getDigests().find((d) => d.slug === slug) : undefined;
 }
 
-/** Link and count only topics with an approved study or an older digest. */
+/** Link and count only topics with an approved study, an older digest or an approved brief. */
 export function topicHasPage(topicId: string, sources = getLibrarySources()): boolean {
-  return topicStudies(topicId, sources).length > 0 || Boolean(topicDigest(topicId));
+  return topicStudies(topicId, sources).length > 0 || Boolean(topicDigest(topicId)) || Boolean(approvedBrief(topicId));
 }
 
 export { mainClaim } from "./library";

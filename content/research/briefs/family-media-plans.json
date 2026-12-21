@@ -1,0 +1,54 @@
+{
+  "topic": "family-media-plans",
+  "appliesTo": "Families with children from toddlers to older teenagers, and young adults looking back. Most of the research comes from the United States and Europe, and we read the abstracts only.",
+  "answers": [
+    {
+      "heading": "Do family rules about screens make a difference?",
+      "certainty": "limited",
+      "why": "This rests mainly on one large US survey of young teenagers taken at a single point in time, plus a workgroup review. Families who set limits may differ in other ways, so it cannot show the rules caused the difference.",
+      "text": "In a large US survey of young teenagers, parents keeping an eye on screens and setting limits were linked with less screen time and less problem use. Screens at meals, screens in bedrooms and using screens as a reward or punishment were linked with more.",
+      "claims": [
+        "nagata-2025-media-parenting-practices-2",
+        "nagata-2025-media-parenting-practices-1",
+        "coyne-2017-parenting-and-digital-media-review-1"
+      ]
+    },
+    {
+      "heading": "Does cutting evening screens help my child sleep?",
+      "certainty": "limited",
+      "why": "One review pooled a small number of trials of mixed quality, and the programmes changed several things at once. The Swiss study had no comparison group and students reported their own screen time.",
+      "text": "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep on average. In Switzerland, students who stopped screens after nine on school nights tended to fall asleep earlier and sleep longer, but that study cannot separate the screen change from other changes.",
+      "claims": [
+        "martin-2021-screen-sleep-interventions-1",
+        "perrault-2019-screens-off-9pm-1"
+      ]
+    },
+    {
+      "heading": "Is there a right age for a first smartphone?",
+      "certainty": "limited",
+      "why": "One international survey that asked young adults to remember when they got their first phone. It cannot show cause, and families who give phones earlier may differ in other ways.",
+      "text": "One survey found young adults who got a smartphone before thirteen reported poorer mental wellbeing, especially young women. No study here tested a particular age, so this is a reason for caution rather than a firm rule.",
+      "claims": [
+        "thiagarajan-2025-first-smartphone-age-1"
+      ]
+    },
+    {
+      "heading": "Are time limits enough on their own?",
+      "kind": "official-advice",
+      "why": "This is professional advice from the American Academy of Pediatrics, drawn from research. It was written for the US and UK advice differs in places.",
+      "text": "American paediatricians now say screen limits alone are not enough. Apps built to hold attention tend to encourage long use that can push out movement and sleep, so how apps are designed matters as well as how long children use them.",
+      "claims": [
+        "aap-2026-digital-ecosystems-policy-1",
+        "aap-2026-digital-ecosystems-policy-2"
+      ]
+    }
+  ],
+  "uncertainty": "Nobody can yet say which parts of a family media plan matter most, or whether plans change children's wellbeing rather than just their minutes. Almost all the evidence is from snapshot surveys or small studies, and little of it is from the UK.",
+  "forYou": {
+    "text": "Agree a few house rules together, such as no screens at meals or in bedrooms and screens off in the evening on school nights, and try not to use screens as a reward or punishment.",
+    "why": "Limits, screen-free meals and bedrooms went with less problem use in a large survey, and cutting evening screens went with a little more sleep, though neither shows cause."
+  },
+  "changeMind": "Trials in UK families that compare households with and without a media plan, follow children over time, and measure sleep, mood and family conflict as well as screen time.",
+  "checkedOn": "2026-12-21",
+  "register": "CLM-6427"
+}
