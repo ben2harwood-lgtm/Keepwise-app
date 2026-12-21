@@ -9,6 +9,7 @@ import { lockedMembership, type Standing, type StandingDetails } from "../lib/bi
 import { StandingNote } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
+import { salesShown } from "../lib/release";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
 
@@ -49,6 +50,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
 export function LibraryLockedView({ email, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
+  const sales = salesShown();
   return (
     <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
       <section className="page-hero">
@@ -68,8 +70,8 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             <p data-kw-store-only><Link className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
-          {shown === "none" && <BuyBox><PurchaseNotes surface="/library" /></BuyBox>}
-          {shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
+          {shown === "none" && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
+          {sales && shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
           {email && shown === "none" && <p><Link href="/account">Purchase details and account controls</Link></p>}
         </div>
       </section>
