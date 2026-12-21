@@ -200,9 +200,13 @@ export function findLinks(text: string): { start: number; end: number; text: str
       // A dotted word or an escaped host label ("%2eevil%2eexample") can continue a host before its path.
       const hostOnly = !/[/?#]/.test(value.replace(/^https?:\/\//i, ""));
       const continuation = hostOnly ? String.raw`|[\p{L}\p{N}][\p{L}\p{N}-]*\.[\p{L}\p{N}]|[\p{L}\p{N}.@-]*%[\da-fA-F]{2}` : "";
-      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.-][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${continuation})`, "u").exec(rest)?.[0];
+      // Full-width dots and "_" join a host too ("https://paypal.com\t_evil.example"; Neon review, PR 312 finding 3).
+      const breaks = new RegExp(`^[\\t\\r\\n]+(?=[.\\-_\u3002\uff0e\uff61][\\p{L}\\p{N}]|@[\\p{L}\\p{N}]|:[^\\s<>"'()/?#@]*@${continuation})`, "u").exec(rest)?.[0];
       const seg = breaks ? /^[^\s<>"'()]+/u.exec(rest.slice(breaks.length))?.[0] : undefined;
       if (!breaks || !seg) break;
+      // A new line that starts with a time or number ("10.30am"), an abbreviation ("e.g.") or an address of its own
+      // ("www.nhs.uk") is the next line of the message, not the rest of this address (Neon review, PR 312 finding 10).
+      if (/[\r\n]/.test(breaks) && /^(?:\d|www\.|(?:e\.g|i\.e|a\.m|p\.m|n\.b)\.|https?:)/i.test(seg)) break;
       value += breaks + seg;
       LINK.lastIndex = start + value.length;
     }
@@ -271,6 +275,24 @@ function brandInPath(path: string, strong = false): Brand | null {
   })) ?? null;
 }
 
+function safeDecode(value: string): string {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
+/** The registered domain, e.g. "google.com" for accounts.google.com, "nhs.uk" stays with its own label ("www.nhs.uk"). */
+function registrableDomain(host: string): string {
+  const labels = host.split(".");
+  const suffix = TWO_PART_SUFFIXES.has(labels.slice(-2).join(".")) ? 3 : 2;
+  return labels.slice(-suffix).join(".");
+}
+/** Two hosts that belong to one organisation: the same registered domain, the same listed organisation, or both public bodies. */
+function sameOrganisation(host: string, other: string): boolean {
+  if (!other || other === "?" || isUserHosted(other)) return other !== "?" && host.replace(/^www\./, "") === other.replace(/^www\./, "");
+  if (registrableDomain(host) === registrableDomain(other)) return true;
+  if (PUBLIC_HOST.test(host) && PUBLIC_HOST.test(other)) return true;
+  const mine = officialBrand(host);
+  return mine !== null && mine === officialBrand(other);
+}
+
 export function checkLink(address: string, messageText = ""): LinkResult | null {
   // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
   // them. Read the address as a browser would, and say that it was disguised.
@@ -314,11 +336,16 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
     }
   }
   // An address that hands you on to another site ("…/signin?return=https://other.example") is only as safe as the other site.
-  const handOn = /[?&#](?:u|q|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:https?(?::|%3a)|%2f%2f|\/\/)[^&#\s]*)/i.exec(cleaned);
-  if (handOn) {
+  // Every hand-on parameter counts, so a same-site decoy first ("?to=https://www.google.com&q=https://evil.top") can't
+  // hide the real one (Neon review, PR 312 finding 2). A hand-on within the same organisation ("accounts.google.com
+  // ?continue=https://mail.google.com") is ordinary sign-in, unless the other site is one where anyone can publish.
+  for (const handOn of cleaned.matchAll(/[?&#](?:u|q|url|uri|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|continue|dest|destination|target|goto|link|to)=((?:https?(?::|%3a)|%2f%2f|\/\/)[^&#\s]*)/gi)) {
     let other = "";
-    try { other = new URL(decodeURIComponent(handOn[1]).replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/^www\./, ""); } catch { other = "?"; }
-    if (other !== host.replace(/^www\./, "")) findings.push("redirects-elsewhere");
+    try { other = new URL(safeDecode(handOn[1]).replace(/^\/\//, "https://")).hostname.toLowerCase().replace(/\.$/, ""); } catch { other = "?"; }
+    if (!sameOrganisation(host, other)) {
+      findings.push("redirects-elsewhere");
+      break;
+    }
   }
   // "/login/../../..//evil.top": dot-dot steps and a doubled slash after the path hide where it ends up.
   if (/\/(?:\.\.|%2e%2e|\.%2e|%2e\.)(?:\/|$)/i.test(cleaned) || /^[^/]*\/\/[^/]+\/[^?#]*\/\/[^/?#]*\.[a-z]{2,}/i.test(cleaned)) findings.push("redirects-elsewhere");
