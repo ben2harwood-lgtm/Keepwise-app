@@ -27,7 +27,7 @@ export const AGES_11_12: Activity[] = [{
     ] },
     { kind: "choice", title: "Someone is being picked on", lead: "Someone posts a picture of J in the chat. Don’t keep, save or forward J’s picture. What do you do?", cards: [{ from: "Someone in the chat (made up)", text: "lol look at this pic of J, add your best caption 🤣" }], options: [
       ok("Tell a grown-up you trust what happened", "Yes. You can say what you saw in your own words. You don’t need to show the picture."),
-      no("Take a screenshot of J’s picture to show a grown-up", "Don’t save the picture. Tell a grown-up what happened instead."),
+      no("Take a screenshot of J’s picture to show a grown-up", "Don’t save or share the picture. Tell a grown-up what happened instead."),
       hmm("Message J on their own to check they’re OK", "That’s kind, and J may be glad you did. J may need more help than you can give. Who else could you tell?"),
       no("Add a funny caption, like everyone else", "It may feel like a small joke. To J, each new caption makes it bigger. Think about who could help J instead."),
     ] },
@@ -42,7 +42,7 @@ export const AGES_11_12: Activity[] = [{
       no("Leave the chat, and forget it, as it’s only a game", "You can leave any chat. The names still hurt, even in a game. What could you do for Ash first?"),
       ok("Mute it, ask if Ash is OK, and tell a grown-up at 6", "Yes. You made it quiet, you were kind, and you got help. If it can’t wait until 6, tell a teacher or a grown-up near you."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Tell your grown-up two things you can do when a chat gets loud or unkind. Then finish: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save the picture, and I tell a grown-up I trust.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Tell your grown-up two things you can do when a chat gets loud or unkind. Then finish: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share the picture, and I tell a grown-up I trust.”"] },
     end("check the group settings on your chat app together.", ["Recall: without scrolling up, say what you can do with a loud chat, and what you can do with an unkind one.", "Come back in a week and say your if-then again. Nothing is stored."]),
   ],
   mission: { title: "Group chat settings, together", steps: [

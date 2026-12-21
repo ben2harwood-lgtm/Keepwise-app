@@ -22232,7 +22232,7 @@
     },
     {
       "id": "CLM-9038",
-      "wording": "“If something worries me, then I tell their parents that day. If the worry is about someone at home, I call the NSPCC on 0808 800 5000. If a child is in danger now, I call 999.”",
+      "wording": "“If a child is in danger now, then I call 999. If something else worries me, I tell their parents that day, unless the worry is about a parent or someone at home, or telling them could put the child at risk.”",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -22240,7 +22240,7 @@
         "/library/advanced/grandparent"
       ],
       "kind": "sources",
-      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday).",
+      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday). Reworded 2026-12-21 after the outside check: 999 first, and parents are not told first when that could put the child at risk.",
       "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -22280,7 +22280,7 @@
     },
     {
       "id": "CLM-9041",
-      "wording": "Don’t save the picture. Tell a grown-up what happened instead.",
+      "wording": "Don’t save or share the picture. Tell a grown-up what happened instead.",
       "sources": [
         "lib/academy/tracks-11-12.ts"
       ],
@@ -22288,7 +22288,7 @@
         "/library/academy/11-12"
       ],
       "kind": "sources",
-      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages.",
+      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check.",
       "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -22325,6 +22325,22 @@
       "owner": "KW-EDU",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-9044",
+      "wording": "Know who to call. If a child is in danger now, call 999. If you can’t tell the parents, contact local children’s services or the police on 101. In Scotland, that’s council social work. In Northern Ireland, it’s the Gateway team at the local Health and Social Care Trust. For advice, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. If it’s closed, don’t wait for it to open: use children’s services or the police.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page.",
+      "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The number, hours, routes or wording change."
     }
   ]
 }

@@ -186,7 +186,7 @@ export const ADULTS: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can start a talk calmly, keep it going when they close up, and put it right if you got it wrong.",
       "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “You won’t be in trouble for telling me.”",
-      "That line is a promise about trouble, not about action. If a child is in danger, you still act.",
+      "That line is a promise about trouble, not about action. If a child is at risk, you still act. If they’re in danger now, call 999.",
       "You’ll try the hard moments next. You can get any of them wrong here. Nothing is stored.",
     ] },
     { kind: "choice", title: "“It’s nothing”", lead: "Your opener worked a little. But now they shrug and say, “It’s nothing.” You can see it isn’t. What do you say?", options: [

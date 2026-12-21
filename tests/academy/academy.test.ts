@@ -225,7 +225,7 @@ describe("academy tracks", () => {
 
     const screenshot = chat.options.find((o) => /screenshot/i.test(o.label));
     expect(screenshot?.outcome).toBe("retry");
-    expect(screenshot?.feedback).toMatch(/^Don’t save the picture/);
+    expect(screenshot?.feedback).toMatch(/^Don’t save or share the picture/);
     const accepted = chat.options.filter((o) => o.outcome === "next").map((o) => o.label);
     expect(accepted).toContain("Tell a grown-up you trust what happened");
     expect(accepted.join(" ")).not.toMatch(/screenshot|save|keep|copy|forward/i);
@@ -235,7 +235,7 @@ describe("academy tracks", () => {
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
     const [questions, key] = paper.split("Answers</h3>");
     const [answers, otherAnswers] = key.split("If you chose something else</h3>");
-    expect(otherAnswers).toContain("Don’t save the picture. Tell a grown-up what happened instead.");
+    expect(otherAnswers).toContain("Don’t save or share the picture. Tell a grown-up what happened instead.");
     for (const text of [questions, stepSpeech(chat, false)]) {
       expect(text).toMatch(/Don’t keep, save or forward J’s picture.*Take a screenshot/s);
     }
