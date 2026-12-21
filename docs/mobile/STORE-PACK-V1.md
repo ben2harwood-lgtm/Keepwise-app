@@ -66,8 +66,8 @@ compliance".
 | Email address (sign-in codes, account notices, legally required purchase, cancellation and renewal notices) | Contact info: Email address | Personal info: Email address (App functionality; Account management; Developer communications; Fraud prevention, security, and compliance) | Kept to run the account and send notices the law requires. |
 | Partly hidden email shown to other adults in a household | Covered by Email address | Covered by Email address; not "shared" (see Shares below) | Apple's label has no person-to-person sharing question. |
 | Account ID and the sign-in session (one hour today; 30 days once that change lands) | Identifiers: User ID | Personal info: User IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Used on every signed-in request: membership, household sharing, receipts, email choices. Session length changes how long a device stays signed in, not what is collected. |
-| Per-browser device ID (a random ID made on the device) and public key, for household sharing | Identifiers: Device ID | Device or other IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. The four-character short code is worked out on each device from the public key and is not sent. |
-| IP address (Cloudflare serves every page; KeepWise code never reads or stores it) | Folded into Identifiers: Device ID, already declared. Apple maps a kept IP to location, device ID or diagnostics by use; it is not used for location or diagnostics | Folded into Device or other IDs, already declared, with Fraud prevention, security, and compliance. Mark it processed ephemerally in the form only if the provider record shows Cloudflare and Supabase keep no client IP | Google says ephemeral data still goes in the form. Declaring it under an existing type changes no Yes/No answer. If the provider record shows IPs are used to work out a country or area, also declare Apple Coarse location and Google Approximate location. |
+| Per-browser device ID (a random ID made on the device when starting or recovering, or by the server when joining; not a hardware or advertising ID) and public key, for household sharing | Identifiers: Device ID | Device or other IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. The four-character short code is worked out on each device from the public key and is not sent. |
+| IP address (Cloudflare serves every page; KeepWise code never reads or stores it) | Depends on the provider record (blank today; see the checks below). If nothing keeps the visitor IP beyond the request: not collected. If anything keeps it: Identifiers: Device ID, plus Diagnostics if it sits in logs, plus Coarse location if location is worked out from it | Depends on the provider record. If kept: Device or other IDs, marked required, plus Approximate location if location is worked out from it, and Diagnostics if kept in logs | Apple and Google both map a kept IP by how it is used. Google's "processed ephemerally" and "optional" answers cover the whole Device or other IDs type, so that type can never be marked ephemeral while the household device IDs sit under it. If the IP is kept, the type must be marked required, because Cloudflare serves pages to everyone, with or without an account. |
 | Payments, renewal, receipts and the Founding free-year record | Purchases: Purchase history | Financial info: Purchase history (App functionality; Account management; Fraud prevention, security, and compliance) | Paid on the web, but the Account and Delete pages inside the app show this history and send cancel, refund and scheduled-deletion requests. Minimal payment records are kept six years for tax. |
 | The locked household plan, and the locked recovery copy of the household key | User content: Other user content | App activity: Other user-generated content (App functionality; Fraud prevention, security, and compliance) | Google exempts end-to-end encrypted data KeepWise can't read; Apple's page has no such exemption. Declared on both to be safe. |
 | Recovery check value and the key fingerprint | Other data: Other data types | App activity: Other user-generated content (as above) | Derived from codes and keys the user makes; they stop a stolen session swapping keys. Neither lets KeepWise unlock anything. Google's closest type is Other user-generated content. |
@@ -78,6 +78,27 @@ compliance".
 | Membership-notice delivery records (message reference, sent, delivered, failed) | Other data: Other data types | App activity: App interactions (as above) | Used to retry notices and work out cancellation and refund deadlines. |
 | "I am an adult signing in to my own account" tick | Not collected | Not collected | Checked when a code is asked for and then discarded; nothing is stored. PR 381 corrects the privacy notice to say so. |
 | Support email | Not collected by the app | Not collected by the app | A mailto link: the phone's own mail app sends it, and the email is handled outside the app. |
+
+**Provider checks for Ben (before he attests; they also fill `lib/privacy-verification.ts`, see
+docs/launch/PROVIDER_RECORD.md).** The answer for IP depends on these. Sign in once on keepwise.uk first, so the logs have a
+real request to look at.
+
+1. Cloudflare, Workers & Pages, the keepwise Worker, Settings, Observability: Workers Logs and Traces are off, and
+   no Tail Worker is attached.
+2. Cloudflare, Analytics & Logs, Logpush (both the account and the keepwise.uk zone): no jobs.
+3. Cloudflare, Analytics & Logs, Web Analytics: off for keepwise.uk. Zaraz: off.
+4. Cloudflare, Security, Events: which rules are on (WAF managed rules, rate limiting, Bot Fight Mode). These events
+   record the visitor IP and country for requests a rule acts on. Note how long Cloudflare keeps them for this plan.
+5. Cloudflare, Rules, Settings, Managed Transforms: "Add visitor location headers" is off. Network: note whether IP
+   Geolocation is on (KeepWise code doesn't read it, but it means a location is worked out from the IP).
+6. Supabase, Logs (Auth and API logs) and Authentication, Audit logs: look at the test sign-in. Is the IP shown
+   the visitor's own, or a Cloudflare address? Note the plan's log retention. Also check the `ip` column in
+   `auth.sessions` for the test session.
+7. Email sender: confirm it records the recipient and delivery events only, not the visitor IP.
+
+How to read the result: if checks 4 to 6 show the visitor's own IP kept at all beyond the request, IP is collected.
+Declare it as the IP row says. If every check shows nothing kept, IP is not collected on Apple. On Google it
+still isn't marked ephemeral, because of the household IDs.
 
 Apple App Privacy, "Data linked to you", none used for tracking:
 
@@ -90,7 +111,7 @@ Apple App Privacy, "Data linked to you", none used for tracking:
 | User content: Other user content | Yes | App functionality | Locked household plan and recovery copy; KeepWise can't read them |
 | Usage data: Other usage data | Yes | App functionality | Sharing details, request count, account dates, email choices (Apple's App functionality includes "prevent fraud, implement security measures") |
 | Other data: Other data types | Yes | App functionality | Recovery check value, key fingerprint, notice delivery records |
-| Usage: product interaction, advertising; diagnostics; location (unless the provider record says otherwise); contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
+| Usage: product interaction, advertising; diagnostics and location (both unless the provider record says otherwise); contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
 | Tracking | No | | No third-party SDKs, no ads, no data brokers |
 
 **Before archiving the iOS build:** fill `NSPrivacyCollectedDataTypes` in
@@ -100,20 +121,24 @@ It is an empty list today, which contradicts these answers. Do it once Ben appro
 Google Play Data safety:
 
 - Collects: Email address, User IDs, Device or other IDs, Purchase history, Other user-generated content and
-  App interactions, with the purposes in the table above. All optional: the app works without an account and
-  without sharing.
+  App interactions, with the purposes in the table above. Optional: the app works without an account and without
+  sharing, except that Device or other IDs becomes required if the provider record shows the visitor IP is kept.
+  None is marked processed ephemerally: Device or other IDs holds stored household IDs.
 - Shares: none. Service providers acting for KeepWise don't count. Inside a household, the other adults see the
   partly hidden email, each browser's device ID, public key (and the short code worked out from it), status and
-  join date, the locked plan, and when the household's membership runs until. That happens only after an adult
-  reads what is shared (shown in full before Start sharing, Ask to join and Approve) and presses the button,
-  which is Google's user-initiated transfer exception.
+  join date, the locked plan, and when the household's membership runs until. "Shares: none" relies on Google's
+  user-initiated transfer exception: the adult reads what is shared, then presses Start sharing, Ask to join or
+  Approve. **Gate before submitting with sharing live:** the list shown before those buttons (`WhatIsShared` in
+  `components/sync/SharingApp.tsx`) does not yet name each browser's short code and waiting or approved status,
+  the household membership end date, or that adults approved later by someone else also see these details.
+  Add those lines, with Ben's sign-off, first. If sharing is off at submission, this gate doesn't apply.
 - Encrypted in transit: yes.
 - Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
   membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
   records are kept six years. Before submitting the URL, the page must show the name "KeepWise" in its visible text
   (Google requires the app or developer name); the membership thread owns that page.
-- Not collected: location (unless the provider record says otherwise), contacts, photos, messages, web browsing,
-  health, diagnostics, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
+- Not collected: location and diagnostics (both unless the provider record says otherwise), contacts, photos,
+  messages, web browsing, health, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
 
 ## 5. Release and signing (in order)
 
@@ -131,7 +156,7 @@ Google Play Data safety:
    testing builds appear within about a day (Play's first bundle may need a manual upload in the console).
 5. **Ben:** device test (section 6) on iPhone, iPad and an Android phone.
 6. **Ben:** take the final screenshots from the signed builds (SUBMISSION.md retake procedure).
-7. **Ben:** approve listing claims CLM-5401 to CLM-5413, fill App Privacy and Data safety, age rating,
+7. **Ben:** do the provider checks in section 4, approve listing claims CLM-5401 to CLM-5413, fill App Privacy and Data safety, age rating,
    reviewer sign-in, then Submit for Review on both stores.
 
 ## 6. Real-device test script (both platforms; record build, device, OS, date, result)
