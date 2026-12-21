@@ -1,9 +1,7 @@
 // Independent expectations for the public homepage. These are cues, not evidence
 // that a person understood the page in five seconds or chose correctly unaided.
 export const firstClicks = [
-  // Red-team 18 Dec (L2): "Something has happened" is now a choice between these two routes.
-  [/child is being threatened or blackmailed.*The child steps/i, "/emergency#child-threatened"],
-  [/scammed.*The first hour/i, "/first-hour"],
+  [/Something has happened.*scammed.*The first hour/i, "/first-hour"],
   [/A first phone.*iPhone or Android.*Start the first-phone plan/i, "/start"],
   [/An AI rule.*homework.*AI and schoolwork guide/i, "/guides/ai-and-schoolwork"],
   [/Helping a relative.*call back plan.*Make the family card/i, "/code-word"],

@@ -1,6 +1,7 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
+import { crisisRouteEnabled } from "../../lib/crisis-route";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -29,12 +30,14 @@ export default function StartPage() {
             <p className="fp-lede">
               Answer four questions about age band, phones and apps. No names, no birthdays, no school.
             </p>
-            {/* Red-team 18 Dec (L2): a parent in a crisis can land here first. */}
-            <p className="fp-urgent">
-              <Link href="/emergency#child-threatened" prefetch={false}>
-                <strong>Is your child being threatened or blackmailed right now?</strong> Go to the child steps instead.
-              </Link>
-            </p>
+            {/* Red-team 18 Dec (L2): a parent in a crisis can land here first. Dark until approved (lib/crisis-route.ts). */}
+            {crisisRouteEnabled() && (
+              <p className="fp-urgent">
+                <Link href="/emergency#child-threatened" prefetch={false}>
+                  <strong>Is your child being threatened or blackmailed right now?</strong> Go to the child steps instead.
+                </Link>
+              </p>
+            )}
           </div>
         </section>
         <section className="section fp-section">

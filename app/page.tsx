@@ -7,6 +7,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
+import { crisisRouteEnabled } from "../lib/crisis-route";
 import { offer } from "../lib/offer";
 import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
@@ -111,22 +112,32 @@ export default function HomePage() {
             <FakeTextExample />
           </div>
           <section className="container kw-b-choose" aria-labelledby="kw-home-title">
-            {/* Red-team 18 Dec (L2): two clear routes, so a parent whose child is being blackmailed
-                doesn't land on the adult bank-scam steps. The child route comes first. */}
-            <div className="kw-home-urgent" role="group" aria-labelledby="kw-home-urgent-label">
-              <p id="kw-home-urgent-label" className="kw-home-urgent__label">Something has happened</p>
-              <div className="kw-home-urgent__choices">
-                <Link href="/emergency#child-threatened" prefetch={false} className="kw-home-urgent__choice kw-home-urgent__choice--child">
-                  <span className="kw-home-urgent__text"><strong>My child is being threatened or blackmailed.</strong> Who to call first and how to report it.</span>
-                  <span className="kw-home-urgent__cta">The child steps <span className="kw-arrow" aria-hidden="true">→</span></span>
-                </Link>
-                <Link href="/first-hour" prefetch={false} className="kw-home-urgent__choice">
-                  <span className="kw-home-urgent__text"><strong>Think you’ve been scammed?</strong> Official numbers first. Free, no account.</span>
-                  <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
-                </Link>
-              </div>
-            </div>
-            <div className="kw-home-doors kw-b-doors kw-home-doors--choices">
+            {crisisRouteEnabled() ? (
+              <>
+                {/* Red-team 18 Dec (L2): two clear routes, so a parent whose child is being blackmailed
+                    doesn't land on the adult bank-scam steps. The child route comes first. */}
+                <div className="kw-home-urgent kw-home-urgent--choices" role="group" aria-labelledby="kw-home-urgent-label">
+                  <p id="kw-home-urgent-label" className="kw-home-urgent__label">Something has happened</p>
+                  <div className="kw-home-urgent__choices">
+                    <Link href="/emergency#child-threatened" prefetch={false} className="kw-home-urgent__choice kw-home-urgent__choice--child">
+                      <span className="kw-home-urgent__text"><strong>My child is being threatened or blackmailed.</strong> Who to call first and how to report it.</span>
+                      <span className="kw-home-urgent__cta">The child steps <span className="kw-arrow" aria-hidden="true">→</span></span>
+                    </Link>
+                    <Link href="/first-hour" prefetch={false} className="kw-home-urgent__choice">
+                      <span className="kw-home-urgent__text"><strong>Think you’ve been scammed?</strong> Official numbers first. Free, no account.</span>
+                      <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
+                    </Link>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
+                <span className="kw-home-urgent__label">Something has happened</span>
+                <span className="kw-home-urgent__text">Think you’ve been scammed? Official numbers first. Free, no account.</span>
+                <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
+              </Link>
+            )}
+            <div className={crisisRouteEnabled() ? "kw-home-doors kw-b-doors kw-home-doors--choices" : "kw-home-doors kw-b-doors"}>
               {choices.map((c) => (
                 <Link key={c.label} href={c.href} prefetch={false} className="kw-glass kw-glass--lift kw-b-door">
                   <span className="kw-b-door__label">{c.label}</span>

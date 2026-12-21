@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { WhatNext } from "../../components/free-tools/WhatNext";
+import { crisisRouteEnabled } from "../../lib/crisis-route";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
@@ -56,6 +57,7 @@ const SITUATIONS = [
 ] as const;
 
 export default function EmergencyPage() {
+  const childSteps = crisisRouteEnabled();
   return (
     <>
       <header className="site-header">
@@ -95,26 +97,29 @@ export default function EmergencyPage() {
           </div>
         </section>
 
-        <section id="child-threatened" className={styles.crisis} aria-labelledby="child-threatened-title">
-          <div className="container narrow">
-            <h2 id="child-threatened-title" className={styles.crisisTitle}>
-              If your child is being threatened or blackmailed
-            </h2>
-            <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image unless your child pays or sends more. Take these steps in order.</p>
-            <ol className={styles.steps}>
-              <li><strong>If anyone is in immediate danger, call <Tel n="999" /> now.</strong></li>
-              <li>If there is no immediate danger, report the blackmail to police on <Tel n="101" />. You can report the threat even if you have never seen the image.</li>
-              <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
-              <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
-              <li>Report it to CEOP, which takes reports of online child sexual abuse and grooming: <External href="https://www.ceop.police.uk/ceop-reporting/">CEOP reporting</External>.</li>
-              <li>If your child is under 18, <External href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</External> (Childline and the Internet Watch Foundation) can help get an image removed. You can also use <External href="https://takeitdown.ncmec.org/">Take It Down</External>.</li>
-              <li>Tell your child it is not their fault. Your child can talk to <External href="https://www.childline.org.uk/">Childline</External> on <Tel n="0800 1111" />. You can call the NSPCC Helpline on <Tel n="0808 800 5000" /> (phone Mon–Fri 10am–4pm).</li>
-            </ol>
-          </div>
-        </section>
+        {/* Dark until its claims are approved (lib/crisis-route.ts). Every step reuses the cards' wording below exactly. */}
+        {childSteps && (
+          <section id="child-threatened" className={styles.crisis} aria-labelledby="child-threatened-title">
+            <div className="container narrow">
+              <h2 id="child-threatened-title" className={styles.crisisTitle}>
+                If your child is being threatened or blackmailed
+              </h2>
+              <p className={styles.crisisLede}>For example, someone is threatening to share a nude or intimate image unless your child pays or sends more. Take these steps in order.</p>
+              <ol className={styles.steps}>
+                <li><strong>If anyone is in immediate danger or someone is threatening violence, call <Tel n="999" /> now.</strong></li>
+                <li>If there is no immediate danger, report the blackmail to police on <Tel n="101" /> now. You can report the threat even if you have never seen the image.</li>
+                <li><strong>Stop all contact. Don&apos;t pay.</strong> Paying tends to invite more demands.</li>
+                <li>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</li>
+                <li>For suspected online child sexual abuse or grooming, you can also report to <External href="https://www.ceop.police.uk/ceop-reporting/">CEOP</External>.</li>
+                <li><External href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</External> (Childline + Internet Watch Foundation) helps under-18s get an image removed or pre-emptively blocked. You can also use <External href="https://takeitdown.ncmec.org/">Take It Down</External>.</li>
+                <li>It is not the child&apos;s fault. <External href="https://www.childline.org.uk/">Childline</External> (under-19s): <Tel n="0800 1111" />. NSPCC Helpline: <Tel n="0808 800 5000" /> (phone Mon–Fri 10am–4pm).</li>
+              </ol>
+            </div>
+          </section>
+        )}
 
         <nav className={`container narrow ${styles.jump}`} aria-labelledby="situations-title">
-          <h2 id="situations-title" className={styles.jumpTitle}>Something else? Find your situation</h2>
+          <h2 id="situations-title" className={styles.jumpTitle}>{childSteps ? "Something else? Find your situation" : "Find your situation"}</h2>
           <ul>
             {SITUATIONS.map((s) => (
               <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>

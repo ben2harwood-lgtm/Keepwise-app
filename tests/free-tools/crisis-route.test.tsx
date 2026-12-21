@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../../app/page";
 import StartPage from "../../app/start/page";
 import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
+import { crisisRouteEnabled } from "../../lib/crisis-route";
 
 /**
  * Red-team 18 Dec 2026, findings L2, K1 and F2 ("Crisis route"). A parent whose child is being threatened or
@@ -14,6 +15,8 @@ import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
  */
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/start" }));
+// The crisis route is dark until its pending claims are approved (lib/crisis-route.ts). These tests switch it on.
+beforeEach(() => vi.stubEnv("CRISIS_ROUTE_PREVIEW", "1"));
 afterEach(() => vi.unstubAllEnvs());
 
 type Node = ReturnType<typeof parsePage>;
@@ -24,6 +27,31 @@ function dialsDisplayedNumber(link: Node) {
   const numbers = text(link).match(/\d+(?: \d+)*/g) ?? [];
   return numbers.length === 1 && link.getAttribute("href") === "tel:" + numbers[0].replace(/ /g, "");
 }
+
+describe("dark by default: pending claims never render", () => {
+  it("is on only with CRISIS_ROUTE_PREVIEW=1 on a development or test server", () => {
+    expect(crisisRouteEnabled({ NODE_ENV: "test", CRISIS_ROUTE_PREVIEW: "1" })).toBe(true);
+    expect(crisisRouteEnabled({ NODE_ENV: "development", CRISIS_ROUTE_PREVIEW: "1" })).toBe(true);
+    expect(crisisRouteEnabled({ NODE_ENV: "production", CRISIS_ROUTE_PREVIEW: "1" })).toBe(false);
+    expect(crisisRouteEnabled({ CRISIS_ROUTE_PREVIEW: "1" })).toBe(false);
+    expect(crisisRouteEnabled({ NODE_ENV: "test" })).toBe(false);
+  });
+
+  it("shows none of the pending wording when off, and keeps the current home, /start and /first-hour copy", () => {
+    vi.stubEnv("CRISIS_ROUTE_PREVIEW", "");
+    const register = JSON.parse(readFileSync("content/claims/register.json", "utf8")).claims;
+    const pending = register.filter((c: { id: string }) => ["CLM-2100", "CLM-2101", "CLM-2103", "CLM-2112"].includes(c.id));
+    expect(pending.map((c: { status: string }) => c.status)).toEqual(["pending-ben", "pending-ben", "pending-ben", "pending-ben"]);
+    const html = [HomePage, StartPage, EmergencyPage, FirstHourPage].map((P) => renderToStaticMarkup(P())).join(" ");
+    const words = text(parsePage(html));
+    for (const c of pending) expect(words).not.toContain(c.wording);
+    expect(html).not.toContain(CHILD_ROUTE);
+    expect(html).not.toContain('id="child-threatened"');
+    expect(words).toContain("Only if no image is visible: Screenshot the messages");
+    const home = parsePage(renderToStaticMarkup(HomePage()));
+    expect(home.querySelector(".kw-home-urgent").getAttribute("href")).toBe("/first-hour");
+  });
+});
 
 describe("home: 'Something has happened' offers a clear choice", () => {
   it.each(["", "r0", "r1"])("puts the child route and the adult scam route side by side (release %s)", (release) => {
@@ -56,9 +84,12 @@ describe("/start: the child route sits above the questions", () => {
 });
 
 describe("/emergency: the child threatened or blackmailed steps", () => {
-  const html = renderToStaticMarkup(EmergencyPage());
-  const page = parsePage(html);
-  const box = page.querySelector("#child-threatened");
+  let html: string, page: Node, box: Node;
+  beforeEach(() => {
+    html = renderToStaticMarkup(EmergencyPage());
+    page = parsePage(html);
+    box = page.querySelector("#child-threatened");
+  });
 
   it("comes before the incident cards", () => {
     expect(box).toBeTruthy();
@@ -70,7 +101,7 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
     const steps: string[] = box.querySelectorAll("ol > li").map(text);
     expect(steps.length).toBeGreaterThanOrEqual(6);
     const at = (pattern: RegExp) => steps.findIndex((s) => pattern.test(s));
-    const order = [/\b999\b/, /\b101\b/, /Stop all contact/, /Do not save, screenshot/, /CEOP/, /Report Remove/, /Childline/];
+    const order = [/\b999\b/, /\b101\b/, /Stop all contact/, /Do not save, screenshot/, /CEOP/, /Report Remove/, /Childline.*\(under-19s\)/];
     const positions = order.map(at);
     for (const p of positions) expect(p).toBeGreaterThanOrEqual(0);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -121,7 +152,8 @@ describe("/emergency: the child threatened or blackmailed steps", () => {
 });
 
 describe("/first-hour step 4 (F2)", () => {
-  const page = parsePage(renderToStaticMarkup(FirstHourPage()));
+  let page: Node;
+  beforeEach(() => { page = parsePage(renderToStaticMarkup(FirstHourPage())); });
   it("starts the screenshot advice with the image condition", () => {
     const items = page.querySelector("#evidence").querySelectorAll("li").map(text);
     const advice = items.find((li: string) => /screenshot the messages/i.test(li))!;
