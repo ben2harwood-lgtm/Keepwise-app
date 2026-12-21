@@ -52,30 +52,32 @@ Source: the privacy notice (`app/privacy/page.tsx`), README Privacy, the reminde
 true before Ben attests:** the provider record in `lib/privacy-verification.ts` is filled (PR 304; Ben checks
 Cloudflare logs are off and the retention terms), and a test account confirms what sign-in sends.
 
-Recommended answers (21 Dec, revised after review). Rule used: when a data item could fit a label, declare it.
+Recommended answers (21 Dec, revised after two reviews). Rule used: when a data item could fit a label, declare it.
 Household sharing rows apply if sharing can be reached in the app at submission; if it is still off, they can
 drop, but declaring them does no harm. Everything below is linked to the account and none is used for tracking.
 
 How each item was placed (Apple: developer.apple.com/app-store/app-privacy-details; Google: Play Console
-Help "Provide information for Google Play's Data safety section", both read 21 Dec):
+Help "Provide information for Google Play's Data safety section", both read 21 Dec). Google purpose names are
+quoted exactly: App functionality; Account management; Developer communications; "Fraud prevention, security, and
+compliance".
 
-| Item the privacy notice lists | Apple label | Google label | Why |
+| Item | Apple label | Google label (purposes) | Why |
 | --- | --- | --- | --- |
-| Email address (sign-in codes, account and renewal notices) | Contact info: Email address | Personal info: Email address | Kept to run the account. |
-| Partly hidden email shown to other adults in a household | Covered by Email address | Covered by Email address; not "shared" | Google exempts transfers the user starts and reasonably expects (asking to join a household). Apple's label has no person-to-person sharing question. |
-| Account ID and the sign-in session (one hour today; 30 days once that change lands) | Identifiers: User ID | Personal info: User IDs | An account-level identifier. Session length changes how long a device stays signed in, not what is collected. |
-| Per-browser public key and short code | Identifiers: Device ID | Device or other IDs | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. |
-| Payments, renewal and receipts (paid on the web) | Purchases: Purchase history | Financial info: Purchase history | Shown on the member's Account page. |
-| The locked household plan, and the locked recovery copy of the household key | User content: Other user content | App activity: Other user-generated content | Google exempts end-to-end encrypted data KeepWise can't read; Apple's page has no such exemption. Declared on both to be safe. |
-| Recovery check value and the key fingerprint | Other data: Other data types | App activity: Other user-generated content | Derived from codes and keys the user makes; neither lets KeepWise unlock anything. Google's closest type is Other user-generated content. |
-| Sharing details: who shares a household, browsers per adult, dates added, waiting or approved, plan made and changed dates, invitations (scrambled code, maker, expiry, use) | Usage data: Other usage data | App activity: App interactions | Records of what the user did in the sharing feature. |
-| Count of recent sharing requests (ten-minute window) | Usage data: Other usage data | App activity: App interactions | Kept to stop misuse. |
-| When the account was made and last signed in | Usage data: Other usage data | App activity: App interactions | Last sign-in also drives the planned 24-month automatic deletion (Account management). |
-| Email choices and when the member opted in (/library/emails) | Usage data: Other usage data | App activity: App interactions | Settings the user chose in the app. |
-| Membership-notice delivery records (message reference, sent, delivered, failed) | Other data: Other data types | App activity: App interactions | Used to retry notices and work out cancellation and refund deadlines. |
-| "I am an adult signing in to my own account" tick | Other data: Other data types | App activity: App interactions | The privacy notice lists it; the sign-in code may only check it, not store it. The membership thread is confirming. Declared either way. |
+| Email address (sign-in codes, account notices, legally required purchase, cancellation and renewal notices) | Contact info: Email address | Personal info: Email address (App functionality; Account management; Developer communications; Fraud prevention, security, and compliance) | Kept to run the account and send notices the law requires. |
+| Partly hidden email shown to other adults in a household | Covered by Email address | Covered by Email address; not "shared" (see Shares below) | Apple's label has no person-to-person sharing question. |
+| Account ID and the sign-in session (one hour today; 30 days once that change lands) | Identifiers: User ID | Personal info: User IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Used on every signed-in request: membership, household sharing, receipts, email choices. Session length changes how long a device stays signed in, not what is collected. |
+| Per-browser device ID (a random ID made on the device) and public key, for household sharing | Identifiers: Device ID | Device or other IDs (App functionality; Account management; Fraud prevention, security, and compliance) | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. The four-character short code is worked out on each device from the public key and is not sent. |
+| IP address (Cloudflare serves every page; KeepWise code never reads or stores it) | Folded into Identifiers: Device ID, already declared. Apple maps a kept IP to location, device ID or diagnostics by use; it is not used for location or diagnostics | Folded into Device or other IDs, already declared, with Fraud prevention, security, and compliance. Mark it processed ephemerally in the form only if the provider record shows Cloudflare and Supabase keep no client IP | Google says ephemeral data still goes in the form. Declaring it under an existing type changes no Yes/No answer. If the provider record shows IPs are used to work out a country or area, also declare Apple Coarse location and Google Approximate location. |
+| Payments, renewal, receipts and the Founding free-year record | Purchases: Purchase history | Financial info: Purchase history (App functionality; Account management; Fraud prevention, security, and compliance) | Paid on the web, but the Account and Delete pages inside the app show this history and send cancel, refund and scheduled-deletion requests. Minimal payment records are kept six years for tax. |
+| The locked household plan, and the locked recovery copy of the household key | User content: Other user content | App activity: Other user-generated content (App functionality; Fraud prevention, security, and compliance) | Google exempts end-to-end encrypted data KeepWise can't read; Apple's page has no such exemption. Declared on both to be safe. |
+| Recovery check value and the key fingerprint | Other data: Other data types | App activity: Other user-generated content (as above) | Derived from codes and keys the user makes; they stop a stolen session swapping keys. Neither lets KeepWise unlock anything. Google's closest type is Other user-generated content. |
+| Sharing details: who shares a household, browsers per adult, dates added, waiting or approved, plan made and changed dates, invitations (scrambled code, maker, expiry, use) | Usage data: Other usage data | App activity: App interactions (App functionality; Account management; Fraud prevention, security, and compliance) | Records of what the user did in the sharing feature. |
+| Count of recent sharing requests (ten-minute window) | Usage data: Other usage data | App activity: App interactions (as above) | Kept to stop misuse. |
+| When the account was made and last signed in | Usage data: Other usage data | App activity: App interactions (as above) | Last sign-in also drives the planned 24-month automatic deletion. |
+| Email choices and when the member opted in (/library/emails) | Usage data: Other usage data | App activity: App interactions (as above) | Settings the user chose in the app. |
+| Membership-notice delivery records (message reference, sent, delivered, failed) | Other data: Other data types | App activity: App interactions (as above) | Used to retry notices and work out cancellation and refund deadlines. |
+| "I am an adult signing in to my own account" tick | Not collected | Not collected | Checked when a code is asked for and then discarded; nothing is stored. PR 381 corrects the privacy notice to say so. |
 | Support email | Not collected by the app | Not collected by the app | A mailto link: the phone's own mail app sends it, and the email is handled outside the app. |
-| IP address | Not collected, if the provider record confirms it is kept no longer than needed to answer the request (Apple's "collect" test) | No Google data type; processed ephemerally | Same provider-record condition on both stores. If logs keep IPs longer, declare Apple Identifiers or Usage data as the record shows. |
 
 Apple App Privacy, "Data linked to you", none used for tracking:
 
@@ -83,27 +85,35 @@ Apple App Privacy, "Data linked to you", none used for tracking:
 | --- | --- | --- | --- |
 | Contact info: Email address | Yes | App functionality | Includes the partly hidden email other adults see |
 | Identifiers: User ID | Yes | App functionality | Account ID and sign-in session |
-| Identifiers: Device ID | Yes | App functionality | Per-browser public key and short code for household sharing (not the advertising ID) |
-| Purchases: Purchase history | Yes | App functionality | Paid on the web |
+| Identifiers: Device ID | Yes | App functionality | Per-browser device ID and public key for household sharing, and IP address if the provider record shows it is kept (not the advertising ID) |
+| Purchases: Purchase history | Yes | App functionality | Paid on the web; viewed, cancelled and refunded in the app |
 | User content: Other user content | Yes | App functionality | Locked household plan and recovery copy; KeepWise can't read them |
-| Usage data: Other usage data | Yes | App functionality | Sharing details, request count, account dates, email choices (security is part of App functionality in Apple's definitions) |
-| Other data: Other data types | Yes | App functionality | Recovery check value, key fingerprint, notice delivery records, adult tick |
-| Usage: product interaction, advertising; diagnostics; location; contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
+| Usage data: Other usage data | Yes | App functionality | Sharing details, request count, account dates, email choices (Apple's App functionality includes "prevent fraud, implement security measures") |
+| Other data: Other data types | Yes | App functionality | Recovery check value, key fingerprint, notice delivery records |
+| Usage: product interaction, advertising; diagnostics; location (unless the provider record says otherwise); contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
 | Tracking | No | | No third-party SDKs, no ads, no data brokers |
+
+**Before archiving the iOS build:** fill `NSPrivacyCollectedDataTypes` in
+`mobile/ios/App/App/PrivacyInfo.xcprivacy` with the same seven types (linked, not tracking, App functionality).
+It is an empty list today, which contradicts these answers. Do it once Ben approves the table.
 
 Google Play Data safety:
 
-- Collects: Email address (Account management, App functionality); User IDs (Account management, Fraud prevention
-  and security); Device or other IDs (App functionality, Account management); Purchase history (App functionality,
-  Account management); Other user-generated content (App functionality); App interactions (App functionality,
-  Account management, Fraud prevention and security). All optional: the app works without an account and without sharing.
-- Shares: none. Service providers acting for KeepWise don't count, and adults in a household see each other's
-  partly hidden email only because they asked to join (Google's user-initiated exception).
-- Encrypted in transit: yes. Deletion: yes, in the app and at https://keepwise.uk/account/delete.
-- IP address: not a Google data type, so it has no row in the form. Kept here as a check against the provider record
-  (processed only to deliver pages and for security).
-- Not collected: location, contacts, photos, messages, web browsing, health, diagnostics, advertising ID.
-  The course-resume number (A6) stays on the phone, so it isn't collected.
+- Collects: Email address, User IDs, Device or other IDs, Purchase history, Other user-generated content and
+  App interactions, with the purposes in the table above. All optional: the app works without an account and
+  without sharing.
+- Shares: none. Service providers acting for KeepWise don't count. Inside a household, the other adults see the
+  partly hidden email, each browser's device ID, public key (and the short code worked out from it), status and
+  join date, the locked plan, and when the household's membership runs until. That happens only after an adult
+  reads what is shared (shown in full before Start sharing, Ask to join and Approve) and presses the button,
+  which is Google's user-initiated transfer exception.
+- Encrypted in transit: yes.
+- Deletion: yes, in the app and at https://keepwise.uk/account/delete. That page already says a running
+  membership must end first (deletion can be scheduled for the end of the paid period) and that minimal payment
+  records are kept six years. Before submitting the URL, the page must show the name "KeepWise" in its visible text
+  (Google requires the app or developer name); the membership thread owns that page.
+- Not collected: location (unless the provider record says otherwise), contacts, photos, messages, web browsing,
+  health, diagnostics, advertising ID. The course-resume number (A6) stays on the phone, so it isn't collected.
 
 ## 5. Release and signing (in order)
 
