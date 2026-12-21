@@ -10045,7 +10045,7 @@
     },
     {
       "id": "CLM-2553",
-      "wording": "if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "wording": "if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card.",
       "sources": ["lib/academy/tracks.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
@@ -21753,7 +21753,7 @@
     },
     {
       "id": "CLM-2501",
-      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, wait at least 10 to 15 minutes first.",
+      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes.",
       "sources": ["lib/academy/tracks.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
