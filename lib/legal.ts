@@ -4,6 +4,7 @@ import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
 import { stripeConfig } from "./billing/fulfilment";
+import { hasSubscription } from "./billing/membership-account";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
@@ -52,7 +53,9 @@ async function hasMembershipOrPurchase() {
   const db = getDb();
   if (!db) return false;
   try {
-    return (await accountPurchases(db, user)).length > 0;
+    // An unfinished checkout has neither a paid or refunded purchase nor a verified subscription.
+    return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded)
+      || await hasSubscription(db, user);
   } catch {
     return false;
   }

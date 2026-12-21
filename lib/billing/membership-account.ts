@@ -52,6 +52,11 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
   };
 }
 
+/** A binding exists only once checkout has verified the payment, even before the first invoice fills in paid_at. */
+export async function hasSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">): Promise<boolean> {
+  return await subscriptionDetails(db, adult) !== null;
+}
+
 /** The adult's latest subscription with its payments, newest first; null when there is none. Read errors throw. */
 export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<MemberSubscription | null> {
   const sub = await subscriptionDetails(db, adult, subscriptionId);

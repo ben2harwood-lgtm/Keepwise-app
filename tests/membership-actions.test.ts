@@ -33,6 +33,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
     plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null as string | null, created_at: "2026-12-20T10:00:00Z" };
+  const extraPay: Array<Record<string, unknown>> = [];
   const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: 9900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
@@ -110,7 +111,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     throw new Error(`unexpected ${method} ${path}`);
   });
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(async (_k: string, _v: string) =>
-    ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow] })) })) }));
+    ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
     if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
@@ -125,7 +126,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { provider, calls, fetcher, subRow, payRow, invoices, failures, rpc };
+  return { provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
 }
 function pastDue(capture?: RenewalCapture) {
   const f = fixture({ capture });
@@ -1074,6 +1075,8 @@ describe("Family to Family Plus", () => {
   it("refunds only the net Plus payment and shows reinstated Family without a renewal control", async () => {
     const f = monthly();
     vi.stubGlobal("fetch", f.fetcher);
+    // The paid Family invoice stays on the subscription beside the Plus upgrade invoice.
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_first", payment_id: "pi_first", renewal: false });
     Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-month", upgrade_invoice: "in_upgrade" });
     Object.assign(f.payRow, { invoice_id: "in_upgrade", payment_id: "pi_upgrade", amount_pence: 19350 });
     expect((await post("action=refund&invoice=in_upgrade")).headers.get("location")).toBe("/account?result=plus-refund");
