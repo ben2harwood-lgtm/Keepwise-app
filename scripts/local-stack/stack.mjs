@@ -78,7 +78,9 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
     await client.connect();
     await client.query(HOSTED_BASELINE);
     // Internal Circle rehearsals only. Never part of the hosted install list.
-    const files = process.env.CIRCLE_TEST_ADULTS?.trim() ? [...SQL_FILES, "supabase/migrations/kw_circle.sql"] : SQL_FILES;
+    const files = process.env.CIRCLE_TEST_ADULTS?.trim() ? [...SQL_FILES, "supabase/migrations/kw_circle.sql"] : [...SQL_FILES];
+    // Internal Ask KeepWise rehearsals only (KW-ASK1). Never part of the hosted install list either.
+    if (process.env.ASK_TEST_ADULTS?.trim()) files.push("supabase/migrations/kw_ask.sql");
     for (const file of files) {
       const text = await readFile(path.join(ROOT, file), "utf8");
       const sha256 = createHash("sha256").update(text).digest("hex");
