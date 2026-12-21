@@ -203,8 +203,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The association appeared in twelve of thirteen publications, mostly involving adults."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. Twelve of thirteen publications agreed, but most involved adults and none could show which came first."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -461,7 +461,7 @@
       "publisher": "Royal Society Open Science",
       "published": "2019-06",
       "url": "https://doi.org/10.1098/rsos.190049",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "A large survey of older teenagers about loot box spending and gambling problems, plus their reasons for buying.",
       "topics": [
@@ -521,7 +521,7 @@
       "publisher": "PLOS ONE",
       "published": "2018-11-21",
       "url": "https://doi.org/10.1371/journal.pone.0206767",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "A large survey of gamers comparing spending on loot boxes and on other in-game items with problem gambling scores.",
       "topics": [
@@ -951,7 +951,7 @@
       "publisher": "Current Directions in Psychological Science",
       "published": "2020-06",
       "url": "https://doi.org/10.1177/0963721420915872",
-      "kind": "charity-report",
+      "kind": "research-review",
       "where": "Not stated in the abstract",
       "method": "A short review of why older adults may be more susceptible to fake news.",
       "topics": [
@@ -1442,7 +1442,7 @@
       "publisher": "Journal of Financial Crime",
       "published": "2019-01-07",
       "url": "https://doi.org/10.1108/JFC-10-2017-0095",
-      "kind": "survey",
+      "kind": "study",
       "where": "UK",
       "method": "Large survey testing whether personality, background and online habits predict falling for online fraud.",
       "topics": [

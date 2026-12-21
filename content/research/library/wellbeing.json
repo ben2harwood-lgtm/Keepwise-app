@@ -112,9 +112,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A large but self-selected online survey."
+          "ben": null
         }
       ],
       "sample": {
@@ -1022,7 +1020,7 @@
       "publisher": "Journal of Behavioral Addictions",
       "published": "2018-06-12",
       "url": "https://doi.org/10.1556/2006.7.2018.49",
-      "kind": "charity-report",
+      "kind": "research-review",
       "where": "Not stated in the abstract",
       "method": "A review of whether research supports calling heavy smartphone use an addiction.",
       "topics": [

@@ -52,8 +52,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "A large, transparent meta-analysis including unpublished studies."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. A large meta-analysis including unpublished studies, but the effects were small."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -117,8 +117,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Sixty-nine randomised trials, though effects were small and varied by region."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. Sixty-nine randomised trials, but effects were small and varied by region."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -402,8 +402,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The overall pattern comes from eighty studies, but the estimates depended on how researchers asked."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. The pattern comes from eighty studies, but the estimates depended on how researchers asked."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -1182,9 +1182,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A single survey; groups were identified statistically."
+          "ben": null
         }
       ],
       "sample": {
@@ -1240,9 +1238,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "One survey and a few interviews."
+          "ben": null
         }
       ],
       "sample": {
@@ -1257,7 +1253,7 @@
       "publisher": "Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems",
       "published": "2018-04-21",
       "url": "https://doi.org/10.1145/3173574.3174048",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "Survey of why viewers gave money and other support to their favourite live streamer.",
       "topics": [

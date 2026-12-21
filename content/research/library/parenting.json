@@ -288,9 +288,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A small, self-selected online survey."
+          "ben": null
         }
       ],
       "sample": {
@@ -430,7 +428,7 @@
       "publisher": "Journal of Communication",
       "published": "2017-02",
       "url": "https://doi.org/10.1111/jcom.12277",
-      "kind": "survey",
+      "kind": "study",
       "where": "Eight European countries",
       "method": "Survey identifying parents' strategies for guiding children online.",
       "topics": [
@@ -574,7 +572,7 @@
       "publisher": "Learning, Media and Technology",
       "published": "2014-04-03",
       "url": "https://doi.org/10.1080/17439884.2013.782038",
-      "kind": "survey",
+      "kind": "study",
       "where": "Netherlands",
       "method": "Internet survey of how parents guide young children's internet use.",
       "topics": [
@@ -659,7 +657,7 @@
       "publisher": "Journal of Broadcasting & Electronic Media",
       "published": "2008-11-07",
       "url": "https://doi.org/10.1080/08838150802437396",
-      "kind": "survey",
+      "kind": "study",
       "where": "UK",
       "method": "Survey of the strategies parents used to guide teenagers online and the risks teenagers met.",
       "topics": [
@@ -1214,9 +1212,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "Children reported their own experiences and the surveys compared different families."
+          "ben": null
         }
       ],
       "doi": "10.1111/chso.12553"
@@ -1227,7 +1223,7 @@
       "publisher": "Pediatrics",
       "published": "2017-11-01",
       "url": "https://doi.org/10.1542/peds.2016-1758n",
-      "kind": "charity-report",
+      "kind": "research-review",
       "where": "Not stated in the abstract",
       "method": "An expert workgroup reviewed research on family dynamics and media.",
       "topics": [
@@ -1284,7 +1280,7 @@
       "publisher": "Communication Research",
       "published": "1999-04",
       "url": "https://doi.org/10.1177/009365099026002002",
-      "kind": "survey",
+      "kind": "study",
       "where": "Not stated in the abstract",
       "method": "Survey of how parents guided children's viewing of violent TV and children's aggressive tendencies.",
       "topics": [
