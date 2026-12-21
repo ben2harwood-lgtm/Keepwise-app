@@ -290,7 +290,7 @@ export const L3_ADULTS: Activity[] = [{
       hmm("It will disappear after a few days, as chats often do", "Some tools do delete after a time, and many don’t. Look at what your tool says, and delete the chat yourself if you want it gone."),
     ] },
     { kind: "choice", title: "Memory", lead: "Sam also sees a setting called Memory. Sam turns Memory off. Are the old chats gone?", options: [
-      ok("No. Turning Memory off does not delete past chats", "Yes. Memory and the chat list are separate. Delete the old chats yourself if you want them gone."),
+      ok("No. Turning Memory off does not delete past chats", "Yes. Memory and the chat list are separate. Delete the old chats yourself if you want them gone. A saved memory can stay after its chat is deleted, so check those too."),
       hmm("Probably, but I’ll check the chat list", "Checking is the right idea. In ChatGPT, turning Memory off does not delete your past chats. Delete the ones you don’t want."),
       no("Yes. Memory off clears everything, including every old chat", "In ChatGPT, turning Memory off does not delete your past chats. They stay in the chat list until you delete them."),
     ] },

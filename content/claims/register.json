@@ -10645,7 +10645,7 @@
       "sources": ["lib/academy/tracks-privacy-ai.ts"],
       "surfaces": ["/library/academy/adults"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. OpenAI Help, “Memory in ChatGPT” (https://help.openai.com/en/articles/8590148-memory-in-chatgpt): “Turning off Memory does not delete your past chats.” Source record content/sources/14/SRC-14-OPENAI-MEMORY.json (consulted 2026-11-27). Settings and names change often.",
+      "evidence": "Read 2026-12-18. OpenAI Help, “Memory in ChatGPT” (https://help.openai.com/en/articles/8590148-memory-in-chatgpt): “Turning off Memory does not delete your past chats.” Read again 2026-12-21 (stored copy): same words, and “Deleting the original chat does not automatically delete a separate saved memory.” Source record content/sources/14/SRC-14-OPENAI-MEMORY.json (consulted 2026-11-27). Settings and names change often.",
       "scope": "Adults, “Where your AI chat goes”. ChatGPT only; feature availability varies.",
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
