@@ -1,78 +1,94 @@
-# Store listing drafts (App Store and Google Play)
+# Store listing drafts (App Store and Google Play), version 1
 
-Status: drafts, 8 Dec 2026. Not submitted. Ben approves the wording before the first submission. The copy follows
-the content rules: no "safe", "protected" or "guarantee", no claim to detect fakes or scams. It also leaves out
-prices, memberships and buying, because Apple doesn't allow app metadata to point to purchases made outside the app
-(rule 3.1.3). Checked by `tests/mobile/listing.test.ts` against the gate's never-claims.
+Status: draft v2, 21 Dec 2026, for the redesigned app (full offering, checker off). Not submitted. Every line below is
+pending Ben's approval (CLM-5401 to CLM-5413). The earlier approved minimal text (CLM-167 to CLM-169) stays as
+the fallback if a feature below isn't live at submission. The copy follows the content rules: no "safe",
+"protected" or "guarantee", no claim to detect fakes or scams. It leaves out prices, memberships and buying,
+because Apple doesn't allow app metadata to point to purchases made outside the app (rule 3.1.3). Checked by
+`tests/mobile/listing.test.ts` against the gate's never-claims.
 
-**Hold:** the share-to-check lines (promotional text, "CHECK SOMETHING BEFORE YOU ACT", the short description and
-What's New) describe the scam checker at `/library/check`, which isn't live yet (Team 5 PR 41). Don't submit them until
-the checker is live on keepwise.uk and the app is built with `--checker-live` (RELEASE.md). If the apps go first,
-use the emergency, check-in and code word lines only.
+**Only describe what the submitted build does.** Each description section depends on something being live at
+submission. Drop the section (and its keyword) if its dependency isn't met:
 
-**Submission held.** The deletion wording in Data safety below is unverified draft copy. The bundled app
-links to the R1 deletion page. No deletion URL or support process has been verified for submission.
-Follow the [real-device handoff](RELEASE.md#real-device-handoff-pending) and verify support and privacy
-on the release site before submission.
+| Section | Needs at submission |
+| --- | --- |
+| Who to contact, code word, first hour, reminders, guides | Ships today (bundled pages and free site) |
+| Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
+| Family course | The course released on keepwise.uk (it is held on ordinary releases today) |
+| Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
+| Home Screen widgets | A5 merged |
+
+See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, reviewer notes and the release order.
 
 ## Both stores
 
 - **Name:** KeepWise
 - **Developer name:** Use the company's full name from `NEXT_PUBLIC_LEGAL_NAME` for the company account.
-- **Category:** Lifestyle (primary), Utilities (secondary). Play: Lifestyle
+- **Category:** Lifestyle (primary), Education (secondary). Play: Lifestyle. Never the Kids category.
 - **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy
-- **Age rating:** 4+ / PEGI 3. There's no user-generated content. The offline emergency page names services for sexual
-  abuse and blackmail, so answer the questionnaire's "mature or suggestive themes" item honestly ("infrequent/mild").
+- **Age rating:** Answer the questionnaire from the build. The offline emergency page and the guides name
+  sextortion, grooming and self-harm services, so answer "mature or suggestive themes" and "medical or treatment
+  information" honestly as infrequent. Expect 13+ (Apple) and PEGI 12 or Teen (Play). No user-generated
+  content, messaging, social media, advertising or unrestricted web access.
 
 ## App Store
 
 - **Subtitle (30 max):** Family safety for the AI age
-- **Promotional text (170 max):** Got a message you're not sure about? Share it to KeepWise from any app and check it before you reply. Who to call in a crisis works even with no signal.
-- **Keywords (100 max):** scam,check,text,message,family,parent,fraud,phishing,AI,deepfake,grandparent,code word,online
+- **Promotional text (170 max):** Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.
+- **Keywords (100 max):** family,parents,scam,AI,deepfake,code word,online,guides,course,phone,fraud,grandparent,check-in
 - **Description:**
 
-> Fake texts, cloned voices and "Hi Mum" messages are getting harder to tell from real ones. KeepWise helps your family slow down and check before anyone replies, pays or clicks.
+> Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.
 >
-> CHECK SOMETHING BEFORE YOU ACT
-> Share a message, link or screenshot to KeepWise from Messages, WhatsApp, Mail, Safari or Photos. It opens in the KeepWise checker, which reads it on your phone and shows the warning signs to look for, and what to do next.
+> WHO TO CONTACT, EVEN OFFLINE
+> Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It opens with no signal and never sits behind a lock.
 >
-> WHO TO CALL, EVEN OFFLINE
-> Scams, blackmail, images shared without consent, a child in distress: the right UK service for each, with tap-to-call. It works without a connection.
+> A FAMILY CODE WORD
+> Agree a word only your family knows, for any call or message that asks for money. Keep it behind Face ID or your fingerprint.
 >
-> A QUIET FAMILY CHECK-IN
-> Set a reminder for a ten-minute family check-in, monthly or every three months. It's set on your phone, with no account needed.
+> THE FIRST HOUR AFTER A SCAM
+> What to do, in order, if money has moved or an account has been taken over.
 >
-> FAMILY CODE WORD AND THE FIRST HOUR AFTER A SCAM
-> Agree a word only your family knows, for calls that ask for money. If the worst happens, follow the first hour step by step.
+> GUIDES AND A FAMILY COURSE
+> Step-by-step guides for phones, apps, games and AI, and a ten-session course to work through together, with lessons you can read offline.
+>
+> YOUR HOUSEHOLD PLAN
+> Sign in to see your family's plan, this week's actions and check-ins. The plan stays readable with no signal and opens with Face ID or your fingerprint.
+>
+> QUIET CHECK-IN REMINDERS
+> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
+>
+> HOME SCREEN WIDGETS
+> Who to contact, your next check-in and your code word, one tap from your Home Screen.
 >
 > PRIVATE BY DESIGN
-> What you share to check stays on your phone. No ads, no tracking, no third-party analytics.
+> No ads, no tracking, no third-party analytics.
 >
 > KeepWise doesn't handle emergencies. If someone is in immediate danger, call 999.
 
-- **What's New (1.0):** First release: share-to-check for messages, links and screenshots, offline emergency contacts and family check-in reminders.
+- **What's New (1.0):** First release.
 
 ## Google Play
 
-- **Short description (80 max):** Check a suspicious message, link or screenshot before you reply.
+- **Short description (80 max):** Who to call offline, a family code word, reminders, guides and a family course.
 - **Full description:** same as the App Store description above.
-- **Data safety:** the app's own screens (home, emergency page, reminders) collect nothing and share nothing. A
-  shared message or screenshot is checked on the phone by the website's checker and isn't sent to KeepWise. Signing
-  in inside the app is the website's sign-in: it sends the adult's email address to KeepWise's sign-in service to
-  email a code, and the account is covered by the privacy policy. Data is encrypted in transit. Users can ask for
-  their account to be deleted by emailing support (the account page gives the address). Before submission, confirm
-  that address works and that this wording still matches the account page.
+- **Data safety:** see STORE-PACK-V1.md section 4. In short: the app's own screens collect nothing. Signing in
+  sends the adult's email address to KeepWise's sign-in service. Data is encrypted in transit. Users can ask for
+  their account to be deleted in the app, at https://keepwise.uk/account/delete, or by emailing support
+  (deleted by emailing support at hello@keepwise.uk). Confirm the address works before submission.
 
 ## Screenshots
 
-Hold the old screenshots and project copies. Follow the [signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots)
-before using `mobile/store/shots.cjs` to frame the new captures.
+Draft captures of the restyled app are in the project files (store-apps/screenshots-draft), for layout and
+caption planning only. Final store images must come from the signed builds on real devices: follow the
+[signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots) and frame them with
+`mobile/store/shots.cjs`.
 
 | File | Store | Size |
 | --- | --- | --- |
-| `iphone-6.9-1..3.png` | App Store iPhone 6.9" | 1320 × 2868 |
-| `ipad-13-1..3.png` | App Store iPad 13" | 2064 × 2752 |
-| `android-phone-1..3.png` | Google Play phone | 1080 × 2340 |
+| `iphone-6.9-1..6.png` | App Store iPhone 6.9" | 1320 × 2868 |
+| `ipad-13-1..6.png` | App Store iPad 13" | 2064 × 2752 |
+| `android-phone-1..6.png` | Google Play phone | 1080 × 2340 |
 | `play-feature-graphic.png` | Google Play feature graphic | 1024 × 500 |
 
-Add a screenshot of the checker showing a result once PR 41 is live on keepwise.uk (taken on a real phone).
+Order: 1 Home, 2 Who to contact, 3 Learn, 4 Course session, 5 Guides, 6 Family code word.
