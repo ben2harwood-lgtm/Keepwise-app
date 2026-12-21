@@ -134,9 +134,14 @@ Before the first submission, walk the app signed out and signed in: no sales off
   reads or extends a cookie. Sign-out still clears it on the website.
 - **"Continue where you left off".** Course progress stays in the website's own storage (`COURSE_PROGRESS_KEY`).
   When the website's Home tab opens the bundled home, it passes only the number of the session to resume
-  (`openHome({ course })`, 0 for none). Both apps accept only 0 to 10 and add it as `#course=N`; `www/course.js`
-  keeps that one number on the phone (`kw.course`) and shows the card. The wording is pending Ben's approval
-  (CLM-9611, CLM-9612), so store builds hide the card until `APPROVED` is set in `www/course.js`.
+  (`openHome({ course })`, 0 for none). Both apps accept only 0 to 10 and keep that one number natively
+  (`CourseResume` in `KeepWiseBridge.swift`; `StoreRulesPlugin.java`, app-private preferences, never backed up).
+  `www/course.js` asks for it (`courseResume`) and shows the card. "Forget progress on this device" also calls
+  `forgetCourse`, which clears it at once. The wording is pending Ben's approval (CLM-9611, CLM-9612), so store
+  builds hide the card until `APPROVED` is set in `www/course.js`.
+- **Help works offline from website pages.** In the app, the web tab bar's Help opens the bundled
+  `www/emergency.html` (`openEmergency`, a fixed page), so contacts show even on a lesson read offline. Older app
+  builds without that method fall back to `/emergency`.
 - **Offline lessons.** Inside the app, course pages and the Learn hub ask the website's offline worker
   (`app/kw-offline.js`) to keep the session to resume and the next one, each with its paper version. Only published
   sessions, fetched without cookies, and only while the offline worker is switched on (`KEEPWISE_PWA=1`).

@@ -3,6 +3,7 @@ package uk.keepwise.app;
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.Intent;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
@@ -57,15 +58,27 @@ public class StoreRulesPlugin extends Plugin {
         return !getActivity().getPreferences(Context.MODE_PRIVATE).getBoolean("lockDisabled", false) && available();
     }
 
+    // A6: the one course number the bundled home shows ("Continue where you left off"). 0 to 10 only, 0 = none.
+    // The website sets it when its Home tab opens the bundled home, and clears it when progress is forgotten.
+    private static final String COURSE = "kw.course";
+
+    private SharedPreferences prefs() {
+        return getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE);
+    }
+
+    private void saveCourse(int course) {
+        if (course >= 1 && course <= 10) prefs().edit().putInt(COURSE, course).apply();
+        else prefs().edit().remove(COURSE).apply();
+    }
+
     // These destinations are fixed. Never accept a URL from the page.
     @PluginMethod
     public void openHome(PluginCall call) {
-        // A6: only a session number from 0 to 10 passes, as a fragment the bundled home reads. Never a URL.
         Integer course = call.getInt("course");
-        String fragment = course != null && course >= 0 && course <= 10 ? "#course=" + course : "";
+        if (course != null && course >= 0 && course <= 10) saveCourse(course);
         getActivity().runOnUiThread(() -> {
             call.resolve();
-            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html" + fragment);
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
         });
     }
 
@@ -78,6 +91,29 @@ public class StoreRulesPlugin extends Plugin {
             supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/check-in.html");
         });
+    }
+
+    // Help from any website page opens the bundled contacts, which work with no connection.
+    @PluginMethod
+    public void openEmergency(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
+        });
+    }
+
+    @PluginMethod
+    public void courseResume(PluginCall call) {
+        int course = prefs().getInt(COURSE, 0);
+        JSObject result = new JSObject();
+        result.put("course", course >= 0 && course <= 10 ? course : 0);
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void forgetCourse(PluginCall call) {
+        saveCourse(0);
+        call.resolve();
     }
 
     @Override public Boolean shouldOverrideLoad(Uri url) {

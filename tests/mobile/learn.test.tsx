@@ -41,6 +41,19 @@ it.each([
   expect(renderToStaticMarkup(<StoreTabs planAvailable />)).toBe("");
 });
 
+it("never marks a disabled Plan tab as the current page", () => {
+  for (const pathname of ["/plan", "/account/delete", "/library"]) {
+    mounted.value = undefined;
+    vi.stubGlobal("window", { location: { pathname } });
+    vi.stubGlobal("navigator", { userAgent: "KeepWiseApp/1 (ios)" });
+    renderToStaticMarkup(<StoreTabs planAvailable={false} />);
+    const html = renderToStaticMarkup(<StoreTabs planAvailable={false} />);
+    expect(html).toMatch(/<a aria-disabled="true">/);
+    expect(html).not.toMatch(/aria-disabled="true" aria-current|aria-current="page" aria-disabled/);
+  }
+  expect(readFileSync("app/store-app.css", "utf8")).toContain(".app-tabs [aria-disabled]:not([aria-current])");
+});
+
 it("opens the bundled home without passing any URL to native code", async () => {
   const home = vi.fn();
   const preventDefault = vi.fn();
