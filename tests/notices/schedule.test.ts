@@ -16,7 +16,7 @@ vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } }) }));
 vi.mock("../../lib/db", () => ({ getDb: () => null }));
 
-const { earlyDays, lateDays, monthlyGapDays } = DEFAULT_WINDOWS;
+const { earlyDays, lateDays } = DEFAULT_WINDOWS;
 const timing = `about ${earlyDays} days and again about ${lateDays} days before`;
 const runbook = readFileSync("docs/launch/SUBSCRIPTIONS.md", "utf8");
 const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
@@ -44,7 +44,7 @@ describe("one yearly renewal schedule", () => {
       expect(doc).toContain("Keep Stripe’s upcoming-renewal and trial-ending emails off");
       expect(doc).not.toMatch(/\b15[ -]days?\b/i);
     }
-    expect(notices).toContain(`in the ${lateDays} days before a renewal, at most once in about six months (${monthlyGapDays} days)`);
+    expect(notices).toContain(`in the ${lateDays} days before a renewal, before every sixth renewal payment`);
   });
 
   it.each([

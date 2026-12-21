@@ -12,7 +12,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
-| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
+| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, before every sixth renewal payment | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Sign-up closed. Existing choices are retained. The job requires a valid issue for the current UK week. | Yes, as above | Opt-in |
@@ -44,10 +44,11 @@ Record the UK send dates and delivery events in the restricted rehearsal record.
 upcoming-renewal and trial-ending emails are off in the target account. A payment receipt is separate.
 If a reminder fails, use the recovery steps below. Do not switch on a second sender.
 
-Standard yearly memberships use the same two windows. Monthly memberships use only the final
-window. The 175-day gap runs from the send time of a delivered monthly reminder for that subscription.
-It prevents repeats. Check the separate promise of at least one reminder every six months across
-short months and delayed deliveries before offering monthly billing.
+Standard yearly memberships use the same two windows. Monthly memberships use only the final window, and only
+before the 6th, 12th, 18th renewal payment and so on, counted from the contract (`kwn_reminder_rules.sql`). That is
+the government's example: a contract made on 1 June needs a reminder before 1 December and before 1 June
+([final guidance, December 2026, section 4.4](https://www.gov.uk/government/publications/subscription-contracts)).
+If the reminder for a sixth payment never arrives, the next payment gets one instead.
 
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
@@ -139,7 +140,32 @@ then use only the isolated test provider and approved inboxes. Dry runs make no 
 The notices tables store no email address. The job reads `users.email` at send time. Erasure deletes
 the `users` row and cascades to the choices, action records, sends and deliveries.
 
+## The timer
+
+The site only answers requests, so a second small Worker, `keepwise-timer` (`workers/timer/worker.mjs`,
+`wrangler.timer.jsonc`), runs the jobs. Nothing is reminded, retried or followed up until it is deployed.
+
+| When (UK time) | Job |
+| --- | --- |
+| Every 5 minutes | Cancellation follow-up, then purchase confirmations still to send |
+| Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
+| 5pm | The same run also emails support about failed, late or missed reminders |
+| 3am, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
+
+It uses one of the free plan's five schedules. Each run sends at most 12 emails, because the free plan allows
+[50 outgoing requests per call](https://developers.cloudflare.com/workers/platform/limits/). The free plan also
+allows 10 ms of processor time per call. Check that in the hosted rehearsal and move to the paid plan if runs are cut off.
+
+To deploy: `npx wrangler deploy --config wrangler.timer.jsonc`, then `npx wrangler secret put` for
+`NOTICES_JOB_SECRET`, `RESEND_API_KEY` and `NOTICES_FROM` with `--config wrangler.timer.jsonc`. Check the first
+runs in the Worker's Cron Events list. A job that fails twice is emailed to hello@keepwise.uk once a day and shows
+as a failed run. If email itself is down only the failed run shows, so look at that list weekly.
+
 ## When a reminder fails
+
+- A renewal that went ahead with no delivered reminder is kept in `notice_missed` and included in the 5pm support
+  email until that email is accepted. The member can cancel for 12 months after it (guidance section 5), so check
+  each one with the [breach cancellation procedure](../launch/BREACH_CANCELLATION.md).
 
 - Route the daily job’s `renewal_delivery_needs_support` error to support and alert on missing runs or non-2xx
   responses. Check `renewalSupport` in the authenticated send or dry-run response for unresolved counts by kind.
@@ -229,13 +255,9 @@ The larger budget exists only in the test. Actual capacity and a staffed handove
    - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
      links already sent)
    - `NOTICES_JOB_SECRET` (secret, 32+ random characters)
-4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
-   `{"mode":"dry-run"}` first and check the backlog and exceptions. Also schedule `{"mode":"send","only":"confirmations"}`
-   every 15 minutes: it retries any purchase confirmation the webhook's quick send missed (waiting 5 minutes,
-   then longer, up to 6 hours, between tries, and never giving up). `due.purchase_confirmation` in the daily
-   run's answer counts confirmations not yet sent; above zero for a day means look at the sender. Once the sender
-   works again, the next run sends them; nothing needs resetting. Buyers can always download their confirmation
-   (the waiting screen, `/library/emails`, or the refunded view of `/library`).
+4. Deploy the timer (next section) once paid membership opens. Run `{"mode":"dry-run"}` by hand first and check
+   the backlog and exceptions. Buyers can always download their confirmation (the waiting screen,
+   `/library/emails`, or the refunded view of `/library`).
 5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
    `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` into both the
    "Magic link" and "Confirm sign up" templates (its link format is the one `/auth/callback` needs; see

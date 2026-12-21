@@ -10,6 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { runNotices } from "../lib/notices/job";
+import { followingRenewal } from "../lib/billing/subscription";
 import { expectedPence, gbpPence, type Plan } from "../lib/pricing";
 import type { EmailMessage, EmailSender } from "../lib/notices/provider";
 
@@ -53,7 +54,7 @@ async function subscription(user: string, opts: { plan?: Plan; status?: string; 
   return sub.id;
 }
 const dueRenewals = (now = NOW.toISOString()) =>
-  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7, 175)", [now]);
+  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
 /** Records a send as accepted by the provider and then delivered (the provider's event), as the job and webhook do. */
 async function sendAndDeliver(send: string | null, at: string, deliveredAt = at) {
@@ -222,17 +223,95 @@ describe("kwn_notices", () => {
     expect(await claim(u, "renewal_late", rkey, at(10))).not.toBeNull();
   });
 
-  it("monthly plans: a reminder in the 7 days before a renewal, at most once in six months", async () => {
+  /** A monthly member whose contract was made at `made`, moved to the renewal at `renews`. */
+  async function monthlyFrom(made: string) {
     const u = await adult(); const sub = await subscription(u, { plan: "family-month", status: "active", renewsInDays: 3 });
-    const [d] = mine(await dueRenewals(), u);
-    expect(d.kind).toBe("renewal_monthly");
-    await sendAndDeliver(await claim(u, d.kind, d.key), NOW.toISOString());
-    // Next month's renewal: not due again so soon.
-    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(33)]);
-    expect(mine(await dueRenewals(at(30)), u)).toHaveLength(0);
-    // Six months on, it is due again.
-    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(183)]);
-    expect(mine(await dueRenewals(at(180)), u).map((r) => r.kind)).toEqual(["renewal_monthly"]);
+    const renewsAt = (renews: string) => rows(`update billing_subscriptions set access_starts = $2, contract_made = $2, current_period_end = $3
+      where id = $1`, [sub, made, renews]);
+    const kinds = async (when: string) => mine(await dueRenewals(when), u).map((r) => r.kind);
+    return { u, sub, renewsAt, kinds };
+  }
+  const before = (iso: string, days: number) => new Date(Date.parse(iso) - days * DAY).toISOString();
+  const monthly = (made: string, n: number) => followingRenewal(new Date(Date.UTC(new Date(made).getUTCFullYear(),
+    new Date(made).getUTCMonth() + n - 1, 1)), true, new Date(made)).toISOString();
+
+  it.each([
+    ["the guidance example", "2027-06-01T10:00:00Z", ["2027-12-01", "2028-06-01", "2028-12-01"]],
+    ["the last day of January", "2027-01-31T23:59:58Z", ["2027-07-31", "2028-01-31", "2028-07-31"]],
+    ["a leap day", "2028-02-29T09:00:00Z", ["2028-08-29", "2029-02-28", "2029-08-29"]],
+    ["just after a UK summer midnight", "2027-06-30T23:30:00Z", ["2027-12-30", "2028-06-30", "2028-12-30"]],
+    ["the last day of August", "2027-08-31T12:00:00Z", ["2028-02-29", "2028-08-31", "2029-02-28"]],
+  ])("monthly plans: a reminder before every sixth renewal payment and no other (%s)", async (_name, made, expected) => {
+    const m = await monthlyFrom(made);
+    const reminded: string[] = [];
+    for (let n = 1; n <= 18; n++) {
+      const renews = monthly(made, n);
+      await m.renewsAt(renews);
+      expect(await m.kinds(before(renews, 9))).toEqual([]);
+      const [d] = mine(await dueRenewals(before(renews, 5)), m.u);
+      if (!d) continue;
+      expect(d.kind).toBe("renewal_monthly");
+      await sendAndDeliver(await claim(m.u, d.kind, d.key, before(renews, 5)), before(renews, 5));
+      expect(await m.kinds(before(renews, 2))).toEqual([]);
+      reminded.push(renews.slice(0, 10));
+    }
+    expect(reminded).toEqual(expected);
+  });
+
+  it("monthly plans: a missed sixth-payment reminder goes before the next payment instead, once, then back to every sixth", async () => {
+    const made = "2027-06-01T10:00:00Z"; const m = await monthlyFrom(made);
+    // Sent for 1 December but bounced, so never delivered.
+    await m.renewsAt("2027-12-01T10:00:00Z");
+    const [first] = mine(await dueRenewals("2027-11-26T08:00:00Z"), m.u);
+    const lost = await claim(m.u, first.kind, first.key, "2027-11-26T08:00:00Z"); const mail = pid("em");
+    await rows("select kwn_finish($1, 'sent', $2, $3)", [lost, mail, "2027-11-26T08:00:00Z"]);
+    await rows("select kwn_delivery_event($1, 'bounced', $2)", [mail, "2027-11-26T08:01:00Z"]);
+    expect(await m.kinds("2027-11-27T08:00:00Z")).toEqual(["renewal_monthly"]);
+    await m.renewsAt("2028-01-01T10:00:00Z");
+    const [late] = mine(await dueRenewals("2027-12-27T08:00:00Z"), m.u);
+    expect(late.kind).toBe("renewal_monthly");
+    await sendAndDeliver(await claim(m.u, late.kind, late.key, "2027-12-27T08:00:00Z"), "2027-12-27T08:00:00Z");
+    await m.renewsAt("2028-02-01T10:00:00Z");
+    expect(await m.kinds("2028-01-28T08:00:00Z")).toEqual([]);
+    await m.renewsAt("2028-06-01T10:00:00Z");
+    expect(await m.kinds("2028-05-28T08:00:00Z")).toEqual(["renewal_monthly"]);
+  });
+
+  it("monthly plans: cancelling stops the reminder and resuming before the renewal brings it back", async () => {
+    const m = await monthlyFrom("2027-06-01T10:00:00Z"); await m.renewsAt("2027-12-01T10:00:00Z");
+    await rows("update billing_subscriptions set cancel_at_period_end = true where id = $1", [m.sub]);
+    expect(await m.kinds("2027-11-26T08:00:00Z")).toEqual([]);
+    await rows("update billing_subscriptions set cancel_at_period_end = false where id = $1", [m.sub]);
+    expect(await m.kinds("2027-11-28T08:00:00Z")).toEqual(["renewal_monthly"]);
+  });
+
+  it("keeps a record of a renewal that came round without its reminders, until support has been told", async () => {
+    const paid = (sub: string, from: string, to: string, renewal = false) => rows(`insert into billing_payments(invoice_id, subscription_id,
+      payment_id, amount_pence, currency, renewal, paid_at, period_end) values ($1,$2,$3,$4,'GBP',$5,$6,$7)`,
+      [pid("in"), sub, pid("pi"), 9900, renewal, from, to]);
+    const missed = async (when: string, sub: string) => (await rows<{ kind: string; key: string }>("select * from kwn_note_missed($1, 400)", [when]))
+      .filter((r) => r.key.startsWith(sub)).map((r) => r.kind);
+    const u = await adult(); const sub = await subscription(u, { renewsInDays: 20 });
+    const renews = at(20); await paid(sub, at(-345), renews);
+    // The early reminder arrived. The second never did.
+    const [early] = mine(await dueRenewals(), u);
+    await sendAndDeliver(await claim(u, early.kind, early.key), NOW.toISOString());
+    expect(await missed(at(19), sub)).toEqual([]);
+    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(385)]);
+    expect(await missed(at(21), sub)).toEqual(["renewal_late"]);
+    // Still reported until the alert is accepted, then kept without being repeated, even once the membership ends.
+    expect(await missed(at(22), sub)).toEqual(["renewal_late"]);
+    const key = `renewal_late ${early.key}`;
+    expect(await rows("select kwn_missed_alerted($1, $2) as n", [at(22), [key]])).toEqual([{ n: 1 }]);
+    expect(await missed(at(23), sub)).toEqual([]);
+    expect(await rows("select kind from notice_missed where subscription_id = $1", [sub])).toEqual([{ kind: "renewal_late" }]);
+    // Monthly: only the sixth payment counts.
+    const m = await monthlyFrom("2030-10-01T10:00:00Z"); await m.renewsAt("2031-03-01T10:00:00Z");
+    await paid(m.sub, "2030-10-01T10:00:00Z", "2031-02-01T10:00:00Z");
+    expect(await missed("2031-02-02T10:00:00Z", m.sub)).toEqual([]);
+    await m.renewsAt("2031-05-01T10:00:00Z");
+    await paid(m.sub, "2031-03-01T10:00:00Z", "2031-04-01T10:00:00Z", true);
+    expect(await missed("2031-04-02T10:00:00Z", m.sub)).toEqual(["renewal_monthly"]);
   });
 
   it("renewal notice: due from the renewal date whether or not the payment has gone through, until it is sent", async () => {
@@ -511,7 +590,7 @@ describe("kwn_notices", () => {
     await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
       values ($1, $2, $3, 9900, 'GBP', false, '2026-12-11T15:30:00Z', '2027-12-11T15:30:00Z')`, [pid("in"), sub.id, pid("pi")]);
     const dueAt = async (when: string) => mine(await rows<{ user_id: string; kind: string; contract_made: Date }>(
-      "select * from kwn_due_renewals($1, 30, 7, 175)", [when]), u);
+      "select * from kwn_due_renewals($1, 30, 7)", [when]), u);
     // The daily run at 08:00 UK: the reminder goes on the promised UK day, not the day after.
     expect(await dueAt("2027-11-10T23:59:00Z")).toHaveLength(0);
     const early = await dueAt("2027-11-11T08:00:00Z");
@@ -553,11 +632,12 @@ describe("kwn_notices", () => {
 
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
+      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements", "notice_missed"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer)", "kwn_note_missed(timestamptz,integer)", "kwn_missed_alerted(timestamptz,text[])", "kwn_renewal_number(timestamptz,timestamptz)",
+        "kwn_renewal_key(uuid,timestamptz)", "kwn_monthly_reminder_needed(uuid,timestamptz,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
         "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
         "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",

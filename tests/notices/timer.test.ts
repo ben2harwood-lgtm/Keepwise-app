@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { BATCH, dueJobs, tick } from "../../workers/timer/worker.mjs";
+
+const SECRET = "timer-test-secret-0123456789-0123456789";
+const names = (at: string, options = {}) => dueJobs(new Date(at), options).map((j) => j.name);
+const env = (answer: (path: string, body: Record<string, unknown>) => number) => {
+  const calls: { path: string; body: Record<string, unknown>; auth: string | null }[] = [];
+  return { calls, env: { NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "KeepWise <hello@keepwise.uk>",
+    APP: { fetch: async (request: Request) => {
+      const path = new URL(request.url).pathname; const body = await request.json() as Record<string, unknown>;
+      calls.push({ path, body, auth: request.headers.get("authorization") });
+      return new Response("{}", { status: answer(path, body) });
+    } } } };
+};
+
+describe("the membership timer", () => {
+  it("runs cancellations and confirmations every time, and reminders each quarter of an hour in the UK day", () => {
+    expect(names("2027-01-10T02:05:00Z")).toEqual(["cancellations", "confirmations"]);
+    expect(names("2027-01-10T07:45:00Z")).toEqual(["cancellations", "confirmations"]);
+    expect(names("2027-01-10T08:00:00Z")).toEqual(["cancellations", "confirmations", "notices"]);
+    expect(names("2027-01-10T08:05:00Z")).toEqual(["cancellations", "confirmations"]);
+    // British Summer Time: 07:00 UTC is 8am.
+    expect(names("2027-07-10T07:00:00Z")).toContain("notices");
+    expect(names("2027-07-10T19:00:00Z")).not.toContain("notices");
+  });
+
+  it("covers a full day of the sending plan with small batches, and tells support exactly once", () => {
+    const ticks = Array.from({ length: 288 }, (_, i) => dueJobs(new Date(Date.UTC(2027, 2, 10, 0, i * 5)), { retention: true })).flat();
+    const notices = ticks.filter((j) => j.name === "notices");
+    expect(notices.length * BATCH).toBeGreaterThan(90);
+    expect(notices.filter((j) => "alert" in j.body && j.body.alert)).toHaveLength(1);
+    expect(ticks.filter((j) => j.name === "retention")).toHaveLength(1);
+    // Each email costs up to three calls (claim, send, finish) and a run needs a few more: inside 50.
+    expect(BATCH * 3 + 14).toBeLessThanOrEqual(50);
+  });
+
+  it("calls the site with the job secret and says nothing when all is well", async () => {
+    const t = env(() => 200); const fetcher = vi.fn();
+    expect(await tick(t.env, new Date("2027-01-10T17:00:00Z"), { fetcher })).toEqual([]);
+    expect(t.calls.map((c) => c.body.only ?? "all")).toEqual(["cancellations", "confirmations", "all"]);
+    expect(t.calls[2].body).toMatchObject({ mode: "send", alert: true, batch: BATCH });
+    expect(t.calls.every((c) => c.auth === `Bearer ${SECRET}`)).toBe(true);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("tries again once, then emails support without stopping the other jobs", async () => {
+    const t = env((_path, body) => (body.only === "cancellations" ? 503 : 200));
+    const fetcher = vi.fn(async (_url: unknown, _init?: RequestInit) => new Response("{}")); const wait = vi.fn(async () => {});
+    expect(await tick(t.env, new Date("2027-01-10T08:00:00Z"), { wait, fetcher })).toEqual([{ name: "cancellations", problem: "status 503" }]);
+    expect(wait).toHaveBeenCalledTimes(1);
+    expect(t.calls.map((c) => c.body.only ?? "all")).toEqual(["cancellations", "cancellations", "confirmations", "all"]);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    const [url, init] = fetcher.mock.calls[0];
+    expect(url).toBe("https://api.resend.com/emails");
+    expect((init!.headers as Record<string, string>)["Idempotency-Key"]).toBe("timer:2027-01-10:cancellations");
+    expect(JSON.parse(String(init!.body))).toMatchObject({ to: ["hello@keepwise.uk"] });
+    // A fault that clears on the second try is not reported.
+    let first = true; const blip = env(() => (first ? ((first = false), 503) : 200));
+    expect(await tick(blip.env, new Date("2027-01-10T02:00:00Z"), { wait, fetcher })).toEqual([]);
+  });
+
+  it("runs deletion only with its secret, and treats its switch being off as fine", async () => {
+    expect(names("2027-01-10T03:00:00Z")).not.toContain("retention");
+    const t = env((path) => (path === "/api/ops/retention" ? 409 : 200));
+    expect(await tick({ ...t.env, RETENTION_JOB_SECRET: "r".repeat(32) } as never, new Date("2027-01-10T03:00:00Z"), {})).toEqual([]);
+    expect(t.calls.at(-1)).toMatchObject({ path: "/api/ops/retention", body: { mode: "erase" }, auth: `Bearer ${"r".repeat(32)}` });
+  });
+
+  it("has no public address, no logs, no secrets and one schedule", () => {
+    const text = readFileSync("wrangler.timer.jsonc", "utf8");
+    const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
+    expect(config).toMatchObject({ name: "keepwise-timer", workers_dev: false, preview_urls: false, observability: { enabled: false },
+      services: [{ binding: "APP", service: "keepwise" }], triggers: { crons: ["*/5 * * * *"] } });
+    expect(Object.keys(config.vars)).toEqual(["APP_URL"]);
+  });
+});
