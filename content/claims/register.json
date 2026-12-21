@@ -10041,7 +10041,7 @@
     },
     {
       "id": "CLM-3113",
-      "wording": "Someone is following or tracking your child: call the police on **101**. If a child is in immediate danger, call **999** now.",
+      "wording": "Someone is following or tracking your child: if a child is in immediate danger, call **999** now. If there is no immediate danger, call the police on **101**.",
       "sources": ["content/playbooks/privacy-footprint.mdx"],
       "surfaces": ["/library/playbooks/privacy-footprint"],
       "kind": "sources",
