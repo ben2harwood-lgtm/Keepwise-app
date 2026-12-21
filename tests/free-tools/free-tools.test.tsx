@@ -121,7 +121,7 @@ describe("the first hour after a scam", () => {
   it("disconnects a watched device first, then the bank, and never relies on a used code", () => {
     const at = (s: string) => { const i = text.indexOf(s); expect(i, s).toBeGreaterThan(-1); return i; };
     expect(at("Disconnect that device")).toBeLessThan(at("Hang up, stop replying"));
-    expect(at("On a landline, wait five minutes")).toBeLessThan(at("159 connects you"));
+    expect(at("If the landline they rang")).toBeLessThan(at("159 connects you"));
     expect(at("Call even if nothing has left your account")).toBeLessThan(at("Gave away a sign-in code"));
     expect(text).toMatch(/159 will never call you/);
     expect(text).not.toMatch(/can't fake|freeze the card in your banking app/);

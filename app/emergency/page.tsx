@@ -17,12 +17,15 @@ export const metadata: Metadata = {
 const COPY = {
   IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.",
   REPORT_REMOVE: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
-  TAKE_IT_DOWN: "can help stop an image taken when someone was under 18 from spreading on platforms that take part, including one you're worried will be shared.",
+  TAKE_IT_DOWN: "can help the person pictured stop a sexual image spreading on platforms that take part, if they were under 18 when it was taken. That includes an image they're worried will be shared.",
   GROOMING_WHO: "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
   CEOP_SCOPE: "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.",
-  SCAM_SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now, then use a different phone.",
+  SCAM_SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now.",
+  SCAM_PHONE: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to them.",
   SCAM_BANK: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
+  SCAM_RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
   HARM_KINDS: "Bullying, fake accounts, or harmful material.",
+  FREE: "This page is free to read.",
   HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
 } as const;
 
@@ -146,9 +149,11 @@ export default function EmergencyPage() {
             <article className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
               <p>{COPY.SCAM_SCREEN}</p>
+              <p>{COPY.SCAM_PHONE}</p>
               <p>
                 <strong>{COPY.SCAM_BANK}</strong>
               </p>
+              <p>{COPY.SCAM_RECEIVED}</p>
               <p>
                 Then report it:{" "}
                 <a href="https://www.reportfraud.police.uk/">
@@ -243,7 +248,7 @@ export default function EmergencyPage() {
           <div className="container narrow">
             <h2 className="section-title">There&apos;s nothing to sell you here.</h2>
             <p className="page-lede" style={{ fontSize: 19 }}>
-              Everything here is free, and always will be. If something urgent is
+              {COPY.FREE} If something urgent is
               happening, the routes above are the right ones — use them first.
             </p>
             <p>

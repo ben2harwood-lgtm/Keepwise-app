@@ -37,12 +37,14 @@ const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image 
 
 /** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
 const COPY = {
-  SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone.",
+  SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
   CALL_BANK: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
-  ABOUT_159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you, and never use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+  LANDLINE: "If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to the scammer.",
+  ABOUT_159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
   CALL_EVEN_IF: "Approved a payment, or shared a bank login, bank code or card details? Call even if nothing has left your account.",
+  RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
   PASSWORD: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
-  CODE: "Gave away a sign-in code, or can't get in? Start the service's own account recovery now. Type its address yourself.",
+  CODE: "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
   CARD: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
 } as const;
 
@@ -118,10 +120,11 @@ export default function FirstHourPage() {
 
           <Step n={2} id="bank" title="Call your bank">
             <p className={styles.doFirst}>{COPY.CALL_BANK}</p>
-            <p>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</p>
+            <p>{COPY.LANDLINE}</p>
             <p>{COPY.ABOUT_159}</p>
             <ul>
               <li>{COPY.CALL_EVEN_IF}</li>
+              <li>{COPY.RECEIVED}</li>
               <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
               <li>Write down the date, the time, who you spoke to and any reference number.</li>
               <li>Paid by card on a website? Call your card provider in the same way.</li>

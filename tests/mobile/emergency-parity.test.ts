@@ -36,9 +36,9 @@ for (const article of articles) {
       expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", "101"]);
     }
     if (title === "A scam, fraud, or money lost") {
-      // Disconnect, then the bank, then the fraud report.
-      const order = ["Disconnect that device", "Call your bank", "Report Fraud"].map(s => instructions.findIndex(p => p.includes(s)));
-      expect(order).toEqual([0, 1, 2]);
+      // Disconnect, then the bank (money sent or received), then the fraud report.
+      const order = ["Disconnect that device", "Hang up", "Call your bank", "Don't send it", "Report Fraud"].map(s => instructions.findIndex(p => p.includes(s)));
+      expect(order).toEqual([0, 1, 2, 3, 4]);
     }
     expect(card.querySelectorAll("p").map(text)).toEqual(instructions);
     expect(contacts(card)).toEqual(contacts(article));

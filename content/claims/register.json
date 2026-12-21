@@ -17141,7 +17141,7 @@
     },
     {
       "id": "CLM-8301",
-      "wording": "can help stop an image taken when someone was under 18 from spreading on platforms that take part, including one you're worried will be shared.",
+      "wording": "can help the person pictured stop a sexual image spreading on platforms that take part, if they were under 18 when it was taken. That includes an image they're worried will be shared.",
       "sources": [
         "app/emergency/page.tsx"
       ],
@@ -17189,7 +17189,7 @@
     },
     {
       "id": "CLM-8304",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now, then use a different phone.",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now.",
       "sources": [
         "app/emergency/page.tsx"
       ],
@@ -17253,7 +17253,7 @@
     },
     {
       "id": "CLM-8308",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone.",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
       "sources": [
         "app/first-hour/page.tsx"
       ],
@@ -17285,7 +17285,7 @@
     },
     {
       "id": "CLM-8310",
-      "wording": "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you, and never use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+      "wording": "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
       "sources": [
         "app/first-hour/page.tsx"
       ],
@@ -17333,7 +17333,7 @@
     },
     {
       "id": "CLM-8313",
-      "wording": "Gave away a sign-in code, or can't get in? Start the service's own account recovery now. Type its address yourself.",
+      "wording": "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
       "sources": [
         "app/first-hour/page.tsx"
       ],
@@ -17365,7 +17365,7 @@
     },
     {
       "id": "CLM-8315",
-      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help stop an image taken when someone was under 18 from spreading on platforms that take part, including one you're worried will be shared.</p>",
+      "wording": "<h2>A nude or sexual image of an under-18 — shared or threatened</h2>\n      <p>Including fake or AI-generated \"nudify\" images.</p>\n      <p><strong>Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.</strong></p>\n      <p><a href=\"https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/\">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href=\"https://takeitdown.ncmec.org/\">Take It Down</a> can help the person pictured stop a sexual image spreading on platforms that take part, if they were under 18 when it was taken. That includes an image they're worried will be shared.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -17397,7 +17397,7 @@
     },
     {
       "id": "CLM-8317",
-      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>Can someone see or control your screen? Disconnect that device from the internet now, then use a different phone.</p>\n      <p><strong>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.</strong></p>\n      <p>Then report it: <a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\" aria-label=\"0300 123 2040 Report Fraud\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\" aria-label=\"101 Police Scotland\">101</a>.</p>",
+      "wording": "<h2>A scam, fraud, or money lost</h2>\n      <p>Can someone see or control your screen? Disconnect that device from the internet now.</p>\n      <p>On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to them.</p>\n      <p><strong>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.</strong></p>\n      <p>Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.</p>\n      <p>Then report it: <a href=\"https://www.reportfraud.police.uk/\">Report Fraud (formerly Action Fraud)</a> · <a href=\"tel:03001232040\" aria-label=\"0300 123 2040 Report Fraud\">0300 123 2040</a> (England, Wales, Northern Ireland). In Scotland, report to Police Scotland on <a href=\"tel:101\" aria-label=\"101 Police Scotland\">101</a>.</p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -17426,6 +17426,72 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The official guidance, service coverage, contact details or availability change."
+    },
+    {
+      "id": "CLM-8319",
+      "wording": "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
+      "sources": [
+        "app/emergency/page.tsx",
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "FCA money transfer scams: tell your bank immediately using the contact details on your card or statements; forwarding received money is part of the scam. https://www.fca.org.uk/consumers/money-transfer-scams Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8320",
+      "wording": "This page is free to read.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "access",
+      "evidence": "The page needs no account or payment (tests/guardrails-structure.test.ts). Checked 21 Dec 2026.",
+      "scope": "This page only, no promise about the future.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, official guidance or service availability changes."
+    },
+    {
+      "id": "CLM-8321",
+      "wording": "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to them.",
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The official guidance changes."
+    },
+    {
+      "id": "CLM-8322",
+      "wording": "If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to the scammer.",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Which?: use a different phone, or wait at least 10 to 15 minutes, because scammers can keep the line open. Report Fraud and the Met Police say five minutes; nidirect says 20. https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ https://www.which.co.uk/consumer-rights/advice/phone-scams-aL1Yy5L9Utl4 https://www.reportfraud.police.uk/courier-fraud/ https://nidirect.gov.uk/node/12750 Checked 21 Dec 2026.",
+      "scope": "UK general guidance.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The official guidance changes."
     },
     {
       "id": "CLM-877",
