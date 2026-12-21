@@ -22150,7 +22150,7 @@
     },
     {
       "id": "CLM-9033",
-      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+      "wording": "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
       "sources": [
         "components/academy/SomethingReal.tsx"
       ],
@@ -22159,7 +22159,7 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the course script (PR 349, 5733b969) after Gemini passed it on 2026-12-21.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -22176,7 +22176,7 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the course script (PR 349, 5733b969) after Gemini passed it on 2026-12-21.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
