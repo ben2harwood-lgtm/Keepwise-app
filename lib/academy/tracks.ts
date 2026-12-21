@@ -573,102 +573,162 @@ const AGES_15_16: Activity[] = [{
 
 /* ---------- Ages 17 to 18 ---------- */
 
+/** Shared adult note and return hook for the 17-18 track. The hook stores nothing: it is a prompt to say aloud. */
+const NOTE_17_18 = "For the adult: if they pick a wrong option, ask what made it look right, then say what is hard about it. Asking or calling someone is never wrong. Keep it light, and stop if it gets tense. Nothing here is stored.";
+const done17 = (mission: string, back: string): Step => end(mission, [
+  "Say your if-then aloud to the adult before you finish, in your own words.",
+  `Next time you open Academy: ${back}`,
+  NOTE_17_18,
+]);
+
 const AGES_17_18: Activity[] = [{
   id: "payment-apps", title: "Payment apps and requests", pillar: "spot", minutes: 15,
-  summary: "Bank transfers are hard to reverse. Check who you’re paying before you send.",
+  summary: "Bank transfers are hard to reverse. After this, you can name the check you make before paying someone new, and what you do when a message says to hurry.",
   practice: [
-    { kind: "read", title: "Money moves fast", body: [
-      "Bank transfers and payment apps move money in seconds. That’s handy, and it’s why scammers like them.",
-      "Before you pay someone new, check who they are on a number or app you already trust.",
+    { kind: "choice", title: "Rent deposit", lead: "You’ve found a room you like. You haven’t seen it yet. What do you do?", message: { from: "Landlord (made up)", text: "Lots of interest in the room. Send the £400 deposit today to secure it, viewing next week." }, options: [
+      no("Send the £400 now, so the room is held until the viewing next week", "A room can look real in photos and still not exist. Once the money has gone, it is hard to get back. Look at what you can check before any money moves."),
+      hmm("Ask for a photo of their ID, and pay if it looks right", "Asking is reasonable. An ID photo can be copied, so it doesn’t replace seeing the room. Ask to view first, and for a contract."),
+      ok("View it first, and pay once there’s a contract or an agent", "Yes. See it, check who they are, then pay."),
+      no("Send £50 now as a smaller deposit to hold it", "A smaller amount can still be lost, and it makes the next ask easier to say yes to. Try asking to view first."),
     ] },
-    { kind: "choice", title: "Rent deposit", message: { from: "Landlord (made up)", text: "Lots of interest in the room. Send the £400 deposit today to secure it, viewing next week." }, options: [
-      no("Pay to secure it", "Pay-before-viewing is a common rental scam."),
-      ok("View it first, and pay through a letting agent or with a contract", "Yes. See it, check the landlord, then pay."),
+    { kind: "read", title: "What you just did", body: [
+      "Bank transfers and payment apps move money in seconds. That is handy, and it is why scammers like them.",
+      "The check: see it or meet them, check the name matches, then pay. A hurry is a reason to slow down.",
     ] },
-    { kind: "choice", title: "Your bank warns you", lead: "The bank app says: “The account name doesn’t match.”", options: [
-      ok("Stop and check with the person on a known number", "Yes. The warning is there for a reason."),
-      no("Send anyway, banks are cautious", "The name check is a warning worth stopping for."),
+    { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
+      hmm("Ring the number the landlord texted from, and ask if the name is right", "Asking someone is never wrong. This number came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
+      no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Let the warning decide."),
+      ok("Pause, and check the name with the agent’s own website or a number you found", "Yes. The warning is there for a reason. Wait for a name that matches."),
+      no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Check the name first."),
     ] },
-    { kind: "say", title: "Your check", prompt: "Say your check before paying someone new.", example: ["Example: “I see it or meet them, I check the name matches, and I never pay just because I’m rushed.”"] },
-    end("set up payment alerts and a spending limit."),
+    { kind: "choice", title: "A bank you know, and a deadline", lead: "You get a text while you’re at work. It uses your bank’s name and a clock is ticking. What do you do?", cards: [{ from: "Northbank (made up)", text: "Northbank fraud team: £850 payment to “A. Turner” is pending. Not you? Move your money to a holding account within 30 minutes: northbank-help.example" }], options: [
+      no("Tap the link and move the money, it’s your bank’s name", "A name and a logo can be copied. Be wary of any message that asks you to move money to another account. Open your bank app yourself."),
+      ok("Ignore the text and open your bank app yourself", "Yes. A deadline plus a name you trust is the pattern. Go to the bank the way you always do."),
+      ok("Check your bank app for the £850 payment, and leave the text alone", "Good first move. Add one thing: if the payment is there or you tapped the link, ring the number on your card straight away."),
+      no("Reply STOP to cancel the payment", "A reply tells them the number works. Leave the text, and look in your bank app yourself."),
+    ] },
+    { kind: "choice", title: "When the rule isn’t enough", lead: "You viewed the room, met the agent and signed. The day before you move in, this email arrives. What do you do?", cards: [{ from: "Email from the agent (made up)", text: "Our bank details have changed. Please send the first month’s rent to the new account below by 5pm." }], options: [
+      no("Pay it, you’ve met them and it has the contract’s name on it", "You did the first checks well. An email can still be sent by someone else, so a changed account needs a new check."),
+      ok("Ring the agent on the number in your contract and ask them to confirm", "Yes. Meeting someone once doesn’t cover a change that comes later. Check the change on a number you already trust."),
+      no("Reply to the email and ask if the new details are right", "The reply goes to whoever sent it. Check on a number from your contract."),
+      hmm("Pay the old account from your contract and tell the agent", "That avoids the new details. Still ring the agent so they know someone may be pretending to be them."),
+    ] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If someone new asks me to pay, or a message says to hurry, then I ...”", example: ["Example: “If someone new asks me to pay, or a message says to hurry, then I stop, and check the name and who they are on a number I already trust.”"] },
+    done17("set up payment alerts and a spending limit.", "say your payment check without looking, then pick one thing to change."),
   ],
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save 159 in your contacts. It connects you to many UK banks if you think a call or message is a scam.",
+    "Save the number on your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
+    "Tell one person you trust, such as a parent, carer or flatmate, by the weekend what you changed.",
+    "Agree one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["What would you do if you paid a scammer?", "Who would you call first?"],
+  talk: ["Which message has used a bank’s name to hurry you, and what did you do?", "Who would you ring first if money went to the wrong account?", "Adult: if your young person got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "tickets", title: "Tickets and festivals", pillar: "spot", minutes: 10,
-  summary: "Fake resale tickets are common. Use official resale, and pay in a way you can get back.",
+  id: "tickets", title: "Tickets and festivals", pillar: "spot", minutes: 12,
+  summary: "Fake resale tickets are common. After this, you can name two things that make a ticket offer risky, and where you’d buy instead.",
   practice: [
-    { kind: "read", title: "Sold out, then not", body: [
+    { kind: "choice", title: "Before you read on", lead: "First, from the last activity: what is your check before paying someone new? Say it, then try this. A gig you want has sold out and you see this post. What do you do?", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
+      no("DM fast, before someone else gets there first and the tickets are gone", "First to DM and bank transfer only push you to hurry and leave you no way back. Look for another way to buy."),
+      hmm("Ask for a screenshot of the tickets first", "Asking is fine. A screenshot can be copied or sold to several people. Look for the official route as well."),
+      hmm("Check whether the seller’s account is new, or has other posts", "That’s a good clue to look at. A real-looking account can still be hacked or bought, so it can’t be the only check."),
+      ok("Skip it, and use the event’s official resale instead", "Yes. Official resale is the route the event itself runs, so start there, even if there’s a small fee."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "When a gig sells out, fake resale posts appear fast.",
-      "Official resale sites, and paying by card, can give you ways to get your money back that a bank transfer to a stranger doesn’t.",
+      "A bank transfer to a stranger is hard to get back. So slow down before sending one, and look for the event’s own resale first.",
     ] },
-    { kind: "choice", title: "A post", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
-      no("DM fast before someone else does", "First-to-DM and bank-transfer-only are pressure and no protection."),
-      ok("Use the event’s official resale instead", "Yes. Official resale cancels the old ticket and issues a valid one to you, even if there’s a small fee."),
+    { kind: "choice", title: "Search for the gig", lead: "You search for the event. The top result looks like the official page. What do you do?", cards: [{ from: "Search result, marked “Ad” (made up)", text: "Official Tickets: Sold Out? Get Yours Today. Only 4 left." }], options: [
+      hmm("Check for the padlock in the address bar", "A padlock shows the connection is private, not who runs the site. Read the address carefully too."),
+      no("Buy from it, the word “official” is in the title and it says only 4 left", "Anyone can put a word in a title. Find the real page another way."),
+      no("Pay by bank transfer, as it offers a small discount for that", "A discount for the way that is hardest to get back is a reason to pause. Use a card on a page you trust."),
+      ok("Type the venue’s address yourself and find resale from there", "Yes. The rule “use official resale” only works if you arrive at the real one."),
     ] },
-    { kind: "say", title: "Explain the risk", prompt: "Explain to the adult why “bank transfer only” is a warning sign.", example: ["Example: “If it’s a scam, a bank transfer is much harder to get back than paying by card or through official resale. Even so, I’d call my bank straight away.”"] },
-    end("find the official resale for one event you’d go to."),
+    { kind: "choice", title: "A friend of a friend", lead: "Tonight’s gig. A friend of a friend, who you’ve never met, has a spare ticket and says they’re on their way out. What do you do?", cards: [{ from: "Message (made up)", text: "Send £60 now and I’ll forward the ticket as soon as I'm on the train" }], options: [
+      no("Send half now to show good faith, and the rest when it arrives", "Half can still be lost. Ask for the ticket to arrive first."),
+      hmm("Ask your friend to vouch for them before you pay anything", "A good step. Their word helps. Their account could be hacked, so check the ticket arrives in your account."),
+      ok("Ask for the ticket through the ticketing app first, then pay", "Yes. Money and ticket should move at the same time, in a way you can check."),
+    ] },
+    { kind: "say", title: "Explain it, then plan", prompt: "Explain to the adult why “bank transfer only” is a warning sign, then finish: “If a ticket offer says first to DM or bank transfer only, then I ...”", example: ["Example: “If it’s a scam, a bank transfer is much harder to get back than paying by card or through official resale. If a ticket offer says first to DM or bank transfer only, then I walk away and use official resale.”"] },
+    done17("find the official resale for one event you’d go to.", "name the two warning signs from the post, then find one more event."),
   ],
   mission: { title: "Know the official route", steps: [
     "Pick one event you’d like to go to.",
     "Find its official ticket and resale site.",
-    "Check whether your card gives purchase protection.",
+    "Check whether your card gives you a way to ask for your money back.",
+    "Show the page to one friend by Friday, so you both know where to go.",
+    "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Have friends lost money on tickets?", "What’s your rule for buying from strangers?"],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, what would help now?” and don’t ask for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 15,
-  summary: "New accounts, shared houses and shared streaming logins. Set it up so it’s yours.",
+  summary: "New accounts, shared houses and shared streaming logins. After this, you can name two accounts to move to your own details, and the first thing to change in a shared house.",
   practice: [
-    { kind: "read", title: "Your accounts, your keys", body: [
+    { kind: "choice", title: "Recovery details", lead: "First, recall: what is your check before paying someone new? Say it, then try this. You’re packing to move out. Your Apple or Google account still recovers to a parent’s phone number. What do you do?", options: [
+      hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. Plan to move it."),
+      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Your own number first, so you’re never without a way in."),
+      no("Delete the recovery number and add nothing", "Then there is no way back in if you forget your password. Add your own before you remove theirs."),
+      ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Leaving home often means a family account becomes yours, or you join a new shared house.",
-      "It’s a good time to make sure your recovery details are yours, and shared logins are ones you’re happy to share.",
+      "Whoever gets the recovery codes can get into the account. Make sure those details are yours, and shared logins are ones you are happy to share.",
     ] },
-    { kind: "choice", title: "Recovery details", lead: "Your Apple or Google account still recovers to a parent’s phone number.", options: [
-      ok("Agree with them and change it to yours, or add both", "Yes. Talk about it, then update it."),
-      hmm("Leave it, it’s fine", "It might be. But if they change number, you could be locked out."),
+    { kind: "choice", title: "Shared house Wi-Fi", lead: "Your new house has the router’s default password on a sticker. What do you do?", options: [
+      no("Leave it. It’s on the router in the house, so it’s only people living here who have seen it", "Anyone who has been in the house, including earlier tenants, could have read it. Change it."),
+      hmm("Set up a guest network for visitors and keep the main one as it is", "A guest network is a good idea. The sticker password still opens the main network, so change that too."),
+      ok("Change the Wi-Fi and router admin passwords together, and share the new one", "Yes. Do it together, so everyone knows the new one."),
     ] },
-    { kind: "choice", title: "Shared house Wi-Fi", lead: "Your new house has the router’s default password on a sticker.", options: [
-      ok("Change the Wi-Fi and router passwords together", "Yes. Previous tenants or visitors who saw the sticker could still have it."),
-      no("Leave it, it works", "Everyone who saw the sticker can use it."),
+    { kind: "choice", title: "A housemate moves out", lead: "Sam, who shared your streaming login and the bills app, has moved out. Sam’s family still use the login on their TV. What do you do?", options: [
+      hmm("Message Sam and ask them to delete the app and the saved login on their devices", "Asking is kind. Deleting the app on Sam’s phone doesn’t remove the login on other devices. Change the password as well."),
+      ok("Change the password, sign out all devices and tell the housemates staying", "Yes. This isn’t about Sam. A login should only be held by the people who share the house now."),
+      no("Leave it, Sam is a friend and wouldn’t misuse it", "Sam may well be a friend. The login may still be saved on TVs and phones you can’t see. Change it, and tell Sam."),
     ] },
-    { kind: "say", title: "Your handover", prompt: "Say which accounts you’ll move to your own details.", example: ["Example: “My phone account, my email recovery, and my bank app.”"] },
-    end("move one account’s recovery details to your own."),
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If I move home, change number or someone leaves the house, then I ...”", example: ["Example: “If I move home, change number or someone leaves the house, then I check recovery details and shared logins, and change what is still theirs.”"] },
+    done17("move one account’s recovery details to your own.", "say which two accounts you moved, and name one you haven’t yet."),
   ],
   mission: { title: "Make it yours", steps: [
     "List accounts that recover to someone else’s phone or email.",
     "Agree which to change, together.",
-    "Update one today.",
+    "Update one today, and one more by the weekend.",
+    "Agree one if-then: “If I change number or move, then I update my recovery details that week.”",
   ], link: { href: "/library/platforms/broadband-router", label: "Open the router guide" } },
-  talk: ["Which family accounts do you share?", "What should change when you move out?"],
+  talk: ["Which accounts still recover to someone else’s phone or email?", "Who needs a say before you change a shared login?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
   id: "be-the-helper", title: "Being the family’s helper", pillar: "grow", minutes: 15,
-  summary: "You may become the person relatives ask for help. Help without taking over.",
+  summary: "You may become the person relatives ask for help. After this, you can help without taking over, and say the one thing you never keep.",
   practice: [
-    { kind: "read", title: "When Grandad asks", body: [
+    { kind: "choice", title: "His new online banking", lead: "First, recall: what is your check before paying someone new? Say it, then try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?", options: [
+      no("Choose it for him and keep a copy in your phone, just in case he forgets", "That puts the key to his money in your hands. A password works best when only he holds it."),
+      ok("Sit with him while he picks his own password or passkey and types it", "Yes. His sign-in, chosen with him, that you don’t keep."),
+      hmm("Write the password in his diary for him, as he asked", "It’s his choice, and many people keep a written list at home. Let him pick it, and keep the diary away from the bank card."),
+      no("Set up his account with your email so you can reset it for him", "Then you hold the way into his money. Use his own email and phone."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
       "Older relatives often ask younger people for tech help. You can help them stay in charge of their own things.",
-      "Showing beats doing it for them. And never take their passwords.",
+      "Showing beats doing it for them. Never keep their passwords or codes. They can always say no, and so can you.",
     ] },
-    { kind: "choice", title: "His new online banking", lead: "Your grandad is setting up online banking and asks you to choose a password for him and write it in his diary.", options: [
-      ok("Help him set up a passkey if the bank offers one, or choose a long password with him that he types himself", "Yes. His sign-in, chosen with him, that you don’t keep."),
-      hmm("Choose it for him and keep a copy just in case", "Kind, but it means you hold the key to his money. Better that he knows it and you don’t."),
+    { kind: "choice", title: "Setting up his phone", lead: "Grandad then says: “Just do it all for me, love.” What do you do?", options: [
+      hmm("Do it for him quickly this once, then show him properly next time he asks", "Quicker today. Without trying it himself, he may need you each time. Let him tap at least one step."),
+      ok("Do it together with him tapping, and write the steps down in his words", "Yes. Then he can do it again without you."),
+      no("Take his phone home and finish it there", "You’d have his phone and everything on it. Do it with him there, so he sees each step."),
     ] },
-    { kind: "choice", title: "Setting up his phone", lead: "He asks you to just do it all for him.", options: [
-      ok("Do it together, with him tapping", "Yes. Then he can do it again without you."),
-      hmm("Do it for him quickly", "Quicker today, but he’ll need you every time."),
+    { kind: "choice", title: "When you’re not there", lead: "Gran rings you from her landline. A caller says he is from her bank and wants a code from her phone. You are at work. What do you tell her?", options: [
+      no("Hang up, then ring the bank back from the same phone straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first."),
+      no("Read the code to him so he can check it’s her", "She shouldn’t read a code out to someone who rang her. Hang up, and call the bank yourself."),
+      no("Stay on the line and ask him lots of questions to see if he’s really from the bank", "A good scammer has answers. Hang up, and call the bank yourself."),
+      ok("Hang up, then use another phone or wait, and ring the number on her card", "Yes. The rule alone, “call back”, isn’t enough if the line is still open."),
     ] },
-    { kind: "say", title: "Explain the rule", prompt: "Explain the callback rule as you would to a grandparent.", example: ["Example: “If anyone asks for money or a code, hang up and call them back on a number you already have.”"] },
-    end("help one relative check one setting, with them doing it."),
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up and call them back on a number you already have.”"] },
+    done17("help one relative check one setting, with them doing it.", "say the one thing you never keep, and name who you helped."),
   ],
   mission: { title: "Help one person", steps: [
     "Choose one relative who might want help.",
     "Ask what they’d like to be able to do.",
-    "Show them one thing, and let them do it.",
+    "Show them one thing, and let them do it, this week.",
+    "Agree one if-then: “If a relative asks me to take over, then I show them and they tap.”",
   ], link: { href: "/code-word", label: "Make a callback card for them" } },
-  talk: ["Who in the family asks you for tech help?", "What do they find hardest?"],
+  talk: ["Who in the family asks you for tech help, and what do they find hardest?", "How do you help without holding their passwords?", "Adult: if your young person feels stuck helping, say “you can always say not today” and agree one small task. Stop if it turns into a row."],
 }];
 
 /* ---------- Adults ---------- */

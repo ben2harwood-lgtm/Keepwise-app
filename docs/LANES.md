@@ -74,6 +74,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `claude/track-15-16-k2x7` (PR 325) | Team 11 Programmes and academy | Codex | 1 | Rounds 1 and 2. Keep the payments job refusal unconditional and distinguish app checkout from direct bank transfers for ages 15–16. Wording pending Ben |
+| `claude/academy-17-18-track-k3x7` (PR 327) | Team 11 Programmes and academy | Codex (repair) | 1 | Accept both independent bank-app checks and an agreed backup recovery number in the 17–18 practice rounds and printed answer keys |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |

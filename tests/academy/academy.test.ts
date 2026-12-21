@@ -110,6 +110,41 @@ describe("academy tracks", () => {
     }
   });
 
+  it("accepts both independent bank-app checks in the 17–18 practice and paper answers", () => {
+    const { track, activity } = findActivity("17-18", "payment-apps")!;
+    const { steps } = activityRoute(track, activity);
+    const bank = steps.find((s) => s.title === "A bank you know, and a deadline");
+    if (bank?.kind !== "choice") throw new Error("Missing bank text choice");
+
+    const checks = [
+      "Ignore the text and open your bank app yourself",
+      "Check your bank app for the £850 payment, and leave the text alone",
+    ];
+    expect(bank.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual(checks);
+
+    const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
+    const answers = paper.split("Answers</h3>")[1];
+    for (const check of checks) expect(answers).toContain(check);
+  });
+
+  it("accepts keeping a parent’s recovery number by agreement in the 17–18 practice and paper answers", () => {
+    const { track, activity } = findActivity("17-18", "moving-out-accounts")!;
+    const { steps } = activityRoute(track, activity);
+    const recovery = steps.find((s) => s.title === "Recovery details");
+    if (recovery?.kind !== "choice") throw new Error("Missing recovery details choice");
+
+    const backup = "Add your own number and leave theirs as a back-up";
+    expect(recovery.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual([
+      "Add your own number first, then agree with them when theirs comes off",
+      backup,
+    ]);
+
+    const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
+    const answers = paper.split("Answers</h3>")[1];
+    expect(answers).toContain(backup);
+    expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
+  });
+
   it("asks for a retry for a screenshot of J and accepts telling a grown-up without a copy", () => {
     const { track, activity } = findActivity("11-12", "first-group-chat")!;
     const { steps } = activityRoute(track, activity);
