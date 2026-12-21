@@ -231,6 +231,7 @@ describe("pages", () => {
     }
   });
 
+
   it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
     const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
     for (const re of G2_HELD_TERMS) expect(re.test(text), String(re)).toBe(false);
