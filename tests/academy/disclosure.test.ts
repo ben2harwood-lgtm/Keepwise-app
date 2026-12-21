@@ -1,12 +1,21 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { SomethingReal } from "../../components/academy/SomethingReal";
 import { isLaunchPath } from "../../lib/launch";
 
 /** Every child-facing learning page gives the adult the same disclosure script and the emergency signpost. */
-const pages = ["app/library/academy/[track]/[activity]/page.tsx", "app/course/[session]/page.tsx", "app/course/the-voice-and-the-ask/page.tsx"];
+const written = ["app/course/[session]/page.tsx", "app/course/the-voice-and-the-ask/page.tsx"];
+/** These pages all show the one shared component. tests/academy/practice.test.tsx also reads each rendered page. */
+const shared = [
+  "app/library/academy/[track]/[activity]/page.tsx",
+  "app/library/academy/practice/page.tsx", "app/library/academy/practice/[sim]/page.tsx",
+  "app/library/academy/missions/page.tsx", "app/library/academy/missions/[mission]/page.tsx",
+];
 
 describe("disclosure script on learning pages", () => {
-  for (const page of pages) {
+  for (const page of written) {
     it(`${page} says what to do if a child tells you something real`, () => {
       const src = readFileSync(page, "utf8");
       expect(src).toContain("Thank you for telling me. We can stop.");
@@ -15,6 +24,22 @@ describe("disclosure script on learning pages", () => {
       expect(src).toContain("/emergency");
     });
   }
+  it("keeps the shared academy wording exactly", () => {
+    const text = renderToStaticMarkup(React.createElement(SomethingReal)).replace(/&#x27;/g, "'").replace(/<\/?p[^>]*>/g, "").trim();
+    expect(text).toBe("If a child tells you about something real, say: “Thank you for telling me. We can stop. Let's find someone who can help.” Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, see <a href=\"/emergency\">what to do now</a>.");
+  });
+  it.each(shared)("%s shows the shared wording", (page) => {
+    // The two item pages show it inside "Talk about it".
+    const src = readFileSync(page, "utf8");
+    expect(src).toMatch(/<SomethingReal \/>|<TalkAboutIt item=\{item\} \/>/);
+    expect(readFileSync("components/academy/ItemNotes.tsx", "utf8")).toContain("<SomethingReal />");
+  });
+  it("leaves no academy page with practice or a mission off the list", () => {
+    const pages = readdirSync("app/library/academy", { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith("page.tsx")).map((file) => `app/library/academy/${file}`);
+    // The academy home and a track page only list links.
+    expect(pages.sort()).toEqual([...shared, "app/library/academy/page.tsx", "app/library/academy/[track]/page.tsx"].sort());
+  });
   it("the emergency page is on the launch list", () => {
     expect(isLaunchPath("/emergency")).toBe(true);
   });

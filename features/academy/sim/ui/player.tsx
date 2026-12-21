@@ -2,20 +2,25 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Simulation } from "../../../../contracts/simulation";
-import { memberButton } from "../../../../lib/member/ui";
+import styles from "../../../../components/academy/academy.module.css";
 import type { SimulationAction, SimulationState } from "../logic/player";
 import { prepareSimulation } from "./records";
+import { Ending, Prompt } from "./text";
 
 export type SimulationOption = { label: string; simulation: Simulation; together: boolean };
 type Session = { optionIndex: number; state: SimulationState; tried: boolean };
 
 const exitTitles = {
-  completed: "End of exercise",
-  inconclusive: "The decision can wait",
-  "stop-and-seek-help": "Stop the exercise",
+  completed: "The end of this story",
+  inconclusive: "This one can wait",
+  "stop-and-seek-help": "Time to stop and get help",
 } as const;
 
-export function SimulationPlayer({ options }: { options: readonly SimulationOption[] }) {
+const main = `button button-primary ${styles.button}`;
+const quiet = `button button-secondary ${styles.button} ${styles.quiet}`;
+
+/** Plays one text story. Choices stay in memory and go when the page closes. `title` replaces the content's own title. */
+export function SimulationPlayer({ options, title: heading2 }: { options: readonly SimulationOption[]; title?: string }) {
   const prepared = useMemo(() => options.map(({ simulation }) => prepareSimulation(simulation)), [options]);
   const [session, setSession] = useState<Session>();
   const [usedRestricted, setUsedRestricted] = useState<readonly string[]>([]);
@@ -34,24 +39,30 @@ export function SimulationPlayer({ options }: { options: readonly SimulationOpti
     setSession(next);
   }
 
+  /** Some stories ask for a different version before a second go. That only holds while there is one left to try. */
+  function blocked(simulation: Simulation) {
+    return usedRestricted.includes(identity(simulation))
+      && prepared.some((entry) => entry && !usedRestricted.includes(identity(entry.simulation)));
+  }
+
   function start(optionIndex: number) {
     const entry = prepared[optionIndex];
-    if (!entry || usedRestricted.includes(identity(entry.simulation))) return;
+    if (!entry || blocked(entry.simulation)) return;
     change({ optionIndex, state: entry.player.start(), tried: false });
   }
 
   const current = session ? prepared[session.optionIndex] : null;
-  if (!session || !current) return <section aria-labelledby={headingId}>
-    <h2 id={headingId} ref={heading} tabIndex={-1}>Choose how to practise</h2>
-    <p>Use the pretend story. You can pause or leave at any point.</p>
-    <ul style={{ display: "grid", gap: "0.5rem", paddingLeft: "1.25rem" }}>
+  if (!session || !current) return <section className={styles.glass} aria-labelledby={headingId}>
+    <h2 id={headingId} ref={heading} tabIndex={-1} className={styles.h2}>{heading2 ?? "Choose how to practise"}</h2>
+    <p>The story is made up. You can pause or stop at any point.</p>
+    <ul className={styles.choices}>
       {options.map(({ label, together }, index) => {
         const entry = prepared[index];
-        const alreadyTried = entry && usedRestricted.includes(identity(entry.simulation));
-        return <li key={label}>
-          <button type="button" className="button button-secondary" style={memberButton}
+        const alreadyTried = entry && blocked(entry.simulation);
+        return <li key={`${label}-${together}`}>
+          <button type="button" className={index === 0 ? main : quiet}
             disabled={!entry || Boolean(alreadyTried)} onClick={() => start(index)}>
-            {together ? "Discuss together" : "Practise on your own"} · {label}
+            {together ? "Discuss together" : "Practise on your own"}{label && ` · ${label}`}
           </button>
           {!entry && <span> This version is unavailable.</span>}
           {alreadyTried && <span> Choose a different version.</span>}
@@ -63,11 +74,13 @@ export function SimulationPlayer({ options }: { options: readonly SimulationOpti
   const { state } = session;
   const { simulation, player } = current;
   const { label, together } = options[session.optionIndex];
-  const title = state.stage === "choices" ? "Choose what happens next" : state.stage === "feedback" ? "Consider this"
-    : state.stage === "paused" ? "Exercise paused" : state.stage === "stopped" ? "Exercise stopped" : exitTitles[state.outcome];
+  const title = state.stage === "choices" ? "What would you do?" : state.stage === "feedback" ? "Think about this"
+    : state.stage === "paused" ? "Paused" : state.stage === "stopped" ? "You stopped the story" : exitTitles[state.outcome];
   const playing = state.stage === "choices" || state.stage === "feedback";
   const ended = state.stage === "exit" || state.stage === "stopped";
-  const retryAllowed = simulation.replay === "allowed" || !session.tried;
+  const retryAllowed = !blocked(simulation);
+  const picked = state.stage === "feedback"
+    && simulation.nodes.find(({ id }) => id === state.nodeId)?.choices.find(({ id }) => id === state.choiceId)?.text;
 
   function act(action: SimulationAction) {
     if (!session || !current) return;
@@ -80,53 +93,50 @@ export function SimulationPlayer({ options }: { options: readonly SimulationOpti
     change({ ...session, state: next, tried: session.tried || action.type === "choose" });
   }
 
-  return <section lang={simulation.content.locale} aria-labelledby={headingId}>
-    <h2>{simulation.content.title}</h2>
-    <p>{together ? "Discuss together" : "On your own"} · {label} · UK English</p>
-    {simulation.notice && <p>{simulation.notice}</p>}
-    <h3 id={headingId} ref={heading} tabIndex={-1}
-      aria-describedby={state.stage === "feedback" || state.stage === "exit" ? `${headingId}-feedback` : undefined}>{title}</h3>
+  return <section className={styles.glass} lang={simulation.content.locale} aria-labelledby={headingId}>
+    <h2 className={styles.h2}>{heading2 ?? simulation.content.title}</h2>
+    <p className={styles.small}>{together ? "Discuss together" : "On your own"}{label && ` · ${label}`}</p>
+    {state.stage === "choices" && state.nodeId === simulation.startNodeId && simulation.notice && <p className={styles.small}>{simulation.notice}</p>}
+    <h3 id={headingId} ref={heading} tabIndex={-1} className={`${styles.h3} ${styles.playHeading}`}
+      aria-describedby={state.stage === "paused" || state.stage === "stopped" ? undefined : `${headingId}-text`}>{title}</h3>
 
     {state.stage === "choices" && <>
       {state.feedback && <p>{state.feedback}</p>}
-      {together && <p id={`${headingId}-discussion`}>Take turns saying what you’d like to know. Then agree on one choice to try in the story.</p>}
-      <fieldset style={{ minInlineSize: 0 }} aria-describedby={together ? `${headingId}-discussion` : undefined}>
-        <legend>{state.prompt}</legend>
-        <ul style={{ display: "grid", gap: "0.75rem", paddingLeft: "1.25rem" }}>
-          {state.choices.map(({ id, text }) => <li key={id}>
-            <button type="button" className="button button-secondary" style={{ ...memberButton, textAlign: "left" }}
-              onClick={() => act({ type: "choose", nodeId: state.nodeId, choiceId: id })}>{text}</button>
-          </li>)}
-        </ul>
-      </fieldset>
+      <Prompt id={`${headingId}-text`} prompt={state.prompt} />
+      {together && <p className={styles.small}>Take turns to say what you’d like to know. Then agree on one choice to try.</p>}
+      <ul className={styles.choices} aria-label="Your choices">
+        {state.choices.map(({ id, text }) => <li key={id}>
+          <button type="button" className={`${quiet} ${styles.choice}`}
+            onClick={() => act({ type: "choose", nodeId: state.nodeId, choiceId: id })}>{text}</button>
+        </li>)}
+      </ul>
     </>}
 
-    {state.stage === "feedback" && <p id={`${headingId}-feedback`}>{state.feedback}</p>}
-    {state.stage === "paused" && <p role="status">Keep this page open to pick up where you paused.</p>}
-    {state.stage === "stopped" && <p>Your current choice has been cleared.</p>}
+    {state.stage === "feedback" && <div id={`${headingId}-text`} className={styles.prompt}>
+      {picked && <p className={styles.small}>You chose: {picked}</p>}
+      <p className={styles.message}>{state.feedback}</p>
+    </div>}
+    {state.stage === "paused" && <p>Keep this page open to pick up where you paused.</p>}
+    {state.stage === "stopped" && <p>Your choices have been cleared.</p>}
     {state.stage === "exit" && <>
-      <div id={`${headingId}-feedback`}><p>{state.prompt}</p><p>{state.feedback}</p></div>
+      <Ending id={`${headingId}-text`} prompt={state.prompt} feedback={state.feedback} />
       {state.outcome === "stop-and-seek-help" ? <p><a href="/emergency">Open the free official help routes</a></p>
-        : together && <p>Take turns naming one thing that helped the club decide.</p>}
+        : together && <p>Take turns to name one thing that helped you decide.</p>}
     </>}
 
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+    <div className={`${styles.row} ${styles.playControls}`}>
       {state.stage === "feedback" && <>
-        <button type="button" className="button" style={memberButton}
+        <button type="button" className={main}
           onClick={() => act({ type: "continue", nodeId: state.nodeId, choiceId: state.choiceId })}>Continue</button>
-        {state.canRetry && retryAllowed && <button type="button" className="button button-secondary" style={memberButton}
+        {state.canRetry && retryAllowed && <button type="button" className={quiet}
           onClick={() => act({ type: "retry", nodeId: state.nodeId, choiceId: state.choiceId })}>Try another choice</button>}
       </>}
-      {playing && <button type="button" className="button button-secondary" style={memberButton}
-        onClick={() => act({ type: "pause" })}>Pause exercise</button>}
-      {state.stage === "paused" && <button type="button" className="button" style={memberButton}
-        onClick={() => act({ type: "resume" })}>Resume exercise</button>}
-      {!ended && <button type="button" className="button button-secondary" style={memberButton}
-        onClick={() => act({ type: "stop" })}>Stop exercise</button>}
-      {ended && retryAllowed && <button type="button" className="button button-secondary" style={memberButton}
+      {state.stage === "paused" && <button type="button" className={main} onClick={() => act({ type: "resume" })}>Carry on</button>}
+      {playing && <button type="button" className={quiet} onClick={() => act({ type: "pause" })}>Pause</button>}
+      {!ended && <button type="button" className={quiet} onClick={() => act({ type: "stop" })}>Stop</button>}
+      {ended && retryAllowed && <button type="button" className={main}
         onClick={() => start(session.optionIndex)}>Start again</button>}
-      {ended && <button type="button" className="button button-secondary" style={memberButton}
-        onClick={() => change()}>Exit exercise</button>}
+      {ended && <button type="button" className={quiet} onClick={() => change()}>Leave the story</button>}
     </div>
   </section>;
 }
