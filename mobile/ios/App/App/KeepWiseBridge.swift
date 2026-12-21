@@ -209,7 +209,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         guard let home = bridge?.config.appStartServerURL else { return }
         var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
         parts?.fragment = note
-        if let target = parts?.url { webView.load(URLRequest(url: target)) }
+        guard let target = parts?.url else { return }
+        // A lock screen queued on return (App.swift resumes before this) must not overwrite the note.
+        rules.supersedeQueuedLock()
+        webView.load(URLRequest(url: target))
     }
 }
 
@@ -425,12 +428,14 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func openCheckIn(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
-            guard let bridge = self?.bridge, let webView = bridge.webView else {
+            guard let self, let bridge = self.bridge, let webView = bridge.webView else {
                 call.reject("Web view unavailable")
                 return
             }
             let target = bridge.config.appStartServerURL.appendingPathComponent("check-in.html")
             call.resolve()
+            // A reminder tap replaces the page: a queued lock screen must not overwrite check-in or keep it hidden.
+            self.supersedeQueuedLock()
             webView.load(URLRequest(url: target))
         }
     }
@@ -443,6 +448,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var awaitingLockPage = false
     // Bumped whenever a queued lock-screen load must not run (a newer, unprotected destination took over).
     private var lockLoad = 0
+    // The page shown when the last load finished: tells Back from Forward when arriving on a spent lock screen.
+    private weak var lastPage: WKBackForwardListItem?
 
     private var available: Bool {
         var error: NSError?
@@ -459,13 +466,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         return url.path == "/" + page || (page == "index.html" && (url.path == "/" || url.path.isEmpty))
     }
 
-    /// A fresh share is going to the (unprotected) checker: drop a lock-screen load still queued for the old page.
+    /// A share, Home note or check-in is going to an unprotected page: drop a lock-screen load still queued for
+    /// the old page. A locked page still on screen stays hidden until the new page's load shows the view.
     func supersedeQueuedLock() {
         lockLoad += 1
         guard awaitingLockPage else { return }
         awaitingLockPage = false
         pending = nil
-        bridge?.webView?.isHidden = covered
+        guard let view = bridge?.webView else { return }
+        view.isHidden = covered || (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
     }
 
     func cover() {
@@ -493,14 +502,22 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             awaitingLockPage = false
         }
         if intercept(view.url) { return }
-        // Back (or a swipe) onto a lock screen whose unlock already happened: its destination is spent, so Unlock
-        // could only fail. Step forward to where the family was going, or go Home.
+        // Back, Forward (or a swipe) onto a lock screen whose unlock already happened: its destination is spent, so
+        // Unlock could only fail. Keep going the way the family was going: on Back, past it to the page before (or
+        // Home); on Forward, on to where they were going (or Home). Never bounce a Back forward again.
         if finished, bundled(view.url, "lock.html"), view.url?.fragment != "card", pending == nil {
-            if view.canGoForward { view.goForward() } else if let home = bridge?.config.appStartServerURL {
+            let history = view.backForwardList
+            let cameBack = lastPage.map { left in history.forwardList.contains { $0 === left } } ?? false
+            if cameBack, let earlier = history.backList.last(where: { !bundled($0.url, "lock.html") }) {
+                view.go(to: earlier)
+            } else if !cameBack, view.canGoForward {
+                view.goForward()
+            } else if let home = bridge?.config.appStartServerURL {
                 view.load(URLRequest(url: home.appendingPathComponent("index.html")))
             }
             return
         }
+        if finished { lastPage = view.backForwardList.currentItem }
         // A swipe can show a cached snapshot before its navigation is checked.
         let history = view.backForwardList
         view.allowsBackForwardNavigationGestures = session.unlocked ||
@@ -575,7 +592,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 } else if page.fragment != "card" {
                     guard let destination = self.pending else { return call.resolve(["success": false]) }
                     self.pending = nil
-                    self.session.unlocked = true
+                    self.session.unlock()
                     view.allowsBackForwardNavigationGestures = true
                     view.load(URLRequest(url: destination))
                 }

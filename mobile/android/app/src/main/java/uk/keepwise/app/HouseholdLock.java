@@ -12,6 +12,12 @@ final class HouseholdLock {
 
     void leave(long now) { if (away < 0) away = now; }
 
+    /** A fresh successful unlock: time away before it (such as in the system credential screen) no longer counts. */
+    void unlock() {
+        unlocked = true;
+        away = -1;
+    }
+
     void resume(long now) {
         if (away >= 0 && now - away >= 300_000) unlocked = false;
         away = -1;

@@ -61,6 +61,9 @@ public class StoreRulesPlugin extends Plugin {
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             call.resolve();
+            // A reminder tap replaces the page: a lock screen still queued for the page being left must not
+            // overwrite check-in, nor leave the view hidden waiting for a lock screen that never comes.
+            supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/check-in.html");
         });
     }
@@ -87,11 +90,21 @@ public class StoreRulesPlugin extends Plugin {
     void openingShare() {
         shareNavigation = true;
         shareAt = SystemClock.elapsedRealtime();
+        supersedeQueuedLock();
+    }
+
+    /** An unprotected destination is about to load: drop a lock-screen load still queued for the page being left. */
+    private void supersedeQueuedLock() {
         lockLoad++;
         if (awaitingLockPage) {
             awaitingLockPage = false;
             pending = null;
         }
+    }
+
+    /** The page on screen is protected and the session is locked: it must not be shown. */
+    private boolean lockedHere() {
+        return HouseholdLock.requiresUnlock(view().getUrl()) && !session.unlocked && enabled();
     }
 
     void pageStarted(String url) {
@@ -103,9 +116,12 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void checkHistory(String url) {
-        // A share to the open checker only changes the #fragment, which never calls onPageStarted: clear it here too.
-        if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
-        if (!awaitingLockPage && !StoreRules.isBlocked(url)) intercept(url);
+        // A share to the open checker or Home only changes the #fragment, which never calls onPageStarted or
+        // onPageLoaded: clear the flag here too, and show the page, or nothing else would.
+        boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
+        if (shareArrived) shareNavigation = false;
+        if (awaitingLockPage || StoreRules.isBlocked(url)) return;
+        if (!intercept(url) && shareArrived && !away) view().setVisibility(View.VISIBLE);
     }
 
     void pageLoaded(WebView web) {
@@ -140,10 +156,26 @@ public class StoreRulesPlugin extends Plugin {
         // Only a session that has just re-locked can have protected pages in its history. A session that was never
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
-        // The page being left is about to be replaced by a share; stay covered until that page loads.
-        // Only for a share that has just started: a flag left over from an earlier share never keeps the view hidden.
-        if (shareNavigation && SystemClock.elapsedRealtime() - shareAt < 2_000) return;
+        // A locked page being left is about to be replaced by a share: stay covered until the share's page loads
+        // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
+        // flag left over from an earlier share never keeps the view hidden. Any other page (Home, the checker)
+        // shows now: a share that only changes its #fragment never fires onPageLoaded.
+        if (shareNavigation && lockedHere() && SystemClock.elapsedRealtime() - shareAt < 2_000) {
+            long at = shareAt;
+            // If the share never replaces the page, fall back to the normal check (the lock screen) in time.
+            view().postDelayed(() -> {
+                if (shareNavigation && shareAt == at && !away) {
+                    shareNavigation = false;
+                    showUnlessLocked();
+                }
+            }, 2_000);
+            return;
+        }
         shareNavigation = false;
+        showUnlessLocked();
+    }
+
+    private void showUnlessLocked() {
         if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
     }
 
@@ -222,7 +254,8 @@ public class StoreRulesPlugin extends Plugin {
         } else if (success && local("lock.html").equals(promptPage)) {
             success = pending != null;
             if (success) {
-                session.unlocked = true;
+                // Also forgets time spent in the system credential screen (API 26-29), so onResume() can't re-lock.
+                session.unlock();
                 afterUnlock = pending;
                 view().loadUrl(pending);
                 pending = null;

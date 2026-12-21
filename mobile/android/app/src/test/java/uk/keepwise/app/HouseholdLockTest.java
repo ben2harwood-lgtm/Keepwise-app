@@ -30,4 +30,15 @@ public class HouseholdLockTest {
         lock.resume(700000);
         assertFalse(lock.unlocked);
     }
+
+    @Test public void unlockAfterLongCredentialScreenIsNotUndoneOnResume() {
+        HouseholdLock lock = new HouseholdLock();
+        lock.leave(1000);
+        lock.unlock();
+        lock.resume(400000);
+        assertTrue(lock.unlocked);
+        lock.leave(500000);
+        lock.resume(800000);
+        assertFalse(lock.unlocked);
+    }
 }

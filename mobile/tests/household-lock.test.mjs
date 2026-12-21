@@ -138,3 +138,45 @@ test("only the native-held plan destination can resume, never a JS return URL", 
   assert.equal(node("callback").hidden, true);
   assert.equal(node("unlock").disabled, true);
 });
+
+const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const plugin = source("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+const bridge = source("ios/App/App/KeepWiseBridge.swift");
+const body = (text, start) => text.slice(text.indexOf(start), text.indexOf("\n    }\n", text.indexOf(start)));
+
+test("Android: a share that only changes the #fragment never leaves the web view hidden", () => {
+  const resume = body(plugin, "void resume()");
+  // Covered for a share only while a locked page is on screen; otherwise the page shows at once.
+  assert.match(resume, /if \(shareNavigation && lockedHere\(\) && SystemClock\.elapsedRealtime\(\) - shareAt < 2_000\)/);
+  assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
+  assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
+  const history = body(plugin, "void checkHistory(");
+  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+});
+
+test("a reminder tap or Home note supersedes a queued lock screen on both platforms", () => {
+  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
+  assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);/);
+  assert.match(body(plugin, "private void supersedeQueuedLock()"), /lockLoad\+\+;[\s\S]*awaitingLockPage = false;[\s\S]*pending = null;/);
+  assert.match(body(bridge, "@objc func openCheckIn("), /self\.supersedeQueuedLock\(\)\s*webView\.load/);
+  assert.match(body(bridge, "private func loadHomeNote("), /rules\.supersedeQueuedLock\(\)\s*webView\.load/);
+  // A locked page still on screen stays hidden after the queued lock screen is dropped.
+  assert.match(body(bridge, "func supersedeQueuedLock()"), /isHidden = covered \|\| \(HouseholdLock\.requiresUnlock\(view\.url\) && !session\.unlocked && enabled\)/);
+});
+
+test("iOS: Back onto a spent lock screen keeps going back instead of bouncing forward", () => {
+  const check = body(bridge, "func checkVisiblePage(");
+  assert.match(check, /let cameBack = lastPage\.map \{ left in history\.forwardList\.contains \{ \$0 === left \} \} \?\? false/);
+  assert.match(check, /if cameBack, let earlier = history\.backList\.last\(where: \{ !bundled\(\$0\.url, "lock\.html"\) \}\) \{\s*view\.go\(to: earlier\)/);
+  assert.match(check, /\} else if !cameBack, view\.canGoForward \{\s*view\.goForward\(\)/);
+  assert.match(check, /if finished \{ lastPage = view\.backForwardList\.currentItem \}/);
+});
+
+test("a fresh unlock forgets time away, so resuming from the credential screen cannot re-lock it", () => {
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"), /void unlock\(\) \{\s*unlocked = true;\s*away = -1;/);
+  assert.match(body(plugin, "private void finish("), /session\.unlock\(\);/);
+  assert.doesNotMatch(plugin, /session\.unlocked = true/);
+  assert.match(source("ios/App/App/HouseholdLock.swift"), /mutating func unlock\(\) \{\s*unlocked = true\s*away = nil/);
+  assert.match(bridge, /self\.session\.unlock\(\)/);
+  assert.doesNotMatch(bridge, /session\.unlocked = true/);
+});

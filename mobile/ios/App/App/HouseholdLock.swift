@@ -9,6 +9,12 @@ struct HouseholdLock {
         if away == nil { away = now }
     }
 
+    /// A fresh successful unlock: time away before it no longer counts.
+    mutating func unlock() {
+        unlocked = true
+        away = nil
+    }
+
     mutating func resume(_ now: ContinuousClock.Instant) {
         if let away, away.duration(to: now) >= .seconds(300) { unlocked = false }
         away = nil
