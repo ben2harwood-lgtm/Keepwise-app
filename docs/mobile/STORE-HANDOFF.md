@@ -87,6 +87,8 @@ and privacy pages at `https://keepwise.uk/trust` and `https://keepwise.uk/privac
 
 ## 6. Complete App Privacy and Data safety — provisional, pending-ben
 
+The item-by-item answers for version 1 are in [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-pre-filled-provisional).
+
 Include the embedded website. Match the sign-in, membership and sharing switches on the tested release to
 [the privacy notice](../../app/privacy/page.tsx), [native behaviour](README.md#privacy) and
 [reminder code](../../mobile/www/app.js). Use these working answers to check both consoles before attesting.

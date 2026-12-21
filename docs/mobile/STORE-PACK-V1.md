@@ -9,7 +9,7 @@ pays, attests or submits.
 
 A Capacitor 9 app (`uk.keepwise.app`) with its own glass home, offline "Who to contact", check-in reminders
 and native features, and the keepwise.uk website inside it in app mode (no site header or footer, glass tab bar,
-no prices or buying). Checker off.
+no purchase offers or links to buy). Checker off.
 
 | Work | State on 21 Dec | Owner |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ no prices or buying). Checker off.
 | Rule | Risk | What we do |
 | --- | --- | --- |
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection. | Ship the native features first (Face ID lock, widgets, offline pages, local reminders). Reviewer note lists them. Never submit the bare shell. |
-| Apple 3.1.1 in-app purchase | **Medium to high.** The app shows member courses and the member library that are paid for on the website. Apple rejects apps that unlock paid digital content without offering it as an in-app purchase. Apple's exceptions: reader apps (books, video, audio, news), and free companion apps to a paid web tool (3.1.3(f)), with no purchase prompts. | Plan A: submit as a free companion with no prices, no links to buy and no "subscribe on our website" text (all four guard layers already do this). Reviewer note frames the household plan as the paid tool. Plan B, Ben's choice: add an Apple in-app purchase of the Family membership (Apple's Small Business Program takes 15%), or hide member-only content in the iPhone app. Decide before submission so a rejection costs days, not weeks. |
+| Apple 3.1.1 in-app purchase | **Medium to high.** The app shows member courses and the member library that are paid for on the website. Apple rejects apps that unlock paid digital content without offering it as an in-app purchase. Apple's exceptions: reader apps (books, video, audio, news), and free companion apps to a paid web tool (3.1.3(f)), with no purchase prompts. | Plan A: submit as a free companion with no purchase offers, no links to buy and no "subscribe on our website" text (all four guard layers already do this). A paying member's Account page in the app still shows past payment amounts, receipt links and the renewal price: not a call to action, but a reviewer may read amounts as pricing, so hide them in app mode before submission (status and dates stay; amounts and receipts stay on the website). Reviewer note frames the household plan as the paid tool. Plan B, Ben's choice: add an Apple in-app purchase of the Family membership (Apple's Small Business Program takes 15%), or hide member-only content in the iPhone app. Decide before submission so a rejection costs days, not weeks. |
 | Apple 5.1.1(v) account deletion | Required because the app lets people sign in to an account. | In-app route to `/account/delete` (built). Verify on devices with a test account. |
 | Apple 2.1 reviewer access | Reviewers can't read an inbox for sign-in codes. | PR 321 (merged) gives one synthetic reviewer account with a fixed, expiring code. Create it a day before submission and paste it in App Review Information. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md drops any section whose feature isn't live. |
@@ -39,7 +39,7 @@ no prices or buying). Checker off.
 
 Apple (App Review Information):
 
-> KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no sales offers, prices or purchase links.
+> KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
 > Native features: Face ID or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
@@ -52,25 +52,51 @@ Source: the privacy notice (`app/privacy/page.tsx`), README Privacy, the reminde
 true before Ben attests:** the provider record in `lib/privacy-verification.ts` is filled (PR 304; Ben checks
 Cloudflare logs are off and the retention terms), and a test account confirms what sign-in sends.
 
+Recommended answers (21 Dec, revised after review). Rule used: when a data item could fit a label, declare it.
+Household sharing rows apply if sharing can be reached in the app at submission; if it is still off, they can
+drop, but declaring them does no harm. Everything below is linked to the account and none is used for tracking.
+
+How each item was placed (Apple: developer.apple.com/support/app-privacy-on-the-app-store; Google: Play Console
+Help "Provide information for Google Play's Data safety section", both read 21 Dec):
+
+| Item the privacy notice lists | Apple label | Google label | Why |
+| --- | --- | --- | --- |
+| Email address (sign-in codes, account and renewal notices) | Contact info: Email address | Personal info: Email address | Kept to run the account. |
+| Partly hidden email shown to other adults in a household | Covered by Email address | Covered by Email address; not "shared" | Google exempts transfers the user starts and reasonably expects (asking to join a household). Apple's label has no person-to-person sharing question. |
+| Account ID and the sign-in session (one hour today; 30 days once that change lands) | Identifiers: User ID | Personal info: User IDs | An account-level identifier. Session length changes how long a device stays signed in, not what is collected. |
+| Per-browser public key and short code | Identifiers: Device ID | Device or other IDs | Apple: "other device-level ID". Google: identifiers that relate to a device, browser or app. |
+| Payments, renewal and receipts (paid on the web) | Purchases: Purchase history | Financial info: Purchase history | Shown on the member's Account page. |
+| The locked household plan, and the locked recovery copy of the household key | User content: Other user content | App activity: Other user-generated content | Google exempts end-to-end encrypted data KeepWise can't read; Apple's page has no such exemption. Declared on both to be safe. |
+| Recovery check value and the key fingerprint | Other data: Other data types | App activity: Other user-generated content | Derived from codes and keys the user makes; neither lets KeepWise unlock anything. Google has no "other" type, so it goes with the plan. |
+| Sharing details: who shares a household, browsers per adult, dates added, waiting or approved, plan made and changed dates, invitations (scrambled code, maker, expiry, use) | Usage data: Other usage data | App activity: App interactions | Records of what the user did in the sharing feature. |
+| Count of recent sharing requests (ten-minute window) | Usage data: Other usage data | App activity: App interactions | Kept to stop misuse. |
+
 Apple App Privacy, "Data linked to you", none used for tracking:
 
 | Data type | Collected | Purpose | Notes |
 | --- | --- | --- | --- |
-| Contact info: Email address | Yes | App functionality | Sign-in codes, account and renewal notices |
-| Identifiers: User ID | Yes | App functionality | Account ID |
-| Purchases: Purchase history | Yes | App functionality | Paid on the web; the app shows the member's own renewal and receipts |
-| User content | No | | A shared household plan is end-to-end encrypted; KeepWise can't read it (Apple excludes data you can't read) |
-| Usage data, diagnostics, location, contacts, health, browsing | No | | No analytics, no crash SDK |
-| Tracking | No | | No third-party SDKs, no ads |
+| Contact info: Email address | Yes | App functionality | Includes the partly hidden email other adults see |
+| Identifiers: User ID | Yes | App functionality | Account ID and sign-in session |
+| Identifiers: Device ID | Yes | App functionality | Per-browser public key and short code for household sharing (not the advertising ID) |
+| Purchases: Purchase history | Yes | App functionality | Paid on the web |
+| User content: Other user content | Yes | App functionality | Locked household plan and recovery copy; KeepWise can't read them |
+| Usage data: Other usage data | Yes | App functionality | Sharing details and the request count (security is part of App functionality in Apple's definitions) |
+| Other data: Other data types | Yes | App functionality | Recovery check value, key fingerprint |
+| Usage: product interaction, advertising; diagnostics; location; contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
+| Tracking | No | | No third-party SDKs, no ads, no data brokers |
 
 Google Play Data safety:
 
-- Collects: Email address (Account management, App functionality), User IDs (Account management),
-  Purchase history (App functionality). All required only to sign in; the app works without an account.
-- Shares: none (service providers acting for KeepWise don't count as sharing).
+- Collects: Email address (Account management, App functionality); User IDs (Account management, Fraud prevention
+  and security); Device or other IDs (App functionality, Account management); Purchase history (App functionality,
+  Account management); Other user-generated content (App functionality); App interactions (App functionality,
+  Fraud prevention and security). All optional: the app works without an account and without sharing.
+- Shares: none. Service providers acting for KeepWise don't count, and adults in a household see each other's
+  partly hidden email only because they asked to join (Google's user-initiated exception).
 - Encrypted in transit: yes. Deletion: yes, in the app and at https://keepwise.uk/account/delete.
 - Processed ephemerally: IP address for page delivery and security (confirm against the provider record).
-- Not collected: location, contacts, photos, messages, app activity, device IDs, diagnostics.
+- Not collected: location, contacts, photos, messages, web browsing, health, diagnostics, advertising ID.
+  The course-resume number (A6) stays on the phone, so it isn't collected.
 
 ## 5. Release and signing (in order)
 
@@ -93,13 +119,13 @@ Google Play Data safety:
 
 ## 6. Real-device test script (both platforms; record build, device, OS, date, result)
 
-1. Install from TestFlight or Play internal testing. Cold start: glass home appears, no prices anywhere.
+1. Install from TestFlight or Play internal testing. Cold start: glass home appears, no purchase offers or links to buy anywhere.
 2. Airplane mode: home opens; Who to contact opens and reads fully; website tabs show the offline note.
 3. Back online: Who to contact numbers tap to the dialer (cancel the call). Help tab opens it from any screen.
 4. Reminders: allow notifications, choose Every month, set the phone clock forward, the reminder fires and
    opens the check-in. Switch to Off: nothing more fires.
 5. Learn tab: Courses, Guides and Research switch; open a guide; open a course session; back works.
-6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no prices or buy buttons;
+6. Sign in with the reviewer account: Plan tab opens the dashboard; Account shows no purchase offers, upgrade or buy buttons, and (once hidden in app mode) no amounts or receipt links;
    pricing, gift and checkout addresses are refused.
 7. Face ID or fingerprint (A3): the plan and code word ask to unlock; cancel keeps them locked; Who to contact
    still opens; background the app for 5 minutes, it locks again.
