@@ -39,7 +39,7 @@ const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image 
 const COPY = {
   SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
   CALL_BANK: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
-  LANDLINE: "If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to the scammer.",
+  LANDLINE: "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
   ABOUT_159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
   CALL_EVEN_IF: "Approved a payment, or shared a bank login, bank code or card details? Call even if nothing has left your account.",
   RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",

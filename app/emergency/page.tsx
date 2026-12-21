@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 const COPY = {
   IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.",
   REPORT_REMOVE: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
-  TAKE_IT_DOWN: "can help the person pictured stop a sexual image spreading on platforms that take part, if they were under 18 when it was taken. That includes an image they're worried will be shared.",
+  TAKE_IT_DOWN: "can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.",
   GROOMING_WHO: "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
   CEOP_SCOPE: "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.",
   SCAM_SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now.",
-  SCAM_PHONE: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, wait at least 10 to 15 minutes before you ring, because the line can stay connected to them.",
+  SCAM_PHONE: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
   SCAM_BANK: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
   SCAM_RECEIVED: "Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.",
   HARM_KINDS: "Bullying, fake accounts, or harmful material.",
