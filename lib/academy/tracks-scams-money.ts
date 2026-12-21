@@ -99,8 +99,8 @@ export const L1_15_16: Activity[] = [{
 /* ---------- Ages 17 to 18 ---------- */
 
 export const L1_17_18: Activity[] = [{
-  id: "new-bank-details", title: "“We’ve changed our bank details”", pillar: "spot", minutes: 15,
-  summary: "After this, you can say how you’d check a message that asks you to pay a different account, using a number you already had.",
+  id: "new-bank-details", title: "“We’ve changed our bank details”", pillar: "spot", minutes: 8,
+  summary: "After this, you can check a message that asks you to pay a different account, using a number you already had, and pay once it’s confirmed.",
   practice: [
     { kind: "choice", title: "The rent email", lead: "You share a rented house. Rent is due Friday. An email lands in the same thread as last month’s. What do you do?", cards: [{ from: "Lettings desk (made up)", text: "Hi all, we changed bank last week. Please send this month’s rent to the new account below instead of the old one. Thanks, Lettings desk" }], options: [
       no("Reply asking “is this right?” and pay once they have replied yes", "Your reply goes to whoever sent the email. If it’s fake, they will say yes."),
@@ -115,12 +115,18 @@ export const L1_17_18: Activity[] = [{
     { kind: "choice", title: "Your housemates already paid", lead: "The email went to all of you. Two housemates paid the new account this morning. You haven’t. The only phone number in the email is the one in its signature. What do you do?", options: [
       no("Call the number in the email signature, because it’s the only number you have for them, and it’s quick", "It is the number the message gave you, so it can’t check the message. Find another route."),
       ok("Find the agency another way, tell your housemates, and ask anyone who has paid to call their bank", "Yes. Use your tenancy agreement, or its own website typed in yourself. Anyone who has paid can call their bank on the number on their card or 159. The sooner your bank knows, the more it may be able to do. In the UK, 159 connects you to your own bank, if your bank takes part."),
-      hmm("Wait and see if the agency emails again before you decide anything else", "Waiting costs time that a bank may need. Your housemates can call their bank today."),
+      hmm("Hold your own payment, and leave your housemates to sort theirs", "Holding yours is right. They may not know there’s a problem, and time matters to their bank. Tell them today."),
     ] },
     { kind: "choice", title: "A friend’s new account", lead: "Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account.", message: { from: "Friend organising the trip (made up)", text: "sorry, my banking app is playing up. can everyone send the £60 to my mum’s account instead? details below" }, options: [
       hmm("Reply in the chat: “is this really you?”", "A fair question, but a taken-over account answers “yes”. Use a way that isn’t this chat."),
       no("Pay it, because it’s a friend and you know their mum very well and the amount is small", "A friend’s account can be taken over, and then the message comes from them. A call settles it."),
       ok("Leave the chat and phone your friend on the number you already had. Check the details before you pay", "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others."),
+    ] },
+    { kind: "choice", title: "Your driving instructor", lead: "A month later your driving instructor, Kes, texts you new bank details. You ring the number you saved when you booked your first lesson. Kes answers and reads out the same details. Your bank app says the name matches. What do you do?", options: [
+      no("Keep paying the old account, because new details are always a warning", "New details are a reason to check, and you did. The old account may be closed. Look at what your call told you."),
+      ok("Pay the new account, and save the details for next time", "Yes. People do change banks. You checked on a number you already had, and it was confirmed, so you can pay."),
+      hmm("Ask Kes to show you the details at your next lesson, then pay", "That’s fine if Kes is happy to wait. You’ve already done a good check, so you don’t need another one."),
+      no("Text back to ask if the details are right, and wait for a second yes", "A text is a weaker check than the call you just made. Which of the two could someone else answer?"),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult how you’d check a message that asks you to pay a different account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
     end("write down the real phone number for three people or firms you pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Come back next month and see if the numbers still work. Nothing is stored."]),
@@ -133,13 +139,13 @@ export const L1_17_18: Activity[] = [{
   ] },
   talk: ["Who do you pay each month, and where is their number?", "What would you say if a friend asked you to pay someone else’s account?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
-  id: "money-back-offer", title: "“We can get your money back”", pillar: "spot", minutes: 15,
-  summary: "After this, you can say what to do when someone offers to get lost money back, and who to contact first after a loss.",
+  id: "money-back-offer", title: "“We can get your money back”", pillar: "spot", minutes: 8,
+  summary: "After this, you can say who to contact first after a loss, turn down a stranger who offers to get money back, and tell that apart from your bank’s own message.",
   practice: [
     { kind: "choice", title: "The offer", lead: "Last week you paid £90 for concert tickets that never came. A message arrives out of the blue. What do you do?", cards: [{ from: "Message from an unknown account (made up)", text: "We’re a recovery team. We know about your £90 loss and can get it back today. Send a £25 admin fee first to release it." }], options: [
       hmm("Block the account and carry on", "Blocking is a good step. You still need to tell your bank about the original £90, if you haven’t."),
       no("Reply to ask how they know about your loss", "Replying keeps the chat going, and they have a script ready. You can stop without answering."),
-      no("Pay the fee, because £25 to get back £90 is a good deal and you can’t afford to lose it", "Once you pay a stranger, the fee is gone and there is often another one next. Stop before you pay."),
+      no("Pay the fee, because £25 to get back £90 is a good deal and you can’t afford to lose it", "Once you pay a stranger, the fee may be gone, and there is often another one next. Stop before you pay."),
       ok("Stop replying and don’t pay. Tell someone you trust, and call your bank", "Yes. Use the number on your card. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
     ] },
     { kind: "read", title: "What you just did", body: [
@@ -155,10 +161,17 @@ export const L1_17_18: Activity[] = [{
     { kind: "choice", title: "A code on a call", lead: "A day later, someone phones. They know your name and the £90.", message: { from: "Caller (made up)", text: "To release your refund we’ve just texted you a 6-digit code. Read it out so we can prove you can receive the money." }, options: [
       no("Read it out, because it’s only to receive money and you want it back", "A code from your own phone opens something of yours. Never read it to a caller."),
       no("Ask them to send the code to your email instead, so you can check it", "That keeps the call going and the code is still yours. Hang up instead."),
-      ok("Hang up, and call your bank if you shared anything", "Yes. Hanging up is allowed. Call your bank on the number on your card or 159, and tell them someone called about your loss."),
+      hmm("Hang up and leave it there", "Hanging up is right, and the code stays with you. Your bank would want to know someone is calling about your loss. What’s the next call to make?"),
+      ok("Hang up, then call your bank yourself", "Yes. Hanging up is allowed. Call your bank on the number on your card or 159, and tell them someone called about your loss."),
+    ] },
+    { kind: "choice", title: "A message inside your bank app", lead: "Your bank opened a case when you rang about the £90. Two days later you open the bank app yourself, the way you always do. There’s a new message in it. What do you do?", cards: [{ from: "Your bank, inside its app (made up)", text: "We’re looking into your £90 ticket payment. Please add your order confirmation here by Thursday. There is no fee." }], options: [
+      ok("Check it matches the case you opened, then add the confirmation in the app", "Yes. You opened the app yourself, the case is yours, and it asks for no fee and no code. This is what real help can look like."),
+      no("Ignore it, because messages about getting money back are always scams", "That fits the stranger’s message. This one is in your own app, about a case you opened. Look at what it asks for, and what it doesn’t."),
+      hmm("Call the number on your card to ask if the message is real", "Checking is never wrong. If they say yes, add the confirmation in the app before Thursday, so your case keeps moving."),
+      no("Send the confirmation to the recovery team as well, to speed things up", "They are strangers, and your order has your details on it. Keep it between you and your bank."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you’d do if someone offered to get your money back. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number I already have.”"] },
-    end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
+    end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "Come back in a week and say your first-hour steps from memory.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
   ],
   mission: { title: "Your first-hour plan", steps: [
     "Pick a time this week to sit with your adult and the first-hour guide on a screen.",
@@ -172,8 +185,8 @@ export const L1_17_18: Activity[] = [{
 /* ---------- Adults ---------- */
 
 export const L1_ADULTS: Activity[] = [{
-  id: "changed-payment-details", title: "A change to who gets paid", pillar: "spot", minutes: 10,
-  summary: "After this, you can say how you’d check a request to pay a different account before any money moves.",
+  id: "changed-payment-details", title: "A change to who gets paid", pillar: "spot", minutes: 8,
+  summary: "After this, you can check a request to pay a different account before any money moves, and pay once it’s confirmed.",
   practice: [
     { kind: "choice", title: "The final invoice", lead: "A builder is finishing your kitchen. An email arrives in the same thread as the quote and the earlier invoices. What do you do?", cards: [{ from: "Builder (made up)", text: "Hi, final invoice attached. We’ve changed banks, so please pay the new account below. Many thanks" }], options: [
       ok("Hold the payment and phone the builder on the number from the quote", "Yes. The quote’s number is from before this email, so it’s a check the email can’t fake."),
@@ -185,35 +198,41 @@ export const L1_ADULTS: Activity[] = [{
       "A change to where money goes is a new request, even when it arrives in an old email thread. A familiar name, amount and thread don’t make it checked.",
       "Check it using a phone number you already had, not one from the message. Ask the firm to confirm both the old and the new details.",
     ] },
-    { kind: "choice", title: "Helping your mother", lead: "Your mother is paying her gardener and has a text from his usual number. She wants to pay now, and says he’s waiting. The rule alone is hard, because he has no saved number except the one that texted.", message: { from: "Gardener’s usual number (made up)", text: "Hi, my bank card’s been stopped. Can you pay the £180 into my brother’s account instead? New details below" }, options: [
+    { kind: "choice", title: "Helping your mother", lead: "Your mother is paying her gardener and has a text from his usual number. She wants to pay now, and says he’s waiting. The only number she has for him is the one that texted. What do you suggest?", message: { from: "Gardener’s usual number (made up)", text: "Hi, my bank card’s been stopped. Can you pay the £180 into my brother’s account instead? New details below" }, options: [
       no("Pay it now, because it’s from his usual number and she says he is waiting for it", "A number can be copied, and phones get taken over. Hearing him is a better check."),
       ok("Say it’s fine to wait a day, and ask a neighbour for another way to reach him", "Yes. Waiting a day is fine. Another way to reach him, or paying him in person when he’s next here, is more reliable than the text."),
       no("Ask her to text back and check that it’s really him who answers", "A taken-over phone answers texts too. Use another route, like a neighbour who has his number or paying him in person."),
+      hmm("Ask her to ring him on that number before she pays", "A good step, because a call is harder to fake than a text. If he doesn’t pick up, or she isn’t sure it’s him, she can wait and use another route."),
     ] },
     { kind: "choice", title: "A call from the solicitor’s office", lead: "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?", options: [
       no("Write down the new details and pay, because they clearly know all the case details", "Knowing the case details doesn’t show who is calling. Hang up and check."),
       ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. A number from its own website, typed in yourself, also works. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank on the number on your card or 159."),
       hmm("Ask the caller to email the details", "That adds another message from the same source. Call back instead."),
     ] },
+    { kind: "choice", title: "The choir’s new account", lead: "Your choir emails to say yearly fees now go to a new account. You ring the treasurer on the number from last year’s form. She confirms the old and new details. Your bank app says the name matches. What do you do?", options: [
+      hmm("Wait and see whether other members pay first", "No harm in asking around. But others may not have checked, and you have. What did the call tell you?"),
+      no("Pay the old account, because changed details are never to be trusted", "Changed details need a check, and you’ve done one. The old account may be closed. Go by what the treasurer confirmed."),
+      ok("Pay the new account, and tell the choir how you checked", "Yes. It was confirmed on a number you already had. Real changes happen, and a good check lets you get on with it."),
+    ] },
     { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust how you’d check a change of account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
     end("write down the real number for the next firm you’re due to pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Next time a bill arrives, glance at the account first. Nothing is stored."]),
   ],
   mission: { title: "Know the number before you need it", steps: [
-    "Pick one person or firm you’ll pay in the next month.",
-    "Find their number from a letter, contract or their own site, and save it in your contacts.",
+    "Pick a day this week, and one person or firm you’ll pay in the next month.",
+    "On that day, find their number from a letter, contract or their own site, and save it in your contacts.",
     "Tell one person at home that a changed account always gets a call.",
     "Agree one if-then: “If someone changes where I should pay, then I hold the payment and call the number I already have.”",
   ] },
   talk: ["Who do you pay that you’ve never phoned?", "Who at home could pay a bill without checking?", "Facilitator: if someone gets one wrong, say “that one is built to fool careful people, what would you check next?” and move on. Stop if anyone feels embarrassed."],
 }, {
-  id: "money-back-and-routes", title: "Offers to get money back, and where to go first", pillar: "spot", minutes: 10,
-  summary: "After this, you can say who someone should contact first after a loss, and what you’d do if a stranger offered to get the money back.",
+  id: "money-back-and-routes", title: "Offers to get money back, and where to go first", pillar: "spot", minutes: 8,
+  summary: "After this, you can say who to contact first after a loss, turn down a stranger’s offer to get money back, and use a real route when there is one.",
   practice: [
     { kind: "choice", title: "A second message", lead: "Last week you paid £120 by bank transfer for a second-hand bike that never turned up. Now a message arrives. What do you do?", cards: [{ from: "Recovery service (made up)", text: "We have your case details: £120, last Tuesday. We can recover it, no risk to you. Send a £30 processing charge to begin." }], options: [
       no("Ask for a letter or a company number", "Asking keeps the conversation going, and they have answers ready. Stopping the chat is the check."),
       no("Pay, because they know the amount and the date", "Details like these can come from many places. They don’t show who is writing."),
       ok("Don’t reply or pay. Call your bank on the number on your card or 159", "Yes. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
-      no("Reply asking them to prove who they are by sending a photo of their ID", "A photo can be copied. Stopping the chat is the check."),
+      hmm("Block the sender and leave it there", "Blocking is a good step. If your bank doesn’t know about the £120 yet, that call still matters. Do it today."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "People who have lost money can be targeted again. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam.",
@@ -229,8 +248,14 @@ export const L1_ADULTS: Activity[] = [{
       ok("Call your bank, then follow the Report Fraud site on which route to use", "Yes. Your bank doesn’t need to wait. When the places differ, the official page tells you which route to use, and 101 if it sends you to Police Scotland."),
       no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help. Use the official page."),
     ] },
+    { kind: "choice", title: "Your bank says no", lead: "You complained because your bank wouldn’t refund the £120. Its final letter says no again. It also says you can take your complaint to the Financial Ombudsman Service, for free. What do you do?", options: [
+      no("Bin it, because any offer to look at lost money is another scam", "That rule was for strangers who want a fee. This letter answers a complaint you made, and it asks for no money. Look at the route it names."),
+      hmm("Ring the number on your card to ask if the letter is real", "A fair check, and never wrong. If it’s real, go on to the next step. The letter gives you a time limit."),
+      no("Pay a claims firm to do it, because they’ll know the right words to use", "You don’t need to pay anyone to use the ombudsman. You can do it yourself, or ask a friend to help."),
+      ok("Find the ombudsman’s own website and send your complaint there", "Yes. The Financial Ombudsman Service is free to use. You have 6 months from the date on your bank’s final letter. It may or may not agree with you."),
+    ] },
     { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust what you’d do after a loss, in order. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay, and call my bank on the number I already have. Then I report it.”"] },
-    end("write down your own first-hour steps.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored."]),
+    end("write down your own first-hour steps.", ["Recall: without scrolling up, say who you call first after a loss.", "Come back in a month and check the numbers you saved are still right.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored."]),
   ],
   mission: { title: "Your first-hour page", steps: [
     "Choose a time this week and open the first-hour guide.",

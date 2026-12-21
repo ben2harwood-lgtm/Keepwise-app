@@ -173,6 +173,20 @@ describe("academy tracks", () => {
     expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
   });
 
+  it.each([
+    ["17-18", "payment-apps", "Dana’s request", /then pay it/],
+    ["17-18", "tickets", "A friend of a friend", /first, then pay/],
+    ["17-18", "new-bank-details", "Your driving instructor", /^Pay the new account/],
+    ["17-18", "money-back-offer", "A message inside your bank app", /then add the confirmation in the app/],
+    ["adults", "changed-payment-details", "The choir’s new account", /^Pay the new account/],
+    ["adults", "money-back-and-routes", "Your bank says no", /send your complaint there/],
+  ])("%s/%s ends on a genuine case where checking then accepting is the only right answer", (band, id, title, accept) => {
+    const last = findActivity(band, id)!.activity.practice.filter((s) => s.kind === "choice").at(-1);
+    if (last?.kind !== "choice") throw new Error(`Missing genuine case in ${id}`);
+    expect(last.title).toBe(title);
+    expect(last.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual([expect.stringMatching(accept)]);
+  });
+
   it("changes the email password with the provider before saving it in the manager", () => {
     const { mission } = findActivity("adults", "one-password-each")!.activity;
     const change = mission.steps.findIndex((step) => /email provider’s (app|website).*change your email password/i.test(step));

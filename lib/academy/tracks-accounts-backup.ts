@@ -16,8 +16,8 @@ import { end, hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
 
 export const L2_ADULTS: Activity[] = [{
-  id: "one-password-each", title: "Give each account its own password", pillar: "setup", minutes: 8,
-  summary: "After this, you can say why each account needs its own password, choose what to do on a shared computer, and say what to check before you rely on a password manager.",
+  id: "one-password-each", title: "Give each account its own password", pillar: "setup", minutes: 7,
+  summary: "After this, you can give each account its own password, choose what to do on a shared computer, and stop when your password manager doesn’t fill something in.",
   practice: [
     { kind: "choice", title: "Two accounts, one password", lead: "A made-up person, Sam, uses the same password for an email account and a photo account. What should Sam do first?", options: [
       no("Keep the shared password but add a different number on the end of it for each account, so they are all slightly different", "The two passwords would still be close cousins. Someone who learns one can guess the other. Try giving each account a password that has nothing in common with the others."),
@@ -28,6 +28,7 @@ export const L2_ADULTS: Activity[] = [{
       "The rule: one password for each account, and email first.",
       "NCSC, the UK’s National Cyber Security Centre, says a password manager can help you create and store strong, unique passwords.",
       "Email matters most because many services send a reset link to it. A password manager may already be built into your phone or browser. Menus move, so search for “passwords” in your settings.",
+      "Some accounts offer a passkey. NCSC says passkeys are an easier and more secure way to sign in than passwords.",
     ] },
     { kind: "choice", title: "A computer other people use", lead: "Sam is on a shared family computer. Everyone uses the same profile. The browser asks: “Save this password?”", options: [
       ok("Choose not to save, then sign in later from a device only Sam can open", "Yes. Saving on a profile others can open could let them in."),
@@ -51,16 +52,16 @@ export const L2_ADULTS: Activity[] = [{
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["Which account would be hardest to lose?", "How would you get back into your password manager?", "Facilitator: if they pick a wrong option, say “that one is tempting, what would you look at next?” and move on. Never ask anyone to say or type a real password. Stop if it becomes a test."],
 }, {
-  id: "updates-and-backup", title: "Check updates, backups and the way back in", pillar: "setup", minutes: 10,
-  summary: "After this, you can find the date of your last completed backup, choose when to update, and name a way back into your account that does not need your usual phone.",
+  id: "updates-and-backup", title: "Check updates, backups and the way back in", pillar: "setup", minutes: 7,
+  summary: "After this, you can let a backup finish and then update soon, name a way back into your account without your usual phone, and say who to ask about a work device.",
   practice: [
     { kind: "choice", title: "An update is waiting", lead: "A made-up Mac owner, Priya, sees “An update is available”. She opens the backup menu. It says a backup is in progress. What does she do?", options: [
       no("Install the update now to get it over with, since the backup can finish by itself afterwards", "If the update goes wrong, the latest copy of her files may not be finished. Wait for the backup to finish first."),
-      ok("Wait until the menu shows a completed backup date, then plan a time for the update", "Yes. Apple’s guide says it is a good idea to back up before installing new software."),
-      hmm("Switch off the backup so the update can start sooner", "That would remove the copy the update plan depends on. Let the backup finish and plan the update after it."),
+      ok("Wait until the menu shows a completed backup date, then update the same day", "Yes. Apple’s guide says it is a good idea to back up before installing new software."),
+      hmm("Let the backup finish, and leave the update until things are quieter", "Letting it finish is right. But updates often fix security problems, so a long wait has its own risk. When could she do it today?"),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "The rule: see a finished backup, then update.",
+      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, make one first if you can, but don’t put an update off for long.",
       "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. Apple’s Software Update guide is where updates are found: System Settings, then General, then Software Update.",
       "A date is only what the menu says. It does not show that a restore would work. That is the next activity.",
       "Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. A work device belongs to the people who manage it.",
@@ -72,23 +73,23 @@ export const L2_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "A different device", lead: "Priya’s brother has a work laptop. His IT team looks after it, and it asks for an update. He wants to just follow Priya’s steps.", options: [
       no("Follow Priya’s steps, because laptops are all much the same", "Work devices have their own rules and may be managed. Follow the steps for your own device, not hers."),
-      hmm("Skip the update altogether and hope the laptop carries on working as it is", "Not updating at all is a risk too. Ask the IT team when and how."),
+      hmm("Leave it alone, because the IT team will sort it out", "They may do. Some updates wait for the person to restart or say yes, though. One message to the team would tell him."),
       ok("Ask the IT team, who manage that laptop and its updates", "Yes. Asking is never wrong, and here it is the right route."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Say to another adult: the three checks are the backup date, the update, and the way back in. Then finish: “If a backup shows ‘in progress’ or has no date, then I ...”", example: ["Example: “If a backup shows in progress or has no date, then I wait and leave the update for later.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Say to another adult: the three checks are the backup date, the update, and the way back in. Then finish: “If an update is waiting and my backup isn’t finished, then I ...”", example: ["Example: “If an update is waiting and my backup isn’t finished, then I let it finish and update the same day.”"] },
     end("find the date of your last completed backup and name one way back in.", ["Recall first: without looking, name the three checks.", "Check again next month. Nothing is stored."]),
   ],
   mission: { title: "Three checks", steps: [
     "Choose one person to do this with, such as a friend or relative, and a day this week. Leave managed work devices alone.",
-    "Find the date of your last completed backup. If there is none, write “not seen yet” and leave it open.",
-    "Check whether an update is waiting. Choose a time for it after a completed backup.",
+    "Find the date of your last completed backup. If there is none, write “not seen yet” and plan a time to make one.",
+    "Check whether an update is waiting. Do it this week, after a completed backup if you can.",
     "Read your account provider’s recovery guide and note one way back in that does not need your usual phone. Write the route on paper and keep codes off this page.",
-    "Agree one if-then: “If I cannot see a completed backup, then I do not install the update yet.”",
+    "Agree one if-then: “If an update is waiting, then I let my backup finish and update the same day.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["What would you lose if your device broke today?", "Who could you reach if your phone was gone?", "Facilitator: if they get it wrong, say “not yet, what would you check first?” Keep it light. Stop if anyone starts changing real settings without a completed backup."],
 }, {
-  id: "circular-recovery", title: "Spot a recovery circle", pillar: "setup", minutes: 10,
-  summary: "After this, you can follow a recovery route step by step, spot when it loops back to the missing item, and say what would break the circle.",
+  id: "circular-recovery", title: "Spot a recovery circle", pillar: "setup", minutes: 7,
+  summary: "After this, you can follow a recovery route step by step, without any passwords or codes, and spot when it loops back to the missing item.",
   practice: [
     { kind: "choice", title: "Phone, email, phone", lead: "A made-up account, Jo’s, has a recovery email. The email signs in with a prompt on Jo’s phone. Jo’s phone is lost. What is true?", options: [
       no("The recovery email gets Jo back in, so Jo is covered, because there is an email on file", "The email needs the phone, so it loops back to the missing item. Draw the steps on paper and cross out the phone."),
@@ -106,7 +107,7 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Leave it, because it might work", "Jo still needs the code. Where was it sent?"),
     ] },
     { kind: "choice", title: "Someone else’s account", lead: "Jo’s mum asks Jo to check her recovery setup. She starts reading out her password and a code from a text.", options: [
-      hmm("Write the code down somewhere private so you can check it later", "Codes can be used by anyone who sees them. Keep passwords and codes out of notes and messages."),
+      hmm("Look away while she reads them out, then carry on", "Looking away is thoughtful. You would still hear them, and so could anyone nearby. Tell her that you only need the names of things."),
       ok("Ask her to stop, and trace the routes using names only", "Yes. You can follow the circle without any password or code."),
       no("Take her phone and try the recovery steps yourself", "Her accounts are hers, and a recovery step could lock her out. Sit with her while she does it, and keep it to names."),
     ] },
@@ -122,8 +123,8 @@ export const L2_ADULTS: Activity[] = [{
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["Which of your accounts only has one way back in?", "Who could you ask for help while you rebuild a route?", "Facilitator: if they get stuck, say “follow it one step, what does this need?” Keep passwords out of the room. Stop if anyone starts reading out real codes."],
 }, {
-  id: "restore-test", title: "What a restore test shows", pillar: "setup", minutes: 10,
-  summary: "After this, you can say exactly what a sample restore showed, what it did not, and one harmless next check.",
+  id: "restore-test", title: "What a restore test shows", pillar: "setup", minutes: 7,
+  summary: "After this, you can say what a sample restore showed and what it did not, and choose a harmless file for your own test.",
   practice: [
     { kind: "choice", title: "The receipt says “Match”", lead: "A made-up practice receipt for a backup drill says: “Match. One generated sample. Backup location (reported by the adult): external drive.” A friend says: “Great, so the whole backup works.” What do you say?", options: [
       ok("One sample matched. The rest and the route to it were not tested", "Yes. You can say what was seen: one sample, at that time."),
@@ -140,6 +141,7 @@ export const L2_ADULTS: Activity[] = [{
       no("Try restoring over the original file to see if that fixes the mismatch and move on", "That could replace a real file. Stop before anything is overwritten."),
       ok("Keep every copy, and check the sample, reference and date belong to the same run", "Yes. A mix-up in the drill is a sensible first thing to rule out. Nothing is replaced while you check."),
       no("Delete the odd one and try again", "Deleting might remove the only copy. Keep all copies until you know why they differ."),
+      hmm("Write down “did not match” and leave it for now", "An honest note, and nothing is lost. Add which sample, which reference and what date, so you can find out why."),
     ] },
     { kind: "choice", title: "Your own device", lead: "A real Mac owner, Dee, wants to try a Time Machine restore. Her only copy of one file is the one on her Mac.", options: [
       no("Restore it over the original, to make sure it works on the file she cares about most", "Time Machine can return items to their original place. Overwriting your only copy is a risk. Restore a spare or copy file instead."),
