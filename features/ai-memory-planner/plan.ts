@@ -2,6 +2,7 @@ const history = { url: "https://help.openai.com/en/articles/8809935-deleting-and
 const memory = { url: "https://help.openai.com/en/articles/8590148-memory-in-chatgpt", consulted: "2026-11-27" };
 const instructions = { url: "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions", consulted: "2026-11-27" };
 const files = { url: "https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt", consulted: "2026-11-27" };
+const apps = { url: "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt", consulted: "2026-11-27" };
 const links = { url: "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt", consulted: "2026-11-27" };
 
 export const surfaces = [
@@ -17,7 +18,7 @@ export const surfaces = [
     task: "Open Settings, then Personalization and Custom Instructions. Review what is written and consider removing the relevant text or turning customization off.",
     observation: "The selected text is absent from the Custom Instructions field on recheck.",
     limit: "Disabling customization and removing text are separate choices." },
-  { id: "apps", title: "Connected apps", source: memory,
+  { id: "apps", title: "Connected apps", source: apps,
     task: "Review connected apps in Settings. Consider disconnecting an app whose content you no longer want ChatGPT to access.",
     observation: "The selected app appears disconnected in settings.",
     limit: "Disconnecting does not remove past conversations that used the app or change files at their original location." },
