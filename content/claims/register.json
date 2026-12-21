@@ -19434,6 +19434,150 @@
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
       "withdrawWhen": "The session's scenario, feedback or family action changes."
+    },
+    {
+      "id": "CLM-9441",
+      "wording": "If there is no immediate danger, call the police on 101.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Brings the old line 'For anything live and frightening, call 999' back to the approved /emergency routing on ultimate (app/emergency/page.tsx, sextortion card): 999 for immediate danger or threatened violence, 101 when there is no immediate danger. The 999 sentence before it is word for word the approved /emergency line. Fixes clash 5 in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 13 to 14, Part 3 hard moments.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9442",
+      "wording": "If a call says it is your bank and sounds urgent, hang up.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Part 3 scams section.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9443",
+      "wording": "Wait five minutes or use a different phone, then ring the number on your card.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Part 3 scams section.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9444",
+      "wording": "If you have paid or shared your details, contact the bank straight away, then use the police's fraud reporting service.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces 'If money has gone, tell the bank straight away'. Matches /emergency ('contact the bank immediately') and the held urgent cards, which cover a payment made or details shared even if nothing has left yet. Fixes clash 6 in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Part 3 scams section.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9445",
+      "wording": "Hang up, wait five minutes or use a different phone, then ring the number on your own card.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Recall 3.1 answer option C.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9446",
+      "wording": "Waiting or switching phones, then ringing a number you already have, breaks the scammer's hold.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Recall 3.1 answer explanation.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9447",
+      "wording": "Hang up, wait five minutes or use a different phone, then ring the bank yourself.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 15 to 16, Recall 3.1 answer explanation.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9448",
+      "wording": "If an unexpected call about money makes you worry, hang up.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 17 to 18, Part 2 money basics.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9449",
+      "wording": "Wait five minutes or use a different phone, then ring your bank on a number you trust.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Spoken version of the ruled callback order (21 Dec recheck): hang up, wait five minutes or use a different phone, then call the bank (159 or the number on the card). Wait/phone step taken from app/first-hour/page.tsx on ultimate. Fixes the PR 344 callback clashes in the 21 Dec emergency-wording sign-off list.",
+      "scope": "Masterclass ages 17 to 18, Part 2 money basics.",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
     }
   ]
 }

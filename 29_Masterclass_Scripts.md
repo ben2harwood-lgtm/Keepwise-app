@@ -475,7 +475,7 @@ Now the harder part. I will name four things that can touch a thirteen- or fourt
 
 **Personal details shared by mistake.** A school badge, a street sign, a username that matches other accounts: small pieces can add up. Agree together to check what is in a picture before posting. If someone posts your teenager's personal details to embarrass them, take a note of where it is, report it in the app, and tell the school if classmates are involved.
 
-For anything live and frightening, call 999. For a worry about a child, the NSPCC helpline is 0808 800 5000. The full list is at /emergency.
+If anyone is in immediate danger or someone is threatening violence, call 999 now. If there is no immediate danger, call the police on 101. For a worry about a child, the NSPCC helpline is 0808 800 5000. The full list is at /emergency.
 
 What you can let go of. You cannot read their messages and are not meant to. A new app is a conversation, "what is it, show me", not a crisis. An edgy phase is not an alarm. Stay curious.
 
@@ -637,7 +637,7 @@ Now the traps for this age, calmly, with what to do.
 
 **Scams and money-muling.** Free in-game currency, "flip" investments, fake job messages and "your account is locked" messages are common. The line to plant: "These are built to fool adults too. If something promises money or asks for a code, show me. Some are clever." And plainly: never let anyone use your bank account to move money for a fee. It can be a crime, and the account is in your name.
 
-If a call says it is your bank and sounds urgent, hang up and ring the number on your card. There is also 159, which connects you to many UK banks if you get an unexpected call about money. If money has gone, tell the bank straight away, then use the police's fraud reporting service. Calm and fast gets the best outcome.
+If a call says it is your bank and sounds urgent, hang up. Wait five minutes or use a different phone, then ring the number on your card. There is also 159, which connects you to many UK banks if you get an unexpected call about money. If you have paid or shared your details, contact the bank straight away, then use the police's fraud reporting service. Calm and fast gets the best outcome.
 
 **AI that sounds right.** AI voices and pictures can look and sound real. Agree the family code word: someone who is calling or messaging in a hurry and asking for money or a code is asked for the word. For schoolwork: "Does that sound right? How could we check? And what does your school say about using it?"
 
@@ -663,9 +663,9 @@ Now your plan. Say it aloud:
 
 - A. Follow their instructions quickly, because it sounds real and urgent.
 - B. Ask them to prove who they are on the same call, then decide.
-- C. Hang up and ring the number on your own card.
+- C. Hang up, wait five minutes or use a different phone, then ring the number on your own card.
 
-**Answer: C.** Ringing a number you already have breaks the scammer's hold. If you chose A: urgent pressure is part of the trick. Stop and use your own route. If you chose B: the caller controls the call, so any proof comes from them. Hang up and ring the bank yourself.
+**Answer: C.** Waiting or switching phones, then ringing a number you already have, breaks the scammer's hold. If you chose A: urgent pressure is part of the trick. Stop and use your own route. If you chose B: the caller controls the call, so any proof comes from them. Hang up, wait five minutes or use a different phone, then ring the bank yourself.
 
 **Recall 3.2.** Back to Part 1: a message offers easy money for the use of your bank account. What is the first reply?
 
@@ -774,7 +774,7 @@ Menus move. If a path does not match your screen, search the setting's name or u
 
 **Two: a footprint check.** Sit side by side, at their invitation, and ask: "What would a university or employer find if they searched your name?" Look at what is public and what is private. Old accounts, tagged photos, a username from age fourteen. This is a life skill, not an inspection. Offer to tidy together and stop if they say no.
 
-**Three: money basics.** Money scams are the grown-up version of what they have seen already. Never let anyone use your bank account to move money for a fee. It can be a crime, and the account is in your name. If an unexpected call about money makes you worry, hang up and ring your bank on a number you trust. There is also 159, which connects you to many UK banks if you get an unexpected call about money.
+**Three: money basics.** Money scams are the grown-up version of what they have seen already. Never let anyone use your bank account to move money for a fee. It can be a crime, and the account is in your name. If an unexpected call about money makes you worry, hang up. Wait five minutes or use a different phone, then ring your bank on a number you trust. There is also 159, which connects you to many UK banks if you get an unexpected call about money.
 
 **Four: carry the basics forward.** Whatever device-layer or location settings are still running, check they are sensible, then leave them. On the newest iPhone software, Apple's help page names the Screen Time pieces Schedules, Time Allowances and Allowed Contacts; older versions say Downtime, App Limits and Communication Limits. Do not re-engineer what works.
 
