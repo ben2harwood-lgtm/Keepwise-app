@@ -21822,7 +21822,7 @@
     },
     {
       "id": "CLM-6266",
-      "wording": "Open Settings, then Personalization and Custom Instructions.",
+      "wording": "On the web, open Settings, then Personalization and Custom instructions; in the phone app, open Settings, then Customize ChatGPT.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
       ],
@@ -21886,7 +21886,7 @@
     },
     {
       "id": "CLM-6270",
-      "wording": "Review connected apps in Settings.",
+      "wording": "Open Settings, then Plugins, and select each connected app or account.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
       ],
@@ -21934,7 +21934,7 @@
     },
     {
       "id": "CLM-6273",
-      "wording": "Disconnecting does not remove past conversations that used the app or change files at their original location.",
+      "wording": "Disconnecting does not delete past conversations or saved files.",
       "sources": [
         "features/ai-memory-planner/plan.ts"
       ],
