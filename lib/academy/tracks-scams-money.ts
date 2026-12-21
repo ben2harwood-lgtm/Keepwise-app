@@ -9,7 +9,8 @@
  * statistics, no held topics (G2). Facts about reporting routes and rules are in the claims register (CLM-2850 to
  * CLM-2861) with a dated source.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import type { Step } from "../../components/course/types";
+import { hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
 
 const end = (mission: string, extra: string[] = []): Step => ({

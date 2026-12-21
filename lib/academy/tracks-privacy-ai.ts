@@ -14,7 +14,8 @@
  * billing routes, NCSC advice and ChatGPT settings are in the claims register (CLM-2950 to CLM-2960).
  * Menus move between versions, so each platform step says “search the setting name”.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import type { Step } from "../../components/course/types";
+import { hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
 
 const end = (mission: string, extra: string[] = []): Step => ({
@@ -167,7 +168,7 @@ export const L3_17_18: Activity[] = [{
     { kind: "choice", title: "Bought on the website", lead: "Tom’s other subscription, a made-up magazine, was bought on the company’s own website with his card. It isn’t in his phone’s subscriptions list. How does he cancel it?", options: [
       no("Search “cancel magazine subscription” and use the first result that comes up on the list", "The first result may not be the company’s own page. Open the company’s site yourself, or use the link in your receipt email."),
       ok("Find who billed him on the receipt, and cancel in his account on their own site", "Yes. The receipt says who is charging. The account page on the company’s own site is the place to ask."),
-      hmm("Ask his bank to stop the payment", "The bank can help with a payment you don’t recognise. This one is yours, and the company still needs to be told. Try the company’s account page first."),
+      hmm("Ask his bank to stop the payment", "He can. His card provider has to stop future card payments if he asks by the end of the working day before one is due. That may not end the deal with the company, so he needs to cancel there too. Where can he do that?"),
     ] },
     { kind: "choice", title: "Did it work?", lead: "Tom taps Cancel. The screen says “We’re sorry to see you go” and closes. No email arrives. What should he check?", options: [
       hmm("Wait until next month and see whether another payment comes out of his bank account", "That works, but it checks after the money goes. Look for proof now."),
@@ -177,7 +178,7 @@ export const L3_17_18: Activity[] = [{
     { kind: "choice", title: "The hard-to-cancel site", lead: "Another site only offers “Pause” and “Call us on a number during office hours”. Tom is at school until 4. What does he do?", options: [
       ok("Ask in writing too, note the date, and ask for help if it stalls", "Yes. A written request leaves proof. Asking for help is never wrong."),
       no("Choose “Pause” and think of it as cancelled, because the page says it stops the charge", "Pause usually means the subscription starts again later. Check what the page says about when. Then ask to cancel."),
-      hmm("Pay one more month to get rid of it", "That is one way, and it costs the money. First ask in writing, by chat or email, and keep a note of the date."),
+      hmm("Set a reminder and ring them when he’s next free", "Ringing can work. A call leaves less proof, though, and a payment could go out first. What could he send today?"),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Say to someone else the three parts of cancelling. Then finish: “If I want to stop a subscription, then I ...” Listener: ask “how will you know it worked?”", example: ["Example: “If I want to stop a subscription, then I find where it’s billed, ask to cancel there, and check for an end date or a confirmation.”"] },
     end("check one subscription’s status, and cancel it if you don’t use it.", ["Recall: without scrolling up, say how to tell whether a cancellation worked.", "Come back in a month and check that it didn’t charge again. Nothing is stored."]),
@@ -254,7 +255,7 @@ export const L3_ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "Why that line matters", body: [
       "The NCSC warns that an AI tool that reads outside content can be tricked by instructions hidden in that content. This is called prompt injection.",
-      "So a page, an email or a document can’t give a helper new permissions. Only you can, in the settings.",
+      "So a page, an email or a document can trick a helper into using a permission it already has. That’s why fewer permissions, and a check before anything is sent, make a real difference.",
     ] },
     { kind: "choice", title: "The deposit", lead: "The restaurant wants a £30 deposit. The helper says “Shall I pay it for you? I just need your card number”. What do you do?", options: [
       hmm("Ask it to show you the price and who it is paying first, then decide", "A good first step. Next: you make the payment yourself on the shop’s own page, so your card details stay with you."),

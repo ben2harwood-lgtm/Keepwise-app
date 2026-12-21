@@ -10062,8 +10062,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14",
-        "/academy/15-16"
+        "/library/academy/13-14",
+        "/library/academy/15-16"
       ],
       "kind": "sources",
       "evidence": "SRC-04-URI: IETF RFC 3986 section 3.2 (https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2), source record content/sources/04/SRC-04-URI.json consulted 27 Nov 2026. Simplified for teens: the host is the part after // and before the next /.",
@@ -10079,7 +10079,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/15-16"
+        "/library/academy/15-16"
       ],
       "kind": "sources",
       "evidence": "Canadian Centre for Cyber Security ITSAP.00.141 (https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141) and FTC consumer alert Dec 2023 (https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information); source records content/sources/04/SRC-04-QR.json and SRC-04-QR-PREVIEW.json consulted 27 Nov 2026. Non-UK sources; no UK source found yet.",
@@ -10095,7 +10095,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/15-16"
+        "/library/academy/15-16"
       ],
       "kind": "sources",
       "evidence": "Same two sources as the QR claim (SRC-04-QR, SRC-04-QR-PREVIEW, consulted 27 Nov 2026). Phrased as 'many', not all; behaviour varies by phone and app. Builder has not tested on devices.",
@@ -10111,7 +10111,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Common phone behaviour on iOS and Android messaging and browser apps. No dated source consulted by the builder; reviewer or Ben to confirm on a real iPhone and Android phone before approval. Hedged with 'on many phones'.",
@@ -10127,8 +10127,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "GOV.UK Stop Think Fraud, Protecting your business, payment diversion fraud (https://stopthinkfraud.campaign.gov.uk/protecting-your-business/), read 18 Dec 2026: requests to change bank details are a warning sign. Source record content/sources/11/SRC-11-INVOICE.json consulted 27 Nov 2026.",
@@ -10144,8 +10144,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "Same page as above, read 18 Dec 2026: 'confirm both old and new account details using a known phone number, not one provided in the message'.",
@@ -10161,7 +10161,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18"
+        "/library/academy/17-18"
       ],
       "kind": "sources",
       "evidence": "Stop Scams UK, 159 page (http://stopscamsuk.org.uk/159), read 18 Dec 2026: connects callers directly with their bank; lists participating banks. Also /first-hour step 2, last checked 6 Dec 2026.",
@@ -10177,8 +10177,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403).",
@@ -10194,8 +10194,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure.",
@@ -10211,7 +10211,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "NCSC, Report a scam text message (https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message), read 18 Dec 2026: 'most phone providers' let you report for free by forwarding to 7726.",
@@ -10227,8 +10227,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026.",
@@ -10244,8 +10244,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026.",
@@ -10261,8 +10261,8 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18",
-        "/academy/adults"
+        "/library/academy/17-18",
+        "/library/academy/adults"
       ],
       "kind": "sources",
       "evidence": "/first-hour step 2, last checked 6 Dec 2026 (Stop Scams UK, Report Fraud). Hedged with 'may'. GOV.UK Stop Think Fraud reporting page: tell your bank (SRC-11-BANK, consulted 27 Nov 2026).",
@@ -10278,7 +10278,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10294,7 +10294,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10310,7 +10310,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10326,7 +10326,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10342,7 +10342,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10358,7 +10358,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/15-16"
+        "/library/academy/15-16"
       ],
       "kind": "sources",
       "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
@@ -10374,7 +10374,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18"
+        "/library/academy/17-18"
       ],
       "kind": "sources",
       "evidence": "CLM-2855 and content/sources/11/SRC-11-INVOICE.json cover checking changed payment details by phone using a known number.",
@@ -10390,7 +10390,7 @@
         "lib/academy/tracks-scams-money.ts"
       ],
       "surfaces": [
-        "/academy/17-18"
+        "/library/academy/17-18"
       ],
       "kind": "sources",
       "evidence": "The fictional group trip exercise considers a takeover of the friend’s chat account. A voice note stays in that chat. CLM-2855 covers the independent phone check.",
@@ -10403,7 +10403,7 @@
       "id": "CLM-2900",
       "wording": "NCSC, the UK’s National Cyber Security Centre, says a password manager can help you create and store strong, unique passwords.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers read by builder 18 Dec 2026; source record content/sources/07/SRC-07-NCSC-MANAGER.json consulted 27 Nov 2026.",
       "scope": "Adults activity one-password-each. No statistic.",
@@ -10415,7 +10415,7 @@
       "id": "CLM-2901",
       "wording": "NCSC says to keep recovery details up to date and store backup codes somewhere secure.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "Same NCSC password-manager page, read by builder 18 Dec 2026 (recovery details and backup codes).",
       "scope": "Adults activities one-password-each and circular-recovery. No statistic.",
@@ -10427,7 +10427,7 @@
       "id": "CLM-2902",
       "wording": "Email matters most because many services send a reset link to it.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "Source record content/sources/07/SRC-07-NCSC-EMAIL.json (NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email) consulted 27 Nov 2026; builder did not re-read the page on 18 Dec. Hedged with 'many'.",
       "scope": "Adults activity one-password-each. No statistic.",
@@ -10439,7 +10439,7 @@
       "id": "CLM-2903",
       "wording": "Apple’s guide says it is a good idea to back up before installing new software.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://support.apple.com/en-gb/108382 read by builder 18 Dec 2026. Menus move between macOS versions; the activity says to search the setting name.",
       "scope": "Adults activity updates-and-backup, personally owned Mac. No statistic.",
@@ -10451,7 +10451,7 @@
       "id": "CLM-2904",
       "wording": "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://support.apple.com/en-us/104984 read by builder 18 Dec 2026. US-English page; not tested on a device by the builder.",
       "scope": "Adults activity updates-and-backup. No statistic.",
@@ -10463,7 +10463,7 @@
       "id": "CLM-2905",
       "wording": "NCSC’s guide to backing up says to learn how to restore a backup and check it holds your important data.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/backing-up-your-data read by builder 18 Dec 2026. Written for small organisations, applied to households.",
       "scope": "Adults activity restore-test. No statistic.",
@@ -10475,7 +10475,7 @@
       "id": "CLM-2906",
       "wording": "If nothing else is set up, Apple says account recovery may take several days or more",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://support.apple.com/en-gb/102656 read by builder 18 Dec 2026 (account recovery could take 'several days or more'; recovery factors listed).",
       "scope": "Adults activity updates-and-backup, Apple Account only. No statistic.",
@@ -10487,7 +10487,7 @@
       "id": "CLM-2907",
       "wording": "Google’s help page on losing a phone lists ways in such as another signed-in phone, a saved backup code, a security key or a passkey on another device.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
-      "surfaces": ["/academy/adults"],
+      "surfaces": ["/library/academy/adults"],
       "kind": "sources",
       "evidence": "https://support.google.com/accounts/answer/185834 read by builder 18 Dec 2026. The page did not mention sign-in loops, so no claim is made about them.",
       "scope": "Adults activity circular-recovery, Google accounts only. No statistic.",
@@ -21634,7 +21634,7 @@
         "lib/academy/tracks.ts"
       ],
       "surfaces": [
-        "/academy/13-14"
+        "/library/academy/13-14"
       ],
       "kind": "sources",
       "evidence": "ASA/CAP, Influencers' guide to making clear that ads are ads (2026 edition), https://www.asa.org.uk/resource/influencers-guide.html, read 18 Dec 2026: content that is advertising needs to be disclosed clearly. 'Many do, some don't' is an observation, not a figure.",
@@ -21647,7 +21647,7 @@
       "id": "CLM-2450",
       "wording": "may be against the law",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. GOV.UK, Money Mule and Financial Exploitation Action Plan (gov.uk/government/publications/money-mule-action-plan/money-mule-and-financial-exploitation-action-plan-accessible): money muling is a type of money laundering, which is a criminal offence. Wording kept to “may” because the same plan says people tricked into it are treated differently.",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, a made-up friend asking to use your account.",
@@ -21659,7 +21659,7 @@
       "id": "CLM-2451",
       "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16", "/library/academy/17-18"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording.",
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
@@ -21671,7 +21671,7 @@
       "id": "CLM-2452",
       "wording": "The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. NCSC, Passkeys: what you need to know (ncsc.gov.uk/passkeys): “The NCSC recommends users opt for passkeys over passwords wherever they are available.” Password manager point: ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers, read 2026-12-18.",
       "scope": "Ages 15 to 16 academy activity “Two-step and passwords”, feedback on the password choice.",
@@ -21683,7 +21683,7 @@
       "id": "CLM-2453",
       "wording": "A cheque that looks cleared can be taken back once the bank finds it was fake.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Action Fraud, counterfeit cheques (actionfraud.police.uk/fraud-protection/counterfeit-cheques): when the banking system identifies a cheque as a fake, the bank debits its value from your account. Lloyds Bank cheque-fraud guidance: check with the bank that a cheque has definitely been paid in. Wording is about fake cheques only.",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, a made-up cheque paid in by a fake employer.",
@@ -21695,7 +21695,7 @@
       "id": "CLM-2454",
       "wording": "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Example: Vinted Help, Buyer Protection (vinted.co.uk/help/550): Buyer Protection applies to orders completed through its “Buy now” button. Phrased as “many apps” because each app’s help differs.",
       "scope": "Ages 15 to 16 academy activity “Buying and selling online”, the “What you just did” step.",
@@ -21707,7 +21707,7 @@
       "id": "CLM-2455",
       "wording": "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Applies the activity’s rule to stop if a job asks you to pass money on. See CLM-2450 for the money mule guidance behind this scenario.",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, feedback for asking a friend about the payments job.",
@@ -21719,7 +21719,7 @@
       "id": "CLM-2456",
       "wording": "If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Check the order in the marketplace itself. The review cites Vinted Help, www.vinted.co.uk/help/235-when-will-seller-receive-payment, for the distinction between the buyer paying and the seller receiving funds.",
       "scope": "Ages 15 to 16 academy activity “Buying and selling online”, mission for an in-app sale.",
@@ -21731,7 +21731,7 @@
       "id": "CLM-2457",
       "wording": "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Applies the face-to-face bike exercise’s check in the seller’s own bank app when the buyer pays by direct transfer.",
       "scope": "Ages 15 to 16 academy activity “Buying and selling online”, mission for a direct bank transfer.",
@@ -21743,7 +21743,7 @@
       "id": "CLM-2458",
       "wording": "Example: “If someone wants to move the chat or the payment off the app, then I say I only sell through the app.”",
       "sources": ["lib/academy/tracks.ts"],
-      "surfaces": ["/academy"],
+      "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
       "evidence": "Repeats the refusal in the activity’s first choice. See CLM-2454 for the context on in-app checkout.",
       "scope": "Ages 15 to 16 academy activity “Buying and selling online”, spoken example for refusing an off-app deal.",
@@ -21753,15 +21753,47 @@
     },
     {
       "id": "CLM-2501",
-      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first.",
+      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, wait at least 10 to 15 minutes first.",
       "sources": ["lib/academy/tracks.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
-      "evidence": "Not read by this builder: takefive-stopfraud.org.uk/advice/ was opened on 2026-12-18 and does not mention an open line, and actionfraud.police.uk returned 403. No read date is claimed. Same advice as approved CLM-209 (use another phone for the next call; dial the number on your bank card), whose own evidence cites Stop Scams UK and Take Five impersonation guidance. Reviewer to read and date a source.",
+      "evidence": "Report Fraud, courier fraud (reportfraud.police.uk/courier-fraud), read 2026-12-21: use a different phone line or wait before calling back. The 10 to 15 minute wait is the wording Ben signed off for /emergency on 2026-12-21 (PR 374, CLM-8300 to 8322), from Which? and Age UK advice. A dial tone is not offered as a test: a recorded one can be played down an open line.",
       "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
       "owner": "KW-EDU-K3",
       "status": "pending-ben",
       "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9000",
+      "wording": "NCSC says to install updates as soon as they’re available.",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/install-the-latest-software-and-app-updates read 2026-12-21.",
+      "scope": "Adults activity updates-and-backup. No statistic.",
+      "owner": "KW-EDU-L2",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9001",
+      "wording": "His card provider has to stop future card payments if he asks by the end of the working day before one is due. That may not end the deal with the company, so he needs to cancel there too.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.fca.org.uk/consumers/recurring-card-payments read 2026-12-21: the card issuer must stop the payments if asked by the end of the business day before, and cannot insist on contacting the business first. The second sentence is KeepWise’s own caution.",
+      "scope": "Ages 17 to 18 activity cancel-it-properly. UK recurring card payments only, not Direct Debits.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
     }
   ]
 }

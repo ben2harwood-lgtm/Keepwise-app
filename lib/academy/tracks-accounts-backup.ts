@@ -12,7 +12,8 @@
  *
  * CUR-12-L6 (ending helper access) is held (W22) and is not built here; its JSON draft is unchanged.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import type { Step } from "../../components/course/types";
+import { hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
 
 const end = (mission: string, extra: string[] = []): Step => ({
@@ -58,15 +59,15 @@ export const L2_ADULTS: Activity[] = [{
   talk: ["Which account would be hardest to lose?", "How would you get back into your password manager?", "Facilitator: if they pick a wrong option, say “that one is tempting, what would you look at next?” and move on. Never ask anyone to say or type a real password. Stop if it becomes a test."],
 }, {
   id: "updates-and-backup", title: "Check updates, backups and the way back in", pillar: "setup", minutes: 10,
-  summary: "After this, you can find the date of your last completed backup, choose when to update, and name a way back into your account that does not need your usual phone.",
+  summary: "After this, you can find the date of your last completed backup, update soon after a backup, and name a way back into your account that does not need your usual phone.",
   practice: [
     { kind: "choice", title: "An update is waiting", lead: "A made-up Mac owner, Priya, sees “An update is available”. She opens the backup menu. It says a backup is in progress. What does she do?", options: [
       no("Install the update now to get it over with, since the backup can finish by itself afterwards", "If the update goes wrong, the latest copy of her files may not be finished. Wait for the backup to finish first."),
-      ok("Wait until the menu shows a completed backup date, then plan a time for the update", "Yes. Apple’s guide says it is a good idea to back up before installing new software."),
-      hmm("Switch off the backup so the update can start sooner", "That would remove the copy the update plan depends on. Let the backup finish and plan the update after it."),
+      ok("Wait until the menu shows a completed backup date, then update the same day", "Yes. Apple’s guide says it is a good idea to back up before installing new software."),
+      hmm("Switch off the backup so the update can start sooner", "That would remove the copy the update plan depends on. Let the backup finish, then update today."),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "The rule: see a finished backup, then update.",
+      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, start one today or ask someone to help, and don’t put the update off for long.",
       "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. Apple’s Software Update guide is where updates are found: System Settings, then General, then Software Update.",
       "A date is only what the menu says. It does not show that a restore would work. That is the next activity.",
       "Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. A work device belongs to the people who manage it.",
@@ -81,15 +82,15 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Skip the update altogether and hope the laptop carries on working as it is", "Not updating at all is a risk too. Ask the IT team when and how."),
       ok("Ask the IT team, who manage that laptop and its updates", "Yes. Asking is never wrong, and here it is the right route."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Say to another adult: the three checks are the backup date, the update, and the way back in. Then finish: “If a backup shows ‘in progress’ or has no date, then I ...”", example: ["Example: “If a backup shows in progress or has no date, then I wait and leave the update for later.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Say to another adult: the three checks are the backup date, the update, and the way back in. Then finish: “If an update is waiting and my backup isn’t finished, then I ...”", example: ["Example: “If an update is waiting and my backup isn’t finished, then I let it finish and update the same day.”"] },
     end("find the date of your last completed backup and name one way back in.", ["Recall first: without looking, name the three checks.", "Check again next month. Nothing is stored."]),
   ],
   mission: { title: "Three checks", steps: [
     "Choose one person to do this with, such as a friend or relative, and a day this week. Leave managed work devices alone.",
-    "Find the date of your last completed backup. If there is none, write “not seen yet” and leave it open.",
-    "Check whether an update is waiting. Choose a time for it after a completed backup.",
+    "Find the date of your last completed backup. If there is none, start one today, or ask someone to help you set one up.",
+    "Check whether an update is waiting. Do it this week, after a completed backup if you can.",
     "Read your account provider’s recovery guide and note one way back in that does not need your usual phone. Write the route on paper and keep codes off this page.",
-    "Agree one if-then: “If I cannot see a completed backup, then I do not install the update yet.”",
+    "Agree one if-then: “If an update is waiting, then I let my backup finish and update the same day.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["What would you lose if your device broke today?", "Who could you reach if your phone was gone?", "Facilitator: if they get it wrong, say “not yet, what would you check first?” Keep it light. Stop if anyone starts changing real settings without a completed backup."],
 }, {
