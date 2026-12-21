@@ -14698,10 +14698,12 @@
         "/library"
       ],
       "kind": "boundary",
-      "evidence": "lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
+      "evidence": "Approved with its lead-in: Been invited? Use your Founding Families code. lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
       "scope": "Members release (r0m) only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14717,7 +14719,9 @@
       "evidence": "components/LibraryLocked.tsx shows it only when an adult's access has ended in the members release.",
       "scope": "Members release (r0m) only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14733,7 +14737,9 @@
       "evidence": "supabase/migrations/kw_founding_families.sql grants 12 months with no payment row; tests-db/founding.test.ts.",
       "scope": "Signed-in invitees only. Closed unless FOUNDING_FAMILIES=1.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14747,10 +14753,12 @@
         "/account"
       ],
       "kind": "access",
-      "evidence": "kw_founding_grants holds no card, price or renewal; tests-db/founding.test.ts.",
+      "evidence": "Approved with its lead-in: Your Family membership is free until the date shown. kw_founding_grants holds no card, price or renewal; tests-db/founding.test.ts.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14766,7 +14774,9 @@
       "evidence": "kw_redeem_founding refuses a second use; tests-db/founding.test.ts.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14782,7 +14792,9 @@
       "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14798,7 +14810,9 @@
       "evidence": "kws_household_window covers linked adults while they stay linked; tests-db/founding.test.ts (household flow).",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14814,7 +14828,9 @@
       "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14830,7 +14846,9 @@
       "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14846,7 +14864,9 @@
       "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
@@ -14862,7 +14882,27 @@
       "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs.",
       "scope": "Signed-in invitees only.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5512",
+      "wording": "This invitation page isn’t open. If Ben invited you, he’ll tell you when it is.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "app/founding/page.tsx shows it while FOUNDING_FAMILIES is unset; tests/founding-page.test.tsx.",
+      "scope": "Anyone who opens the page before invitations are switched on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
