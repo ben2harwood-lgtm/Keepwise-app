@@ -4,6 +4,7 @@ import React, { useRef, useState, type ChangeEvent, type FormEvent } from "react
 import { ResultCard, type ResultObservation } from "../../_kit/result";
 import { addressNotes, explainAddress, hostRelationships, MAX_ADDRESS_LENGTH, type AddressResult } from "../logic/address";
 import { decodeQrFile } from "../logic/qr-image";
+import { memberButton } from "../../../lib/member/ui";
 import { describeQrPayload, type QrPayload } from "../logic/qr-payload";
 import styles from "./preview.module.css";
 
@@ -108,6 +109,7 @@ export default function LinkAndQrScreen() {
 
   return (
     <div className={styles.preview}>
+      <p>An adult runs this check. If a young person brings you a link or a QR code, look at it together here.</p>
       <section aria-labelledby="t2-address">
         <h2 id="t2-address">Compare a web address</h2>
         <form className={styles.fields} onSubmit={compare}>
@@ -121,7 +123,7 @@ export default function LinkAndQrScreen() {
             <textarea rows={2} maxLength={MAX_ADDRESS_LENGTH} value={address} autoComplete="off" autoCapitalize="none" spellCheck={false}
               onChange={(event) => { setAddress(event.currentTarget.value); setAddressResult(null); }} />
           </label>
-          <button type="submit">Compare address</button>
+          <button type="submit" className="button button-primary" style={memberButton}>Compare address</button>
         </form>
         <p role="status">{addressResult && "Address result ready."}</p>
         {addressResult && <PreviewResult title="Address result" examined="The supplied address and optional expected host."
@@ -138,7 +140,7 @@ export default function LinkAndQrScreen() {
         {qrResult && <PreviewResult title="QR result" examined="One QR code from the selected image."
           observations={qrObservations(qrResult)} />}
       </section>
-      <button type="button" onClick={clear}>Clear inputs and results</button>
+      <button type="button" className="button button-secondary" style={memberButton} onClick={clear}>Clear inputs and results</button>
     </div>
   );
 }
