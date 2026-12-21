@@ -11,7 +11,7 @@ import { memberCookie, SESSION_COOKIE } from "../../scripts/gate/member.mjs";
 import { releaseWalk } from "../../scripts/gate/release";
 import { checkPage } from "../../scripts/gate/rendered-claims.mjs";
 import { CONFIG } from "../../scripts/gate/routes.mjs";
-import { checkSignedIn, signedInSeeds } from "../../scripts/gate/signed-in-claims.mjs";
+import { checkSignedIn, checkSignedOutMemberPages, signedInSeeds } from "../../scripts/gate/signed-in-claims.mjs";
 import { isClosedCheckoutPage } from "../../scripts/hosted-rehearsal/settings.mjs";
 
 const base = "http://localhost:3101";
@@ -111,9 +111,23 @@ if (release === "r1") it("shows a signed-in member no unapproved wording on any 
     });
     console.log(pages.length, "pages checked signed in");
     expect(problems).toEqual([]);
-    // Links lead past the gate's samples, so a walk that never got into the library can't pass.
-    expect(pages.length).toBeGreaterThan(seeds.length);
+    for (const area of ["courses", "platforms", "practice", "tools"]) {
+      expect(pages.some((path: string) => path.startsWith(`/library/${area}/`)), area).toBe(true);
+    }
   } finally {
     await context.close();
   }
 }, 600_000);
+
+if (release === "r1") it("shows a signed-out visitor no unapproved wording on the member pages that answer them", async () => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  try {
+    const { pages, problems } = await checkSignedOutMemberPages({
+      newPage: () => context.newPage(), base, seeds: signedInSeeds(read(".next/prerender-manifest.json").routes), claims,
+    });
+    expect(problems).toEqual([]);
+    expect(pages).toEqual(expect.arrayContaining(["/library", "/account/delete"]));
+  } finally {
+    await context.close();
+  }
+}, 300_000);

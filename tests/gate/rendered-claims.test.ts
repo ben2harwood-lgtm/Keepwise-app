@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import FirstHour from "../../app/first-hour/page";
@@ -7,7 +8,7 @@ import { claims } from "../../content/claims/register.json";
 import { assemblePlan } from "../../lib/first-phone/assemble";
 import { parseAnswersFile, STORAGE_KEY } from "../../lib/first-phone/choices";
 import { publicFacts } from "../../lib/first-phone/plan";
-import { checkPage, checkRenderedClaims, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
+import { checkPage, checkRenderedClaims, CRASH_COPY, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
 
 const claim = { id: "CLM-123", status: "approved", surfaces: ["/"], wording: "Losses rose 12.5%." };
 
@@ -105,5 +106,9 @@ describe("rendered claims gate", () => {
     expect((await run("Error", 500)).join()).toContain("HTTP 500");
     expect((await run("Sign in", 200, "/sign-in")).join()).toContain("landed on");
     expect((await run("  ")).join()).toContain("empty");
+    expect((await run("This page couldn\u2019t load\nA server error occurred. Reload to try again.")).join()).toContain("crashed");
+    // The words come from Next. If an upgrade changes them, change CRASH_COPY too.
+    expect(readFileSync("node_modules/next/dist/client/components/builtin/app-error.js", "utf8")).toContain(CRASH_COPY);
+    expect(readFileSync("node_modules/next/dist/client/components/builtin/global-error.js", "utf8")).toContain(CRASH_COPY);
   });
 });

@@ -59,3 +59,26 @@ export async function checkSignedIn({ newPage, base, seeds, claims, query = {}, 
   }));
   return { pages: [...seen].sort(), problems: problems.map((problem) => `signed in, ${problem}`) };
 }
+
+/**
+ * Some member pages serve their own copy to a signed-out visitor instead of redirecting (/account/delete, /library).
+ * Checks those. A page that sends the visitor elsewhere has shown nothing of its own.
+ */
+export async function checkSignedOutMemberPages({ newPage, base, seeds, claims }) {
+  const pages = [];
+  const problems = [];
+  for (const path of seeds.filter(isMemberPage)) {
+    const page = await newPage();
+    try {
+      const found = await checkPage(page, base, path, claims);
+      if (found.length === 1 && found[0].startsWith(`${path}: landed on `)) continue;
+      pages.push(path);
+      problems.push(...found);
+    } catch (error) {
+      problems.push(`${path}: ${error.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+  return { pages, problems: problems.map((problem) => `signed out, ${problem}`) };
+}

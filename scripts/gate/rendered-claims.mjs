@@ -77,6 +77,9 @@ export function checkRenderedClaims(route, copy, claims) {
   return problems;
 }
 
+// Next answers 200 with this built-in screen when a page throws, and it holds no claims, so it would look clean.
+export const CRASH_COPY = "This page couldn’t load";
+
 export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
   // Without saved answers /plan sends visitors back to /start. Use the fictional /sample pairing.
@@ -89,6 +92,7 @@ export async function checkPage(page, base, route, claims) {
   if (page.url() !== url.href) return [`${route}: landed on ${page.url()}`];
   if (route === "/plan") await page.locator("[data-pairing]").waitFor();
   const copy = await page.locator("body").innerText();
+  if (normalise(copy).includes(normalise(CRASH_COPY))) return [`${route}: the page crashed while loading`];
   return checkRenderedClaims(route, copy, claims);
 }
 
