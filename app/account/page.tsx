@@ -7,7 +7,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
-import { foundingEnds, foundingOpen, giftCoversAccess } from "../../lib/billing/founding";
+import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
 import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
@@ -67,7 +67,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {renews && canUpgrade && !storeApp && salesShown() && <Upgrade sub={sub} now={now} />}
-    {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {!queued && state.control && ((!storeApp && salesShown()) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -114,6 +114,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const accountDb = deletion && getDb();
   const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
   let progress: EndProgress = null;
+  // False when Stripe could not be asked. Our own record may then be a step behind, so nothing is confirmed.
+  let settled = true;
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
     [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
@@ -122,7 +124,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       if (config) progress = await endNowProgress(config, membership);
     } else if (membership && searchParams?.result) {
       const config = stripeConfig();
-      if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => membership);
+      if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => { settled = false; return membership; });
     }
   }
   catch { unavailable = true; }
@@ -130,7 +132,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   let browsers = 0;
   // A Founding Families grant is free and invited, and is shown in its own words, never as a gift or a purchase.
   let founding: string | null = null;
-  if (foundingOpen() && session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
+  if (session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
   if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
@@ -142,14 +144,14 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
-  const confirmed = !unavailable && (
+  const confirmed = !unavailable && settled && (
     (result === "left" && browsers === 0) ||
     (result === "cancelled" && renewable?.cancelAtPeriodEnd === true) ||
     (result === "resumed" && renewable?.cancelAtPeriodEnd === false) ||
     (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
   const messages: Record<string, string> = {
-    cancelled: own.kind === "cancelling" && !storeApp
+    cancelled: own.kind === "cancelling" && !storeApp && salesShown()
       ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
       : "Done. Your automatic renewal is off.",
     resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",

@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { foundingDigest, foundingOpen, newFoundingCode, readFoundingCode, showFoundingCode } from "../../lib/billing/founding";
+import { foundingDigest, foundingDisclosed, foundingOpen, newFoundingCode, readFoundingCode, showFoundingCode } from "../../lib/billing/founding";
 
 describe("Founding Families codes", () => {
   it("are off unless FOUNDING_FAMILIES is 1", () => {
     expect(foundingOpen({})).toBe(false);
     expect(foundingOpen({ FOUNDING_FAMILIES: "true" })).toBe(false);
     expect(foundingOpen({ FOUNDING_FAMILIES: "1" })).toBe(true);
+    // Closing invitations stops the codes and keeps the privacy notice.
+    expect(foundingOpen({ FOUNDING_FAMILIES: "closed" })).toBe(false);
+    expect(["1", "closed", "", undefined].map(FOUNDING_FAMILIES => foundingDisclosed({ FOUNDING_FAMILIES }))).toEqual([true, true, false, false]);
   });
   it("round-trip through the typed form", () => {
     const code = newFoundingCode();

@@ -5,7 +5,7 @@ import { readOwnMembership } from "../lib/billing/standing";
 import { getDb } from "../lib/db";
 import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
-import { foundingEnds, foundingOpen, giftCoversAccess } from "../lib/billing/founding";
+import { foundingEnds, giftCoversAccess } from "../lib/billing/founding";
 import { salesShown } from "../lib/release";
 
 /** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
@@ -26,11 +26,9 @@ export async function renewalNotice(user: AccessUser | null) {
   }
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
     // A Founding Families year is free and invited. It has its own words and never offers a purchase.
-    if (foundingOpen()) {
-      const db = getDb();
-      const founding = db ? await foundingEnds(db, user.id).catch(() => null) : null;
-      if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
-    }
+    const db = getDb();
+    const founding = db ? await foundingEnds(db, user.id).catch(() => null) : null;
+    if (founding && !giftCoversAccess(user.accessEndsAt, founding)) return <p data-membership-end>Your free Founding Families year runs until {endDateWords(founding)}. It ends by itself and never charges you.</p>;
     return <p data-membership-end>
       Your gift covers library access until {endDateWords(user.accessEndsAt)}. It does not renew.
       {salesShown() && renewalOpen(user.accessEndsAt) && <span data-kw-buy> <Link href="/checkout/system">Buy a membership</Link></span>}
@@ -39,7 +37,7 @@ export async function renewalNotice(user: AccessUser | null) {
   if (!state.message) return null;
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     {state.kind === "active" && state.source === "automatic" && <><strong>Household membership</strong> </>}{state.message}
-    {state.control && <> <Link href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
+    {state.control && (state.control.value !== "resume" || salesShown()) && <> <Link href="/account">{state.kind === "past_due" ? "End now" : state.control.label}</Link></>}
     {salesShown() && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
   </p>;

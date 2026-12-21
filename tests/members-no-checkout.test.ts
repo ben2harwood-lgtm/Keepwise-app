@@ -42,13 +42,14 @@ describe("members, no checkout", () => {
     for (const path of [...memberRoutes, ...freeRoutes]) expect(status(path), path).toBe(200);
   });
 
-  it("lets a member who has already paid leave, and lets Stripe tell us about it, but refuses an upgrade", async () => {
+  it("lets a member who has already paid leave, and lets Stripe tell us about it, but refuses an upgrade or an undo", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
     vi.stubEnv("APP_URL", origin);
     for (const path of leavingRoutes) expect(status(path, "POST"), path).toBe(200);
     const press = (action: string) => changeMembership(new Request(origin + "/api/account/membership", { method: "POST",
       body: "action=" + action, headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
     expect((await press("upgrade&quote=q&start=v")).status).toBe(404);
+    expect((await press("resume")).status).toBe(404);
     expect((await press("cancel")).headers.get("location")).toBe("/sign-in?next=%2Faccount");
   });
 

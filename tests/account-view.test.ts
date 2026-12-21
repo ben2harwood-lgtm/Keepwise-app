@@ -57,6 +57,7 @@ beforeEach(() => {
   vi.mocked(localBillingUrl).mockReturnValue(null);
   vi.mocked(localBillingRequest).mockResolvedValue("none");
 });
+beforeEach(() => { vi.mocked(foundingEnds).mockResolvedValue(null); });
 afterEach(() => { vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 async function account() {
@@ -244,7 +245,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     ["2027-06-03T12:00:00.000Z", "Your free Founding Families year runs until 3 June 2027."],
   ])("shows the selected access end %s on the account, plan and dashboard", async (accessEndsAt, message) => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
-    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    // Not set: a running free year keeps its own words after invitations stop.
+    vi.stubEnv("FOUNDING_FAMILIES", "");
     vi.mocked(foundingEnds).mockResolvedValue("2027-06-03T13:00:00+01:00");
     vi.mocked(accountPurchases).mockResolvedValue([]);
     signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt });

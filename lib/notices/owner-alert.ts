@@ -43,8 +43,9 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
     // The same facts on the same day are one email, however often the job runs.
     idempotencyKey: `renewal-support:${at.slice(0, 10)}:${digest}` });
   if (missed.length) {
-    const told = await db.rpc("kwn_missed_alerted", { at, keys: missed.map((m) => `${m.kind} ${m.key}`) });
-    if (told.error) throw new Error("notices_kwn_missed_alerted");
+    // Only the ones named in the email. The rest go in the next one.
+    const marked = await db.rpc("kwn_missed_alerted", { at, keys: missed.slice(0, LISTED).map((m) => `${m.kind} ${m.key}`) });
+    if (marked.error) throw new Error("notices_kwn_missed_alerted");
   }
   return lines.length;
 }

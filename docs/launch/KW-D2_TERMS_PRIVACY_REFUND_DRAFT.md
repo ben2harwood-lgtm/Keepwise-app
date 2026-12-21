@@ -171,7 +171,7 @@ This is optional and off by default. Anyone using this browser can see saved ans
 choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
 
 Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
-us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there. [Confirm at build: while Founding Families invitations are open, the page adds:
+us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there. [Confirm at build: once Founding Families invitations have opened, the page adds:
 
 **If you join as a Founding Family.** _Your free year._ When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.
 
@@ -181,7 +181,7 @@ _Quotes._ We only quote you with your consent, and we say you had a free members
 
 _How long._ We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.
 
-Its rights section then mentions the free-year record in the account download too.]
+Emails we send then adds: “If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.” Your rights then says: “Your account page lets you download your email address, any purchase details and any free-year record.” The section stays after invitations stop.]
 
 **About children.** The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 

@@ -92,8 +92,11 @@ begin
   select r.sub, k.kind, r.renewed_at, at
   from (
     -- The same renewals the cooling-off notice covers, ended since or not: the reminder was owed beforehand.
-    select distinct s.id as sub, s.plan, prev.period_end as renewed_at
+    -- Judge each one by the plan it was on. Renewals before an upgrade to Plus belong to the original plan.
+    select distinct s.id as sub, prev.period_end as renewed_at,
+      case when prev.period_end <= family.period_end then s.checkout_plan else s.plan end as plan
     from billing_subscriptions s join billing_payments prev on prev.subscription_id = s.id
+      left join billing_payments family on family.invoice_id = s.family_invoice
     where prev.period_end <= at and prev.period_end > at - make_interval(days => within_days)
       and s.current_period_end > prev.period_end
       and (s.upgrade_invoice is null or prev.invoice_id <> s.family_invoice)

@@ -172,7 +172,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals();
 describe("KW-S2 account membership actions", () => {
   it("omits the resume form and undo prompt in the store app after cancellation", async () => {
     const f = fixture();
-    f.subRow.cancel_at_period_end = true;
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
     const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
     expect(await render()).toContain("Keep my membership");
     requestHeaders.set("user-agent", STORE_UA);
@@ -253,11 +253,37 @@ describe("KW-S2 account membership actions", () => {
     const stale = await render();
     expect(stale).not.toContain("Done. Your");
     expect(stale).toContain("We could not confirm this request");
-    f.subRow.cancel_at_period_end = result === "cancelled";
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = result === "cancelled";
     f.payRow.refunded = result === "refunded";
     const confirmed = await render();
     expect(confirmed).toContain("Done. Your");
     expect(confirmed).not.toContain("We could not confirm this request");
+  });
+  it("believes Stripe over our own record when a cancel and an undo cross, and confirms nothing while Stripe is down", async () => {
+    const f = fixture();
+    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
+    // Our record still says cancelled. Another tab's undo has already turned renewal back on at Stripe.
+    f.subRow.cancel_at_period_end = true;
+    f.provider.cancel_at_period_end = false;
+    const crossed = await render();
+    expect(crossed).not.toContain("Done. Your");
+    expect(crossed).toContain("We could not confirm this request");
+    expect(crossed).toContain("Cancel renewal");
+    f.fetcher.mockRejectedValue(new Error("down"));
+    const down = await render();
+    expect(down).not.toContain("Done. Your");
+    expect(down).toContain("We could not confirm this request");
+  });
+  it("offers no way to undo a cancellation while buying is closed (r0m)", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    const f = fixture();
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
+    expect(html).toContain("Your membership will not renew");
+    expect(html).not.toMatch(/Keep my membership|value="resume"|you can undo this/);
+    const asked = f.calls.length;
+    expect((await post("action=resume")).status).toBe(404);
+    expect(f.calls).toHaveLength(asked);
   });
   it("confirms a refund from Stripe's own record before the webhook arrives, and never from a partial one", async () => {
     const f = fixture();

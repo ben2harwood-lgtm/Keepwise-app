@@ -93,6 +93,10 @@ const baseConfig = {
 
 export default async function nextConfig(phase) {
   if (release && !supportedRelease(release)) throw new Error("Unsupported KEEPWISE_RELEASE. Expected r0, r0m or r1.");
+  // Leaving it out used to show buying pages, so a public build must always say what it opens.
+  if (phase === "phase-production-build" && !release && !(preview.trim() === "1" || study.trim() === "1" || launchAll)) {
+    throw new Error("Set KEEPWISE_RELEASE to r0, r0m or r1 for a production build.");
+  }
   // Preview, study and all-routes QA can expose unpublished child-facing pages.
   if (["r0", "r0m", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("KEEPWISE_RELEASE R0/R0M/R1 cannot be combined with KEEPWISE_PREVIEW, KEEPWISE_STUDY or LAUNCH_ALL enabled.");

@@ -87,6 +87,8 @@ async function clearSavedChoices() {
   if (marked === "marked") await records.forgetDevice();
   if (owner() !== CLEARING) throw new Error("Account changed");
   for (const key of savedKeys(records)) window.localStorage.removeItem(key);
+  // Answers never saved to this browser live in this tab's memory. They belong to the last adult too.
+  records.restoreTemporaryAnswers(null);
   if (savedKeys(records).length) throw new Error("Could not clear saved choices");
 }
 

@@ -16,6 +16,7 @@ jobs:
       CI: "true"
       NEXT_TELEMETRY_DISABLED: "1"
       WRANGLER_SEND_METRICS: "false"
+      KEEPWISE_RELEASE: r1
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }

@@ -14964,7 +14964,7 @@
       ],
       "kind": "privacy",
       "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept.",
-      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Your free year.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Your free year.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
@@ -14980,7 +14980,7 @@
       ],
       "kind": "privacy",
       "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
-      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Feedback.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Feedback.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
@@ -14996,7 +14996,7 @@
       ],
       "kind": "privacy",
       "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote.",
-      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Quotes.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Quotes.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
@@ -15012,7 +15012,7 @@
       ],
       "kind": "privacy",
       "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand.",
-      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: How long.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: How long.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
@@ -15035,7 +15035,7 @@
     },
     {
       "id": "CLM-5521",
-      "wording": "Your account page lets you download your email address and your free-year record.",
+      "wording": "Your account page lets you download your email address, any purchase details and any free-year record.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -15044,7 +15044,7 @@
       ],
       "kind": "privacy",
       "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
-      "scope": "Shown while Founding Families is open and membership sales are not.",
+      "scope": "Shown once Founding Families invitations have opened.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
@@ -15061,6 +15061,22 @@
       "kind": "privacy",
       "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
       "scope": "The account download description.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5530",
+      "wording": "If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Emails we send, once Founding Families invitations have opened.",
       "owner": "KW-R0M",
       "status": "pending-ben",
       "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."

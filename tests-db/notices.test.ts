@@ -314,6 +314,20 @@ describe("kwn_notices", () => {
     expect(await rows("select kwn_missed_alerted($1, $2) as n", [at(22), [key]])).toEqual([{ n: 1 }]);
     expect(await missed(at(23), sub)).toEqual([]);
     expect(await rows("select kind from notice_missed where subscription_id = $1", [sub])).toEqual([{ kind: "renewal_late" }]);
+    // Renewals before an upgrade to Plus are judged as the monthly plan they were on, never as yearly ones.
+    const up = await monthlyFrom("2030-01-10T10:00:00Z"); await up.renewsAt("2031-03-15T10:00:00Z");
+    await paid(up.sub, "2030-01-10T10:00:00Z", "2030-02-10T10:00:00Z");
+    await paid(up.sub, "2030-02-10T10:00:00Z", "2030-03-10T10:00:00Z", true);
+    await paid(up.sub, "2030-03-10T10:00:00Z", "2030-04-10T10:00:00Z", true);
+    const [{ intent_id: intent }] = await rows("select intent_id from billing_subscriptions where id = $1", [up.sub]);
+    const [request] = await rows("insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2, '2027-01-01.1') returning id", [intent, "2030-03-14T10:00:00Z"]);
+    const [family] = await rows("select invoice_id from billing_payments where subscription_id = $1 order by paid_at desc limit 1", [up.sub]);
+    await paid(up.sub, "2030-03-15T10:00:00Z", "2031-03-15T10:00:00Z", true);
+    const [plus] = await rows("select invoice_id from billing_payments where subscription_id = $1 order by paid_at desc limit 1", [up.sub]);
+    await rows(`update billing_subscriptions set family_plan = 'family-month', plan = 'plus-year', family_invoice = $2, upgrade_invoice = $3,
+      upgrade_request_id = $4, upgrade_day = '2030-03-15', upgrade_price = 'price_plus', upgrade_due = 19350 where id = $1`,
+      [up.sub, family.invoice_id, plus.invoice_id, request.id]);
+    expect(await missed("2030-04-11T10:00:00Z", up.sub)).toEqual([]);
     // Monthly: only the sixth payment counts.
     const m = await monthlyFrom("2030-10-01T10:00:00Z"); await m.renewsAt("2031-03-01T10:00:00Z");
     await paid(m.sub, "2030-10-01T10:00:00Z", "2031-02-01T10:00:00Z");

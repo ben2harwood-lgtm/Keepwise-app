@@ -5,9 +5,14 @@ import { createHash, randomBytes } from "node:crypto";
 export const FOUNDING_MONTHS = 12;
 export const FOUNDING_CODE_VALID_DAYS = 60;
 
-/** Off unless Ben sets FOUNDING_FAMILIES=1 once he is ready to invite people. */
+/** Codes work only while Ben has FOUNDING_FAMILIES=1. Set it to "closed", never blank, once invitations stop. */
 export function foundingOpen(env: Record<string, string | undefined> = process.env): boolean {
   return env.FOUNDING_FAMILIES === "1";
+}
+
+/** The privacy notice keeps covering the free years, and the records behind them, after invitations stop. */
+export function foundingDisclosed(env: Record<string, string | undefined> = process.env): boolean {
+  return foundingOpen(env) || env.FOUNDING_FAMILIES === "closed";
 }
 
 export function newFoundingCode(): string {

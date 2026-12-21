@@ -208,7 +208,7 @@ export async function settledAtStripe(config: StripeConfig, sub: MemberSubscript
   fetcher: typeof fetch = fetch): Promise<MemberSubscription> {
   if (sub.endedAt || !LIVE.includes(sub.status)) return sub;
   if (result === "cancelled" || result === "resumed") {
-    if (sub.cancelAtPeriodEnd === (result === "cancelled")) return sub;
+    // Always ask. A cancel and an undo pressed together can leave our record behind Stripe either way.
     const provider = await liveSubscription(config, sub, fetcher);
     return LIVE.includes(String(provider.status)) && provider.ended_at === null && typeof provider.cancel_at_period_end === "boolean"
       ? { ...sub, cancelAtPeriodEnd: provider.cancel_at_period_end } : sub;

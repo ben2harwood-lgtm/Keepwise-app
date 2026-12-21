@@ -44,6 +44,7 @@ jobs:
           node scripts/gate/critical.mjs unit "$RUNNER_TEMP/unit.json"
 
       - name: Production build
+        env: { KEEPWISE_RELEASE: r1 }
         run: npm run build
 
       - name: Database checks against the local stand-in

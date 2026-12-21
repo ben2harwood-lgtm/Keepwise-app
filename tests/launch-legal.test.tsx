@@ -334,14 +334,16 @@ describe("launch legal settings and copy", () => {
     expect(html).not.toContain("Gift refunds.");
   });
 
-  it("tells a Founding Family what is kept only while invitations are open", async () => {
+  it("tells a Founding Family what is kept once invitations have opened, and after they stop", async () => {
     fixture();
     const { default: PrivacyPage } = await import("../app/privacy/page");
     expect(renderToStaticMarkup(await PrivacyPage())).not.toContain("Founding Family");
-    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    for (const state of ["1", "closed"]) {
+    vi.stubEnv("FOUNDING_FAMILIES", state);
     const open = text(renderToStaticMarkup(await PrivacyPage()));
-    for (const line of ["If you join as a Founding Family.", "we record that your account used one", "Replying is optional",
+    for (const line of ["we also email you for feedback", "any purchase details and any free-year record", "If you join as a Founding Family.", "we record that your account used one", "Replying is optional",
       "We only quote you with your consent", "We delete your feedback 24 months after your free year ends"]) expect(open).toContain(line);
+    }
   });
 
   it("renders the drafted sections with fixture settings and price substituted", async ({ onTestFinished }) => {
