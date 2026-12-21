@@ -7,8 +7,8 @@
   "answers": [
     {
       "heading": "Is more time on social media linked with poorer mental health?",
-      "certainty": "strong",
-      "why": "Many studies agree on a small average link. This is about a link on average, not about cause.",
+      "certainty": "limited",
+      "why": "Many studies find a small average link, but the UK panel rated most studies as low quality and the Scottish review found results varied between studies. This is about a link on average, not about cause.",
       "text": "Yes, slightly, on average, in studies that look at teenagers at one point in time. Those who spend more time on social media report slightly poorer mental health, and the link is small.",
       "claims": [
         "dsit-small-link",
@@ -77,7 +77,7 @@
     ]
   },
   "official": {
-    "text": "Separate rules on who can hold a social media account are going through Parliament: see our summary on the law.",
+    "text": "Separate draft rules on who can hold a social media account have been laid before Parliament and are not yet approved: see our summary on the law.",
     "links": [
       {
         "href": "/research/children-and-the-law-online",

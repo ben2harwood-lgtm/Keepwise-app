@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { approvedBrief, briefLines, checkBriefs, getBriefsForChecks, isApprovedBrief, type TopicBrief } from "../../lib/research/briefs";
-import { publicTopics, topicDigest } from "../../lib/research/hub";
+import { DIGEST_TOPIC, publicTopics } from "../../lib/research/hub";
 import { HELD_TOPICS } from "../../lib/research/topics";
 
 describe("research topic briefs", () => {
@@ -10,9 +10,10 @@ describe("research topic briefs", () => {
 
   // PR 361 holds online-challenges: none of its three records met the research bar, so it gets no brief.
   const AWAITING_HOLD = new Set(["online-challenges"]);
+  const DIGEST_TOPICS = new Set(Object.values(DIGEST_TOPIC));
 
   it("every public topic has a written summary: an older digest or a brief", () => {
-    const missing = publicTopics().filter((t) => !AWAITING_HOLD.has(t.id) && !topicDigest(t.id) && !getBriefsForChecks().some((b) => b.topic === t.id));
+    const missing = publicTopics().filter((t) => !AWAITING_HOLD.has(t.id) && !DIGEST_TOPICS.has(t.id) && !getBriefsForChecks().some((b) => b.topic === t.id));
     expect(missing.map((t) => t.id)).toEqual([]);
   });
 
@@ -42,5 +43,24 @@ describe("research topic briefs", () => {
     expect(p).toContain("no figures");
     expect(p).toContain("held for the safeguarding review");
     expect(p).toContain("unknown library claim nope");
+  });
+});
+
+describe("older research summaries (digests)", () => {
+  it("every digest has a register entry holding every line its page shows", async () => {
+    const { checkDigestRegister } = await import("../../lib/research/briefs");
+    expect(checkDigestRegister()).toEqual([]);
+  });
+
+  it("a digest renders only when its entry is approved for /research and holds every line", async () => {
+    const { DIGEST_REGISTER, digestLines, isApprovedDigest } = await import("../../lib/research/briefs");
+    const { getDigests } = await import("../../lib/research/library");
+    const d = getDigests()[0];
+    const lines = digestLines(d);
+    const entry = (status: string, all = lines) => [{ id: DIGEST_REGISTER[d.slug], wording: all[0], lines: all.slice(1), status, surfaces: ["/research"] }];
+    expect(isApprovedDigest(d)).toBe(false);
+    expect(isApprovedDigest(d, entry("pending-ben"))).toBe(false);
+    expect(isApprovedDigest(d, entry("approved", lines.slice(0, -1)))).toBe(false);
+    expect(isApprovedDigest(d, entry("approved"))).toBe(true);
   });
 });

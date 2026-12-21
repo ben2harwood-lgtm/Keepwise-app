@@ -1,5 +1,5 @@
-import { approvedBrief } from "./briefs";
-import { getDigests, getLibrarySources, isApprovedStudy, mainClaim, type Certainty, type Claim, type Digest, type Source } from "./library";
+import { approvedBrief, approvedDigests } from "./briefs";
+import { getLibrarySources, isApprovedStudy, mainClaim, type Certainty, type Claim, type Digest, type Source } from "./library";
 import { AGE_BANDS, DESIGNS, THEMES, TOPICS, type AgeBand, type StudyDesign, type ThemeId } from "./topics";
 
 /**
@@ -71,7 +71,7 @@ export function topicStudies(topicId: string, sources = getLibrarySources()): So
 
 export function topicDigest(topicId: string): Digest | undefined {
   const slug = Object.entries(DIGEST_TOPIC).find(([, t]) => t === topicId)?.[0];
-  return slug ? getDigests().find((d) => d.slug === slug) : undefined;
+  return slug ? approvedDigests().find((d) => d.slug === slug) : undefined;
 }
 
 /** Link and count only topics with an approved study, an older digest or an approved brief. */

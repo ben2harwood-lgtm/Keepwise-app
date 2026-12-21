@@ -9,7 +9,7 @@
       "heading": "How common is fraud?",
       "kind": "statistics",
       "why": "A national survey estimate. It counts incidents; it doesn't explain causes.",
-      "text": "The survey estimates more fraud than the year before, driven by bank and credit account fraud.",
+      "text": "The survey estimates more fraud in the year to June 2026 than the year before. Most of the rise was in bank and credit account fraud.",
       "claims": [
         "ons-fraud-total",
         "ons-bank-fraud"
@@ -19,7 +19,7 @@
       "heading": "How much money is lost?",
       "kind": "industry-figures",
       "why": "Figures reported by UK Finance member banks and payment firms.",
-      "text": "Banks reported more than a billion pounds lost in 2025, and losses rose again in the first half of 2026. Losses to scams where people are tricked into paying rose, while losses to unauthorised fraud fell.",
+      "text": "Banks reported more than a billion pounds lost in 2025, and losses rose again in the first half of 2026. In 2025, losses to scams where people are tricked into paying rose, while losses to unauthorised fraud fell.",
       "claims": [
         "ukf-total-2025",
         "ukf-app-2025",
@@ -30,7 +30,7 @@
       "heading": "If I'm tricked into paying, will I get it back?",
       "kind": "statistics",
       "why": "Regulator data on money returned under the refund rules.",
-      "text": "Most of the money in eligible claims has been paid back since the refund rules began. That's a share of money, not of people, so it can't tell you your own chance of a refund.",
+      "text": "Most of the money in eligible, closed claims for bank transfer scams has been paid back since the refund rules began. That's a share of money, not of people, so it can't tell you your own chance of a refund.",
       "claims": [
         "psr-value-returned",
         "psr-value-returned-quarter",
@@ -91,7 +91,7 @@
   },
   "wedDo": {
     "text": "Stop when a message rushes you, hang up and call back on a number you already have, and call your bank as soon as you can if money has gone.",
-    "why": "The regulator says to report as soon as possible, and you can still claim if time has passed."
+    "why": "The regulator says to report as soon as possible, and you can still claim up to 13 months after the last payment."
   },
   "changeMind": "Evidence that warnings or payment delays at banks cut real losses, which would change what we suggest families ask their bank for.",
   "links": [

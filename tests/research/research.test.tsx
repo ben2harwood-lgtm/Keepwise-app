@@ -2,7 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Digests render only once Ben approves their register entry (lib/research/briefs.ts). Page tests switch approval on.
+const approval = vi.hoisted(() => ({ all: false }));
+vi.mock("../../lib/research/briefs", async (orig) => {
+  const m = await orig<typeof import("../../lib/research/briefs")>();
+  const lib = await import("../../lib/research/library");
+  return {
+    ...m,
+    isApprovedDigest: (...a: Parameters<typeof m.isApprovedDigest>) => approval.all || m.isApprovedDigest(...a),
+    approvedDigests: () => (approval.all ? lib.getDigests() : m.approvedDigests()),
+  };
+});
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
   G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
@@ -181,7 +193,19 @@ function deadLinks(html: string): string[] {
   });
 }
 
+describe("pages while summaries await Ben's approval", () => {
+  it("lists no digest on the hub home and sends digest pages to their topic page", async () => {
+    const html = renderToStaticMarkup(<ResearchLibrary />);
+    for (const d of getDigests()) expect(html).not.toContain(d.answers[0].text);
+    const d = getDigests().find((x) => x.slug === "social-media-and-teenage-mental-health")!;
+    await expect(DigestRoute({ params: Promise.resolve({ slug: d.slug }) })).rejects.toThrow(/NEXT_REDIRECT/);
+  });
+});
+
 describe("pages", () => {
+  beforeEach(() => { approval.all = true; });
+  afterEach(() => { approval.all = false; });
+
   it("renders the library home with every digest and the held shelf note", () => {
     const html = renderToStaticMarkup(<ResearchLibrary />);
     for (const d of getDigests()) expect(html).toContain(`/research/${d.slug}`);

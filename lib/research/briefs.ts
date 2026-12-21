@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import claimsData from "../../content/claims/register.json";
-import { CERTAINTY, G2_HELD_TERMS, getLibrarySourcesForChecks, KIND_NAMES, type Answer, type Source } from "./library";
+import { CERTAINTY, digestClaimIds, G2_HELD_TERMS, getDigests, getLibrarySourcesForChecks, getSourcesForChecks, KIND_NAMES, type Answer, type Digest, type Source } from "./library";
 import { HELD_TOPICS, TOPICS, type TopicId } from "./topics";
 
 /**
@@ -116,6 +116,63 @@ export function checkBriefs(briefs = getBriefsForChecks(), sources: Source[] = g
       const held = new Set([entry.wording, ...(entry.lines ?? [])]);
       for (const l of briefLines(b)) if (!held.has(l)) p.push(`${at}: line not in ${b.register}: "${l.slice(0, 60)}"`);
     }
+  }
+  return p;
+}
+
+/**
+ * The older big-question digests (content/research/digests) follow the same rule: every line a digest page shows,
+ * including the statements of the claims it cites, sits in one register entry, and the digest renders only once
+ * Ben has approved that entry for /research. Claim metadata (who, where, when, locator) is not repeated there.
+ */
+export const DIGEST_REGISTER: Record<string, string> = {
+  "social-media-and-teenage-mental-health": "CLM-6431",
+  "screen-time-for-under-5s": "CLM-6432",
+  "do-parental-controls-work": "CLM-6433",
+  "children-and-ai-chatbots": "CLM-6434",
+  "children-and-the-law-online": "CLM-6435",
+  "fraud-and-getting-money-back": "CLM-6436",
+  "helping-older-relatives-avoid-scams": "CLM-6437",
+  "passkeys-passwords-and-two-step": "CLM-6438",
+};
+
+/** Every authored line a digest page shows, in page order, then the statements of the claims it cites. */
+export function digestLines(d: Digest): string[] {
+  const parts = [...d.evidence, ...(d.differ ? [d.differ] : []), ...(d.official ? [d.official] : [])];
+  const lines = [
+    d.question, `Applies to: ${d.appliesTo}`,
+    ...d.answers.flatMap((a) => [a.heading, a.text, a.why]),
+    d.uncertainty, d.implication,
+    ...(d.legal ?? []).flatMap((l) => [l.measure, l.affects]),
+    ...parts.flatMap((p) => [p.text ?? "", ...(p.links ?? []).map((l) => l.label)]),
+    d.wedDo.text, `Why: ${d.wedDo.why}`, d.changeMind ?? "",
+    ...d.links.map((l) => l.label), ...d.events.map((e) => e.what),
+    ...digestClaimIds(d).map((id) => getSourcesForChecks().flatMap((s) => s.claims).find((c) => c.id === id)?.statement ?? ""),
+  ].filter((l) => l.trim());
+  return [...new Set(lines)];
+}
+
+export function isApprovedDigest(d: Digest, claims: RegisterClaim[] = register): boolean {
+  const entry = claims.find((c) => c.id === DIGEST_REGISTER[d.slug]);
+  if (!entry || entry.status !== "approved" || !entry.surfaces?.includes("/research")) return false;
+  const held = new Set([entry.wording, ...(entry.lines ?? [])]);
+  return digestLines(d).every((l) => held.has(l));
+}
+
+/** Digests that may render. Validation still uses getDigests(). */
+export function approvedDigests(): Digest[] {
+  return getDigests().filter((d) => isApprovedDigest(d));
+}
+
+export function checkDigestRegister(digests = getDigests(), claims: RegisterClaim[] = register): string[] {
+  const p: string[] = [];
+  for (const d of digests) {
+    const id = DIGEST_REGISTER[d.slug];
+    const entry = id && claims.find((c) => c.id === id);
+    if (!entry) { p.push(`digest ${d.slug}: no register entry`); continue; }
+    if (!entry.surfaces?.includes("/research")) p.push(`digest ${d.slug}: register entry must list /research`);
+    const held = new Set([entry.wording, ...(entry.lines ?? [])]);
+    for (const l of digestLines(d)) if (!held.has(l)) p.push(`digest ${d.slug}: line not in ${id}: "${l.slice(0, 60)}"`);
   }
   return p;
 }
