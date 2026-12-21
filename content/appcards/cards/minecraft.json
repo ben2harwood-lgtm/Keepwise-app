@@ -1,0 +1,54 @@
+{
+  "slug": "minecraft",
+  "name": "Minecraft",
+  "kind": "game",
+  "whatItIs": "A building and survival game in two main versions: Bedrock (consoles, tablets, phones and Windows) and Java (computers). Both need a Microsoft account, which is where the controls are.",
+  "whoUsesIt": "Children on consoles, tablets, phones and computers. A child Microsoft account in a parent's family group starts with tighter defaults.",
+  "settings": [
+    {
+      "name": "Microsoft family group",
+      "where": "Microsoft Family Safety app or family.microsoft.com",
+      "what": "Add your child's account to your family group. Only a parent account in the family can change their settings.",
+      "sources": ["minecraft-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Online play, friends and clubs",
+      "where": "account.xbox.com/settings, Online Safety tab",
+      "what": "You can join multiplayer games controls online play, including Realms. You can add friends and You can create and join clubs control those features.",
+      "sources": ["minecraft-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Who can communicate with them",
+      "where": "account.xbox.com/settings, Privacy tab",
+      "what": "Others can communicate with voice, text, or invites can be set to Everyone, Friends or Block.",
+      "sources": ["minecraft-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Purchase approval",
+      "where": "Microsoft Family Safety",
+      "what": "Minecoins and Marketplace items cost real money. Purchase approval means your child has to ask first, or you can give them a set amount to spend.",
+      "sources": ["minecraft-parental-controls"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Do you play online, and who with?",
+    "Which servers or Realms do you want to join, and can we look at one together?",
+    "If anyone asks for a password, money, a photo or to move to another app, what will you do?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "minecraft-parental-controls",
+      "title": "Minecraft: parental controls",
+      "publisher": "Mojang",
+      "url": "https://www.minecraft.net/en-us/article/parental-controls",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/minecraft-settings.mdx"
+    }
+  ]
+}

@@ -29,11 +29,22 @@ function NavigationLinks() {
   );
 }
 
+/** The K mark from the Version B design (website-v6). Decorative: the wordmark beside it names the link. */
+export function BrandMark() {
+  return (
+    <svg viewBox="0 0 42 42" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M4 4Q4 2 6 2H15V20L32 2H40L23 20L41 40H27L15 25V36L4 41Z" />
+      <path fill="currentColor" d="M18 2H28L18 13Z" opacity=".68" />
+    </svg>
+  );
+}
+
 export function SiteHeader({ descriptor }: { descriptor?: string }) {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
         <Link className="brand-mark" href="/">
+          <BrandMark />
           <strong>{brand.name}</strong>
           <span>{descriptor ?? brand.descriptor}</span>
         </Link>
