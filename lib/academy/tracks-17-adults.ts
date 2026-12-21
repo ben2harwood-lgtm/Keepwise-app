@@ -58,7 +58,7 @@ export const AGES_17_18: Activity[] = [{
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save the number on your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
+    "Save the number on your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "Tell one person you trust, such as a parent, carer or flatmate, by the weekend what you changed.",
     "Agree one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
@@ -99,7 +99,7 @@ export const AGES_17_18: Activity[] = [{
     "Show the page to one friend by Friday, so you both know where to go.",
     "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 6,
   summary: "After this, you can move your accounts to your own recovery details, and sort out shared logins when someone moves in or out.",
@@ -155,7 +155,7 @@ export const AGES_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
       no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes."),
-      no("Read the code to him so he can check it’s her", "A code can let someone into her account, and he rang her. Tell her to keep it to herself and hang up."),
+      no("Read the code to him so he can check it’s her", "A code can let someone into her account, and he rang her. Tell her to keep it to herself, hang up, and ring the bank from her mobile on the number on her card."),
       hmm("Hang up, share nothing, and wait until I’m home so we can ring together", "Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring the number on her card from her mobile while you’re at work."),
       ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
     ] },

@@ -21657,11 +21657,11 @@
     },
     {
       "id": "CLM-2451",
-      "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
+      "wording": "You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
       "sources": ["lib/academy/tracks-17-adults.ts", "lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16", "/library/academy/17-18"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording.",
+      "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording. Reworded 2026-12-21 after the outside check: Stop Scams UK (stopscamsuk.org.uk/159) says you dial 159 yourself, it never calls you, and most but not all banks take part.",
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",

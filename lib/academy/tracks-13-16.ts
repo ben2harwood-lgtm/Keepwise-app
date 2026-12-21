@@ -243,7 +243,7 @@ export const AGES_15_16: Activity[] = [{
   mission: { title: "Bank app check", steps: [
     "Pick a day this week and an adult you trust. Open your bank app’s security settings together.",
     "Turn on payment notifications and check the app lock.",
-    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you get an unexpected call about money.",
+    "Save the number on the back of your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "Next week, look at the job posts in your feed and sort them: pays you, or asks for money.",
     "Agree one if-then: “If a job asks me to pay or to pass money on, then I stop and tell my bank and a grown-up.”",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
