@@ -91,7 +91,7 @@ describe("academy tracks", () => {
       const steps = a.practice;
       expect(["read", "choice"], a.id).toContain(steps[0].kind);
       // Reworked tracks open with a scene and name the rule only after the first choice (decide first).
-      if (t.id === "8-10") {
+      if (t.id === "8-10" || t.id === "11-12") {
         expect(steps[0].kind, a.id).toBe("choice");
         expect(steps[1].kind, a.id).toBe("read");
         const say = steps.find((s) => s.kind === "say");

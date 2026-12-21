@@ -72,3 +72,13 @@ test("an emoji at the 4,000 cut is dropped whole, never split", () => {
   const lone = logic.checkUrl(SITE, "x\ud83d y");
   assert.equal(decodeURIComponent(lone.split("#share=")[1]), "x y");
 });
+
+test("the countdown uses local days, the selected interval and the 6pm cut-off", () => {
+  assert.equal(logic.reminderProgress("off", new Date()), null);
+  const evening = new Date(2026, 11, 20, 19);
+  assert.deepEqual(logic.reminderProgress("monthly", evening), { days: 12, interval: 31 });
+  assert.deepEqual(logic.reminderProgress("quarterly", evening), { days: 12, interval: 92 });
+  assert.equal(logic.reminderProgress("monthly", new Date(2027, 2, 1, 17, 59)).days, 0);
+  assert.equal(logic.reminderProgress("monthly", new Date(2027, 2, 1, 18)).days, 31);
+  assert.equal(logic.reminderProgress("monthly", new Date(2027, 2, 31, 23)).days, 1);
+});
