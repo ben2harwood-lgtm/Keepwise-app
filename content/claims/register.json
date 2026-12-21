@@ -26091,7 +26091,7 @@
     },
     {
       "id": "CLM-6524",
-      "wording": "If a young person brings you a link or a QR code, look at it together here.",
+      "wording": "If a young person shows you a link or a QR code, ask them not to open it yet, then look at it together here.",
       "sources": [
         "features/link-and-qr/ui/index.tsx"
       ],
@@ -33693,7 +33693,7 @@
     },
     {
       "id": "CLM-7409",
-      "wording": "If a call or message says it’s from us and asks for something unusual, ask for the word.",
+      "wording": "If a call or message says it’s from us and asks for something unusual, don’t act on it.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -33709,7 +33709,7 @@
     },
     {
       "id": "CLM-7410",
-      "wording": "Never say the word first.",
+      "wording": "Stop and call us back on a number written on this sheet.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -33776,7 +33776,7 @@
     },
     {
       "id": "CLM-7414",
-      "wording": "If something feels wrong, stop and call the parent on a number written on this sheet.",
+      "wording": "If anyone is in immediate danger or badly hurt, call 999 first.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -34107,6 +34107,22 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-7433",
+      "wording": "If something else feels wrong, stop and call the parent on a number written on this sheet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx and tests/household/carer-homes.test.tsx.",
+      "scope": "Member dashboard link to the carer brief. Shown only when a child is on the map.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7200",
       "wording": "Note what each school has told you about AI and school devices.",
       "sources": [
@@ -34302,7 +34318,7 @@
     },
     {
       "id": "CLM-7000",
-      "wording": "Most social apps open their doors at 13",
+      "wording": "Check each app’s age rules before 13",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -34319,7 +34335,7 @@
     },
     {
       "id": "CLM-7001",
-      "wording": "Many mainstream social apps set 13 as their minimum age, so new accounts tend to arrive quickly.",
+      "wording": "Many mainstream social apps set 13 as their minimum age today.",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -34766,6 +34782,23 @@
         "We’ve reviewed the rules",
         "Not now"
       ]
+    },
+    {
+      "id": "CLM-7025",
+      "wording": "Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-1813",

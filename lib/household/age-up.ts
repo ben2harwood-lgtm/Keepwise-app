@@ -28,9 +28,9 @@ export const bandPack = (band: AgeBand) => `/library/age/${band}`;
 export const AGE_UP: Record<Threshold, AgeUpCard> = {
   13: {
     threshold: 13, band: "13-14",
-    title: "Most social apps open their doors at 13",
+    title: "Check each app’s age rules before 13",
     lines: [
-      "Many mainstream social apps set 13 as their minimum age, so new accounts tend to arrive quickly. Check each app’s own current age rules first.",
+      "Many mainstream social apps set 13 as their minimum age today. Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them. Check each app’s own current age rules first.",
       "Move from setting the rules to agreeing them together, and keep being the calm person they come to.",
       "Make sure every app they join holds their real date of birth, because teen settings depend on it.",
     ],

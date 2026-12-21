@@ -143,7 +143,7 @@ describe("carer and two-home views", () => {
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("carer brief");
   });
 
-  it("prints tonight's brief without names, numbers, the word itself or emergency wording", () => {
+  it("prints tonight's brief without names, numbers or the word itself, with 999 only as the danger step", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
     const page = brief(markDone(timed(family()), "codeword", 1, day));
     expect(page).toContain("Carer brief · School night");
@@ -153,11 +153,12 @@ describe("carer and two-home views", () => {
     expect(page).toContain("The dinner table");
     expect(page).toContain("Child 1 · Age 11 to 12 Devices: iPhone, Nintendo Switch Phone charges overnight in the kitchen.");
     expect(page).toContain("We have a family code word.");
-    expect(page).toContain("Never say the word first.");
+    expect(page).toContain("Stop and call us back on a number written on this sheet.");
+    expect(page).toContain("call 999 first");
     expect(page).toContain(`${GIVER} Write their name and number here Co-parent`);
-    expect(page).toContain("If something feels wrong, stop and call the parent on a number written on this sheet.");
+    expect(page).toContain("If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.");
     expect(page).toContain("You don't need to look through anyone's phone or messages.");
-    expect(page).not.toMatch(FORBIDDEN);
+    expect(page.replace("If anyone is in immediate danger or badly hurt, call 999 first.", "")).not.toMatch(FORBIDDEN);
     expect(page).not.toMatch(/href=|https?:|\b\d{5,}\b/);
     expect(page).not.toMatch(/\bYou\b(?! don't)|your child/);
   });

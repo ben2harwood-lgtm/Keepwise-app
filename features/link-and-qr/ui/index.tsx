@@ -109,7 +109,7 @@ export default function LinkAndQrScreen() {
 
   return (
     <div className={styles.preview}>
-      <p>An adult runs this check. If a young person brings you a link or a QR code, look at it together here.</p>
+      <p>An adult runs this check. If a young person shows you a link or a QR code, ask them not to open it yet, then look at it together here.</p>
       <section aria-labelledby="t2-address">
         <h2 id="t2-address">Compare a web address</h2>
         <form className={styles.fields} onSubmit={compare}>

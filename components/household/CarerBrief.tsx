@@ -70,7 +70,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
     <div className={styles.briefPart}>
       <h3 className={styles.h3}>Family code word</h3>
       <p className={styles.briefLine}>{brief.codeWord
-        ? "We have a family code word. If a call or message says it’s from us and asks for something unusual, ask for the word. Never say the word first."
+        ? "We have a family code word. If a call or message says it’s from us and asks for something unusual, don’t act on it. Stop and call us back on a number written on this sheet."
         : "We haven’t agreed a family code word yet. If a call or message says it’s from us and asks for something unusual, call us back first."}</p>
     </div>
 
@@ -81,7 +81,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       </dl>
     </div>
 
-    <p className={styles.briefBig}>If something feels wrong, stop and call the parent on a number written on this sheet.</p>
+    <p className={styles.briefBig}>If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.</p>
     <p className={`${styles.briefLine} ${styles.muted}`}>We’d always rather you called.</p>
   </section>;
 }
