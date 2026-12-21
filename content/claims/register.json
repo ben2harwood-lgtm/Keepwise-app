@@ -10653,11 +10653,11 @@
     },
     {
       "id": "CLM-2958",
-      "wording": "Deleting an AI app may not end its access to the accounts you connected to it.",
+      "wording": "Disconnect each account in the AI app’s settings before you delete the app. Some services need you to remove access on their side too.",
       "sources": ["lib/academy/tracks-privacy-ai.ts"],
       "surfaces": ["/library/academy/adults"],
       "kind": "sources",
-      "evidence": "Hedged wording (“may”). I read the repo source record content/sources/14/SRC-14-OPENAI-APPS.json (consulted 2026-11-27: disconnecting apps closes future access and past chats and files are managed separately) but did NOT open its page (https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) on 2026-12-18. The same pattern for billing is confirmed on a different page (CLM-2953). Ben or a reviewer should open the page before approval.",
+      "evidence": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt read in full in a browser 2026-12-21: “Disconnecting stops future access through that account.” For iCloud, disconnecting does not revoke the app-specific password at Apple. The page does not say what deleting the app does, so the wording makes no claim about it.",
       "scope": "Adults, “What an AI helper may do”. General caution, not a statement about any one provider.",
       "owner": "KW-EDU-L3",
       "status": "pending-ben",

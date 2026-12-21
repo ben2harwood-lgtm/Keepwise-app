@@ -257,7 +257,7 @@ export const L3_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "Stopping for good", lead: "A week later you’re done with the helper. You delete the app from your phone. Is it finished?", options: [
       ok("Not yet. Remove it from each account I linked, then delete the app", "Yes. Taking back each permission is the part that ends the access."),
-      no("Yes. No app on my phone means it has no way in to my accounts any more", "Deleting an AI app may not end its access to the accounts you connected to it. Look in each account’s connected apps list."),
+      no("Yes. No app on my phone means it has no way in to my accounts any more", "Taking an app off your phone isn’t the same as disconnecting it. Disconnect each account in the AI app’s settings before you delete the app. Some services need you to remove access on their side too."),
       hmm("Change the email password too", "A new password is a good idea. It may not remove the helper’s connection. Look in the account’s connected apps list as well."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Say to another adult the four permissions, and which one you would never hand over. Then finish: “If an AI helper asks for more access, then I ...” Listener: ask “what is the worst it could do?”", example: ["Example: “If an AI helper asks for more access, then I give it the least it needs, and I never let it spend or send without me.”"] },
