@@ -50,6 +50,8 @@
   },
   "darkRoutes": {
     "$comment": "Pages built dark behind a default-off flag: they answer 404 even in the gate's LAUNCH_ALL=1 build. The gate checks only that each answers 404 in every view. Each needs a reason naming the flag, and must not be on the launch list (lib/launch.ts). A listed route that serves a page, or is on the launch list, fails: take it off when it is released. A key ending in / covers only the pages below it. Tier 1, unlike notYetGated.",
+    "/library/app-cards": "App cards are built dark behind APP_CARDS_PREVIEW (off by default; the page returns 404 until Ben releases it), so there is nothing to check yet.",
+    "/member-example": "Member example page: closed by approvedForRelease = false in app/member-example/page.tsx until Ben releases it, and not on the launch list.",
     "/library/advanced": "The advanced library landing page is built dark behind ADVANCED_LIBRARY_PREVIEW (off by default; it returns 404 until Ben releases it), so there is nothing to check yet.",
     "/library/advanced/": "Advanced library tracks are built dark behind ADVANCED_LIBRARY_PREVIEW (off by default; the pages return 404 until Ben releases them), so there is nothing to check yet."
   },

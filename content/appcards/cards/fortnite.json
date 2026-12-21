@@ -1,0 +1,61 @@
+{
+  "slug": "fortnite",
+  "name": "Fortnite",
+  "kind": "game",
+  "whatItIs": "An online game with voice and text chat, AI characters and an in-game currency, V-Bucks. Its controls sit in the player's Epic Games account.",
+  "whoUsesIt": "Children and teens on consoles, computers and phones. Younger players may have a cabined account, where some features stay off until a parent agrees.",
+  "settings": [
+    {
+      "name": "Parental controls PIN",
+      "where": "Epic account website, Parental Controls",
+      "what": "A PIN only you know. You can also ask for a daily email when settings change.",
+      "sources": ["epic-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Voice and text chat permissions",
+      "where": "Parental Controls",
+      "what": "Epic Voice Chat Permission and Epic Text Chat Permission set who your child can speak and type to. Filter Mature Language filters swearing in text chat. Require a PIN to Add Friends means you approve each new friend.",
+      "sources": ["epic-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "AI features",
+      "where": "Parental Controls",
+      "what": "Allow Voice and Written Communication with AI Features controls whether your child can talk to AI characters in the game.",
+      "sources": ["epic-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Spending PIN and paid random items",
+      "where": "Parental Controls",
+      "what": "Require a PIN for Epic Games Payments covers real-money payments through Epic. Allow Paid Random Items decides whether V-Bucks can go on items where you do not know what you will get. Console and app store payments go through that store's approvals.",
+      "sources": ["epic-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Time limits",
+      "where": "Parental Controls",
+      "what": "A daily limit for Fortnite, or separate limits for playing and creating, and whether your child can ask for more time.",
+      "sources": ["epic-parental-controls"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Who do you talk to when you play, and do you know them offline?",
+    "If someone offers free V-Bucks or asks for a code, what will you do?",
+    "What daily time limit feels fair to you?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "epic-parental-controls",
+      "title": "Epic Games: parental controls",
+      "publisher": "Epic Games",
+      "url": "https://safety.epicgames.com/parental-controls",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/fortnite-settings.mdx"
+    }
+  ]
+}

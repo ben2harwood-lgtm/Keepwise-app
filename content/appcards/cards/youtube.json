@@ -1,0 +1,54 @@
+{
+  "slug": "youtube",
+  "name": "YouTube",
+  "kind": "video",
+  "whatItIs": "Videos, Shorts and live streams from anyone who uploads, with comments and recommendations.",
+  "whoUsesIt": "Children under 13 can use a supervised account managed from Google Family Link, or the separate YouTube Kids app. Teens from 13 to 17 can link a supervised teen account with a parent.",
+  "settings": [
+    {
+      "name": "Content setting for a supervised account (under 13)",
+      "where": "Family Link app, your child, Controls, Content restrictions, YouTube",
+      "what": "Choose what your child can watch. You can change it at any time.",
+      "sources": ["youtube-teen-supervision"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Supervised teen account (13 to 17)",
+      "where": "Linked from your account and your teen's",
+      "what": "Either of you can start it, both have to agree, and either can turn it off. Once linked you can see their channels and uploads, live streams, and how many comments and subscriptions they have.",
+      "sources": ["youtube-teen-supervision"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Shorts time",
+      "where": "Supervision settings",
+      "what": "Sets how long they can scroll Shorts.",
+      "sources": ["youtube-teen-supervision"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Take a break and bedtime reminders",
+      "where": "Settings",
+      "what": "Reminders to stop watching and at bedtime. Check they are on and the times suit your family.",
+      "sources": ["youtube-teen-supervision"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "What do you watch most on YouTube, and can you show me a channel you like?",
+    "If something upsetting comes up, will you close it and tell me?",
+    "If someone in the comments asks for money, a password, a photo or to move to another app, what will you do?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "youtube-teen-supervision",
+      "title": "YouTube Help: supervised teen account",
+      "publisher": "YouTube Help",
+      "url": "https://support.google.com/youtube/answer/15253498?hl=en-GB",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/youtube-settings.mdx"
+    }
+  ]
+}
