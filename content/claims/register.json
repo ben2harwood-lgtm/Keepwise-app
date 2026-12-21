@@ -9712,6 +9712,7 @@
       "id": "CLM-1440",
       "wording": "In a listening test, people missed some computer-generated speech even after hearing examples.",
       "lines": [
+        "The fakes were generic computer voices made from public recordings, not copies of someone the listener knew.",
         "This test cannot tell us how well people spot newer tools or a real scam call.",
         "Family suggestion — Call back on a number you already know before sending money."
       ],
@@ -9768,7 +9769,7 @@
     },
     {
       "id": "CLM-1441",
-      "wording": "Adults correctly identified 73% of the computer-generated speech clips they heard.",
+      "wording": "When they heard one clip at a time, adults spotted 73% of the computer-generated clips and judged 70% of all clips correctly. When each fake was paired with the real recording, they picked it out 86% of the time.",
       "sources": [
         "content/research/library/money.json"
       ],
@@ -9782,7 +9783,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
-      "evidence": "mai-2023-speech-deepfakes#fig1 | Mai KT, Bray S, Davies T, Griffin LD (2023). Warning: Humans cannot reliably detect speech deepfakes. PLOS ONE. doi:10.1371/journal.pone.0285333 | Abstract | Denominator: Synthetic speech clips presented to 529 adult listeners. | Astra source review, 20 December 2026. Pending Ben’s check.",
+      "evidence": "mai-2023-speech-deepfakes#fig1 | Mai KT, Bray S, Davies T, Griffin LD (2023). Warning: Humans cannot reliably detect speech deepfakes. PLOS ONE. doi:10.1371/journal.pone.0285333 | Results, Tables 3 and 4 (full text in PMC) | Denominator: 2,522 computer-generated clips heard one at a time; 529 adult listeners took part in total. | Astra source review, 20 December 2026. Pending Ben’s check.",
       "lines": [
         "The volunteers rated recorded clips in a test, away from the pressures of a real call."
       ]

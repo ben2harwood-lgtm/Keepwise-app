@@ -1252,7 +1252,8 @@
       "venue": "PLOS ONE",
       "caveats": [
         "This test cannot tell us how well people spot newer tools or a real scam call.",
-        "Family suggestion — Call back on a number you already know before sending money."
+        "Family suggestion — Call back on a number you already know before sending money.",
+        "The fakes were generic computer voices made from public recordings, not copies of someone the listener knew."
       ],
       "verified": {
         "exists": "crossref",
@@ -1262,27 +1263,27 @@
       "claims": [
         {
           "id": "mai-2023-speech-deepfakes-1",
-          "statement": "Adults correctly identified 73% of the computer-generated speech clips they heard.",
+          "statement": "When they heard one clip at a time, adults spotted 73% of the computer-generated clips and judged 70% of all clips correctly. When each fake was paired with the real recording, they picked it out 86% of the time.",
           "question": "How big is fraud, and what helps people avoid it?",
           "population": "Adult listeners over 18 recruited through Prolific",
           "geography": "Not stated in the abstract",
           "period": "Published 2023",
-          "locator": "Abstract",
+          "locator": "Results, Tables 3 and 4 (full text in PMC)",
           "sourceVersion": "Version of record, PLOS ONE, 2023-08-02",
           "checks": [
             {
               "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
+              "on": "2026-12-21",
+              "result": "corrected",
+              "note": "Checked against the full text in PMC (Results, Tables 3 and 4). 73% is the share of fakes spotted in the one-clip test; overall accuracy there was 70.35%, and 85.59% in the paired test."
             }
           ],
           "ben": null,
-          "denominator": "Synthetic speech clips presented to 529 adult listeners",
+          "denominator": "2,522 computer-generated clips heard one at a time; 529 adult listeners took part in total",
           "figure": {
             "value": 73,
             "unit": "%",
-            "of": "of synthetic speech clips identified"
+            "of": "of computer-generated clips spotted when heard one at a time"
           },
           "certainty": "limited",
           "certaintyWhy": "The volunteers rated recorded clips in a test, away from the pressures of a real call."
