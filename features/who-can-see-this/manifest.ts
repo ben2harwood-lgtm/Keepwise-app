@@ -4,7 +4,7 @@ export const manifest = {
   id: "KW131",
   slug: "who-can-see-this",
   title: "Who can see this?",
-  audience: ["adult", "teen"],
+  audience: ["adult"],
   jobToBeDone: "Practise choosing who can open a fictional file and spot a sharing mismatch.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"] }],
   mode: "guide",

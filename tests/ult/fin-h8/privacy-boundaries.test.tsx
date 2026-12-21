@@ -9,13 +9,12 @@ describe("FIN-H8 practice boundaries", () => {
   it("shows the own-account and no-live-operation boundary before any choice, including print", () => {
     const html = renderToStaticMarkup(<PrivacyReviewScreen />);
     expect(html.indexOf("Draft adult practice")).toBeLessThan(html.indexOf("Choose a review"));
-    expect(html).toContain("your own public exposure");
-    expect(html).toContain("Do not inspect another person, trace an identity from a face, scan, contact a provider or change a real setting");
-    expect(html).toContain("Version and availability may be unknown");
-    expect(html).toContain("a permission is denied, or you are offline");
-    expect(html).toContain("Removal is not guaranteed");
+    expect(html).toContain("your own account, public page or a device you manage, never another person’s");
+    expect(html).toContain("A tick records your choice only: it changes no setting, and removal may not happen.");
     // These limits precede the no-print selection so a printed plan retains them.
-    expect(html.indexOf("Removal is not guaranteed")).toBeLessThan(html.indexOf('class="'));
+    expect(html.indexOf("removal may not happen")).toBeLessThan(html.indexOf('class="'));
+    // 2026-12-21: house ban on "guaranteed" (review batch E).
+    expect(html).not.toMatch(/guarantee/i);
     expect(html).not.toMatch(/<(?:input|textarea|form)\b/);
   });
 
@@ -26,8 +25,10 @@ describe("FIN-H8 practice boundaries", () => {
       expect(findReview(id)?.applies).toContain("unknown here");
     }
     for (const id of ["publisher", "search-result"]) {
-      expect(findReview(id)?.limits).toContain("Removal is not guaranteed");
+      expect(findReview(id)?.limits).not.toMatch(/guarantee/i);
     }
+    expect(findReview("publisher")?.limits).toContain("The organisation decides whether to remove it");
+    expect(findReview("search-result")?.limits).toContain("Google decides what qualifies");
   });
 
   it("can return a manual completion to unknown or pending without changing another review", () => {

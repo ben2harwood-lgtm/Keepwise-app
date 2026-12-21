@@ -79,7 +79,7 @@ export default function PhotoCleaner() {
     <p role="status">{loading ? "Opening the image…" : ""}</p>
     {error && <p role="alert">{error}</p>}
     {photo && <PhotoEditor key={generation.current} {...photo} />}
-    {(photo || loading || error) && <button type="button" onClick={clearPhoto}>
+    {(photo || loading || error) && <button type="button" className="button button-secondary" onClick={clearPhoto}>
       Clear photo and edits
     </button>}
   </div>;

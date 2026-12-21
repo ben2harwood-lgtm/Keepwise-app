@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useId, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { ResultCard } from "../../_kit/result";
@@ -23,8 +24,7 @@ export default function PrivacyReviewScreen() {
   }
 
   return <>
-    <p><strong>Draft adult practice · fictional choices only.</strong> Rehearse a review of your own account, your own public exposure or a device you own and manage. Do not inspect another person, trace an identity from a face, scan, contact a provider or change a real setting during this practice. No credentials are needed.</p>
-    <p>Version and availability may be unknown. If the model, version, account or region differs, a permission is denied, or you are offline, leave the step as unavailable or unknown. Official pages need a connection; this checklist cannot check them or your settings. A manual tick records your choice, not a changed setting or a successful removal. Removal is not guaranteed.</p>
+    <p><strong>Draft adult practice · fictional choices only.</strong> Rehearse a review of your own account, public page or a device you manage, never another person’s. A tick records your choice only: it changes no setting, and removal may not happen.</p>
     <div className={styles.selection + " no-print"}>
       <p>Try the checklist with a fictional setup. Choose only options here. Keep account names, places and device details out of the checklist.</p>
       <label htmlFor={inputId}>Choose a review</label>
@@ -63,12 +63,12 @@ export default function PrivacyReviewScreen() {
         })}
       </ul>
     </section>}
-    {!review && !items.length && <p className="no-print">For the existing guides, see the <a href="/library/playbooks/privacy-footprint">digital footprint guide</a> and the <a href="/library/playbooks/room-by-room">room-by-room setup guide</a>.</p>}
+    {!review && !items.length && <p className="no-print">For the existing guides, see the <Link href="/library/playbooks/privacy-footprint">digital footprint guide</Link> and the <Link href="/library/playbooks/room-by-room">room-by-room setup guide</Link>.</p>}
     {items.length > 0 && <ResultCard
       title="Your review plan"
       examined="The checklist choices made on this page."
       observations={complete.map((item) => ({ id: item.id, mode: "self-reported", text: `${item.title} · ${item.reviewTitle}` }))}
-      unknown="The underlying settings, provider access and outcomes are unknown to this tool. Removal is not guaranteed. For removal requests, check the original page and the search result separately."
+      unknown="The underlying settings, provider access and outcomes are unknown to this tool. Removal may not happen. For removal requests, check the original page and the search result separately."
       next={remaining.length ? <ul className={styles.remaining}>
         {remaining.map((item) => <li key={item.id}>
           <span>{item.title} · {item.reviewTitle}</span>
