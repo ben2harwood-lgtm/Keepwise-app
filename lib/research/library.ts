@@ -115,6 +115,8 @@ export interface Source {
   country?: string;
   /** One plain sentence, no figures: what this source found or says. */
   headline?: string;
+  /** Editorial advice for families, separate from the study's findings. */
+  keepwiseSuggestion?: string;
   /** Claim id for the card's big number. */
   keyClaim?: string;
   /** "Orben A, Przybylski AK" style; organisations by name. */

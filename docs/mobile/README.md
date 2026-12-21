@@ -41,7 +41,7 @@ Turning the setting off or back on requires device authentication.
   credential fallback, no credential, setting changes, cold start, direct and in-site navigation, Back,
   switching away for 299 and 300 seconds on the dashboard and household page, and the app switcher image.
   Verify that the card hides on leaving, and reach offline contacts from home and from the lock screen.
-  Hold CLM-4173 through CLM-4188 for Ben and require independent Tier 2 review.
+  Hold CLM-8800 through CLM-8815 for Ben and require independent Tier 2 review.
 
 ## The share-a-screenshot contract (agreed with Team 5, PR 41)
 
