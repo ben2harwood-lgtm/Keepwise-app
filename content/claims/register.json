@@ -10385,7 +10385,7 @@
     },
     {
       "id": "CLM-2870",
-      "wording": "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others.",
+      "wording": "Yes. Even a voice note sent in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
