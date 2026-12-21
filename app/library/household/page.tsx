@@ -7,6 +7,7 @@ import { HouseholdApp } from "../../../components/household/HouseholdApp";
 import { HouseholdSync } from "../../../components/sync/HouseholdSync";
 import { syncLive, syncPaused } from "../../../lib/sync/switch";
 import { shouldServe } from "../../../lib/launch";
+import { childCardShown } from "../../../lib/household/kids";
 import { HouseholdWithSlices } from "../../../features/household-data/ui/household-with-slices";
 import { YearlyRecheckCard } from "../../../components/recheck/YearlyRecheckCard";
 import { yearlyRecheckData } from "../../../lib/recheck/load";
@@ -20,7 +21,8 @@ export default async function HouseholdPage() {
   const recheck = await yearlyRecheckData();
   return <MemberFrame title="Your household">
     <HouseholdSync baseSchema={schema} enabled={syncOn} />
-    <HouseholdApp baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)} />
+    <HouseholdApp baseSchema={schema} syncOn={syncOn} syncPaused={syncPaused()} corrections={shouldServe("/trust/corrections", process.env.LAUNCH_ALL)}
+      childCard={childCardShown()} />
     {recheck && <YearlyRecheckCard baseSchema={schema} changed={recheck.changed} email={recheck.email} />}
     <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
     <HouseholdWithSlices schema={schema} facts={{ apps, pairings, steps }} courses={courses} tools={tools} />

@@ -431,7 +431,7 @@ it("keeps build notes off the public pages and lists the launch conditions the w
 
 it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
   fixture();
-  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
   const { claims } = await import("../content/claims/register.json");
   const ids = ["CLM-1000", "CLM-1001"];
   const copy = claims.filter(c => ids.includes(c.id));

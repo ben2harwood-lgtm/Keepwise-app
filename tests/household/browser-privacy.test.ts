@@ -6,6 +6,8 @@ import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
 import * as sync from "../../lib/sync/client";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { startMap, setFamilyTime, splitHousehold } from "../../lib/household/state";
 import { browserSession } from "../../lib/household/browser-session";
 
 const session = vi.hoisted(() => vi.fn());
@@ -212,4 +214,22 @@ describe("shared browser", () => {
     expect(() => readBackup(schema)).toThrow();
     expect(saveLesson).toThrow();
   });
+});
+
+it("excludes legacy helper lists and personal routines from both backup formats without rewriting local choices", async () => {
+  await signIn("a");
+  const day = "2026-12-11";
+  const family = setFamilyTime(startMap({ adults: [], children:["11-12"], older:[] }, day), "weekend", "21:00");
+  const [map] = splitHousehold(family);
+  Object.assign(map.people[1], {trusted:["teacher"], routine:{weekend:"22:00"}});
+  const stored = JSON.stringify({"household-map":map});
+  window.localStorage.setItem(MEMBER_SLICES_KEY, stored);
+  const full = {...schema, sliceReaders};
+  const plain = readBackup(full);
+  expect(JSON.stringify(plain)).not.toMatch(/trusted|teacher|routine|22:00/);
+  expect(JSON.stringify(plain)).toContain("21:00");
+  expect(await openBackup(await sealBackup(plain),full)).toEqual(plain);
+  expect(window.localStorage.getItem(MEMBER_SLICES_KEY)).toBe(stored);
+  await signIn("b");
+  expect(readBackup(full)).toEqual(emptyBackup(full));
 });

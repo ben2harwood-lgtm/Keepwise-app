@@ -187,7 +187,7 @@ describe("a phone replaced later on completion day", () => {
   it("is kept and offered once the 30-day window passes", () => {
     const map = family("2027-01-15");
     const done = finishRecheck(map, null, "2028-02-20");
-    const later = replacePhone(map, "p3", "android-phone", "2028-02-20");
+    const later = replacePhone(map, "p3", "iphone", "2028-02-20");
     const today = recheckState(later, done, "2028-02-20");
     expect(today.due).toBe(false);
     expect(today.reasons).toContain("device");
