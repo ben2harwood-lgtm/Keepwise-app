@@ -1,9 +1,16 @@
 import React from "react";
 import styles from "./academy.module.css";
 
-/** What an adult says if something real comes up, and where to go. The same words on every academy page. */
+/**
+ * What an adult says and does if something real comes up. The same words on every academy page, and the same words
+ * as the course (components/course/Disclosure.tsx in PR 349). Once that merges, render that component here instead.
+ */
+const SAY = "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”";
+const DO = "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.";
+const HELP = "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111. If someone is in danger now, call 999.";
+
 export function SomethingReal() {
   return <p id="if-something-real" tabIndex={-1} className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>
-    If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, call 999. See <a href="/emergency">what to do now</a>.
+    {SAY} {DO} {HELP} <a href="/emergency">See what to do now</a>.
   </p>;
 }

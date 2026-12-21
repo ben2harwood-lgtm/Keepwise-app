@@ -53,7 +53,7 @@ describe("advanced library: session page", () => {
       const paper = html.slice(html.indexOf('id="on-paper"'));
       expect(paper.indexOf(s.scene.lead), s.id).toBeGreaterThan(-1);
       expect(paper.indexOf(s.summary), s.id).toBeGreaterThan(paper.indexOf(s.scene.lead));
-      expect(html.includes("Thank you for telling me. We can stop."), s.id).toBe(track.id !== "ai-at-work");
+      expect(html.includes("Thank you for telling me. I’m listening. You did the right thing."), s.id).toBe(track.id !== "ai-at-work");
     }
   });
 });

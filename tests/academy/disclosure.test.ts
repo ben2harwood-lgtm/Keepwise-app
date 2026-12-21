@@ -26,7 +26,7 @@ describe("disclosure script on learning pages", () => {
   }
   it("keeps the shared academy wording exactly", () => {
     const text = renderToStaticMarkup(React.createElement(SomethingReal)).replace(/&#x27;/g, "'").replace(/<\/?p[^>]*>/g, "").trim();
-    expect(text).toBe("If a child tells you about something real, say: “Thank you for telling me. We can stop. Let's find someone who can help.” Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, call 999. See <a href=\"/emergency\">what to do now</a>.");
+    expect(text).toBe("If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111. If someone is in danger now, call 999. <a href=\"/emergency\">See what to do now</a>.");
   });
   it.each(shared)("%s shows the shared wording", (page) => {
     // The two item pages show it inside "Talk about it".

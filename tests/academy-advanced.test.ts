@@ -223,7 +223,8 @@ describe("advanced library routes", () => {
   it("carry the disclosure script wherever a child may be in the room", () => {
     const src = read(PAGES[2]);
     expect(src).toContain('const family = track.id !== "ai-at-work";');
-    for (const line of ["Thank you for telling me. We can stop.", "find someone who can help", "0800 1111", "/emergency"]) expect(src).toContain(line);
+    // The words live in the one shared component; tests/academy/disclosure.test.ts pins them.
+    expect(src).toContain("{family && <SomethingReal />}");
   });
 
   it("404 when the flag is off, then require library access, and are noindex", () => {

@@ -179,7 +179,7 @@ export const TEENS: AdvancedTrack = {
       "Say it as an if-then: “If someone asks for one of these, then I say I keep that private.”",
     ] },
     talk: ["How can you tell when an online friend is who they say they are?", "What would make it easier to tell a parent?"],
-    facilitator: "Adult: don’t run online friends down. Try “what do you like about playing with them?” If your teenager tells you about something real, say “thank you for telling me, we can stop”. Leave the rest of the session for another day.",
+    facilitator: "Adult: don’t run online friends down. Try “what do you like about playing with them?” Stop if your teenager tells you about something real, and say “thank you for telling me, I’m listening”. Leave the rest of the session for another day.",
   }, {
     id: "spending-in-apps", title: "Spending in apps and games", minutes: 8, claim: "CLM-1615",
     aim: "After this, you can work out the real cost of something in a game and check it against a plan before you pay.",

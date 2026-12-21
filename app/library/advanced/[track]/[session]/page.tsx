@@ -4,6 +4,7 @@ import { requireLibraryAccess } from "../../../../../lib/guard";
 import { MemberFrame } from "../../../../../lib/member/ui";
 import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
 import { SessionData, summaries } from "../../../../../components/course/SessionData";
+import { SomethingReal } from "../../../../../components/academy/SomethingReal";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { advancedCopy, advancedLibraryEnabled, findAdvancedSession, sessionRoute, sessionSteps } from "../../../../../lib/academy/advanced";
 import styles from "../../../../../components/academy/academy.module.css";
@@ -45,9 +46,7 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
         <ul className={styles.steps}>{session.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
         <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>{advancedCopy.talk}</p>
-        {family && <p id="if-something-real" tabIndex={-1} className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>
-          If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, call 999. See <a href="/emergency">what to do now</a>.
-        </p>}
+        {family && <SomethingReal />}
       </section>
       <p className={styles.small}>{advancedCopy.answers}</p>
       <PaperActivity title={session.title} steps={sessionSteps(session)} />
