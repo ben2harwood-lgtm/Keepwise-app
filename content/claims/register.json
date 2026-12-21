@@ -34386,7 +34386,7 @@
     },
     {
       "id": "CLM-7004",
-      "wording": "Make sure every app they join holds their real date of birth, because teen settings depend on it.",
+      "wording": "Check that each app they join has their real date of birth.",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -34471,7 +34471,7 @@
     },
     {
       "id": "CLM-7009",
-      "wording": "Adult accounts arrive at 18",
+      "wording": "Check what changes on each account at 18",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -34488,7 +34488,7 @@
     },
     {
       "id": "CLM-7010",
-      "wording": "Teen settings on most apps stop at 18, so their accounts start working like any adult’s.",
+      "wording": "On many apps, teen settings end at 18.",
       "sources": [
         "lib/household/age-up.ts"
       ],
@@ -34786,6 +34786,40 @@
     {
       "id": "CLM-7025",
       "wording": "Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7026",
+      "wording": "Many apps use it to decide which teen settings apply.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7027",
+      "wording": "Look at each account together before then.",
       "sources": [
         "lib/household/age-up.ts"
       ],

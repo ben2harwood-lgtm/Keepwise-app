@@ -32,7 +32,7 @@ export const AGE_UP: Record<Threshold, AgeUpCard> = {
     lines: [
       "Many mainstream social apps set 13 as their minimum age today. Draft UK rules would raise it to 16 for many social media services from May 2027, if Parliament approves them. Check each app’s own current age rules first.",
       "Move from setting the rules to agreeing them together, and keep being the calm person they come to.",
-      "Make sure every app they join holds their real date of birth, because teen settings depend on it.",
+      "Check that each app they join has their real date of birth. Many apps use it to decide which teen settings apply.",
     ],
   },
   16: {
@@ -46,9 +46,9 @@ export const AGE_UP: Record<Threshold, AgeUpCard> = {
   },
   18: {
     threshold: 18, band: "17-18",
-    title: "Adult accounts arrive at 18",
+    title: "Check what changes on each account at 18",
     lines: [
-      "Teen settings on most apps stop at 18, so their accounts start working like any adult’s.",
+      "On many apps, teen settings end at 18. Look at each account together before then.",
       "Agree what, if anything, stays shared in your household plan once they turn 18.",
       "Help them set up two-step sign-in and their own way back into their main account.",
     ],
