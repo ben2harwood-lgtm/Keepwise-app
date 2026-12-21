@@ -112,16 +112,28 @@ Google Play Data safety:
 
 ## 7. Critical path to a late-January launch
 
-Submission target **Mon 18 Jan**, approval by about **Fri 22 Jan**, public launch **week of 25 Jan**.
+**Learn Apple's 3.1.1 answer early.** Submit the real App Store version as soon as sign-in is live, with
+"Manually release this version" selected. An approved version waits in Pending Developer Release, with no expiry
+(Apple emails a reminder after 30 days), until Ben presses Release This Version; it can take up to 24 hours to
+appear. A later build (widgets, final screenshots) is a new submission and needs another review, usually 1 to 3
+days. TestFlight external review is no substitute: Apple describes it only as a review of builds for external
+testers, and developers report it is lighter than App Store review, so a pass there doesn't tell us how
+App Review will apply 3.1.1.
+
+Early submission **Wed 6 Jan** (manual release), verdict by about **Fri 8 Jan**. If 3.1.1 is refused, build
+Plan B 8 to 15 Jan and resubmit by **Fri 15 Jan**. Final build submission **Mon 18 Jan** either way,
+approval by about **Fri 22 Jan**, release and public launch **week of 25 Jan**.
 
 | Date | Must be done | Threat |
 | --- | --- | --- |
 | Tue 22 Dec | Apple verification (passport route) | If Apple needs a callback or more ID, every Apple step waits |
 | Wed 23 Dec | Google Play ID and trader verification submitted | Google can take several working days; holidays slow both |
-| 26 to 31 Dec | A2 to A6 merged (bridge back 26 Dec; Gemini checks A3) | Codex/Astra out until 26 Dec; CI queue 40 to 60 min per push |
+| 26 to 31 Dec | A2, A3, A4, A6 merged (bridge back 26 Dec; Gemini checks A3) | Codex/Astra out until 26 Dec; CI queue 40 to 60 min per push |
 | Fri 1 Jan | Signing set up (step 3) and first TestFlight/Play builds | Needs steps 1 and 2 done |
-| Tue 5 Jan | Sign-in live on keepwise.uk for the reviewer account; privacy record filled; deletion verified | The paid opening review is 8 Jan; without sign-in the app's plan, course and deletion can't be reviewed |
-| Fri 8 Jan | Ben's decision on 3.1.1 Plan A or B | Plan B (in-app purchase) adds about a week of build and review |
-| Mon 11 Jan | Device test passed on iPhone, iPad, Android | Needs Ben's devices |
+| Tue 5 Jan | Sign-in live on keepwise.uk for the reviewer account; privacy record filled; deletion verified | Without sign-in the plan, course and deletion can't be reviewed, so the early verdict slips |
+| Wed 6 Jan | Early App Store submission, manual release; Play internal testing | Needs App Privacy answers and the reviewer account |
+| Fri 8 Jan | Apple's verdict on 3.1.1; Ben picks Plan B only if refused | Plan B (in-app purchase or hiding paid content) needs about a week |
+| Mon 11 Jan | Device test passed on iPhone, iPad, Android; A5 widgets merged | Needs Ben's devices |
 | Wed 13 Jan | Final screenshots, listing claims approved | |
-| Mon 18 Jan | Submit both | A 3.1.1 or 4.2 rejection costs 3 to 10 days |
+| Mon 18 Jan | Final builds submitted on both stores | A 4.2 or other rejection costs 3 to 10 days |
+| Week of 25 Jan | Ben releases both | |
