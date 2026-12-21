@@ -74,12 +74,12 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
           {shown === "none" && !sales && (
             <div data-members-only>
               <p>Been invited? <Link className="button button-primary" href="/founding">Use your Founding Families code</Link></p>
-              <p className="fine">Membership can&apos;t be bought here at the moment.</p>
+              <p className="fine">Membership can’t be bought here at the moment.</p>
             </div>
           )}
           {shown === "none" && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
           {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {shown === "ended" && !sales && <p>Your free year has ended. Membership can&apos;t be bought here at the moment.</p>}
+          {shown === "ended" && !sales && <p>Your free year has ended. Membership can’t be bought here at the moment.</p>}
           {email && shown === "none" && <p><Link href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>

@@ -14689,6 +14689,183 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
+      "id": "CLM-5501",
+      "wording": "Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5502",
+      "wording": "Your free year has ended. Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "components/LibraryLocked.tsx shows it only when an adult's access has ended in the members release.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5503",
+      "wording": "A free year of KeepWise Family, from Ben, for the families who help shape it.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "supabase/migrations/kw_founding_families.sql grants 12 months with no payment row; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only. Closed unless FOUNDING_FAMILIES=1.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5504",
+      "wording": "It ends by itself and will never charge you.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding",
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "kw_founding_grants holds no card, price or renewal; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5505",
+      "wording": "Your code is in the message Ben sent you. It works once.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding refuses a second use; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5506",
+      "wording": "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5507",
+      "wording": "It covers your household: adults you link to your KeepWise household get the same free year while they stay linked.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kws_household_window covers linked adults while they stay linked; tests-db/founding.test.ts (household flow).",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5508",
+      "wording": "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5509",
+      "wording": "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5510",
+      "wording": "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5511",
+      "wording": "No one is paid and nobody has to promote anything. You can stop at any time by emailing hello@keepwise.uk.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-3421",
       "wording": "App stores now list AI chat apps alongside the games.",
       "sources": [
