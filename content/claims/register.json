@@ -6060,7 +6060,7 @@
           ]
         },
         {
-          "fingerprint": "dd6796190dd1b38183b479c440f2f9bb61f99d307cccb59ae1e1d2f000b38321",
+          "fingerprint": "cf2f0f34e002e3f66901ce1f9a031bfd68eab649715e9083d1303a98a0da62c9",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -7006,7 +7006,7 @@
             "Ask Mum to call the number she had",
             "The same person could say yes. Which number did Mum have yesterday?",
             "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?",
-            "Mum can check on the number she already had, from another phone, or after waiting at least 10 to 15 minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
+            "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
             "Sunday plans Made up. Gran in the usual chat: Can you help me set up the photo app on Sunday? What do you do? Refuse because she mentioned an app. Tell Gran when I can help. Ask for her photo-app password first.",
             "Made up · Gran in the usual chat",
             "Can you help me set up the photo app on Sunday?",
@@ -7196,7 +7196,7 @@
             "· “Most” is a guess. The photo shows one pot. What can you read in it? Try again.",
             "· The same person could say yes. Which number did Mum have yesterday? Try again.",
             "· Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
-            "· Mum can check on the number she already had, from another phone, or after waiting at least 10 to 15 minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
+            "· Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
             "· Is Gran asking for a password or a time to meet? Try again.",
             "· You can arrange a time. Gran hasn’t asked for any account details. Continue.",
             "· You don’t need it to set up the app together. Gran can sign in herself on Sunday. Try again.",
@@ -11829,7 +11829,7 @@
           ]
         },
         {
-          "fingerprint": "cc072c6e99b76e1e878b2af96ca440874bfb201143874ae5a5efee2b56087a9f",
+          "fingerprint": "47edb50385a12442f78dfade73c5328c114be226bde7a5b677a46c7dd9de590a",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -11930,7 +11930,7 @@
                 "Let’s try that choice again. It wants money, fast, through its own link.",
                 "A new page could ask for money.",
                 "Close it and check the parcel another way.",
-                "What if someone had already tapped it or paid? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+                "What if someone had already tapped it or paid? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Fresh case",
@@ -12995,7 +12995,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "43143dc6019ca21daf731ad330b831f9bdf6a7490dc68079c0aed239967de59c",
+          "coreFingerprint": "41da8860dcb8465fa4ca68c554c89ad5c9d67b5227313f1479d940c04e372e04",
           "coreOnly": [
             {
               "route": "together",
@@ -14315,7 +14315,7 @@
           ]
         },
         {
-          "fingerprint": "d1e8180bba499f5bc26de8e9c965aa611b2ef73ac9d2b3b4152c53fc37be5c9b",
+          "fingerprint": "9243b42ba7fc43553a786049394fd0f40de0ca6559f72deaed6514034cc763e9",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14448,7 +14448,7 @@
                 "“Share it so more people can help.”",
                 "Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
                 "More people see the appeal.",
-                "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+                "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
                 "Which details did you agree?",
                 "Compare the plan with what you agreed before the message.",
                 "Case 5: The pool notice",
@@ -15781,7 +15781,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "0da03532884959afb35ab28a8b361e6574c8612987fed76971de29e299a926dc",
+          "coreFingerprint": "20b6b49f30aa40dc458506e51d84de5458482b1828dc6c072e7b49e4b3d9f326",
           "coreOnly": [
             {
               "route": "together",
@@ -42621,7 +42621,7 @@
     },
     {
       "id": "CLM-6361",
-      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask your grown-up to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -42640,7 +42640,7 @@
     },
     {
       "id": "CLM-6364",
-      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Tell a grown-up you trust now. Ask them to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device.",
+      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Tell a grown-up you trust now. Ask them to call the bank now from another phone. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t use the banking app on this device.",
       "sources": [
         "components/course/recovery.ts"
       ],

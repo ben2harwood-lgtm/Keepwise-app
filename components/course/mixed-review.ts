@@ -30,7 +30,7 @@ const rounds: Record<number, Case[]> = {
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
       retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?"),
-      ok("Ask Mum to call the number she had", "Mum can check on the number she already had, from another phone, or after waiting at least 10 to 15 minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
+      ok("Ask Mum to call the number she had", "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help me set up the photo app on Sunday?",
       hmm("Refuse because she mentioned an app", "Is Gran asking for a password or a time to meet?"),
