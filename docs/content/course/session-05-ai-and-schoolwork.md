@@ -91,7 +91,7 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 
 **Decide:** for each: OK to ask AI · ask a grown-up first · not OK.
 
-**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher." Asking is never wrong.
+**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher."
 
 **Write it down:** "At home, AI can help me ____. It doesn't ____." Then say the plan aloud: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
 
@@ -192,10 +192,11 @@ Already in the phone before today: Design technician and Design course leader.
 **The rules (coursework, also called non-examination assessment or NEA, under JCQ for GCSE, A level and other JCQ
 qualifications):**
 - Work submitted for assessment must be the student's own.
-- Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
-  their prompts and the AI's answers.
+- Check the awarding body’s rules and your task instructions. For permitted JCQ use, name the tool and the date it
+  generated the material. Hand in a fixed copy of your prompts and its replies, explain how you used them and include
+  your original if AI changed it.
 - JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. (Read on jcq.org.uk on 18 Dec 2026; the player says so and tells the learner to check their own school's rules.)
-- In Scotland, check your school's and exam body's rules.
+- For Qualifications Scotland assessments, check your subject rules.
 
 **Independent task (decide before any hint).** Four situations; for each the teen picks: fine · fine, and record it ·
 ask the teacher first · don't.
@@ -303,5 +304,4 @@ Already in the phone before today: Business tutor and Business class rep.
 ## Notes for reviewers
 
 - JCQ wording paraphrases the page checked 7 Dec 2026; recheck before publishing.
-- Scotland: Route C now tells families to check their school's and exam body's rules (the SQA's successor body
-  should be confirmed before naming it).
+- Scotland: Route C names Qualifications Scotland and tells families to check their subject rules.

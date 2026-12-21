@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { CARD_REPAIR, COLLECTION, DOOR, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
+import { CARD_REPAIR, CODE_REPAIR, COLLECTION, DETAILS_REPAIR, DOOR, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, KEY_REPAIR, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -17,7 +17,7 @@ const OPENING: Step[] = [
     message: { from: "New badge group", text: "We missed you off the order. Send a picture of your club card and we’ll add you." },
     options: [
       no("“Send the picture.”", "That gives someone you don’t know the details on your card.",
-        ["Strangers could see the card details.", "Put the card away and ask for help."]),
+        ["Strangers could see the card details.", "Put the card away and ask for help."], DETAILS_REPAIR),
       hmm("“Tell everyone it’s a trick.”", "You don’t know that. Who could help you work it out?",
         ["The club might hear a rumour.", "Hold off and ask who runs the group."]),
       ok("“Wait, can we get some help?”", "You can ask for help even if you don’t know who wrote it. The card stays put.",
@@ -108,7 +108,7 @@ export const ROUTES: readonly Route[] = [
           fine("Ignore it", "That works. Ignoring keeps the password private. Who could help check the account?",
             ["The offer might pop up again.", "Show a grown-up what you saw."]),
           no("Do it", "A password is a key to your game. Someone else could use it.",
-            ["Someone else could use your game.", "Leave it alone and get help."]),
+            ["Someone else could use your game.", "Leave it alone and get help."], LOGIN_YOUNG),
         ],
       },
       {
@@ -241,7 +241,7 @@ export const ROUTES: readonly Route[] = [
           ok("Keep my address; ask an adult", "Yes. The ask is where you live, from a prize you didn't enter for.",
             ["Your address stays private.", "You can work out what to do together."]),
           no("Send the address", "The ask is where you live.",
-            ["A stranger could learn where you live.", "Keep the address private and ask for help."]),
+            ["A stranger could learn where you live.", "Keep the address private and ask for help."], DETAILS_REPAIR),
           no("Reply that you'd rather collect it", "Replying keeps the sender talking and tells them your number works. Don't answer, and show an adult.",
             ["The sender asks where you are.", "Show an adult the message."]),
         ],
@@ -293,7 +293,7 @@ export const ROUTES: readonly Route[] = [
         title: "Which messages fit our plans?",
         body: [
           "Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do.",
-          "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
+          "If you can't tell, ask someone you trust, on a channel you already have. Asking someone you trust is a good move when you can’t tell. You never have to reply. If money, a login or private details have gone, get help now.",
         ],
       },
       {
@@ -376,7 +376,7 @@ export const ROUTES: readonly Route[] = [
           ok("Keep the key with me and ask the owner", "You can wait for clear instructions before handing over access. Shared a key photo or gate code, or a key already gone? Tell the owner straight away so they can check access, and don’t go to get it back alone.",
             ["The key stays in your pocket.", "You can check whether the handover changed."]),
           no("Put the key under the planter, as the message says", "Anyone who knows the spot could pick it up.",
-            ["Someone unexpected could collect the key.", "Keep it with you until the owner confirms the plan."]),
+            ["Someone unexpected could collect the key.", "Keep it with you until the owner confirms the plan."], KEY_REPAIR),
         ],
       },
       {
@@ -411,7 +411,7 @@ export const ROUTES: readonly Route[] = [
           hmm("\"I think it's a scam, so just ignore it and carry on playing your game\"", "Close, but help them check rather than just giving a verdict.",
             ["Your sibling might still wonder about the prize.", "Offer to look at the game’s help together."]),
           no("\"Go on then, it's a prize. Send it, and change your password afterwards in case it's a trick, just to be careful\"", "The ask is a password.",
-            ["Someone could use your sibling’s account.", "Keep the password private and check together."]),
+            ["Someone could use your sibling’s account.", "Keep the password private and check together."], CODE_REPAIR),
           ok("Don’t send a password in a message. Open the game’s own help with an adult.", "Keep the password private and check together.",
             ["Your sibling keeps the password private.", "You can read the help page side by side."]),
         ],
@@ -425,7 +425,7 @@ export const ROUTES: readonly Route[] = [
           ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
-            ["The details could go straight to the sender.", "Leave it closed and help find the card."]),
+            ["The details could go straight to the sender.", "Leave it closed and help find the card."], CARD_REPAIR),
           no("\"Reply to the text and ask the sender whether it's really the bank\"", "A reply goes to the same sender. Use a number you already have.",
             ["The text sender replies helpfully.", "Find the card and call the number on it."]),
         ],
@@ -488,7 +488,7 @@ export const ROUTES: readonly Route[] = [
           ...FIRST_STEPS,
           ID_SENT,
           LOCATION,
-          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. If they’re busy, ask another adult you trust. Try a different made-up case before looking at the answer.",
+          "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
       },

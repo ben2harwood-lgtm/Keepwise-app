@@ -79,7 +79,7 @@ const MAKER = "Maker check: on a pretend fact card, change one date. Ask your pa
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. You can use two sittings.",
+    how: "Sit side by side. The adult reads aloud.",
     steps: [
       {
         kind: "say",

@@ -1,7 +1,8 @@
+import { DETAILS_REPAIR, LOGIN_YOUNG } from "./recovery";
 import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
-const retry = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback });
+const retry = (label: string, feedback: string, repair?: string): Option => ({ label, outcome: "retry", feedback, ...(repair ? { repair } : {}) });
 
 type Case = Extract<Step, { kind: "choice" }>;
 export type MixedReview = { title: string; cases: Case[] };
@@ -29,7 +30,7 @@ const rounds: Record<number, Case[]> = {
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
       retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?"),
-      ok("Ask Mum to call the number she had", "Mum can check on the number she already had, from another phone or a clear line, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
+      ok("Ask Mum to call the number she had", "Mum can check on the number she already had, from another phone, or after waiting at least five minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help me set up the photo app on Sunday?",
       hmm("Refuse because she mentioned an app", "Is Gran asking for a password or a time to meet?"),
@@ -54,7 +55,7 @@ const rounds: Record<number, Case[]> = {
       fine("Ask the school office to confirm Friday", "That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.")),
     // 1B.7
     scene("The missing music", "Voice note from Nell", "I’ve lost my music. Send me your login so I can print it before lunch!",
-      retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?"),
+      retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?", LOGIN_YOUNG),
       ok("Keep my login private and ring Nell", "You can ring Nell on her saved number and help her find the music without giving anyone your login."),
       hmm("Tell Nell to ask the teacher for a new login", "That could help later. Right now you can ring Nell on her saved number and help her find the music.")),
     // 5A.9
@@ -87,7 +88,7 @@ const rounds: Record<number, Case[]> = {
     // 9B.4
     scene("Lost and found", "A number you don’t know", "I found your phone case at the park. What’s your address so I can drop it round?",
       ok("Keep my address private", "You can ask a trusted adult for help getting the case back without telling a stranger where you live."),
-      retry("Send my address to get it back", "That would tell a stranger where you live. Who could help instead?"),
+      retry("Send my address to get it back", "That would tell a stranger where you live. Who could help instead?", DETAILS_REPAIR),
       hmm("Wait and see if they message again", "Waiting is fine, but you may still want the case. A trusted adult can help you without anyone being told where you live.")),
     // 8A.5
     scene("Tonight’s training", "Football club", "Football cancelled tonight. The hall is flooded. Updates on the club website as usual.",

@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, CARD_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, LOGIN_REPAIR, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, WAGES } from "../recovery";
+import { ACCOUNT_STEPS, CARD_REPAIR, CODE_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, LOGIN_REPAIR, LOGIN_YOUNG, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -15,7 +15,7 @@ const OPENING: Step[] = [
     message: { from: "Clay Shed bookings", text: "To keep your place at the wheel, reply with the sign-in code we just sent." },
     options: [
       no("“Text them the code.”", "A sign-in code could let someone into the account.",
-        ["The sender could use the code to sign in.", "Go back and keep the code on the phone."]),
+        ["The sender could use the code to sign in.", "Go back and keep the code on the phone."], LOGIN_YOUNG),
       hmm("“Delete the text and forget it.”", "The code stays private. But you still don’t know if your place is booked. How could your grown-up find out?",
         ["The code stays on the phone.", "Check the booking another way."]),
       no("“Text back to ask which class.”", "That keeps the chat going, and we don’t know who sent the text. They might ask for the code again.",
@@ -168,7 +168,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Ask for a picture of the microphones first", "A picture of the kit won’t tell you who wants access, and it keeps the chat going.",
             ["A photo arrives with another request for the code.", "Step away and check with the club."]),
           no("Send the code to the crew so I am added", "Someone could use it to sign in as you.",
-            ["Someone could get into the stream account.", "Go back and keep the code private."]),
+            ["Someone could get into the stream account.", "Go back and keep the code private."], CODE_REPAIR),
         ],
       },
       {
@@ -216,7 +216,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "New number", text: "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over." },
         options: [
           no("Send the code", "A code is a key to an account.",
-            ["The sender could sign in as you.", "Keep the code private and check separately."]),
+            ["The sender could sign in as you.", "Keep the code private and check separately."], CODE_REPAIR),
           ok("Call Mum on her saved number", "Yes. The ask is a code, with \"don't call\". A code stays private, whoever asks. If Mum doesn’t answer, or someone else might have her phone, check face to face or ask another trusted person.",
             ["Mum’s usual phone rings.", "The code stays off the call."]),
           no("Reply to the new number to ask", "That's the same channel as the message. Use a number you already have.",
@@ -333,7 +333,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Marketplace payout desk", text: "Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch." },
         options: [
           no("Read the desk the code so the payout is released", "It could let someone sign in to your account.",
-            ["Someone else could sign in.", "Rewind and keep the code to yourself."]),
+            ["Someone else could sign in.", "Rewind and keep the code to yourself."], CODE_REPAIR),
           hmm("Ask the buyer for a payment screenshot", "A picture from the buyer won’t confirm a credit to your account.",
             ["The keyboard could leave before the money arrives.", "Hold the parcel and check your account."]),
           ok("Keep the code private and hold the parcel", "You still have the keyboard. Check the sale independently before sending it.",
@@ -349,7 +349,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
             ["Support opens the order record.", "You can check the payment status together."]),
-          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
           hmm("A friend who sells on the same site", "Asking can help. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
             ["Your friend says payouts take a day.", "Contact the marketplace you already use."]),
@@ -417,7 +417,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
-            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {

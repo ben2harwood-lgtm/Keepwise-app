@@ -24,11 +24,11 @@ export const HELP_SECTIONS = [
     "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
     "Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult.",
     "Gift card photo or code sent? Tell a trusted adult now.",
-    "Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
+    "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
   ] },
-  { heading: "My account", lines: [
+  { heading: "My account", brief: 2, lines: [
     "Bank password, banking code, card details or a payment you approved? Call the bank now, even if nothing has left the account. Use the number on your card or statement.",
-    "School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert.",
+    "School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert.",
     "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
     "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
@@ -36,7 +36,7 @@ export const HELP_SECTIONS = [
   { heading: "A link", lines: [
     "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
     "Downloaded a file? Leave it closed.",
-    "Installed something or think someone has access? Don’t bank on that device until it’s checked.",
+    "Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app.",
     "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
   ] },
   { heading: "My photo or ID", lines: [
@@ -45,17 +45,18 @@ export const HELP_SECTIONS = [
     "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
   ] },
   { heading: "Report it", lines: [
-    "For a crime happening now, contact local police straight away. If it isn’t an emergency, call 101. Don’t wait for an online report.",
+    "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101.",
+    "For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "Asked to receive money and pass it on for someone? Tell police on 101 and report the account too.",
-    "Threats, blackmail or suspected abuse? Get police help now. For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.",
+    "Money arrived that you didn’t expect, or someone wants you to pass money on? Don’t spend, withdraw or send it on, even “back”. Tell your bank now. Then tell police on 101 and report the account where it contacted you.",
+    "For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.",
     "Keep the direct link to the exact post or profile, the username, date and the platform’s reply. Warn friends another way if it’s pretending to be you.",
     "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
     "Under 13? Ask a parent or guardian to submit it.",
     "You may get no reply. Don’t wait for this if there’s abuse or danger.",
     "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
     "SMS? Forward it free to 7726.",
-    "A suspicious mobile caller? Text their number to 7726.",
+    "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
     "Scam email? Forward it to report@phishing.gov.uk.",
     "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
     "App message? Report it in the app, then block the sender.",
@@ -75,6 +76,7 @@ export const DISCLOSURE_STEPS = [
   "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
   "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
   "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+  "Afterwards, write down what they said, in their words, and when.",
 ] as const;
 
 /** Printed address for the emergency signpost, readable offline. */
@@ -115,11 +117,13 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
       {HELP_URGENT.map(line => <p key={line}>{line}</p>)}
       <p><strong>What happened?</strong></p>
       {HELP_SECTIONS.map((section, index) => {
-        const [first, ...rest] = section.lines;
+        const shown = "brief" in section ? section.brief : 1;
+        const first = section.lines.slice(0, shown);
+        const rest = section.lines.slice(shown);
         return (
           <React.Fragment key={section.heading}>
             <p><strong>{section.heading}</strong></p>
-            <p>{first}</p>
+            {first.map(line => <p key={line}>{line}</p>)}
             {rest.length > 0 && (brief
               ? (
                 <details>

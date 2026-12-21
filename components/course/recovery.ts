@@ -8,7 +8,7 @@
  */
 
 /** A suspicious link was opened (8 to 11). */
-export const OPENED_YOUNG = "Tapped a link? Close the page. Tell a grown-up you trust now. If someone can use your screen, stop and get a grown-up to disconnect it. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.";
+export const OPENED_YOUNG = "If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.";
 
 /** A suspicious link was opened (12 to 18 and adults). Comes before any bank-app instruction. */
 export const OPENED = "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.";
@@ -26,7 +26,7 @@ export const PAID_YOUNG = "If someone can use your screen, stop and get a grown-
 export const PAID = "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.";
 
 /** Where to report: live crime first, then fraud by nation. */
-export const REPORT = "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, contact local police straight away. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.";
+export const REPORT = "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.";
 
 /** Forwarding suspicious messages. */
 export const FORWARD = "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious mobile caller? Text their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.";
@@ -103,10 +103,10 @@ export const GROUP_PHOTO = "Shared an ordinary group picture without agreement? 
 export const KEY_SHARED = "Shared a key photo or gate code? Tell the person responsible for the door or gate straight away so they can check access.";
 
 /** A number supplied by the message. */
-export const CALLBACK = "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.";
+export const CALLBACK = "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.";
 
 /** A live call (NatWest, Ofcom). */
-export const CALL_LINE = "Hang up. Use another phone if possible. If you only have this one, ring someone you know first to check the line is clear.";
+export const CALL_LINE = "Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call.";
 
 /** Replying is never required. */
 export const REPLY_RULE = "You never have to reply. If money, a login or private details have gone, get help now.";
@@ -115,7 +115,19 @@ export const REPLY_RULE = "You never have to reply. If money, a login or private
 export const WORK_DATA = "Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.";
 
 /** Immediate repairs shown first on a risky choice (Astra advice review round 7, findings 3 and 4). */
-export const LOGIN_REPAIR = "Close it. If you entered a password or gave away a code, use a different device you trust to recover the account now. For a school login, tell school IT now.";
+export const LOGIN_REPAIR = "Close it. If you entered a password or gave away a code, open the service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school IT now.";
+/** A code or login already shared, with nothing opened (12 to 18). NCSC: change the password if you can sign in, recover if locked out. */
+export const CODE_REPAIR = "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.";
+/** Money or a bank code already sent (8 to 11). */
+export const MONEY_YOUNG = "Already sent it? Tell a grown-up now. They call the bank on the number on the card.";
+/** Money or a bank code already sent, or a transfer made (12 to 18). */
+export const MONEY_REPAIR = "Already sent the code or moved money? Call your bank now on the number on your card or statement, from another phone if you can, even if nothing has left the account. Your bank will never ask you to move money to a “safe account”.";
+/** Money received and already sent on (National Crime Agency). */
+export const MULE_SENT = "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.";
+/** Personal details already sent to someone you don't know. */
+export const DETAILS_REPAIR = "Already sent it? Stop replying. Tell a trusted adult now, and the club or school.";
+/** A key or door code already given away. */
+export const KEY_REPAIR = "Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.";
 export const LOGIN_YOUNG = "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.";
 export const CARD_REPAIR = "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card.";
 export const PAYROLL_REPAIR = "Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.";
@@ -130,7 +142,7 @@ export const FIRST_STEPS = [
   "Already happened? Do the first step now. Help now has the rest.",
   "Someone can see or control my screen: disconnect that device from the internet now.",
   "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
-  "My account: for a bank code or bank login, call the bank now. For any other login, start the service’s own recovery now on a different device you trust.",
+  "My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in.",
   "A link: close it. Leave any download closed.",
   "My photo or ID: tell a trusted adult now.",
   "Report it: if someone is in danger now, call 999.",

@@ -30,7 +30,7 @@ export function SevenDayPaper({ number }: { number: number }) {
       </section>
       <details className={styles.answers}><summary className={styles.summary}>Answers for the adult · Seven days later</summary>
         <p>{key}</p>
-        {card.options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.feedback}</p>)}
+        {card.options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.repair ? `${o.repair} ` : ""}{o.feedback}</p>)}
       </details>
     </details>
     </>

@@ -36,7 +36,7 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
       <div aria-live="polite">
         {state.kind === "saved" ? (
           <p className={styles.text}>
-            Saved on this device: session {session.number} finished on {dayLabel(state.day)}.{" "}
+            Saved in this browser: session {session.number} finished on {dayLabel(state.day)}.{" "}
             <a href="/course">See your progress</a>
           </p>
         ) : state.kind === "failed" ? (
@@ -45,9 +45,7 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
           </p>
         ) : (
           <p className={styles.text}>
-            This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or
-            answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the
-            course page.
+            This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.
           </p>
         )}
       </div>

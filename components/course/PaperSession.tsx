@@ -109,7 +109,7 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
             <h3 className={styles.h3}>{step.title}</h3>
             {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
-              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}
+              <p key={option.label}><strong>{option.label}</strong> · {option.repair && <>{option.repair} </>}{option.feedback}
                 {option.outcome === "fine" && <> {FINE_NOTE}</>}
                 {(option.outcome === "next" || option.outcome === "fine") && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
                 {" "}{option.outcome === "retry" || option.outcome === "stay" ? "Try again." : "Continue."}

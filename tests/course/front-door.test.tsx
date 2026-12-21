@@ -660,7 +660,7 @@ describe("returning for the second sitting", () => {
     vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
     page.click("Start part two");
     expect(page.html()).toContain(RECAP_TITLE);
-    expect(page.html()).toContain("Say, point to or write the rule from the first half");
+    expect(page.html()).toContain("Say, point to or write one check you made in the first half");
     page.click("Show an example");
     page.click("Continue");
     expect(page.html()).toContain(`Together · Step ${recap + 2} of ${steps.length}`);

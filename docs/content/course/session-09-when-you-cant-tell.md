@@ -305,7 +305,7 @@ Next: five messages. Some are real. Decide each one before the hint.
 
 If you'd rejected everything, message 1 would have been missed, and the message from home that fit your plan would have gone unanswered.
 
-If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer.
+If you can't tell, ask someone you trust, on a channel you already have. Asking someone you trust is a good move when you can’t tell.
 
 **Who I ask**
 

@@ -55,7 +55,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
                 {cards.map(({ message, options }, i) => (
                   <section key={message.from} className={styles.step}>
                     <h3 className={styles.h3}>Card {i + 1} · {message.from}</h3>
-                    {options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.feedback}</p>)}
+                    {options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.repair ? `${o.repair} ` : ""}{o.feedback}</p>)}
                   </section>
                 ))}
               </details>

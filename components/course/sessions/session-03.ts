@@ -85,7 +85,7 @@ const MAKER = "Maker check. Council notice: free rides for under-16s on Saturday
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Sit side by side. The adult reads aloud. You can use two sittings.",
+    how: "Sit side by side. The adult reads aloud.",
     steps: [
       {
         kind: "say",

@@ -4,7 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import { CALL_LINE, ESSAY_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, PRESSURE, TILL_REPAIR } from "./recovery";
+import { CALL_LINE, CARD_REPAIR, CODE_REPAIR, ESSAY_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, LOGIN_YOUNG, MONEY_REPAIR, MONEY_YOUNG, PRESSURE, TILL_REPAIR } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
@@ -17,12 +17,15 @@ export { TELLS } from "./tells";
 /** Maker check (Astra advice review round 5, finding 17). */
 export const MAKER = "Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.";
 
+/** A voucher or gift-card photo already sent (8 to 11). */
+const VOUCHER_REPAIR = "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt.";
+
 const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
   title: "Make your callback card",
   body: [
     recovery[0],
-    "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone or a clear line. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+    "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
     ...recovery.slice(1),
     MAKER,
     ...(sevenDayEnabled() ? [SEVEN_DAY_END] : []),
@@ -46,7 +49,7 @@ const WEEK_LATER: Step[] = [
       ok("“Wait, put the camera down.”", "Your grown-up stops. How could they find out whether Kit called?",
         ["The camera goes back on the table.", "The voucher stays in your hand."]),
       no("“Send the picture to Kit.”", "The picture could let someone else spend the voucher.",
-        ["Someone else could use the picture at the shop.", "Put the voucher away and try again."]),
+        ["Someone else could use the picture at the shop.", "Put the voucher away and try again."], VOUCHER_REPAIR),
       hmm("“Ask for another voice note.”", "A second recording could sound familiar too.",
         ["Another familiar voice asks for the photo.", "Put the camera down while you check."]),
     ],
@@ -73,7 +76,7 @@ export const ROUTES: readonly Route[] = [
     id: "together",
     name: "Together",
     ages: "Ages 8 to 11",
-    how: "Adult reads aloud · one or two sittings",
+    how: "Adult reads aloud",
     steps: [
       {
         kind: "choice",
@@ -93,7 +96,7 @@ export const ROUTES: readonly Route[] = [
             label: "Not sure", outcome: "stay", feedback: "Not sure is a good place to start. What could we do that doesn't need the code?",
             consequence: ["The phone lights up again.", "Ask your grown-up to pause with you."],
           },
-          {
+          { repair: LOGIN_YOUNG,
             label: "Read Grandma the code", outcome: "retry", feedback: `${RETRY} A sign-in code is like a key to Mum's account.`,
             consequence: ["The sender could get into Mum’s account.", "Go back and leave the code on Mum’s phone."],
           },
@@ -158,7 +161,7 @@ export const ROUTES: readonly Route[] = [
           text: "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
         },
         options: [
-          {
+          { repair: MONEY_YOUNG,
             label: "Let them send it", outcome: "retry", feedback: `${RETRY} What do they want you to send? What do they ask you not to do?`,
             consequence: ["The fare could go to someone else.", "Go back and ask your grown-up to pause."],
           },
@@ -189,8 +192,8 @@ export const ROUTES: readonly Route[] = [
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
-        "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, ...FIRST_STEPS_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the seller and the card brand, and keep the card and receipt."]),
+        "Example: \"If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have.\""),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, ...FIRST_STEPS_YOUNG, VOUCHER_REPAIR]),
     ],
   },
   {
@@ -206,7 +209,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Decide first. We'll talk about it after.",
         message: { from: "Mum (new number)", text: "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"" },
         options: [
-          {
+          { repair: MONEY_REPAIR,
             label: "Send the code from the banking text now", outcome: "retry", feedback: `${RETRY} A banking code is a key to an account.`,
             consequence: ["Someone else could get into the account.", "Rewind and leave the code unread."],
           },
@@ -246,7 +249,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
           },
           {
-            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             consequence: ["Another stranger could answer.", "End the call and find a number you recognise."],
           },
         ],
@@ -281,7 +284,7 @@ export const ROUTES: readonly Route[] = [
             label: "Ask Jess in person, or call her saved number", outcome: "next", feedback: "Yes. A channel that doesn't depend on either account.",
             consequence: ["Both chats stay quiet.", "You can hear Jess’s side before offering help."],
           },
-          {
+          { repair: MONEY_REPAIR,
             label: "Send the money she asks for", outcome: "retry", feedback: `${RETRY} The ask, the deadline and the secret are all there.`,
             consequence: ["The money could miss Jess entirely.", "Pause the payment and check outside the chat."],
           },
@@ -322,7 +325,7 @@ export const ROUTES: readonly Route[] = [
           ok("Keep my login private and check what Nell needs", "You can help with the music without sharing an account.",
             ["The music can wait a moment.", "You keep control of your account."]),
           no("Send Nell my login so she can print it before lunch", "That would let someone use your account.",
-            ["Someone else could use your account.", "Go back and offer help without the login."]),
+            ["Someone else could use your account.", "Go back and offer help without the login."], CODE_REPAIR),
           hmm("Ask her to sing our first line to prove it’s her", "Other people heard you rehearse too.",
             ["A familiar tune comes back.", "Put the recording aside and check another way."]),
         ],
@@ -364,7 +367,7 @@ export const ROUTES: readonly Route[] = [
         lead: "The adult reads the caller's lines. Decide before anything else.",
         message: { from: "Caller", text: "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"" },
         options: [
-          {
+          { repair: MONEY_REPAIR,
             label: "Move the money", outcome: "retry", feedback: `${RETRY} What is it asking you to do?`,
             consequence: ["The balance could go where the caller chooses.", "Rewind and end the call before making a transfer."],
           },
@@ -386,7 +389,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Use a different phone if you can. If you only have this one, ring someone you know first to check the line is clear. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
+            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Use a different phone if you can. If you only have this one, wait at least five minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
           {
@@ -424,7 +427,7 @@ export const ROUTES: readonly Route[] = [
         title: "Swap roles: you guide the adult",
         lead: "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
         options: [
-          {
+          { repair: CARD_REPAIR,
             label: "Pay first so the taxi can leave, and check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Hang up. You can check even if the caller gets cross.`,
             consequence: ["The fare could leave before anyone checks the journey.", "Pause payment and contact the school directly."],
           },
@@ -433,7 +436,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["A familiar name might convince you too soon.", "End the call and check with school."],
           },
           {
-            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. Otherwise call someone you know first to check the line is clear. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
+            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. If you can’t, wait at least five minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
             consequence: ["The school can check where I am.", "You can compare that with what I tell you."],
           },
         ],
@@ -514,7 +517,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Sol · 07700 900451", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
             ["Sol pulls up the order.", "You can trace the payment together."]),
-          no("Sol · 07700 900452", "We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. Otherwise ring someone you know first to check the line is clear. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+          no("Sol · 07700 900452", "We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             ["The caller repeats the demand for cash.", "End the call and use your usual work contact."]),
           hmm("Deli desk · 01632 960045", "Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
             ["The desk says they haven’t seen the delivery note.", "Look for Sol in your contacts."]),

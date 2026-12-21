@@ -23,7 +23,7 @@ const photo = ["Stop before you upload anything.", "Ask your grown-up what the a
 const rules = ["Read the task sheet.", "Ask the teacher if the sheet doesn’t say.", "Use only the help that is allowed."];
 const trail = ["Don’t forward the video.", "Find the earliest copy you can verify.", "Check the date and place before you share."];
 const ask = ["Don’t reply.", "Pick someone you trust.", "Ask them in person or on a number you already have."];
-const code = ["Leave the message.", "Find the number you already had for the desk.", "Call that number with an adult to check the booking."];
+const code = ["Leave the message.", "Find the number you already had for the desk.", "With an adult, call the number you already had to check the booking."];
 
 // Short family rounds shared across ages. Sessions 3, 6 and 8 are based on the decisions in 3A.1/7, 6A.1/6 and 8A.1/5.
 // Sessions 2, 4, 5, 7 and 9 were added on 19 Dec after the exemplar benchmark (docs/content/course/exemplar-benchmark.md).

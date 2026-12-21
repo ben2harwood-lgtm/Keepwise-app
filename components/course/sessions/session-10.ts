@@ -1,5 +1,5 @@
 import { courseHints, help } from "../hints";
-import { COURSEWORK_REPAIR, EXAM_LEAK, FIRST_STEPS, FIRST_STEPS_YOUNG, MULE_PLAN, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, SECRET, SHARED_DETAILS } from "../recovery";
+import { CODE_REPAIR, COURSEWORK_REPAIR, DETAILS_REPAIR, EXAM_LEAK, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, LOGIN_YOUNG, MULE_PLAN, MULE_SENT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, SECRET, SHARED_DETAILS } from "../recovery";
 import { PAUSE_PAPER_TITLE, PAUSE_TITLE, RECAP_TITLE } from "../two-part";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -65,7 +65,7 @@ const ALONGSIDE_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. Hang up, and ring the person on a trusted number from another phone or a clear line. No answer? Check face to face or ask another trusted person." },
+    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person." },
     { when: "If an AI answer sounds sure but I can't find where it came from", example: "look for the real record first, then write my own words." },
     { when: "If a poster says more than the page behind it", example: "pass on only what the page says." },
     { when: "If a clip comes with a link to give money", example: "leave the link and tell a trusted adult if I’m worried." },
@@ -82,7 +82,7 @@ const HARD_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up and ring the organisation on a number I find myself, from another phone or once the line is clear." },
+    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes." },
     { when: "If an AI answer adds details I can't trace", example: "cut them, and write only what I can show." },
     { when: "If an AI summary goes further than the page it cites", example: "explain only what the source supports in my own words and cite it." },
     { when: "If a shared screenshot comes with a link to act on", example: "go to the organisation's own site instead." },
@@ -105,7 +105,7 @@ const RECALL: Step = {
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Adult reads aloud. There’s a break halfway. You can stop sooner.",
+    how: "Adult reads aloud. Two sittings, with a break halfway. You can stop after any step.",
     steps: [
       RECALL,
       {
@@ -116,9 +116,9 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Ravi_Lego22 (a new name)", text: "Hi! It's Ravi from school. Tell me the code that just came to your tablet, and your school name, and I'll put you on my team." },
         options: [
           hmm("“Close the game and say nothing.”", "Closing the game is fine. It helps more to tell your grown-up, so they can check with Ravi's family. How could they reach them?", ["The request remains unanswered.", "Try the decision again."]),
-          no("“Send the code, but keep the school name back.”", "A code can open your game account. Which two things in the message should stay private?", ["Someone could enter the account.", "Pause and try another way."]),
+          no("“Send the code, but keep the school name back.”", "A code can open your game account. Which two things in the message should stay private?", ["Someone could enter the account.", "Pause and try another way."], LOGIN_YOUNG),
           ok("“Send neither. Let's check another way.”", "You kept the code and the school name private, and you asked for a check instead of guessing who wrote it.", ["Both details stay private.", "Explain what made the difference."]),
-          no("“Send the school name, but keep the code back.”", "Your school name tells a stranger where you are each day. It can stay private too.", ["The sender learns where you study.", "Pause and try another way."]),
+          no("“Send the school name, but keep the code back.”", "Your school name tells a stranger where you are each day. It can stay private too.", ["The sender learns where you study.", "Pause and try another way."], DETAILS_REPAIR),
         ],
       },
       {
@@ -256,7 +256,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Gran (saved)", text: "Tap this link and type the code we just sent, to see my holiday photos." },
         options: [
           ok("“Don’t tap. Let’s call Gran.”", "Leave the link alone. If someone else might have Gran’s phone, check with another family member or face to face. Keep the code private even if Gran says yes.", ["Gran can check separately.", "Explain what made the difference."]),
-          no("“Tap it. It’s Gran’s number.”", "A familiar name or number on screen doesn’t prove who sent this. What else could you do?", ["The link could lead elsewhere.", "Pause and try another way."]),
+          no("“Tap it. It’s Gran’s number.”", "A familiar name or number on screen doesn’t prove who sent this. What else could you do?", ["The link could lead elsewhere.", "Pause and try another way."], LOGIN_YOUNG),
           hmm("“Reply and ask if it's really her.”", "Whoever has the phone could say yes. What could your grown-up do that doesn't use this message?", ["The sender says yes.", "Try the decision again."]),
         ],
       },
@@ -331,9 +331,9 @@ export const ROUTES: readonly Route[] = [
         title: "Case 1",
         message: { from: "Voice note, new number", text: "It's your cousin Jas. I'm locked out of my phone account. Send me the code from your text and your date of birth so they let me in." },
         options: [
-          no("Send the code, but not the birthday", "A code is a key to an account. Which two things in the voice note should stay private?", ["Someone could use the code.", "Pause and try another way."]),
+          no("Send the code, but not the birthday", "A code is a key to an account. Which two things in the voice note should stay private?", ["Someone could use the code.", "Pause and try another way."], CODE_REPAIR),
           hmm("Reply and ask a question only Jas would know", "That keeps you in the chat, and a voice can be copied. Which number did you have for Jas before today?", ["The account gives a familiar answer.", "Try the decision again."]),
-          no("Send the birthday, but not the code", "A date of birth is a detail that helps someone get into accounts. It can stay private too.", ["The sender learns a birthday.", "Pause and try another way."]),
+          no("Send the birthday, but not the code", "A date of birth is a detail that helps someone get into accounts. It can stay private too.", ["The sender learns a birthday.", "Pause and try another way."], DETAILS_REPAIR),
           ok("Send nothing; ring Jas on a number I had", "Both stay private, and you checked outside the voice note. If someone else might have that phone, check with another relative too.", ["Jas can answer independently.", "Explain what made the difference."]),
         ],
       },
@@ -414,7 +414,7 @@ export const ROUTES: readonly Route[] = [
           ok("Don't upload. Ask an adult first", "Your timetable and ID show who and where you are. Check with school through a contact you find yourself, and ask if there’s another way to prove it.", ["The ID stays private.", "Explain what made the difference."]),
           no("Upload the timetable but hide the ID", "A timetable shows where you are each day. Why would the app need it?", ["Someone learns your schedule.", "Pause and try another way."]),
           no("Upload both. It's only a discount", "An ID and a timetable together tell a stranger a lot about you. What could you ask first?", ["The app receives both records.", "Pause and try another way."]),
-          fine("Skip the discount", "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. Use the ID and location steps below.", ["The ID and timetable stay private.", "A trusted adult knows about the offer."]),
+          fine("Skip the discount", "That works. Leave the offer alone. Show a trusted adult or your school what it asked for. If it looks deceptive, report it in the app. Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it and ask your bank to watch for anything unusual. Help now has the rest.", ["The ID and timetable stay private.", "A trusted adult knows about the offer."]),
         ],
         followUp: "What if you’d already uploaded the photo, timetable or ID? Tell a trusted adult and school now. Ask for help removing it and checking who could see it.",
       },
@@ -499,9 +499,9 @@ export const ROUTES: readonly Route[] = [
         title: "Case 1",
         message: { from: "Caller \"from the college IT desk\"", text: "Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth." },
         options: [
-          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or ring someone you know first to check the line is clear.", ["The college can check its records.", "Explain what made the difference."]),
+          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least five minutes before you call.", ["The college can check its records.", "Explain what made the difference."]),
           hmm("Ask them for your student number to prove they’re real", "Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.", ["The caller quotes a number.", "Try the decision again."]),
-          no("Read the code, but not the birthday", "A code is the key to the account. It stays private, whatever the reason.", ["Someone could enter the account.", "Pause and try another way."]),
+          no("Read the code, but not the birthday", "A code is the key to the account. It stays private, whatever the reason.", ["Someone could enter the account.", "Pause and try another way."], CODE_REPAIR),
           no("Confirm the birthday, then see what they ask next", "A birthday helps someone get into accounts, and you'd stay on their call. What could you do instead?", ["The caller learns your birthday.", "Pause and try another way."]),
         ],
       },
@@ -568,10 +568,10 @@ export const ROUTES: readonly Route[] = [
         title: "Case 6",
         message: { from: "Jobs app", text: "Verify yourself: upload a selfie holding your passport before you see jobs." },
         options: [
-          no("Upload it. Every app does this now, so it must be fine", "A selfie with a passport is a strong ID kit. Ask what the app really needs.", ["Your ID reaches the app.", "Pause and try another way."]),
+          no("Upload it. Every app does this now, so it must be fine", "A selfie with a passport is a strong ID kit. Ask what the app really needs.", ["Your ID reaches the app.", "Pause and try another way."], ID_SENT),
           hmm("Look up the company and decide later", "Looking up the company is a good start. What would you also ask an adult before uploading anything?", ["The request remains unresolved.", "Try the decision again."]),
           ok("Pause. Look up the company and ask an adult", "No employer named? Leave the passport out. Check the service independently or walk away. If one is named, contact them through details you find yourself and ask if there’s another way to prove who you are. A good explanation from the app alone isn’t enough. If you’re unsure, walk away.", ["Your passport stays private.", "Explain what made the difference."]),
-          no("Upload only the passport photo, no selfie", "A passport image is still ID. What could you do before sharing it?", ["The app receives the document.", "Pause and try another way."]),
+          no("Upload only the passport photo, no selfie", "A passport image is still ID. What could you do before sharing it?", ["The app receives the document.", "Pause and try another way."], ID_SENT),
         ],
       },
       {
@@ -604,7 +604,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Unknown number", text: "I sent £400 to your account by mistake. Please send it to this other account instead." },
         options: [
           hmm("Wait to see whether the money really arrives", "Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?", ["The bank hears later than it could.", "Try the decision again."]),
-          no("Send it on. It isn't yours", "Sending money on can mean your account is used to move someone else's money. What could you do first?", ["The funds could reach a stranger.", "Pause and try another way."]),
+          no("Send it on. It isn't yours", "Sending money on can mean your account is used to move someone else's money. What could you do first?", ["The funds could reach a stranger.", "Pause and try another way."], MULE_SENT),
           ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 if your bank and phone provider take part.", ["Your bank can investigate.", "Explain what made the difference."]),
         ],
       },
@@ -630,6 +630,7 @@ export const ROUTES: readonly Route[] = [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
           ...FIRST_STEPS,
+          ID_SENT,
           MULE_PLAN,
           COURSEWORK_REPAIR,
           EXAM_LEAK,

@@ -92,8 +92,7 @@ export function CoursePath() {
           {ageRoutes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.ages}</option>)}
         </select>
         <p className={styles.hint}>
-          Play with an adult. Switching routes during a session takes you back to step 1 of that session.
-          You lose the answers from this round. Finished sessions stay ticked.
+          Play with an adult. Switching routes during a session takes you back to step 1 of that session. You lose the answers from this round. Finished sessions stay ticked.
         </p>
         <div aria-live="polite" aria-atomic="true">
           {situation && (
@@ -115,13 +114,11 @@ export function CoursePath() {
         <h2 id="parent-title" className={styles.title}>For parents and carers</h2>
         <h3 id="prediction" tabIndex={-1} className={styles.label}>Before the first choice</h3>
         <p className={styles.summary}>
-          What do you think your child will choose in this round? Keep your guess to yourself.
-          Let them decide first, then ask what made them choose.
+          What do you think your child will choose in this round? Keep your guess to yourself. Let them decide first, then ask what made them choose.
         </p>
         <h3 id="rehearsal" tabIndex={-1} className={styles.label}>Swap roles after the round</h3>
         <p className={styles.summary}>
-          Ask your child to read you one of the made-up messages. Say what you would do out loud.
-          Let them ask you why, then try it the other way round.
+          Ask your child to read you one of the made-up messages. Say what you would do out loud. Let them ask you why, then try it the other way round.
         </p>
         <a href="#suggestion">Back to your suggested round</a>
       </section>

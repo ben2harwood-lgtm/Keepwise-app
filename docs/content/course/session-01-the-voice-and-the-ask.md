@@ -103,8 +103,8 @@ the message wants them to send and what it asks them not to do.
 
 > "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus."
 
-Offer “Let them send it”, “Ask another grown-up what they think” or “Wait, let’s check first”. “Asking another grown-up is
-never wrong”: then ring the child on their saved number. After they pause, talk about the £20 and “Don’t ring”.
+Offer “Let them send it”, “Ask another grown-up what they think” or “Wait, let’s check first”. “Asking another grown-up can
+help. To check with your child, which number did you already have?”: then ring the child on their saved number. After they pause, talk about the £20 and “Don’t ring”.
 Ask which number to use, then act out calling the child on their saved number. Keep the call pretend. Either player can
 press **Stop** to leave the session or put the paper down.
 
@@ -224,7 +224,7 @@ before offering an example.
 
 **3. Swap roles: the teen guides the adult.** The adult takes a call from "the teen's school" saying the teen is hurt
 and a payment is needed now for a taxi to hospital, and starts to go along with it. The teen guides the adult through:
-hang up, call the school's number from its website or the saved contact, and call the teen.
+hang up, call the school on its usual saved number, and call the teen.
 
 **4. Independent task and answer key.** The teen sorts three cases alone, then explains one to the adult:
 
