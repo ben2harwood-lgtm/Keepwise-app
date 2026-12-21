@@ -17439,7 +17439,7 @@
         "/first-hour"
       ],
       "kind": "boundary",
-      "evidence": "FCA money transfer scams: tell your bank immediately using the contact details on your card or statements; forwarding received money is part of the scam. https://www.fca.org.uk/consumers/money-transfer-scams Checked 21 Dec 2026.",
+      "evidence": "FCA money transfer scams: tell your bank immediately using the contact details on your card or statements. Lloyds Bank money mule advice: criminals send money to your account and ask you to move it on; say no and tell your bank. https://lloydsbank.com/help-guidance/protecting-yourself-from-fraud/money-mules.html https://www.fca.org.uk/consumers/money-transfer-scams Checked 21 Dec 2026.",
       "scope": "UK general guidance.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
