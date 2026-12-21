@@ -151,7 +151,7 @@ describe("academy tracks", () => {
     expect(bank.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual(checks);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const answers = paper.split("Answers</h3>")[1];
+    const answers = paper.split("Answers</h3>")[1].split("If you chose something else</h3>")[0];
     for (const check of checks) expect(answers).toContain(check);
   });
 
@@ -168,7 +168,7 @@ describe("academy tracks", () => {
     ]);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const answers = paper.split("Answers</h3>")[1];
+    const answers = paper.split("Answers</h3>")[1].split("If you chose something else</h3>")[0];
     expect(answers).toContain(backup);
     expect(answers).toContain("if you both want it. Check what they could see or reset, and talk about it.");
   });
@@ -219,7 +219,9 @@ describe("academy tracks", () => {
     expect(steps.find((s) => s.kind === "say")?.example.join(" ")).not.toMatch(/screenshot|here’s a copy/i);
 
     const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
-    const [questions, answers] = paper.split("Answers</h3>");
+    const [questions, key] = paper.split("Answers</h3>");
+    const [answers, otherAnswers] = key.split("If you chose something else</h3>");
+    expect(otherAnswers).toContain("Don’t save the picture. Tell a grown-up what happened instead.");
     for (const text of [questions, stepSpeech(chat, false)]) {
       expect(text).toMatch(/Don’t keep, save or forward J’s picture.*Take a screenshot/s);
     }

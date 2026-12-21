@@ -9,14 +9,8 @@
  * statistics, no held topics (G2). Facts about reporting routes and rules are in the claims register (CLM-2850 to
  * CLM-2861) with a dated source.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import { end, hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
-
-const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
-  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
-  links: [{ label: "See the mission", href: "#mission" }],
-});
 
 const addressRule = "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.";
 

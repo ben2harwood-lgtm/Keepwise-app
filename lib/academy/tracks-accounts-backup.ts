@@ -12,14 +12,8 @@
  *
  * CUR-12-L6 (ending helper access) is held (W22) and is not built here; its JSON draft is unchanged.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import { end, hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
-
-const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
-  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
-  links: [{ label: "See the mission", href: "#mission" }],
-});
 
 export const L2_ADULTS: Activity[] = [{
   id: "one-password-each", title: "Give each account its own password", pillar: "setup", minutes: 8,

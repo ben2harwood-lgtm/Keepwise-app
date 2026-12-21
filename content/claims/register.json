@@ -10010,7 +10010,7 @@
     {
       "id": "CLM-2550",
       "wording": "an Apple Recovery Contact, who can give her a code to reset her password but can’t open her account",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
       "evidence": "https://support.apple.com/en-gb/102641 (Apple Support, “recovery contact”), read 2026-12-18: a recovery contact gives a six-digit code to enter on your own device; they can’t access the account directly.",
@@ -10022,7 +10022,7 @@
     {
       "id": "CLM-2551",
       "wording": "Purchases need my OK so nothing gets bought by accident.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
       "evidence": "No external source. Example of one parent’s own reason for a setting, written as a made-up example in a say step; makes no claim about apps or how they work.",
@@ -10034,7 +10034,7 @@
     {
       "id": "CLM-2552",
       "wording": "Some children have photos online before they own a phone, shared by the adults around them.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
       "evidence": "No statistic and no source consulted. Softened to “some”, as an everyday observation prompting a choice; no figure given.",
@@ -10046,7 +10046,7 @@
     {
       "id": "CLM-2553",
       "wording": "if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
       "evidence": "https://www.takefive-stopfraud.org.uk/advice/ (Take Five, Stop Fraud), read 2026-12-18: its check asks whether you can verify the request using contact details you found yourself.",
@@ -21631,7 +21631,7 @@
       "id": "CLM-2400",
       "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
       "sources": [
-        "lib/academy/tracks.ts"
+        "lib/academy/tracks-13-16.ts"
       ],
       "surfaces": [
         "/academy/13-14"
@@ -21646,7 +21646,7 @@
     {
       "id": "CLM-2450",
       "wording": "may be against the law",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. GOV.UK, Money Mule and Financial Exploitation Action Plan (gov.uk/government/publications/money-mule-action-plan/money-mule-and-financial-exploitation-action-plan-accessible): money muling is a type of money laundering, which is a criminal offence. Wording kept to “may” because the same plan says people tricked into it are treated differently.",
@@ -21658,7 +21658,7 @@
     {
       "id": "CLM-2451",
       "wording": "159, which connects you to many UK banks if you get an unexpected call about money.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts", "lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording.",
@@ -21670,7 +21670,7 @@
     {
       "id": "CLM-2452",
       "wording": "The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. NCSC, Passkeys: what you need to know (ncsc.gov.uk/passkeys): “The NCSC recommends users opt for passkeys over passwords wherever they are available.” Password manager point: ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers, read 2026-12-18.",
@@ -21682,7 +21682,7 @@
     {
       "id": "CLM-2453",
       "wording": "A cheque that looks cleared can be taken back once the bank finds it was fake.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Action Fraud, counterfeit cheques (actionfraud.police.uk/fraud-protection/counterfeit-cheques): when the banking system identifies a cheque as a fake, the bank debits its value from your account. Lloyds Bank cheque-fraud guidance: check with the bank that a cheque has definitely been paid in. Wording is about fake cheques only.",
@@ -21694,7 +21694,7 @@
     {
       "id": "CLM-2454",
       "wording": "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Example: Vinted Help, Buyer Protection (vinted.co.uk/help/550): Buyer Protection applies to orders completed through its “Buy now” button. Phrased as “many apps” because each app’s help differs.",
@@ -21706,7 +21706,7 @@
     {
       "id": "CLM-2455",
       "wording": "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Applies the activity’s rule to stop if a job asks you to pass money on. See CLM-2450 for the money mule guidance behind this scenario.",
@@ -21718,7 +21718,7 @@
     {
       "id": "CLM-2456",
       "wording": "If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Check the order in the marketplace itself. The review cites Vinted Help, www.vinted.co.uk/help/235-when-will-seller-receive-payment, for the distinction between the buyer paying and the seller receiving funds.",
@@ -21730,7 +21730,7 @@
     {
       "id": "CLM-2457",
       "wording": "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Applies the face-to-face bike exercise’s check in the seller’s own bank app when the buyer pays by direct transfer.",
@@ -21742,7 +21742,7 @@
     {
       "id": "CLM-2458",
       "wording": "Example: “If someone wants to move the chat or the payment off the app, then I say I only sell through the app.”",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/academy"],
       "kind": "sources",
       "evidence": "Repeats the refusal in the activity’s first choice. See CLM-2454 for the context on in-app checkout.",
@@ -21754,7 +21754,7 @@
     {
       "id": "CLM-2501",
       "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first.",
-      "sources": ["lib/academy/tracks.ts"],
+      "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
       "evidence": "Not read by this builder: takefive-stopfraud.org.uk/advice/ was opened on 2026-12-18 and does not mention an open line, and actionfraud.police.uk returned 403. No read date is claimed. Same advice as approved CLM-209 (use another phone for the next call; dial the number on your bank card), whose own evidence cites Stop Scams UK and Take Five impersonation guidance. Reviewer to read and date a source.",

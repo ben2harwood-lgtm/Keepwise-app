@@ -14,14 +14,8 @@
  * billing routes, NCSC advice and ChatGPT settings are in the claims register (CLM-2950 to CLM-2960).
  * Menus move between versions, so each platform step says “search the setting name”.
  */
-import { hmm, no, ok, type Step } from "../../components/course/types";
+import { end, hmm, no, ok } from "./steps";
 import type { Activity } from "./tracks";
-
-const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
-  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
-  links: [{ label: "See the mission", href: "#mission" }],
-});
 
 /* ---------- Ages 13 to 14 ---------- */
 
