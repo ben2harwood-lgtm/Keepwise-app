@@ -180,7 +180,7 @@
       "year": 2023,
       "design": "cross-sectional",
       "country": "United States",
-      "headline": "During the US election, adults engaged with a narrower range of political views than they saw in their Facebook feeds.",
+      "headline": "During the US election, liberal and conservative adults were more separated in the political news they engaged with than in what their Facebook feeds showed them.",
       "authors": "González-Bailón S, Lazer D, Barberá P, Zhang M, Allcott H, Brown T et al.",
       "venue": "Science",
       "caveats": [
@@ -197,7 +197,7 @@
       "claims": [
         {
           "id": "gonz-lez-bail-n-2023-facebook-news-segregation-1",
-          "statement": "During the 2020 US election, people engaged with a narrower range of political views than they saw in their feeds.",
+          "statement": "During the 2020 US election, liberal and conservative audiences were more separated in the political news they engaged with than in what their feeds showed them.",
           "question": "What do recommendation feeds show children, and why?",
           "population": "208 million adult US Facebook users",
           "geography": "United States",
@@ -364,7 +364,7 @@
       "year": 2023,
       "design": "rct",
       "country": "United States",
-      "headline": "Switching adults to a time-ordered feed cut time on the apps sharply, but did not change their political attitudes over three months.",
+      "headline": "Switching adults to a time-ordered feed cut time on the apps sharply, but brought no clear change in their political attitudes over three months.",
       "authors": "Guess AM, Malhotra N, Pan J, Barberá P, Allcott H, Brown T et al.",
       "venue": "Science",
       "caveats": [
@@ -788,7 +788,7 @@
       ],
       "year": 2021,
       "design": "cross-sectional",
-      "country": "Not stated in the abstract",
+      "country": "United States",
       "headline": "Posts about political opponents were shared about twice as often as posts about the writer’s own side.",
       "authors": "Rathje S, Van Bavel JJ, van der Linden S",
       "venue": "Proceedings of the National Academy of Sciences",
