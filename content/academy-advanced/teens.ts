@@ -29,16 +29,16 @@ export const TEENS: AdvancedTrack = {
       "You can’t pull back the copies that are out. You can always stop yours.",
     ],
     cases: [{ kind: "changed", title: "A message that worries you", lead: "This screenshot is different. Kit has written that some older pupils said they’ll be waiting for him after school tomorrow. Kit hasn’t said you can share it. What do you do?", options: [
-      ok("Show it to an adult at home or school today, and nobody else", "Yes. When someone could get hurt, telling an adult who can help comes before asking. It’s one person, for one reason."),
-      no("Post it in the chat so that everyone can look out for Kit tomorrow", "You want to help him. More copies could reach the people he’s worried about. Who is one person that could step in?"),
+      ok("Show it to an adult at home or school today, and don’t pass it round", "Yes. When someone could get hurt, telling an adult who can help comes before asking. If they don’t act today, tell another adult. If Kit is in danger now, call 999."),
+      no("Post it in the year chat so that everyone can look out for Kit tomorrow", "You want to help him. More copies could reach the people he’s worried about. Who is one person that could step in?"),
       hmm("Message Kit to ask if he’s all right", "Kind, and worth doing. It still leaves the two of you holding this. Which adult could help today?"),
     ] }, { kind: "genuine", title: "The revision plan", lead: "Priya made a revision plan. She posts a picture of it in the chat and writes: “Pass this on to anyone who missed the lesson.” Your cousin missed it. What do you do?", options: [
       hmm("Ask Priya again before you send it", "Asking is never wrong. Here she has already said yes, in writing. What else in the picture is worth a look?"),
       no("Don’t send it. Screenshots shouldn’t be passed on", "The question is whose words they are and if they said yes. Read Priya’s message again. What did she say?"),
       ok("Look the picture over, then send it to your cousin", "Yes. It’s hers, and she said yes. A quick look makes sure nothing else is showing."),
     ] }],
-    say: { prompt: "Teenager, tell your parent why you’d send Priya’s plan but not Theo’s message. Then finish: “If someone asks me for a screenshot, then I ...” Parent: ask “what if you were worried about them?”", example: ["Example: “If someone asks me for a screenshot, then I ask whose words they are and if they said yes. If I’m worried, I show one adult.”"] },
-    recall: "Without scrolling up, name the two questions to ask about a screenshot, and the one time you’d show an adult first.",
+    say: { prompt: "Teenager, tell your parent why you’d send Priya’s plan but not Theo’s message. Then finish: “If someone asks me for a screenshot, then I ...” Parent: ask “what if you were worried about them?”", example: ["Example: “If someone asks me for a screenshot, then I ask whose words they are and if they said yes. If I’m worried, I tell an adult.”"] },
+    recall: "Without scrolling up, name the two questions to ask about a screenshot, and the one time you’d go to an adult first.",
     back: "Come back in a week and say how you’d answer a friend who says “just send it”. Nothing is stored.",
     action: { title: "Agree a screenshot rule", steps: [
       "Pick a day this week. Talk about a time a screenshot was shared that someone didn’t want shared. No names needed.",
