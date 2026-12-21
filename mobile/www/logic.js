@@ -49,13 +49,22 @@
     return dates;
   }
 
+  // Compare calendar dates, not elapsed hours, across daylight saving changes.
+  function reminderProgress(choice, now) {
+    const [due] = reminderDates(choice, now);
+    if (!due) return null;
+    const previous = new Date(due.getFullYear(), due.getMonth() - EVERY[choice], 1);
+    const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+    return { days: day(due) - day(now), interval: day(due) - day(previous) };
+  }
+
   function reminderIds() {
     var ids = [];
     for (var i = 0; i < REMINDER_IDS.count; i++) ids.push(REMINDER_IDS.first + i);
     return ids;
   }
 
-  var api = { checkUrl: checkUrl, siteUrl: siteUrl, reminderDates: reminderDates, reminderIds: reminderIds, MAX_SHARE: MAX_SHARE };
+  var api = { checkUrl, siteUrl, reminderDates, reminderProgress, reminderIds, MAX_SHARE };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.KWLogic = api;
 })(this);

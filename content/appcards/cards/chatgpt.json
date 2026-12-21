@@ -1,0 +1,54 @@
+{
+  "slug": "chatgpt",
+  "name": "ChatGPT",
+  "kind": "ai",
+  "whatItIs": "An AI chatbot that answers questions, writes, makes pictures and chats. It can be wrong in a confident voice.",
+  "whoUsesIt": "ChatGPT is for 13 and over. A parent and teen can link accounts for parental controls.",
+  "settings": [
+    {
+      "name": "Link parental controls",
+      "where": "Your own ChatGPT account and your teen's",
+      "what": "Either of you sends an invite and the other accepts. Linked teen accounts get extra protections on sensitive content by default. If your teen unlinks, you are told.",
+      "sources": ["openai-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Quiet hours",
+      "where": "Parental controls, from your account",
+      "what": "Times when ChatGPT cannot be used.",
+      "sources": ["openai-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Saved memories, voice mode and image generation",
+      "where": "Parental controls, from your account",
+      "what": "You can turn off Reference saved memories, voice mode and image generation.",
+      "sources": ["openai-parental-controls"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Model training",
+      "where": "Parental controls, from your account",
+      "what": "You can opt out of your teen's chats being used to train the models.",
+      "sources": ["openai-parental-controls"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "What do you use ChatGPT for?",
+    "What would you never type into a chatbot?",
+    "How do you check an answer that matters, like health, money or homework?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "openai-parental-controls",
+      "title": "OpenAI Help: parental controls in ChatGPT",
+      "publisher": "OpenAI",
+      "url": "https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/ai-chatbots.mdx"
+    }
+  ]
+}
