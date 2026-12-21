@@ -49,9 +49,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "One national survey, a working paper, at a moment of fast change."
+          "ben": null
         }
       ],
       "doi": "10.3386/w35677"
@@ -206,7 +204,7 @@
       "publisher": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
       "published": "2025-04-26",
       "url": "https://doi.org/10.1145/3706598.3713778",
-      "kind": "survey",
+      "kind": "study",
       "where": "International",
       "method": "Surveyed workers about 936 real examples of using generative AI and when they used critical thinking.",
       "topics": [
@@ -737,9 +735,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "One survey; group differences were tested, not explained."
+          "ben": null
         }
       ],
       "sample": {
@@ -1802,7 +1798,7 @@
           "certaintyWhy": "This adult trial is a preprint. Participants chose their chat duration, so the study cannot explain the link with heavier use."
         },
         {
-          "id": "fang-2026-chatbot-psychosocial-rct-1",
+          "id": "fang-2026-chatbot-use-psychosocial-rct-2",
           "statement": "Researchers found no clear difference between the assigned voices, text or conversation topics.",
           "question": "What happens when children treat an AI as a friend?",
           "population": "981 adult participants in the four-week trial",
@@ -3372,7 +3368,7 @@
       "publisher": "Frontiers in Artificial Intelligence",
       "published": "2024-08-28",
       "url": "https://doi.org/10.3389/frai.2024.1415782",
-      "kind": "survey",
+      "kind": "study",
       "where": "Sweden",
       "method": "Two surveys of how often teenagers use generative AI for schoolwork and how useful they find it.",
       "topics": [
@@ -3921,9 +3917,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "One survey in one city."
+          "ben": null
         },
         {
           "id": "chan-2023-students-views-generative-ai-2",
@@ -3942,9 +3936,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "Same survey."
+          "ben": null
         }
       ],
       "sample": {
@@ -4228,7 +4220,7 @@
           ],
           "ben": null,
           "certainty": "mixed",
-          "certaintyWhy": "Based on lab experiments, which may differ from everyday use."
+          "certaintyWhy": "Results varied a lot between studies. This pattern comes from comparing lab experiments, which may differ from everyday use."
         }
       ],
       "lastSearch": "Not stated in the abstract",
@@ -4381,7 +4373,7 @@
       "publisher": "Journal of Marketing",
       "published": "2025-09",
       "url": "https://doi.org/10.1177/00222429251314491",
-      "kind": "survey",
+      "kind": "study",
       "where": "International",
       "method": "Surveys and experiments linking how much people know about AI with how keen they are to use it.",
       "topics": [
@@ -5372,7 +5364,7 @@
       "publisher": "2024 IEEE Symposium on Security and Privacy (SP)",
       "published": "2024-05-19",
       "url": "https://doi.org/10.1109/sp54263.2024.00159",
-      "kind": "survey",
+      "kind": "study",
       "where": "United States, Germany and China",
       "method": "Representative survey testing whether people could tell AI-generated audio, images and text from real ones.",
       "topics": [
@@ -5994,24 +5986,25 @@
         },
         {
           "id": "groh-2022-people-vs-machines-fake-videos-2",
-          "statement": "When the model was wrong, people sometimes changed a correct answer to match it.",
+          "statement": "After seeing the model’s prediction, people changed their answer in 24% of trials, and overall accuracy rose from 66% to 73%. When the model was wrong or unsure, their answers became slightly less accurate on average.",
           "question": "Can children tell what is real online?",
           "population": "Members of the public judging short videos online",
           "geography": "Not stated in the abstract",
           "period": "Published 2022",
-          "locator": "Abstract and funding record, https://api.crossref.org/works/10.1073/pnas.2110013119",
+          "locator": "Results, experiment 2 (full text in PMC)",
           "sourceVersion": "Version of record, Proceedings of the National Academy of Sciences, 2022-01-05",
           "checks": [
             {
               "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
+              "on": "2026-12-21",
+              "result": "corrected",
+              "note": "Checked against the full text in PMC (Results, experiment 2): responses updated in 24% of trials; accuracy rose from 66% to 73%; on the 10 videos where the model was wrong or equivocal, accuracy fell by 2.7% on average."
             }
           ],
           "ben": null,
           "certainty": "limited",
-          "certaintyWhy": "One study; shows a risk of over-trusting automated labels."
+          "certaintyWhy": "One study; shows a risk of over-trusting automated labels.",
+          "denominator": "6,390 trials by 304 participants recruited through Prolific in experiment 2"
         }
       ],
       "doi": "10.1073/pnas.2110013119"
@@ -6198,8 +6191,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Six trials and a YouTube test found better short-term recognition in the populations tested."
+          "certainty": "limited",
+          "certaintyWhy": "Read from the abstract only. One research team's trials, funded by Google Jigsaw, measured recognition soon after the videos."
         }
       ],
       "sample": {
@@ -6446,19 +6439,19 @@
       "claims": [
         {
           "id": "k-bis-2021-fooled-twice-1",
-          "statement": "Adults often mistook altered videos for real ones. Researchers found no clear improvement in accuracy from warnings or rewards.",
+          "statement": "Adults judged 57.6% of videos correctly, only modestly better than guessing, and more often mistook altered videos for real ones than the reverse. Warnings and rewards brought no clear improvement.",
           "question": "Can children tell what is real online?",
           "population": "210 adults recruited online, 83.8% UK citizens",
           "geography": "Online, mostly UK citizens",
           "period": "Published 2021",
-          "locator": "Methods and results",
+          "locator": "Results (full text in PMC)",
           "sourceVersion": "Version of record, iScience, 2021-11",
           "checks": [
             {
               "by": "claude",
-              "on": "2026-12-19",
-              "result": "matches",
-              "note": "Checked against the published abstract; full text not read."
+              "on": "2026-12-21",
+              "result": "corrected",
+              "note": "Checked against the full text in PMC (Results, detection accuracy): overall accuracy 57.6%, above the 50% chance level; bias toward judging deepfakes authentic; no effect of awareness or incentives."
             }
           ],
           "ben": null,
