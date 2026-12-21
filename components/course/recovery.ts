@@ -126,6 +126,8 @@ export const MONEY_REPAIR = "Already sent the code or moved money? Call your ban
 export const MULE_SENT = "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.";
 /** Personal details already sent to someone you don't know. */
 export const DETAILS_REPAIR = "Already sent it? Stop replying. Tell a trusted adult now, and the club or school.";
+/** A list with other people's details already uploaded (8 to 11). */
+export const LIST_REPAIR = "Already sent the list? Tell your grown-up and the parade leader now.";
 /** A key or door code already given away. */
 export const KEY_REPAIR = "Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.";
 export const LOGIN_YOUNG = "Tell a grown-up now. Show them which service it was. Get that account back on another device you trust.";

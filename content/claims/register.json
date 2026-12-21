@@ -7175,7 +7175,7 @@
           ]
         },
         {
-          "fingerprint": "ac80d75f217d24bc1d7a1e0f466bdd8ad8e55be2f59029f3d8c4c5ff7590854b",
+          "fingerprint": "c8d37ee0a98f69bf76e4af1b16143744b9caefc1c9c04480530977da6daedcef",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -7205,8 +7205,9 @@
                 "That gives the tool everyone’s home address. What does a flag need?",
                 "The tool would see where everyone lives.",
                 "Take the list out and try colours.",
+                "Already sent the list? Tell your grown-up and the parade leader now.",
                 "“Leave the file out.”",
-                "The list stays with your grown-up. What could you use for the design instead? If the team list was already sent, tell the parade leader now.",
+                "The list stays with your grown-up. What could you use for the design instead?",
                 "The list stays with your grown-up.",
                 "You can start with a blank flag.",
                 "“Just send the page with our team.”",
@@ -7374,7 +7375,7 @@
                 "What happens next in this story? The tool would see where everyone lives. Take the list out and try colours. That gives the tool everyone’s home address. What does a flag need?",
                 "A clue to try. What does the task really need?",
                 "One way to do it. “Leave the file out.” You can get help with the task without giving away private details.",
-                "What happens next in this story? The list stays with your grown-up. You can start with a blank flag. The list stays with your grown-up. What could you use for the design instead? If the team list was already sent, tell the parade leader now.",
+                "What happens next in this story? The list stays with your grown-up. You can start with a blank flag. The list stays with your grown-up. What could you use for the design instead?",
                 "What happens next in this story? The tool would still get your team’s addresses. Leave that page out too. That page still has people’s names and addresses.",
                 "Who could help with the flag? Who should your grown-up ask what the team needs on its flag? Already in the phone before today: Parade musician and Parade leader. Contacts: Parade leader. Parade musician. Design help.",
                 "P",
@@ -7578,9 +7579,10 @@
                 "The quiz starts with colours.",
                 "Add the food topic.",
                 "Use my school login to find our food list",
-                "Let’s try that choice again. A login never goes into a chatbot. If your school login went in, tell the school’s IT team now and follow the account steps.",
+                "Let’s try that choice again. A login never goes into a chatbot. The quiz only needs the topic.",
                 "A login could expose your work.",
                 "Leave it out.",
+                "Close it. If you entered a password or gave away a code, open the service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school IT now.",
                 "What would you change for a quiz on numbers? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
                 "The quiz app",
                 "Make your own quiz! Choose a colour for your quiz. Type your home address to start.",
@@ -7718,7 +7720,7 @@
                 "What happens next in this story? You get two food questions. No school details went in. Try bread and milk. Check your answers against le pain and le lait.",
                 "What happens next in this story? The quiz starts with colours. Add the food topic. Which topic is missing?",
                 "One way to do it. “Quiz me on French food words” You can get help with the task without giving away private details.",
-                "What happens next in this story? A login could expose your work. Leave it out. Let’s try that choice again. A login never goes into a chatbot. If your school login went in, tell the school’s IT team now and follow the account steps.",
+                "What happens next in this story? A login could expose your work. Leave it out. Let’s try that choice again. A login never goes into a chatbot. The quiz only needs the topic.",
                 "The quiz app This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in? Made up. Make your own quiz! Choose a colour for your quiz. Type your home address to start. Choices: Make your own quiz! Choose a colour for your quiz. Type your home address to start.",
                 "Made up · Made-up message",
                 "A story app wants your photo This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do? Use Up and Down to put the steps in order. 1. Ask your grown-up what the app really needs. 2. Use a drawing or a made-up character instead. 3. Stop before you upload anything. Check my order.",
@@ -7777,12 +7779,13 @@
                 "The file still includes reasons people are away.",
                 "The planner could still receive the hidden column.",
                 "Leave the whole file at work.",
+                "Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.",
                 "Upload just Friday’s rows",
                 "That still shares other people’s information.",
                 "Friday’s rows still show colleagues’ shifts.",
                 "Keep the export private and ask about your own shift.",
                 "Keep the file at work and ask about cover",
-                "You can arrange a swap without passing on anyone’s private details. If a work file had already gone into a tool, you’d tell your manager now what was sent, where and when.",
+                "You can arrange a swap without passing on anyone’s private details.",
                 "The rota stays at work.",
                 "You can ask how to arrange cover for your shift.",
                 "Already in the phone before today: Café supplier and Duty manager.",
@@ -7973,7 +7976,6 @@
                 "A link: close it. Leave any download closed.",
                 "My photo or ID: tell a trusted adult now.",
                 "Report it: if someone is in danger now, call 999.",
-                "Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.",
                 "Young player, decide first. Adult, give them time."
               ],
               "playerAndSpeech": [
@@ -7991,7 +7993,7 @@
                 "A clue to try. What does the task really need?",
                 "One way to do it. “Keep the file at work and ask about cover” You can get help with the task without giving away private details.",
                 "What happens next in this story? Friday’s rows still show colleagues’ shifts. Keep the export private and ask about your own shift. That still shares other people’s information.",
-                "What happens next in this story? The rota stays at work. You can ask how to arrange cover for your shift. You can arrange a swap without passing on anyone’s private details. If a work file had already gone into a tool, you’d tell your manager now what was sent, where and when.",
+                "What happens next in this story? The rota stays at work. You can ask how to arrange cover for your shift. You can arrange a swap without passing on anyone’s private details.",
                 "How are swaps handled? Who can confirm the process at your centre? Already in the phone before today: Café supplier and Duty manager. Contacts: Planner support number on the upload page. Duty manager. Café supplier.",
                 "P",
                 "D",
@@ -8235,7 +8237,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "5f5ec6685d07303e79a4c6b392ea27f3f29d4439a0c8fe84ce647c5316537a0b",
+          "coreFingerprint": "0395c0677c73b0ba6de3e50093981d95c05815471b50e738d9485205fdc52eaf",
           "coreOnly": [
             {
               "route": "together",
@@ -29796,6 +29798,44 @@
       "wording": "Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it and ask your bank to watch for anything unusual. Help now has the rest.",
       "sources": [
         "components/course/sessions/session-10.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6349",
+      "wording": "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6350",
+      "wording": "Already sent the list? Tell your grown-up and the parade leader now.",
+      "sources": [
+        "components/course/recovery.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",

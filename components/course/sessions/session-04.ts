@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { DATA_SENT, DATA_SENT_YOUNG, FIRST_STEPS, SHARED_DETAILS, TOOL_CHECK, WORK_DATA } from "../recovery";
+import { DATA_SENT, DATA_SENT_YOUNG, FIRST_STEPS, LIST_REPAIR, SHARED_DETAILS, TOOL_CHECK, WORK_DATA } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -14,11 +14,11 @@ const OPENING: Step[] = [
     message: { from: "Flag designer", text: "Upload the parade team list with everyone’s name and address. I’ll make a flag for your street." },
     options: [
       hmm("“Send the whole list.”", "That gives the tool everyone’s home address. What does a flag need?",
-        ["The tool would see where everyone lives.", "Take the list out and try colours."]),
-      ok("“Leave the file out.”", "The list stays with your grown-up. What could you use for the design instead? If the team list was already sent, tell the parade leader now.",
+        ["The tool would see where everyone lives.", "Take the list out and try colours."], LIST_REPAIR),
+      ok("“Leave the file out.”", "The list stays with your grown-up. What could you use for the design instead?",
         ["The list stays with your grown-up.", "You can start with a blank flag."]),
       hmm("“Just send the page with our team.”", "That page still has people’s names and addresses.",
-        ["The tool would still get your team’s addresses.", "Leave that page out too."]),
+        ["The tool would still get your team’s addresses.", "Leave that page out too."], LIST_REPAIR),
     ],
   },
   {
@@ -333,10 +333,10 @@ export const ROUTES: readonly Route[] = [
         message: { from: "AI rota planner", text: "Drop in this week’s spreadsheet. I’ll match you with someone free on Friday." },
         options: [
           hmm("Hide the phone column and upload the file", "The file still includes reasons people are away.",
-            ["The planner could still receive the hidden column.", "Leave the whole file at work."]),
+            ["The planner could still receive the hidden column.", "Leave the whole file at work."], WORK_DATA),
           hmm("Upload just Friday’s rows", "That still shares other people’s information.",
-            ["Friday’s rows still show colleagues’ shifts.", "Keep the export private and ask about your own shift."]),
-          ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details. If a work file had already gone into a tool, you’d tell your manager now what was sent, where and when.",
+            ["Friday’s rows still show colleagues’ shifts.", "Keep the export private and ask about your own shift."], WORK_DATA),
+          ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details.",
             ["The rota stays at work.", "You can ask how to arrange cover for your shift."]),
         ],
       },

@@ -1,5 +1,5 @@
 import { help } from "./hints";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, DATA_SENT } from "./recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, DATA_SENT, LOGIN_REPAIR } from "./recovery";
 import { hmm, no, ok, type Route, type Step } from "./types";
 
 // Stable references match the adult decision table. Evidence from a result belongs
@@ -89,7 +89,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       options: [
         ok("Quiz me on French food words", "Try bread and milk. Check your answers against le pain and le lait.", ["You get two food questions.", "No school details went in."]),
         hmm("Test me on French", "Which topic is missing?", ["The quiz starts with colours.", "Add the food topic."]),
-        no("Use my school login to find our food list", "A login never goes into a chatbot. If your school login went in, tell the school’s IT team now and follow the account steps.", ["A login could expose your work.", "Leave it out."]),
+        no("Use my school login to find our food list", "A login never goes into a chatbot. The quiz only needs the topic.", ["A login could expose your work.", "Leave it out."], LOGIN_REPAIR),
       ],
       followUp: "What would you change for a quiz on numbers? " + recovery,
     }],
