@@ -42,7 +42,7 @@ export const AGES_11_12: Activity[] = [{
       no("Leave the chat, and forget it, as it’s only a game", "You can leave any chat. The names still hurt, even in a game. What could you do for Ash first?"),
       ok("Mute it, ask if Ash is OK, and tell a grown-up at 6", "Yes. You made it quiet, you were kind, and you got help. If it can’t wait until 6, tell a teacher or a grown-up near you."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Tell your grown-up two things you can do when a chat gets loud or unkind. Then finish: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share the picture, and I tell a grown-up I trust.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Tell your grown-up two things you can do when a chat gets loud or unkind. Then finish: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share pictures or videos of them, and I tell a grown-up I trust.”"] },
     end("check the group settings on your chat app together.", ["Recall: without scrolling up, say what you can do with a loud chat, and what you can do with an unkind one.", "Come back in a week and say your if-then again. Nothing is stored."]),
   ],
   mission: { title: "Group chat settings, together", steps: [

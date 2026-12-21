@@ -115,7 +115,7 @@ export const AGES_13_14: Activity[] = [{
     "Pick a day this week to open privacy settings on your main app, with your adult nearby.",
     "Check who can see stories, posts and your friends list.",
     "Remove any followers you don’t actually know.",
-    "Agree one if-then: “If someone sends me a photo or message that isn’t theirs, then I don’t pass it round. If it worries me, I tell an adult I trust.”",
+    "Agree one if-then: “If someone sends me a photo, video or message that isn’t theirs, then I don’t pass it round. If it worries me, I tell an adult I trust.”",
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
   talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
 }, {
