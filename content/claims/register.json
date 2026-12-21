@@ -3768,7 +3768,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "957761855afd3a806e68b21910feb954f12915985bb7ca837092b3fb9f6df740",
+          "fingerprint": "b276216fe733a9e5b4fcd6b0604a9052292250ec8e91df30d36b1b628d57fe56",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4674,7 +4674,7 @@
             "Fictional practice. No call or message is sent. Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
             "Cover the next step until you’ve both chosen. Keep the adult key separate.",
             "What would you do first?",
-            "Pat from your team (new number)",
+            "Pat from your team (new number) (made up)",
             "Which number would you try?",
             "What about this one?",
             "Pat in the usual team chat (made up)",
@@ -4692,6 +4692,7 @@
             "· This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.",
             "· That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.",
             "Together: ages 8 to 11",
+            "Grandma (new phone) (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "Grandma picks up. Child, say or point to what you'll say first. The grown-up listens. You can pass or ask for an example.",
@@ -4706,6 +4707,7 @@
             "This also works. Ask for their reason before you continue.",
             "“Rewind” is never a telling-off: say “Let’s try that choice again.”",
             "Alongside: ages 12 to 14",
+            "Mum (new number) (made up)",
             "Before you see ours, say or point to what you'd say first when they pick up. The adult listens. You can pass or ask for an example.",
             "jess_new_acc (made up)",
             "Gran · 07700 900461 (made up)",
@@ -4755,7 +4757,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "3bfd49e641b81768811cd5d6f9978781e1027094608b5a47003a1745fb49fa0e",
+          "coreFingerprint": "58a3ef5439dc43d6bf7deb351686ba6c560fe1787032dea3b515ca4384457c5f",
           "coreOnly": [
             {
               "route": "together",
@@ -4801,7 +4803,7 @@
           ]
         },
         {
-          "fingerprint": "7e049d57b9d0ed246e587c9c010d29bc6c0672641d2aa14bd8987ce431b8a252",
+          "fingerprint": "c488980331050617c7940ac2771438e7fdb8e92f68830f2353b93ee6776afedd",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5903,6 +5905,8 @@
             "Hard cases: ages 15 to 18",
             "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens. You can pass or ask for an example.",
             "AI quote assistant (made up)",
+            "Library catalogue (practice) (made up)",
+            "Health page (practice) (made up)",
             "Source note (made up)",
             "Draft (made up)",
             "Travel chatbot (made up)",
@@ -5927,7 +5931,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "24e39254bc4887731f6042804db287a360b99d7f0356e4e8ebf356809e03fc3c",
+          "coreFingerprint": "a0274d37a2444163aa2720246d8795f8f7167454de801990eca18e7a425e3f00",
           "coreOnly": [
             {
               "route": "together",
@@ -5966,7 +5970,7 @@
           ]
         },
         {
-          "fingerprint": "d1c81de74bc62a771d1da4f910f66dd968ab04ea0687afaaeccf405069dab8ac",
+          "fingerprint": "c9c76b3ebd1100ea91e0e173426dac9ace3a8185ebe09d821d72289a9ed79905",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -7062,6 +7066,8 @@
             "Alongside: ages 12 to 14",
             "From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens. You can pass or ask for an example.",
             "Band chat (made up)",
+            "Source A (made-up study summary) (made up)",
+            "Source B (made-up article) (made up)",
             "Fill this in for Source B. Say it, point or write it: \"This source is about ____, but the claim says ____.\" You can pass or ask for an example.",
             "Video caption (made up)",
             "Linked summary (made up)",
@@ -7125,7 +7131,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "ddc7feb015251440f99a422eefc3eb4054b7dc8e27f370bc88e8e32bbd1f649b",
+          "coreFingerprint": "e35dc21bbad3347cdc951863498f9036f20a928513b783c693950ca45829c641",
           "coreOnly": [
             {
               "route": "together",
@@ -11821,7 +11827,7 @@
           ]
         },
         {
-          "fingerprint": "075c4d988f1b1cddb17d1410964893ca532ba7a1253545ac6d621135f87759eb",
+          "fingerprint": "391063a72c58fc52531f82f953e6098386ce348bdd008c3c77f2c6cf20e2c6a4",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12925,6 +12931,7 @@
             "Clay Shed bookings (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
+            "Parcel company? (with logo) (made up)",
             "Football club (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "Practice library app (made up)",
@@ -12959,6 +12966,7 @@
             "Hard cases: ages 15 to 18",
             "Which details mattered in last time’s post? Why? You can pass or ask for an example.",
             "Marketplace payout desk (made up)",
+            "Job offer (text from an unknown number) (made up)",
             "Practice shop order (made up)",
             "Your bank's own app (made up)",
             "Café payroll update (made up)",
@@ -12985,7 +12993,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "506c2e0372b6746ff1dd2975e9c2433fad066b532261f42a7778ce506fdef68b",
+          "coreFingerprint": "28d0acea4e74d18eb5041309e728377357720cd9032c6928f53c829af3336be9",
           "coreOnly": [
             {
               "route": "together",
@@ -13024,7 +13032,7 @@
           ]
         },
         {
-          "fingerprint": "78c8956d429bb109d14a93f4f014022534e47c31fff20911af2946c46729328e",
+          "fingerprint": "7f45c7576653914c2f524418ee936f503c2d61c17ad582578468110d17efb155",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -14174,6 +14182,7 @@
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "A classmate's name in your game (made up)",
             "Pop-up (made up)",
+            "Grandma (saved) (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "Grandad (made up)",
             "Made up: Your game account will close unless you sign in here, and don’t tell anyone.",
@@ -14199,6 +14208,7 @@
             "Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens. You can pass or ask for an example.",
             "New travel chat (made up)",
             "Parent · you already agreed to eat pasta at home (made up)",
+            "Prize draw (unknown number) (made up)",
             "Classmate (made up)",
             "Friend's account (made up)",
             "Unknown (made up)",
@@ -14251,7 +14261,7 @@
             "Print the seven-day key",
             "Seven days later: the question (open it next week)",
             "Keep this page aside. Open it together in about seven days. It’s a new case. Don’t look back at the session first. Read it aloud or silently. The youngest player can point, answer or pass. Keep your answers private. You don’t need to send them anywhere.",
-            "Session 9 · Seven days later · Lee, football club leader (saved contact)",
+            "Session 9 · Seven days later · Lee, football club leader (saved contact) (made up)",
             "Your grown-up opens the usual club page separately. It confirms tonight’s change.",
             "Training is in the sports hall tonight because the field is wet. Same time.",
             "What would you do?",
@@ -14264,7 +14274,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "8e90f697f7bb7b79ca5d9687fcb41e6681d1e35029dc5c533f669d73f41a709f",
+          "coreFingerprint": "b911e7f90399cc5e45d0ec00757bf3b639e173258fcbc7e516b99d5ccd793d24",
           "coreOnly": [
             {
               "route": "together",
@@ -14303,7 +14313,7 @@
           ]
         },
         {
-          "fingerprint": "8d2216ef936c126e410149c59a4b3ac8d69faaf945753d23e76c0729ca68d8d1",
+          "fingerprint": "f42ed4641854130f5e5cba9f619e53481aab17b6aab75ed7651d24877c9b6afc",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -15671,6 +15681,7 @@
             "Last time, what did we do when the message arrived? Why? You can pass or ask for an example.",
             "From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass. You can pass or ask for an example.",
             "Which warning signs can you remember? Point, say them or pass. You can pass or ask for an example.",
+            "Ravi_Lego22 (a new name) (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "Chatbot (made up)",
@@ -15682,6 +15693,7 @@
             "Class art app (made up)",
             "Your school letter (made up)",
             "Friend group chat (made up)",
+            "Gran (saved) (made up)",
             "Lantern club (made up)",
             "Tell your grown-up what you do when a message asks for something. Use the team invite, the flood photo or Gran's link as your example. You can pass or ask for an example.",
             "If someone asks me for a code or my school name, then I ______________________________",
@@ -15716,6 +15728,7 @@
             "Study-help app (made up)",
             "Group project chat (made up)",
             "Account made last week (made up)",
+            "Aunt (saved) (made up)",
             "New number (made up)",
             "Tell the adult how you decide what to do with a message that asks for something. Use one case from today. You can pass or ask for an example.",
             "If a call or voice note asks for a code or my date of birth, then I ______________________________",
@@ -15745,6 +15758,7 @@
             "Your manager (made up)",
             "Work rota (made up)",
             "Unknown number (made up)",
+            "“Payroll team” (unknown number) (made up)",
             "Explain to the adult how you decide when a message asks for something. Use one case from today. You can pass or ask for an example.",
             "If a caller asks for a sign-in code or my date of birth, then I ______________________________",
             "If an AI answer adds details I can't trace, then I ______________________________",
@@ -15765,7 +15779,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "630adc348e8a239af7d7f65b602a0250f33bd6934249970dfa104fe50daef017",
+          "coreFingerprint": "3d8a9ff24c000cc98c43c2e9c555ce37b127f72faf7200e37565fcd24b5cd532",
           "coreOnly": [
             {
               "route": "together",
