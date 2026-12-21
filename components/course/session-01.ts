@@ -447,7 +447,7 @@ export const ROUTES: readonly Route[] = [
         title: "On your own: case 1",
         message: { from: "A friend", text: "There's an account with your name and photos messaging people we know." },
         options: [
-          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
+          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.",
             ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
           no("Message the fake account and tell them to take it down", "That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.",
             ["A reply could draw more attention to the profile.", "Leave the chat and report the account by name."]),

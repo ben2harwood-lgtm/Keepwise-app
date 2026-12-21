@@ -31,7 +31,7 @@ export const HELP_SECTIONS = [
     "School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert.",
     "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-    "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+    "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
   ] },
   { heading: "A link", lines: [
     "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",

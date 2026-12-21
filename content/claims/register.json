@@ -3768,7 +3768,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "822a8a601fbc369eefe25dae891f1a5178117d5555d1dab0496223cf6c5ea1fa",
+          "fingerprint": "9d8001d854c70df54336cc501d9c7c1ec904a51350334ed675123f3f4c2f4a0d",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4037,7 +4037,7 @@
                 "Decide first. We'll talk about it after.",
                 "Mum (new number)",
                 "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"",
-                "Already sent the code or moved money? Call your bank now on the number on your card or statement, from another phone if you can, even if nothing has left the account. Your bank will never ask you to move money to a “safe account”.",
+                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
                 "Send the code from the banking text now",
                 "Let’s try that choice again. A banking code is a key to an account.",
                 "Someone else could get into the account.",
@@ -4140,7 +4140,7 @@
                 "Let’s try that choice again. That would let someone use your account.",
                 "Someone else could use your account.",
                 "Go back and offer help without the login.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Ask her to sing our first line to prove it’s her",
                 "Other people heard you rehearse too.",
                 "A familiar tune comes back.",
@@ -4271,7 +4271,7 @@
                 "The adult reads the caller's lines. Decide before anything else.",
                 "Caller",
                 "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"",
-                "Already sent the code or moved money? Call your bank now on the number on your card or statement, from another phone if you can, even if nothing has left the account. Your bank will never ask you to move money to a “safe account”.",
+                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
                 "Move the money",
                 "Let’s try that choice again. What is it asking you to do?",
                 "The balance could go where the caller chooses.",
@@ -4333,7 +4333,7 @@
                 "A friend",
                 "There's an account with your name and photos messaging people we know.",
                 "Note the name, report the profile, tell an adult",
-                "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
+                "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.",
                 "An adult listens while you describe the profile.",
                 "You can report it and let your friends know.",
                 "Message the fake account and tell them to take it down",
@@ -4489,7 +4489,7 @@
                 "What happens next in this story? The school can check where I am. You can compare that with what I tell you. Yes. Hang up. Use another phone if you can. If you can’t, wait at least five minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
                 "On your own: case 1 Made up. A friend: There's an account with your name and photos messaging people we know. What do you do? Note the name, report the profile, tell an adult. Message the fake account and tell them to take it down. Post a warning for everyone you know.",
                 "Made up · A friend",
-                "What happens next in this story? An adult listens while you describe the profile. You can report it and let your friends know. Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, start account recovery now. A reply from the app may take time.",
+                "What happens next in this story? An adult listens while you describe the profile. You can report it and let your friends know. Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.",
                 "What happens next in this story? A reply could draw more attention to the profile. Leave the chat and report the account by name. Let’s try that choice again. That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.",
                 "A clue to try. Who might know more than you do about this?",
                 "One way to do it. “Note the name, report the profile, tell an adult” Even if you’re unsure, you can pause and ask a trusted adult for help before you act.",
@@ -4564,10 +4564,10 @@
             "That works. You can reply, wait or check separately. What would you be giving away by answering?",
             "This time Pat only asks which shirt you like.",
             "That works. You can wait or choose a shirt now. What was different about the gift card?",
-            "Compare your reasons Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests? You can keep your reasons private. Already sent a gift card code? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud.",
+            "Compare your reasons Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests? You can keep your reasons private. Already sent a gift card code? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud.",
             "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
             "You can keep your reasons private.",
-            "Already sent a gift card code? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud."
+            "Already sent a gift card code? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud."
           ],
           "player": [
             "Session 1 of 10 · With an adult",
@@ -4610,7 +4610,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -4735,7 +4735,7 @@
             "If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least five minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             "We can check even if someone gets cross.",
             "Can someone see or control your screen? Disconnect that device from the internet now and borrow a phone. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult.",
-            "Already acted in another way? Tell a trusted adult now. Gift card photo or code? Contact the seller now, and the card brand too if different. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? Use a different device you trust, open the service yourself and start its account recovery now, even if there’s no alert. Only opened a link and entered nothing? Close it and watch for unusual activity.",
+            "Already acted in another way? Tell a trusted adult now. Gift card photo or code? Contact the card brand now, then the shop where you bought it. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? On a different device you trust, open the service yourself. Change the password if you can still sign in, or start its account recovery if you can’t, even if there’s no alert. Only opened a link and entered nothing? Close it and watch for unusual activity.",
             "Children: show a grown-up which game, school or app sent the code, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.",
             "Pretend contact ____________________",
             "Seven days later",
@@ -4757,7 +4757,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "4393ebddc41a401adddafdafdc738823223404ce5d6be57ee074e344f27c6151",
+          "coreFingerprint": "c30e5e82f6a40d682575b515cc963c99d4faf73b880ab50383177e5770735c06",
           "coreOnly": [
             {
               "route": "together",
@@ -4803,7 +4803,7 @@
           ]
         },
         {
-          "fingerprint": "e244cec2bfaf59e3ae5cad299181277b1468937cc14b8c15e1e6ca5e31e9bb0b",
+          "fingerprint": "e9312b36dcf15c767dfe026e06d0b4270ebe77386dbef2c0c4ddc7b4e1b10cca",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5804,7 +5804,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -5932,7 +5932,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "838a9cc101c141a49f29d162af3d65f0f592e346595663db2d94af6c9417ebe6",
+          "coreFingerprint": "4f3262cd5de4a8143909c8148eef992bc99acc963db8a2ad1ee1e5b2dd530340",
           "coreOnly": [
             {
               "route": "together",
@@ -5971,7 +5971,7 @@
           ]
         },
         {
-          "fingerprint": "2ecc3c4cc8f94cc1092bf4b6d0ad86124f2dbee8c7cf4802f615ff10b13cfac8",
+          "fingerprint": "5ecaeeb86db938fcff2cae07cdce3e00696e86cc44b5480b8f6a60a21f735c3f",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -6978,7 +6978,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -7136,7 +7136,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "e3b06f5972d94776643f5812e78c6e71ef8cd187db9ee8e791a15724f99ca4f7",
+          "coreFingerprint": "ee78acd103be525cb9bd00f0687848dd84c6ff597bfd2c9a31e777d69e4ce36d",
           "coreOnly": [
             {
               "route": "together",
@@ -7175,7 +7175,7 @@
           ]
         },
         {
-          "fingerprint": "c8d37ee0a98f69bf76e4af1b16143744b9caefc1c9c04480530977da6daedcef",
+          "fingerprint": "88e90c214057669359569bf58a1b24c43431b523fb0cb7df4f1a546e16447fca",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -7583,7 +7583,7 @@
                 "A login could expose your work.",
                 "Leave it out.",
                 "Close it. If you entered a password or gave away a code, open the service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. For a school login, tell school IT now.",
-                "What would you change for a quiz on numbers? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "What would you change for a quiz on numbers? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "The quiz app",
                 "Make your own quiz! Choose a colour for your quiz. Type your home address to start.",
                 "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in?",
@@ -7648,7 +7648,7 @@
                 "Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.",
                 "In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.",
                 "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
-                "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "Already happened? Do the first step now. Help now has the rest.",
                 "Someone can see or control my screen: disconnect that device from the internet now.",
                 "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
@@ -7753,7 +7753,7 @@
                 "What happens next in this story? Rae starts a riddle with you. You can finish it without any photos. Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.",
                 "Teach it back Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
                 "Teach it back Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\" Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\"",
-                "Does the AI need this to help me? Usually it doesn't. Other people's names, photos and messages aren't ours to share. Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\" Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult."
+                "Does the AI need this to help me? Usually it doesn't. Other people's names, photos and messages aren't ours to share. Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\" Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult."
               ]
             },
             {
@@ -7895,14 +7895,14 @@
                 "The draft stays general.",
                 "You can compare the edit with your experience.",
                 "I was the only trainee at the Pier Café last July.",
-                "Let’s try that choice again. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "Let’s try that choice again. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "That combination could identify one worker.",
                 "Remove the place and date.",
                 "Please review my first line.",
                 "The request leaves out the sentence.",
                 "There is no line to review.",
                 "Try the general version or edit alone.",
-                "What could identify the worker? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "What could identify the worker? Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "The quiz app",
                 "Make your own quiz! Choose a colour for your quiz. Type your home address to start.",
                 "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in?",
@@ -7968,7 +7968,7 @@
                 "In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.",
                 "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
                 "If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example.",
-                "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "Already happened? Do the first step now. Help now has the rest.",
                 "Someone can see or control my screen: disconnect that device from the internet now.",
                 "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
@@ -8036,7 +8036,7 @@
                 "What happens next in this story? You look again. Try again. One of them decides whether earlier chats stay on your screen. Which one?",
                 "Your opening line For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. If you want feedback on your opening sentence, which extract would you use? You can also edit alone. What do you do? I’ve spent two summers helping at a busy café.. I was the only trainee at the Pier Café last July.. Please review my first line..",
                 "What happens next in this story? The draft stays general. You can compare the edit with your experience. Use only the general sentence in an allowed tool. Check the suggestion is still true.",
-                "What happens next in this story? That combination could identify one worker. Remove the place and date. Let’s try that choice again. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now.",
+                "What happens next in this story? That combination could identify one worker. Remove the place and date. Let’s try that choice again. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
                 "One way to do it. “I’ve spent two summers helping at a busy café.” You can get help with the task without giving away private details.",
                 "What happens next in this story? There is no line to review. Try the general version or edit alone. The request leaves out the sentence.",
                 "The quiz app This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A new quiz app wants you to start. Which words ask for something that never goes in? Made up. Make your own quiz! Choose a colour for your quiz. Type your home address to start. Choices: Make your own quiz! Choose a colour for your quiz. Type your home address to start.",
@@ -8069,7 +8069,7 @@
                 "What happens next in this story? The sales desk asks to see the invoice. Keep it private and ask your placement contact. They can describe the tool. The panel decides what belongs in your application.",
                 "Teach it back Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\"",
                 "Teach it back Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\" Example: \"I keep my whole statement private. If help is allowed, I ask a general question about writing. I write my own true example privately.\"",
-                "Before I paste anything into AI My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out. Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too."
+                "Before I paste anything into AI My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out. Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too."
               ]
             }
           ],
@@ -8116,7 +8116,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -8237,7 +8237,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "0395c0677c73b0ba6de3e50093981d95c05815471b50e738d9485205fdc52eaf",
+          "coreFingerprint": "6cb290c757f3f0f6922f2735c931ddc4046567046acedb82ad161f8aa660300a",
           "coreOnly": [
             {
               "route": "together",
@@ -8256,7 +8256,7 @@
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
-                "Does the AI need this to help me? Usually it doesn't. Other people's names, photos and messages aren't ours to share. Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\" Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult."
+                "Does the AI need this to help me? Usually it doesn't. Other people's names, photos and messages aren't ours to share. Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\" Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult."
               ]
             },
             {
@@ -8266,7 +8266,7 @@
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
-                "Before I paste anything into AI My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out. Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too."
+                "Before I paste anything into AI My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out. Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too."
               ]
             }
           ],
@@ -8276,7 +8276,7 @@
           ]
         },
         {
-          "fingerprint": "e9c5fa4dc21862c73198445b101ab77f38860c1e62ea3500e917370b2a9125b8",
+          "fingerprint": "060a800373f828c2c03f33c85854395a917a3ed4009af72eb5c1fb6f6f5c07d7",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -9201,7 +9201,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -9315,7 +9315,7 @@
             "· That could break the rule for this task. Who sets the rule?",
             "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
           ],
-          "coreFingerprint": "c622a7bed44a0994b8ff1d0ef89037aa3d1ffab14c90f944bad806765ead564f",
+          "coreFingerprint": "f8530009311c9e46a4c656bb42b404173312eb76e18d22268b4f0e00faa78071",
           "coreOnly": [
             {
               "route": "together",
@@ -9354,7 +9354,7 @@
           ]
         },
         {
-          "fingerprint": "fc16d16423bd73d91e9cb328ee4a65abfbb114dbe98ea80d0fa60a44c7d53715",
+          "fingerprint": "43470525cc48253bdd8b15d5236ef964ac882b33ac538787180a76f23ea05f68",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -10380,7 +10380,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -10529,7 +10529,7 @@
             "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
             "· Possible isn’t the same as here and today. Where else could you look?"
           ],
-          "coreFingerprint": "0406d5039d1a65318104d89bf89ef358e22811c01a28a80b060a3fa6ee8f3a5c",
+          "coreFingerprint": "6441a61c38b7c650accc08cfd8426c2a1052adc38b74844827b3eb73beb01229",
           "coreOnly": [
             {
               "route": "together",
@@ -10568,7 +10568,7 @@
           ]
         },
         {
-          "fingerprint": "f0610e8fd91cd242a3ea031a2d16fc167008cc7116b1618f4520259ea320542d",
+          "fingerprint": "ccf45f173b1e6e2893d20f4b7630a87312e99fafd9e4471c304287c5ed473cbc",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -11656,7 +11656,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -11794,7 +11794,7 @@
             "· The clip might be old. When did it first appear?",
             "· Someone may know, but who posted it first?"
           ],
-          "coreFingerprint": "8440faf37a8100dcf3f61b2b360e07d9c443d163d3554a64b0b02f063be548e0",
+          "coreFingerprint": "90385f36f709ba48b48e1531ae28b1e1203e5e2ae14b8513995e28faa2240149",
           "coreOnly": [
             {
               "route": "together",
@@ -11833,7 +11833,7 @@
           ]
         },
         {
-          "fingerprint": "8dcc25f389f4693da4517a4538b4c846fb6de2b7e3ae7b5cef2e246a6a6c614f",
+          "fingerprint": "03b0f95c6edf53b51fee8e548dec713f7c7659d433d8658afdedbdbea1d4f9d6",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12190,7 +12190,7 @@
                 "Let’s try that choice again. Someone could use it to sign in as you.",
                 "Someone could get into the stream account.",
                 "Go back and keep the code private.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Already in the phone before today: A friend on the media club and School media club.",
                 "Who was there when this was made or sent?",
                 "They can check the details in the original for you.",
@@ -12229,7 +12229,7 @@
                 "The sender might collect the fee and your card details.",
                 "The parcel can wait.",
                 "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "Message B",
                 "New number",
                 "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.",
@@ -12260,7 +12260,7 @@
                 "Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.",
                 "You reach the account on your own terms.",
                 "You can check for an alert there.",
-                "What if you’d already typed your password into the message? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
+                "What if you’d already typed your password into the message? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Message D",
@@ -12317,7 +12317,7 @@
                 "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.",
                 "The code stays in the pretend app.",
                 "No link was needed.",
-                "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
+                "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "The rehearsal room",
                 "To keep the room, send your sign-in code. The booking closes in a minute!",
                 "A message about a room booking arrives. Which words try to rush you?",
@@ -12432,7 +12432,7 @@
                 "What happens next in this story? The sender knows your number is active. The link stays closed. Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it and check the courier app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What happens next in this story? The sender might collect the fee and your card details. The parcel can wait. Let’s try that choice again. The ask is pay, within 12 hours, through its own link. The bank call comes first.",
                 "Message B Made up. New number: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over. What do you do? Send the code. Call Mum on her saved number. Reply to the new number to ask.",
                 "Made up · New number",
@@ -12534,7 +12534,7 @@
                 "Let’s try that choice again. It could let someone sign in to your account.",
                 "Someone else could sign in.",
                 "Rewind and keep the code to yourself.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Ask the buyer for a payment screenshot",
                 "A picture from the buyer won’t confirm a credit to your account.",
                 "The keyboard could leave before the money arrives.",
@@ -12600,7 +12600,7 @@
                 "Pay a smaller amount of the fee first",
                 "Let’s try that choice again. The ask is the problem, not the amount. The bank call comes first. The parcel can wait.",
                 "The sender has your card details.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Bank app notification",
@@ -12765,7 +12765,7 @@
                 "Courier message Made up. Courier?: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours. Practice shop order: Tracking record AB · delivery tomorrow · no fee listed. What do you do? Leave it; check the courier's own app. Pay the fee now to get the parcel delivered. Pay a smaller amount of the fee first.",
                 "Made up · Courier?",
                 "What happens next in this story? You have the shop’s tracking number handy. You can compare the records before paying. Yes. You have the shop’s tracking number to compare.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What happens next in this story? The fee and your card details could go to the wrong person. The parcel can wait. Let’s try that choice again. Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it; check the courier's own app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
@@ -12871,7 +12871,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -12999,7 +12999,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "876ef25e2cfcfca6e8d83e696bcb072a79aad989d34d48c09356fea91c805587",
+          "coreFingerprint": "33019a358aa75a296484190c4b8942225f9cc272cb49e2f2d69b3c99c636d991",
           "coreOnly": [
             {
               "route": "together",
@@ -13038,7 +13038,7 @@
           ]
         },
         {
-          "fingerprint": "844094bdd32a73c72d562980e64cc912b8699e0c8dc6bedbf256296436977874",
+          "fingerprint": "f1603b608f0099f1c3aa7b6ae594f43e33ae454f7dd948b8135d31a9441da0da",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -13803,7 +13803,7 @@
                 "Let’s try that choice again. The ask is a password.",
                 "Someone could use your sibling’s account.",
                 "Keep the password private and check together.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Don’t send a password in a message. Open the game’s own help with an adult.",
                 "Your sibling keeps the password private.",
                 "You can read the help page side by side.",
@@ -13820,7 +13820,7 @@
                 "Let’s try that choice again. The link came from the message.",
                 "The details could go straight to the sender.",
                 "Leave it closed and help find the card.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. Ask them to stop the payment and block the card.",
+                "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. Ask them to block any card at risk.",
                 "\"Reply to the text and ask the sender whether it's really the bank\"",
                 "Let’s try that choice again. A reply goes to the same sender. Use a number you already have.",
                 "The text sender replies helpfully.",
@@ -14120,7 +14120,7 @@
             ": My account",
             "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
             "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-            "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+            "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
             "A link",
             "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
             ": A link",
@@ -14280,7 +14280,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "a3ef769b55154fff89aeba82a5159a8477e0e2738dafcb1f6b774974c4c1fb79",
+          "coreFingerprint": "4944ecab63fd63a4cc262361bd9e48e149db05af923882a7a1df4a771fc6f92e",
           "coreOnly": [
             {
               "route": "together",
@@ -14319,7 +14319,7 @@
           ]
         },
         {
-          "fingerprint": "22b4fd3e8bfee453c06597cbfdcedf9a48ad75faa1ba82141d2817c6d4403d7c",
+          "fingerprint": "a73ae18f8c0fe5c3fe49ee10102e78f4dea71203e2a7361c9ecb9e21c448f19e",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14752,7 +14752,7 @@
                 ": My account",
                 "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
                 "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-                "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+                "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
                 "A link",
                 "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
                 ": A link",
@@ -14827,7 +14827,7 @@
                 "Let’s try that choice again. A code is a key to an account. Which two things in the voice note should stay private?",
                 "Someone could use the code.",
                 "Pause and try another way.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Reply and ask a question only Jas would know",
                 "That keeps you in the chat, and a voice can be copied. Which number did you have for Jas before today?",
                 "The account gives a familiar answer.",
@@ -14903,7 +14903,7 @@
                 "Check the comments for people saying it's real",
                 "Comments can be wrong or posted by the same people. Where did the video first appear?",
                 "Comments repeat the appeal.",
-                "What if you’d already tapped it or donated? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or donated? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "Good place to stop for today",
                 "Break here",
                 "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
@@ -14993,7 +14993,7 @@
                 "Don't pay. Ring her, or ask a parent to",
                 "You checked without using the link, and no money moved. If someone else might have her phone, ask another relative or check face to face.",
                 "Your aunt can check separately.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "A week later",
                 "Pretend a week has passed. You’re at a drama rehearsal with your group. A message arrives. What do you do?",
                 "New number",
@@ -15180,7 +15180,7 @@
                 ": My account",
                 "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
                 "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-                "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+                "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
                 "A link",
                 "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
                 ": A link",
@@ -15263,7 +15263,7 @@
                 "Let’s try that choice again. A code is the key to the account. It stays private, whatever the reason.",
                 "Someone could enter the account.",
                 "Pause and try another way.",
-                "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
+                "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
                 "Confirm the birthday, then see what they ask next",
                 "Let’s try that choice again. A birthday helps someone get into accounts, and you'd stay on their call. What could you do instead?",
                 "The caller learns your birthday.",
@@ -15320,7 +15320,7 @@
                 "Leave the link; find the council site",
                 "You used a separate route to check the notice. You can report the post to the group or the platform without opening the link.",
                 "The council’s notices can be checked.",
-                "What if you’d already clicked it? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already clicked it? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What kind of help did the teacher allow?",
                 "The rules can change from task to task.",
                 "Case 5",
@@ -15595,7 +15595,7 @@
                 ": My account",
                 "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
                 "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-                "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
+                "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
                 "A link",
                 "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
                 ": A link",
@@ -15787,7 +15787,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "cef395df66df9cd31ace57e2e3223f75a2bcb7130fde1e5c811840735db7f36a",
+          "coreFingerprint": "b46118e0b919ee4160ccb1a6964da172bd2fbfb9301ed6e66d955b7388ec0f64",
           "coreOnly": [
             {
               "route": "together",
@@ -21222,10 +21222,10 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Read 20 Dec 2026: DfE, Generative AI and data protection in schools, https://www.gov.uk/guidance/data-protection-in-schools/generative-artificial-intelligence-ai-and-data-protection-in-schools ; GOV.UK, Data protection rights (limits to erasure), https://www.gov.uk/government/publications/data-protection-rights-for-data-subjects/data-protection-rights-for-data-subjects",
+      "evidence": "Read 20 Dec 2026: DfE, Generative AI and data protection in schools, https://www.gov.uk/guidance/data-protection-in-schools/generative-artificial-intelligence-ai-and-data-protection-in-schools ; GOV.UK, Data protection rights (limits to erasure), https://www.gov.uk/government/publications/data-protection-rights-for-data-subjects/data-protection-rights-for-data-subjects Withdrawn 21 Dec 2026: the wording was replaced in the round 8 fixes, and the replacement is registered as a new pending line.",
       "scope": "Shared recovery wording (DATA_SENT) in components/course/recovery.ts, used on the session endings and follow-ups that need it, paper and speech.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
@@ -21432,10 +21432,10 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Astra advice review round 3 (20 Dec 2026). Read 20 Dec 2026: Ofcom, What to do about a scam call, text or message, https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message (forward texts and the caller's number to 7726); GOV.UK, Report suspicious emails and websites (report@phishing.gov.uk; NCSC suspicious website form), https://www.gov.uk/report-suspicious-emails-websites-phishing ; never forward an image of a child: IWF, https://www.iwf.org.uk/",
+      "evidence": "Astra advice review round 3 (20 Dec 2026). Read 20 Dec 2026: Ofcom, What to do about a scam call, text or message, https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message (forward texts and the caller's number to 7726); GOV.UK, Report suspicious emails and websites (report@phishing.gov.uk; NCSC suspicious website form), https://www.gov.uk/report-suspicious-emails-websites-phishing ; never forward an image of a child: IWF, https://www.iwf.org.uk/ Withdrawn 21 Dec 2026: the wording was replaced in the round 8 fixes, and the replacement is registered as a new pending line.",
       "scope": "Shared recovery wording (FORWARD) in components/course/recovery.ts, used on the session endings and cases that need it, paper and speech.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
@@ -21517,10 +21517,10 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Astra advice review round 3 (20 Dec 2026). Separates a hacked real account from an impersonation profile. Read 20 Dec 2026: NCSC, Recovering a hacked account (secure email first, check forwarding rules, unique passwords, sign out other devices, two-step verification, update devices), https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account ; Report Harmful Content (impersonation covered; hacked accounts excluded; review after 48 hours; under-13s via a parent or guardian), https://reportharmfulcontent.com/report/where-is-the-content-posted/ ; FAQs, https://reportharmfulcontent.com/advice/other/further-advice/faqs/",
+      "evidence": "Astra advice review round 3 (20 Dec 2026). Separates a hacked real account from an impersonation profile. Read 20 Dec 2026: NCSC, Recovering a hacked account (secure email first, check forwarding rules, unique passwords, sign out other devices, two-step verification, update devices), https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account ; Report Harmful Content (impersonation covered; hacked accounts excluded; review after 48 hours; under-13s via a parent or guardian), https://reportharmfulcontent.com/report/where-is-the-content-posted/ ; FAQs, https://reportharmfulcontent.com/advice/other/further-advice/faqs/ Withdrawn 21 Dec 2026: the wording was replaced in the round 8 fixes, and the replacement is registered as a new pending line.",
       "scope": "Shared recovery wording (FAKE_PROFILE) in components/course/recovery.ts, used on the session endings and cases that need it, paper and speech.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
@@ -22154,10 +22154,10 @@
         "/course/[session]/paper"
       ],
       "kind": "sources",
-      "evidence": "Astra advice review round 3 (20 Dec 2026). Read 20 Dec 2026: NCSC, Recovering a hacked account (secure email first, check forwarding rules, unique passwords, sign out other devices, two-step verification, update devices), https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account ; Report Harmful Content, impersonation, https://reportharmfulcontent.com/report/where-is-the-content-posted/",
+      "evidence": "Astra advice review round 3 (20 Dec 2026). Read 20 Dec 2026: NCSC, Recovering a hacked account (secure email first, check forwarding rules, unique passwords, sign out other devices, two-step verification, update devices), https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account ; Report Harmful Content, impersonation, https://reportharmfulcontent.com/report/where-is-the-content-posted/ Withdrawn 21 Dec 2026: the wording was replaced in the round 8 fixes, and the replacement is registered as a new pending line.",
       "scope": "Help now box, every course page and both print paths.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
@@ -24633,23 +24633,6 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6006",
-      "wording": "Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
-      "sources": ["components/course/recovery.ts"],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 6 and addendum (20 Dec 2026). Exact wording as it appears in the source; variants named in scope.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 6 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-6008",
       "wording": "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
       "sources": [
@@ -24696,23 +24679,6 @@
         "components/course/help.tsx",
         "components/course/recovery.ts"
       ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 6 and addendum (20 Dec 2026). Exact wording as it appears in the source; variants named in scope.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 6 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6013",
-      "wording": "Installed something or think someone has access? Don’t bank on that device until it’s checked.",
-      "sources": ["components/course/recovery.ts"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
         "/course/the-voice-and-the-ask/paper",
@@ -24869,23 +24835,6 @@
         "components/course/help.tsx",
         "components/course/recovery.ts"
       ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 6 and addendum (20 Dec 2026). Exact wording as it appears in the source; variants named in scope.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 6 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6025",
-      "wording": "A suspicious mobile caller? Text their number to 7726.",
-      "sources": ["components/course/recovery.ts"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
         "/course/the-voice-and-the-ask/paper",
@@ -27870,23 +27819,6 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6233",
-      "wording": "School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert.",
-      "sources": ["components/course/recovery.ts"],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-6234",
       "wording": "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
       "sources": [
@@ -27945,65 +27877,8 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6239",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6240",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-6241",
       "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Tell a grown-up you trust now. Ask them to call the bank now from another phone if possible. Don’t use the banking app on this device.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6242",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29447,46 +29322,8 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6320",
-      "wording": "Already shared it? Open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. If it was a bank code, call your bank now on the number on your card. For a school or college login, tell their IT team now.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
       "id": "CLM-6321",
       "wording": "Already sent it? Tell a grown-up now. They call the bank on the number on the card.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6322",
-      "wording": "Already sent the code or moved money? Call your bank now on the number on your card or statement, from another phone if you can, even if nothing has left the account. Your bank will never ask you to move money to a “safe account”.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29834,6 +29671,197 @@
     {
       "id": "CLM-6350",
       "wording": "Already sent the list? Tell your grown-up and the parade leader now.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6351",
+      "wording": "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
+      "sources": [
+        "components/course/help.tsx",
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6352",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6353",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6354",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6355",
+      "wording": "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious call to your mobile? Text the word “Call” and their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6356",
+      "wording": "Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, open that service yourself on a different device you trust. Change the password if you can still sign in, or start account recovery if you can’t.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6357",
+      "wording": "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform. Keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way. Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform and send the link and any reply. Under 13? Ask a parent or guardian to submit it. You may get no reply. Don’t wait for this if there’s abuse or danger.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6358",
+      "wording": "Already shared it? If it was a bank code, call your bank now on the number on your card. Otherwise, open that app or site yourself on a device you trust. Change the password if you can still sign in, or start account recovery if you can’t. Sign out other sessions. For a school or college login, tell their IT team now.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6359",
+      "wording": "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6360",
+      "wording": "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. Ask them to block any card at risk.",
       "sources": [
         "components/course/recovery.ts"
       ],

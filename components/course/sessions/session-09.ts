@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { CARD_REPAIR, CODE_REPAIR, COLLECTION, DETAILS_REPAIR, DOOR, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, KEY_REPAIR, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
+import { BANK_FORM_REPAIR, CARD_REPAIR, CODE_REPAIR, COLLECTION, DETAILS_REPAIR, DOOR, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, KEY_REPAIR, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -425,7 +425,7 @@ export const ROUTES: readonly Route[] = [
           ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
-            ["The details could go straight to the sender.", "Leave it closed and help find the card."], CARD_REPAIR),
+            ["The details could go straight to the sender.", "Leave it closed and help find the card."], BANK_FORM_REPAIR),
           no("\"Reply to the text and ask the sender whether it's really the bank\"", "A reply goes to the same sender. Use a number you already have.",
             ["The text sender replies helpfully.", "Find the card and call the number on it."]),
         ],
