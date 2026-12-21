@@ -19578,6 +19578,22 @@
       "owner": "KW-EDU-M1",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
+    },
+    {
+      "id": "CLM-9450",
+      "wording": "Contact the bank straight away.",
+      "sources": [
+        "29_Masterclass_Scripts.md"
+      ],
+      "surfaces": [
+        "Parent masterclass scripts (recorded, not yet published)"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces '**If money has gone.** Tell the bank straight away.' with '**If you have paid or shared your details.** Contact the bank straight away.' Same fix as CLM-9444: matches /emergency ('contact the bank immediately') and the held urgent cards, which cover a payment made or details shared even if nothing has left yet. The bold heading is part of the change; the register checker matches plain text, so the entry holds the sentence under it.",
+      "scope": "Masterclass ages 17 to 18, under the heading 'If you have paid or shared your details.'",
+      "owner": "KW-EDU-M1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
     }
   ]
 }

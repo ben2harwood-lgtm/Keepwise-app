@@ -808,7 +808,7 @@ Now the traps for this age, calmly, with what to do.
 
 **AI and personal details.** Anything typed into an AI tool may be kept. Agree not to put passwords, bank details or private photos into a chatbot. And for any voice call asking for money, use a family code word.
 
-**If money has gone.** Tell the bank straight away. Banks can often act faster when told quickly. Then use the police's fraud reporting service. Calm, prompt and no shame gets the best result. Nothing here is a live-emergency guide: for danger now, call 999.
+**If you have paid or shared your details.** Contact the bank straight away. Banks can often act faster when told quickly. Then use the police's fraud reporting service. Calm, prompt and no shame gets the best result. Nothing here is a live-emergency guide: for danger now, call 999.
 
 **Mistakes and repair.** Everyone messes up online. The simple pact: "My job is not to lecture you. It is to help you sort it out." At this age it is less a speech and more a posture.
 
