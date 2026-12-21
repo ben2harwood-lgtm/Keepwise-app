@@ -50,7 +50,7 @@ describe("the dashboard’s What’s changed destination", () => {
     vi.setSystemTime(new Date(`${today}T12:00:00Z`));
     const update = vi.fn();
     vi.spyOn(member, "useMember").mockReturnValue({
-      state: { ...emptyMember(), version: 2, slices: storeHousehold({}, map) }, ready: true, message, update,
+      state: { ...emptyMember(), version: 2, slices: storeHousehold({}, map) }, ready: true, readError: false, message, update,
     });
     const html = renderToStaticMarkup(await WhatsChangingPage());
     expect(update).not.toHaveBeenCalled();

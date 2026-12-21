@@ -53,21 +53,23 @@ export function useSharingHere(enabled: boolean): Here {
   useEffect(() => {
     if (!enabled) { setHere({ shared: false, viewer: null, loaded: true }); return; }
     let live = true;
+    let generation = 0;
     const load = () => {
+      const attempt = ++generation;
       const began = Date.now();
       // Looked up without creating the sharing database; a record that exists but can't be read is "unknown".
       sharingState().then(async (state) => {
         if (state === "unknown") throw new Error("sync_unreadable");
         return state === "shared" ? loadDevice() : undefined;
       }).then((me) => {
-        if (!live) return;
+        if (!live || attempt !== generation) return;
         // No record yet, but the note says another window is starting to share (or has just shared): not local-only.
         if (!me) forgetStaleHint(began);
         const starting = !me && sharingHint() !== null;
         setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true, unchosen: !!me && me.viewerChosen === false,
           waiting: !!me && !me.cleared && (!me.key || me.base === null || firstDownloadPending(me)), starting, cleared: !!me?.cleared });
       })
-        .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
+        .catch(() => { if (live && attempt === generation) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
     };
     // The answer may have changed in another tab or window: unknown until read again, so nothing is shown to edit
     // under the old answer. Back in the tab, when another window says so, and every RECHECK_MS while visible.
@@ -75,10 +77,10 @@ export function useSharingHere(enabled: boolean): Here {
     const visible = () => { if (document.visibilityState === "visible") recheck(); };
     const channel = listen(recheck);
     const timer = setInterval(() => { if (document.visibilityState === "visible") load(); }, RECHECK_MS);
-    load(); window.addEventListener(VIEWER_EVENT, load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
+    load(); window.addEventListener(VIEWER_EVENT, recheck); window.addEventListener(MEMBER_CHANGE_EVENT, load);
     document.addEventListener("visibilitychange", visible);
     return () => {
-      live = false; channel.close(); clearInterval(timer); window.removeEventListener(VIEWER_EVENT, load);
+      live = false; channel.close(); clearInterval(timer); window.removeEventListener(VIEWER_EVENT, recheck);
       window.removeEventListener(MEMBER_CHANGE_EVENT, load); document.removeEventListener("visibilitychange", visible);
     };
   }, [enabled]);
