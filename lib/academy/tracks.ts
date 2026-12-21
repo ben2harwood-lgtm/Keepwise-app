@@ -9,6 +9,7 @@
  * and of online harms only cyberbullying, online challenges, livestreaming and doxxing. No course scenarios.
  */
 import { L2_ADULTS } from "./tracks-accounts-backup";
+import { L1_13_14, L1_15_16, L1_17_18, L1_ADULTS } from "./tracks-scams-money";
 import { hmm, no, ok, type Option, type Route, type Step } from "../../components/course/types";
 
 export type Pillar = "spot" | "setup" | "grow";
@@ -958,13 +959,13 @@ export const TRACKS: readonly Track[] = [
   { id: "11-12", name: "Ages 11 to 12", ages: "Ages 11 to 12, with an adult", band: "11-12", route: "together", course: "Together or Alongside",
     how: "Side by side, or the child leads with an adult nearby. 10 to 15 minutes each.", activities: AGES_11_12 },
   { id: "13-14", name: "Ages 13 to 14", ages: "Ages 13 to 14, adult alongside", band: "13-14", route: "alongside", course: "Alongside",
-    how: "The teen leads, the adult joins for the talk. 10 to 15 minutes each.", activities: AGES_13_14 },
+    how: "The teen leads, the adult joins for the talk. 10 to 15 minutes each.", activities: [...AGES_13_14, ...L1_13_14] },
   { id: "15-16", name: "Ages 15 to 16", ages: "Ages 15 to 16, adult alongside", band: "15-16", route: "hard-cases", course: "Hard cases",
-    how: "The teen leads. Talk it through together after. About 15 minutes each.", activities: AGES_15_16 },
+    how: "The teen leads. Talk it through together after. About 15 minutes each.", activities: [...AGES_15_16, ...L1_15_16] },
   { id: "17-18", name: "Ages 17 to 18", ages: "Ages 17 to 18, adult alongside", band: "17-18", route: "hard-cases", course: "Hard cases",
-    how: "Getting ready for independence. Talk it through together after. About 15 minutes each.", activities: AGES_17_18 },
+    how: "Getting ready for independence. Talk it through together after. About 15 minutes each.", activities: [...AGES_17_18, ...L1_17_18] },
   { id: "adults", name: "For adults", ages: "Parents, carers and helpers", route: "alongside", course: "any route, alongside your child",
-    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: [...ADULTS, ...L2_ADULTS] },
+    how: "On your own, or with another adult. About 10 to 15 minutes each.", activities: [...ADULTS, ...L1_ADULTS, ...L2_ADULTS] },
 ];
 
 export const findTrack = (id: string) => TRACKS.find((t) => t.id === id) ?? null;

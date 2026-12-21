@@ -10193,6 +10193,350 @@
       "withdrawWhen": "Take Five or UK Finance change their advice."
     },
     {
+      "id": "CLM-2850",
+      "wording": "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14",
+        "/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "SRC-04-URI: IETF RFC 3986 section 3.2 (https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2), source record content/sources/04/SRC-04-URI.json consulted 27 Nov 2026. Simplified for teens: the host is the part after // and before the next /.",
+      "scope": "Link and QR activities for ages 13-14 and 15-16. The made-up .example addresses use a simple host and path.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2851",
+      "wording": "A QR code is a picture that holds a web address or other text, so you can’t tell where it goes by looking.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Canadian Centre for Cyber Security ITSAP.00.141 (https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141) and FTC consumer alert Dec 2023 (https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information); source records content/sources/04/SRC-04-QR.json and SRC-04-QR-PREVIEW.json consulted 27 Nov 2026. Non-UK sources; no UK source found yet.",
+      "scope": "Ages 15-16 QR activity only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2852",
+      "wording": "Many phone cameras show the web address before you open it.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Same two sources as the QR claim (SRC-04-QR, SRC-04-QR-PREVIEW, consulted 27 Nov 2026). Phrased as 'many', not all; behaviour varies by phone and app. Builder has not tested on devices.",
+      "scope": "Ages 15-16 QR activity only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2853",
+      "wording": "On many phones, pressing and holding a link shows where it goes.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Common phone behaviour on iOS and Android messaging and browser apps. No dated source consulted by the builder; reviewer or Ben to confirm on a real iPhone and Android phone before approval. Hedged with 'on many phones'.",
+      "scope": "Ages 13-14 links activity only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2854",
+      "wording": "A change to where money goes is a new request, even when it arrives in an old email thread.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "GOV.UK Stop Think Fraud, Protecting your business, payment diversion fraud (https://stopthinkfraud.campaign.gov.uk/protecting-your-business/), read 18 Dec 2026: requests to change bank details are a warning sign. Source record content/sources/11/SRC-11-INVOICE.json consulted 27 Nov 2026.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2855",
+      "wording": "Check it using a phone number you already had, not one from the message.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Same page as above, read 18 Dec 2026: 'confirm both old and new account details using a known phone number, not one provided in the message'.",
+      "scope": "Changed payment details activities, ages 17-18 and adults. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2856",
+      "wording": "In the UK, 159 connects you to your own bank, if your bank takes part.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Stop Scams UK, 159 page (http://stopscamsuk.org.uk/159), read 18 Dec 2026: connects callers directly with their bank; lists participating banks. Also /first-hour step 2, last checked 6 Dec 2026.",
+      "scope": "Ages 17-18 activities; UK only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2857",
+      "wording": "In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403).",
+      "scope": "Ages 17-18 and adult recovery activities; UK only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2858",
+      "wording": "Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure.",
+      "scope": "Recovery scam activities, ages 17-18 and adults. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2859",
+      "wording": "Most phone providers let you forward a scam text to 7726 for free.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "NCSC, Report a scam text message (https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message), read 18 Dec 2026: 'most phone providers' let you report for free by forwarding to 7726.",
+      "scope": "Ages 13-14 links activity only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2860",
+      "wording": "Your bank decides whether any money comes back, and you can complain if you disagree.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026.",
+      "scope": "Recovery activities; UK only. No amounts or refund promises. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2861",
+      "wording": "If this has left you very low, Samaritans are there any time on 116 123.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026.",
+      "scope": "Recovery activities; UK only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2862",
+      "wording": "The sooner your bank knows, the more it may be able to do.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18",
+        "/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "/first-hour step 2, last checked 6 Dec 2026 (Stop Scams UK, Report Fraud). Hedged with 'may'. GOV.UK Stop Think Fraud reporting page: tell your bank (SRC-11-BANK, consulted 27 Nov 2026).",
+      "scope": "Recovery and changed-payment activities; UK only; no promise of an outcome. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
+      "id": "CLM-2863",
+      "wording": "Look just before /student and read the name from the end.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Feedback on the first cinema address, which has no scheme.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2864",
+      "wording": "The name ends in cinema-deals.example, so skip it",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Correct choice for the fictional cinema-deals.example offer.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2865",
+      "wording": "it’s legit, I used it: https://starlight.example.tickets-now.example/student",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Fictional classmate message for the second cinema question.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2866",
+      "wording": "Skip https:// and stop before /student. The name ends in tickets-now.example.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Worked answer for the second cinema address.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2867",
+      "wording": "To starlight.example, because I can see it just after https://",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Incorrect choice for the second cinema address. The feedback explains the misleading label.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2868",
+      "wording": "https://win-fest-tickets.example/enter",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "scope": "Fictional QR camera preview in the festival poster question.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2869",
+      "wording": "Leave the chat and phone your friend on the number you already had. Check the details before you pay",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "CLM-2855 and content/sources/11/SRC-11-INVOICE.json cover checking changed payment details by phone using a known number.",
+      "scope": "Correct choice for the fictional group trip payment request.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
+      "id": "CLM-2870",
+      "wording": "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "The fictional group trip exercise considers a takeover of the friend’s chat account. A voice note stays in that chat. CLM-2855 covers the independent phone check.",
+      "scope": "Feedback for the correct choice in the group trip payment exercise.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The example, wording or supporting source changes."
+    },
+    {
       "id": "CLM-1443",
       "wording": "Parents whose phones often interrupted time with their child reported more behaviour problems in that child.",
       "lines": [

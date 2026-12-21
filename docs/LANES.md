@@ -89,6 +89,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-pentest-scope` | S2 Hosting and release | Codex | 1 | [Draft penetration test scope and Cyber Essentials Plus readiness checklist](launch/PENTEST-AND-CE-PLUS-DRAFT.md) for Ben. Documentation only. |
 | `astra/kw-golive-checklist` | S2 Hosting and release | Codex | 1 | [Draft go-live checklist for Ben](launch/GO-LIVE-CHECKLIST-DRAFT.md) covering decisions and evidence by feature. No switches changed. |
 | `astra/kw-dark-routes-guard` | Gate and release | Codex | 1 | Check search, navigation and public links against release switches and capability manifests in R0 and R1 |
+| `claude/lessons-scams-money-l1x9` (PR 333) | Team 11 Programmes and academy | Codex | 1 | Round 1 covers full web addresses in link and QR activities. Round 2 requires a call to a known number for the group trip payment. Wording pending Ben |
 | `astra/kw-store-h1h3` | Team 13 Store apps | Codex | 2 | Foreground iPad share replacement and Android provider timeouts and saturation. Checker stays off. Device checks pending |
 | `astra/kw-store-m1d` | Team 13 Store apps / Team 6 Free tools | Codex | 2 | PR 297 S8 follow-up checks that each offline call link dials its one displayed number. No wording changes |
 | `astra/kw-store-m1b` (PR 295) | Team 13 Store apps | Codex | 2 | Keep checker entry points out of OFF packages alongside signing and privacy checks |

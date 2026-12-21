@@ -1,0 +1,248 @@
+/**
+ * Academy activities on links, QR codes, changed payment details and scams that offer to get your money back
+ * (education-rigour batch L1). New items, not copies of the family course. Every case is made up, and made-up
+ * web addresses end in “.example”, an ending used only for pretend. Nothing a family chooses is stored.
+ *
+ * Methods used (named for the review note): retrieval practice (the recall prompt in each last step), a worked
+ * example then a changed setting (transfer cases), implementation intentions (“If ..., then I ...”, Gollwitzer),
+ * and teach-back to an adult. Same copy rules as tracks.ts: calm and specific, no fear as the lever, no
+ * statistics, no held topics (G2). Facts about reporting routes and rules are in the claims register (CLM-2850 to
+ * CLM-2861) with a dated source.
+ */
+import { hmm, no, ok, type Step } from "../../components/course/types";
+import type { Activity } from "./tracks";
+
+const end = (mission: string, extra: string[] = []): Step => ({
+  kind: "end", title: "Now do it for real",
+  body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
+  links: [{ label: "See the mission", href: "#mission" }],
+});
+
+const addressRule = "Skip https:// or http:// if it’s at the start. In these examples, the site’s name runs up to the next “/”.";
+
+/* ---------- Ages 13 to 14 ---------- */
+
+export const L1_13_14: Activity[] = [{
+  id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 12,
+  summary: "After this, you can point to the part of a web address that shows who it belongs to, and say what you’d do when you can’t read it.",
+  practice: [
+    { kind: "choice", title: "A cinema offer", lead: "A link lands in a group chat. It looks like the cinema’s offer. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
+      no("Tap it, because the address starts with “starlight”, so it must be the cinema’s own offer", "The start of an address can say anything. Look just before /student and read the name from the end."),
+      hmm("Ask the chat if anyone has tried it yet", "Others may be guessing too. Read the address yourself first, then ask if you still aren’t sure."),
+      no("Look for a padlock next to the address, and tap if it’s there", "A padlock tells you the link is private on its way. It doesn’t tell you who owns the site."),
+      ok("The name ends in cinema-deals.example, so skip it", "Yes. That name belongs to cinema-deals.example, not to the cinema. If the offer is real, it will be in the cinema’s own app or site too, so open that instead."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      addressRule,
+      "The path after it can say anything.",
+      "The owner’s name sits just before the ending, like cinema-deals.example. Real endings such as .com or .co.uk work the same way. Words to the left, like “starlight.”, are just labels the owner picked.",
+      "Reading the address doesn’t prove a site is honest or fake. It tells you who the link goes to, and that helps you decide what to do.",
+    ] },
+    { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: https://starlight.example.tickets-now.example/student" }], options: [
+      ok("To tickets-now.example; “starlight.example” is only a label", "Yes. Skip https:// and stop before /student. The name ends in tickets-now.example."),
+      no("To starlight.example, because I can see it just after https://", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
+      hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who the first link belonged to: tickets-now.example, not the cinema."),
+    ] },
+    { kind: "choice", title: "When you can’t see the address", lead: "You’re on the bus with a few percent of battery. A friend sends a button that says “Claim your ticket”. You can’t see where it goes. The reading rule won’t work. What do you do?", options: [
+      no("Tap it, because your friend sent it and you trust them", "A friend’s account can be taken over, and then links come from them without them knowing. If you can’t read where it goes, leave it."),
+      hmm("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
+      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If you still can’t read it, a quick call or a new message to your friend, outside that chat, settles it."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, show your adult how you read an address, using one of the made-up links above. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I don’t tap it. I open the app or type the site myself.”"] },
+    end("check where three links in your messages go, without tapping them.", ["Recall: without scrolling up, say which part of an address shows who owns it.", "Come back in a week and try it on a real link. Nothing is stored."]),
+  ],
+  mission: { title: "Where does it go?", steps: [
+    "Pick a time this week when you and your adult are both around, and open your messages or email.",
+    "Find three links. Press and hold each to show its address, and say aloud who it belongs to. Don’t tap them.",
+    "If one is a scam text, you can forward it. Most phone providers let you forward a scam text to 7726 for free. Ask your adult before you do.",
+    "Agree one if-then: “If I can’t read where a link goes, then I don’t tap it and I open the site myself.”",
+  ] },
+  talk: ["Which links do you get most that you can’t easily read?", "Who would you ask if a friend sent you something odd?", "Adult: if your teen gets one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a test."],
+}];
+
+/* ---------- Ages 15 to 16 ---------- */
+
+export const L1_15_16: Activity[] = [{
+  id: "scan-before-you-open", title: "Scan before you open", pillar: "spot", minutes: 15,
+  summary: "After this, you can say what to check before you open a QR code, and where to go instead when the check doesn’t settle it.",
+  practice: [
+    { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address at the top of the screen, and hasn’t opened anything yet. What do you do?", cards: [{ from: "Your camera (made up)", text: "https://win-fest-tickets.example/enter" }], options: [
+      no("Open it and look at the page, but don’t type anything into it", "Opening a page can be enough for it to ask you to sign in or install something. Read the address before you open it."),
+      hmm("Look for the festival’s name and a company name on the poster", "A good clue to look for. A poster can copy those, so read the address too."),
+      no("Enter right away, because a poster in a public place must be from a real company", "Anyone can put up a poster or stick a new code over an old one. Read the address first."),
+      ok("Read the address first: win-fest-tickets.example isn’t the festival’s own site", "Yes. A code is a picture of an address. You can read it before you decide, and here you don’t open it."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "A QR code is a picture that holds a web address or other text, so you can’t tell where it goes by looking. Many phone cameras show the web address before you open it.",
+      "The rule: look first, open second.",
+      addressRule,
+      "Ask if it matches who the poster says it is from.",
+      "A match doesn’t prove the poster is honest. It means the first check passed, and a second check may still be needed.",
+    ] },
+    { kind: "choice", title: "A sticker on the café table", lead: "In a café, a sticker on your table says “Scan to order and pay”. Your camera shows brightbean.example/pay, and the café is called Bright Bean. The name matches. Do you pay?", options: [
+      no("Pay, because the name matches the café", "A match is a good sign. The rule alone isn’t enough here, because a sticker can be stuck over the real one. Staff can tell you in seconds."),
+      hmm("Check the sticker isn’t stuck over another one, and pay if it’s flat", "Good thing to look at. A neat copy can look flat too. Staff can say for sure."),
+      ok("Ask the staff if it’s their code, or order at the counter", "Yes. Asking is never wrong, and here it’s the quickest check. A person who works there can tell you."),
+    ] },
+    { kind: "choice", title: "A code in an email", lead: "Later, an email that says it’s from your bank (made up) has a code and the words “Scan to confirm your account”. You’re on a laptop, so you’d use your phone. Your camera shows bank-confirm.example/login. What do you do?", options: [
+      no("Scan it with your phone, because it’s a different device from your laptop", "A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message."),
+      ok("Leave the code. Open your bank’s own app, or call the number on your card", "Yes. Your own app or the number on your card is a route the message didn’t pick for you."),
+      no("Search for the bank’s name and use the first result", "Search results can include adverts that look like the real thing. Open the app you already have."),
+      hmm("Forward the email to a friend and ask what they think", "A friend’s view helps. Don’t forward the code itself, and open the bank’s own app to check."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you check before you open a QR code, in your own words. Then finish: “If a QR code asks me to pay or sign in, then I ...”", example: ["Example: “If a QR code asks me to pay or sign in, then I read the address first. If it doesn’t match, or I can’t tell, I use the app or ask a person instead.”"] },
+    end("look at two QR codes in your day and read the address before you open them.", ["Recall: without scrolling up, name two things to check before you open a QR code.", "Next week, notice one QR code you see out and about. Nothing is stored."]),
+  ],
+  mission: { title: "Read two codes", steps: [
+    "Choose a time this week to be out and about with your phone, with your adult or a friend if you like.",
+    "Find two QR codes, such as a poster, menu or sign. Point your camera at each and read the address. Don’t open them unless the name matches and you’ve checked another way.",
+    "Tell your adult or a friend what each one would have done.",
+    "Agree one if-then: “If a QR code asks me to pay or sign in, then I read the address first and use the app or a person if I’m not sure.”",
+  ] },
+  talk: ["Where do you see QR codes most?", "What would make you ask someone before you scanned?", "Adult: if your teen says they’ve scanned one already, say “thanks for telling me, what would help now?” Stop if it turns into a lecture."],
+}];
+
+/* ---------- Ages 17 to 18 ---------- */
+
+export const L1_17_18: Activity[] = [{
+  id: "new-bank-details", title: "“We’ve changed our bank details”", pillar: "spot", minutes: 15,
+  summary: "After this, you can say how you’d check a message that asks you to pay a different account, using a number you already had.",
+  practice: [
+    { kind: "choice", title: "The rent email", lead: "You share a rented house. Rent is due Friday. An email lands in the same thread as last month’s. What do you do?", cards: [{ from: "Lettings desk (made up)", text: "Hi all, we changed bank last week. Please send this month’s rent to the new account below instead of the old one. Thanks, Lettings desk" }], options: [
+      no("Reply asking “is this right?” and pay once they have replied yes", "Your reply goes to whoever sent the email. If it’s fake, they will say yes."),
+      hmm("Check the sender’s email address matches the agency’s usual one, and the logo and wording", "Worth a look. Addresses can be copied, and a real account can be taken over. A call settles it."),
+      no("Send a small amount first to test whether the new account works", "A test payment still sends money to whoever owns that account. Check first, then pay."),
+      ok("Hold the payment and phone the agency on the number in your tenancy agreement", "Yes. That number is from before this message. It gives you a check the email can’t fake."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "A change to where money goes is a new request, even when it arrives in an old email thread. A name you know and a thread you trust don’t make it checked.",
+      "Check it using a phone number you already had, not one from the message. Do it before you pay.",
+    ] },
+    { kind: "choice", title: "Your housemates already paid", lead: "The email went to all of you. Two housemates paid the new account this morning. You haven’t. The only phone number in the email is the one in its signature. What do you do?", options: [
+      no("Call the number in the email signature, because it’s the only number you have for them, and it’s quick", "It is the number the message gave you, so it can’t check the message. Find another route."),
+      ok("Find the agency another way, tell your housemates, and ask anyone who has paid to call their bank", "Yes. Use your tenancy agreement, or its own website typed in yourself. Anyone who has paid can call their bank on the number on their card or 159. The sooner your bank knows, the more it may be able to do. In the UK, 159 connects you to your own bank, if your bank takes part."),
+      hmm("Wait and see if the agency emails again before you decide anything else", "Waiting costs time that a bank may need. Your housemates can call their bank today."),
+    ] },
+    { kind: "choice", title: "A friend’s new account", lead: "Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account.", message: { from: "Friend organising the trip (made up)", text: "sorry, my banking app is playing up. can everyone send the £60 to my mum’s account instead? details below" }, options: [
+      hmm("Reply in the chat: “is this really you?”", "A fair question, but a taken-over account answers “yes”. Use a way that isn’t this chat."),
+      no("Pay it, because it’s a friend and you know their mum very well and the amount is small", "A friend’s account can be taken over, and then the message comes from them. A call settles it."),
+      ok("Leave the chat and phone your friend on the number you already had. Check the details before you pay", "Yes. A voice note in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Explain to your adult how you’d check a message that asks you to pay a different account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
+    end("write down the real phone number for three people or firms you pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Come back next month and see if the numbers still work. Nothing is stored."]),
+  ],
+  mission: { title: "Your trusted numbers", steps: [
+    "Pick a time this week and sit with your housemates, family or whoever you share payments with.",
+    "Write down the number for three people or firms you pay, such as rent, phone and a driving instructor, from a letter, contract or their own site. Keep it on paper or in your contacts, not in an email.",
+    "Save the number on the back of your bank card in your phone. In the UK, 159 connects you to your own bank, if your bank takes part.",
+    "Agree one if-then: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”",
+  ] },
+  talk: ["Who do you pay each month, and where is their number?", "What would you say if a friend asked you to pay someone else’s account?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
+}, {
+  id: "money-back-offer", title: "“We can get your money back”", pillar: "spot", minutes: 15,
+  summary: "After this, you can say what to do when someone offers to get lost money back, and who to contact first after a loss.",
+  practice: [
+    { kind: "choice", title: "The offer", lead: "Last week you paid £90 for concert tickets that never came. A message arrives out of the blue. What do you do?", cards: [{ from: "Message from an unknown account (made up)", text: "We’re a recovery team. We know about your £90 loss and can get it back today. Send a £25 admin fee first to release it." }], options: [
+      hmm("Block the account and carry on", "Blocking is a good step. You still need to tell your bank about the original £90, if you haven’t."),
+      no("Reply to ask how they know about your loss", "Replying keeps the chat going, and they have a script ready. You can stop without answering."),
+      no("Pay the fee, because £25 to get back £90 is a good deal and you can’t afford to lose it", "Once you pay a stranger, the fee is gone and there is often another one next. Stop before you pay."),
+      ok("Stop replying and don’t pay. Tell someone you trust, and call your bank", "Yes. Use the number on your card. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam. People who have already lost money can be targeted again.",
+      "They may know the date or the amount. That doesn’t show who they are. A fee, or a request for your card details or a code, are the clues to stop.",
+      "Real help starts with your bank, and reporting it. You don’t pay a stranger first.",
+    ] },
+    { kind: "choice", title: "Who first?", lead: "You haven’t told your bank about the £90 yet. Where do you start?", options: [
+      no("Post about it online to warn others and see if anyone can help with it", "Replies to a post like this can include more recovery offers. Tell your bank and someone you trust first."),
+      ok("Your bank first, on the number on your card or 159. Then report it", "Yes. Then report it to the right place for where you are. The sooner your bank knows, the more it may be able to do. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree."),
+      hmm("Report it to the police first, because it’s a crime", "Reporting helps and you should do it. Your bank is the one that can try to stop a payment, so call it first."),
+    ] },
+    { kind: "choice", title: "A code on a call", lead: "A day later, someone phones. They know your name and the £90.", message: { from: "Caller (made up)", text: "To release your refund we’ve just texted you a 6-digit code. Read it out so we can prove you can receive the money." }, options: [
+      no("Read it out, because it’s only to receive money and you want it back", "A code from your own phone opens something of yours. Never read it to a caller."),
+      no("Ask them to send the code to your email instead, so you can check it", "That keeps the call going and the code is still yours. Hang up instead."),
+      ok("Hang up, and call your bank if you shared anything", "Yes. Hanging up is allowed. Call your bank on the number on your card or 159, and tell them someone called about your loss."),
+    ] },
+    { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you’d do if someone offered to get your money back. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number I already have.”"] },
+    end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
+  ],
+  mission: { title: "Your first-hour plan", steps: [
+    "Pick a time this week to sit with your adult and the first-hour guide on a screen.",
+    "On paper, write: who you’d call first, and where that number comes from.",
+    "Say it aloud once, as if it had happened.",
+    "Agree one if-then: “If someone offers to get my money back, then I stop and call my bank on the number I already have.”",
+  ], link: { href: "/first-hour", label: "Open: the first hour after a scam" } },
+  talk: ["Who would you tell if you lost money?", "What would help you not feel embarrassed about telling them?", "Adult: if your young person says it has happened, say “thank you for telling me, let’s sort the next step” and keep blame out of it. Stop and take a break if it gets heated."],
+}];
+
+/* ---------- Adults ---------- */
+
+export const L1_ADULTS: Activity[] = [{
+  id: "changed-payment-details", title: "A change to who gets paid", pillar: "spot", minutes: 10,
+  summary: "After this, you can say how you’d check a request to pay a different account before any money moves.",
+  practice: [
+    { kind: "choice", title: "The final invoice", lead: "A builder is finishing your kitchen. An email arrives in the same thread as the quote and the earlier invoices. What do you do?", cards: [{ from: "Builder (made up)", text: "Hi, final invoice attached. We’ve changed banks, so please pay the new account below. Many thanks" }], options: [
+      ok("Hold the payment and phone the builder on the number from the quote", "Yes. The quote’s number is from before this email, so it’s a check the email can’t fake."),
+      no("Reply asking them to confirm the new account", "Your reply goes to whoever sent the email. If it’s a copy, they will confirm."),
+      hmm("Check the invoice looks like the earlier ones", "A good thing to compare. A copy can look the same, so check by phone too."),
+      no("Pay a small part now to the new account and the rest after they confirm", "Part of a payment still goes to whoever owns the account. Check first."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "A change to where money goes is a new request, even when it arrives in an old email thread. A familiar name, amount and thread don’t make it checked.",
+      "Check it using a phone number you already had, not one from the message. Ask the firm to confirm both the old and the new details.",
+    ] },
+    { kind: "choice", title: "Helping your mother", lead: "Your mother is paying her gardener and has a text from his usual number. She wants to pay now, and says he’s waiting. The rule alone is hard, because he has no saved number except the one that texted.", message: { from: "Gardener’s usual number (made up)", text: "Hi, my bank card’s been stopped. Can you pay the £180 into my brother’s account instead? New details below" }, options: [
+      no("Pay it now, because it’s from his usual number and she says he is waiting for it", "A number can be copied, and phones get taken over. Hearing him is a better check."),
+      ok("Say it’s fine to wait a day, and ask a neighbour for another way to reach him", "Yes. Waiting a day is fine. Another way to reach him, or paying him in person when he’s next here, is more reliable than the text."),
+      no("Ask her to text back and check that it’s really him who answers", "A taken-over phone answers texts too. Use another route, like a neighbour who has his number or paying him in person."),
+    ] },
+    { kind: "choice", title: "A call from the solicitor’s office", lead: "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?", options: [
+      no("Write down the new details and pay, because they clearly know all the case details", "Knowing the case details doesn’t show who is calling. Hang up and check."),
+      ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. A number from its own website, typed in yourself, also works. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank on the number on your card or 159."),
+      hmm("Ask the caller to email the details", "That adds another message from the same source. Call back instead."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust how you’d check a change of account. Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had.”"] },
+    end("write down the real number for the next firm you’re due to pay.", ["Recall: without scrolling up, say where the number you check with should come from.", "Next time a bill arrives, glance at the account first. Nothing is stored."]),
+  ],
+  mission: { title: "Know the number before you need it", steps: [
+    "Pick one person or firm you’ll pay in the next month.",
+    "Find their number from a letter, contract or their own site, and save it in your contacts.",
+    "Tell one person at home that a changed account always gets a call.",
+    "Agree one if-then: “If someone changes where I should pay, then I hold the payment and call the number I already have.”",
+  ] },
+  talk: ["Who do you pay that you’ve never phoned?", "Who at home could pay a bill without checking?", "Facilitator: if someone gets one wrong, say “that one is built to fool careful people, what would you check next?” and move on. Stop if anyone feels embarrassed."],
+}, {
+  id: "money-back-and-routes", title: "Offers to get money back, and where to go first", pillar: "spot", minutes: 10,
+  summary: "After this, you can say who someone should contact first after a loss, and what you’d do if a stranger offered to get the money back.",
+  practice: [
+    { kind: "choice", title: "A second message", lead: "Last week you paid £120 by bank transfer for a second-hand bike that never turned up. Now a message arrives. What do you do?", cards: [{ from: "Recovery service (made up)", text: "We have your case details: £120, last Tuesday. We can recover it, no risk to you. Send a £30 processing charge to begin." }], options: [
+      no("Ask for a letter or a company number", "Asking keeps the conversation going, and they have answers ready. Stopping the chat is the check."),
+      no("Pay, because they know the amount and the date", "Details like these can come from many places. They don’t show who is writing."),
+      ok("Don’t reply or pay. Call your bank on the number on your card or 159", "Yes. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam."),
+      no("Reply asking them to prove who they are by sending a photo of their ID", "A photo can be copied. Stopping the chat is the check."),
+    ] },
+    { kind: "read", title: "What you just did", body: [
+      "People who have lost money can be targeted again. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam.",
+      "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Real help doesn’t start with a fee to a stranger.",
+    ] },
+    { kind: "choice", title: "Which route?", lead: "You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?", options: [
+      ok("Report Fraud, online or on 0300 123 2040", "Yes. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree."),
+      no("Nobody, because the bank has the details now", "Reporting helps police link cases, and your bank may ask for the reference. A few minutes is enough."),
+      hmm("Post a review on the seller’s page", "That can warn others. It doesn’t report it. Use the reporting route too."),
+    ] },
+    { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. It isn’t clear which route to use. What do you do?", options: [
+      hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out. Call your bank first, and let the report page help you pick."),
+      ok("Call your bank, then follow the Report Fraud site on which route to use", "Yes. Your bank doesn’t need to wait. When the places differ, the official page tells you which route to use, and 101 if it sends you to Police Scotland."),
+      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help. Use the official page."),
+    ] },
+    { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust what you’d do after a loss, in order. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay, and call my bank on the number I already have. Then I report it.”"] },
+    end("write down your own first-hour steps.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored."]),
+  ],
+  mission: { title: "Your first-hour page", steps: [
+    "Choose a time this week and open the first-hour guide.",
+    "Save the number on the back of your bank card, and 159, in your phone.",
+    "Tell one person you trust where that page is. No blame: these scams are built to fool careful people.",
+    "Agree one if-then: “If someone offers to get my money back, then I stop and call my bank.”",
+  ], link: { href: "/first-hour", label: "Open: the first hour after a scam" } },
+  talk: ["Who would you tell first?", "What would help you feel OK telling them?", "Facilitator: if someone shares a loss, say “thank you for telling me, let’s sort the next step”. Don’t ask how it happened. Stop if it feels too heavy."],
+}];
