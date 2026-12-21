@@ -74,7 +74,7 @@ export default function HowItWorksPage() {
           <div className="kw-home-hero__aurora" aria-hidden="true" />
           <div className="container">
             <p className="kw-home-label">How it works</p>
-            <h1 id="kw-hiw-title" className="kw-home-title kw-mk-title">
+            {/* TEMPORARY: proves the browser check blocks a merge */}<img src="/icon.svg" width={20} height={20} /><h1 id="kw-hiw-title" className="kw-home-title kw-mk-title">
               From &ldquo;what if?&rdquo; to a family that knows what to do. {visibleSteps.length === 4 && <span>In four steps.</span>}
             </h1>
             <p className="kw-home-lede">
