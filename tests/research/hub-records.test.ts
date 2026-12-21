@@ -30,6 +30,12 @@ describe("research hub records", () => {
   it("registers every public sentence as a pending claim in the claims register", () => {
     const registered = new Set(register.claims.flatMap((c) => [c.wording, ...(c.lines ?? [])]));
     for (const s of getLibrarySourcesForChecks()) {
+      const suggestion = s.keepwiseSuggestion;
+      if (suggestion) {
+        const entry = register.claims.find((c) => c.wording === s.headline);
+        expect(entry?.status, s.id).toBe("pending-ben");
+        expect(entry?.lines, s.id).toContain(suggestion);
+      }
       for (const sentence of [s.headline!, ...s.claims.map((c) => c.statement), ...(s.caveats ?? [])]) {
         expect(registered.has(sentence), `${s.id}: "${sentence}"`).toBe(true);
       }
