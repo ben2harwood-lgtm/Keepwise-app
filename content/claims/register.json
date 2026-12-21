@@ -22296,7 +22296,7 @@
     },
     {
       "id": "CLM-9042",
-      "wording": "The official site goes by where you are based, not where the seller says they are.",
+      "wording": "If you live in Scotland, or know the crime happened there, call Police Scotland on 101.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -22304,7 +22304,7 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. Report Fraud (reportfraud.police.uk/should-i-report-to-report-fraud and /faqs): England, Wales and Northern Ireland use Report Fraud, 0300 123 2040; people based in Scotland call Police Scotland on 101. Nothing there routes by where the seller is.",
+      "evidence": "Read 2026-12-21. Report Fraud (reportfraud.police.uk/should-i-report-to-report-fraud and /faqs): England, Wales and Northern Ireland use Report Fraud, 0300 123 2040; people based in Scotland, or reporting a crime that happened there, call Police Scotland on 101.",
       "scope": "Adults academy lesson on the first hour after a loss.",
       "owner": "KW-EDU",
       "status": "pending-ben",

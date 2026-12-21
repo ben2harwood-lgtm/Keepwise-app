@@ -176,7 +176,7 @@ export const L1_17_18: Activity[] = [{
       ok("Check it matches the case you opened, then add the confirmation in the app", "Yes. You opened the app yourself, the case is yours, and it asks for no fee and no code. This is what real help can look like."),
       no("Ignore it, because messages about getting money back are always scams", "That fits the stranger’s message. This one is in your own app, about a case you opened. Look at what it asks for, and what it doesn’t."),
       hmm("Call the number on your card to ask if the message is real", "Checking is never wrong. If they say yes, add the confirmation in the app before Thursday, so your case keeps moving."),
-      no("Send the confirmation to the recovery team as well, to speed things up", "They are strangers, and your order has your details on it. Only give it to your bank, or to Report Fraud or the police if they ask."),
+      no("Send the confirmation to the recovery team as well, to speed things up", "They are strangers, and your order has your details on it. Only give it to your bank, or to Report Fraud or the police when you contact them yourself."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you’d do if someone offered to get your money back. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number I already have.”"] },
     end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "Come back in a week and say your first-hour steps from memory.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
@@ -253,8 +253,8 @@ export const L1_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. You’re not sure which route to use. What do you do?", options: [
       hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud."),
-      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. The official site goes by where you are based, not where the seller says they are. You live in Wales, so report it to Report Fraud online or on 0300 123 2040. If you were based in Scotland, you’d call Police Scotland on 101."),
-      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it. The official site goes by where you are based."),
+      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, online or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101."),
+      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it to start. Call your bank, then report it to Report Fraud, because you live in Wales."),
     ] },
     { kind: "choice", title: "Your bank says no", lead: "You complained because your bank wouldn’t refund the £120. Its final letter says no again. It also says you can take your complaint to the Financial Ombudsman Service, for free. What do you do?", options: [
       no("Bin it, because any offer to look at lost money is another scam", "That rule was for strangers who want a fee. This letter answers a complaint you made, and it asks for no money. Look at the route it names."),
