@@ -111,6 +111,8 @@ export function Glance({ map, viewer, today, childCard = false }: {
         </p>}
         {approved("times") && <NextLink className={styles.heroLink} href={home + "#routines"}>
           Change phone times<span aria-hidden="true"> →</span></NextLink>}
+        {approved("w3-homes") && map.people.some(p => p.role === "child") && <NextLink className={styles.heroAside} href={home + "#carer-brief"}>
+          Print a carer brief for tonight</NextLink>}
       </section>
 
       <section className={`kw-glass ${styles.week}`} aria-labelledby="today-heading">

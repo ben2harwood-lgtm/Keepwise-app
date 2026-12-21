@@ -110,6 +110,16 @@ export const FREE_PLACES = {
 } as const;
 export type FreePlace = keyof typeof FREE_PLACES;
 
+/**
+ * Whether a child also spends time in another home (wave 3, two homes). A fixed choice, never an address or a name.
+ * Absent means one home; only "two" is ever stored.
+ */
+export const HOMES = {
+  one: "One home",
+  two: "Also spends time in another home",
+} as const;
+export type Homes = keyof typeof HOMES;
+
 /** Things the whole household shares, recorded once rather than per person. */
 export const SHARED = {
   router: "Home broadband router",

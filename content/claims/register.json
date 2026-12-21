@@ -33154,6 +33154,591 @@
       ]
     },
     {
+      "id": "CLM-7400",
+      "wording": "The brief uses only the choices on your map, so it has no names, phone numbers or code word on it.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Back to the map",
+        "Print the brief",
+        "Print the list"
+      ]
+    },
+    {
+      "id": "CLM-7401",
+      "wording": "Add names and numbers by hand once it’s printed.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7402",
+      "wording": "While you’re looking after the children",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "While you’re looking after our child",
+        "Carer brief"
+      ]
+    },
+    {
+      "id": "CLM-7403",
+      "wording": "These are the phone times and places we agreed as a family.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7404",
+      "wording": "You don’t need to look through anyone’s phone or messages.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7405",
+      "wording": "No phone time is set on our map for tonight.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Tonight",
+        "Phones away by",
+        "Phones not before",
+        "tomorrow morning."
+      ]
+    },
+    {
+      "id": "CLM-7406",
+      "wording": "Ask us, or write it here:",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7407",
+      "wording": "No devices on our map.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phone-free places",
+        "The children",
+        "Our child",
+        "Age",
+        "Devices:",
+        "Phone charges overnight in"
+      ]
+    },
+    {
+      "id": "CLM-7408",
+      "wording": "We have a family code word.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Family code word"
+      ]
+    },
+    {
+      "id": "CLM-7409",
+      "wording": "If a call or message says it’s from us and asks for something unusual, ask for the word.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7410",
+      "wording": "Never say the word first.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7411",
+      "wording": "We haven’t agreed a family code word yet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7412",
+      "wording": "If a call or message says it’s from us and asks for something unusual, call us back first.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7413",
+      "wording": "Write their name and number here",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Who to ask"
+      ]
+    },
+    {
+      "id": "CLM-7414",
+      "wording": "If something feels wrong, stop and call the parent on a number written on this sheet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7415",
+      "wording": "We’d always rather you called.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7416",
+      "wording": "What stays the same in both homes",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Shared rules for both homes"
+      ]
+    },
+    {
+      "id": "CLM-7417",
+      "wording": "These are the times and rules on your map.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7418",
+      "wording": "Go through them with the co-parent at handover, so both homes say the same thing.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7419",
+      "wording": "Go through them with the adult in the other home at handover, so both homes say the same thing.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7420",
+      "wording": "They are agreements between adults, not a way to check up on a child.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7421",
+      "wording": "Living in both homes",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phone times",
+        "phones away by",
+        "School mornings: phones not before"
+      ]
+    },
+    {
+      "id": "CLM-7422",
+      "wording": "No phone times are agreed on your map yet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7423",
+      "wording": "No phone-free places are chosen on your map yet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7424",
+      "wording": "Choose how the adults hand over, handle requests and settle differences on the caregiver sheet.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "How the adults hand over"
+      ]
+    },
+    {
+      "id": "CLM-7425",
+      "wording": "Fill in the caregiver and two-home sheet",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Change the caregiver and two-home sheet"
+      ]
+    },
+    {
+      "id": "CLM-7426",
+      "wording": "Printing this sends nothing to anyone.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7427",
+      "wording": "The adult who gave you this brief",
+      "sources": [
+        "lib/household/carer.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held carer brief. Fixed map choices only.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "School night",
+        "Weekend",
+        "Holiday"
+      ]
+    },
+    {
+      "id": "CLM-7428",
+      "wording": "Print a one-page brief for a babysitter, grandparent or carer, made from the choices on your map.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx and tests/household/carer-homes.test.tsx. Check held and approved states.",
+      "scope": "Household page entry for the carer brief and the two-homes view. Adult-held.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Carers and other homes",
+        "Open the carer brief",
+        "Open the shared rules for both homes",
+        "Homes"
+      ]
+    },
+    {
+      "id": "CLM-7429",
+      "wording": "If a child also spends time in another home, choose that when you edit them on the map.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/MapHome.tsx and tests/household/carer-homes.test.tsx. Check held and approved states.",
+      "scope": "Household page entry for the carer brief and the two-homes view. Adult-held.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7430",
+      "wording": "The shared rules for both homes then open from here.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx and tests/household/carer-homes.test.tsx. Check held and approved states.",
+      "scope": "Household page entry for the carer brief and the two-homes view. Adult-held.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7431",
+      "wording": "Also spends time in another home",
+      "sources": [
+        "lib/household/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts (readHouseholdMap, setHomes) and tests/household/carer-homes.test.tsx.",
+      "scope": "Per-child fixed choice on the household map. Children only; absent means one home. Shared with the plan like other fixed choices.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "One home"
+      ]
+    },
+    {
+      "id": "CLM-7432",
+      "wording": "Print a carer brief for tonight",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx and tests/household/carer-homes.test.tsx.",
+      "scope": "Member dashboard link to the carer brief. Shown only when a child is on the map.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7200",
       "wording": "Note what each school has told you about AI and school devices.",
       "sources": [
