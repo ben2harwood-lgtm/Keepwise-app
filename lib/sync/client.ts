@@ -13,7 +13,7 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
+import { portableMap, MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
@@ -286,7 +286,7 @@ function parseContents(value: unknown): Contents | null {
 }
 const hasDistinctTags = (map: SyncedHousehold["map"]) => map.people.every(({ k }) => k !== undefined)
   && new Set(map.people.map(({ k }) => k)).size === map.people.length;
-export const contents = (household: SyncedHousehold, roster: RosterEntry[]) => ({ v: 1, map: household.map, marks: household.marks, roster });
+export const contents = (household: SyncedHousehold, roster: RosterEntry[]) => ({ v: 1, map: portableMap(household.map), marks: household.marks, roster });
 const plain = (value: SyncedHousehold) => JSON.stringify({ map: value.map, marks: value.marks });
 
 /**
@@ -337,7 +337,7 @@ function readLocal(schema: MemberSchema): SyncedHousehold | null {
   const map = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
   if (!map) return null;
   const marks = member.slices[MARKS_SLICE] === undefined ? { version: 1 as const, marks: {} } : readHouseholdMarks(member.slices[MARKS_SLICE]);
-  return marks ? { map, marks } : null;
+  return marks ? { map: portableMap(map), marks } : null;
 }
 /**
  * `replace` is the first sync after joining: the household's plan replaces this browser's, so programme progress
@@ -351,6 +351,21 @@ function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boole
     const slices = { ...member.slices, [SLICE]: value.map } as typeof member.slices;
     // Kept small on purpose (no plan or content imports here): the same rule as lib/household/store.ts.
     const before = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
+    // Preserve local-only legacy choices on the same people, never on a replacement household.
+    const clean = portableMap(value.map);
+    slices[SLICE] = replace || !before ? clean : {
+      ...clean, people: clean.people.map(person => {
+        const old = before.people.find(p => p.k ? p.k === person.k : p.id === person.id && p.role === person.role);
+        if (!old) return person;
+        const trusted = old.trusted?.flatMap(t => {
+          if (!isPersonId(t)) return [t];
+          const adult = before.people.find(p => p.id === t);
+          const match = clean.people.find(p => p.role !== "child" && (adult?.k ? p.k === adult.k : p.id === t));
+          return match ? [match.id] : [];
+        });
+        return { ...person, ...(old.routine && { routine: old.routine }), ...(trusted?.length && { trusted }) };
+      }),
+    };
     if (replace) delete slices[PROGRAMMES_SLICE];
     else if (slices[PROGRAMMES_SLICE] !== undefined) {
       // Programme progress stays with the person it belongs to: people of this browser's that the merge moved to a
