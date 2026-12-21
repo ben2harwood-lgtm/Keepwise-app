@@ -49,7 +49,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   useEffect(() => {
     function load() {
       try { setBackup(readBackup(schema)); setReady(true); setMessage(""); }
-      catch { setReady(false); setMessage("Saved choices could not be read. Download is unavailable until you restore a valid file or clear everything saved in this browser."); }
+      catch { setBackup(emptyBackup(schema)); setReady(false); setMessage("Saved choices could not be read. Download is unavailable until you restore a valid file or clear everything saved in this browser."); }
     }
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
     return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };

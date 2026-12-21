@@ -92,7 +92,27 @@
   const unknown = "Could not confirm reminders. They may still arrive. Please try again.";
   const denied = "Notifications are off for KeepWise. Turn them on in Settings to get the reminder.";
 
-  function show(value, message) {
+  function refreshHome(value) {
+    const greeting = document.getElementById("greeting");
+    if (!greeting) return;
+    const now = new Date();
+    const hour = now.getHours();
+    document.getElementById("today").textContent = now.toLocaleDateString("en-GB", {
+      weekday: "long", day: "numeric", month: "long",
+    });
+    greeting.textContent = hour < 12 ? "Good morning." : hour < 18 ? "Good afternoon." : "Good evening.";
+
+    const progress = window.KWLogic.reminderProgress(value, now);
+    document.getElementById("ring-count").textContent = progress ? String(progress.days) : "";
+    document.getElementById("ring-unit").textContent = progress ? (progress.days === 1 ? "day" : "days") : "";
+    if (progress) {
+      const offset = 100 * progress.days / progress.interval;
+      document.getElementById("ring-arc").setAttribute("stroke-dashoffset", offset);
+    }
+  }
+
+  function show(value, message, scheduled = false) {
+    refreshHome(scheduled ? value : null);
     radios.forEach(r => { r.checked = r.value === value; });
     if (status) status.textContent = message; // pages without the reminder card (deletion, help) have no status line
   }
@@ -141,7 +161,7 @@
       }
       const existing = await pending();
       // Resume can also follow a permission dialog. Leave a complete batch undisturbed.
-      if (resume && value !== "off" && matches(value, existing)) return [value, describe(value)];
+      if (resume && value !== "off" && matches(value, existing)) return [value, describe(value), true];
       await clear(existing);
       // Once the old dates are gone, never resurrect that choice after a failed replacement.
       if (value !== "off") {
@@ -157,7 +177,7 @@
         if (!matches(value, await pending())) throw new Error("Schedule incomplete");
       }
       localStorage.setItem(key, value);
-      return [value, message || describe(value)];
+      return [value, message || describe(value), scheduling];
     } catch {
       // A rejection can happen after a partial native write. Only restore a verified state.
       if (scheduling) await clear(await pending());
@@ -178,6 +198,7 @@
   function enqueue(request, resume = false) {
     const turn = ++latest;
     busy = true;
+    refreshHome(null);
     if (status) status.textContent = "Updating reminders…";
     queue = queue.then(async () => {
       if (turn !== latest) return;
