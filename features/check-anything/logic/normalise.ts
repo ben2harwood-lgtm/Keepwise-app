@@ -19,7 +19,7 @@ const SMALL_CAPS: Record<string, string> = { "ᴀ": "a", "ʙ": "b", "ᴄ": "c", 
 /** Characters that have no business inside ordinary Latin text and are used to slip past checks. */
 // A variation selector after an emoji ("❤️") is how phones send emoji, so only one after a letter counts (Neon review,
 // PR 312 finding 9). An invisible character between two letters ("s\u200bend") is a disguise (finding 4).
-const DISGUISE = /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff\u202a-\u202e\u2066-\u2069\u{e0000}-\u{e007f}]|[A-Za-z][\u0300-\u036f\ufe00-\ufe0f]|(?<=[A-Za-z])[\u200b-\u200f\u2060\ufeff\u034f](?=[A-Za-z])/gu;
+const DISGUISE = /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff\u202a-\u202e\u2066-\u2069\u{e0000}-\u{e007f}]|[A-Za-z][\u0300-\u036f\ufe00-\ufe0f]|(?<=[A-Za-z])[\u200b-\u200f\u2060\ufeff\u034f]+(?=[A-Za-z])/gu;
 /** Look-alike characters sitting inside otherwise Latin words: a word that mixes scripts is a disguise, not a language. */
 export function mixedScriptWords(input: string): number {
   return (input.match(/\S+/g) ?? []).filter((word) => /[A-Za-z]/.test(word) && /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff]/u.test(word)).length;
