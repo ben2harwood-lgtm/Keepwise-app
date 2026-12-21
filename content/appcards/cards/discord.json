@@ -1,0 +1,47 @@
+{
+  "slug": "discord",
+  "name": "Discord",
+  "kind": "messaging",
+  "whatItIs": "Group chat, voice and video organised into servers. Some servers are a handful of friends, some have thousands of strangers.",
+  "whoUsesIt": "Anyone 13 or over can join.",
+  "settings": [
+    {
+      "name": "Family Center",
+      "where": "User Settings, Family Center, on your account and your teen's",
+      "what": "Your teen has to agree. You see the past week's new friends, servers joined, the people and servers they message or call most, call minutes and purchases. You cannot read messages, and your teen sees what you see.",
+      "sources": ["discord-teen-settings"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Message requests and friend request warnings",
+      "where": "Privacy settings",
+      "what": "Messages from people your teen may not know go to a separate requests inbox, and friend requests from people they may not know show a warning.",
+      "sources": ["discord-teen-settings"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Sensitive content blurring",
+      "where": "Content settings",
+      "what": "For anyone not confirmed as an adult, sensitive images are blurred and age-restricted servers and channels stay closed. In the UK an adult has to confirm their age to change this.",
+      "sources": ["discord-teen-settings"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Which servers are you in, and what is each one for?",
+    "Who runs the servers you use, and what are their rules?",
+    "If a stranger sends you a message request, what will you do?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "discord-teen-settings",
+      "title": "Discord: how age checks and teen settings work",
+      "publisher": "Discord",
+      "url": "https://discord.com/blog/safer-for-teens-same-discord-for-adults",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/discord-family-center.mdx"
+    }
+  ]
+}
