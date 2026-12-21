@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { openPhoto, PhotoError, PHOTO_LIMITS } from "../logic/image-file";
 import { PhotoEditor } from "./photo-editor";
 import styles from "./photo.module.css";
+import { ImageWarning } from "../../../lib/member/image-warning";
 
 type Photo = Awaited<ReturnType<typeof openPhoto>>;
 
@@ -62,6 +63,7 @@ export default function PhotoCleaner() {
   return <div className={styles.tool}>
     <p>This tool works in this tab. Choose a JPEG or still PNG up to {PHOTO_LIMITS.mib} MiB, with each side at most{" "}
       {PHOTO_LIMITS.edge.toLocaleString("en-GB")} pixels and at most {PHOTO_LIMITS.pixels / 1_000_000} million pixels in total.</p>
+    <ImageWarning />
     <label>
       <strong>Choose a photo</strong>
       <input

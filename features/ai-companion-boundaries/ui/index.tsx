@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import type { SimulationState } from "../../academy/sim/logic/player";
-import { adultNotes, boundaries, exits, makePractice, situations } from "../practice";
+import { adultNotes, boundaries, exits, makePractice, situations, urgentHelpLink } from "../practice";
 import styles from "./companion.module.css";
 
 const source = { url: "https://www.unicef.org/media/181131/file/UNICEF-When-AI-becomes-friend-policy-brief-2026.pdf", consulted: "2026-11-27" };
@@ -36,6 +36,7 @@ export default function AICompanionBoundaries() {
     <section className={`kw-glass ${styles.notes}`} aria-labelledby="companion-notes">
       <h2 id="companion-notes">Before you start</h2>
       <ul>{adultNotes.map((note) => <li key={note}>{note}</li>)}</ul>
+      <p><a href="/emergency">{urgentHelpLink}</a></p>
     </section>
     <h2 ref={heading} tabIndex={-1} aria-describedby={state?.stage === "feedback" || state?.stage === "exit"
       ? "companion-feedback" : undefined}>{situation?.label ?? "Choose a story"}</h2>

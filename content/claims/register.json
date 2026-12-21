@@ -23096,7 +23096,7 @@
     },
     {
       "id": "CLM-6321",
-      "wording": "Deleting the chat does not answer the question Lee had.",
+      "wording": "Don't delete a worrying chat before checking whether it needs reporting, and close the app rather than carrying on.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
       ],
@@ -23112,7 +23112,7 @@
     },
     {
       "id": "CLM-6322",
-      "wording": "The suggestion is still worth a second view, and Lee can mention it without retelling the whole chat.",
+      "wording": "Lee can tell a trusted person about the secrecy prompt without retelling the whole chat.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
       ],
@@ -23656,7 +23656,7 @@
     },
     {
       "id": "CLM-6356",
-      "wording": "If you are worried about someone, talk to a person you trust or use the official help link at the end of this page.",
+      "wording": "Stop the practice and call 999 now if anyone is in immediate danger.",
       "sources": [
         "features/ai-companion-boundaries/practice.ts"
       ],
@@ -30664,7 +30664,7 @@
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
       "fixedParts": [
-        "The checklist is shared across accounts in this browser profile and a household download can include it."
+        "The checklist is saved in this browser for your account only and cleared when you sign out. A household download can include it."
       ]
     },
     {
@@ -31123,7 +31123,7 @@
     },
     {
       "id": "CLM-6852",
-      "wording": "This browser list is shared across accounts using this browser profile.",
+      "wording": "This list is saved in this browser for your account only and cleared when you sign out.",
       "sources": [
         "features/real-cost-lab/ui/exit-checklist.tsx"
       ],
@@ -33583,6 +33583,76 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
+      "id": "CLM-7803",
+      "wording": "Never add a nude or sexual image of anyone under 18 here, including fake or AI-made images.",
+      "sources": [
+        "lib/member/image-warning.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner",
+        "/library/x/evidence-workspace",
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
+      "scope": "Member tools that take an image file. Adult-held.",
+      "owner": "KW-tools/image-warning",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7804",
+      "wording": "Don’t open, save, copy or forward one either.",
+      "sources": [
+        "lib/member/image-warning.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner",
+        "/library/x/evidence-workspace",
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
+      "scope": "Member tools that take an image file. Adult-held.",
+      "owner": "KW-tools/image-warning",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7805",
+      "wording": "Get help if an image of a child is being shared or threatened",
+      "sources": [
+        "lib/member/image-warning.tsx"
+      ],
+      "surfaces": [
+        "/library/x/photo-cleaner",
+        "/library/x/evidence-workspace",
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/image-warning.tsx, shown before the file input in features/photo-cleaner, features/evidence-workspace and features/link-and-qr. Matches the /emergency image card (signed off 21 Dec).",
+      "scope": "Member tools that take an image file. Adult-held.",
+      "owner": "KW-tools/image-warning",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7806",
+      "wording": "Open urgent help for 101, CEOP, Childline, Samaritans and other routes",
+      "sources": [
+        "features/ai-companion-boundaries/practice.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "features/ai-companion-boundaries/practice.ts; links to /emergency, which lists 101, CEOP, Childline and Samaritans.",
+      "scope": "Member tool ai-companion-boundaries. Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [
@@ -34485,11 +34555,43 @@
         "components/household/CarerBrief.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "components/household/HouseholdGlance.tsx and tests/household/carer-homes.test.tsx.",
-      "scope": "Member dashboard link to the carer brief. Shown only when a child is on the map.",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7434",
+      "wording": "If you can’t reach the parent and you’re worried about a child’s safety or suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/w3-homes",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7435",
+      "wording": "Don’t open, save, screenshot, copy or forward a nude or sexual image of anyone under 18, even to show us.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
+      "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."

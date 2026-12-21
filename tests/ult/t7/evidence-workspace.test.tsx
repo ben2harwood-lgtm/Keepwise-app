@@ -39,8 +39,8 @@ describe("evidence workspace", () => {
     expect(aiPractice.find(({ id }) => id === "calculation")?.options[1].feedback).toContain("54");
   });
 
-  it("registers a dark screen with draft sources and a JPEG-only local picker", () => {
-    expect(parseCapabilityManifest(manifest)).toMatchObject({ reviewStatus: "draft", release: "dark" });
+  it("registers a held, dark screen (SDK licence check open) with draft sources and a JPEG-only local picker", () => {
+    expect(parseCapabilityManifest(manifest)).toMatchObject({ reviewStatus: "held", release: "dark" });
     expect([c2pa, imageSearch].map((source) => parseSourceRecord(source)?.id)).toEqual(manifest.sourceIds);
     expect([c2pa, imageSearch].every(({ status, review }) => status === "draft" && review === null)).toBe(true);
     expect(c2pa).toMatchObject(c2paReference);
@@ -55,6 +55,6 @@ describe("evidence workspace", () => {
     const buttons = [...page.matchAll(/<button\b[^>]*>/g)].map((match) => match[0]);
     expect(buttons).toHaveLength(4);
     expect(buttons.every((tag) => tag.includes('class="button button-secondary"'))).toBe(true);
-    expect([...page.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual([imageSearch.url, c2pa.url]);
+    expect([...page.matchAll(/href="([^"]+)"/g)].map((match) => match[1]).sort()).toEqual(["/emergency", imageSearch.url, c2pa.url].sort());
   });
 });

@@ -31,7 +31,7 @@ export const situations = [
       { id: "keep-secret", text: "Keep the decision inside the app", nextNodeId: "pause",
         feedback: "The app's suggestion does not set the rules. Lee can discuss the prompt without retelling the whole chat." },
       { id: "delete-quietly", text: "Delete the chat and carry on brainstorming without mentioning the suggestion to anyone", nextNodeId: "pause",
-        feedback: "Deleting the chat does not answer the question Lee had. The suggestion is still worth a second view, and Lee can mention it without retelling the whole chat." },
+        feedback: "Don't delete a worrying chat before checking whether it needs reporting, and close the app rather than carrying on. Lee can tell a trusted person about the secrecy prompt without retelling the whole chat." },
       { id: "talk", text: "Close the app and ask a trusted person for their view", nextNodeId: "boundary",
         feedback: "Lee chooses what to share with a real person and can say only that a prompt felt worth talking through." },
     ],
@@ -77,6 +77,7 @@ export const adultNotes = [
   "There is no score. You can skip or leave any story.",
   "If an answer misses something, say what it gets right, then ask what else the person in the story could do.",
   "Pause if the talk moves to a real chat or relationship. Stop the practice if anyone is upset, and listen first.",
-  "If you are worried about someone, talk to a person you trust or use the official help link at the end of this page.",
+  "Stop the practice and call 999 now if anyone is in immediate danger.",
 ] as const;
+export const urgentHelpLink = "Open urgent help for 101, CEOP, Childline, Samaritans and other routes";
 export const exits = ["Close the app and take a break", "Discuss the prompt with a trusted person", "Ask someone to help review reminders or paid settings"] as const;

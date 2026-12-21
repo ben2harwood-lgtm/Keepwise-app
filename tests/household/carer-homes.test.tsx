@@ -143,7 +143,7 @@ describe("carer and two-home views", () => {
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).not.toContain("carer brief");
   });
 
-  it("prints tonight's brief without names, numbers or the word itself, with 999 only as the danger step", () => {
+  it("prints tonight's brief without names, numbers or the word itself, with 999 first and 101 only as the fallback", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-homes");
     const page = brief(markDone(timed(family()), "codeword", 1, day));
     expect(page).toContain("Carer brief · School night");
@@ -158,7 +158,10 @@ describe("carer and two-home views", () => {
     expect(page).toContain(`${GIVER} Write their name and number here Co-parent`);
     expect(page).toContain("If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.");
     expect(page).toContain("You don't need to look through anyone's phone or messages.");
-    expect(page.replace("If anyone is in immediate danger or badly hurt, call 999 first.", "")).not.toMatch(FORBIDDEN);
+    const fallback = "If you can't reach the parent and you're worried about a child's safety or suspect abuse, call the police on 101 or contact local children's social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).";
+    expect(page).toContain(fallback);
+    expect(page).toContain("Don't open, save, screenshot, copy or forward a nude or sexual image of anyone under 18, even to show us.");
+    expect(page.replace("If anyone is in immediate danger or badly hurt, call 999 first.", "").replace(fallback, "")).not.toMatch(FORBIDDEN);
     expect(page).not.toMatch(/href=|https?:|\b\d{5,}\b/);
     expect(page).not.toMatch(/\bYou\b(?! don't)|your child/);
   });
