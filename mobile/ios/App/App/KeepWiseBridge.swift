@@ -493,6 +493,14 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             awaitingLockPage = false
         }
         if intercept(view.url) { return }
+        // Back (or a swipe) onto a lock screen whose unlock already happened: its destination is spent, so Unlock
+        // could only fail. Step forward to where the family was going, or go Home.
+        if finished, bundled(view.url, "lock.html"), view.url?.fragment != "card", pending == nil {
+            if view.canGoForward { view.goForward() } else if let home = bridge?.config.appStartServerURL {
+                view.load(URLRequest(url: home.appendingPathComponent("index.html")))
+            }
+            return
+        }
         // A swipe can show a cached snapshot before its navigation is checked.
         let history = view.backForwardList
         view.allowsBackForwardNavigationGestures = session.unlocked ||

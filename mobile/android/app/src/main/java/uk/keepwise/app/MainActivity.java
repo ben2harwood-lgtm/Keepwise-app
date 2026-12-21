@@ -168,6 +168,7 @@ public class MainActivity extends BridgeActivity {
         // Offline: don't load the checker (its error page would show the text in the address). Show the home
         // screen's offline note instead; the shared text is dropped.
         final String target = isOnline() ? url : bridge.getLocalUrl() + "/index.html#offline-share";
+        if (rules != null) rules.openingShare();
         bridge.getWebView().post(() -> bridge.getWebView().loadUrl(target));
     }
 
@@ -295,6 +296,7 @@ public class MainActivity extends BridgeActivity {
             return;
         }
         pending.await(script, expires);
+        if (rules != null) rules.openingShare();
         webView.loadUrl(ShareImage.checkUrl(site));
     }
 
@@ -302,6 +304,7 @@ public class MainActivity extends BridgeActivity {
     private void showHomeNote(String note) {
         if (bridge == null || isFinishing()) return;
         int generation = reads.shareGeneration;
+        if (rules != null) rules.openingShare();
         bridge.getWebView().post(() -> {
             if (generation == reads.shareGeneration && bridge != null && !isFinishing()) {
                 bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note);

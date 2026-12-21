@@ -32,6 +32,9 @@ public class StoreRulesPlugin extends Plugin {
     private boolean awaitingLockPage;
     // After a successful unlock: drop the spent lock screen from Back history once the destination loads.
     private String afterUnlock;
+    // A share is about to replace the page: a re-lock queued for the page being left must not run after it.
+    private boolean shareNavigation;
+    private int lockLoad;
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -74,12 +77,24 @@ public class StoreRulesPlugin extends Plugin {
         pending = target;
         awaitingLockPage = true;
         view().setVisibility(View.INVISIBLE);
-        view().post(() -> view().loadUrl(local("lock.html")));
+        int token = ++lockLoad;
+        view().post(() -> { if (token == lockLoad && awaitingLockPage) view().loadUrl(local("lock.html")); });
         return true;
+    }
+
+    /** Called just before a share loads the checker or a Home note (neither is protected). */
+    void openingShare() {
+        shareNavigation = true;
+        lockLoad++;
+        if (awaitingLockPage) {
+            awaitingLockPage = false;
+            pending = null;
+        }
     }
 
     void pageStarted(String url) {
         if (prompt != null) cancelPrompt();
+        if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (awaitingLockPage) return;
         if (!local("lock.html").equals(url)) pending = null;
         checkHistory(url);
@@ -121,6 +136,8 @@ public class StoreRulesPlugin extends Plugin {
         // Only a session that has just re-locked can have protected pages in its history. A session that was never
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
+        // The page being left is about to be replaced by a share; stay covered until that page loads.
+        if (shareNavigation) return;
         if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
     }
 
