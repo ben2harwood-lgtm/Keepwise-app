@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { appCardsEnabled } from "./lib/appcards/flag";
 import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
@@ -49,6 +50,9 @@ function advancedLibraryDark(path: string) {
 
 function releaseResponse(request: NextRequest) {
   if (advancedLibraryDark(request.nextUrl.pathname)) return notFound();
+  // The streamed /library template turns the page's notFound() into a 200, so answer the dark app cards here too.
+  const appCardsPath = request.nextUrl.pathname === "/library/app-cards" || request.nextUrl.pathname.startsWith("/library/app-cards/");
+  if (appCardsPath && !appCardsEnabled()) return notFound();
   // Wider preview can show the unavailable page. Circle itself still requires a named local tester.
   if (request.nextUrl.pathname === "/circle") {
     return circleEnabled() || process.env.LAUNCH_ALL === "1" ? NextResponse.next() : notFound();

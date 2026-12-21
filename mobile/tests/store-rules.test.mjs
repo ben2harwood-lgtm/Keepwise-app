@@ -38,7 +38,9 @@ test("the home CSP allows bundled scripts and the exact injected buying guard st
   const meta = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
   assert.ok(meta && meta.index < home.search(/<link|<script/));
   const hash = createHash("sha256").update(guard.CSS).digest("base64");
-  assert.deepEqual(meta[1].split(/;\s*/).sort(), [
+  const directives = meta[1].split(/;\s*/);
+  assert.deepEqual(directives.filter(d => d.startsWith("font-src")), ["font-src 'self'"]);
+  assert.deepEqual(directives.filter(d => !d.startsWith("font-src")).sort(), [
     "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
     "img-src 'self'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'",
   ].sort());
