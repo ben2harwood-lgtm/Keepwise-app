@@ -30,4 +30,28 @@
 .summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--kw-color-link); }
 .message { margin: var(--kw-space-2) 0; padding: var(--kw-space-3) var(--kw-space-4); border-left: 3px solid var(--kw-color-border-strong); background: var(--kw-color-surface); border-radius: var(--kw-radius-sm); }
 .celebrate { margin: 0; font-weight: 700; color: var(--kw-color-accent); }
+/* Practice stories and missions. */
+.h4 { margin: 0; font-size: var(--kw-text-body); color: var(--kw-color-text-strong); }
+.topics { display: flex; flex-wrap: wrap; gap: var(--kw-space-2) var(--kw-space-4); margin: 0; padding: 0; list-style: none; }
+.topics a { display: inline-flex; align-items: center; min-height: 44px; }
+.topic { min-width: 0; scroll-margin-top: 6rem; }
+.prompt { display: grid; gap: var(--kw-space-3); min-width: 0; margin-block: var(--kw-space-3); max-width: var(--kw-measure-text); }
+.prompt p { margin: 0; }
+.recall { color: var(--kw-color-text-muted); }
+.code { width: min(100%, 14rem); height: auto; border: 1px solid var(--kw-color-border-strong); border-radius: var(--kw-radius-sm); }
+.codePaper { fill: var(--kw-color-surface); }
+.codeInk { fill: var(--kw-color-text-strong); }
+.choices { display: grid; gap: var(--kw-space-3); margin: var(--kw-space-4) 0 0; padding: 0; list-style: none; }
+.choice { width: 100%; justify-content: flex-start; padding: var(--kw-space-3) var(--kw-space-4); text-align: left; border-radius: var(--kw-radius-md); }
+.quiet { border: 1px solid var(--kw-color-text-muted); }
+.part { margin-block: var(--kw-space-6) var(--kw-space-3); }
+.playHeading { margin-top: var(--kw-space-4); scroll-margin-top: 6rem; }
+.playHeading:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 4px; }
+.playControls { margin-top: var(--kw-space-4); padding-top: var(--kw-space-4); border-top: 1px solid var(--kw-color-border); }
+.lettered { display: grid; gap: var(--kw-space-2); margin: var(--kw-space-2) 0 0; padding: 0; list-style: none; }
+.scene { break-inside: avoid; }
+.missionSteps { display: grid; gap: var(--kw-space-4); margin: 0; padding-left: 1.5rem; }
+.missionSteps li::marker { font-weight: 700; color: var(--kw-color-text-strong); }
+.instruction { margin: 0; white-space: pre-line; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 @media print { .noPrint { display: none; } }

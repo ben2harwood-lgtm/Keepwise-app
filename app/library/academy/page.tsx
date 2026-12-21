@@ -5,6 +5,7 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getMemberSchema } from "../../../lib/member/content";
 import { MemberFrame } from "../../../lib/member/ui";
 import { AcademyStatus } from "../../../components/academy/AcademyProgress";
+import { MISSIONS, SIMULATIONS } from "../../../lib/academy/practice-library";
 import { TRACKS } from "../../../lib/academy/tracks";
 import styles from "../../../components/academy/academy.module.css";
 
@@ -23,6 +24,19 @@ export default async function AcademyPage() {
           <p style={{ margin: 0 }}>First mission · {track.activities[0].mission.title}</p>
         </article>
       </li>)}</ul>
+      {SIMULATIONS.length > 0 && MISSIONS.length > 0 && <section aria-labelledby="more-title">
+        <h2 id="more-title" className={styles.h2}>More to try</h2>
+        <ul className={styles.grid}>
+          <li><article className={`${styles.glass} ${styles.card}`}>
+            <h3 className={styles.h3}><Link className={styles.cardLink} href="/library/academy/practice">Practice stories</Link></h3>
+            <p style={{ margin: 0 }}>Choose what to do in a made-up story and see what happens.</p>
+          </article></li>
+          <li><article className={`${styles.glass} ${styles.card}`}>
+            <h3 className={styles.h3}><Link className={styles.cardLink} href="/library/academy/missions">Missions</Link></h3>
+            <p style={{ margin: 0 }}>Small jobs to do at home, on paper or out loud.</p>
+          </article></li>
+        </ul>
+      </section>}
       <AcademyStatus baseSchema={getMemberSchema()} />
       <FamilyCourseLink />
       <p className={styles.small}>Every case is made up. Practice answers aren’t saved or sent. If you mark an activity done, that and the day are kept in this browser only.</p>

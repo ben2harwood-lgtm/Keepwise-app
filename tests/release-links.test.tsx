@@ -88,6 +88,7 @@ const origin = new URL(brand.url).origin;
 const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
 const held = [
   "/family-pact", "/library/academy", "/library/academy/adults", "/library/academy/8-10/ask-before-you-tap",
+  "/library/academy/practice", "/library/academy/practice/sim-09-a", "/library/academy/missions", "/library/academy/missions/mis-09-a",
   "/course", "/course/record", "/course/the-voice-and-the-ask/paper", "/for-schools/family-challenge",
   "/library/family-agreement", "/library/x/academy", "/library/playbooks/grooming",
 ];
