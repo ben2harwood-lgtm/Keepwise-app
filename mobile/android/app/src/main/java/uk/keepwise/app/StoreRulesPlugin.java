@@ -13,9 +13,12 @@ public class StoreRulesPlugin extends Plugin {
     // These destinations are fixed. Never accept a URL from the page.
     @PluginMethod
     public void openHome(PluginCall call) {
+        // A6: only a session number from 0 to 10 passes, as a fragment the bundled home reads. Never a URL.
+        Integer course = call.getInt("course");
+        String fragment = course != null && course >= 0 && course <= 10 ? "#course=" + course : "";
         getActivity().runOnUiThread(() -> {
             call.resolve();
-            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html");
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/index.html" + fragment);
         });
     }
 

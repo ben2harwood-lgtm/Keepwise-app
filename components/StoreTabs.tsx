@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useStoreApp } from "./useStoreApp";
+import { readCourseProgress } from "@/lib/course/progress";
+import { resumeSession } from "@/lib/course/resume";
 
 const tabs = [
   { label: "Home", href: "/", icon: "M3 11l9-8 9 8v10h-7v-7h-4v7H3Z" },
@@ -12,12 +14,13 @@ const tabs = [
 
 export async function openHome(event: Pick<React.MouseEvent, "preventDefault">) {
   const bridge = (window as Window & {
-    Capacitor?: { Plugins?: { StoreRules?: { openHome?: () => Promise<void> } } };
+    Capacitor?: { Plugins?: { StoreRules?: { openHome?: (options: { course: number }) => Promise<void> } } };
   }).Capacitor?.Plugins?.StoreRules;
   if (!bridge?.openHome) return; // Older builds can still use the website home.
   event.preventDefault();
   try {
-    await bridge.openHome();
+    // Only the number of the session to resume (0 for none), so the bundled home can offer it. Never a URL.
+    await bridge.openHome({ course: resumeSession(readCourseProgress())?.number ?? 0 });
   } catch {
     window.location.assign("/");
   }

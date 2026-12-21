@@ -27,6 +27,14 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(StoreRulesPlugin())
     }
 
+    /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the
+    /// app closing. Its length is the site's own (at most one hour, never renewed); the app does not extend it.
+    override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
+        let configuration = super.webViewConfiguration(for: instanceConfiguration)
+        configuration.websiteDataStore = .default()
+        return configuration
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         KeepWiseBridgeViewController.current = self
@@ -411,8 +419,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject("Web view unavailable")
                 return
             }
+            // A6: only a session number from 0 to 10 passes, as a fragment the bundled home reads. Never a URL.
+            var home = URLComponents(url: bridge.config.appStartServerURL.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
+            if let course = call.getInt("course"), (0...10).contains(course) { home?.fragment = "course=\(course)" }
+            guard let target = home?.url else {
+                call.reject("Home unavailable")
+                return
+            }
             call.resolve()
-            webView.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
+            webView.load(URLRequest(url: target))
         }
     }
 

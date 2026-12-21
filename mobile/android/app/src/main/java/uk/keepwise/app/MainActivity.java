@@ -9,6 +9,7 @@ import android.content.res.AssetFileDescriptor;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
+import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
@@ -91,6 +92,14 @@ public class MainActivity extends BridgeActivity {
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
             showHomeNote("share-failed");
         }
+    }
+
+    // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the
+    // app doesn't lose it. Its length is the site's own (at most one hour, never renewed); the app does not extend it.
+    @Override
+    public void onPause() {
+        super.onPause();
+        CookieManager.getInstance().flush();
     }
 
     @Override

@@ -74,6 +74,13 @@
     </template>
 
     <nav class="tiles" aria-label="KeepWise">
+      <template id="course-template">
+        <a class="tile" data-site="/app/learn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          Continue where you left off
+          <small></small>
+        </a>
+      </template>
       <a class="tile" data-site="/first-hour">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         The first hour after a scam
@@ -101,7 +108,7 @@
     <a class="local-tab" href="check-in.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M9 14l2 2 4-5"/></svg>Check-in
     </a>
-    <a data-site="/guides">
+    <a data-site="/app/learn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/></svg>Learn
     </a>
     <a href="emergency.html">
@@ -111,6 +118,7 @@
 
   <script src="site.js"></script>
   <script src="logic.js"></script>
+  <script src="course.js"></script>
   <script src="app.js"></script>
   <script src="reminder-tap.js"></script>
 </body>

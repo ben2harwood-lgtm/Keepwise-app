@@ -103,6 +103,23 @@ fails closed:
 
 Before the first submission, walk the app signed out and signed in: no sales offers or buy buttons. Check existing renewals and receipts.
 
+## Sign-in that stays and course resume (A6)
+
+- **Sign-in survives a restart, for its own length only.** The website's sign-in cookie (`kw_adult_session`) is
+  persistent: `lib/auth/complete.ts` sets it to expire when the sign-in token does, and never after one hour
+  (`SESSION_MAX_AGE` in `lib/auth/policy.ts`). It is not renewed. iOS keeps the web view on the persistent
+  `WKWebsiteDataStore.default()` (`KeepWiseBridgeViewController.webViewConfiguration`); Android writes cookies to
+  disk with `CookieManager.flush()` whenever the app leaves the screen (`MainActivity.onPause`). Neither app sets,
+  reads or extends a cookie. Sign-out still clears it on the website.
+- **"Continue where you left off".** Course progress stays in the website's own storage (`COURSE_PROGRESS_KEY`).
+  When the website's Home tab opens the bundled home, it passes only the number of the session to resume
+  (`openHome({ course })`, 0 for none). Both apps accept only 0 to 10 and add it as `#course=N`; `www/course.js`
+  keeps that one number on the phone (`kw.course`) and shows the card. The wording is pending Ben's approval
+  (CLM-9611, CLM-9612), so store builds hide the card until `APPROVED` is set in `www/course.js`.
+- **Offline lessons.** Inside the app, course pages and the Learn hub ask the website's offline worker
+  (`app/kw-offline.js`) to keep the session to resume and the next one, each with its paper version. Only published
+  sessions, fetched without cookies, and only while the offline worker is switched on (`KEEPWISE_PWA=1`).
+
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.
