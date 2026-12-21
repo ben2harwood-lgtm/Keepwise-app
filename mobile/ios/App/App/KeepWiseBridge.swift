@@ -419,7 +419,7 @@ enum StoreRules {
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
-    let pluginMethods = [
+    let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "lockStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "changeLock", returnType: CAPPluginReturnPromise),
