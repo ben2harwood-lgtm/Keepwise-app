@@ -153,13 +153,13 @@ export const AGES_17_18: Activity[] = [{
       ok("Do it together with him tapping, and write the steps down in his words", "Yes. Then he can do it again without you."),
       no("Take his phone home and finish it there", "You’d have his phone and everything on it. Do it with him there, so he sees each step."),
     ] },
-    { kind: "choice", title: "When you’re not there", lead: "Gran rings you from her landline. A caller says he is from her bank and wants a code from her phone. You are at work. What do you tell her?", options: [
-      no("Hang up, then ring the bank back from the same phone straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone, or wait and check for a dial tone first."),
+    { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
+      no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, wait at least 10 to 15 minutes first."),
       no("Read the code to him so he can check it’s her", "A code can let someone into her account, and he rang her. Tell her to keep it to herself and hang up."),
       hmm("Hang up, share nothing, and wait until I’m home so we can ring together", "Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring it herself while you’re at work."),
-      ok("Hang up, then use another phone or wait, and ring the number on her card", "Yes. The rule alone, “call back”, isn’t enough if the line is still open."),
+      ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up and call them back on a number you already have.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have.”"] },
     done17("help one relative check one setting, with them doing it.", "say the one thing you never keep, and name who you helped."),
   ],
   mission: { title: "Help one person", steps: [

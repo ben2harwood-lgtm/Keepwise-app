@@ -61,7 +61,7 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Let the backup finish, and leave the update until things are quieter", "Letting it finish is right. But updates often fix security problems, so a long wait has its own risk. When could she do it today?"),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, make one first if you can, but don’t put an update off for long.",
+      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, start one today or ask someone to help, and don’t put the update off for long.",
       "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. Apple’s Software Update guide is where updates are found: System Settings, then General, then Software Update.",
       "A date is only what the menu says. It does not show that a restore would work. That is the next activity.",
       "Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. A work device belongs to the people who manage it.",
@@ -81,7 +81,7 @@ export const L2_ADULTS: Activity[] = [{
   ],
   mission: { title: "Three checks", steps: [
     "Choose one person to do this with, such as a friend or relative, and a day this week. Leave managed work devices alone.",
-    "Find the date of your last completed backup. If there is none, write “not seen yet” and plan a time to make one.",
+    "Find the date of your last completed backup. If there is none, start one today, or ask someone to help you set one up.",
     "Check whether an update is waiting. Do it this week, after a completed backup if you can.",
     "Read your account provider’s recovery guide and note one way back in that does not need your usual phone. Write the route on paper and keep codes off this page.",
     "Agree one if-then: “If an update is waiting, then I let my backup finish and update the same day.”",

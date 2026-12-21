@@ -161,7 +161,7 @@ export const L3_17_18: Activity[] = [{
     { kind: "choice", title: "Bought on the website", lead: "Tom’s other subscription, a made-up magazine, was bought on the company’s own website with his card. It isn’t in his phone’s subscriptions list. How does he cancel it?", options: [
       no("Search “cancel magazine subscription” and use the first result that comes up on the list", "The first result may not be the company’s own page. Open the company’s site yourself, or use the link in your receipt email."),
       ok("Find who billed him on the receipt, and cancel in his account on their own site", "Yes. The receipt says who is charging. The account page on the company’s own site is the place to ask."),
-      hmm("Ask his bank to stop the payment", "Your bank has to stop future card payments if you ask. That doesn’t end the deal with the company, so he could still owe money. Where can he end the deal itself?"),
+      hmm("Ask his bank to stop the payment", "He can. His card provider has to stop future card payments if he asks by the end of the working day before one is due. That may not end the deal with the company, so he needs to cancel there too. Where can he do that?"),
     ] },
     { kind: "choice", title: "Did it work?", lead: "Tom taps Cancel. The screen says “We’re sorry to see you go” and closes. No email arrives. What should he check?", options: [
       hmm("Wait until next month and see whether another payment comes out of his bank account", "That works, but it checks after the money goes. Look for proof now."),
