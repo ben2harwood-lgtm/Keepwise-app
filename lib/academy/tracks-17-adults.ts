@@ -154,7 +154,7 @@ export const AGES_17_18: Activity[] = [{
       no("Take his phone home and finish it there", "You’d have his phone and everything on it. Do it with him there, so he sees each step."),
     ] },
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
-      no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, wait at least 10 to 15 minutes first."),
+      no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes."),
       no("Read the code to him so he can check it’s her", "A code can let someone into her account, and he rang her. Tell her to keep it to herself and hang up."),
       hmm("Hang up, share nothing, and wait until I’m home so we can ring together", "Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring it herself while you’re at work."),
       ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
@@ -314,7 +314,7 @@ export const ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can help a parent or grandparent online and leave them in charge.",
-      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card. If a landline is the only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "Show, don’t do. Avoid holding their passwords.",
     ] },
     { kind: "choice", title: "The phone call", lead: "Your grandad rings you on his mobile. He has left a caller waiting on his landline. The caller says he’s from the bank and wants him to move his money to a “safe account”. What do you say?", options: [

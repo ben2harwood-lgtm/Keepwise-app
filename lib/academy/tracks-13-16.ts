@@ -166,6 +166,7 @@ export const AGES_13_14: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Live means people see it as it happens. You can’t check it first, and viewers can record it and share it without asking.",
+      "First, check the app’s age rule. You must be 18 or over for TikTok LIVE, and Instagram needs a parent’s permission if you’re under 16.",
       "The rule is three checks. Who can watch? What can they see and hear? How will I stop?",
       "Sound counts too. Someone calling your name, or a station announcement, can give away who or where you are.",
       "Check that the app isn’t sharing your location.",
@@ -182,7 +183,7 @@ export const AGES_13_14: Activity[] = [{
       hmm("Ask her if she minds while you keep filming", "Asking is right. She’s still on screen while she thinks about it. What could you do with the camera first?"),
       no("Carry on, then say sorry to her when it’s finished", "A sorry helps, but it can’t take back what people saw or recorded. What could you do right now?"),
     ] },
-    { kind: "choice", title: "Friday’s song", lead: "It’s Friday. Six friends you know in real life want to hear your song. You check the list, and it’s only them. The wall behind you is plain. Everyone at home knows you’ll be live. You know where the stop button is. What do you do?", options: [
+    { kind: "choice", title: "Friday’s song", lead: "It’s Friday. The app lets people your age go live, and your parent or carer has said yes. Six friends you know in real life want to hear your song. You check the list, and it’s only them. The wall behind you is plain. Everyone at home knows you’ll be live. You know where the stop button is. What do you do?", options: [
       no("Don’t do it. Going live is always a bad idea, even with friends", "Live can be fun, and you’ve done your checks. Go through the three again. Is anything missing?"),
       hmm("Ask an adult to look at your set-up first", "Asking is never wrong. Tell them your three checks. If they’re happy too, enjoy it."),
       no("Change it to everyone just before you start, so that more people can hear the song", "That undoes your first check. More viewers means more people you don’t know. Who did you plan this for?"),
@@ -225,7 +226,7 @@ export const AGES_15_16: Activity[] = [{
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
     { kind: "choice", title: "The Saturday job", lead: "A café you know has a card in the window for Saturday help. You went in with an adult, met the owner and saw where you’d work. The owner is a sole trader, so the café isn’t on Companies House. She offers you the job and gives you a form. It shows your hours and pay, and asks for your name, sort code and account number for your wages.", options: [
-      ok("Fill in the form and take the job, if you want it", "Yes. You met her, saw the place, and nobody asked you for money. Those details let her pay you. She’d never need your PIN, password or a code."),
+      ok("Fill in the form and take the job, if you want it", "Yes. You met her, saw the place, and nobody asked you for money. Those details let her pay you. She’d never need your PIN, password or a code. If you’re still school age, she may need a permit from the council before you start, so ask her first."),
       no("Say no, because a real job never asks for any bank details", "It’s good to be careful with them. An employer needs somewhere to pay you. Look at what she asks for, and whose money will arrive."),
       no("Say no, because every real employer is on Companies House", "Some small employers are sole traders, and they aren’t companies. Look at what you’ve seen for yourself."),
       hmm("Ask the adult to read the form with you before you fill it in", "Asking is never wrong. Look for the hours, the pay and anything you have to pay for. If it all fits, take the job."),
@@ -377,7 +378,7 @@ export const AGES_15_16: Activity[] = [{
       "Sharing someone’s private details online without their consent is called doxxing. It’s often done to scare or punish someone. It isn’t your fault, whatever the row was about.",
       "First steps: tell an adult you trust. Screenshot the post, and note where and when. Report it in the app. Block the account once you’ve saved what you need.",
       "Don’t reply or hit back. Keep the screenshot for the people helping you, and don’t post it anywhere.",
-      "If you feel in danger, don’t work through a list. Tell an adult now, and use the KeepWise emergency page at /emergency.",
+      "If you’re in danger now, call 999. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.",
     ] },
     { kind: "choice", title: "Nobody’s home yet", lead: "Another evening, another post. This one shows your school and the time you walk home. You’ve saved it and reported it, and the app says it will take a look. The adult you live with is at work until midnight. What now?", options: [
       no("Leave it there, because you’ve reported it and the app will sort it out", "You’ve done two good things. The post may still be up tomorrow, when you walk home. Who needs to know before then?"),

@@ -214,7 +214,7 @@ export const L1_ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "A call from the solicitor’s office", lead: "A larger payment, the deposit on a house. Someone calls from what sounds like your solicitor’s office, and gives you a new sort code and account. What do you do?", options: [
       no("Write down the new details and pay, because they clearly know all the case details", "Knowing the case details doesn’t show who is calling. Hang up and check."),
-      ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. A number from its own website, typed in yourself, also works. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank on the number on your card or 159."),
+      ok("Say thanks, hang up, and call the firm back on a number you already had", "Yes. A number from its own website, typed in yourself, also works. If they rang your landline, use a different phone. If it’s your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank on the number on your card or 159."),
       hmm("Ask the caller to email the details", "That adds another message from the same source. Call back instead."),
     ] },
     { kind: "choice", title: "The choir’s new account", lead: "Your choir emails to say yearly fees now go to a new account. You ring the treasurer on the number from last year’s form. She confirms the old and new details. Your bank app says the name matches. What do you do?", options: [

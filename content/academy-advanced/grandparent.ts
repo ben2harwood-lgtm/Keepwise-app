@@ -61,7 +61,7 @@ export const GRANDPARENT: AdvancedTrack = {
     ],
     cases: [{ kind: "changed", title: "A caller who knows a lot", lead: "This caller says he’s from your bank. He knows your name and the last thing you paid for. “Don’t hang up. We need to move your money to a new account.” What do you do?", options: [
       hmm("Put the phone down and talk to someone in the family", "Never wrong. Talking it over takes the hurry away. The bank can look at your account too. Where is its number?"),
-      ok("Hang up and call the number on the back of your bank card", "Yes. He can’t change the number on your card. A bank won’t ask you to move money to keep it."),
+      ok("Hang up and call the number on the back of your bank card", "Yes. He can’t change the number on your card, and a bank won’t ask you to move money to keep it. If he rang your landline, use a different phone. If it’s your only one, first ring someone whose voice you know, or wait at least 10 to 15 minutes."),
       no("Stay on the line, since he knows what you paid for", "Knowing about you makes him sound real. It doesn’t prove who he is. What number do you have that he didn’t give you?"),
     ] }, { kind: "genuine", title: "The flu jab", lead: "A text says: “Your flu jab is due. Please ring the surgery to book.” There’s no link, and it doesn’t ask for any details. You know your surgery’s number by heart. What do you do?", options: [
       no("Delete it. Any message you didn’t expect is a trick", "It’s good to be careful. Plenty of surprise messages are real, though. How could you find out from the surgery?"),
@@ -108,7 +108,7 @@ export const GRANDPARENT: AdvancedTrack = {
       "Before the next visit, pick three questions to ask: what do you like about it, who do you play with, what would you do if something felt wrong?",
       "Pick a day this week and ask the parents what they’d like you to do if you notice something.",
       "Leave the grandchild’s phone in their hands.",
-      "Say it as an if-then: “If something worries me, then I tell their parents calmly that day.”",
+      "Say it as an if-then: “If something worries me, then I tell their parents that day. If the worry is about someone at home, I call the NSPCC on 0808 800 5000. If a child is in danger now, I call 999.”",
     ] },
     talk: ["What would you like the grandchild to show you?", "What would you want to tell their parents?"],
     facilitator: "Facilitator: if someone would take the phone, say “you’d want to help, what could you ask first?” Keep it to made-up children. Stop if a real worry about a grandchild comes up, and talk about who can help with that.",

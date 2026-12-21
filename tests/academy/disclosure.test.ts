@@ -26,7 +26,7 @@ describe("disclosure script on learning pages", () => {
   }
   it("keeps the shared academy wording exactly", () => {
     const text = renderToStaticMarkup(React.createElement(SomethingReal)).replace(/&#x27;/g, "'").replace(/<\/?p[^>]*>/g, "").trim();
-    expect(text).toBe("If a child tells you about something real, say: “Thank you for telling me. We can stop. Let's find someone who can help.” Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, see <a href=\"/emergency\">what to do now</a>.");
+    expect(text).toBe("If a child tells you about something real, say: “Thank you for telling me. We can stop. Let's find someone who can help.” Anyone under 19 can call Childline free on 0800 1111. If someone is in danger now, call 999. See <a href=\"/emergency\">what to do now</a>.");
   });
   it.each(shared)("%s shows the shared wording", (page) => {
     // The two item pages show it inside "Talk about it".

@@ -209,7 +209,7 @@ export const AGES_11_12: Activity[] = [{
       no("Film it, so that Kai isn’t doing it all alone", "You want to be there for Kai. But a camera can push people to go on. What could you say to help Kai stop?"),
       hmm("Say “No thanks” and carry on walking home", "You said no, and that’s a big thing. Kai may still do it. What could you say to give Kai a way out too?"),
       no("Do it too, so that you can look out for each other", "You’re a loyal friend. But then two of you could get hurt. Use the first question. What could you do in its place?"),
-      ok("Say “I’m out. Don’t do it, Kai. Come and get chips”", "Yes. You said no, and you gave Kai an easy way to stop. If Kai won’t stop, move back, don’t film, and get a grown-up right away."),
+      ok("Say “I’m out. Don’t do it, Kai. Come and get chips”", "Yes. You said no, and you gave Kai an easy way to stop. If Kai won’t stop, move back, don’t film, and get a grown-up right away. If someone is badly hurt, call 999."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Tell your grown-up the two questions. Then say no to a dare in your own voice. Make it short. A joke is fine. Then finish: “If someone dares me and I’m not sure, then I ...”", example: ["Example: “If someone dares me and I’m not sure, then I say ‘hang on’ and ask my two questions.”", "Example of a no: “Not for me. I’ll do the sock one, though.”"] },
     end("do one fun challenge that gets two good answers.", ["Recall: without scrolling up, say the two questions.", "Come back in a week and try the two questions on a new challenge. Nothing is stored."]),

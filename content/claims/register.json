@@ -10045,7 +10045,7 @@
     },
     {
       "id": "CLM-2553",
-      "wording": "if anyone asks for money or a code, hang up and call back on a number you found yourself, such as the one on your card.",
+      "wording": "if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
@@ -19648,7 +19648,7 @@
     },
     {
       "id": "CLM-1611",
-      "wording": "A photo with other people in it belongs to them too. Asking first works both ways in a family.",
+      "wording": "If other people are in your photo, ask them before you share it. Asking first works both ways in a family.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -21753,7 +21753,7 @@
     },
     {
       "id": "CLM-2501",
-      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, wait at least 10 to 15 minutes first.",
+      "wording": "With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
@@ -22098,6 +22098,38 @@
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
       "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9030",
+      "wording": "First, check the app’s age rule. You must be 18 or over for TikTok LIVE, and Instagram needs a parent’s permission if you’re under 16.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "TikTok community guidelines, accounts and features, read 2026-12-21: 18 and older to go LIVE. Instagram: Meta announcement of April 2025, found through search only because its page would not open; content/platforms/instagram.mdx agrees.",
+      "scope": "Ages 13 to 14, going-live. Recheck before any UK under-16 account rules start.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "Either app changes its age rule, or UK age rules change."
+    },
+    {
+      "id": "CLM-9031",
+      "wording": "If you’re still school age, she may need a permit from the council before you start, so ask her first.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. Scotland’s detail was not checked, so the wording says may.",
+      "scope": "Ages 15 to 16, easy-money.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The rule or the wording changes."
     }
   ]
 }

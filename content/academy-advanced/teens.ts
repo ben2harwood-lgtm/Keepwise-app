@@ -51,7 +51,7 @@ export const TEENS: AdvancedTrack = {
   }, {
     id: "asking-before-posting", title: "Asking before you post", minutes: 8, claim: "CLM-1611",
     aim: "After this, you can get a clear yes before you post someone’s photo, and stick to what they said yes to.",
-    summary: "A photo with other people in it belongs to them too. Asking first works both ways in a family.",
+    summary: "If other people are in your photo, ask them before you share it. Asking first works both ways in a family.",
     scene: { title: "The climbing wall clip", lead: "You filmed your friends at a climbing wall. In the clip, Ines slips, shrieks and lands flat on the mat. Everyone laughed, and so did she. You want to post it tonight. What do you do?", options: [
       ok("Show Ines the clip and ask if she’s happy for you to post it", "Yes. She gets to see what other people will see, and then decide."),
       hmm("Ask the group “anyone mind?” and wait an hour", "Asking is the right idea. No reply isn’t the same as yes. Whose answer do you need most?"),
