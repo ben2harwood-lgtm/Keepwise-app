@@ -33509,7 +33509,7 @@
     },
     {
       "id": "CLM-6831",
-      "wording": "At a random time everyone gets a notification and a couple of minutes to post a simultaneous front-and-back-camera photo.",
+      "wording": "At a time it doesn't announce, everyone gets a notification and a couple of minutes to post a simultaneous front-and-back-camera photo.",
       "sources": ["content/platforms/pinterest-bereal.mdx"],
       "surfaces": ["/library/platforms/pinterest-bereal"],
       "kind": "sources",
