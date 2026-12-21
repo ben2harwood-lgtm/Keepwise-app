@@ -4426,9 +4426,9 @@
     {
       "id": "CLM-1300",
       "wording": "The researchers found no clear link with overall screen time. More TV and gaming were linked to slightly lower school scores.",
-      "lines": [
+            "lines": [
         "The review covered 480,479 people aged four to eighteen. Only 30 studies with 106,653 participants contributed to the pooled results. Each measured use and school performance at one point.",
-        "All the studies were snapshots, and results differed by activity."
+        "All the studies were snapshots. Results differed by screen activity, not because studies disagreed."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -4553,10 +4553,11 @@
     {
       "id": "CLM-1342",
       "wording": "US adults paid to leave Facebook for a month reported slightly better wellbeing and more time with friends and family.",
-      "lines": [
+            "lines": [
         "US adults paid to leave Facebook for a month reported slightly better wellbeing and more time with friends and family. They also knew less about the news.",
         "Researchers recruited 2,743 users. Willingness to deactivate for payment affected who entered the main comparison. Those paid to leave also knew less about the news.",
-        "The impact evaluation covered 1,661 adults over four weeks."
+        "The impact evaluation covered 1,661 adults over four weeks.",
+        "Participants were US adult Facebook users, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -4694,11 +4695,11 @@
     {
       "id": "CLM-4068",
       "wording": "Researchers described how people in one online group used stories about who was to blame to justify violence.",
-      "lines": [
+            "lines": [
         "Researchers described how people in one online group used stories about who was to blame to justify violence. The posts cannot show who would act on those ideas.",
         "Analysis of posts from one community. The posts cannot show who would act on those ideas.",
         "The analysis cannot establish how people came to support violence.",
-        "Parent tip: If a post blames a whole group, ask who is being blamed and what evidence is missing."
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -4811,11 +4812,12 @@
     {
       "id": "CLM-1301",
       "wording": "Mostly young adults trained on action games made small gains on some attention and spatial tests compared with people trained on other games.",
-      "lines": [
+            "lines": [
         "Compared with training on other games, action game training was linked to gains of about 0.34 standard deviations on average, mainly on attention and spatial tests.",
         "The average training difference was about 0.34 standard deviations. Most participants were young adults.",
         "A correction addressed overlap between groups of participants and checked how this affected the results.",
-        "Publication bias may overstate gains and few participants were children."
+        "Publication bias may overstate gains and few participants were children.",
+        "The authors estimate published effects are about 30% larger than the full literature."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -4849,13 +4851,12 @@
     {
       "id": "CLM-4030",
       "wording": "The review found a small link between screen use and behaviours associated with ADHD. Few studies tested why the link might differ between children.",
-      "lines": [
+            "lines": [
         "The review found a small link between screen use and behaviours associated with ADHD.",
         "Few studies tested why the link might differ between children.",
         "Few studies can show cause.",
         "Attention problems are measured in different ways.",
-        "The studies measured attention differently and few could show cause.",
-        "There was little evidence about differences between children."
+        "The studies measured attention differently and few could show cause."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -4873,10 +4874,11 @@
     {
       "id": "CLM-1525",
       "wording": "In one Dutch school, teenagers reported different moods after browsing social media.",
-      "lines": [
+            "lines": [
         "The link between browsing and mood varied from one teenager to another.",
-        "Brief mood ratings cannot show changes in mental health over time.",
-        "The 2,155 replies came from 63 teenagers. The percentages count teenagers."
+        "The 2,155 replies came from 63 teenagers. The percentages count teenagers.",
+        "Among 63 teenagers aged 14 and 15, browsing was linked with better mood for 46%, little difference for 44% and worse mood for 10%.",
+        "One week of self-reports from one school tells us little about longer-term mood."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -5142,10 +5144,11 @@
     {
       "id": "CLM-4052",
       "wording": "Tweets combining moral judgement and emotion were shared more often, especially within political groups.",
-      "lines": [
+            "lines": [
         "Across three political debates, each extra word expressing both moral judgement and emotion was linked to about 20% more retweets on average. The link was stronger within political groups.",
         "The researchers inferred political groups from networks of Twitter users. These patterns across three debates cannot show what caused retweets.",
-        "The writers’ ages were unknown."
+        "The writers’ ages were unknown.",
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -5163,10 +5166,11 @@
     {
       "id": "CLM-1344",
       "wording": "Students reported more mental health difficulties after Facebook reached their US colleges.",
-      "lines": [
+            "lines": [
         "Students reported more mental health difficulties after Facebook reached their US colleges. Comparing themselves with others was one possible explanation.",
         "The researchers compared colleges that got Facebook at different times. Other changes at those colleges could matter.",
-        "Comparing themselves with others was one possible explanation. Early Facebook differed from today’s platforms."
+        "Comparing themselves with others was one possible explanation. Early Facebook differed from today’s platforms.",
+        "Participants were US college students, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -5464,12 +5468,11 @@
     {
       "id": "CLM-1305",
       "wording": "Reported use of portable devices at bedtime was linked with about twice the odds of too little sleep. Children with access but no reported use also tended to sleep less well.",
-      "lines": [
+            "lines": [
         "Reported use of portable devices at bedtime was linked with about twice the odds of too little sleep.",
         "Children with access but no reported use also tended to sleep less well.",
         "All 20 studies were snapshots, so they cannot show cause. Results for sleep duration varied considerably (I² 90%).",
-        "The authors rated all findings as low quality. The studies relied on reported habits and varied substantially.",
-        "The access comparison also relied on reported habits in snapshot studies."
+        "The authors rated all findings as low quality. The studies relied on reported habits and varied substantially."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -5508,13 +5511,12 @@
     {
       "id": "CLM-1306",
       "wording": "Children who reported gaming at least twenty-one hours a week scored slightly better on tests of stopping a response and remembering information than those reporting no gaming. Parents also reported more attention difficulties and symptoms of depression in that group.",
-      "lines": [
+            "lines": [
         "Children who reported gaming at least twenty-one hours a week scored slightly better on tests of stopping a response and remembering information than those reporting no gaming.",
         "Parents reported more attention difficulties and symptoms of depression among children reporting at least twenty-one hours of gaming a week than among those reporting none.",
         "The combined sample was 2,217 children. The test of stopping a response involved 1,807 children and the memory test involved 2,078.",
-        "Neither difference proves cause. The journal retracted and replaced the original article in April 2023. These results come from the replacement.",
         "These were small differences in a snapshot comparison. Neither result proves cause.",
-        "Cannot tell which came first."
+        "Neither difference proves cause. The journal retracted the original article and replaced it under the same DOI in April 2023 (notice 10.1001/jamanetworkopen.2023.6895). These results come from the replacement."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -5619,13 +5621,12 @@
     {
       "id": "CLM-4069",
       "wording": "A small group watched most of the videos from alternative and extremist YouTube channels in this US study.",
-      "lines": [
+            "lines": [
         "In 2020, a small group watched most of these YouTube videos. They often subscribed or followed links from elsewhere.",
         "The US panel deliberately recruited extra people from some groups. Only some adults shared browser data. In 2020, viewers in this small group often subscribed or followed links from elsewhere.",
         "People who had not subscribed rarely saw or followed these recommendations.",
-        "Subscribers could still receive recommendations. The study covered one year.",
         "Subscribers could still see recommendations.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "Participants were US adults, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -5744,13 +5745,12 @@
     {
       "id": "CLM-4070",
       "wording": "Readers understood information texts slightly better on paper on average. In the smaller set of studies that asked them to predict their marks, they also judged their performance more accurately on paper.",
-      "lines": [
+            "lines": [
         "Readers understood information texts slightly better on paper on average.",
         "In 11 studies involving 698 readers, readers predicted their marks more accurately on paper.",
         "Small effects.",
-        "Mixed ages.",
-        "Results differed between information texts and stories.",
-        "Only 11 studies measured how accurately readers predicted their marks."
+        "The studies included both children and adults.",
+        "We read only the abstract. The paper advantage was small and held for information texts, not stories."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6054,10 +6054,10 @@
     {
       "id": "CLM-1346",
       "wording": "This review found little research on how children under twelve respond to influencer adverts.",
-      "lines": [
+            "lines": [
         "This review found little research on how children under twelve respond to influencer adverts. The authors thought some children might struggle to spot them.",
         "The authors thought some children might struggle to spot adverts. They found few studies of this age group by August 2019.",
-        "Parent tip: Ask who paid for the post and what they want you to buy."
+        "Few studies of children under twelve were available, so parts of the review rest on the authors’ reasoning rather than new data."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -6117,13 +6117,12 @@
     {
       "id": "CLM-4071",
       "wording": "People understood information texts better on paper than on screens, especially when short of time.",
-      "lines": [
+            "lines": [
         "Reading on paper gave a small comprehension advantage over reading on digital devices.",
         "The paper advantage was larger when reading was timed, held for information texts but not stories, and grew over the years.",
         "Small average effect.",
-        "Mixed ages.",
-        "A large meta-analysis with consistent results across designs.",
-        "Moderator analyses."
+        "The studies included both children and adults.",
+        "We read only the abstract. The paper advantage was consistent but small, and we could not check how the studies were done."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6193,13 +6192,12 @@
     {
       "id": "CLM-1541",
       "wording": "Babies learned no more words from a month of a popular baby DVD than babies who never watched it; parents teaching in everyday life worked best.",
-      "lines": [
+            "lines": [
         "Babies who watched the word-learning DVD did not learn more words than a control group, and the most learning happened when parents taught the words during everyday activities.",
         "Parents who liked the DVD tended to overestimate how much their child had learned from it.",
         "One DVD and a small sample.",
         "Tested words only, over one month.",
-        "One randomised experiment with a single DVD.",
-        "One study."
+        "One randomised experiment with a single DVD."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6217,14 +6215,13 @@
     {
       "id": "CLM-1594",
       "wording": "Irish researchers found no clear overall link between earlier phone ownership and wellbeing at thirteen. Girls who got phones earlier scored slightly lower on behaviour and how they viewed their school ability.",
-      "lines": [
+            "lines": [
         "Irish researchers found no clear overall link between earlier phone ownership and wellbeing at thirteen.",
         "Girls who got phones earlier scored slightly lower on behaviour and how they viewed their school ability.",
         "Observational, so cause is not shown.",
         "Phones then were less capable than today's smartphones.",
         "Children and carers completed questionnaires.",
-        "One national cohort; children who get phones early may differ in other ways.",
-        "Observational, and only in some measures."
+        "One national cohort; children who get phones early may differ in other ways."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6349,11 +6346,11 @@
     {
       "id": "CLM-1307",
       "wording": "Across the studies, children up to twelve who spent longer on screens had slightly more behaviour and emotional problems on average.",
-      "lines": [
+            "lines": [
         "The average correlations with screen time were 0.11 for outward behaviour problems and 0.07 for emotional symptoms.",
         "The average links were small and varied widely between studies. They cannot tell us what will happen for one child.",
         "The correlations were 0.11 for outward behaviour problems and 0.07 for emotional symptoms. Variation between studies was high (I² about 88%). These results cannot show cause.",
-        "The evidence supports a small average link across 87 studies. Individual results varied widely."
+        "We read only the abstract. The average links were small, results varied widely between studies and the studies cannot show cause."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6455,13 +6452,12 @@
     {
       "id": "CLM-4155",
       "wording": "Adults who texted or called after lights out slept worse and were more tired.",
-      "lines": [
+            "lines": [
         "Six in ten adults took their phone into the bedroom.",
         "Texting or calling after lights out was linked with worse sleep quality, more insomnia symptoms and more fatigue.",
-        "Adults.",
         "Cannot show cause.",
         "One regional survey.",
-        "A snapshot survey."
+        "The survey involved adults aged eighteen and over, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -6563,11 +6559,11 @@
     {
       "id": "CLM-1347",
       "wording": "Women who browsed Facebook reported a worse mood than women who browsed a neutral site.",
-      "lines": [
+            "lines": [
         "Women who browsed Facebook for ten minutes reported a worse mood than women who browsed a neutral site.",
         "The 112 women were UK students and staff aged 17 to 25. A short lab session tells us little about everyday use.",
         "The women reported their own mood.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The women were aged 17 to 25, so most were adults and the result may not apply to younger teenagers."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -6585,9 +6581,11 @@
     {
       "id": "CLM-1348",
       "wording": "Links between social media use and symptoms were small and similar in groups with higher mental health needs and in wider groups.",
-      "lines": [
+            "lines": [
         "The review covered ages 10 to 24 and allowed preprints.",
-        "A July 2026 correction changed a Snapchat correlation and some decimal values. The conclusions stayed the same."
+        "A July 2026 correction changed a Snapchat correlation and some decimal values. The conclusions stayed the same.",
+        "Only 11% of the results came from groups with high symptom scores, a diagnosis or contact with mental health services. The links were small and similar to those in wider groups.",
+        "Only 99 of 886 estimates came from these groups, from 12 of 143 studies. The review pooled results for both types of group and could not establish cause."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -6773,14 +6771,12 @@
     {
       "id": "CLM-1350",
       "wording": "Teenagers who reported more social media use tended to have slightly more body worries.",
-      "lines": [
+            "lines": [
         "Across 32 studies with 13,030 participants, the pooled association between social media use and body worries was small (0.165).",
         "The body image analysis covered 32 studies and 13,030 teenagers. Many samples were unrepresentative and studies relied heavily on self-reports, so this small link tells us little about one teenager.",
         "The link was stronger in studies of Instagram and in groups with more girls.",
-        "The researchers compared separate studies without testing platforms head to head.",
         "The full review covered 45 studies and 33,086 participants. The body image analysis used only part of that evidence.",
-        "The platform comparison was indirect.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The platform comparison was indirect."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -6841,12 +6837,12 @@
     {
       "id": "CLM-1351",
       "wording": "In two German experiments, people found videos with stronger stories more persuasive and said they were more willing to share them.",
-      "lines": [
+            "lines": [
         "People found videos with stronger stories more persuasive and said they were more willing to share them. This applied to both extremist videos and videos challenging them.",
         "The experiments, one in a lab and one online, involved groups of 338 and 155 people. They measured willingness to share, not actual sharing.",
         "The result covered both extremist videos and videos challenging them.",
         "The journal issue is dated 2018. DataCite issued the record in 2019.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "The study did not report results for children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -6864,12 +6860,12 @@
     {
       "id": "CLM-1514",
       "wording": "Estimates of internet gaming disorder among teenagers varied widely between studies.",
-      "lines": [
+            "lines": [
         "Internet gaming disorder was linked with stress, long gaming sessions, family problems, poor school results, bullying, anxiety and depression.",
         "The total includes young adults. The adolescent sample size was unavailable in the summary.",
         "These links do not show what caused the difficulties.",
         "The estimate of 8.8% covers adolescent samples only. Results varied widely and a questionnaire cannot diagnose a child.",
-        "Most studies used questionnaires and cannot show which came first."
+        "Across the adolescent samples, an estimated 8.8% met the studies’ criteria for internet gaming disorder. Results varied widely and a questionnaire cannot diagnose a child."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -7026,14 +7022,14 @@
     {
       "id": "CLM-4076",
       "wording": "During the US election, adults engaged with a narrower range of political views than they saw in their Facebook feeds.",
-      "lines": [
+            "lines": [
         "During the 2020 US election, people engaged with a narrower range of political views than they saw in their feeds.",
         "The comparison covered adults during one US election. It may not apply to other groups or periods.",
         "Most stories flagged as false by third-party fact-checkers clustered among sources read mainly by conservatives.",
-        "Third-party checks covered only part of the news people saw.",
         "Fact-checkers did not check every story.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "The data covered adult US Facebook users, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7094,12 +7090,12 @@
     {
       "id": "CLM-4126",
       "wording": "Nine in ten Americans used a device in the hour before bed, and interactive devices went with more trouble falling asleep.",
-      "lines": [
+            "lines": [
         "Using more interactive devices, such as phones, computers and consoles, before bed was linked with more difficulty falling asleep, unlike passive devices such as TV.",
         "Data from 2011.",
         "Self-reported sleep.",
-        "A national poll from 2011.",
-        "A snapshot poll."
+        "72% of adolescents used a mobile phone in the hour before bed.",
+        "The poll covered people aged thirteen to sixty-four, so most findings include adults."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -7280,14 +7276,14 @@
     {
       "id": "CLM-4077",
       "wording": "Taking shared posts out of Facebook feeds reduced how much political news adults saw and how much they knew about the news.",
-      "lines": [
+            "lines": [
         "Removing shared posts reduced how much political news adults saw.",
-        "Random assignment let researchers compare the political news US adults saw directly in their feeds during the trial.",
         "Researchers found no clear change in adults’ political attitudes over three months.",
-        "One election and three months of follow-up cannot rule out smaller or longer-term changes.",
         "Adults also knew less about the news. The trial could have missed small or longer-term changes in attitudes.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically.",
+        "We read only the abstract. Random assignment allowed a direct comparison of what adults saw, but this was one trial during one US election, run with the platform’s owner."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7305,13 +7301,13 @@
     {
       "id": "CLM-1542",
       "wording": "Switching adults to a time-ordered feed cut time on the apps sharply, but did not change their political attitudes over three months.",
-      "lines": [
+            "lines": [
         "Moving users from the algorithmic feed to a chronological feed substantially reduced the time they spent on the platforms.",
-        "A large randomised experiment run with the platform's cooperation.",
         "The chronological feed did not significantly change political attitudes or knowledge during the three-month study.",
-        "Adults, three months, during one election.",
         "Adults during one US election.",
-        "Run in partnership with the platform's owner."
+        "Run in partnership with the platform's owner.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically.",
+        "This was one large randomised trial during one US election, run with the platform’s owner. We read only the abstract."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7329,10 +7325,11 @@
     {
       "id": "CLM-1310",
       "wording": "Nine in ten studies found that more screen time goes with shorter or later sleep in school-age children and teenagers.",
-      "lines": [
+            "lines": [
         "Most studies were observational.",
         "It predates widespread smartphone and social media use.",
-        "A very consistent link, though the review notes cause was not confirmed."
+        "Screen time was linked with worse sleep, mainly shorter and later sleep, in 90% of the studies reviewed.",
+        "We read only the abstract. The link was very consistent, but most studies were observational and cannot show cause."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -7428,11 +7425,12 @@
     {
       "id": "CLM-4057",
       "wording": "Suggestions from channels researchers classed as problematic were rare at each step but reached many YouTube test profiles.",
-      "lines": [
+            "lines": [
         "The share of suggestions from these channels rose further into the sequence even though the political views did not become much more extreme.",
-        "This was an automated test of one recommendation sequence.",
         "The researchers included conspiracy channels in this category.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "At most 2.5% of suggestions at any step came from channels the researchers classed as problematic. On average, 36.1% of test profiles saw at least one such suggestion in the sequence.",
+        "No people took part, so the test does not describe children or parents.",
+        "No human participants. The researchers used signed-out browser profiles, so the test cannot tell us what children see."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7469,12 +7467,11 @@
     {
       "id": "CLM-1557",
       "wording": "In a small London study, some boys aged thirteen and fourteen saw the influencer’s videos as jokes.",
-      "lines": [
+            "lines": [
         "Some boys in the London group described the videos as jokes.",
         "A small focus group in one city cannot tell us how common these views were.",
         "Researchers thought the advice on dating and money helped sexist ideas appeal to boys.",
-        "This was the researchers’ interpretation of the videos and discussion.",
-        "Parent tip: Ask together how the influencer makes money and what he wants viewers to believe."
+        "A small focus group in one city cannot tell us how common these views were among boys."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7688,11 +7685,11 @@
     {
       "id": "CLM-1543",
       "wording": "Young women who engaged with an attractive peer’s social media profile felt slightly worse about their bodies afterwards.",
-      "lines": [
+            "lines": [
         "The women reported slightly worse body image after interacting with an attractive peer’s profile. The researchers found no clear change after interaction with a family member’s profile.",
         "The 118 women were university students. They rated their body image straight afterwards, and the difference was small.",
         "The study cannot tell us whether the difference lasted.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Participants were female university students, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7710,11 +7707,10 @@
     {
       "id": "CLM-1352",
       "wording": "Looking at and sharing photos were among the activities linked to body worries.",
-      "lines": [
+            "lines": [
         "Looking at and sharing photos were among the activities linked to body worries. A few studies suggested that comparing looks might help explain the link.",
         "A few studies suggested that comparing looks might help explain the link. Most studies measured associations and could not establish cause.",
-        "The studies covered a mix of ages, including adults.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The studies covered a mix of ages, including adults."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7732,13 +7728,12 @@
     {
       "id": "CLM-4060",
       "wording": "The share of YouTube viewers in the far-right group stayed small, but viewing per person rose.",
-      "lines": [
+            "lines": [
         "The share of viewers in the far-right group stayed small, but viewing per person rose.",
         "The US panel tracked desktop browsing only, from 2016 to 2019.",
         "The researchers found little evidence that recommendations explained the pattern.",
-        "The researchers observed browsing without testing changes to recommendations.",
         "Some co-authors worked at Microsoft Research.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "The study did not report results for children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7822,11 +7817,12 @@
     {
       "id": "CLM-1353",
       "wording": "Students asked to cut social media to about half an hour a day for three weeks felt less lonely and less depressed.",
-      "lines": [
+            "lines": [
         "Students who limited each platform to 10 minutes a day reported less loneliness and depression after three weeks than those who used social media as usual.",
         "A small randomised trial; participants knew which group they were in.",
         "143 university students at one university.",
-        "Participants knew they were limiting use, which can shape how they answer."
+        "Participants knew they were limiting use, which can shape how they answer.",
+        "Participants were university students, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -7844,11 +7840,12 @@
     {
       "id": "CLM-4078",
       "wording": "In six of seven countries, Twitter’s ranked feed gave mainstream parties on the right a bigger boost than those on the left.",
-      "lines": [
+            "lines": [
         "In six of seven countries, Twitter’s ranked feed gave mainstream parties on the right a bigger boost than those on the left, compared with showing the newest posts first.",
         "The comparison was with showing the newest posts first. It cannot tell us how feeds affect families today.",
         "Twitter researchers ran the study. They analysed US news sources separately.",
-        "The comparison measured visibility. It cannot show whether beliefs changed."
+        "The comparison measured visibility. It cannot show whether beliefs changed.",
+        "The study measured what Twitter users saw, without reporting results for children or parents."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -8046,13 +8043,12 @@
     {
       "id": "CLM-1312",
       "wording": "The link between screen time and poorer sleep was clearer for babies and toddlers than for preschoolers.",
-      "lines": [
+            "lines": [
         "The pooled link between screen time and poorer sleep was clearer for babies and toddlers than for preschoolers.",
         "Findings about physical activity and sleep varied.",
         "This review searched up to March 2019. The pooled link was clearer for babies and toddlers than for preschoolers. Findings about physical activity and sleep varied.",
         "A later trial in toddlers was a pilot and cannot settle the question.",
-        "The authors rated the overall quality of evidence as very low.",
-        "Results for movement were mixed and mostly observational."
+        "The authors rated the overall quality of evidence as very low."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -8134,11 +8130,12 @@
     {
       "id": "CLM-1313",
       "wording": "Across two games, adult players who spent more time playing reported slightly higher wellbeing.",
-      "lines": [
+            "lines": [
         "Play time had a small positive link with adult players’ reported wellbeing.",
         "Electronic Arts and Nintendo of America provided technical help and play data. Adult players in two games reported their own wellbeing.",
         "This was support in kind. A single snapshot cannot show cause.",
-        "Two games, adult players, one snapshot."
+        "Two games, adult players, one snapshot.",
+        "The study involved adult players, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -8219,11 +8216,12 @@
     {
       "id": "CLM-4130",
       "wording": "Two months of playing a platform game increased grey matter in brain areas used for navigation and planning.",
-      "lines": [
+            "lines": [
         "Video game training increased grey matter in areas linked with spatial navigation, planning, working memory and motor performance.",
         "Small sample of adults.",
         "Brain changes, not real-world outcomes.",
-        "A small brain-scan experiment with adults."
+        "A small brain-scan experiment with adults.",
+        "The experiment involved adults, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -8305,10 +8303,11 @@
     {
       "id": "CLM-1532",
       "wording": "UK girls and boys who reported more time on social media also reported more depressive symptoms.",
-      "lines": [
+            "lines": [
         "The link between social media time and depressive symptoms was stronger for girls than for boys.",
-        "A snapshot cannot establish what came first.",
-        "The reference group reported 1 to under 3 hours per weekday. The percentage describes a relative difference in scores, not a change in the risk of depression."
+        "The reference group reported 1 to under 3 hours per weekday. The percentage describes a relative difference in scores, not a change in the risk of depression.",
+        "Girls reporting at least 5 hours per weekday had symptom scores 50% higher on average than those reporting 1 to under 3 hours.",
+        "The comparison used self-reports from 5,496 girls in a study of 10,904 pupils. The percentage compares average symptom scores at one point in time."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -8425,13 +8424,11 @@
     {
       "id": "CLM-4044",
       "wording": "Girls aged fourteen to eighteen who saw edited selfies rated their own bodies less positively than those who saw the originals.",
-      "lines": [
+            "lines": [
         "Girls aged 14 to 18 who saw edited selfies rated their own bodies less positively than those who saw the originals.",
         "The girls rated their own bodies straight after seeing the pictures in one experiment.",
         "Many spotted filters but missed changes to body shape.",
-        "These judgements concerned the pictures used in one experiment.",
-        "The study cannot show lasting changes in body image.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The study cannot show lasting changes in body image."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -8633,11 +8630,12 @@
     },
     {
       "id": "CLM-4101",
-      "wording": "The more young adults used Facebook, the worse they felt next time they were asked.",
-      "lines": [
-        "More reported Facebook use was linked to worse mood at the next check and lower life satisfaction over the fortnight.",
+      "wording": "More reported Facebook use was linked to worse mood at the next check and lower life satisfaction over the fortnight.",
+            "lines": [
         "The researchers recruited 82 people around Ann Arbor in the US. Their average age was about 20. They reported their own Facebook use and mood five times a day for two weeks.",
-        "The researchers compared mood at the next check and life satisfaction over the fortnight. Both links relied on participants’ own accounts."
+        "The researchers compared mood at the next check and life satisfaction over the fortnight. Both links relied on participants’ own accounts.",
+        "Young adults who used Facebook more tended to feel worse the next time they were asked.",
+        "Participants averaged about 20 years old. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -8697,11 +8695,10 @@
     {
       "id": "CLM-4079",
       "wording": "Students reported more restlessness and trouble concentrating during a week with alerts on and phones nearby than with alerts off and phones put away.",
-      "lines": [
+            "lines": [
         "Students who reported more difficulty concentrating also reported lower productivity and wellbeing.",
         "The students reported their own symptoms. The study did not test children.",
-        "Both alerts and access changed, so the study cannot isolate the effect of alerts.",
-        "Students rated their own concentration, productivity and wellbeing."
+        "Both alerts and access changed, so the study cannot isolate the effect of alerts."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -8826,10 +8823,11 @@
     {
       "id": "CLM-1546",
       "wording": "After a week, adults asked to take a break from four apps reported better wellbeing and fewer symptoms of depression and anxiety than the comparison group.",
-      "lines": [
+            "lines": [
         "Adults asked to take a one-week break from four apps reported better wellbeing and fewer symptoms of depression and anxiety than adults asked to carry on as usual.",
         "The adults were willing to take a break, averaged about 30 years old and reported their own time on the apps.",
-        "The trial lasted one week. Participants knew their group."
+        "The trial lasted one week. Participants knew their group.",
+        "Participants were adults with an average age of about 30, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -8956,13 +8954,12 @@
     {
       "id": "CLM-4157",
       "wording": "Teenagers with smartphones used more media in bed and went to bed later, and poor sleep partly linked night media use with low mood.",
-      "lines": [
+            "lines": [
         "Smartphone ownership was linked with more media use in bed before sleep and later bedtimes, but not directly with sleep problems or depressive symptoms.",
         "Sleep disturbance partly explained the link between media use in bed and depressive symptoms.",
         "One sample.",
         "Self-reported.",
-        "A snapshot survey.",
-        "Same survey; cannot show cause."
+        "A snapshot survey."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9082,10 +9079,11 @@
     {
       "id": "CLM-4045",
       "wording": "US young adults who reported the most time on social media were more likely to score higher on a depression questionnaire than those reporting the least.",
-      "lines": [
+            "lines": [
         "US young adults in the highest quarter for reported daily time were more likely to score higher on a depression questionnaire than those in the lowest quarter.",
         "Participants reported both their own time and their symptoms in one survey. The scores cannot tell us which came first.",
-        "The study measured symptom scores. A questionnaire score alone cannot establish a diagnosis."
+        "The study measured symptom scores. A questionnaire score alone cannot establish a diagnosis.",
+        "Participants were adults aged 19 to 32, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -9102,12 +9100,12 @@
     },
     {
       "id": "CLM-4036",
-      "wording": "What toddlers watched mattered: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones.",
-      "lines": [
-        "At 30 months, watching certain programmes designed to engage children directly was linked with larger vocabularies, while some others were linked with fewer words.",
+      "wording": "At 30 months, watching certain programmes designed to engage children directly was linked with larger vocabularies, while some others were linked with fewer words.",
+            "lines": [
         "Small sample.",
         "Programmes from the early two-thousands.",
-        "A small cohort; programme effects could reflect family choices."
+        "A small cohort; programme effects could reflect family choices.",
+        "The type of programme toddlers watched was linked with vocabulary in different ways: some programmes that talk directly to children went with bigger vocabularies, others with smaller ones."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9125,13 +9123,12 @@
     {
       "id": "CLM-4046",
       "wording": "In mainly one-off surveys, heavier use was linked with slightly higher odds of depression. The lowest estimated odds were around an hour a day, but this cannot set a target for a child.",
-      "lines": [
+            "lines": [
         "In mainly one-off surveys, heavier use was linked with slightly higher odds of depression.",
         "The lowest estimated odds were around an hour a day, but this cannot set a target for a child.",
         "The overall odds ratio was 1.12. The model estimated an odds ratio of 0.88 for about an hour a day compared with no use.",
         "Neither comparison shows that screen time prevents depression.",
-        "Mostly cross-sectional studies.",
-        "A dose-response estimate from observational data."
+        "Mostly cross-sectional studies."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9279,10 +9276,10 @@
     {
       "id": "CLM-1316",
       "wording": "In Western countries, the link between screen use and shorter sleep was clearer for children aged six to fifteen than for those aged five and under.",
-      "lines": [
+            "lines": [
         "Only three randomised trials were included.",
         "Evidence on outcomes other than sleep length was inconclusive.",
-        "The link varied by age and the findings for other sleep outcomes were less clear."
+        "Most studies were observational. The link varied by age, and findings for sleep outcomes other than length were inconclusive."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9344,14 +9341,13 @@
     {
       "id": "CLM-1318",
       "wording": "More screen time was weakly linked with lower language scores. A smaller group of studies found a similar link for background TV.",
-      "lines": [
+            "lines": [
         "More screen time was weakly linked with lower language scores in 38 studies.",
         "Five studies found a weak link between background TV and lower language scores. Educational programmes, watching together with an adult, and starting screens later were each linked with stronger language skills.",
-        "Most studies measured screen use and language at the same time, so we cannot tell which drives which.",
         "Families who limit screens may differ in other ways that help language.",
         "A correction reversed figure labels. The directions reported in the text stand.",
-        "The 38 studies of screen time support a weak average link. They cannot show cause.",
-        "Only five studies contributed to the estimate for background TV. Fewer studies looked at the quality of screen use than at duration."
+        "Most studies measured screen use and language at the same time, so we cannot tell which came first.",
+        "We read only the abstract. The weak link held across many studies, but most measured screen use and language at the same time and cannot show cause."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9369,10 +9365,11 @@
     {
       "id": "CLM-1319",
       "wording": "Screen time rose during the pandemic. In this review the biggest rise was among twelve- to eighteen-year-olds.",
-      "lines": [
+            "lines": [
         "When families recalled earlier use, the estimated rise was 116 minutes a day. Studies following families over time estimated 65 minutes.",
         "This review found the largest rise at ages 12–18. Trott’s review found it at ages 6–10, using different age groups and a different set of studies.",
-        "The evidence supports a rise. The size varied with how families recorded their screen time."
+        "Screen time rose during the pandemic. The estimated average rise was 84 minutes a day, with a 90% confidence interval of 51 to 116 minutes.",
+        "We read only the abstract. Studies agreed that screen time rose, but the size of the rise depended on how families recorded their use."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9409,11 +9406,10 @@
     {
       "id": "CLM-1355",
       "wording": "Some young people described comparing themselves with edited pictures.",
-      "lines": [
+            "lines": [
         "Suggestions included removing filters that change how people look and showing a wider range of bodies.",
         "In individual interviews, 20 adolescents and 14 young adults suggested removing filters that change how people look and showing a wider range of bodies. These are opinions.",
-        "The interviews cannot show how common these views are.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The interviews cannot show how common these views are."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -9613,12 +9609,11 @@
     {
       "id": "CLM-1320",
       "wording": "Young children who shared screen activities with an adult tended to score slightly higher on thinking tests. Background TV went with lower scores.",
-      "lines": [
+            "lines": [
         "Shared screen activities with an adult were linked with slightly higher thinking scores in young children. Background TV was linked with lower scores.",
         "Material unsuitable for the child’s age and caregivers using screens during routines were linked with poorer social and emotional outcomes.",
         "These studies cannot establish whether watching together caused the difference in scores.",
-        "The review covered 100 studies and pooled 64 observational studies. Only eight contributed to the shared-use estimate.",
-        "Other family differences could explain these small links."
+        "The review covered 100 studies and pooled 64 observational studies. Only eight contributed to the shared-use estimate."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9658,11 +9653,11 @@
     {
       "id": "CLM-4081",
       "wording": "People made up for interruptions by working faster, but felt more stressed and frustrated.",
-      "lines": [
+            "lines": [
         "People completed interrupted tasks in less time with no loss of quality, but reported more stress, frustration, time pressure and effort.",
-        "Adults.",
         "Lab task.",
-        "One lab experiment with adults."
+        "One lab experiment with adults.",
+        "The experiment involved adults, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9680,11 +9675,11 @@
     {
       "id": "CLM-1321",
       "wording": "Programmes that helped families cut screen time led to a little less screen use and slightly longer sleep.",
-      "lines": [
+            "lines": [
         "On average, the programmes cut screen time by about 33 minutes a day and lengthened sleep by about 11 minutes a night.",
         "Only 11 studies, of mixed quality.",
         "Programmes often changed several things at once, so the screen cut alone cannot be credited.",
-        "Real trials, but few of them, with mixed quality and other changes bundled in."
+        "Only a few trials, of mixed quality, and programmes often changed several things at once. The trials did not disagree with each other."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -9702,12 +9697,11 @@
     {
       "id": "CLM-1493",
       "wording": "School programmes showed larger reductions in use that interfered with daily life than in total screen time.",
-      "lines": [
+            "lines": [
         "Programmes involving parents or outside leaders tended to show bigger reductions in problem use. Programmes lasting at least three months showed slightly larger reductions in screen time.",
         "Some publication bias was detected.",
         "Study quality varied.",
-        "Results varied by programme and publication bias may have made the reductions look larger.",
-        "Comparisons between programmes cannot isolate which features helped."
+        "Study quality varied and publication bias may have made the reductions look larger."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -10158,12 +10152,13 @@
     {
       "id": "CLM-4136",
       "wording": "Estimates of how common gaming disorder is varied hugely, and it was more common in boys and younger people.",
-      "lines": [
+            "lines": [
         "Prevalence was higher in males than females in most studies, and tended to be more stable among adolescents than adults.",
         "Measures differed widely.",
         "Before the WHO diagnosis.",
         "A systematic review, but measures differed widely.",
-        "Same review."
+        "The prevalence of gaming disorder ranged from 0.7% to 27.5% across studies.",
+        "The studies included adults as well as teenagers, so the estimates are not specific to children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -10285,12 +10280,12 @@
     {
       "id": "CLM-4082",
       "wording": "University students using laptops copied more words directly. In these experiments they sometimes scored lower on questions about ideas. A later replication found no clear advantage for handwritten notes.",
-      "lines": [
+            "lines": [
         "University students using laptops sometimes scored lower on questions about ideas than those writing by hand.",
         "University students using laptops copied more words directly.",
         "The authors corrected data and analysis errors in 2018. These experiments used university lectures.",
         "The results varied and may not apply to schoolchildren.",
-        "Copying more words does not explain why scores differed."
+        "The experiments involved university students, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -10329,13 +10324,12 @@
     {
       "id": "CLM-1495",
       "wording": "Having a device in the bedroom and leaving a phone ringer on overnight were both linked with more trouble sleeping.",
-      "lines": [
+            "lines": [
         "Young people with a TV or internet device in the bedroom had a higher risk of trouble falling or staying asleep.",
         "Leaving a phone ringer on overnight was linked with more sleep trouble than switching the phone off at bedtime.",
         "A single point in time, so it cannot show which came first.",
         "Part of the data was collected during the pandemic.",
-        "A snapshot survey; poor sleepers may also use devices more.",
-        "A snapshot survey that cannot show cause."
+        "A snapshot survey; poor sleepers may also use devices more."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -10353,12 +10347,11 @@
     {
       "id": "CLM-1496",
       "wording": "Children who reported more screen time at nine or ten had slightly higher symptom scores over the next two years.",
-      "lines": [
+            "lines": [
         "Video chat, texting, watching videos and video games had the strongest links with later depressive symptoms.",
         "Caregivers completed symptom checklists after one and two years. Children reported their own screen time.",
         "The checklists covered attention difficulties and physical complaints as well as mood and behaviour.",
-        "The differences were small and other factors could explain them in this cohort.",
-        "Comparisons between screen types are less certain than the overall result."
+        "The differences were small and other factors could explain them in this cohort."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -10646,15 +10639,15 @@
     {
       "id": "CLM-4084",
       "wording": "US adults saw mostly Facebook posts from like-minded sources.",
-      "lines": [
+            "lines": [
         "Content from like-minded sources made up the majority of what US adults saw on Facebook, though political news was a small fraction.",
-        "The researchers measured what all active US adult Facebook users saw during the election.",
         "Reducing these posts by about a third produced no clear change on eight measures of political attitudes.",
-        "The trial covered only one election and could have missed small changes.",
         "The trial involved 23,377 adults. Its results cannot rule out small changes in attitudes.",
         "The authors removed an inaccurate row about enforcement from supplementary table 36.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically.",
+        "We read only the abstract. The measure covered adult US Facebook users during one election and may not apply to other groups or times."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -10672,10 +10665,11 @@
     {
       "id": "CLM-4085",
       "wording": "Some posts in two online forums blamed women or defended violence.",
-      "lines": [
+            "lines": [
         "Researchers read more than 8,000 posts in two forums. Some posts blamed women or defended violence. The writers’ ages were unknown.",
         "Analysis of posts from two forums. Researchers read more than 8,000 posts and did not know the writers’ ages.",
-        "Parent tip: If a post blames a whole group, ask who is being blamed and what evidence is missing."
+        "The writers’ ages were unknown, and two forums cannot represent other online groups.",
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -11817,8 +11811,11 @@
     {
       "id": "CLM-4015",
       "wording": "Ofcom’s survey asked UK families about social media profiles, AI and worrying experiences online.",
-      "lines": [
-        "Survey answers may miss experiences children or parents did not report. The age groups differ between questions."
+            "lines": [
+        "Survey answers may miss experiences children or parents did not report. The age groups differ between questions.",
+        "40% of UK children aged three to twelve had a social media profile.",
+        "50% of UK children aged eight to seventeen said they had used AI.",
+        "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -11835,7 +11832,7 @@
     },
     {
       "id": "CLM-4016",
-      "wording": "40% of UK children aged three to twelve had a social media profile. 50% of UK children aged eight to seventeen said they had used AI. 33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
+      "wording": "40% of UK children aged three to twelve had a social media profile.",
       "sources": [
         "content/research/library/screens.json"
       ],
@@ -11867,7 +11864,7 @@
     },
     {
       "id": "CLM-4018",
-      "wording": "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months. Ask your child what they saw and whether they would like help reporting it.",
+      "wording": "33% of UK children aged eight to seventeen said they had seen something worrying or nasty online in the past 12 months.",
       "sources": [
         "content/research/library/screens.json"
       ],
@@ -11921,11 +11918,12 @@
     {
       "id": "CLM-4086",
       "wording": "People who juggled lots of media at once were more easily distracted and worse at switching tasks.",
-      "lines": [
+            "lines": [
         "Heavy media multitaskers were more susceptible to distraction and performed worse on a test of task switching.",
         "The researchers compared small groups of US university students selected from a questionnaire. Other studies have had mixed results.",
         "The comparison cannot show cause.",
-        "Small lab groups; later studies have been mixed."
+        "Small lab groups; later studies have been mixed.",
+        "The study involved university students, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -11943,10 +11941,10 @@
     {
       "id": "CLM-1547",
       "wording": "In a UK study, the small links between social media use and life satisfaction went both ways and varied by sex and by how the researchers analysed the answers.",
-      "lines": [
+            "lines": [
         "The small links went both ways over time and varied by sex and by the analysis used.",
-        "Different ways of analysing the same answers gave different results. Participants estimated their own use.",
-        "The UK panel covered 12,672 young people aged 10 to 15 from 2009 to 2016. Numbers varied between analyses."
+        "The UK panel covered 12,672 young people aged 10 to 15 from 2009 to 2016. Numbers varied between analyses.",
+        "This was one study. Different ways of analysing the same answers gave different results, and participants estimated their own use."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -11964,11 +11962,12 @@
     {
       "id": "CLM-1323",
       "wording": "Across three huge datasets, the link between teenagers' technology use and wellbeing was negative but very small.",
-      "lines": [
+            "lines": [
         "Measures total technology use, not what teenagers do online.",
         "Average effects can hide larger effects for some young people.",
         "These surveys relied on estimates of technology use. The small average link cannot tell us what happens when one teenager changes their habits.",
-        "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing. The small average link held across these three datasets."
+        "Digital technology use explained at most 0.4% of the variation in adolescent wellbeing.",
+        "We read only the abstract. The link was very small in every dataset, but the surveys measured use at one point in time and cannot show cause."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12026,11 +12025,10 @@
     {
       "id": "CLM-4025",
       "wording": "On average, teenagers’ technology use showed a very small negative link with wellbeing, and the direction remains unclear.",
-      "lines": [
+            "lines": [
         "The average association between digital technology or social media use and psychological wellbeing was negative but very small.",
         "Most studies measured use and wellbeing at the same time. The review did not pool their results.",
         "Researchers found links in both directions, and few studies ruled out other explanations.",
-        "The evidence cannot rule out other explanations for the links.",
         "A narrative review, not a pooled analysis.",
         "Underlying studies were mostly cross-sectional."
       ],
@@ -12050,11 +12048,10 @@
     {
       "id": "CLM-1357",
       "wording": "In a UK study, the small link between social media use and later life satisfaction varied by age and went both ways.",
-      "lines": [
+            "lines": [
         "Higher social media use predicted lower life satisfaction a year later during particular windows: ages 11 to 13 for girls and 14 to 15 for boys, and again at 19 for both.",
         "The year-to-year study followed 17,409 people aged 10 to 21. The links were small and people estimated their own use.",
         "Lower life satisfaction also predicted more social media use later, so the link runs both ways.",
-        "The two-way pattern does not establish what caused either change.",
         "The link with lower life satisfaction a year later appeared at ages 11 to 13 for girls, 14 to 15 for boys and 19 for both.",
         "The separate snapshot covered 84,011 people aged 10 to 80."
       ],
@@ -12153,12 +12150,11 @@
     {
       "id": "CLM-4159",
       "wording": "People’s estimates of their media use matched recorded time only moderately on average.",
-      "lines": [
+            "lines": [
         "On average, self-reported media use was moderately correlated with recorded time.",
-        "The researchers planned the analysis in advance and pooled 106 estimates of the average link between reports and logs.",
         "Questions about problems with media use matched recorded time even less closely. A device records time, but cannot tell whether using it is causing problems.",
-        "Problem scores and usage logs measure different things.",
-        "The studies covered mixed ages. The average cannot tell us how accurate one person’s estimate is."
+        "The studies covered mixed ages, not parents specifically. The average cannot tell us how accurate one person’s estimate is.",
+        "We read only the abstract. The analysis was planned in advance and pooled many estimates, but the studies covered mixed ages and kinds of media use."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -12366,11 +12362,11 @@
     {
       "id": "CLM-4019",
       "wording": "About a third of US teens said they used at least one of five platforms almost constantly. Nearly two thirds said they had used an AI chatbot.",
-      "lines": [
+            "lines": [
         "US teens only.",
         "Self-reported use.",
-        "These figures rely on US teenagers describing their own habits.",
-        "Teenagers reported their own chatbot use."
+        "36% of US teens aged 13–17 said they used at least one of five platforms almost constantly.",
+        "64% of US teens aged 13–17 said they had used an AI chatbot and about three in ten reported daily use."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12563,9 +12559,10 @@
     {
       "id": "CLM-1328",
       "wording": "Young people who gamed for under an hour a day were slightly better adjusted than non-gamers; those gaming for over three hours were slightly worse.",
-      "lines": [
+            "lines": [
         "The children reported both their play and how they were getting on. A single survey cannot show cause.",
-        "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children. This was a single survey."
+        "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children. This was a single survey.",
+        "Both positive and negative links between gaming and adjustment were small, explaining less than 1.6% of differences between children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12602,11 +12599,11 @@
     {
       "id": "CLM-1599",
       "wording": "Most adult players reported no symptoms. A small minority of adults might have met the proposed criteria for internet gaming disorder.",
-      "lines": [
+            "lines": [
         "Most adult players reported no symptoms of internet gaming disorder.",
         "Questionnaires did not establish clinical diagnoses. Links to health outcomes were mixed.",
-        "These surveys involved adults and cannot tell us how common symptoms are in children.",
-        "The questionnaires did not establish clinical diagnoses or assess children."
+        "Across these surveys, about 0.3% to 1% of adults might have met the proposed criteria for internet gaming disorder.",
+        "The surveys involved adults, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12685,10 +12682,11 @@
     {
       "id": "CLM-1330",
       "wording": "Los Angeles pupils who frequently used more kinds of digital media had slightly higher odds of later reaching the cut-off for ADHD symptoms.",
-      "lines": [
+            "lines": [
         "Pupils reported both their media use and symptoms. Reaching the cut-off does not establish an ADHD diagnosis.",
         "The adjusted odds ratio was 1.10, compared with 1.11 before adjustment. The study cannot establish cause.",
-        "Followed over time, which helps, but it cannot rule out other causes."
+        "Followed over time, which helps, but it cannot rule out other causes.",
+        "Among Los Angeles pupils below the ADHD symptom cut-off at the start, each extra activity they used frequently was linked to about 10% higher odds of later reaching it."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12783,11 +12781,11 @@
     {
       "id": "CLM-4010",
       "wording": "In a US study, parents often estimated either too much or too little time on an unshared device.",
-      "lines": [
+            "lines": [
         "Over one week, 121 children aged three to five with an unshared device averaged 115.3 minutes of use per day.",
         "Of 346 families recruited, 121 children had an unshared device and 115 parents had comparable reports.",
         "The families volunteered and spoke English, so the average may differ in other families.",
-        "Only 115 parents had comparable reports, limiting how far the findings apply."
+        "Among 115 parents with complete data for an unshared device, 35.7% estimated too little time and 34.8% too much."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -12882,8 +12880,11 @@
     {
       "id": "CLM-4063",
       "wording": "Posts about political opponents were shared about twice as often as posts about the writer’s own side.",
-      "lines": [
-        "The posts came from news outlets and US members of Congress. The writers’ ages were not established."
+            "lines": [
+        "The posts came from news outlets and US members of Congress. The writers’ ages were not established.",
+        "Posts mentioning political opponents were shared about twice as often as posts mentioning the writer’s own side.",
+        "This analysed posts, not people, so it cannot tell us about children or parents.",
+        "Researchers counted mentions of opponents, including posts that did not attack them. The comparison cannot explain why people shared them."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -12957,12 +12958,12 @@
     {
       "id": "CLM-1548",
       "wording": "Some accounts that later commented on more extreme channels had first commented on milder ones.",
-      "lines": [
+            "lines": [
         "Some accounts that later commented on more extreme channels had first commented on milder ones. Comments cannot tell us what people believed or what led them there.",
         "The writers’ ages were unknown. Comments cannot tell us what people believed or what led them there.",
         "The researchers examined comment histories over time and took a separate snapshot of recommendations in 2019.",
         "The study received support from a Google Research Award.",
-        "Parent tip: Look at the next suggested video together and ask why it might be there."
+        "This analysed comments and recommendations, not people, so it cannot tell us about children or parents."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -13001,11 +13002,10 @@
     {
       "id": "CLM-1358",
       "wording": "Compared with non-users, US teenagers who reported over three hours a day on social media were more likely to report emotional difficulties later.",
-      "lines": [
+            "lines": [
         "Teenagers reporting over three hours a day were more likely than non-users to report emotional difficulties later, either alone or with behavioural problems. There was no clear link with behaviour problems alone.",
         "Teenagers aged 12 to 15 at entry reported their own use and difficulties. The study cannot show that use caused new problems.",
-        "Researchers also found a link with combined emotional and behavioural problems, but no clear link with behavioural problems alone.",
-        "Parent tip: Ask how they feel after using an app and whether they would like help taking a break."
+        "Researchers also found a link with combined emotional and behavioural problems, but no clear link with behavioural problems alone."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -13109,11 +13109,10 @@
     {
       "id": "CLM-1501",
       "wording": "Links between social media and mental health varied with the teenager, how they used the platform and what the platform showed them.",
-      "lines": [
+            "lines": [
         "Links varied with individual characteristics, patterns of use and platform content and design.",
         "Reviews found different links across groups and patterns of use. The reviews covered ages 10 to 19 and shared some of the same studies.",
         "The reviewers recommended that platforms take responsibility for design choices.",
-        "The review did not test the proposed design changes.",
         "Most studies were observational, so they cannot show what caused the differences.",
         "Changes to platform design were the reviewers’ recommendation."
       ],
@@ -13235,10 +13234,12 @@
     {
       "id": "CLM-4162",
       "wording": "People’s estimates of phone time often differed from the figures they reported from their phones.",
-      "lines": [
+            "lines": [
         "The average gap between estimates and readings was 19.1 hours of error per week for phone use and 12.2 hours per week for social media, counting errors in either direction.",
         "The 325 iPhone users were recruited online and averaged 33 years old. They copied the readings themselves.",
-        "The average errors include both overestimates and underestimates."
+        "The average errors include both overestimates and underestimates.",
+        "The size of the gap was linked to wellbeing and how much they used their phones.",
+        "Participants were iPhone users with an average age of 33. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -13339,14 +13340,12 @@
     {
       "id": "CLM-1574",
       "wording": "London pupils who reported more than three hours a day on social media had higher odds of later symptoms of anxiety and depression than those reporting half an hour or less.",
-      "lines": [
+            "lines": [
         "Compared with half an hour a day or less, more than 3 hours a day of social media at age 11 to 12 was linked with higher odds of clinically significant depressive and anxiety symptoms two to three years later.",
         "Pupils reported their use and sleep at the same time. Of 6,590 pupils at the start, 2,316 contributed to the depression analysis and 2,350 to the anxiety analysis.",
         "Sleep differences accounted for part of the statistical link. The study cannot tell us why.",
-        "The study measured sleep and social media use together, so it cannot establish which came first.",
         "The fieldwork ran from 2014 to 2018 at 31 London schools.",
-        "Part of the study’s funding came through a partnership between public funders and the mobile phone industry.",
-        "Parent tip: Ask whether scrolling is getting in the way of sleep."
+        "Part of the study’s funding came through a partnership between public funders and the mobile phone industry."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -13364,11 +13363,10 @@
     {
       "id": "CLM-1535",
       "wording": "Teenagers were more likely to like photos that already had many likes, including photos showing risky behaviour.",
-      "lines": [
+            "lines": [
         "Adolescents were more likely to like photos shown with many likes, whether the photos were neutral or showed risky behaviour such as drinking.",
         "The researchers recruited 34 teenagers aged 13 to 18 and analysed brain scans from 32. The task cannot show how they behaved afterwards.",
         "Seeing photos with many likes was linked with more activity in brain areas involved in reward, social thinking and attention.",
-        "Brain imaging shows activity, not lasting effects.",
         "The teenagers saw a simulated feed in a lab."
       ],
       "sources": [
@@ -13568,12 +13566,13 @@
     {
       "id": "CLM-1334",
       "wording": "A small minority of people meet criteria for gaming disorder, and estimates vary a lot depending on the questionnaire used.",
-      "lines": [
+            "lines": [
         "The estimate for males was about 2.3 times that for females.",
         "The corrected analysis excluded two ineligible studies.",
         "Different questionnaires and cut-offs gave different estimates.",
         "Studies used different questionnaires and cut-offs, so the estimates varied widely.",
-        "The estimated ratio depends on the questionnaires used."
+        "Across the studies, an estimated 2.96% met the criteria used for gaming disorder. Estimates varied widely with the questionnaire.",
+        "The studies included adults as well as teenagers, so the estimates are not specific to children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -13632,13 +13631,12 @@
     {
       "id": "CLM-1335",
       "wording": "The reviews linked longer screen time with higher body fat and more symptoms of depression but found little evidence for a single daily limit.",
-      "lines": [
+            "lines": [
         "Longer screen time was linked with higher body fat and more symptoms of depression.",
         "The evidence for any particular daily threshold was weak.",
         "Only one of 13 reviews was rated high quality.",
         "Searches ended in 2018, before much research on social media and smartphones.",
-        "Only one of the 13 reviews was high quality, and most underlying studies were observational.",
-        "Few studies tested specific limits."
+        "Only one of the 13 reviews was high quality, and most underlying studies were observational."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -13720,11 +13718,11 @@
     {
       "id": "CLM-1336",
       "wording": "Babies and young children learn less from a video than from a real person showing them the same thing, though the gap shrinks as they grow.",
-      "lines": [
+            "lines": [
         "Young children learned less from video than from face-to-face demonstrations, by about half a standard deviation on average, and the gap narrowed with age.",
         "The authors flag possible publication bias that may overstate the gap.",
         "Most tasks were short lab tasks, not everyday learning.",
-        "Consistent across many experiments, though the authors warn publication bias may overstate the gap."
+        "We read only the abstract. The gap appeared across many experiments, but the authors warn that publication bias may make it look larger."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -13785,11 +13783,10 @@
     {
       "id": "CLM-1504",
       "wording": "Time spent on social media showed weak or inconsistent links with mental health.",
-      "lines": [
+            "lines": [
         "Across reviews, the links between time spent on social media and mental health were weak or inconsistent.",
         "Reviews of young people aged 10 to 24 differed on whether time spent was linked with mental health. Most studies observed use without changing it.",
         "Young people reporting problems controlling their use more often reported distress.",
-        "The studies could not show which came first, distress or difficulty controlling use.",
         "Only 17 of the 72 reviews supplied data for the check on study size."
       ],
       "sources": [
@@ -13850,12 +13847,11 @@
     {
       "id": "CLM-1550",
       "wording": "At age five, children with over two hours of daily screen use had higher odds of a high inattention score than those with under half an hour. The estimate was very uncertain.",
-      "lines": [
+            "lines": [
         "Average daily screen time was 1.5 hours at three and 1.4 hours at five.",
         "The odds ratio was 5.9 (95% confidence interval 1.6–21.5). The wide interval makes the size of the link uncertain.",
         "Both measures came from parents at age five, so the study cannot show which came first.",
-        "Parents rated screen use and attention at the same age. The checklist score cannot diagnose a child.",
-        "These averages rely on parents’ estimates in one cohort."
+        "Parents rated screen use and attention at the same age. The checklist score cannot diagnose a child."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -13988,11 +13984,11 @@
     {
       "id": "CLM-1359",
       "wording": "After three weeks, distressed young people asked to limit social media on their phones to an hour a day felt a little better about their looks and weight than those who carried on as usual.",
-      "lines": [
+            "lines": [
         "After a baseline week, students asked to limit phone use for social media to an hour a day for three weeks reported slightly better feelings about their looks and weight than the comparison group.",
         "Phone logs tracked use, but the students rated their own feelings about their looks and weight. The trial lasted just three weeks after a baseline week.",
         "The students used social media heavily, reported distress and knew which group they were in. Of the 220 students aged 17 to 25 at one Canadian university, 76% were female.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Most participants were adults, so the result may not apply to younger teenagers."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14088,11 +14084,11 @@
     {
       "id": "CLM-1552",
       "wording": "Side-by-side 'Instagram versus reality' posts left young women less dissatisfied with their bodies than idealised images.",
-      "lines": [
+            "lines": [
         "Viewing 'Instagram vs reality' or natural images led to less body dissatisfaction than viewing idealised images.",
         "The 305 women were aged 18 to 30 and recruited online. They rated how they felt straight after looking at the pictures.",
         "The experiment cannot tell us how long the difference lasted.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Participants were women aged 18 to 30, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14110,12 +14106,12 @@
     {
       "id": "CLM-4109",
       "wording": "Babies with more media exposure at six months had slightly lower development scores at fourteen months, mainly from adult content.",
-      "lines": [
+            "lines": [
         "More media exposure at 6 months was linked with lower cognitive and language development at 14 months, but only adult or older-child content showed the link.",
         "Low-income urban families only.",
         "Cannot show cause.",
         "One hospital's families.",
-        "One cohort; cannot show cause."
+        "96.1% of babies were exposed to media at 6 months."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -14194,10 +14190,11 @@
     {
       "id": "CLM-4049",
       "wording": "Adults asked to take a week’s break from Facebook reported higher life satisfaction and more positive emotions.",
-      "lines": [
+            "lines": [
         "Adults asked to take a break from Facebook for one week reported higher life satisfaction and more positive emotions than those asked to keep using it.",
         "Of the 1,095 volunteers, 86% were women and the average age was 34. Volunteers rated their own wellbeing. Some dropped out and researchers could not check exactly who stayed off Facebook.",
-        "The trial lasted just one week."
+        "The trial lasted just one week.",
+        "Participants were volunteers with an average age of 34, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14259,10 +14256,10 @@
     {
       "id": "CLM-1339",
       "wording": "In this US survey, carers of teenagers aged fourteen to seventeen who used screens for at least seven hours a day reported a previous depression diagnosis about twice as often as carers reporting about an hour.",
-      "lines": [
+            "lines": [
         "The wider study covered ages 2–17. The depression comparison covered only ages 14–17 and relied on carers recalling a previous diagnosis.",
         "The comparison does not set a daily limit.",
-        "This one-time survey cannot show cause or predict future illness. Ask how your teenager has been feeling and listen before making changes."
+        "This one-time survey cannot show cause or predict future illness."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -14280,12 +14277,11 @@
     {
       "id": "CLM-4112",
       "wording": "Average wellbeing fell in the later years of the US school surveys.",
-      "lines": [
+            "lines": [
         "Average wellbeing fell after 2012 in repeated US school surveys.",
-        "Repeated national surveys of pupils in grades 8, 10 and 12 documented the fall after 2012.",
         "Teenagers who reported a little electronic communication were the happiest.",
-        "Self-reported time and repeated snapshots cannot establish cause.",
-        "Different samples reported their own time. The timing cannot explain why wellbeing fell."
+        "Different samples reported their own time. The timing cannot explain why wellbeing fell.",
+        "We read only the abstract. Repeated national school surveys showed the fall, but they asked different pupils each year and relied on their own answers."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14324,11 +14320,12 @@
     {
       "id": "CLM-1472",
       "wording": "The US Surgeon General warned that there is not yet enough evidence to say social media is harmless for young people's mental health.",
-      "lines": [
+            "lines": [
         "In a US study, teenagers who reported more than 3 hours a day on social media were more likely than non-users to report emotional difficulties later.",
-        "The study followed teenagers aged 12 to 15 at entry and relied on their own reports.",
         "The study of emotional difficulties followed US teenagers aged 12 to 15 at entry. It relied on their own reports.",
-        "Parent tip: Ask which posts leave them feeling worse and choose one account to mute together."
+        "Up to 95% of US teenagers aged 13 to 17 used a social media platform, and about a third said they used it almost constantly.",
+        "46% of surveyed US teenagers aged 13 to 17 said social media made them feel worse about their bodies.",
+        "The body image figure comes from a survey of teenagers’ own views, so it cannot show cause."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14427,10 +14424,11 @@
     {
       "id": "CLM-4028",
       "wording": "In one Dutch school, teenagers’ reports of social media use and self-esteem were usually only weakly linked.",
-      "lines": [
+            "lines": [
         "The direction and strength of the link varied between teenagers.",
-        "The teenagers rated how they felt at the time.",
-        "The study measured self-esteem at each check, so it cannot show lasting changes."
+        "The study measured self-esteem at each check, so it cannot show lasting changes.",
+        "Of 387 teenagers, 88% showed little or no link, 4% a positive link and 8% a negative link.",
+        "Researchers modelled links from three weeks of self-reports in one school. The results cannot show whether use changed self-esteem."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14511,10 +14509,11 @@
     {
       "id": "CLM-4050",
       "wording": "Young adults who reported more time on social media were more likely to score above a screening threshold for anxiety.",
-      "lines": [
+            "lines": [
         "US adults aged 18 to 22 who reported more time on social media were more likely to score above a screening threshold for anxiety.",
         "The survey used their own answers and could not diagnose a disorder.",
-        "The US survey covered ages 18 to 22 at one point in time."
+        "The US survey covered ages 18 to 22 at one point in time.",
+        "Participants were young adults aged 18 to 22, not children. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14553,10 +14552,11 @@
     {
       "id": "CLM-4114",
       "wording": "In a lab experiment, people asked to browse Facebook passively felt worse later than those asked to take part actively.",
-      "lines": [
+            "lines": [
         "In a separate study, people who browsed more reported more envy, which might help explain the link.",
         "The second study recruited 89 people averaging 20 years old in Michigan. Those who browsed more reported more envy, which might help explain the link, but the study could not establish cause.",
-        "Both studies concerned Facebook. Only the lab experiment assigned people to browse or take part actively."
+        "Both studies concerned Facebook. Only the lab experiment assigned people to browse or take part actively.",
+        "Participants in the second study averaged about 20 years old. The study did not look at children or parents specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14573,14 +14573,13 @@
     },
     {
       "id": "CLM-1537",
-      "wording": "In England, very frequent social media use predicted later distress, and in girls this was largely explained by cyberbullying, lost sleep and less exercise.",
-      "lines": [
-        "Very frequent social media use at age 13 to 14 predicted higher psychological distress the following year in both girls and boys.",
-        "A large national cohort, though frequency of use is a rough measure.",
-        "For girls, cyberbullying, too little sleep and too little physical activity explained most of the link with later distress.",
-        "Mediation analyses depend on assumptions about what causes what.",
+      "wording": "Very frequent social media use at age 13 to 14 predicted higher psychological distress the following year in both girls and boys.",
+            "lines": [
         "Measured how often, not how long or how, young people used social media.",
-        "Data collected in the early twenty-tens."
+        "Data collected in the early twenty-tens.",
+        "In England, very frequent social media use predicted later distress, and in girls this was largely accounted for by cyberbullying, lost sleep and less exercise.",
+        "For girls, cyberbullying, too little sleep and too little physical activity accounted for most of the statistical link with later distress.",
+        "One national cohort found this link. How often someone uses social media is a rough measure, and the study cannot show which came first."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14620,10 +14619,10 @@
     {
       "id": "CLM-1361",
       "wording": "Over three decades, there was little sign that technology use has become more strongly linked with teenage mental health problems.",
-      "lines": [
+            "lines": [
         "The link between technology use and depressive symptoms weakened. A stronger link between social media use and emotional problems was an exception. Five other links showed no clear change.",
-        "The stronger link between social media use and emotional problems was an exception. The link with depressive symptoms weakened and five other links showed no clear change.",
-        "The US surveys took repeated snapshots. The UK survey followed households, and this analysis compared different people’s answers. Information about newer apps covered fewer years."
+        "The US surveys took repeated snapshots. The UK survey followed households, and this analysis compared different people’s answers. Information about newer apps covered fewer years.",
+        "This was one analysis of three national samples, and the links changed in different directions. Teenagers reported their own use and symptoms."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14641,9 +14640,10 @@
     {
       "id": "CLM-1340",
       "wording": "Over six weeks, adults’ recorded gaming time showed little link to changes in how they said they felt.",
-      "lines": [
+            "lines": [
         "Seven publishers supplied play records. The study relied on volunteers and their own reports of wellbeing.",
-        "Six weeks of data from adult volunteers tell us little about children."
+        "Six weeks of data from adult volunteers tell us little about children.",
+        "The study involved adult players, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -14661,10 +14661,11 @@
     {
       "id": "CLM-4165",
       "wording": "Across countries, the spread of the internet showed no consistent link with worse wellbeing or mental health.",
-      "lines": [
+            "lines": [
         "Changes in population wellbeing and mental health showed no consistent link with the spread of internet access.",
         "The researchers compared countries over time. They could not tell how a particular teenager’s social media use affected them.",
-        "The wellbeing surveys covered 168 countries from 2005 to 2022. Mental health estimates covered 2000 to 2019."
+        "The wellbeing surveys covered 168 countries from 2005 to 2022. Mental health estimates covered 2000 to 2019.",
+        "The wellbeing surveys covered people aged 15 and over. This was not a study of parents or of teenagers specifically."
       ],
       "sources": [
         "content/research/library/social.json"
@@ -14741,9 +14742,10 @@
     {
       "id": "CLM-1538",
       "wording": "In two experiments, students scored lower on some thinking tasks when their phone was on the desk than when it was in another room. Other studies have had mixed results.",
-      "lines": [
+            "lines": [
         "A later synthesis of 33 studies found no reliable overall effect.",
-        "These experiments with students cannot tell us how children would perform."
+        "These experiments with students cannot tell us how children would perform.",
+        "The experiments involved university students, not children."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -14804,10 +14806,10 @@
     {
       "id": "CLM-1475",
       "wording": "WHO advises against sitting with screens for babies and one-year-olds and suggests keeping it brief for older preschoolers.",
-      "lines": [
-        "WHO advises against seated screen time for babies and one-year-olds. For ages two to four, WHO advises at most one hour a day of seated screen time, and less if possible. You could read a story together instead.",
+            "lines": [
         "For ages two to four, WHO advises at most one hour a day of seated screen time, and less if possible.",
-        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study."
+        "This is advice built on reviews of mostly observational studies, not a finding of harm from any single study.",
+        "WHO advises against seated screen time for babies and one-year-olds."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -14910,11 +14912,11 @@
     {
       "id": "CLM-4006",
       "wording": "Scottish teenagers who used social media at night, or felt emotionally invested in it, slept worse and had lower mood and self-esteem.",
-      "lines": [
-        "Night-time social media use predicted poorer sleep quality even after allowing for anxiety, depression and self-esteem.",
+            "lines": [
         "A snapshot survey.",
         "Moderate sample from one country.",
-        "One snapshot survey of a few hundred pupils."
+        "One snapshot survey of a few hundred pupils.",
+        "Night-time social media use was linked with poorer sleep quality even after allowing for anxiety, depression and self-esteem."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -15054,12 +15056,11 @@
     {
       "id": "CLM-1578",
       "wording": "More TV and DVD viewing came before slightly lower development scores. Only communication showed a link in the other direction.",
-      "lines": [
+            "lines": [
         "More TV and DVD time at ages one and two was linked with slightly lower developmental scores a year later.",
         "Lower communication scores also came before more TV and DVD viewing. This reverse pattern was not found for development as a whole.",
         "Families reported both measures. The study covered television and DVDs only.",
-        "Families reported both viewing and development in one cohort. The differences were small.",
-        "The reverse link appeared for communication in one cohort and cannot establish cause."
+        "Families reported both viewing and development in one cohort. The differences were small."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -15077,13 +15078,12 @@
     {
       "id": "CLM-1579",
       "wording": "At age two, TV during meals was linked with slightly lower vocabulary scores and later development scores. Links with total screen time varied by test.",
-      "lines": [
+            "lines": [
         "TV during meals at two was linked with slightly lower vocabulary scores at two and development scores at three and a half.",
         "Researchers found no clear link between total screen time at three and a half and development scores at five and a half.",
         "Screen use was reported by parents.",
         "Observational; families differ in many ways.",
-        "Parents reported screen use and differences between families may affect scores.",
-        "This comparison concerns one test at one follow-up age."
+        "Parents reported screen use and differences between families may affect scores."
       ],
       "sources": [
         "content/research/library/screens.json"
@@ -15284,13 +15284,12 @@
     {
       "id": "CLM-4117",
       "wording": "In a US study, more TV before three was linked to slightly lower later reading scores. The memory result was less clear. At ages three to five, more TV was linked with a slightly higher score on one reading test.",
-      "lines": [
+            "lines": [
         "More TV before three was linked to slightly lower later reading scores. The memory result was less clear.",
         "At ages three to five, more TV was linked with a slightly higher score on one reading test.",
         "Observational.",
         "TV only, before tablets.",
-        "This was an observational study. The interval for the memory estimate reached zero.",
-        "The link was small and concerned one reading test."
+        "This was an observational study. The interval for the memory estimate reached zero."
       ],
       "sources": [
         "content/research/library/screens.json"

@@ -82,7 +82,7 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "cross-sectional",
@@ -92,7 +92,7 @@
       "venue": "Science Advances",
       "caveats": [
         "Subscribers could still see recommendations.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "Participants were US adults, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -175,7 +175,7 @@
         "deepfakes-and-misinformation"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "cross-sectional",
@@ -186,7 +186,8 @@
       "caveats": [
         "Fact-checkers did not check every story.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "The data covered adult US Facebook users, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -268,7 +269,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "rct",
@@ -279,7 +280,8 @@
       "caveats": [
         "Adults also knew less about the news. The trial could have missed small or longer-term changes in attitudes.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -311,8 +313,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Random assignment let researchers compare the political news US adults saw directly in their feeds during the trial."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. Random assignment allowed a direct comparison of what adults saw, but this was one trial during one US election, run with the platform’s owner."
         },
         {
           "id": "guess-2023-facebook-reshares-removed-2",
@@ -357,7 +359,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "rct",
@@ -367,7 +369,8 @@
       "venue": "Science",
       "caveats": [
         "Adults during one US election.",
-        "Run in partnership with the platform's owner."
+        "Run in partnership with the platform's owner.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -393,8 +396,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A large randomised experiment run with the platform's cooperation."
+          "certainty": "limited",
+          "certaintyWhy": "This was one large randomised trial during one US election, run with the platform’s owner. We read only the abstract."
         },
         {
           "id": "guess-2023-feed-algorithm-experiment-2",
@@ -434,7 +437,7 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "experiment",
@@ -444,7 +447,7 @@
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
         "The researchers included conspiracy channels in this category.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "No people took part, so the test does not describe children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -533,7 +536,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2023,
       "design": "rct",
@@ -545,7 +548,8 @@
         "The trial involved 23,377 adults. Its results cannot rule out small changes in attitudes.",
         "The authors removed an inaccurate row about enforcement from supplementary table 36.",
         "Meta staff worked on the study and the company paid the costs of running it. The academic team received no payment for taking part.",
-        "This was one of four papers here from the same US election project. They are not independent replications."
+        "This was one of four papers here from the same US election project. They are not independent replications.",
+        "Participants were US adults, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -577,8 +581,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The researchers measured what all active US adult Facebook users saw during the election.",
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The measure covered adult US Facebook users during one election and may not apply to other groups or times.",
           "discrepancy": "Author correction removed an inaccurate enforcement row from supplementary table 36. https://pmc.ncbi.nlm.nih.gov/articles/PMC10651477/ Hold for recheck before publication."
         },
         {
@@ -629,7 +633,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2022,
       "design": "rct",
@@ -639,7 +643,8 @@
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
         "Twitter researchers ran the study. They analysed US news sources separately.",
-        "The comparison measured visibility. It cannot show whether beliefs changed."
+        "The comparison measured visibility. It cannot show whether beliefs changed.",
+        "The study measured what Twitter users saw, without reporting results for children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -691,7 +696,7 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2021,
       "design": "longitudinal",
@@ -701,7 +706,7 @@
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
         "Some co-authors worked at Microsoft Research.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "The study did not report results for children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -779,7 +784,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2021,
       "design": "cross-sectional",
@@ -788,7 +793,8 @@
       "authors": "Rathje S, Van Bavel JJ, van der Linden S",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
-        "The posts came from news outlets and US members of Congress. The writers’ ages were not established."
+        "The posts came from news outlets and US members of Congress. The writers’ ages were not established.",
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -844,7 +850,7 @@
         "deepfakes-and-misinformation"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2017,
       "design": "cross-sectional",
@@ -853,7 +859,8 @@
       "authors": "Brady WJ, Wills JA, Jost JT, Tucker JA, Van Bavel JJ",
       "venue": "Proceedings of the National Academy of Sciences",
       "caveats": [
-        "The writers’ ages were unknown."
+        "The writers’ ages were unknown.",
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -1013,8 +1020,7 @@
       "venue": "Adolescent Research Review",
       "caveats": [
         "The full review covered 45 studies and 33,086 participants. The body image analysis used only part of that evidence.",
-        "The platform comparison was indirect.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The platform comparison was indirect."
       ],
       "verified": {
         "exists": "crossref",
@@ -1094,8 +1100,7 @@
       "where": "Belgium",
       "method": "Researchers interviewed 20 adolescents and 14 young adults individually about pictures in their feeds.",
       "topics": [
-        "body-image",
-        "algorithms-and-feeds"
+        "body-image"
       ],
       "ages": [
         "14-17"
@@ -1107,8 +1112,7 @@
       "authors": "Maes C, Fardouly J, Vandenbosch L",
       "venue": "Body Image",
       "caveats": [
-        "The interviews cannot show how common these views are.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The interviews cannot show how common these views are."
       ],
       "verified": {
         "exists": "crossref",
@@ -1175,7 +1179,7 @@
       "venue": "Psychology of Popular Media",
       "caveats": [
         "The students used social media heavily, reported distress and knew which group they were in. Of the 220 students aged 17 to 25 at one Canadian university, 76% were female.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Most participants were adults, so the result may not apply to younger teenagers."
       ],
       "verified": {
         "exists": "crossref",
@@ -1232,7 +1236,7 @@
         "influencers"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2020,
       "design": "experiment",
@@ -1242,7 +1246,7 @@
       "venue": "New Media & Society",
       "caveats": [
         "The experiment cannot tell us how long the difference lasted.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Participants were women aged 18 to 30, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -1297,7 +1301,7 @@
         "body-image"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2019,
       "design": "experiment",
@@ -1307,7 +1311,7 @@
       "venue": "Body Image",
       "caveats": [
         "The study cannot tell us whether the difference lasted.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "Participants were female university students, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -1372,8 +1376,7 @@
       "authors": "Kleemans M, Daalmans S, Carbaat I, Anschütz D",
       "venue": "Media Psychology",
       "caveats": [
-        "The study cannot show lasting changes in body image.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The study cannot show lasting changes in body image."
       ],
       "verified": {
         "exists": "crossref",
@@ -1465,8 +1468,7 @@
       "authors": "Holland G, Tiggemann M",
       "venue": "Body Image",
       "caveats": [
-        "The studies covered a mix of ages, including adults.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The studies covered a mix of ages, including adults."
       ],
       "verified": {
         "exists": "crossref",
@@ -1533,7 +1535,7 @@
       "venue": "Body Image",
       "caveats": [
         "The women reported their own mood.",
-        "Parent tip: Ask which posts make them feel worse about their looks and offer to mute one together."
+        "The women were aged 17 to 25, so most were adults and the result may not apply to younger teenagers."
       ],
       "verified": {
         "exists": "crossref",
@@ -1600,7 +1602,7 @@
       "authors": "Haslop C, Ringrose J, Cambazoglu I, Milne B",
       "venue": "Social Media + Society",
       "caveats": [
-        "Parent tip: Ask together how the influencer makes money and what he wants viewers to believe."
+        "A small focus group in one city cannot tell us how common these views were among boys."
       ],
       "verified": {
         "exists": "crossref",
@@ -1678,16 +1680,17 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2022,
-      "design": "report",
+      "design": "cross-sectional",
       "country": "Not stated in the abstract",
       "headline": "Some posts in two online forums blamed women or defended violence.",
       "authors": "O’Malley RL, Holt K, Holt TJ",
       "venue": "Journal of Interpersonal Violence",
       "caveats": [
-        "Parent tip: If a post blames a whole group, ask who is being blamed and what evidence is missing."
+        "The writers’ ages were unknown, and two forums cannot represent other online groups.",
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -1738,17 +1741,17 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2021,
-      "design": "report",
+      "design": "cross-sectional",
       "country": "Not stated in the abstract",
       "headline": "Researchers described how people in one online group used stories about who was to blame to justify violence.",
       "authors": "Baele SJ, Brace L, Coan TG",
       "venue": "Terrorism and Political Violence",
       "caveats": [
         "The analysis cannot establish how people came to support violence.",
-        "Parent tip: If a post blames a whole group, ask who is being blamed and what evidence is missing."
+        "This analysed posts, not people, so it cannot tell us about children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -1800,7 +1803,7 @@
         "algorithms-and-feeds"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2020,
       "design": "longitudinal",
@@ -1811,7 +1814,7 @@
       "caveats": [
         "The researchers examined comment histories over time and took a separate snapshot of recommendations in 2019.",
         "The study received support from a Google Research Award.",
-        "Parent tip: Look at the next suggested video together and ask why it might be there."
+        "This analysed comments and recommendations, not people, so it cannot tell us about children or parents."
       ],
       "verified": {
         "exists": "crossref",
@@ -1862,7 +1865,7 @@
         "extremism-and-misogyny"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2019,
       "design": "experiment",
@@ -1873,7 +1876,7 @@
       "caveats": [
         "The result covered both extremist videos and videos challenging them.",
         "The journal issue is dated 2018. DataCite issued the record in 2019.",
-        "Parent tip: Pause the feed together and check how to hide the next suggestion."
+        "The study did not report results for children or parents specifically."
       ],
       "verified": {
         "exists": "openalex",
@@ -2140,7 +2143,7 @@
       "authors": "De Veirman M, Hudders L, Nelson MR",
       "venue": "Frontiers in Psychology",
       "caveats": [
-        "Parent tip: Ask who paid for the post and what they want you to buy."
+        "Few studies of children under twelve were available, so parts of the review rest on the authors’ reasoning rather than new data."
       ],
       "verified": {
         "exists": "crossref",
@@ -2271,8 +2274,7 @@
       "venue": "BMC Medicine",
       "caveats": [
         "The fieldwork ran from 2014 to 2018 at 31 London schools.",
-        "Part of the study’s funding came through a partnership between public funders and the mobile phone industry.",
-        "Parent tip: Ask whether scrolling is getting in the way of sleep."
+        "Part of the study’s funding came through a partnership between public funders and the mobile phone industry."
       ],
       "verified": {
         "exists": "crossref",
@@ -2457,7 +2459,7 @@
       ],
       "ages": [
         "14-17",
-        "parents"
+        "adults"
       ],
       "year": 2025,
       "design": "meta-analysis",
@@ -2814,7 +2816,8 @@
         "screen-time-teens"
       ],
       "ages": [
-        "parents"
+        "14-17",
+        "adults"
       ],
       "year": 2024,
       "design": "cross-sectional",
@@ -2823,7 +2826,8 @@
       "authors": "Vuorre M, Przybylski AK",
       "venue": "Clinical Psychological Science",
       "caveats": [
-        "The wellbeing surveys covered 168 countries from 2005 to 2022. Mental health estimates covered 2000 to 2019."
+        "The wellbeing surveys covered 168 countries from 2005 to 2022. Mental health estimates covered 2000 to 2019.",
+        "The wellbeing surveys covered people aged 15 and over. This was not a study of parents or of teenagers specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -2955,7 +2959,7 @@
       "venue": "US Department of Health and Human Services",
       "caveats": [
         "The study of emotional difficulties followed US teenagers aged 12 to 15 at entry. It relied on their own reports.",
-        "Parent tip: Ask which posts leave them feeling worse and choose one account to mute together."
+        "The body image figure comes from a survey of teenagers’ own views, so it cannot show cause."
       ],
       "verified": {
         "exists": "publisher-page",
@@ -2992,9 +2996,7 @@
             "value": 95,
             "unit": "%",
             "of": "up to 95% of US teenagers aged 13 to 17 used a social media platform"
-          },
-          "certaintyWhy": "The advisory summarises survey answers from US teenagers. The upper estimate for use cannot tell us how social media affects them.",
-          "certainty": "limited"
+          }
         },
         {
           "id": "us-surgeon-general-2023-social-media-advisory-2",
@@ -3025,9 +3027,7 @@
             "value": 3,
             "unit": "hours",
             "of": "more than 3 hours a day"
-          },
-          "certainty": "limited",
-          "certaintyWhy": "The study followed teenagers aged 12 to 15 at entry and relied on their own reports."
+          }
         },
         {
           "id": "us-surgeon-general-2023-social-media-advisory-3",
@@ -3058,9 +3058,7 @@
             "value": 46,
             "unit": "%",
             "of": "of surveyed US teenagers said social media made them feel worse about their bodies"
-          },
-          "certaintyWhy": "The survey asked teenagers for their own views. It cannot establish cause.",
-          "certainty": "limited"
+          }
         }
       ],
       "keyClaim": "us-surgeon-general-2023-social-media-advisory-3"
@@ -3078,7 +3076,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2022,
       "design": "natural-experiment",
@@ -3087,7 +3085,8 @@
       "authors": "Braghieri L, Levy R, Makarin A",
       "venue": "American Economic Review",
       "caveats": [
-        "Comparing themselves with others was one possible explanation. Early Facebook differed from today’s platforms."
+        "Comparing themselves with others was one possible explanation. Early Facebook differed from today’s platforms.",
+        "Participants were US college students, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -3139,7 +3138,7 @@
         "healthy-habits"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2022,
       "design": "rct",
@@ -3148,7 +3147,8 @@
       "authors": "Lambert J, Barnstable G, Minter E, Cooper J, McEwan D",
       "venue": "Cyberpsychology, Behavior, and Social Networking",
       "caveats": [
-        "The trial lasted one week. Participants knew their group."
+        "The trial lasted one week. Participants knew their group.",
+        "Participants were adults with an average age of about 30, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -3624,7 +3624,7 @@
         "screen-time-teens"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2021,
       "design": "meta-analysis",
@@ -3633,7 +3633,7 @@
       "authors": "Parry DA, Davidson BI, Sewall CJR, Fisher JT, Mieczkowski H, Quintana DS",
       "venue": "Nature Human Behaviour",
       "caveats": [
-        "The studies covered mixed ages. The average cannot tell us how accurate one person’s estimate is."
+        "The studies covered mixed ages, not parents specifically. The average cannot tell us how accurate one person’s estimate is."
       ],
       "verified": {
         "exists": "crossref",
@@ -3665,8 +3665,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "The researchers planned the analysis in advance and pooled 106 estimates of the average link between reports and logs."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. The analysis was planned in advance and pooled many estimates, but the studies covered mixed ages and kinds of media use."
         },
         {
           "id": "parry-2021-self-report-vs-logged-use-meta-2",
@@ -3858,8 +3858,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "The stronger link between social media use and emotional problems was an exception. The link with depressive symptoms weakened and five other links showed no clear change."
+          "certainty": "limited",
+          "certaintyWhy": "This was one analysis of three national samples, and the links changed in different directions. Teenagers reported their own use and symptoms."
         }
       ],
       "doi": "10.1177/2167702621994549"
@@ -3877,7 +3877,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2020,
       "design": "rct",
@@ -3886,7 +3886,8 @@
       "authors": "Allcott H, Braghieri L, Eichmeyer S, Gentzkow M",
       "venue": "American Economic Review",
       "caveats": [
-        "The impact evaluation covered 1,661 adults over four weeks."
+        "The impact evaluation covered 1,661 adults over four weeks.",
+        "Participants were US adult Facebook users, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -4327,7 +4328,7 @@
         "healthy-habits"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2020,
       "design": "cross-sectional",
@@ -4336,7 +4337,8 @@
       "authors": "Sewall CJR, Bear TM, Merranko J, Rosen D",
       "venue": "Mobile Media & Communication",
       "caveats": [
-        "The average errors include both overestimates and underestimates."
+        "The average errors include both overestimates and underestimates.",
+        "Participants were iPhone users with an average age of 33. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -4663,8 +4665,8 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "Different ways of analysing the same answers gave different results. Participants estimated their own use."
+          "certainty": "limited",
+          "certaintyWhy": "This was one study. Different ways of analysing the same answers gave different results, and participants estimated their own use."
         }
       ],
       "doi": "10.1073/pnas.1902058116",
@@ -4696,8 +4698,7 @@
       "authors": "Riehm KE, Feder KA, Tormohlen KN, Crum RM, Young AS, Green KM et al.",
       "venue": "JAMA Psychiatry",
       "caveats": [
-        "Researchers also found a link with combined emotional and behavioural problems, but no clear link with behavioural problems alone.",
-        "Parent tip: Ask how they feel after using an app and whether they would like help taking a break."
+        "Researchers also found a link with combined emotional and behavioural problems, but no clear link with behavioural problems alone."
       ],
       "verified": {
         "exists": "crossref",
@@ -4760,7 +4761,7 @@
       "year": 2019,
       "design": "longitudinal",
       "country": "United Kingdom",
-      "headline": "In England, very frequent social media use predicted later distress, and in girls this was largely explained by cyberbullying, lost sleep and less exercise.",
+      "headline": "In England, very frequent social media use predicted later distress, and in girls this was largely accounted for by cyberbullying, lost sleep and less exercise.",
       "authors": "Viner RM, Gireesh A, Stiglic N, Hudson LD, Goddings AL, Ward JL et al.",
       "venue": "The Lancet Child & Adolescent Health",
       "caveats": [
@@ -4791,12 +4792,12 @@
             }
           ],
           "ben": null,
-          "certainty": "mixed",
-          "certaintyWhy": "A large national cohort, though frequency of use is a rough measure."
+          "certainty": "limited",
+          "certaintyWhy": "One national cohort found this link. How often someone uses social media is a rough measure, and the study cannot show which came first."
         },
         {
           "id": "viner-2019-our-futures-social-media-2",
-          "statement": "For girls, cyberbullying, too little sleep and too little physical activity explained most of the link with later distress.",
+          "statement": "For girls, cyberbullying, too little sleep and too little physical activity accounted for most of the statistical link with later distress.",
           "question": "Does social media harm teenagers' mental health?",
           "population": "A nationally representative sample of young people in England",
           "geography": "United Kingdom",
@@ -4902,7 +4903,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2018,
       "design": "rct",
@@ -4912,7 +4913,8 @@
       "venue": "Journal of Social and Clinical Psychology",
       "caveats": [
         "143 university students at one university.",
-        "Participants knew they were limiting use, which can shape how they answer."
+        "Participants knew they were limiting use, which can shape how they answer.",
+        "Participants were university students, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -5104,8 +5106,8 @@
             }
           ],
           "ben": null,
-          "certainty": "strong",
-          "certaintyWhy": "Repeated national surveys of pupils in grades 8, 10 and 12 documented the fall after 2012."
+          "certainty": "limited",
+          "certaintyWhy": "We read only the abstract. Repeated national school surveys showed the fall, but they asked different pupils each year and relied on their own answers."
         },
         {
           "id": "twenge-2018-teen-wellbeing-after-2012-2",
@@ -5154,7 +5156,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2017,
       "design": "cross-sectional",
@@ -5163,7 +5165,8 @@
       "authors": "Vannucci A, Flannery KM, Ohannessian CM",
       "venue": "Journal of Affective Disorders",
       "caveats": [
-        "The US survey covered ages 18 to 22 at one point in time."
+        "The US survey covered ages 18 to 22 at one point in time.",
+        "Participants were young adults aged 18 to 22, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -5219,7 +5222,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2016,
       "design": "cross-sectional",
@@ -5228,7 +5231,8 @@
       "authors": "Lin Ly, Sidani JE, Shensa A, Radovic A, Miller E, Colditz JB et al.",
       "venue": "Depression and Anxiety",
       "caveats": [
-        "The study measured symptom scores. A questionnaire score alone cannot establish a diagnosis."
+        "The study measured symptom scores. A questionnaire score alone cannot establish a diagnosis.",
+        "Participants were adults aged 19 to 32, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -5284,7 +5288,7 @@
         "healthy-habits"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2016,
       "design": "rct",
@@ -5293,7 +5297,8 @@
       "authors": "Tromholt M",
       "venue": "Cyberpsychology, Behavior, and Social Networking",
       "caveats": [
-        "The trial lasted just one week."
+        "The trial lasted just one week.",
+        "Participants were volunteers with an average age of 34, not children. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -5416,7 +5421,7 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2015,
       "design": "experiment",
@@ -5425,7 +5430,8 @@
       "authors": "Verduyn P, Lee DS, Park J, Shablack H, Orvell A, Bayer J et al.",
       "venue": "Journal of Experimental Psychology: General",
       "caveats": [
-        "Both studies concerned Facebook. Only the lab experiment assigned people to browse or take part actively."
+        "Both studies concerned Facebook. Only the lab experiment assigned people to browse or take part actively.",
+        "Participants in the second study averaged about 20 years old. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",
@@ -5476,16 +5482,17 @@
         "social-media-mental-health"
       ],
       "ages": [
-        "parents"
+        "adults"
       ],
       "year": 2013,
       "design": "longitudinal",
       "country": "United States",
-      "headline": "The more young adults used Facebook, the worse they felt next time they were asked.",
+      "headline": "Young adults who used Facebook more tended to feel worse the next time they were asked.",
       "authors": "Kross E, Verduyn P, Demiralp E, Park J, Lee DS, Lin N et al.",
       "venue": "PLoS ONE",
       "caveats": [
-        "The researchers compared mood at the next check and life satisfaction over the fortnight. Both links relied on participants’ own accounts."
+        "The researchers compared mood at the next check and life satisfaction over the fortnight. Both links relied on participants’ own accounts.",
+        "Participants averaged about 20 years old. The study did not look at children or parents specifically."
       ],
       "verified": {
         "exists": "crossref",

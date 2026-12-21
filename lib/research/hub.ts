@@ -17,6 +17,7 @@ export const AGE_NAMES: Record<AgeBand, string> = {
   "11-13": "11 to 13",
   "14-17": "14 to 17",
   parents: "Parents",
+  adults: "Adults",
   all: "All ages",
 };
 
