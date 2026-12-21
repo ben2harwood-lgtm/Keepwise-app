@@ -122,3 +122,13 @@ describe("household journeys", () => {
     expect(card()).toContain("Practised together on 11 December 2026");
   });
 });
+
+describe("a first-run draft kept during a sharing recheck", () => {
+  it("is really hidden: its wrapper class sets display none when hidden", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(new URL("../../components/household/household.module.css", import.meta.url), "utf8");
+    const app = readFileSync(new URL("../../components/household/HouseholdApp.tsx", import.meta.url), "utf8");
+    expect(app).toContain("<div hidden={!firstRunView} className={styles.firstRun}");
+    expect(css).toMatch(/\.firstRun\[hidden\]\s*\{\s*display:\s*none;\s*\}/);
+  });
+});
