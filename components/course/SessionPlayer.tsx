@@ -1,6 +1,7 @@
 "use client";
 
 import { Disclosure } from "./Disclosure";
+import { localVoice } from "./voice";
 import { HelpStrip, helpSpeech } from "./help";
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./tells";
@@ -49,14 +50,6 @@ export function stepFeedback(step: Step, picked: Picked, misses: number) {
   return `One way to do it. ${action} ${step.answerReason ?? answer.feedback}`;
 }
 
-function localVoice(synth: SpeechSynthesis) {
-  try {
-    const local = synth.getVoices().filter((voice) => voice.localService === true);
-    return local.find((voice) => voice.lang === "en-GB") ?? local.find((voice) => /^en(-|$)/i.test(voice.lang)) ?? null;
-  } catch {
-    return null;
-  }
-}
 
 export function roles(route: Route | typeof SAMPLE, step: Step) {
   if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
@@ -251,6 +244,7 @@ export function SessionPlayer({
   const [draft, setDraft] = useState<string[]>([]);
   const step = changing ? undefined : steps?.[index];
   const reading = useReadAloud(step, picked, revealed, draft);
+  const [helpSection, setHelpSection] = useState<number | undefined>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
@@ -425,7 +419,13 @@ export function SessionPlayer({
           <p>
             <Disclosure numberClass={styles.nowrap} />
           </p>
-          <HelpStrip className={styles.help} onHear={reading.available ? (text) => reading.play(text, true) : undefined} />
+          <HelpStrip className={styles.help} brief onHear={reading.available ? (text, index) => { setHelpSection(index); reading.play(text, true); } : undefined}
+            activeSection={reading.active ? helpSection : undefined}
+            controls={<>
+              {" "}
+              <button type="button" className={styles.textButton} onClick={reading.togglePause}>{reading.paused ? "Resume" : "Pause"}</button>{" "}
+              <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+            </>} />
           {reading.available && (
             <p role="group" aria-label="Read Help now with this device">
               <button type="button" ref={reading.button} className={styles.textButton} onClick={() => reading.play(helpSpeech(), true)}>
@@ -770,7 +770,7 @@ function PlanStep({ step, revealed, onReveal, onNext }: {
           </li>
         ))}
       </ol>
-      <HelpStrip className={styles.planHelp} />
+      <HelpStrip className={styles.planHelp} brief />
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {!revealed && <button type="button" className="button button-secondary" onClick={onReveal}>Show examples</button>}
         <button type="button" className="button button-secondary" onClick={() => window.print()}>Print blank routines</button>

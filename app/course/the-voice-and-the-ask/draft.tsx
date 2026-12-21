@@ -7,7 +7,7 @@ import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
 import { Disclosure } from "../../../components/course/Disclosure";
-import { HelpStrip } from "../../../components/course/help";
+import { HelpVoice } from "../../../components/course/HelpVoice";
 import player from "../../../components/course/SessionPlayer.module.css";
 import { ROUTES } from "../../../components/course/session-01";
 import { SessionData, summaries } from "../../../components/course/SessionData";
@@ -46,7 +46,7 @@ export default function VoiceAndAskPage() {
               <p>
                 <Disclosure numberClass={styles.number} />
               </p>
-              <HelpStrip id="help-now" />
+              <HelpVoice id="help-now" />
               <p>
                 This is the first of ten short sessions in AI, Fakes &amp; What to Trust.
               </p>

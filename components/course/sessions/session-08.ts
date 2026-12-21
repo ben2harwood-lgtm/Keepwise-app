@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CARD_REPAIR, FORWARD, LOGIN_REPAIR, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, REPORT, WAGES } from "../recovery";
+import { ACCOUNT_STEPS, CARD_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, LOGIN_REPAIR, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -139,8 +139,7 @@ export const ROUTES: readonly Route[] = [
         title: "If a message wants money or a code",
         body: [
           "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
-          OPENED_YOUNG,
-          ACCOUNT_YOUNG,
+          ...FIRST_STEPS_YOUNG,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -309,10 +308,7 @@ export const ROUTES: readonly Route[] = [
         title: "A code by text is a key",
         body: [
           "Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.",
-          OPENED,
-          ACCOUNT_STEPS,
-          REPORT,
-          FORWARD,
+          ...FIRST_STEPS,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
         ],
@@ -475,11 +471,8 @@ export const ROUTES: readonly Route[] = [
         title: "Never act on a link or number the message gave you",
         body: [
           "Check through the app, website or number you already have.",
-          OPENED,
-          ACCOUNT_STEPS,
+          ...FIRST_STEPS,
           WAGES,
-          REPORT,
-          FORWARD,
           MULE_REPORT,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend sign-in card. If a person asks for the code, share nothing and get help. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,

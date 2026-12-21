@@ -4,7 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CALL_LINE, COURSEWORK_REPAIR, ESSAY_REPAIR, FAKE_PROFILE, FORWARD, OPENED, OPENED_YOUNG, PRESSURE, REPORT, TILL_REPAIR, WAGES } from "./recovery";
+import { CALL_LINE, ESSAY_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, PRESSURE, TILL_REPAIR } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
@@ -190,7 +190,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
         "Example: \"If a message asks for money, a code or a password, then I leave it alone and call back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, OPENED_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the seller and the card brand, and keep the card and receipt.", ACCOUNT_YOUNG]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, ...FIRST_STEPS_YOUNG, "Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the seller and the card brand, and keep the card and receipt."]),
     ],
   },
   {
@@ -348,7 +348,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
         "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, REPORT, FORWARD]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, ...FIRST_STEPS]),
     ],
   },
   {
@@ -526,7 +526,7 @@ export const ROUTES: readonly Route[] = [
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone if I can.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, OPENED, ACCOUNT_STEPS, WAGES, FAKE_PROFILE, COURSEWORK_REPAIR, REPORT, FORWARD]),
+      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, ...FIRST_STEPS]),
     ],
   },
 ];

@@ -100,19 +100,43 @@ export function helpSectionSpeech(index: number): string {
 
 export const HEAR_SECTION = "Hear this section";
 
-export function HelpStrip({ id, className, headingClass, onHear }: { id?: string; className?: string; headingClass?: string; onHear?: (text: string) => void }) {
+/**
+ * Help now. On screen (`brief`), each section shows its first action, with the rest one tap away under
+ * "More steps" (Astra round 7, finding 21). Paper always prints every line. `onHear` adds a "Hear this section"
+ * button to each section; `controls` (Pause, Resume, Stop) sits beside the section being read.
+ */
+export function HelpStrip({ id, className, headingClass, onHear, brief = false, activeSection, controls }: {
+  id?: string; className?: string; headingClass?: string; onHear?: (text: string, index: number) => void;
+  brief?: boolean; activeSection?: number; controls?: React.ReactNode;
+}) {
   return (
     <aside id={id} className={className} aria-labelledby={id ? `${id}-title` : undefined}>
       <h2 id={id ? `${id}-title` : undefined} className={headingClass}>Help now</h2>
       {HELP_URGENT.map(line => <p key={line}>{line}</p>)}
       <p><strong>What happened?</strong></p>
-      {HELP_SECTIONS.map(section => (
-        <React.Fragment key={section.heading}>
-          <p><strong>{section.heading}</strong></p>
-          {section.lines.map(line => <p key={line}>{line}</p>)}
-          {onHear && <p><button type="button" onClick={() => onHear(helpSectionSpeech(HELP_SECTIONS.indexOf(section)))}>{HEAR_SECTION}<span className="visually-hidden">: {section.heading}</span></button></p>}
-        </React.Fragment>
-      ))}
+      {HELP_SECTIONS.map((section, index) => {
+        const [first, ...rest] = section.lines;
+        return (
+          <React.Fragment key={section.heading}>
+            <p><strong>{section.heading}</strong></p>
+            <p>{first}</p>
+            {rest.length > 0 && (brief
+              ? (
+                <details>
+                  <summary>More steps<span className="visually-hidden">: {section.heading}</span></summary>
+                  {rest.map(line => <p key={line}>{line}</p>)}
+                </details>
+              )
+              : rest.map(line => <p key={line}>{line}</p>))}
+            {onHear && (
+              <p role="group" aria-label={section.heading}>
+                <button type="button" onClick={() => onHear(helpSectionSpeech(index), index)}>{HEAR_SECTION}<span className="visually-hidden">: {section.heading}</span></button>
+                {activeSection === index && controls}
+              </p>
+            )}
+          </React.Fragment>
+        );
+      })}
       <p>{PRETEND_NUMBERS}</p>
       <p>
         <strong>For the adult:</strong> if a child tells you something worrying, stop the activity and say, &ldquo;{DISCLOSURE_SAY}&rdquo;

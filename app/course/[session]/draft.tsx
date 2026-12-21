@@ -8,7 +8,7 @@ import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
 import { Disclosure } from "../../../components/course/Disclosure";
-import { HelpStrip } from "../../../components/course/help";
+import { HelpVoice } from "../../../components/course/HelpVoice";
 import { returnCardsFor } from "../../../components/course/return-cards";
 import player from "../../../components/course/SessionPlayer.module.css";
 import { mixedReview } from "../../../components/course/mixed-review";
@@ -73,7 +73,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
               <p>
                 <Disclosure numberClass={styles.number} />
               </p>
-              <HelpStrip id="help-now" />
+              <HelpVoice id="help-now" />
             </div>
           </section>
         </div>

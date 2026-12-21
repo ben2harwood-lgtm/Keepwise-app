@@ -218,3 +218,13 @@ Source: `astra-advice-review-pr349-round7.md`. The emergency wording (999) still
   - A human comparison of print, speech and render.
 
 Status at this revision: 988 claims, including 734 pending Ben's approval. tsc, content-lint, claims lint, the claims check, the full suite (4,714 tests) and the mobile tests (119) pass. CLM-232: 704 scenes.
+
+### Round 8 follow-up: the three items left open
+
+- **Age mapping (24).** `exemplar-benchmark.md` now has one row for each session and route (30 rows). Each row gives the UKCIS 2020 strand and printed page, the matched decision, acceptable evidence, a later application on another surface, and the gaps. The 2020 edition has no AI statement, no date statement, and no 11–14 or 14–18 identity or code statement, so rows that rely on these are marked as KeepWise extensions. The table is still pending age-specific educator review.
+- **Long end cards (21).** End cards no longer repeat the full recovery blocks. They give one first action per Help now heading, with the screen disconnect first (`FIRST_STEPS` and `FIRST_STEPS_YOUNG` in `recovery.ts`, CLM-6293 to 6306). The complete steps stay one tap away in Help now and print in full on paper. The topic-specific lines stay in place. Word counts:
+  - 1C: 1,024 down to 322.
+  - 10C: 942 down to 443.
+  - 8C: 811 down to 337.
+  - 9B: 829 down to 509.
+- **Help on the in-lesson destination (21).** The Help now box that the in-lesson link reaches (`HelpVoice.tsx`) now has "Hear this section", with Pause/Resume and Stop beside the section being read. It uses an on-device voice only, and the failed-voice line also sits beside that section. On screen, each section shows its first action, with "More steps" one tap away. Paper prints every line. Tests: `tests/course/help-brief.test.tsx`.

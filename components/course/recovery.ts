@@ -121,3 +121,28 @@ export const CARD_REPAIR = "Already paid, approved it or entered card details? C
 export const PAYROLL_REPAIR = "Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.";
 export const TILL_REPAIR = "Tell your manager now and keep the receipt.";
 export const ESSAY_REPAIR = "Paid or shared payment details? Call your bank or payment provider now. Then report the offer and tell your teacher, even if you handed the work in.";
+
+/**
+ * The first action for each Help now section, for the end of a session (Astra round 7, finding 21). One line per
+ * heading; the complete steps stay one step away in Help now and on the paper help sheet.
+ */
+export const FIRST_STEPS = [
+  "Already happened? Do the first step now. Help now has the rest.",
+  "Someone can see or control my screen: disconnect that device from the internet now.",
+  "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
+  "My account: for a bank code or bank login, call the bank now. For any other login, start the service’s own recovery now on a different device you trust.",
+  "A link: close it. Leave any download closed.",
+  "My photo or ID: tell a trusted adult now.",
+  "Report it: if someone is in danger now, call 999.",
+] as const;
+
+/** The same first actions for 8 to 11. */
+export const FIRST_STEPS_YOUNG = [
+  "Already happened? Do this now. Help now has the rest.",
+  "Someone can use my screen? Stop and get a grown-up to disconnect it.",
+  "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
+  "A game, school or app login? Tell a grown-up now. Get the account back on another device you trust.",
+  "Tapped a link? Close the page and tell a grown-up.",
+  "A photo or ID? Tell a trusted adult now.",
+  "Someone in danger now? Call 999.",
+] as const;

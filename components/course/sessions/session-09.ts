@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CARD_REPAIR, COLLECTION, DOOR, ID_SENT, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
+import { CARD_REPAIR, COLLECTION, DOOR, FIRST_STEPS, FIRST_STEPS_YOUNG, ID_SENT, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -161,8 +161,7 @@ export const ROUTES: readonly Route[] = [
           SECRET,
           DOOR,
           COLLECTION,
-          OPENED_YOUNG,
-          ACCOUNT_YOUNG,
+          ...FIRST_STEPS_YOUNG,
           SHARED_DETAILS,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Practise asking for help with the pretend game message. If they can’t help, try another trusted adult. Try a different made-up case before looking at the answer.",
           RETURN_HOOK,
@@ -345,8 +344,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           SECRET,
           COLLECTION,
-          OPENED,
-          ACCOUNT_STEPS,
+          ...FIRST_STEPS,
           ID_SENT,
           LOCATION,
           SHARED_DETAILS,
@@ -487,8 +485,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           "I say: \"Let's check together.\"",
           SECRET,
-          OPENED,
-          ACCOUNT_STEPS,
+          ...FIRST_STEPS,
           ID_SENT,
           LOCATION,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend message. If they’re busy, ask another adult you trust. Try a different made-up case before looking at the answer.",

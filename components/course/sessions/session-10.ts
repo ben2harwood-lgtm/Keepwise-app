@@ -1,5 +1,5 @@
 import { courseHints, help } from "../hints";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, EXAM_LEAK, ID_SENT, LOCATION, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, SECRET, SHARED_DETAILS } from "../recovery";
+import { COURSEWORK_REPAIR, EXAM_LEAK, FIRST_STEPS, FIRST_STEPS_YOUNG, MULE_PLAN, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, SECRET, SHARED_DETAILS } from "../recovery";
 import { PAUSE_PAPER_TITLE, PAUSE_TITLE, RECAP_TITLE } from "../two-part";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -305,8 +305,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
-          OPENED_YOUNG,
-          ACCOUNT_YOUNG,
+          ...FIRST_STEPS_YOUNG,
           SHARED_DETAILS,
           COURSEWORK_REPAIR,
           MISSION,
@@ -475,11 +474,7 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
-          OPENED,
-          ACCOUNT_STEPS,
-          ID_SENT,
-          LOCATION,
-          SHARED_DETAILS,
+          ...FIRST_STEPS,
           COURSEWORK_REPAIR,
           MISSION,
           RETURN_HOOK,
@@ -634,12 +629,8 @@ export const ROUTES: readonly Route[] = [
         body: [
           "Update your Family AI & Trust Pact together, and choose a date to look at it again: in three months, or at the next birthday or new device.",
           SECRET,
-          OPENED,
-          ACCOUNT_STEPS,
-          ID_SENT,
-          LOCATION,
+          ...FIRST_STEPS,
           MULE_PLAN,
-          MULE_REPORT,
           COURSEWORK_REPAIR,
           EXAM_LEAK,
           MISSION,

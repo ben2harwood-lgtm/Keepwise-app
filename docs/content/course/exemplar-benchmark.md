@@ -46,20 +46,57 @@ The four-week genuine denominators are just 2, 2 and 1 on A, B and C respectivel
 
 ## Author’s proposed alignment
 
-[UKCIS Education for a Connected World](https://www.gov.uk/government/publications/education-for-a-connected-world) has eight strands. These are proposed applications, pending age-specific educator review.
+These are proposed applications, pending age-specific educator review. A prompt alone does not meet C8, C13 or C16: each row names the decision, what the adult should see or hear, where the same skill is used again later, and what is still missing.
 
-| Session and strand | A · 8–11 with adult | B · 12–14 leads | C · 15–18 independently explains |
-| --- | --- | --- | --- |
-| 1 Privacy and security | Point to a known contact | Reject a copied voice as proof | Explain why private facts cannot identify the caller |
-| 2 Managing online information | Find the named book | Separate missing evidence from error | Withhold an unverified citation |
-| 3 Managing online information | Find the matching words | Preserve the time limit | Distinguish a timetable from actual service |
-| 4 Privacy and security | Replace a photo with a drawing | Remove identifying context | Explain indirect identification |
-| 5 Copyright and ownership | Try the set sums | Ask who sets the rules | Declare permitted help and retain records |
-| 6 Managing online information | Tell a story without copying | Locate an earlier copy | Separate corroboration from editing history |
-| 7 Managing online information | Point to today’s date | Trace a rehearsal notice | Compare a repost with independent witnesses |
-| 8 Privacy and security | Point to the pretend app | Refuse an unrequested reset | Distinguish wages from forwarding funds |
-| 9 Online relationships | Choose help privately | Explain a change of meeting place | Support someone else in getting help |
-| 10 Privacy and security | Stop a code request | Contrast a script reminder with going alone | Explain an agreed shift and refuse a transfer |
+- **Edition.** [UKCIS Education for a Connected World, 2020 edition](https://www.gov.uk/government/publications/education-for-a-connected-world) ([PDF](https://assets.publishing.service.gov.uk/media/5efa05b4e90e075c5492d58c/UKCIS_Education_for_a_Connected_World_.pdf)). Read signed out on 21 Dec 2026. The page numbers below are the printed numbers of each age-band section.
+- **Band mapping.** Route A (8 to 11) uses the 7–11 statements, Route B (12 to 14) uses 11–14, and Route C (15 to 18) uses 14–18. An 11-year-old on A sits across two bands, so check the 11–14 statement as well.
+- **Section pages.**
+  - Online relationships: 12 / 13 / 14.
+  - Managing online information: 28 / 29 / 30.
+  - Privacy and security: 38 / 39–40 / 41.
+  - Copyright and ownership: 44 / 45 / 46.
+- **Framework gaps that apply to every row.**
+  - The 2020 edition has no statement about generative AI.
+  - It has no statement about checking a date.
+  - It has no 11–14 or 14–18 statement about identity checks or one-time codes.
+  - The rows that rely on these are KeepWise extensions. The edition does not support them.
+- **Acceptable evidence.**
+  - It may be pointed, said, written or signed.
+  - Supported answers (after a clue or a model) are recorded separately from unaided ones.
+  - Transfer counts only on the later surface named, with a changed fact.
+
+| Session · route | Strand and page | Matched decision | Acceptable evidence | Later application (another surface) | Gap |
+| --- | --- | --- | --- | --- | --- |
+| 1A | Privacy and security, p.38 (reporting a cyber problem); Managing online information, p.28 (impersonation) | Stop and check a money request with a number already saved | Points to the saved contact and says who they would tell | Seven-day paper case S1 (text, not voice); S10 opening recall | The trusted-adult step is only in the 4–7 band (p.37) |
+| 1B | Managing online information, p.29 | Reject a copied voice as proof of who is calling | Names the voice as not proof and picks the saved number | S9 C supporting a friend; seven-day S1 | No 11–14 identity statement |
+| 1C | Managing online information, p.30 (targeted deception) | Explain why private facts can’t identify a caller | Explains that the details could be known to others, and names an independent check | S10 C agreed-shift case | No 14–18 identity statement |
+| 2A | Managing online information, p.28 (reliability of content) | Find the named book before using a chatbot fact | Shows the line that backs the fact and who wrote it | Session 3 recall; seven-day S2 | No AI statement |
+| 2B | Managing online information, p.29 | Separate missing evidence from an error | Says what is unchecked, and where they would look | S6 B earlier copy; seven-day S2 | No AI statement |
+| 2C | Managing online information, p.30; Copyright and ownership, p.46 | Withhold an unverified citation | Leaves the citation out and says what would confirm it | S5 C declaring help | No AI statement |
+| 3A | Managing online information, p.28 | Find the words that back a linked claim | Points to the matching words in the source | Session 5 recall; S7 A notice | No date statement |
+| 3B | Managing online information, p.29 (imitation sites) | Keep the time limit when checking a link | Opens the source separately and quotes the deadline | S7 B rehearsal notice | — |
+| 3C | Managing online information, p.30 | Tell a timetable apart from the service that actually ran | Names what the timetable can’t show, and a better source | S7 C dated report | — |
+| 4A | Privacy and security, p.38 (control personal data) | Swap a real photo for a drawing in a prompt | Replaces the private detail and says why | Session 6 recall; seven-day S4 | No AI statement |
+| 4B | Privacy and security, p.39–40 (how data is collected and used) | Remove identifying context, not just the name | Points to the details that identify someone in combination | S8 B unrequested reset | No AI statement |
+| 4C | Privacy and security, p.41 (data law) | Explain indirect identification and keep the statement private | Explains how details combine, and keeps the real draft out | S5 C recall (referee details) | No AI statement |
+| 5A | Copyright and ownership, p.44 (plagiarism) | Try the set sums before any help | Starts the task and asks who sets the rule | Session 7 recall; seven-day S5 | No AI statement |
+| 5B | Copyright and ownership, p.45 | Ask who sets the rules for this task | Names the person and writes the exact question | S6 B sharing an edited image | No AI statement |
+| 5C | Copyright and ownership, p.46 (effects on accrediting achievement) | Declare permitted help and keep records | Names the tool and the date it generated the material, and keeps prompts and replies | Seven-day S5 | No AI statement; awarding-body rules change |
+| 6A | Copyright and ownership, p.44 | Tell a story without copying the picture | Retells in their own words and labels any made picture | Session 8 recall | — |
+| 6B | Managing online information, p.29 | Find an earlier copy of an image | Shows the earlier copy and its date | S7 B repeat vs operator | No date statement |
+| 6C | Managing online information, p.30 | Separate corroboration from editing history | Explains which sources are independent | S7 C three results | — |
+| 7A | Managing online information, p.28 | Point to today’s date before acting on a notice | Points to the date and says what else needs checking | Maker check 7; seven-day S7 | No date statement |
+| 7B | Managing online information, p.29 | Trace a rehearsal notice to whoever runs the event | Chooses the operator and quotes what changed | Seven-day S7 | — |
+| 7C | Managing online information, p.30 | Compare a repost with independent, dated reports | Names the repeat, the organiser and the changed fact, and leaves refund links alone | S9 C | — |
+| 8A | Privacy and security, p.38 (two-factor, reporting) | Show which app sent the code, where it belongs and who can help if it was shared | Points to the app and the place the code goes, and names the adult | Seven-day S8 (booking number); S10 A | No consent-to-share statement for codes |
+| 8B | Privacy and security, p.39–40 | Refuse a reset you didn’t ask for | Leaves the reset and opens the service separately | S10 B | No 11–14 code statement |
+| 8C | Privacy and security, p.41 (report a breach); Online relationships, p.14 (illegal behaviour) | Tell wages apart from forwarding funds, and repair if money moved | Explains muling risk and names bank, 101 and the recruiter report | S10 C refused transfer | — |
+| 9A | Online relationships, p.12 | Choose help privately | Picks a trusted person and a way to tell them | Seven-day S9 (genuine venue change) | Trusted-adult statement only at 4–7 (p.11) |
+| 9B | Online relationships, p.13 | Explain how they would check a change of meeting place | Opens the usual club page separately and agrees the travel plan | Seven-day S9 | — |
+| 9C | Online relationships, p.14 (actions if targeted) | Support someone else in getting help | Names a route that doesn’t need the friend’s secret, and a fallback | S10 C | — |
+| 10A | Privacy and security, p.38 | Stop a code request | Says “stop”, keeps the code and tells the adult | Mixed review | — |
+| 10B | Privacy and security, p.39–40 | Tell a reminder script apart from going alone | Explains which plan keeps an adult in the loop | Mixed review | — |
+| 10C | Privacy and security, p.41; Online relationships, p.14 | Explain an agreed shift and refuse a transfer | Names the employer check and the bank repair | Mixed review | — |
 
 ## Per-route record
 
