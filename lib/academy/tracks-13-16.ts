@@ -376,9 +376,9 @@ export const AGES_15_16: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Sharing someone’s private details online without their consent is called doxxing. It’s often done to scare or punish someone. It isn’t your fault, whatever the row was about.",
+      "If you’re in danger now, call 999 first. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.",
       "First steps: tell an adult you trust. Screenshot the post, and note where and when. Report it in the app. Block the account once you’ve saved what you need.",
       "Don’t reply or hit back. Keep the screenshot for the people helping you, and don’t post it anywhere.",
-      "If you’re in danger now, call 999. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.",
     ] },
     { kind: "choice", title: "Nobody’s home yet", lead: "Another evening, another post. This one shows your school and the time you walk home. You’ve saved it and reported it, and the app says it will take a look. The adult you live with is at work until midnight. What now?", options: [
       no("Leave it there, because you’ve reported it and the app will sort it out", "You’ve done two good things. The post may still be up tomorrow, when you walk home. Who needs to know before then?"),
