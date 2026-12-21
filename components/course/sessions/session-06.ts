@@ -66,7 +66,7 @@ const WEEK_LATER: Step[] = [
     contacts: [
       ok("Rink manager", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.",
         ["The manager finds another view.", "You can watch the spin from two sides."]),
-      hmm("Skating instructor", "They know a bit about it, but they didn’t set this up. Who did?",
+      hmm("Skating instructor", "They know the routine, but they may not have the films from the show. Who does?",
         ["You hear a second opinion.", "Check with the person responsible."]),
       hmm("Fan page", "The page posted the claim. Who else saw the show?",
         ["The fans send the same clip back.", "Ask someone at the rink."]),

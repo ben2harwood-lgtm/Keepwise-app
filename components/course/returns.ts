@@ -15,7 +15,7 @@ type Recall = { session: number; prompt: string; clue: string; answer: string; o
 // The clue comes before the reveal; the answer is shown on request and in the adult key (Astra round 6, addendum 17).
 const EARLIER: Record<number, Recall> = {
   3: { session: 1, prompt: "A message asks for money, a code or a password, and gives a deadline. What do you do?", clue: "Which number would you trust?",
-    answer: "Leave the message and tell a grown-up you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives." },
+    answer: "Leave the message and tell an adult you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives." },
   4: { session: 2, prompt: "A chatbot gives you a fact and names a book. What do you do before you use the fact?", clue: "Who wrote the book?",
     answer: "Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check." },
   5: { session: 3, prompt: "A post gives a link as its proof. What do you do?", clue: "Where could you search for yourself?",

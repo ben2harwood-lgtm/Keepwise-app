@@ -24,7 +24,7 @@ export const help = {
   evidence: prompt("Which words, if any, back up that part of the story?", "A source can agree with part of a story and say nothing about the rest."),
   details: prompt("What does the task really need?", "You can get help with the task without giving away private details."),
   rules: prompt("What kind of help did the teacher allow?", "The rules can change from task to task."),
-  record: prompt("Who could check this for you, without using the message?", "They already know about this and can check it without using the message."),
+  record: prompt("Who could check this for you, without using the message?", "They can help you check it, without using the message."),
   organiser: prompt("Who already knows the plan?", "Someone involved can help without seeing the private details."),
   teacher: prompt("Whose rules apply to this task?", "The person who set the task can explain the rules for it."),
   own: prompt("Whose work would be on the page?", "Doing the thinking yourself lets you show what you have learnt."),
