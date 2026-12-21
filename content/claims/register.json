@@ -33653,6 +33653,214 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-7820",
+      "wording": "That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7821",
+      "wording": "Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7822",
+      "wording": "Downloads and printouts are yours to keep private: calendar reminders, text and JSON files, image exports, household backups and receipts, carer briefs and printed sheets. Clearing the browser does not remove those copies. If you add a calendar reminder to a shared calendar, other people may see it.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7823",
+      "wording": "Every approved adult also sees what the map says about each child: their age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7824",
+      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or places. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7825",
+      "wording": "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7826",
+      "wording": "This browser has new child details that weren’t on the list when sharing started, so nothing was sent. Read what’s new on this page first.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7827",
+      "wording": "This browser has new child details to share that weren’t on the list when sharing started, so nothing was sent. Open Sharing to read what’s new.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7828",
+      "wording": "New child details on your plan",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7829",
+      "wording": "The list of what other adults see has grown since sharing started here. This browser hasn’t sent the new details yet. If you agree, every approved adult will see them:",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7830",
+      "wording": "If you’d rather not share them, set those choices back to “Not answered yet” or “One home” on the Household page.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7831",
+      "wording": "Share these details",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7832",
+      "wording": "The new details are now on the shared plan.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/sync/details.ts, lib/sync/client.ts (new_details hold), lib/household/approval.mjs (notice group opens the notice lines and the wave 3 features together); tests/sync/new-details.test.ts, tests/household/dashboard-release.test.tsx. Checked against the code: /mnt/project-files/dashboard/wording/data-table-v2.md.",
+      "scope": "Privacy notice and sharing screens for the member tools and the newer child details on the household map. Shown only when every row in the notice group is approved.",
+      "owner": "KW-352/notice",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [

@@ -19,6 +19,7 @@ import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
   removeFromHousehold, restoreWithCode, retryLeave, setViewer, sharingState, startHousehold, stopSharing, syncNow, type Member, type SharingState,
+  agreeToNewDetails, detailsListed, detailsWaiting,
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
@@ -50,8 +51,15 @@ const PROBLEMS: Record<string, string> = {
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
 };
-const say = (error: unknown) =>
-  PROBLEMS[error instanceof SyncProblem ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+/** Said only once the "notice" wording is approved; before that the general line stands in. */
+const NEW_DETAILS = "This browser has new child details that weren’t on the list when sharing started, so nothing was sent. Read what’s new on this page first.";
+const say = (error: unknown) => {
+  const code = error instanceof SyncProblem ? error.message : "";
+  if (code === "new_details" && detailsListed()) return NEW_DETAILS;
+  return PROBLEMS[code] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+};
+/** The line on the newer child details (lib/sync/details.ts), in every list of what the other adults see. */
+const CHILD_DETAILS = "For each child: when their age band was last confirmed, where their phone charges and when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.";
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** What the other adults can see and do: said in full before starting, joining and approving. */
@@ -61,6 +69,7 @@ function WhatIsShared() {
     <ul className={styles.points}>
       {approved("times") && <li>Everyone you approve can see and change the family’s phone times and phone-free places. Changes made while sharing is paused will be sent when it resumes.</li>}
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
+      {detailsListed() && <li>{CHILD_DETAILS}</li>}
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>
       <li>Every adult and browser that has access, with a partly hidden email and the date they joined or asked to join.</li>
@@ -139,6 +148,8 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
   const [stopped, setStopped] = useState<StopResult | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
+  // Newer child details held back on this browser until its adult has read the line (lib/sync/details.ts).
+  const [detailsHeld, setDetailsHeld] = useState(false);
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
@@ -148,7 +159,8 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
     try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
-  }, [signedIn]);
+    setDetailsHeld(detailsListed() && await detailsWaiting(schema).catch(() => false));
+  }, [signedIn, schema]);
   useEffect(() => {
     // The invite token travels in the link’s #fragment, which browsers never send to a server.
     const match = /^#join=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
@@ -257,6 +269,18 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <h2 id="notes-h" className={styles.h2}>Two changes overlapped</h2>
         <ul className={styles.points}>{notes.map((note) => <li key={note}>{note}</li>)}</ul>
         <div className={styles.actions}><button type="button" className={button()} onClick={() => setNotes([])}>OK</button></div>
+      </section>}
+      {detailsHeld && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="details-h">
+        <h2 id="details-h" className={styles.h2}>New child details on your plan</h2>
+        <p>The list of what other adults see has grown since sharing started here. This browser hasn’t sent the new details yet. If you agree, every approved adult will see them:</p>
+        <ul className={styles.points}><li>{CHILD_DETAILS}</li></ul>
+        <p className={styles.small}>If you’d rather not share them, set those choices back to “Not answered yet” or “One home” on the Household page.</p>
+        <div className={styles.actions}>
+          <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
+            await agreeToNewDetails();
+            await syncNow(schema);
+          }, "The new details are now on the shared plan.")}>Share these details</button>
+        </div>
       </section>}
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
         <h2 id="rc-h" className={styles.h2}>Your recovery code</h2>

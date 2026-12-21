@@ -21,6 +21,8 @@ import {
   wrapForDevice, wrapForRecovery,
 } from "./crypto";
 import { mergeHousehold, renumberAll, type Notice, type SyncedHousehold } from "./merge";
+import { DETAILS_VERSION, addsNewDetails } from "./details";
+import { approved } from "../household/copy";
 
 /* ---------- This device's sync record (IndexedDB "keepwise-sync") ---------- */
 
@@ -63,6 +65,11 @@ export interface DeviceRecord {
   pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean; id?: string } | null;
   /** This browser's plan at its first unconfirmed send (the next merge's ancestor for local additions). */
   sent?: SyncedHousehold | null;
+  /**
+   * The version of the shared-details list (lib/sync/details.ts) this adult has seen on a sharing screen. Below
+   * DETAILS_VERSION, this browser sends none of the newer child details until the adult has read the line and agreed.
+   */
+  details?: number;
 }
 const DB = "keepwise-sync";
 const STORE = "device";
@@ -549,6 +556,9 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
   // Everyone in a shared plan has a tag (the merge tells people apart by it): people from the first questions
   // get one here, written to this browser's plan before anything is sent.
   const local = { ...found, map: tagEveryone(found.map) };
+  // The start screen lists the newer child details only once that wording is approved: until then none are sent.
+  const listed = detailsListed();
+  if (!listed && addsNewDetails(local.map, null)) throw new SyncProblem("new_details");
   if (local.map !== found.map) writeLocal(schema, local, false);
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
@@ -564,10 +574,30 @@ async function startWith(schema: MemberSchema, withRecovery: boolean, held: () =
     if (interrupted(start) || !now || plain(now) !== plain(local)) throw new SyncProblem(now && !interrupted(start) ? "busy" : "cleared_here");
     if (!held()) throw new SyncProblem("start_interrupted");
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
-    await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true },
+    await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true,
+      ...(listed && { details: DETAILS_VERSION }) },
       start, held);
     return { recoveryCode };
   } finally { forget(raw); }
+}
+
+/** The sharing screens list the newer child details (lib/sync/details.ts) only once their wording is approved. */
+export const detailsListed = () => approved("notice");
+
+/** True when this browser holds newer child details its adult hasn't yet agreed to share (no network). */
+export async function detailsWaiting(schema: MemberSchema): Promise<boolean> {
+  const me = await loadDevice();
+  if (!me || (me.details ?? 0) >= DETAILS_VERSION || me.cleared) return false;
+  const local = readLocal(schema);
+  return !!local && addsNewDetails(local.map, me.base?.map ?? null);
+}
+
+/** The adult has read the line on the newer child details and chose to share them from this browser. */
+export async function agreeToNewDetails(): Promise<void> {
+  if (!detailsListed()) throw new SyncProblem("new_details");
+  const me = await loadDevice();
+  if (!me) throw new SyncProblem("not_sharing");
+  await updateDevice(me.device, { details: DETAILS_VERSION });
 }
 
 /** Use an invite link's token. Returns the join code to read out to the adult who approves. */
@@ -577,7 +607,7 @@ export async function joinHousehold(token: string): Promise<string> {
   if (interrupted(start)) throw new SyncProblem("cleared_here");
   const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
   await saveEnrolment({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
-    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false }, start);
+    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false, ...(detailsListed() && { details: DETAILS_VERSION }) }, start);
   return safetyCode(joined.household, keys.publicKey);
 }
 
@@ -947,6 +977,10 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       await finishPending(schema, me.device, gen);
       return true;
     };
+
+    // Newer child details this browser would add or change wait until this adult has seen them listed (and agreed).
+    // Nothing is written or sent: the plan here keeps them, and the next sync after agreeing sends them.
+    if ((me.details ?? 0) < DETAILS_VERSION && addsNewDetails(value.map, remote.household.map)) throw new SyncProblem("new_details");
 
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
