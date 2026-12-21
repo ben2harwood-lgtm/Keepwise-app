@@ -1,4 +1,5 @@
 // Run only via scripts/gate/vitest.release.ts against the CI runner's own next start.
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -45,7 +46,8 @@ async function accessibility(page: Page) {
   expect(issues.filter((issue: { impact: string }) => CONFIG.thresholds.axeFailImpacts.includes(issue.impact))).toEqual([]);
 }
 
-it.each(open)("checks the rendered public page %s", async path => {
+// Signed out, the invitation page asks for a sign-in first. The members test below opens it signed in.
+it.each(open.filter(path => path !== "/founding" || !process.env.FOUNDING_FAMILIES))("checks the rendered public page %s", async path => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   try {
     expect(await checkPage(page, base, path, claims)).toEqual([]);
@@ -99,3 +101,56 @@ if (release === "r1") it("matches the signed-in account, receipt and export for 
     await page.close();
   }
 });
+
+// Members, no checkout: sign-in and an invited family's free year must work with every buying route closed.
+if (release === "r0m") it("signs in, redeems an invitation and opens the library without offering a sale", async () => {
+  const { appUrl, outboxUrl, supabaseUrl } = read("gate-out/member/member.json");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  const use = (cookie: string) => page.context().addCookies([{ name: SESSION_COOKIE, value: cookie, url: base, secure: true }]);
+  const visit = async (path: string) => {
+    expect((await page.goto(base + path, { waitUntil: "networkidle" }))?.status()).toBe(200);
+    expect(page.url()).toBe(base + path);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/£\s?\d/);
+    expect(await page.locator('a[href^="/checkout"], a[href^="/pricing"], a[href^="/gift"], form[action^="/api/billing/checkout"]').count()).toBe(0);
+    await accessibility(page);
+    return text;
+  };
+  const post = (path: string, fields: Record<string, string>, cookie: string) => fetch(base + path, {
+    method: "POST", redirect: "manual", body: new URLSearchParams(fields).toString(),
+    headers: { "content-type": "application/x-www-form-urlencoded", origin: appUrl, cookie },
+  });
+  try {
+    const cookie = await memberCookie({ server: base, outboxUrl });
+    await use(cookie);
+    expect(await visit("/library")).toContain("This account has no membership yet. Nothing is being charged.");
+    expect(await page.locator("[data-member-home]").count()).toBe(0);
+    expect(await visit("/founding")).toContain("Use your invitation code");
+
+    const code = execFileSync(process.execPath, ["scripts/founding-codes.mjs", "create", "1", "gate"],
+      { encoding: "utf8", env: { ...process.env, SUPABASE_URL: supabaseUrl } }).trim();
+    const session = SESSION_COOKIE + "=" + cookie;
+    expect((await post("/api/billing/founding", { code: "0".repeat(32) }, session)).headers.get("location")).toBe("/founding?result=invalid");
+    expect((await post("/api/billing/founding", { code }, session)).headers.get("location")).toBe("/library");
+    await visit("/library");
+    expect(await page.locator("[data-member-home]").count()).toBe(1);
+    expect(await visit("/founding")).toContain("Your free year is running");
+    await visit("/account");
+    for (const path of ["/api/billing/checkout", "/api/billing/gift", "/api/account/membership", "/api/account/refund"]) {
+      expect((await post(path, {}, session)).status, path).toBe(404);
+    }
+
+    // The store-review address: no email, the fixed code from server settings, and no membership of its own.
+    const flow = await post("/auth/request", { email: process.env.REVIEWER_EMAIL!, adult: "yes", next: "/library" }, "");
+    const jar = flow.headers.getSetCookie().map(line => line.split(";")[0]).join("; ");
+    const wrong = await post("/auth/code", { code: "0000000000", next: "/library" }, jar);
+    expect(wrong.headers.get("location")).toContain("reason=code-invalid");
+    const right = await post("/auth/code", { code: process.env.REVIEWER_CODE!, next: "/library" }, jar);
+    const reviewer = right.headers.getSetCookie().map(line => line.split(";")[0]).find(pair => pair.startsWith(SESSION_COOKIE + "="));
+    expect(reviewer).toBeTruthy();
+    await use(reviewer!.slice(SESSION_COOKIE.length + 1));
+    expect(await visit("/library")).toContain("This account has no membership yet.");
+  } finally {
+    await page.close();
+  }
+}, 120_000);

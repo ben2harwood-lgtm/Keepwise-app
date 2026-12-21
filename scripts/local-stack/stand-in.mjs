@@ -2,6 +2,7 @@
  * A small stand-in for the hosted service, for development only. It answers only what the app calls:
  *
  *   Sign-in  POST /auth/v1/otp, POST /auth/v1/verify, GET /auth/v1/user, POST /auth/v1/logout
+ *            POST /auth/v1/admin/{generate_link,users} (the store-review sign-in, lib/auth/reviewer.ts)
  *   Data     GET and POST /rest/v1/{users,purchases,subscriptions,billing_intents}; GET /rest/v1/{billing_subscriptions,billing_payments}
  *            POST /rest/v1/rpc/{kw005_create_intent,kw005_bind_session,kw005_apply_event,kwa8b_create_intent,kwa8b_retire_intent,kwa8d_create_renewal}
  *   Outbox   GET /outbox  (the sign-in "emails"; none is ever sent)
@@ -16,7 +17,7 @@ import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
 import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
-const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
+const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
 const FUNCTIONS = [
@@ -26,6 +27,7 @@ const FUNCTIONS = [
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
   "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
+  "kws_reviewer_reserve", "kws_reviewer_reset",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks",
@@ -122,25 +124,48 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       if (target.origin === callback.origin && target.pathname === callback.pathname) redirectTo = asked;
     } catch { /* keep the site address */ }
     if (redirectTo !== asked) log(`otp: return address ${asked ?? "(none)"} is not ${callback.href}; using the site address instead`);
-    // A new link replaces any earlier unused link for the same person.
+    const entry = newLink(user, redirectTo);
+    outbox.push(entry);
+    const { to, subject, link, code, expiresAt } = entry;
+    await writeFile(path.join(outboxDir, `${entry.sentAt.replace(/[:.]/g, "-")}-${entry.tokenHash.slice(0, 8)}.json`),
+      `${JSON.stringify({ to, subject, link, code, sentAt: entry.sentAt, expiresAt }, null, 2)}\n`);
+    log(`outbox: sign-in link for ${email}`);
+    return { status: 200, body: {} };
+  }
+
+  /** One unused sign-in per person: a new link replaces any earlier one. */
+  function newLink(user, redirectTo) {
     for (const [hash, entry] of links) if (entry.userId === user.id && !entry.used) links.delete(hash);
     const tokenHash = randomBytes(28).toString("hex");
     // Like the hosted service: the same email carries a six-digit code ({{ .Token }}) for the same one-use sign-in.
     const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
     const sentAt = now();
     const entry = {
-      userId: user.id, tokenHash, code, to: email, subject: "Your sign-in link", used: false,
+      userId: user.id, tokenHash, code, to: user.email, subject: "Your sign-in link", used: false,
       // The link the hosted email template must build: {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
       link: `${redirectTo}&token_hash=${tokenHash}&type=email`,
       sentAt: new Date(sentAt).toISOString(), expiresAt: new Date(sentAt + otpTtlSeconds * 1000).toISOString(),
     };
     links.set(tokenHash, entry);
-    outbox.push(entry);
-    const { to, subject, link, expiresAt } = entry;
-    await writeFile(path.join(outboxDir, `${entry.sentAt.replace(/[:.]/g, "-")}-${tokenHash.slice(0, 8)}.json`),
-      `${JSON.stringify({ to, subject, link, code, sentAt: entry.sentAt, expiresAt }, null, 2)}\n`);
-    log(`outbox: sign-in link for ${email}`);
-    return { status: 200, body: {} };
+    return entry;
+  }
+
+  /** The server key can make a confirmed adult and a sign-in link without sending an email. */
+  async function adminSignIn(action, request) {
+    if (apiRole(request) !== "service_role") throw authError(403, "not_admin", "Not allowed");
+    const body = await readJson(request);
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (action === "users") {
+      if (body.email_confirm !== true) throw notHandled("creating an unconfirmed user");
+      const made = await sql("insert into auth.users (email, email_confirmed_at) values ($1, now()) returning *", [email]);
+      return { status: 200, body: userJson(made.rows[0]) };
+    }
+    if (body.type !== "magiclink") throw notHandled("this kind of generated link");
+    const user = (await sql("select * from auth.users where email = $1", [email])).rows[0];
+    if (!user) throw authError(404, "user_not_found", "User with this email not found");
+    const { link, code, tokenHash } = newLink(user, appUrl);
+    return { status: 200, body: { ...userJson(user), action_link: link, email_otp: code, hashed_token: tokenHash,
+      redirect_to: appUrl, verification_type: "magiclink" } };
   }
 
   async function verifyLink(request) {
@@ -219,6 +244,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       if (!NAME.test(key)) throw notHandled(`the filter ${key}=${value}`);
       if (value === "is.null") { where.push(`"${key}" is null`); continue; }
       if (value === "not.is.null") { where.push(`"${key}" is not null`); continue; }
+      if (/^gt\.\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(value)) { values.push(value.slice(3)); where.push(`"${key}" > $${values.length}`); continue; }
       if (!value.startsWith("eq.")) throw notHandled(`the filter ${key}=${value}`);
       values.push(value.slice(3));
       where.push(`"${key}" = $${values.length}`);
@@ -231,14 +257,18 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
 
   async function insertRow(table, request, url) {
     const role = apiRole(request);
-    const row = await readJson(request);
+    const sent = await readJson(request);
+    // supabase-js names the columns in the address when it sends a list of rows.
+    const rows = Array.isArray(sent) ? sent : [sent];
+    const row = rows[0];
     const keys = row && typeof row === "object" && !Array.isArray(row) ? Object.keys(row) : [];
-    if (!keys.length || [...url.searchParams.keys()].some((key) => key !== "select")) throw notHandled("this kind of insert (only one row as a JSON object)");
+    if (!keys.length || rows.some((other) => Object.keys(other).join() !== keys.join()) ||
+        [...url.searchParams.keys()].some((key) => key !== "select" && !(key === "columns" && Array.isArray(sent)))) throw notHandled("this kind of insert");
     const columns = columnList(keys.join(","), "columns");
     const result = await asRole(role,
-      `with added as (insert into public."${table}" (${columns}) select ${columns} from json_populate_record(null::public."${table}", $1::json) returning *)
+      `with added as (insert into public."${table}" (${columns}) select ${columns} from json_populate_recordset(null::public."${table}", $1::json) returning *)
        select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")} from added) t`,
-      [JSON.stringify(row)]);
+      [JSON.stringify(rows)]);
     if (!(request.headers.prefer ?? "").includes("return=representation")) return { status: 201 };
     return rowsReply(201, JSON.parse(result.rows[0].body), request);
   }
@@ -284,8 +314,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    // Like PostgREST: return JSON and boolean scalars directly. row_to_json requires a record.
-    if (!fn.many && ["jsonb", "json", "boolean"].includes(fn.returns)) {
+    // Like PostgREST: return JSON, boolean and whole-number scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "boolean", "integer", "bigint"].includes(fn.returns)) {
       const scalar = await asRole(role, `select (${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }
@@ -361,6 +391,8 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
     if (method === "POST" && pathname === "/auth/v1/verify") return verifyLink(request);
     if (method === "GET" && pathname === "/auth/v1/user") return currentUser(request);
     if (method === "POST" && pathname === "/auth/v1/logout") return signOut(request);
+    const admin = pathname.match(/^\/auth\/v1\/admin\/(generate_link|users)$/);
+    if (method === "POST" && admin) return adminSignIn(admin[1], request);
     const synthetic = pathname.match(/^\/local-billing\/(status|pay|refund|refund-confirm)$/);
     if (method === "POST" && synthetic) return localBilling(synthetic[1], request);
     if (method === "DELETE" && /^\/auth\/v1\/admin\/users\/[a-f0-9-]{36}$/.test(pathname)) {

@@ -50,10 +50,14 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
     const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    // A second press finds the first already finished. The account page checks Stripe before it says so.
+    if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
     if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund");
     return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
+    // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.
+    if (action === "cancel" && error instanceof Error && error.message === "renewal_claim_unavailable") return back("cancelled");
     if (action === "end-now" && error instanceof Error &&
         (error.message === "stripe_partial_refund_held" || error.message === "stripe_capture_time")) {
       return new Response("We could not confirm your renewal refund.", { status: 503, headers: AUTH_HEADERS });

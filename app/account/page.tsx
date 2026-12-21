@@ -21,7 +21,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { ScheduledDeletion } from "./ScheduledDeletion";
 import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
@@ -120,6 +120,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
       if (config) progress = await endNowProgress(config, membership);
+    } else if (membership && searchParams?.result) {
+      const config = stripeConfig();
+      if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => membership);
     }
   }
   catch { unavailable = true; }

@@ -21,7 +21,7 @@ language sql immutable set search_path = public, pg_temp as $$
   select sub::text || ':' || to_char(renews at time zone 'UTC', 'YYYYMMDD"T"HH24MISS');
 $$;
 
--- True when the monthly renewal on this date needs a reminder: every sixth payment, or the next payment after a
+-- True when the monthly renewal on this date needs a reminder: every sixth renewal, or the next payment after a
 -- sixth one that went by with no reminder delivered for it or since (a late reminder is better than none).
 create function kwn_monthly_reminder_needed(sub uuid, renews timestamptz, late_days integer) returns boolean
 language sql stable set search_path = public, pg_temp as $$

@@ -48,7 +48,7 @@ Standard yearly memberships use the same two windows. Monthly memberships use on
 before the 6th, 12th, 18th renewal payment and so on, counted from the contract (`kwn_reminder_rules.sql`). That is
 the government's example: a contract made on 1 June needs a reminder before 1 December and before 1 June
 ([final guidance, December 2026, section 4.4](https://www.gov.uk/government/publications/subscription-contracts)).
-If the reminder for a sixth payment never arrives, the next payment gets one instead.
+If the reminder for a sixth renewal never arrives, the next payment gets one instead.
 
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 

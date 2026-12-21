@@ -229,12 +229,26 @@ describe("KW-S2 account membership actions", () => {
     const f = fixture();
     f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", notified_at: new Date(now).toISOString() }] })
       .mockResolvedValueOnce({ data: false });
-    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=held");
+    const response = await post("action=cancel");
+    expect(response.headers.get("location")).toBe("/account?result=cancelled");
     expect(f.calls).toHaveLength(0);
+    // The page asks Stripe, which still has renewal on.
+    const html = await follow(response);
+    expect(html).toContain("We could not confirm this request");
+    expect(html).not.toContain("Done. Your");
+  });
+  it("tells an adult who pressed cancel twice that it worked", async () => {
+    const f = fixture();
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", notified_at: new Date(now).toISOString() }] })
+      .mockResolvedValueOnce({ data: null });
+    f.provider.cancel_at_period_end = true; // the first press got there
+    const html = await follow(await post("action=cancel"));
+    expect(html).toContain("Done. Your membership will not renew.");
+    expect(html).toContain("Keep my membership");
   });
   it.each(["cancelled", "resumed", "refunded"])("confirms %s only when the adult's membership agrees", async result => {
     const f = fixture();
-    f.subRow.cancel_at_period_end = result === "resumed";
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = result === "resumed";
     const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
     const stale = await render();
     expect(stale).not.toContain("Done. Your");
@@ -245,22 +259,47 @@ describe("KW-S2 account membership actions", () => {
     expect(confirmed).toContain("Done. Your");
     expect(confirmed).not.toContain("We could not confirm this request");
   });
+  it("confirms a refund from Stripe's own record before the webhook arrives, and never from a partial one", async () => {
+    const f = fixture();
+    const response = await post("action=refund&invoice=in_first");
+    expect(response.headers.get("location")).toBe("/account?result=refunded");
+    const refund = { object: "refund", id: "re_1", payment_intent: "pi_first", amount: 4900, currency: "gbp", status: "succeeded" };
+    const answer = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input, init) => String(input).includes("/v1/refunds?payment_intent=pi_first")
+      ? Response.json({ object: "list", has_more: false, data: [refund] }) : answer(input, init));
+    const partial = await follow(response);
+    expect(partial).toContain("We could not confirm this request");
+    expect(partial).not.toContain("Done. Your refund");
+    refund.amount = 9900;
+    const html = await follow(response);
+    expect(html).toContain("Done. Your refund is on its way");
+    expect(html).toContain('data-membership-state="refunded"');
+    expect(html).not.toMatch(/We could not confirm this request|It renews on|Refund this payment|Cancel renewal/);
+    // The link alone proves nothing for an adult who never asked.
+    f.provider.cancellation_details.comment = null;
+    expect(await follow(response)).toContain("We could not confirm this request");
+  });
   describe.each(["past_due", "waiting", "expired"])("renewal while access is %s", kind => {
-    it.each(["cancel", "resume"])("confirms %s only after the stored setting changes", async action => {
+    it.each(["cancel", "resume"])("confirms %s from Stripe before the webhook arrives, and from our record after it", async action => {
       const f = kind === "past_due" ? pastDue() : fixture();
       if (kind === "waiting") f.subRow.access_starts = "2027-03-01T00:00:00Z";
       if (kind === "expired") f.subRow.current_period_end = f.payRow.period_end = "2027-01-31T00:00:00Z";
       f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = action === "resume";
 
       const response = await post(`action=${action}`);
+      for (const recorded of [false, true]) {
+        if (recorded) f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end;
+        const html = await follow(response);
+        expect(html).toContain(`data-membership-state="${kind}"`);
+        expect(html).not.toContain("We could not confirm this request");
+        expect(html).toContain(action === "cancel" ? "Done. Your automatic renewal is off." : "Done. Your automatic renewal is on.");
+        expect(html).not.toMatch(/It stays open|will renew as before/);
+        if (kind === "past_due") expect(html).toContain("We may still take the payment already due.");
+      }
+      // A failed read claims nothing.
+      f.subRow.cancel_at_period_end = action === "resume";
+      f.failures.add("GET /v1/subscriptions/sub_mine");
       expect(await follow(response)).toContain("We could not confirm this request");
-      f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end;
-      const html = await follow(response);
-      expect(html).toContain(`data-membership-state="${kind}"`);
-      expect(html).not.toContain("We could not confirm this request");
-      expect(html).toContain(action === "cancel" ? "Done. Your automatic renewal is off." : "Done. Your automatic renewal is on.");
-      expect(html).not.toMatch(/It stays open|will renew as before/);
-      if (kind === "past_due") expect(html).toContain("We may still take the payment already due.");
     });
   });
   it.each(["ended", "refunded", "incomplete", "another adult"])("rejects renewal redirects for %s", async reason => {
