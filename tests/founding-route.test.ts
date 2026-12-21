@@ -39,6 +39,12 @@ describe("Founding Families redemption route", () => {
     expect(fixture.rpc).toHaveBeenCalledTimes(1);
   });
 
+  it("does not blame the code when the database is the problem", async () => {
+    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    fixture.rpc.mockResolvedValue({ data: null, error: { message: "TypeError: fetch failed" } });
+    expect((await post("code=" + code)).headers.get("location")).toBe("/founding?result=held");
+  });
+
   it("needs a same-origin post, one field and a signed-in adult", async () => {
     vi.stubEnv("FOUNDING_FAMILIES", "1");
     expect((await post("code=" + code, "https://evil.test")).status).toBe(403);

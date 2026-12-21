@@ -80,6 +80,15 @@ describe("kwn_notices", () => {
     for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
   });
 
+  it("changes reminder exactly where the wording says: 30 to 8 days before, then the last 7", async () => {
+    const kinds: Record<number, string[]> = {};
+    for (const days of [31, 30, 8, 7, 1]) {
+      const u = await adult(); await subscription(u, { renewsInDays: days });
+      kinds[days] = mine(await dueRenewals(), u).map((r) => r.kind);
+    }
+    expect(kinds).toEqual({ 31: [], 30: ["renewal_early"], 8: ["renewal_early"], 7: ["renewal_late"], 1: ["renewal_late"] });
+  });
+
   it("claims a send once; a sent notice is no longer due; a failed or stale claim can be retried", async () => {
     const u = await adult(); await subscription(u, { renewsInDays: 10 });
     const [d] = mine(await dueRenewals(), u);

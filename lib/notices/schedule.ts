@@ -13,6 +13,11 @@ export interface NoticeWindows {
  * Shared by the scheduled job and the membership wording. Keep this module safe for client imports. */
 export const DEFAULT_WINDOWS: Readonly<NoticeWindows> = { earlyDays: 30, lateDays: 7, coolingOffWithinDays: 400 };
 
-export const YEARLY_REMINDER_TIMING = `about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before`;
-export const YEARLY_REMINDERS = `We email you ${YEARLY_REMINDER_TIMING} each yearly renewal, with the date, the price and how to cancel.`;
+/**
+ * The two periods the job can send in, in UK days. The law asks for the period a reminder arrives in, and it must arrive
+ * inside it (DMCC Act 2024 s259(3) and Sch 23 para 10), so never state a rough day here.
+ */
+export const yearlyReminderTiming = (renewal: string) =>
+  `between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before ${renewal}, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`;
+export const YEARLY_REMINDERS = `We email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
 export const MONTHLY_REMINDERS = `We email you a reminder in the ${DEFAULT_WINDOWS.lateDays} days before a renewal, at least once every six months, with the date, the price and how to cancel.`;

@@ -12,7 +12,7 @@ import { ukDay } from "../../lib/billing/membership-account";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Founding Families", robots: { index: false, follow: false } };
 const messages = new Map([
-  ["invalid", "We couldn’t use that code. Check it against your invitation. A code works once, and only for the person it was made for."],
+  ["invalid", "We couldn’t use that code. Check it against your invitation. Each code works once, for one account, and stops working after 60 days. If yours has already been used, email hello@keepwise.uk."],
   ["held", "We couldn’t finish that just now. Nothing has changed. Please try again in a few minutes, or email hello@keepwise.uk."],
 ]);
 

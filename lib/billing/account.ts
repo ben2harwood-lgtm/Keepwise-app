@@ -75,7 +75,13 @@ export async function accountExport(db: SupabaseClient, adult: AccessUser) {
     ...purchases.filter(p => p.refunded && !subscriptionIntents.has(p.id))
       .map(p => ({ intent_id: p.id, amount_pence: p.amount_pence, refunded_at: null })),
   ];
-  return { purchases, subscriptions, payments, refunds };
+  // Held for as long as the account is, whether or not invitations are open.
+  const founding = await db.from("kw_founding_grants").select("recipient_id,label,redeemed_at,ends_at,revoked_at").eq("recipient_id", adult.id);
+  if (founding.error || !Array.isArray(founding.data) || founding.data.some(row => row.recipient_id !== adult.id)) {
+    throw new Error("account_unavailable");
+  }
+  return { purchases, subscriptions, payments, refunds, founding: founding.data.map(row => ({
+    label: row.label, redeemed_at: row.redeemed_at, ends_at: row.ends_at, revoked_at: row.revoked_at })) };
 }
 
 /** Legacy one-off purchases: the same 14 days as every payment, to the end of the 14th UK day after the payment day. */

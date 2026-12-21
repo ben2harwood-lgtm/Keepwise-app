@@ -20,7 +20,9 @@ export async function POST(request: Request): Promise<Response> {
     const db = getDb();
     if (!db) return redirect("/founding?result=held");
     const { error } = await db.rpc("kw_redeem_founding", { adult: session.user.id, digest: foundingDigest(code) });
-    return redirect(error ? "/founding?result=invalid" : "/library");
+    // The database refuses every bad code with this one message. Anything else is our fault, not the code's.
+    if (error) return redirect(error.message === "founding_unavailable" ? "/founding?result=invalid" : "/founding?result=held");
+    return redirect("/library");
   } catch {
     return redirect("/founding?result=held");
   }

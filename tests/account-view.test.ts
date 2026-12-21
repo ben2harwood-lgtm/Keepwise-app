@@ -912,7 +912,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       payments: [{ ...sub().payments[0], paidAt: start, cancelInfoAt: start, periodEnd: end }] }));
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
-    expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
+    expect(html).toContain(`between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before each yearly renewal, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`);
   });
   it("separates the statutory end from the later payment promise", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0],

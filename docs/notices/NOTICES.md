@@ -34,7 +34,7 @@ calculation protects the extended period unless there is evidence of timely prov
 dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
 copy counts when saved. A later delivery can extend the commercial promise within the correction window.
 
-We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
+We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
 See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
 

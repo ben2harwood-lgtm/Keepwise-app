@@ -294,7 +294,7 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("not monitoring software, not emergency help");
     expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.text).toContain(`What you have bought: ${MEMBERSHIP_INCLUDES}`);
-    expect(r.text).toContain("about 30 days and again about 7 days before each renewal");
+    expect(r.text).toContain("between 30 and 8 days before each renewal, and again in the 7 days before it");
     expect(r.text).not.toContain("reached you after the day you paid");
     expect(r.text).not.toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     expect(r.html).not.toMatch(/<img|utm_/);

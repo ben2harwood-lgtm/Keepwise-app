@@ -11,7 +11,7 @@ import { legal, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimi
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
-import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
+import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
 import { MONTHLY_BILLING, offer } from "../offer";
 
 export { followingRenewal };
@@ -239,7 +239,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const acknowledged = !!wording && /does not apply/.test(wording) && !underDmcc(contract);
   const reminders = monthly
     ? `${MONTHLY_BILLING} ${MONTHLY_REMINDERS}`
-    : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
+    : `We email you ${yearlyReminderTiming("each renewal")}, with the date, the price and how to cancel.`;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];

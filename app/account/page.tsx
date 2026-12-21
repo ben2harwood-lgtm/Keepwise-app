@@ -66,7 +66,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp }: {
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
-    {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
+    {renews && canUpgrade && !storeApp && salesShown() && <Upgrade sub={sub} now={now} />}
     {!queued && state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
@@ -231,7 +231,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.</p>
+      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
       <h3>First Phone on this browser</h3>
       <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
       <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>

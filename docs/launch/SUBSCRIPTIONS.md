@@ -5,7 +5,7 @@ Ben approved the prices on 13 December 2026. Family Plus is annual only. Public 
 
 **AI review until revenue; solicitor review after revenue (Ben, 13 Dec)**
 
-The rules apply to subscription contracts made from **1 January 2027** ([SI 2026/1275](https://www.legislation.gov.uk/uksi/2026/1275/made), final guidance published 10 December 2026). Keep the original contract date for renewals.
+The rules apply to subscription contracts made from **1 January 2027** ([SI 2026/1365](https://www.legislation.gov.uk/uksi/2026/1365/made) starts the Act's rules and [SI 2026/1275](https://www.legislation.gov.uk/uksi/2026/1275/made) adds the cancellation rules, final guidance published 10 December 2026). Keep the original contract date for renewals.
 
 | Plan | ID | First payment and renewal | Test price setting | Stripe lookup key |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
 ## Renewal reminder emails
 
-KeepWise sends both reminders via the daily notices job. We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
+KeepWise sends both reminders via the daily notices job. We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
 Monthly Family reminders run in the seven days before every sixth renewal payment, counted from the contract.
 

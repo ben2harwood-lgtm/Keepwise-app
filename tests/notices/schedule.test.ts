@@ -17,7 +17,8 @@ vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
 vi.mock("../../lib/db", () => ({ getDb: () => null }));
 
 const { earlyDays, lateDays } = DEFAULT_WINDOWS;
-const timing = `about ${earlyDays} days and again about ${lateDays} days before`;
+const timing = `between ${earlyDays} and ${lateDays + 1} days before`;
+const last = `and again in the ${lateDays} days before it`;
 const runbook = readFileSync("docs/launch/SUBSCRIPTIONS.md", "utf8");
 const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
 vi.resetModules();
@@ -33,6 +34,7 @@ describe("one yearly renewal schedule", () => {
     const emails = renderToStaticMarkup(await EmailsPage({}));
     for (const line of [checkoutConfig("system").note, RENEWAL_REMINDER_LINE, renewalSummary(), offer.priceLine, terms, emails]) {
       expect(line).toContain(timing);
+      expect(line).toContain(last);
       expect(line).not.toMatch(/\b15[ -]days?\b|Stripe.{0,40}reminder/i);
     }
     expect(emails).toContain(`in the ${lateDays} days before a renewal`);
@@ -40,7 +42,7 @@ describe("one yearly renewal schedule", () => {
 
   it("keeps the runbooks and legal draft aligned and excludes a third Stripe reminder", () => {
     for (const doc of [runbook, notices, readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8")]) {
-      expect(doc).toContain(`${timing} each yearly renewal`);
+      expect(doc).toContain(`${timing} each yearly renewal, ${last}`);
       expect(doc).toContain("Keep Stripe’s upcoming-renewal and trial-ending emails off");
       expect(doc).not.toMatch(/\b15[ -]days?\b/i);
     }

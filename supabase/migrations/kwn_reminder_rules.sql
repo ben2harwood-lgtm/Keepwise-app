@@ -5,7 +5,7 @@
 -- the last renewal payment in each one: the 6th, 12th, 18th payment after the first, and so on. A contract made on
 -- 1 June needs one before 1 December and one before 1 June. The old rule (175 days since the last reminder)
 -- started at the first renewal and drifted onto the wrong payments.
--- Yearly is unchanged: about 30 days and about 7 days before each renewal.
+-- Yearly is unchanged: once 30 to 8 days before each renewal and once in the last 7 days.
 begin;
 
 -- Which renewal payment this is, counted from the contract: 1 for the first. Rounding to whole average months keeps

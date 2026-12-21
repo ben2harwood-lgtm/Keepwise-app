@@ -136,9 +136,12 @@ if (release === "r0m") it("signs in, redeems an invitation and opens the library
     expect(await page.locator("[data-member-home]").count()).toBe(1);
     expect(await visit("/founding")).toContain("Your free year is running");
     await visit("/account");
-    for (const path of ["/api/billing/checkout", "/api/billing/gift", "/api/account/membership", "/api/account/refund"]) {
+    for (const path of ["/api/billing/checkout", "/api/billing/gift"]) {
       expect((await post(path, {}, session)).status, path).toBe(404);
     }
+    expect((await post("/api/account/membership", { action: "upgrade" }, session)).status).toBe(404);
+    // Leaving stays open. This adult has nothing to cancel, so the page says it could not finish.
+    expect((await post("/api/account/membership", { action: "cancel" }, session)).headers.get("location")).toBe("/account?result=held");
 
     // The store-review address: no email, the fixed code from server settings, and no membership of its own.
     const flow = await post("/auth/request", { email: process.env.REVIEWER_EMAIL!, adult: "yes", next: "/library" }, "");

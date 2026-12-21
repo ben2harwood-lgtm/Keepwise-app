@@ -14906,6 +14906,166 @@
       "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
     },
     {
+      "id": "CLM-5513",
+      "wording": "Each code works once, for one account, and stops working after 60 days.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding clears the code on use and allows one grant per adult; expires_at is 60 days after it was made.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5514",
+      "wording": "If yours has already been used, email hello@keepwise.uk.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Shown only when the database refuses the code; tests/founding-route.test.ts.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5515",
+      "wording": "We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.",
+      "sources": [
+        "docs/notices/NOTICES.md"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/notices/schedule.ts builds the line from the windows the daily job uses; kwn_due_renewals and tests/notices/schedule.test.ts. The law asks for the period: DMCC Act 2024 s259(3) and Sch 23 para 10.",
+      "scope": "Yearly plans, on the terms, pricing, checkout, account and email pages and in the confirmation email.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5516",
+      "wording": "When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept.",
+      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Your free year.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5517",
+      "wording": "We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Feedback.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5518",
+      "wording": "We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote.",
+      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: Quotes.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5519",
+      "wording": "We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand.",
+      "scope": "Shown only while FOUNDING_FAMILIES=1. Heading: How long.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5520",
+      "wording": "When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/request/route.ts refuses a request without the tick and stores nothing about it.",
+      "scope": "Everyone with an account. Replaces a line that said the tick was kept.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5521",
+      "wording": "Your account page lets you download your email address and your free-year record.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "Shown while Founding Families is open and membership sales are not.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5522",
+      "wording": "If you have used a Founding Families invitation, it also includes your free-year record.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "The account download description.",
+      "owner": "KW-R0M",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-3421",
       "wording": "App stores now list AI chat apps alongside the games.",
       "sources": [

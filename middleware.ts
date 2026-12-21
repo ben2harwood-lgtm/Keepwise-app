@@ -58,7 +58,7 @@ function releaseResponse(request: NextRequest) {
   if (!accountPathAllowed(path, process.env.LAUNCH_ALL)) return notFound();
   if (isFreeSiteOnly() && !isFreeSitePath(path) &&
       !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
-  // Members, no checkout (r0m): every route that can start or change a payment is closed.
+  // Members, no checkout (r0m): every route that can start a purchase is closed.
   if (isMembersNoCheckout() && isSalesPath(path)) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
