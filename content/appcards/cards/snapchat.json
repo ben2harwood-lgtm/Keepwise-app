@@ -1,0 +1,54 @@
+{
+  "slug": "snapchat",
+  "name": "Snapchat",
+  "kind": "messaging",
+  "whatItIs": "Photo and video messages, Stories, a map of friends' locations and a built-in chatbot, My AI.",
+  "whoUsesIt": "Snapchat's minimum age is 13.",
+  "settings": [
+    {
+      "name": "Family Center",
+      "where": "Your own Snapchat profile, Settings, Family Center",
+      "what": "Your teen has to accept the invitation. You can see their friends list, who they have been chatting with (not the messages), average time per day by feature, and their contact, Story and location settings.",
+      "sources": ["snapchat-family-center"],
+      "basis": "source-only"
+    },
+    {
+      "name": "My AI replies",
+      "where": "Family Center",
+      "what": "You can stop My AI from replying to your teen.",
+      "sources": ["snapchat-family-center"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Ghost Mode on the Snap Map",
+      "where": "Snap Map settings on your teen's phone",
+      "what": "Ghost Mode hides their location from everyone. If they share it, they can choose specific friends.",
+      "sources": ["snapchat-family-center"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Who can contact them and see their Story",
+      "where": "Your teen's settings, shown in Family Center",
+      "what": "Check that only friends can contact them and see their Story. From Family Center you can also report an account confidentially for them.",
+      "sources": ["snapchat-family-center"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Who is on your friends list, and how do you know them?",
+    "Who can see where you are on the Snap Map?",
+    "What do you use My AI for, and what would you never tell it?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "snapchat-family-center",
+      "title": "Snapchat: Family Center for parents",
+      "publisher": "Snap Inc.",
+      "url": "https://parents.snapchat.com/family-center?lang=en-US",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/snapchat-family-center.mdx"
+    }
+  ]
+}
