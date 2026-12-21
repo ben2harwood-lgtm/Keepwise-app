@@ -204,7 +204,7 @@ const AGES_11_12: Activity[] = [{
     ] },
     { kind: "choice", title: "Someone is being picked on", lead: "Someone posts a picture of J in the chat. Don’t keep, save or forward J’s picture. What do you do?", cards: [{ from: "Someone in the chat (made up)", text: "lol look at this pic of J, add your best caption 🤣" }], options: [
       no("Add a caption, everyone else is", "Joining in makes it bigger, even as a joke."),
-      { label: "Take a screenshot of J’s picture to show a grown-up", outcome: "retry", feedback: "Don’t save the picture. Tell a grown-up what happened instead." },
+      { label: "Take a screenshot of J’s picture to show a grown-up", outcome: "retry", feedback: "Don’t save or share the picture. Tell a grown-up what happened instead." },
       ok("Tell a grown-up you trust what happened", "Yes. You can tell them without joining in or showing the picture."),
       ok("Message J privately to check they’re OK", "That’s kind. Telling a grown-up as well helps sort it."),
     ] },
@@ -213,7 +213,7 @@ const AGES_11_12: Activity[] = [{
       hmm("Ask your friend to delete it", "That’s a good start. You can still tell a grown-up, even if they delete it."),
       ok("Tell a grown-up what you saw", "Yes. It’s harder when it’s a friend, and telling a grown-up is still right."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save the picture, and I tell a grown-up I trust.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words: “If someone in a chat is being picked on, then I ...”", example: ["Example: “If someone in a chat is being picked on, then I don’t join in, I don’t save or share the picture, and I tell a grown-up I trust.”"] },
     end("check the group settings on your messaging app together."),
   ],
   mission: { title: "Group chat settings, together", steps: [
@@ -799,7 +799,7 @@ const ADULTS: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Aim: after this, you can start a talk calmly, keep it going when they close up, and put it right if you got it wrong.",
       "Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “You won’t be in trouble for telling me.”",
-      "That line is a promise about trouble, not about action. If a child is in danger, you still act.",
+      "That line is a promise about trouble, not about action. If a child is at risk, you still act. If they’re in danger now, call 999.",
       "You’ll try the hard moments next. You can get any of them wrong here. Nothing is stored.",
     ] },
     { kind: "choice", title: "“It’s nothing”", lead: "Your opener worked a little. But now they shrug and say, “It’s nothing.” You can see it isn’t. What do you say?", options: [
