@@ -3,7 +3,7 @@ import { EVENTS, JOURNEYS, type ActionId, type LifeEvent } from "./journeys";
 import { assignOwner, emptyHome, setReview, type HouseholdHomeState } from "./state";
 
 /** Who starts the first action. Folded in from the first action card (KW135, features/first-session). */
-export const STARTERS = { adult: "You", together: "Together" } as const;
+export const STARTERS = { adult: "You start it", together: "We do it together" } as const;
 export type Starter = keyof typeof STARTERS;
 
 /** True when nothing has been chosen or recorded yet, so the page opens on the first run. */
