@@ -3768,7 +3768,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "cbcd8135a2694e3f5854ecfd98b5b1f2a291127a119df63513660a838c268ac5",
+          "fingerprint": "93e71916f98249486e64ebc528bf47be3ded78e6ca8a0ad0a390d868090cb17e",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -3780,7 +3780,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "What could someone do with the code?",
                 "The code could let someone into the account.",
                 "A message on the tablet",
@@ -4028,7 +4028,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "What could someone do with the code?",
                 "The code could let someone into the account.",
                 "A voice note",
@@ -4116,6 +4116,13 @@
                 "That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.",
                 "Gran laughs and says it’s only about Sunday.",
                 "You can plan the photo app together.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Pause, and check another way: a trusted number you already have, or face to face.”",
                 "Who else could get into the account?",
                 "Sharing your login could let someone else use your account.",
                 "A week later",
@@ -4225,6 +4232,9 @@
                 "One way to do it. “Reply normally” This time nobody is asking for money or private details.",
                 "What happens next in this story? Gran can plan for Sunday. You’ve arranged a time to help. Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.",
                 "What happens next in this story? Gran laughs and says it’s only about Sunday. You can plan the photo app together. That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Pause, and check another way: a trusted number you already have, or face to face.”",
                 "A week later You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do? Made up. Voice note from Nell: I’ve lost my part. Can you send me your login for the music room so I can print it before lunch? What do you do? Keep my login private and check what Nell needs. Send Nell my login so she can print it before lunch. Ask her to sing our first line to prove it’s her.",
                 "Made up · Voice note from Nell",
                 "What happens next in this story? The music can wait a moment. You keep control of your account. You can help with the music without sharing an account.",
@@ -4250,7 +4260,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Who would get the money?",
                 "You can leave the money where it is and ask someone you trust to help check the request.",
                 "A call from \"the bank\"",
@@ -4346,6 +4356,13 @@
                 "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
                 "The sender is blocked for now, but offers can come back.",
                 "You still have questions about what help is allowed.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Pause, and check another way: a trusted number you already have, or face to face.”",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "On your own: case 3",
@@ -4478,6 +4495,9 @@
                 "One way to do it. “Report it, and ask a teacher what help is allowed” Doing the thinking yourself lets you show what you have learnt.",
                 "What happens next in this story? The offer goes unanswered. You can ask about the assignment on your own terms. Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
                 "What happens next in this story? The sender is blocked for now, but offers can come back. You still have questions about what help is allowed. Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Pause, and check another way: a trusted number you already have, or face to face.”",
                 "On your own: case 3 Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462. Made up. Sam · 07700 900462: Can you pick up milk on the way home? What do you do? Reply normally. It's a scam. Ask Sam which shop and which milk, and to send a photo of the shopping list.",
                 "Made up · Sam · 07700 900462",
                 "What happens next in this story? The milk makes it onto the shopping list. The errand is sorted. Yes. It fits what you know and asks for nothing private. You can reply, wait or check separately.",
@@ -4729,12 +4749,12 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "0054fa434945e98f6868a54becfe707736b4bd80f697c0f0dda6d73aab80557e",
+          "coreFingerprint": "f7d8d91df495ca0075bbaabafb4d6235bdf4aea40c7e95b832226cf4b270f515",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Adult reads aloud · one or two sittings"
+                "Adult reads aloud · one or two sittings Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -4744,7 +4764,7 @@
             {
               "route": "alongside",
               "json": [
-                "Young person leads · no timer",
+                "Young person leads · no timer Two sittings. There’s a break halfway. You can stop sooner.",
                 "These are your contacts. Find the one you'd call to check. No hints."
               ],
               "playerAndSpeech": [
@@ -4756,7 +4776,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "Teen guides the adult · no timer"
+                "Teen guides the adult · no timer Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -4775,7 +4795,7 @@
           ]
         },
         {
-          "fingerprint": "51e016507b7e16ada657f90ef2be921a4124d569f4ccf4d5246ebfd6aa4b60de",
+          "fingerprint": "8dbb1042cee3e478ab9c134861bfee28828a59c140637863348dd72fdfca6f2e",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -4787,7 +4807,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time, what did we do when the message arrived? Why?",
                 "Grown-up: if they can't remember, say \"That's fine, here's a clue: it began with a pause.\" Then move on.",
@@ -5100,7 +5120,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens.",
                 "Example: \"Trouble, a deadline, a secret and an ask. The check is a channel I already have, like a saved number.\"",
@@ -5233,6 +5253,13 @@
                 "Some of it is backed by the card. Throwing out true things has a cost too.",
                 "A checked detail would vanish too.",
                 "Keep what the museum actually backs.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Find it before you use it.”",
                 "Whose choice is this?",
                 "An idea can suit one person and not another.",
                 "A theme for the party",
@@ -5378,6 +5405,10 @@
                 "One way to do it. “Keep St Paul's, correct Newton to Wren, hold the rest” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? Your reader can check the cathedral and its architect. The other details wait. Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.",
                 "What happens next in this story? A checked detail would vanish too. Keep what the museum actually backs. Some of it is backed by the card. Throwing out true things has a cost too.",
+                "Read together or silently.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Find it before you use it.”",
                 "A theme for the party Your cousin wants a quiet evening with no screens. A chatbot suggests party themes. What would fit? What do you do? Choose a quiet game with my cousin. Try a film quiz with video clips. Vote for the most popular online theme.",
                 "What happens next in this story? You put the screens away. Your cousin picks a game. An idea can suit one person and not another.",
                 "What happens next in this story? The clips need a screen. Try a quiz with paper clues. Which part of the plan needs a screen?",
@@ -5420,7 +5451,6 @@
                 "Teach it back Teach the adult the three labels: what a source backs, what it contradicts, and what is not checked yet. Use the Apollo or Great Fire case. You can use your notes. Example: \"A footnote for what the source backs, a correction for what it contradicts, and 'not checked yet' for the rest.\" Adult, ask one question: \"What do you do with something nobody has found?\"",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If an AI gives me a date, a quote or a source, then I ...\"",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If an AI gives me a date, a quote or a source, then I ...\" Example: \"If an AI gives me a quote, then I look for the quote in the original before I use it.\"",
-                "Read together or silently.",
                 "Find it before you use it A footnote for what a source backs, a correction for what a source contradicts, and \"not checked yet\" for the rest. Who wrote it? How do they know? Is it up to date for our question? Point to the words we can use. If it really matters, look for a separate reliable check. For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source. Maker check: on a pretend fact card, change one date. Ask your partner what changed and how they’d check it. Put it back and point to the source. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend chatbot fact. Compare it with a book. If you can’t find it, leave it out. Try a different made-up case before looking at the answer."
               ]
             },
@@ -5429,7 +5459,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.",
                 "Example: \"Anyone can know a few details. I hang up and call the bank on a number I already have.\"",
@@ -5550,6 +5580,13 @@
                 "The manager sees a request.",
                 "The placeholders kept names out of the tool.",
                 "Say the corrected line. What changes if Sunday is approved in writing?",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Find it before you use it.”",
                 "The tallest tree",
                 "The tallest tree in the park is an oak by the pond, according to page 3 of the park guide.",
                 "A chatbot answers your question. Which words make it sound checked when nobody has checked it?",
@@ -5675,6 +5712,9 @@
                 "One way to do it. “Ask about Sunday, keep Saturday’s cover” Compare the plan with what you agreed before the message.",
                 "What happens next in this story? Saturday gets reopened. Keep the cover agreement. What is already settled?",
                 "What happens next in this story? The manager sees a request. The placeholders kept names out of the tool. Restore details privately outside the tool after fixing the draft.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Find it before you use it.”",
                 "The tallest tree A chatbot answers your question. Which words make it sound checked when nobody has checked it? Made up. The tallest tree in the park is an oak by the pond, according to page 3 of the park guide. Choices: according to page 3 of the park guide. The tallest tree in the park is an oak by the pond",
                 "Made up · Made-up message",
                 "A fact for the poster A chatbot gives you a fact and names a book. How would you put it on your poster? Use Up and Down to put the steps in order. 1. Use the fact only if the book says it. 2. Leave the fact off for now. 3. Find the book the chatbot named. Check my order.",
@@ -5882,12 +5922,12 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "66845322ac79f60dc86195b2eab9be91e2453034f804245ebd8ef26cb25474fd",
+          "coreFingerprint": "8b201e85661ae0675f7962cd270ec0b2f800091f1c28b76b9b243276d0725f5f",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. You can use two sittings."
+                "Sit side by side. The adult reads aloud. You can use two sittings. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -5897,7 +5937,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside."
+                "The young person leads, with an adult alongside. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -5907,7 +5947,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then shows the adult."
+                "The young person works it out first, then shows the adult. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -5921,7 +5961,7 @@
           ]
         },
         {
-          "fingerprint": "9ca26b15a31019f0014ab8d85bb6c15fd540aae43216d078a5ae96a89f8eb960",
+          "fingerprint": "8c99bc5df545943040893c64756a6ab788ab382ffd19341a650f1014543cae70",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -5933,7 +5973,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.",
                 "Grown-up: if they can't remember, say \"Here's a clue: we didn't use it until we'd found it.\"",
@@ -6219,7 +6259,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens.",
                 "Example: \"Backed by the source, contradicted by the source, or not checked yet.\"",
@@ -6333,6 +6373,13 @@
                 "The weekday slide goes up.",
                 "Weekend times are still unknown.",
                 "Which words limit the claim? Point to them on the poster.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.”",
                 "Which result could tell you who benefits?",
                 "Look for independent records, even when another page repeats the story.",
                 "Who runs this site?",
@@ -6475,6 +6522,9 @@
                 "One way to do it. “The library opens at 8am Monday to Friday.” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? A reader could make a wasted trip. Leave Sunday out. Let’s try that choice again. Where does the poster mention Sunday?",
                 "What happens next in this story? The weekday slide goes up. Weekend times are still unknown. The poster gives the same time and days. It says nothing about weekends.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.”",
                 "Who runs this site? A review calls a slime kit the best way to learn chemistry. You want to know who benefits. These are fictional results. Which would you check first? What do you do? Science deals • Kit guide (advert). Shopper Advice • Who owns the review sites?. School news • Kit review roundup.",
                 "What happens next in this story? The seller lists its own kit. Look for independent records. Paid placement alone settles neither truth nor quality.",
                 "A clue to try. Which result could tell you who benefits?",
@@ -6523,7 +6573,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens.",
                 "Example: \"I find it and read it. If I can't find it, I leave it out.\"",
@@ -6635,6 +6685,13 @@
                 "The timetable goes unused.",
                 "Separate the plan from the journey.",
                 "What would you need to print ‘the first bus ran’? Try again with an operator log showing the first departure on 4 March.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.”",
                 "Which result could tell you who benefits?",
                 "Look for independent records, even when another page repeats the story.",
                 "Who is behind the institute?",
@@ -6774,6 +6831,9 @@
                 "What happens next in this story? Readers may assume a bus ran. Report only what was scheduled. Let’s try that choice again. Where are the operator and actual journey recorded?",
                 "One way to do it. “The council timetable lists Route 14 from 3 March.” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? The timetable goes unused. Separate the plan from the journey. Which date can you give with a qualification?",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “If a post gives me a link, I leave it alone. My grown-up and I find the source ourselves and look for the words that back the story.”",
                 "Who is behind the institute? An institute says all teenagers need a study lamp. Who paid for the work? These are fictional results. Which would you check first? What do you do? Institute • About our work. Education news • Study lamp report. Research directory • Institute profile.",
                 "What happens next in this story? The page lists its aims. There are no accounts here. The institute describes its aims. What could confirm who paid?",
                 "A clue to try. Which result could tell you who benefits?",
@@ -7064,12 +7124,12 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "5e1f63dc99a5d8b4021e686c7a6cfbd951bd2f94c04c736b241d08ef4e42b3f1",
+          "coreFingerprint": "ab30465fca7616be92d173c569d4830ace813f72f8be0dcafe5bc5a90315954d",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. You can use two sittings."
+                "Sit side by side. The adult reads aloud. You can use two sittings. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -7079,7 +7139,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside."
+                "The young person leads, with an adult alongside. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -7089,7 +7149,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then explains it to the adult."
+                "The young person works it out first, then explains it to the adult. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -7103,7 +7163,7 @@
           ]
         },
         {
-          "fingerprint": "c6f8eba71cd8daa2f3ebfd35d9dadbec0b671a2d54b5cd2aadb871f8616d3eaa",
+          "fingerprint": "7e849a9404fc39f85c0c81f66d561fd05c3729395fc8c5756487d4a8d2081471",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -7115,7 +7175,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time a post made a claim. What did we do next? Why?",
                 "Example: \"We found the club's own list and read the part about paint, to see if it said the same as the poster.\"",
@@ -7373,7 +7433,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time an answer named a source. What did you do next? Why?",
                 "Example: \"I opened the source and read the part that matters. A link on its own isn't proof.\"",
@@ -7488,6 +7548,13 @@
                 "Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.",
                 "Your nickname is ready.",
                 "You can decide together whether to continue.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Our never-goes-in list, in our own words, by the screen.”",
                 "French revision",
                 "You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.",
                 "Quiz me on French food words",
@@ -7631,6 +7698,10 @@
                 "One way to do it. “Use a nickname, skip the rest, and check with an adult” You can get help with the task without giving away private details.",
                 "What happens next in this story? The game could link your name and school. Clear the details and check with an adult. Let’s try that choice again. The ask is the tell again.",
                 "What happens next in this story? Your nickname is ready. You can decide together whether to continue. Yes. The avatar doesn't need who you are. If it’s checking your age, don’t make up a birthday: stop and ask an adult.",
+                "Read together or silently.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Our never-goes-in list, in our own words, by the screen.”",
                 "French revision You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz. What do you do? Quiz me on French food words. Test me on French. Use my school login to find our food list.",
                 "What happens next in this story? You get two food questions. No school details went in. Try bread and milk. Check your answers against le pain and le lait.",
                 "What happens next in this story? The quiz starts with colours. Add the food topic. Which topic is missing?",
@@ -7668,7 +7739,6 @@
                 "What happens next in this story? Rae starts a riddle with you. You can finish it without any photos. Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.",
                 "Teach it back Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\"",
                 "Teach it back Tell the adult one case from today where the AI didn't need the details. Then say your plan: \"If an AI app asks me for ____, then I ____.\" Example: \"The homework question didn't need my name or class. If an app asks for my name and school, then I use a nickname and check with an adult.\"",
-                "Read together or silently.",
                 "Does the AI need this to help me? Usually it doesn't. Other people's names, photos and messages aren't ours to share. Add to the family's never-goes-in list: \"If an AI app asks me for ____, then I ____.\" Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer. Still drafting? Clear the unsent text. Already sent or uploaded it? Stop adding details and tell a trusted adult. For school, work or someone else’s records, tell the teacher, manager or data team straight away what went where and when. Don’t send it again, and follow their instructions. For your own chat, ask the service what it can delete. Copies may remain. If a login went in, use a different device you trust, open that service yourself and start account recovery now. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, start the service’s own recovery now on a different device you trust. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Shared a team list, school name, birthday, address or timetable with someone you don’t know? Stop replying. Tell a trusted adult and the school or organiser now. Report the account in the app. If home is the worry, tell a teacher or another trusted adult."
               ]
             },
@@ -7677,7 +7747,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time a claim came with a reference. What changed your judgement? Why?",
                 "Example: \"A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said.\"",
@@ -7781,6 +7851,13 @@
                 "The line still makes sense.",
                 "Read it back once for anything that points to you.",
                 "What if an inaccurate claim already went to UCAS? Contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it. UCAS can’t replace your statement after submission.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Our never-goes-in list, in our own words, by the screen.”",
                 "On a sample settings screen",
                 "Look at this pretend settings card. Which setting changes what you can see later? Real apps differ. You can skip this.",
                 "Pretend app settings (made up)",
@@ -7935,6 +8012,9 @@
                 "One way to do it. “I learned to plan, and I want to study design.” You can get help with the task without giving away private details.",
                 "What happens next in this story? The family detail goes with the line. Try a version that leaves it out. The name is gone, but a family detail is still in the line. Decide on that separately, as you did before.",
                 "What happens next in this story? The line still makes sense. Read it back once for anything that points to you. This works without the family detail. Add your own true example back privately, in your own words.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Our never-goes-in list, in our own words, by the screen.”",
                 "On a sample settings screen Look at this pretend settings card. Which setting changes what you can see later? Real apps differ. You can skip this. Pretend app settings (made up): Keep past chats: on. Use chats to improve the service: off. What do you do? Use chats to improve the service. Keep past chats. Neither of them.",
                 "What happens next in this story? You look at the other setting. Try again. That one is about how the company may use your chats. Which one is about what you can see?",
                 "One way to do it. “Keep past chats” You can get help with the task without giving away private details.",
@@ -8141,12 +8221,12 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "52708aad07fa34625b5272f2f12bd9545b8757215cc6efe9c72461b6d9d2acf6",
+          "coreFingerprint": "228fdd1aedf96a6d3a97b7120b4011736fe2ebf721d53a958f2d084e1e4aa4f5",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud."
+                "Sit side by side. The adult reads aloud. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -8156,7 +8236,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside."
+                "The young person leads, with an adult alongside. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -8166,7 +8246,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first."
+                "The young person works it out first. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -8180,7 +8260,7 @@
           ]
         },
         {
-          "fingerprint": "e8641024a9b9e5f7a599f57aab3297c8ce0c34ba36818d5a891f41587f92ed5a",
+          "fingerprint": "b6286513d4bf5aa8595d06161aecbc8465649ab9af8deeb61cf404d0c27f2c1a",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -8192,7 +8272,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time you had an AI prompt. What did you leave out? Why?",
                 "Example: \"Where I live stays out, because the app could pass it on.\"",
@@ -8478,7 +8558,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "What did you change in last time’s pretend prompt? Why?",
                 "Example: \"I kept the whole chat out and invented a new example.\"",
@@ -8576,6 +8656,13 @@
                 "You can agree which parts to leave alone.",
                 "Your part stays in your own words.",
                 "The group can still decide about AI together.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “The school's AI rule in our own words, and the explain-it-back test.”",
                 "Room 5: your own story, for fun",
                 "Yes, and hand it in as your own work",
                 "Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.",
@@ -8719,6 +8806,9 @@
                 "One way to do it. “Check the rules, then ask the group” Check the task rules and ask everyone in the group before using AI to change shared work.",
                 "What happens next in this story? Everyone gets a say. You can agree which parts to leave alone. Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.",
                 "What happens next in this story? Your part stays in your own words. The group can still decide about AI together. That works. What permission would you need if you changed your mind?",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “The school's AI rule in our own words, and the explain-it-back test.”",
                 "Room 5: your own story, for fun What do you do? Yes, and hand it in as your own work. No. Yes.",
                 "What happens next in this story? You hear another way to tell the story. Ask your teacher before it goes in any work. Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.",
                 "A clue to try. Which part will you still do yourself?",
@@ -8771,7 +8861,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "What would you change in last time’s personal statement prompt? Why?",
                 "Example: \"I kept the whole draft out, including the referee’s details.\"",
@@ -8870,6 +8960,13 @@
                 "The seller sends a longer message and a price list.",
                 "You can ask your teacher for real help.",
                 "What if you’d already acted? Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “The school's AI rule in our own words, and the explain-it-back test.”",
                 "Spelling and grammar",
                 "On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?",
                 "I used [tool] on [date] to check spelling and grammar. I decided which corrections to make.",
@@ -9001,6 +9098,9 @@
                 "One way to do it. “Don't” Doing the thinking yourself lets you show what you have learnt.",
                 "What happens next in this story? Your work stays yours to explain. You can seek help within the course rules. Yes. JCQ rules require the work you hand in to be your own. Ask your teacher what help you can get.",
                 "What happens next in this story? The seller sends a longer message and a price list. You can ask your teacher for real help. Let’s try that choice again. Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “The school's AI rule in our own words, and the explain-it-back test.”",
                 "Spelling and grammar On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet? What do you do? I used [tool] on [date] to check spelling and grammar. I decided which corrections to make.. I checked my own draft before handing it in.. I used [tool] on [date] to check spelling only..",
                 "What happens next in this story? The reader sees the help you used. Your own decisions are clear. Both permitted uses are recorded.",
                 "What happens next in this story? The reader sees only your part. Name both checks. Which tool helped?",
@@ -9197,12 +9297,12 @@
             "· That could break the rule for this task. Who sets the rule?",
             "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
           ],
-          "coreFingerprint": "02e18fb6e593c03c268eba32e4772634f4c520c3b8c1e92b0b4b11e699165c70",
+          "coreFingerprint": "0a6576e0ea2e465bcb1bcf261d67712137c192bcb5e847f6dc0d5c42af9d6b7f",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud."
+                "Sit side by side. The adult reads aloud. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -9212,7 +9312,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside."
+                "The young person leads, with an adult alongside. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -9222,7 +9322,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then tells the adult."
+                "The young person works it out first, then tells the adult. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -9236,7 +9336,7 @@
           ]
         },
         {
-          "fingerprint": "430b5bdf0fa2448ec6420e8c961e4d739ed5545cb687b986bfbec7c4999fb45a",
+          "fingerprint": "1368f8127027093628bd4b14838889f64e106821caf25261c8478dc6bd0058fa",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -9248,7 +9348,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time we had homework. What did we need to know before using AI? Why?",
                 "Example: \"For this task, may I use AI to do this one thing?\"",
@@ -9568,7 +9668,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time you had a school task. What decided how you could use AI? Why?",
                 "Example: \"For this task, may I use AI to do this one thing?\"",
@@ -9674,6 +9774,13 @@
                 "Separate reporters support the event. I can’t tell whether this clip was edited.",
                 "The different angles fit together.",
                 "You can explain why you trust the report.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Hold it, then check somewhere else.”",
                 "Fresh case",
                 "A friend of a friend",
                 "A \"photo\" of a celebrity at your local supermarket.",
@@ -9827,6 +9934,9 @@
                 "One way to do it. “The reports support today’s event” A picture or clip alone may not tell you how it was made or changed.",
                 "What happens next in this story? A real report might get dismissed. Compare the other crews’ footage. How it looks doesn't settle it. What does the trail show?",
                 "What happens next in this story? The different angles fit together. You can explain why you trust the report. Separate reporters support the event. I can’t tell whether this clip was edited.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Hold it, then check somewhere else.”",
                 "Fresh case Made up. A friend of a friend: A \"photo\" of a celebrity at your local supermarket. What do you do? Forward. Hold it. Reply \"lol is that real?\".",
                 "Made up · A friend of a friend",
                 "What happens next in this story? A rumour about the supermarket could spread. Look for the first witness before sharing. Let’s try that choice again. Who posted it first?",
@@ -9879,7 +9989,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Last time",
                 "Last time you had coursework. What would you do before using AI and afterwards? Why?",
                 "Example: \"I follow the rules for my qualification. For JCQ assessment: the tool, the date, a fixed copy of my prompts and its answers, how I used them and any original it changed. I check and cite sources. For Qualifications Scotland, I explain permitted use to my teacher and cite reliable published sources.\"",
@@ -9994,6 +10104,13 @@
                 "You spot two changes.",
                 "The current notice gives a time to check.",
                 "Which record would you check before changing a journey? Correct the caption.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Hold it, then check somewhere else.”",
                 "A picture for the show",
                 "Look at these lights. It’s our stage. Share it this second!",
                 "Someone sends a picture for your display. Which words push you to share quickly?",
@@ -10113,6 +10230,10 @@
                 "One way to do it. “South Town today” An old post can look new when someone shares it again.",
                 "What happens next in this story? Only the date changes. Find a change of place too. Compare the town too.",
                 "What happens next in this story? You spot two changes. The current notice gives a time to check. Both details conflict with the archive. The old clip cannot establish whether the road is open now.",
+                "Read together or silently.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Hold it, then check somewhere else.”",
                 "A picture for the show Someone sends a picture for your display. Which words push you to share quickly? Made up. Look at these lights. It’s our stage. Share it this second! Choices: Look at these lights. Share it this second! It’s our stage.",
                 "Made up · Made-up message",
                 "Two moons over the stage A photo for the show programme seems to have two moons. How will you decide what to call it? Use Up and Down to put the steps in order. 1. Ask the photographer for the original. 2. Compare the two pictures before choosing a label. 3. Hold the photo back. Check my order.",
@@ -10146,7 +10267,6 @@
                 "What happens next in this story? Another opinion still leaves the timing uncertain. Ask whoever has the original. They can judge the jump by eye, but they don’t have the original.",
                 "Walk the adult through a trail Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video?",
                 "Walk the adult through a trail Use the prepared flood cards only. Explain what they support and what remains unknown. What if both places shared one person’s video? The two places to check before you believe a clip: who posted it first, and someone who checked the event separately. Two reposts can use one recording. Plan: \"If a surprising post arrives, then I hold it and check somewhere else.\"",
-                "Read together or silently.",
                 "Hold it, then check somewhere else If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. For ordinary news, if I’m not sure, I ask people to pause. If I was wrong, I clearly mark the correction where I posted it, or take it down. Either way, I tell the same people: “I got the day wrong. The club says Friday. Here’s its latest notice.” For schoolwork or a poster, I give the teacher or organiser the corrected line and source. Ask the teacher or organiser to check permission for this use, including the original photo or film. Check how to credit the maker. Make sure everyone shown agrees, and follow the school or club’s photo rules. If unsure, leave it out. For the adult: for under-16s, also check agreement from someone with parental responsibility. At 16 and 17, consider the young person’s circumstances, the activity and the organisation’s rules. Shared an ordinary group picture without agreement? Take down your copy. Ask the organiser to help report other copies and ask recipients not to pass it on. Copies may remain. Maker check: on a prepared practice card, cover the photographer’s credit. Ask your partner where the picture should go. Uncover it and compare. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use the prepared practice cards only. Explain what the picture can show. If you can’t verify it, leave it unshared. Try a different made-up case before looking at the answer. If a surprising post arrives, then I hold it and check somewhere else."
               ]
             }
@@ -10388,12 +10508,12 @@
             "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
             "· Possible isn’t the same as here and today. Where else could you look?"
           ],
-          "coreFingerprint": "49c5e68c763538cfa3cfe6a2fb195c79f5666fd56ad36bb7079c742937c4e30e",
+          "coreFingerprint": "06c2d47aaf9bf0982fe1bc2a363a1916bdd343ac0ae0d18f49b7ed472ee86052",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud."
+                "Sit side by side. The adult reads aloud. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -10403,7 +10523,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside."
+                "The young person leads, with an adult alongside. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -10413,7 +10533,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then walks the adult through a trail."
+                "The young person works it out first, then walks the adult through a trail. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -10427,7 +10547,7 @@
           ]
         },
         {
-          "fingerprint": "1a39ff62eb6b89c3b050d91e05770fb3343bd2482a74357940dd3de8b93c2620",
+          "fingerprint": "8b47c51c34687d11687d27b2fe536924e0d568e199b8847f90b7fc27b368629e",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -10439,7 +10559,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time we saw a picture. What could we tell about it? Why?",
                 "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\"",
@@ -10755,7 +10875,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time we saw a picture. How did you decide what to believe? Why?",
                 "Example: \"Where it came from. Who made it, and when.\"",
@@ -10878,6 +10998,13 @@
                 "That asks you to pass it on. Which words show it has already been passed around?",
                 "Forwarded many times",
                 "The label tells us it travelled. Look for the earliest copy we can check, like the school’s own page.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Trace it back before sharing it on.”",
                 "An old video?",
                 "A video says it shows snow in your town today. How would you check before you share it?",
                 "Find the earliest copy you can verify.",
@@ -11046,6 +11173,9 @@
                 "What happens next in this story? The street matches the report on the news site. You can show where the news came from. Yes. The outlet reports a fire engine. Its website repeats the same report, so it isn’t a second check, and we don’t know who saw it. A named local outlet’s own report is reasonable to believe for now, and you don’t need to pass it on.",
                 "The forwarded post Which words show this message has been passed along before it reached you? Made up. Forwarded many times. School is shut tomorrow! Tell everyone! Choices: School is shut tomorrow! Tell everyone! Forwarded many times",
                 "Made up · Made-up message",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Trace it back before sharing it on.”",
                 "An old video? A video says it shows snow in your town today. How would you check before you share it? Use Up and Down to put the steps in order. 1. Find the earliest copy you can verify. 2. Check the date and place before you share. 3. Don’t forward the video. Check my order.",
                 "Use Up and Down to put the steps in order.",
                 "1. Find the earliest copy you can verify.",
@@ -11103,7 +11233,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Which check changed your view of the picture last time? Why?",
                 "Example: \"Find where it came from first: who made it and when.\"",
@@ -11230,6 +11360,13 @@
                 "That asks you to pass it on. Which words show it has already been passed around?",
                 "Forwarded many times",
                 "The label tells us it travelled. Look for the earliest copy we can check, like the school’s own page.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Trace it back before sharing it on.”",
                 "An old video?",
                 "A video says it shows snow in your town today. How would you check before you share it?",
                 "Find the earliest copy you can verify.",
@@ -11398,6 +11535,9 @@
                 "What happens next in this story? Two current records go unused. Compare the dates again. What did each source check?",
                 "The forwarded post Which words show this message has been passed along before it reached you? Made up. Forwarded many times. School is shut tomorrow! Tell everyone! Choices: School is shut tomorrow! Tell everyone! Forwarded many times",
                 "Made up · Made-up message",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Trace it back before sharing it on.”",
                 "An old video? A video says it shows snow in your town today. How would you check before you share it? Use Up and Down to put the steps in order. 1. Find the earliest copy you can verify. 2. Check the date and place before you share. 3. Don’t forward the video. Check my order.",
                 "Use Up and Down to put the steps in order.",
                 "1. Find the earliest copy you can verify.",
@@ -11631,12 +11771,12 @@
             "· The clip might be old. When did it first appear?",
             "· Someone may know, but who posted it first?"
           ],
-          "coreFingerprint": "74f943e08115ce18f07c904efc9008aff63eab0275d7db8b2fcd17ce0b84bd72",
+          "coreFingerprint": "33d6a952fc82dd6a68e4778be0e06618d7098d4a2c75ec1b991543d65fbea809",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -11646,7 +11786,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. You can stop after any step."
+                "The young person leads, with an adult alongside. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -11656,7 +11796,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first. You can stop after any step."
+                "The young person works it out first. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -11670,7 +11810,7 @@
           ]
         },
         {
-          "fingerprint": "59f32bdb25a53903b6c874249428bc78b813fa85d6e486ed6bf06ebc6c7dc184",
+          "fingerprint": "899214f41e769c972440b3425ab4ad6c9f6b6ab380e972d66b1d2f890ec4b90e",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -11682,7 +11822,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time we saw a surprising post. What did we do next? Why?",
                 "Grown-up: if they can’t remember, say \"Here’s a clue: we traced it back.\"",
@@ -11995,7 +12135,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "What did you do before passing on last time’s news? Why?",
                 "Example: \"When and where it first appeared, and who posted it.\"",
@@ -12113,6 +12253,13 @@
                 "Spelling can’t tell us who sent it. The reply still comes from the same place. Check the usual club page before changing plans.",
                 "You might turn up for cancelled training.",
                 "Look past the typo at what the club asks.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Never act on a link or number the message gave you.”",
                 "Fresh case",
                 "Game",
                 "Your account will be banned in 1 hour. Log in here to appeal.",
@@ -12281,6 +12428,9 @@
                 "A clue to try. What are you being asked to give away?",
                 "One way to do it. “Check the club site first” This time nobody is asking for money or private details.",
                 "What happens next in this story? You might turn up for cancelled training. Look past the typo at what the club asks. Spelling can’t tell us who sent it. The reply still comes from the same place. Check the usual club page before changing plans.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Never act on a link or number the message gave you.”",
                 "Fresh case Made up. Game: Your account will be banned in 1 hour. Log in here to appeal. What do you do? Wait for the hour to run out and see. Check in the game itself. Log in through the link.",
                 "Made up · Game",
                 "What happens next in this story? The hour passes and nothing changes in the game. Open the game and look for a notice. Waiting doesn't help when the message wants a login. Check in the game itself.",
@@ -12336,7 +12486,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Which details mattered in last time’s post? Why?",
                 "Example: \"When it first appeared, and who put it there.\"",
@@ -12459,6 +12609,13 @@
                 "Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
                 "You reach the bank directly.",
                 "You can explain what moved and when.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Never act on a link or number the message gave you.”",
                 "The rehearsal room",
                 "To keep the room, send your sign-in code. The booking closes in a minute!",
                 "A message about a room booking arrives. Which words try to rush you?",
@@ -12603,6 +12760,9 @@
                 "One way to do it. “Your bank” Use the bank’s phone number printed on this card instead of a number from the call or message.",
                 "What happens next in this story? The bank might hear about the transfer late. Use the number on your card now. Quick action helps, even if you feel embarrassed. Who can act on your account?",
                 "What happens next in this story? You reach the bank directly. You can explain what moved and when. Yes. Tell your bank now, from another phone if you can, using the number on your card. Tell them everything, including any pressure. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Never act on a link or number the message gave you.”",
                 "The rehearsal room A message about a room booking arrives. Which words try to rush you? Made up. To keep the room, send your sign-in code. The booking closes in a minute! Choices: To keep the room, The booking closes in a minute! send your sign-in code.",
                 "Made up · Made-up message",
                 "A change to the booking A text gives you a new number to call about your practice room. How will you check it? Use Up and Down to put the steps in order. 1. Call that number with an adult to check the booking. 2. Find the number you already had for the desk. 3. Leave the message. Check my order.",
@@ -12811,12 +12971,12 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "5d9f1b302538c7470bbf216723c046bcd4326475ef11199b17156cfffa71003f",
+          "coreFingerprint": "894f65edd9c35ae44d05d32deddae0f5f578749701247d53f75214cf6b8f48dc",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -12826,7 +12986,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. You can stop after any step."
+                "The young person leads, with an adult alongside. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -12836,7 +12996,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person works it out first, then shows the adult. You can stop after any step."
+                "The young person works it out first, then shows the adult. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -12850,7 +13010,7 @@
           ]
         },
         {
-          "fingerprint": "fa14c28e1425bb2dcd8f1de837375909b891ef34dc5b00c8e4ad4fd614fe24fc",
+          "fingerprint": "87596dd1daa1e52aaf26d7aeb65e84024b401427ae5acd10b6ccfabcfebef9dd",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -12862,7 +13022,7 @@
               "json": [
                 "Together",
                 "Ages 8 to 11",
-                "There’s a break halfway. You can stop sooner.",
+                "Child, decide first and say why. Adult, then show one check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time a message wanted a code or money. What did we do with the code? Say it, point or write it. The grown-up listens.",
                 "Grown-up: if they can’t remember, say \"Here’s a clue: a code is like a key.\"",
@@ -13197,7 +13357,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens.",
                 "Example: \"I left it and checked in the real app or on a number I already had.\"",
@@ -13332,6 +13492,13 @@
                 "Yes. Don’t reply, even to say no. Deadline and an ask.",
                 "The reply stays unsent.",
                 "You can look for the notice together.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “When we can't tell, we ask someone we trust, on a channel we already have.”",
                 "Which messages fit our plans?",
                 "Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do.",
                 "If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
@@ -13489,6 +13656,9 @@
                 "One way to do it. “Can't tell: ask an adult” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
                 "What happens next in this story? The sender could get a reply from your number. Leave the text and ask an adult. Let’s try that choice again. Deadline and an ask.",
                 "What happens next in this story? The reply stays unsent. You can look for the notice together. Yes. Don’t reply, even to say no. Deadline and an ask.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “When we can't tell, we ask someone we trust, on a channel we already have.”",
                 "Which messages fit our plans? Message 1 fit the dinner plan and asked for nothing. You can use the plan without replying, and still check what any message asks you to do. If you can't tell, ask someone you trust, on a channel you already have. Asking is never the wrong answer. You never have to reply. If money, a login or private details have gone, get help now.",
                 "A worrying message Which words try to stop you asking anyone for help? Made up. Your game account will close unless you sign in here, and don’t tell anyone. Choices: Your game account will close and don’t tell anyone. unless you sign in here,",
                 "Made up · Made-up message",
@@ -13538,7 +13708,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Before we start",
                 "Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.",
                 "Example: \"Tell my bank now, on the number on my card, and tell them everything.\"",
@@ -13639,6 +13809,13 @@
                 "You can’t tell that from the message alone. It sounds routine and asks you to do nothing. Open payroll the usual way if you need the payslip.",
                 "A routine update could be missed.",
                 "Check what the notice actually asks for.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “When we can't tell, we ask someone we trust, on a channel we already have.”",
                 "A worrying message",
                 "Your game account will close unless you sign in here, and don’t tell anyone.",
                 "Which words try to stop you asking anyone for help?",
@@ -13775,6 +13952,9 @@
                 "One way to do it. “\"That looks normal. If you're unsure, open payroll the way you usually do.\"” This time nobody is asking for money or private details.",
                 "What happens next in this story? The notice needs no reply. You can check the payslip through the usual route. Yes. It sounds routine, but the message alone can’t tell us who sent it. If you need the payslip, open payroll the usual way.",
                 "What happens next in this story? A routine update could be missed. Check what the notice actually asks for. You can’t tell that from the message alone. It sounds routine and asks you to do nothing. Open payroll the usual way if you need the payslip.",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “When we can't tell, we ask someone we trust, on a channel we already have.”",
                 "A worrying message Which words try to stop you asking anyone for help? Made up. Your game account will close unless you sign in here, and don’t tell anyone. Choices: Your game account will close and don’t tell anyone. unless you sign in here,",
                 "Made up · Made-up message",
                 "When you can’t tell A message worries you and you can’t tell if it’s real. What do you do? Use Up and Down to put the steps in order. 1. Ask them in person or on a number you already have. 2. Don’t reply. 3. Pick someone you trust. Check my order.",
@@ -14065,12 +14245,12 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "6ff4297c7b164d77c5ee067349526575e06217af650a6aecd11cbab58664f0a9",
+          "coreFingerprint": "1eed0df0c1d5b7fefde7dfb959ac8fb56afe124e80dbb017d26cbda343f43a39",
           "coreOnly": [
             {
               "route": "together",
               "json": [
-                "Sit side by side. The adult reads aloud. You can stop after any step."
+                "Sit side by side. The adult reads aloud. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
@@ -14080,7 +14260,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads, with an adult alongside. Five messages, no timer. You can stop after any step."
+                "The young person leads, with an adult alongside. Five messages, no timer. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
@@ -14090,7 +14270,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "This time you're the one being asked. The adult plays each family member. You can stop after any step."
+                "This time you're the one being asked. The adult plays each family member. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
@@ -14104,7 +14284,7 @@
           ]
         },
         {
-          "fingerprint": "2009307fd60d70ee93319cd73d2db4649e40fa6fee209b2201218ac45d217096",
+          "fingerprint": "5b3a23ec652c62c323728ffa051513a613827c1fcd700057a00947a29bf54d3a",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14582,7 +14762,7 @@
               "json": [
                 "Alongside",
                 "Ages 12 to 14",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Look back",
                 "Last time, what did we do when the message arrived? Why?",
                 "Compare your ideas after your first decision.",
@@ -14683,6 +14863,13 @@
                 "Comments can be wrong or posted by the same people. Where did the video first appear?",
                 "Comments repeat the appeal.",
                 "What if you’d already tapped it or donated? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something or think someone has access? Don’t bank on that device until it’s checked. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Our updated Family AI & Trust Pact, with a date to look at it again.”",
                 "Which words, if any, back up that part of the story?",
                 "A source can agree with part of a story and say nothing about the rest.",
                 "Case 5",
@@ -14874,6 +15061,9 @@
                 "A clue to try. Where and when did this first appear?",
                 "One way to do it. “Leave the link and get help if worried” An old post can look new when someone shares it again.",
                 "What happens next in this story? Comments repeat the appeal. Try the decision again. Comments can be wrong or posted by the same people. Where did the video first appear?",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Our updated Family AI & Trust Pact, with a date to look at it again.”",
                 "Case 5 You're making a poster for your class. What does it say? Made up. A poster in the group chat: Free rides for under-16s at the fair! The council's page: Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days. What do you do? Free rides for under-16s on Saturday 14th, says the council. Free rides for under-16s, Saturday 14th, 10 to 12 only. Put the poster up as it is.",
                 "Made up · A poster in the group chat",
                 "What happens next in this story? Visitors may arrive too late. Try the decision again. The page gives hours too. What is missing from your line?",
@@ -14996,7 +15186,7 @@
               "json": [
                 "Hard cases",
                 "Ages 15 to 18",
-                "Young player, lead the case. Adult, wait for the question after the first check.",
+                "Young player, lead the case. Adult, wait for the question after the first check. Two sittings. There’s a break halfway. You can stop sooner.",
                 "Look back",
                 "Last time, what did we do when the message arrived? Why?",
                 "Compare your ideas after your first decision.",
@@ -15102,6 +15292,13 @@
                 "Copy the parts you're stuck on",
                 "Let’s try that choice again. That would be someone else's work on your paper. What could you ask your teacher instead?",
                 "Copied work could be submitted.",
+                "Good place to stop for today",
+                "Break here",
+                "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+                "When you come back, the second half starts with one question about the first half.",
+                "Welcome back",
+                "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Example: “Our updated Family AI & Trust Pact, with a date to look at it again.”",
                 "What does the task really need?",
                 "You can get help with the task without giving away private details.",
                 "Case 6",
@@ -15281,6 +15478,9 @@
                 "A clue to try. What kind of help did the teacher allow?",
                 "One way to do it. “Leave it unread, work alone, ask the teacher” The rules can change from task to task.",
                 "What happens next in this story? Copied work could be submitted. Pause and try another way. Let’s try that choice again. That would be someone else's work on your paper. What could you ask your teacher instead?",
+                "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough.",
+                "Welcome back One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. Example: “Our updated Family AI & Trust Pact, with a date to look at it again.”",
                 "Case 6 Made up. Jobs app: Verify yourself: upload a selfie holding your passport before you see jobs. What do you do? Upload it. Every app does this now, so it must be fine. Look up the company and decide later. Pause. Look up the company and ask an adult. Upload only the passport photo, no selfie.",
                 "Made up · Jobs app",
                 "What happens next in this story? Your ID reaches the app. Pause and try another way. Let’s try that choice again. A selfie with a passport is a strong ID kit. Ask what the app really needs.",
@@ -15481,6 +15681,7 @@
             "Alongside: ages 12 to 14",
             "Voice note, new number (made up)",
             "Group chat (made up)",
+            "One question before we carry on. Say, point to or write the rule from the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "A poster in the group chat (made up)",
             "The council's page (made up)",
             "Study-help app (made up)",
@@ -15538,7 +15739,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "04345199d8a546141de160a85eb46d2f16a5ae78e6cbe72a636330c8a112ad0b",
+          "coreFingerprint": "f0c33fb8d2ea43c173587b7c47281068ceae27e42188c2535df6ec7215520a8b",
           "coreOnly": [
             {
               "route": "together",
@@ -15552,7 +15753,7 @@
             {
               "route": "alongside",
               "json": [
-                "The young person leads. You can stop after any step."
+                "The young person leads. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Nine mixed cases Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan. Nothing is scored, and this exercise doesn't save or send your answers.",
@@ -15562,7 +15763,7 @@
             {
               "route": "hard-cases",
               "json": [
-                "The young person decides first. You can stop after any step."
+                "The young person decides first. You can stop after any step. Two sittings. There’s a break halfway. You can stop sooner."
               ],
               "playerAndSpeech": [
                 "Nine mixed cases Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan. Nothing is scored, and this exercise doesn't save or send your answers.",
@@ -20371,8 +20572,8 @@
         "/course/the-voice-and-the-ask/paper"
       ],
       "kind": "boundary",
-      "evidence": "See tests/course/two-part.test.tsx and tests/course/repair-349.test.tsx. The split is available with COURSE_TWO_PART or the full draft.",
-      "scope": "Optional two-sitting split for the Together route (ages 8 to 11) only. Off by default.",
+      "evidence": "See tests/course/two-part.test.tsx and tests/course/repair-349.test.tsx. Two sittings by default: Ben, decision card 21 Dec 2026 (desk estimate in docs/content/course/route-timing-estimate-2026-12-20.md).",
+      "scope": "Two-sitting split for every route, on by default (Ben chose two sittings by default on 21 Dec 2026). COURSE_TWO_PART=0 turns it off.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The split, the recap or the session timing changes."
@@ -29037,6 +29238,25 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6307",
+      "wording": "Two sittings. There’s a break halfway. You can stop sooner.",
+      "sources": [
+        "components/course/two-part.ts"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper",
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben chose two sittings by default on 21 Dec 2026. Shown after each route's own description.",
+      "scope": "Route description on screen and paper, every route, while the split is on.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The split, the recap or the session timing changes."
     },
     {
       "id": "CLM-2451",

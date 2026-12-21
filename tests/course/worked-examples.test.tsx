@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SessionPage from "../../app/course/[session]/draft";
 import PaperPage from "../../app/course/[session]/paper/draft";
 import FirstPage from "../../app/course/the-voice-and-the-ask/draft";
@@ -11,6 +11,8 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { isLaunchPath } from "../../lib/launch";
 import { claims } from "../../content/claims/register.json";
 
+// These compare the worked example with the unsplit route; the two-sitting split has its own tests.
+beforeEach(() => vi.stubEnv("COURSE_TWO_PART", "0"));
 afterEach(() => vi.unstubAllEnvs());
 
 for (const { id, number } of COURSE_SESSIONS) {

@@ -9,23 +9,24 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("two-sitting split for the Together route", () => {
+describe("two sittings for every route, on by default (Ben, 21 Dec 2026)", () => {
   const { id } = COURSE_SESSIONS[3];
   const { routes, routine } = SESSION_ROUTES[id];
 
-  it("changes nothing by default", async () => {
-    vi.stubEnv("COURSE_TWO_PART", undefined);
+  it("changes nothing when switched off", async () => {
+    vi.stubEnv("COURSE_TWO_PART", "0");
     expect(twoPartRoutes(routes, routine)).toBe(routes);
     const html = renderToStaticMarkup(await SessionPage({ params: Promise.resolve({ session: id }) }));
     const paper = renderToStaticMarkup(await PaperPage({ params: Promise.resolve({ session: id }) }));
     expect(html + paper).not.toMatch(/Good place to stop|Break here|Welcome back/);
   });
 
-  it("adds a pause and a one-question recap to Together only, keeping each decision with its contact check", () => {
-    vi.stubEnv("COURSE_TWO_PART", "1");
+  it("adds a pause and a one-question recap to every route by default, keeping each decision with its contact check", () => {
+    vi.stubEnv("COURSE_TWO_PART", undefined);
     const split = twoPartRoutes(routes, routine);
     split.forEach((route, i) => {
-      if (route.id !== "together") return expect(route).toBe(routes[i]);
+      expect(route.how).toContain("Two sittings");
+      expect(route.recapIndex).toBe(route.steps.findIndex((s) => s.title === RECAP_TITLE));
       const at = route.steps.findIndex((s) => s.title === PAUSE_TITLE);
       expect(at).toBeGreaterThan(1);
       expect(route.steps[at + 1].title).toBe(RECAP_TITLE);
@@ -38,7 +39,7 @@ describe("two-sitting split for the Together route", () => {
   });
 
   it("shows 'Break here' on paper and the pause on screen", async () => {
-    vi.stubEnv("COURSE_TWO_PART", "1");
+    vi.stubEnv("COURSE_TWO_PART", undefined);
     const params = Promise.resolve({ session: id });
     const paper = renderToStaticMarkup(await PaperPage({ params }));
     expect(paper).toContain("Break here");

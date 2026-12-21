@@ -672,9 +672,9 @@ describe("returning for the second sitting", () => {
     expect(page.storage.setItem).not.toHaveBeenCalled();
   });
 
-  it("omits the shortcut for an unsplit session or a different preferred route", () => {
+  it("omits the shortcut for an unsplit session", () => {
     expect(mount(player).html()).not.toContain("Start part two");
-    vi.stubEnv("COURSE_TWO_PART", "1");
+    vi.stubEnv("COURSE_TWO_PART", "0");
     const routes = twoPartRoutes(ROUTES, FIRST_ROUTINE);
     expect(mount(() => player(routes), "#route-alongside").html()).not.toContain("Start part two");
   });

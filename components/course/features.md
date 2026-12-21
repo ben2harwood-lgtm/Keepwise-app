@@ -10,7 +10,7 @@ interactions are built into the page.
 | Worked example then fade | `KEEPWISE_COURSE_WORKED_EXAMPLES=1` | Yes |
 | Tap the phrase, order, sort (sessions 2 to 9) | `KEEPWISE_COURSE_INTERACTIONS=1` | Yes |
 | Mixed review after sessions 3, 6 and 9 | `COURSE_MIXED_REVIEW=1` | Yes |
-| Two sittings for ages 8 to 11 | `COURSE_TWO_PART=1` | Yes |
+| Two sittings for every route: **on by default** (Ben, 21 Dec 2026) | `COURSE_TWO_PART=0` turns it off | Yes |
 | Try another message next visit | `KEEPWISE_COURSE_TRY_ANOTHER=1` | **No.** Waits for the KW152 children's privacy assessment update. |
 
 Set in: `.github/workflows/preview-deploy.yml` (preview build) and `scripts/study/study.env` before compilation, plus `wrangler.study.jsonc` (study build).
