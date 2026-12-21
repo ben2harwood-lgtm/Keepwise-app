@@ -34,6 +34,7 @@ public class StoreRulesPlugin extends Plugin {
     private String afterUnlock;
     // A share is about to replace the page: a re-lock queued for the page being left must not run after it.
     private boolean shareNavigation;
+    private long shareAt;
     private int lockLoad;
 
     @Override public void load() {
@@ -85,6 +86,7 @@ public class StoreRulesPlugin extends Plugin {
     /** Called just before a share loads the checker or a Home note (neither is protected). */
     void openingShare() {
         shareNavigation = true;
+        shareAt = SystemClock.elapsedRealtime();
         lockLoad++;
         if (awaitingLockPage) {
             awaitingLockPage = false;
@@ -101,6 +103,8 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void checkHistory(String url) {
+        // A share to the open checker only changes the #fragment, which never calls onPageStarted: clear it here too.
+        if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (!awaitingLockPage && !StoreRules.isBlocked(url)) intercept(url);
     }
 
@@ -137,7 +141,9 @@ public class StoreRulesPlugin extends Plugin {
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
         // The page being left is about to be replaced by a share; stay covered until that page loads.
-        if (shareNavigation) return;
+        // Only for a share that has just started: a flag left over from an earlier share never keeps the view hidden.
+        if (shareNavigation && SystemClock.elapsedRealtime() - shareAt < 2_000) return;
+        shareNavigation = false;
         if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
     }
 
