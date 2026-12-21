@@ -14,7 +14,7 @@
 }
 
 .serif {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
 }
@@ -22,6 +22,7 @@
 /* ---------- Band hero ---------- */
 
 .band {
+  --kw-under-header-pad: var(--kw-space-8);
   overflow-wrap: anywhere;
   background: var(--kw-band-bg);
   color: var(--kw-band-text);
@@ -59,7 +60,7 @@
 }
 
 .bandTitle {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   max-width: 18ch;
@@ -96,7 +97,7 @@
 }
 
 .stats dd {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: var(--kw-space-1) 0 0;
@@ -154,7 +155,7 @@
 }
 
 .h2 {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;
@@ -263,7 +264,7 @@
 }
 
 .tileTitle {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;
@@ -346,7 +347,7 @@
 }
 
 .questionTitle {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;
@@ -503,7 +504,7 @@
 }
 
 .cardTitle {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;
@@ -524,7 +525,7 @@
 }
 
 .keyValue {
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-family: var(--kw-font-serif);
   font-weight: 400;
   letter-spacing: -0.01em;
   margin: 0;

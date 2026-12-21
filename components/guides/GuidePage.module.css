@@ -90,7 +90,7 @@
 .h2 {
   margin: 0;
   color: var(--kw-color-text-strong);
-  font-size: var(--kw-text-title-3);
+  font-size: var(--kw-text-title-2);
   line-height: var(--kw-leading-title);
   letter-spacing: var(--kw-tracking-title);
 }
@@ -157,10 +157,21 @@
   font-weight: 600;
 }
 
+/* Version B: guide titles in the serif, like the home choices. */
 .cardLink {
-  font-size: var(--kw-text-body-lg);
-  font-weight: 600;
-  line-height: var(--kw-leading-title);
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: var(--kw-tracking-title);
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
 .cardNote {

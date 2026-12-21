@@ -2,7 +2,7 @@
 
 - Date: 21 December 2026
 - Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader
-- Result: OPEN. WhatsApp's Help Centre (faq.whatsapp.com) refuses automated readers (its robots.txt can't be read), so the menu steps that rely on it can't be checked against an official page. The guide keeps no "sources checked" date until they are read in a real browser.
+- Result: PASS after the real-browser check below (21 December 2026)
 
 | Step | What the guide says | Source read | Result |
 |---|---|---|---|
@@ -19,3 +19,16 @@
 | What this does | Chats end-to-end encrypted | WhatsApp, family safety | Match. |
 
 Next step: read the six Help Centre articles in a real browser (Mac bridge) and close the OPEN rows.
+
+## Real-browser check, 21 December 2026
+
+Claude (Opus 5.5) read the OPEN rows in the Claude desktop app's browser on the Mac, not signed in, Android and iPhone versions, locale en_GB (full notes: project file guides-source-check-2026-12-21.md).
+
+| Row | Source read | Result |
+|---|---|---|
+| 1 | WhatsApp Help 1131457590844955, group privacy (Settings, Privacy, Groups; invite links still allowed) | Match. Group article added; the old "group privacy" link is the general privacy article and is relabelled. Invite-link line added. |
+| 1 | WhatsApp Help 694350718331007, mute (Messages and Calls muted separately) | Match. |
+| 2 | WhatsApp Help 3307102709559968 and 419827870318306 (one "Last seen and online" setting); 665923838265756 (read receipts always sent in groups) | Corrected: "Check Online separately … Same as last seen" removed; now "Last seen and online". |
+| 2 | WhatsApp Help 3307102709559968 ("not possible to hide group member's phone numbers") | Match on WhatsApp's own page. |
+| 3 | WhatsApp Help 476272750957554 (Media visibility / Save to Photos); 366146522333492 (Storage and data) | Match. |
+| 5 | WhatsApp Help 1920866721452534 (Settings, Account, Two-step verification; PIN being replaced by a password) | Match; step 5 wording from PR 365 (password, email reset) kept. |

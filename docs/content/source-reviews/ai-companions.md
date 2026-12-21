@@ -21,3 +21,10 @@
 | More help | Childline 0800 1111, free, any time, under 19 | Childline, about Childline; NHS page (under-19s) | Match; source added. |
 | More help | Samaritans 116 123, day or night | Samaritans, contact a Samaritan ("free, day or night, 365 days a year") | Match; source added. |
 | 2–4 | Conversation prompts, how it works, family rules | advice | — |
+
+## Round 7 corrections, 21 December 2026
+
+| Step | What the guide says | Source read | Result |
+|---|---|---|---|
+| Urgent | Same-day mental health help by nation | NHS (England, 111 mental health option); NHS inform (Scotland: NHS 24 on 111, mental health option); Welsh Government (111 press 2, all ages, 24/7); nidirect (Lifeline 0808 808 8000, 24 hours, Northern Ireland) | Corrected: the 111 line didn't work for Northern Ireland. |
+| Urgent | A picture was sent | Childline, Report Remove (under-18s; AI-made images accepted) | Added: don't save, screenshot, forward or ask to see it; Report Remove. Matches the deepfake and cyberbullying guides. |

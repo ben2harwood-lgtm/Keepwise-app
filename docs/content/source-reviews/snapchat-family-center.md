@@ -21,3 +21,9 @@
 | 5 | Group chats | Snapchat Support, what is Family Center (members of active groups visible) | Corrected: "press and hold the group name" removed (no page read gives that step); now "everyone in the group sees the messages" and the Family Centre group-members view. Same change on the platform page. |
 | 5 | Confidential reporting from Family Centre | Snapchat parents site | Match. |
 | Proposed UK change | Shared block | GOV.UK and Parliament timeline (checked 20 Dec) | Match. |
+
+## Round 7 corrections, 21 December 2026
+
+| Step | What the guide says | Source read | Result |
+|---|---|---|---|
+| Contact Me | Group members can still message your teen in the group; press and hold the group name in Chat to see members | Snapchat Support, change your privacy settings ("anyone you're in a Group with will still be able to communicate with you in the Group Chat"; "press and hold the name of the group in the Chat screen") | Restored. The earlier removal was wrong: the step is on Snapchat's privacy page, which the first check didn't read. Same fix on the Snapchat member page, which also loses its unsupported "adult 18 or over" clause. |

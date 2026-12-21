@@ -208,15 +208,15 @@ describe("catalogue evidence labels", () => {
     expect(guide.body).toContain("check which filters are on");
   });
 
-  it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
+  it("keeps the indexed Steam FAQ as maker help and dates it once it was read (21 Dec, real browser)", async () => {
     const guide = getGuide("steam-families")!;
     const [intro, sources] = (await renderGuide(guide)).split(/(?:Checked against|Sources consulted)<\/h2>/);
-    const [checked, further] = sources.split("Further reading</h2>");
+    const [checked] = sources.split("Further reading</h2>");
     expect(intro).toContain("Pointer to the maker’s help");
     expect(intro).toContain("help.steampowered.com");
     expect(checked).toContain("www.pcworld.com/article/2270024/");
-    expect(checked).not.toContain("help.steampowered.com");
-    expect(further).toContain("help.steampowered.com");
+    expect(checked).toContain("help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4");
+    expect(guide.sourceLinks.find((s) => s.url.includes("054C-3167"))?.consultedOn).toBe("2026-12-21");
     expect(guide.summary + guide.body).not.toMatch(/six people|Account Details/i);
   });
 

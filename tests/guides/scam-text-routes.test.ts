@@ -75,7 +75,7 @@ it.each(Object.entries(merged))("%s has its own first steps and reporting option
   const guide = getGuide(slug)!;
   checkExample(guide.body.trim().split("\n\n")[0]);
   const body = await checkGuide(guide, action);
-  expect(body).toMatch(/call 159 if your bank is part of/i);
+  expect(body).toMatch(/or dial (<strong>)?159(<\/strong>)? yourself/i);
   if (slug === "hi-mum-texts") expect(body).toMatch(/In WhatsApp: .*choose Report, then block/i);
 });
 

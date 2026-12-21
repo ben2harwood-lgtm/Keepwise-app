@@ -24,3 +24,9 @@
 | 4 | Gemini Apps not available for supervised accounts in the UK | Gemini Apps Help 16109150 | Match. |
 | 13 | Email to both; settings stay until the child updates; under 18 needs parent approval to stop supervision | Family Link Help 7106787 | Match. |
 | 5 | Callback rule | advice | — |
+
+## Round 7 corrections, 21 December 2026
+
+| Step | What the guide says | Source read | Result |
+|---|---|---|---|
+| 3 | Previously installed or approved apps and Play Family Library apps need no new approval | Family Link Help 7103028 ("previously installed or approved"; "available through your Play Family Library will not require additional approval") | Restored. Its earlier removal was wrong. Updates and permission changes aren't stated on the page this reader returned, so the guide says to review installed apps and permissions instead. |

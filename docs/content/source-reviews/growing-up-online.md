@@ -15,3 +15,9 @@
 | 17–18 | Family Link: under-18s need approval to stop supervision; Roblox link ends at 18 | Family Link Help 7106787; Roblox Help, getting older | Match. |
 | 17–18 | Passkeys first (NCSC, April 2026), else password manager and two-step verification | NCSC news, 23 April 2026 | Match. |
 | Other rows | Shared rooms, first phone, pause, check-ins | advice | — |
+
+## Round 7 corrections, 21 December 2026
+
+| Step | What the guide says | Source read | Result |
+|---|---|---|---|
+| Intro | Age checks since 25 July 2025 | GOV.UK, what's changing from 25 July 2025 (platforms hosting pornography or self-harm content; most harmful content) | Narrowed to sites that allow the most harmful content. |

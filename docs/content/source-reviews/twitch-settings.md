@@ -2,7 +2,7 @@
 
 - Date: 21 December 2026
 - Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader
-- Result: OPEN. Twitch's own help pages and terms of service return page shells to the web reader (help.twitch.tv shows a loading notice; twitch.tv/p/en/terms-of-service and legal.twitch.com show only navigation). The guide keeps no "sources checked" date until those steps are read on Twitch's own pages.
+- Result: PASS after the real-browser check below (21 December 2026)
 
 | Step | What the guide says | Source read | Result |
 |---|---|---|---|
@@ -18,3 +18,15 @@
 | 4–5 | Streaming rules, gifts, what to do if asked | advice | — |
 
 Next step: read the Twitch Help and terms pages in a real browser (Mac bridge) and close the OPEN rows.
+
+## Real-browser check, 21 December 2026
+
+Claude (Opus 5.5) read the OPEN rows in the Claude desktop app's browser on the Mac, not signed in (full notes: project file guides-source-check-2026-12-21.md).
+
+| Row | Source read | Result |
+|---|---|---|
+| Intro | Twitch terms of service, section 2 (at least 13); Twitch Help, age verification (13 worldwide) | Match. Terms link changed to legal.twitch.com, which serves the full text. |
+| Intro | Terms, section 2 ("you can only use Twitch if your parent or guardian is supervising you") | Match. |
+| Intro | Twitch Help, age verification, UK FAQ (under-18s can't view certain labelled content) | Match. |
+| 1 | Twitch Help, how to use Whispers (Security and Privacy, Privacy, Block Whispers from Strangers) | Match. Twitch's pages disagree on the default, so the guide now says to turn it on if it isn't. |
+| 2 | Twitch Help, manage harassment in chat (Discrimination, Sexually Explicit Language, Hostility, Profanity) | Match. |

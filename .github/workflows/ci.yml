@@ -5,6 +5,11 @@ on:
     branches: [main, ultimate]
   pull_request:
 
+# Cancel a PR's older runs when a newer commit is pushed. Main keeps every run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # Guardrails are hard build constraints (spec §2 / §10.3). CI is green only when
 # content lint, guardrails, typecheck, unit and database tests, and the build pass.
 # Database tests start embedded PostgreSQL and a local stand-in. No secrets needed.

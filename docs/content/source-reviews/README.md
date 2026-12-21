@@ -14,3 +14,7 @@ Rules:
 - Reviewer: these reviews were carried out by an AI model (Claude Opus 5.5),
   reading the official pages through a web reader. They are not a human
   editor's review. Ben, as editor, signs off the wording separately.
+
+## Removing a caution (added 21 December 2026, after review round 7)
+
+A page that didn't load, or loaded only in part, is not evidence that a limit or exception is gone. Before removing an exception, limit or safety step, try a second first-party route: another locale, the help-centre search, or a companion help article. If it still can't be read, record "unverified, kept" and keep the step when it makes the advice more cautious. Removing a caution is a substantive change and needs a cited reason.
