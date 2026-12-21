@@ -26,3 +26,14 @@ it("measures the offline window from the server's own time, never longer than th
     expect((await browserSession())?.offline).toBe(offline);
   }
 });
+
+it("gives no offline window without library access, and never past the access end the server knows", async () => {
+  const now = Date.UTC(2026, 11, 21, 12);
+  vi.spyOn(Date, "now").mockReturnValue(now);
+  const expiresAt = (now + 30 * 60_000) / 1000;
+  session.mockResolvedValue({ status: "authenticated", user: user(false), expiresAt });
+  expect((await browserSession())?.offline).toBe(0);
+  const ending = { ...user(true), accessEndsAt: new Date(now + 5 * 60_000).toISOString() };
+  session.mockResolvedValue({ status: "authenticated", user: ending, expiresAt });
+  expect(await browserSession()).toMatchObject({ member: true, offline: 5 * 60_000 });
+});

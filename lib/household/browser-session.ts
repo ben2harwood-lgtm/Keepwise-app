@@ -17,6 +17,10 @@ export async function browserSession() {
   const expires = session.expiresAt * 1000;
   // A4: whether the library is open to this adult, and how long the app may reopen the plan offline, measured on
   // the server's clock so a phone clock set back before this check can't stretch it.
-  const offline = Math.max(0, Math.min(expires - Date.now(), OFFLINE_WINDOW_MS));
-  return { owner: tag("browser"), backup: tag("household-download"), expires, member: hasLibraryAccess(session.user), offline };
+  // Never past the end of library access the server knows of (accessEndsAt), and none at all without access.
+  const member = hasLibraryAccess(session.user);
+  const ends = session.user.accessEndsAt ? Date.parse(session.user.accessEndsAt) : Infinity;
+  const left = Math.min(expires, Number.isNaN(ends) ? 0 : ends) - Date.now();
+  const offline = member ? Math.max(0, Math.min(left, OFFLINE_WINDOW_MS)) : 0;
+  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline };
 }

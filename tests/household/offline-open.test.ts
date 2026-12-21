@@ -166,3 +166,11 @@ it("never writes the record back when sign-out starts while the lock is being as
   await expect(openBrowser(offline, choose)).rejects.toThrow();
   expect(window.localStorage.getItem(OFFLINE_KEY)).toBeNull();
 });
+
+it("removes the record when a check finds the adult signed in but without library access, even without the window", async () => {
+  await openBrowser(async () => adult("a"), choose);
+  expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
+  const { member: _member, ...noMember } = adult("a");
+  await openBrowser(async () => noMember, choose);
+  expect(window.localStorage.getItem(OFFLINE_KEY)).toBeNull();
+});

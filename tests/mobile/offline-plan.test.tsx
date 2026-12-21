@@ -258,7 +258,7 @@ it("offline, the Plan tab opens the saved household plan instead of the family d
     expect(event.preventDefault).toHaveBeenCalledTimes(opened ? 1 : 0);
     expect(assign.mock.calls).toEqual(opened ? [["/library/household"]] : []);
   }
-  expect(readFileSync("components/StoreTabs.tsx", "utf8")).toMatch(/label === "Plan" \? openPlan/);
+  expect(readFileSync("components/StoreTabs.tsx", "utf8")).toMatch(/label === "Plan" && !disabled \? openPlan/);
 });
 
 it("app rollback: with the app flag off, the app drops the worker and its copies and tells the home no plan is saved", async () => {
@@ -286,4 +286,25 @@ it("renders the worker component in every build, so either rollback reaches devi
   const layout = readFileSync("app/layout.tsx", "utf8");
   expect(layout).toMatch(/\n\s*<OfflineReading web=\{pwaEnabled\(\)\} app=\{appOffline\(\)\} \/>/);
   expect(layout).not.toMatch(/&&\s*<OfflineReading/);
+});
+
+it.each([true, false])("wires the offline Plan handler only to a Plan tab that is enabled (%s)", async planAvailable => {
+  const { StoreTabs, openPlan } = await import("@/components/StoreTabs");
+  stubWindow(APP, false);
+  vi.stubGlobal("location", new URL(origin + "/library/first-phone/pack"));
+  page.path = "/library/first-phone/pack";
+  page.at = 0;
+  const findPlan = (node: unknown): React.ReactElement<{ onClick?: unknown; href?: string }> | undefined => {
+    if (Array.isArray(node)) return node.map(findPlan).find(Boolean);
+    if (!React.isValidElement(node)) return undefined;
+    const props = node.props as { children?: unknown };
+    if (node.type === "a" && React.Children.toArray(props.children as React.ReactNode).includes("Plan")) return node as React.ReactElement<{ onClick?: unknown; href?: string }>;
+    return findPlan(props.children);
+  };
+  StoreTabs({ planAvailable }); // mount: the app check runs
+  page.at = 0;
+  const plan = findPlan(StoreTabs({ planAvailable }));
+  expect(plan).toBeDefined();
+  expect(plan!.props.onClick).toBe(planAvailable ? openPlan : undefined);
+  expect(plan!.props.href).toBe(planAvailable ? "/library" : undefined);
 });
