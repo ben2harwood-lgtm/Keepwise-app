@@ -9,7 +9,7 @@ import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { OfflineReading } from "@/components/OfflineReading";
-import { manifestPath, pwaEnabled } from "@/lib/pwa/config";
+import { APP_OFFLINE_PAGES, appOfflineEnabled, manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   // Only individual free pages can opt in through searchMetadata.
   robots: { index: false, follow: false },
 };
+
+// Store app pages kept for offline use (A4): only those this build serves.
+const appOffline = () => appOfflineEnabled() ? APP_OFFLINE_PAGES.filter(path => servedPath(path)) : [];
 
 export default function RootLayout({
   children,
@@ -45,7 +48,7 @@ export default function RootLayout({
         {children}
         <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
-        {pwaEnabled() && <OfflineReading />}
+        {(pwaEnabled() || appOffline().length > 0) && <OfflineReading web={pwaEnabled()} app={appOffline()} />}
       </body>
     </html>
   );

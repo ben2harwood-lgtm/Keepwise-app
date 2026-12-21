@@ -139,3 +139,40 @@ test("home keeps local destinations and leaves the lock and code word unavailabl
   assert.match(home, /id="today"/);
   assert.match(home, /id="greeting"/);
 });
+
+test("A4: only the Plan link stays live offline, and only when the build says the site keeps the plan", () => {
+  assert.match(read("site.js"), /^window\.KW_PLAN_OFFLINE = false;$/m);
+  assert.deepEqual([...home.matchAll(/<a [^>]*data-offline-plan[^>]*>/g)].map(([tag]) => tag.match(/data-site="([^"]+)"/)[1]),
+    ["/library/household"]);
+  for (const [accounts, planOffline] of [[true, true], [true, false], [false, true], [true, undefined]]) {
+    const listeners = {};
+    const links = [...home.matchAll(/<a ([^>]*data-site="([^"]+)"[^>]*)>/g)].map(([, attrs, path]) => ({
+      path, offline: attrs.includes("data-offline-plan"), clicks: [],
+      getAttribute: () => path, hasAttribute(name) { return name === "data-offline-plan" && this.offline; },
+      addEventListener(type, fn) { if (type === "click") this.clicks.push(fn); },
+      setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
+    }));
+    const elements = {};
+    const context = vm.createContext({
+      navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null }, scrollTo() {},
+      addEventListener(name, fn) { listeners[name] = fn; },
+      document: {
+        getElementById(id) { return elements[id] ??= { addEventListener() {} }; },
+        querySelectorAll(selector) { return selector === "[data-site]" ? links : []; },
+      },
+    });
+    context.window = context;
+    vm.runInContext(read("site.js"), context);
+    Object.assign(context, { KW_ACCOUNTS: accounts, KW_PLAN_OFFLINE: planOffline });
+    for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
+    const live = accounts && planOffline === true;
+    assert.equal(elements["offline-note"].hidden, false);
+    for (const link of links) {
+      const kept = live && link.offline;
+      assert.equal(link.href, kept ? "https://keepwise.uk" + link.path : undefined, link.path);
+      let prevented = false;
+      link.clicks.forEach(fn => fn({ preventDefault() { prevented = true; } }));
+      assert.equal(prevented, !kept, link.path);
+    }
+  }
+});

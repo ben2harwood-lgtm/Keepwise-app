@@ -18,6 +18,7 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
+| Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx` |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
 Planned next: Face ID / fingerprint lock for the household plan, widgets.
@@ -122,6 +123,7 @@ npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
 node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
 node scripts/configure.mjs https://keepwise-preview.ben2harwood.workers.dev   # test builds only; don't commit
+node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
 node scripts/icons.mjs           # redraw icons and splash from the KeepWise mark (needs Playwright)
 ```

@@ -7,13 +7,16 @@
   function online() { return navigator.onLine === true; }
 
   var accounts = window.KW_ACCOUNTS === true;
+  // A4: the site keeps the household plan for offline use, so its link may stay live with no connection.
+  var planOffline = accounts && window.KW_PLAN_OFFLINE === true;
+  function offlineOk(a) { return planOffline && a.hasAttribute("data-offline-plan"); }
   document.querySelectorAll("[data-account]").forEach(function (item) { item.hidden = !accounts; });
   var siteLinks = document.querySelectorAll("[data-site]");
   function updateConnection() {
     var connected = online();
     document.getElementById("offline-note").hidden = connected;
     siteLinks.forEach(function (a) {
-      var url = connected && logic.siteUrl(site, a.getAttribute("data-site"));
+      var url = (connected || offlineOk(a)) && logic.siteUrl(site, a.getAttribute("data-site"));
       if (url) a.setAttribute("href", url);
       else a.removeAttribute("href");
     });
@@ -27,7 +30,7 @@
 
   siteLinks.forEach(function (a) {
     a.addEventListener("click", function (event) {
-      if (!online()) { event.preventDefault(); updateConnection(); window.scrollTo(0, 0); }
+      if (!online() && !offlineOk(a)) { event.preventDefault(); updateConnection(); window.scrollTo(0, 0); }
     });
   });
 
