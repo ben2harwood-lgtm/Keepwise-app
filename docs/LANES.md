@@ -76,7 +76,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
-| `claude/project-thread-oxu67m` | Team 13 Store apps | Claude | 1 | Store pack v1: listing draft v2 (CLM-5401 to 5413 pending-ben), review risks, privacy answers, release order, device script, critical path. Docs only. |
+| `claude/project-thread-oxu67m` | Team 13 Store apps | Claude | 1 | Store pack v1: listing draft v2 (CLM-5402 to 5413 pending-ben), review risks, privacy answers, release order, device script, critical path. Docs only. |
 | PR 321 (`claude/project-thread-4d1yly`) | S1 Auth / Team 13 Store apps | Codex | 2 | Round 1 repair. Reserve reviewer attempts atomically before comparing codes. Independent review required. |
 | `astra/kw-research-gate` | Research library | Codex | 1 | Require approved wording for each study before it appears in the hub. |
 | `astra/kw-pwa-install2` | Team 1 Gate and release | Codex | 2 | KW161 web manifest, public guides and blank household plan offline. Off by default. Native-only share intake. Independent review required. |

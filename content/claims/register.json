@@ -10846,22 +10846,6 @@
       "evidence": "o-malley-2022-incel-subculture-posts | O’Malley RL, Holt K, Holt TJ (2022). An Exploration of the Involuntary Celibate (Incel) Subculture Online. Journal of Interpersonal Violence. https://doi.org/10.1177/0886260520959625 Abstract More than 8,000 posts in two online incel forums, writers’ ages unknown / Published 2022 Astra social audit 2026-12-20. Parent tip is editorial advice requiring separate approval. Ben has not checked this wording."
     },
     {
-      "id": "CLM-5401",
-      "wording": "Family safety for the AI age",
-      "sources": [
-        "docs/mobile/LISTING.md"
-      ],
-      "surfaces": [
-        "Apple subtitle"
-      ],
-      "kind": "access",
-      "evidence": "docs/mobile/LISTING.md listing draft v2. Features: mobile/www (A1, PR 362), app mode and Learn (PR 363), Face ID (PR 370), offline plan (A4), widgets (A5). Real-device checks outstanding.",
-      "scope": "Store listings and reviewer notes for app version 1, checker off. Drop any section whose feature is not live at submission (LISTING.md table).",
-      "owner": "Team 13 Store apps",
-      "status": "pending-ben",
-      "withdrawWhen": "The submitted build no longer has the feature described, or device testing contradicts the wording."
-    },
-    {
       "id": "CLM-5402",
       "wording": "Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.",
       "sources": [

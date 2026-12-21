@@ -1,7 +1,7 @@
 # Store listing drafts (App Store and Google Play), version 1
 
 Status: draft v2, 21 Dec 2026, for the redesigned app (full offering, checker off). Not submitted. Every line below is
-pending Ben's approval (CLM-5401 to CLM-5413). The earlier approved minimal text (CLM-167 to CLM-169) stays as
+pending Ben's approval (CLM-5402 to CLM-5413; the subtitle is the home page's own line, "Family safety for the AI age" in app/page.tsx, so it needs no separate claim). The earlier approved minimal text (CLM-167 to CLM-169) stays as
 the fallback if a feature below isn't live at submission. The copy follows the content rules: no "safe",
 "protected" or "guarantee", no claim to detect fakes or scams. It leaves out prices, memberships and buying,
 because Apple doesn't allow app metadata to point to purchases made outside the app (rule 3.1.3). Checked by

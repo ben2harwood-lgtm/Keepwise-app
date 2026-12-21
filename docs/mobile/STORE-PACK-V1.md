@@ -156,7 +156,7 @@ Google Play Data safety:
    testing builds appear within about a day (Play's first bundle may need a manual upload in the console).
 5. **Ben:** device test (section 6) on iPhone, iPad and an Android phone.
 6. **Ben:** take the final screenshots from the signed builds (SUBMISSION.md retake procedure).
-7. **Ben:** do the provider checks in section 4, approve listing claims CLM-5401 to CLM-5413, fill App Privacy and Data safety, age rating,
+7. **Ben:** do the provider checks in section 4, approve listing claims CLM-5402 to CLM-5413, fill App Privacy and Data safety, age rating,
    reviewer sign-in, then Submit for Review on both stores.
 
 ## 6. Real-device test script (both platforms; record build, device, OS, date, result)
