@@ -35,6 +35,7 @@ export const BRANDS: readonly Brand[] = [
   { name: "Apple", tokens: ["apple", "appleid", "icloud"], mentions: ["apple", "icloud", "apple id"], domains: ["apple.com", "apple.co", "icloud.com", "me.com"] },
   { name: "Microsoft", tokens: ["microsoft", "office365", "outlook", "msft"], mentions: ["microsoft", "outlook", "office 365"], domains: ["microsoft.com", "live.com", "outlook.com", "office.com", "office365.com", "microsoftonline.com", "sharepoint.com", "onedrive.com"] },
   { name: "Google", tokens: ["google", "gmail"], mentions: ["google", "gmail"], domains: ["google.com", "google.co.uk", "gmail.com", "googlemail.com", "googleusercontent.com", "googleapis.com", "youtube.com"] },
+  { name: "RingGo", tokens: ["ringgo"], mentions: ["ringgo"], domains: ["ringgo.co.uk", "myringgo.co.uk"] },
   { name: "Netflix", tokens: ["netflix"], mentions: ["netflix"], domains: ["netflix.com"] },
   { name: "WhatsApp", tokens: ["whatsapp"], mentions: ["whatsapp"], domains: ["whatsapp.com", "wa.me"] },
   { name: "Facebook", tokens: ["facebook"], mentions: ["facebook"], domains: ["facebook.com", "fb.com", "meta.com"] },
