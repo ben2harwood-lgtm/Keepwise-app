@@ -14310,30 +14310,6 @@
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-4814",
-      "wording": "In an ordinary group, other members can see your child's phone number, even people they haven't saved as contacts.",
-      "sources": ["content/guides/whatsapp-settings.mdx"],
-      "surfaces": ["/guides/whatsapp-settings"],
-      "kind": "sources",
-      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: WhatsApp Help: read receipts 665923838265756, group privacy 3307102709559968, mute 694350718331007.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-4815",
-      "wording": "That's another reason to choose who can add them to groups.",
-      "sources": ["content/guides/whatsapp-settings.mdx"],
-      "surfaces": ["/guides/whatsapp-settings"],
-      "kind": "sources",
-      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: WhatsApp Help: read receipts 665923838265756, group privacy 3307102709559968, mute 694350718331007.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-4820",
       "wording": "If your child uses the **YouTube Kids** app, its content levels and other controls are set from the parent settings in the YouTube Kids app or in Family Link.",
       "sources": ["content/guides/youtube-settings.mdx"],
@@ -14460,18 +14436,6 @@
       "surfaces": ["/library/platforms/snapchat"],
       "kind": "sources",
       "evidence": "Revised 20 Dec 2026 after Astra's round 1 review. First-party sources: https://help.snapchat.com/hc/en-us/articles/7012322854932; https://help.snapchat.com/hc/en-us/articles/7012277077140-How-do-I-share-my-location-with-only-select-friends-on-Snapchat",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-4852",
-      "wording": "In an ordinary group, other members can see your child's phone number.",
-      "sources": ["content/platforms/whatsapp.mdx"],
-      "surfaces": ["/library/platforms/whatsapp"],
-      "kind": "sources",
-      "evidence": "Answer-bank review fix, 20 Dec 2026 (community-desk COMBINED-FIX-LIST section A). Checked against: WhatsApp Help: read receipts 665923838265756, group privacy 3307102709559968, mute 694350718331007.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
