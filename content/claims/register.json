@@ -33154,6 +33154,473 @@
       ]
     },
     {
+      "id": "CLM-7000",
+      "wording": "Most social apps open their doors at 13",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7001",
+      "wording": "Many mainstream social apps set 13 as their minimum age, so new accounts tend to arrive quickly.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7002",
+      "wording": "Check each app’s own current age rules first.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7003",
+      "wording": "Move from setting the rules to agreeing them together, and keep being the calm person they come to.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7004",
+      "wording": "Make sure every app they join holds their real date of birth, because teen settings depend on it.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7005",
+      "wording": "Handing over the day-to-day around 16",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7006",
+      "wording": "Many families hand the everyday phone settings to their teenager around now and keep one agreed backstop.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7007",
+      "wording": "Swap spot checks for a short weekly look at the settings together.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7008",
+      "wording": "Add a conversation about scams and money, and keep purchase approvals switched on for now.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7009",
+      "wording": "Adult accounts arrive at 18",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7010",
+      "wording": "Teen settings on most apps stop at 18, so their accounts start working like any adult’s.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7011",
+      "wording": "Agree what, if anything, stays shared in your household plan once they turn 18.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7012",
+      "wording": "Help them set up two-step sign-in and their own way back into their main account.",
+      "sources": [
+        "lib/household/age-up.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7013",
+      "wording": "What changes at the next age band",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Growing up",
+        "Age "
+      ]
+    },
+    {
+      "id": "CLM-7014",
+      "wording": "A look ahead for each child, so the rules can grow with them before the change arrives.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7015",
+      "wording": "Their yearly age check is due, so confirm the band before you plan ahead.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Confirm the age band"
+      ]
+    },
+    {
+      "id": "CLM-7016",
+      "wording": "Plan a step towards more independence",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Read the age-up cards",
+        "Open the age pack",
+        " for ages "
+      ]
+    },
+    {
+      "id": "CLM-7017",
+      "wording": "Now a short rules review",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Age band confirmed"
+      ]
+    },
+    {
+      "id": "CLM-7018",
+      "wording": "The band stays as it is for another year.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7019",
+      "wording": "Take five minutes to look at these rules with them, then pick up the next step.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7020",
+      "wording": "Do these times still fit their age and their week?",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phone times",
+        "School nights: ",
+        "Weekends: ",
+        "No time agreed yet",
+        "Change phone times"
+      ]
+    },
+    {
+      "id": "CLM-7021",
+      "wording": "Is each one still in use, and do its settings still suit their age band?",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Apps and games",
+        "None on the map yet"
+      ]
+    },
+    {
+      "id": "CLM-7022",
+      "wording": "A new or handed-down device? Add it to the map so its checks join the plan.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Devices",
+        "Update apps and devices on the map"
+      ]
+    },
+    {
+      "id": "CLM-7023",
+      "wording": "Nothing is open for them in the plan right now.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Next step",
+        "About ",
+        "Go to the step",
+        "See what changes at the next age band"
+      ]
+    },
+    {
+      "id": "CLM-7024",
+      "wording": "Rules reviewed for this year.",
+      "sources": [
+        "components/household/AgeUp.tsx"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/age-up.ts, components/household/AgeUp.tsx and tests/household/age-up.test.tsx. Check due, not-due, under-11 and unapproved states.",
+      "scope": "Member dashboard and household page. Adult-held. Age band and band-confirmation day only; no birthdays.",
+      "owner": "KW-352/w3-birthday",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "The next age check is on",
+        "Close the review",
+        "We’ve reviewed the rules",
+        "Not now"
+      ]
+    },
+    {
       "id": "CLM-1813",
       "wording": "Create a map to set phone times",
       "sources": [

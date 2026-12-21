@@ -10,6 +10,7 @@ import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
+import { AgeUpCards } from "./AgeUp";
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
@@ -173,6 +174,8 @@ export function Glance({ map, viewer, today, childCard = false }: {
           <NextLink href={home + "#child-cards"}>Open your child’s card</NextLink>}
       </div>
     </section>
+
+    <AgeUpCards map={map} today={today} label={(person) => personLabel(map, person, viewer)} />
 
     <div className={styles.bottom}>
       {approved("times") && (school || weekend) && <section className={styles.agreement} aria-labelledby="agreement-heading">

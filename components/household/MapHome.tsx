@@ -14,6 +14,7 @@ import {
 import { ActionState, CompleteButton, withdrawn } from "./ActionState";
 import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
+import { AgeUpCards, BandReview } from "./AgeUp";
 import { Routines } from "./Routines";
 import { AgreementLines } from "./FirstPhoneStart";
 import { RelativeView } from "./RelativeView";
@@ -37,6 +38,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
   const [clearing, setClearing] = useState(false);
   const [relative, setRelative] = useState<Person["id"] | null>(null);
   const review = nextReview(map, plan, today);
+  // A confirmed age band leads straight into that child's rules review (wave 3, w3-birthday).
+  const [reviewing, setReviewing] = useState<Person["id"] | null>(null);
+  const reviewed = reviewing && map.people.find((p) => p.id === reviewing);
+  const startReview = approved("w3-birthday") ? (id: Person["id"]) => {
+    setReviewing(id);
+    requestAnimationFrame(() => document.getElementById("band-review")?.focus());
+  } : undefined;
 
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   const ai = map.people.reduce((n, p) => n + p.ai.length, 0);
@@ -99,18 +107,25 @@ export function MapHome({ map, today, justMade, save, clear, onOpen }: { onOpen?
 
     <WhoDoesWhat map={map} plan={plan} />
 
-    <CheckIn map={map} plan={plan} today={today} save={save} onEdit={(id) => {
+    <CheckIn map={map} plan={plan} today={today} save={save} onConfirmed={startReview} onEdit={(id) => {
       setEditing(id);
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
     }} />
 
+    {reviewed && <BandReview map={map} plan={plan} person={reviewed} label={label(reviewed)} onClose={() => setReviewing(null)} onEdit={() => {
+      setEditing(reviewed.id);
+      requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
+    }} />}
+
     <Routines map={map} today={today} save={save} />
+
+    <AgeUpCards map={map} today={today} label={label} onPage />
 
     <section aria-labelledby="the-map">
       <h2 tabIndex={-1} id="the-map" className={styles.h2}>The map</h2>
       <ul className={styles.map}>
         {map.people.map((person) => <li key={person.k ?? person.id} className={`${styles.glass} ${styles.person}`}>
-          <PersonCard map={map} person={person} open={openFor(person.id)} editing={editing === person.id}
+          <PersonCard map={map} person={person} open={openFor(person.id)} editing={editing === person.id} onConfirmed={startReview}
             onEdit={() => setEditing(editing === person.id ? null : person.id)} save={save} today={today} />
         </li>)}
       </ul>
@@ -325,8 +340,8 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
   </div>;
 }
 
-function PersonCard({ map, person, open, editing, onEdit, save, today }: {
-  map: HouseholdMap; person: Person; open: number; editing: boolean; onEdit: () => void; save: Save; today: string;
+function PersonCard({ map, person, open, editing, onEdit, save, today, onConfirmed }: {
+  map: HouseholdMap; person: Person; open: number; editing: boolean; onEdit: () => void; save: Save; today: string; onConfirmed?: (id: Person["id"]) => void;
 }) {
   const viewing = useViewer(map);
   const label = viewing.label(person);
@@ -354,7 +369,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
       <PhoneChange map={map} person={person} today={today} save={save} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(confirmBand(map, person.id, today))}>Yes, still right</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, person.id, today))) onConfirmed?.(person.id); }}>Yes, still right</button>
       </div>}
       {open > 0 ? <p className={styles.open} style={{ margin: 0 }}>{open} {open === 1 ? "action" : "actions"} to do</p> : null}
     </> : <div ref={fields}>
