@@ -349,7 +349,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
             ["Support opens the order record.", "You can check the payment status together."]),
-          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
           hmm("A friend who sells on the same site", "Asking can help. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
             ["Your friend says payouts take a day.", "Contact the marketplace you already use."]),
@@ -417,7 +417,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
-            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card."],
           },
           {

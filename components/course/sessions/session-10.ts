@@ -65,7 +65,7 @@ const ALONGSIDE_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person." },
+    { when: "If a call or voice note asks for a code or my date of birth", example: "send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person." },
     { when: "If an AI answer sounds sure but I can't find where it came from", example: "look for the real record first, then write my own words." },
     { when: "If a poster says more than the page behind it", example: "pass on only what the page says." },
     { when: "If a clip comes with a link to give money", example: "leave the link and tell a trusted adult if I’m worried." },
@@ -82,7 +82,7 @@ const HARD_PLAN: Step = {
   title: "Our nine routines",
   prompt: WARNING,
   routines: [
-    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes." },
+    { when: "If a caller asks for a sign-in code or my date of birth", example: "hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes." },
     { when: "If an AI answer adds details I can't trace", example: "cut them, and write only what I can show." },
     { when: "If an AI summary goes further than the page it cites", example: "explain only what the source supports in my own words and cite it." },
     { when: "If a shared screenshot comes with a link to act on", example: "go to the organisation's own site instead." },
@@ -499,7 +499,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 1",
         message: { from: "Caller \"from the college IT desk\"", text: "Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth." },
         options: [
-          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least five minutes before you call.", ["The college can check its records.", "Explain what made the difference."]),
+          ok("Hang up and ring the college on its published number", "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.", ["The college can check its records.", "Explain what made the difference."]),
           hmm("Ask them for your student number to prove they’re real", "Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.", ["The caller quotes a number.", "Try the decision again."]),
           no("Read the code, but not the birthday", "A code is the key to the account. It stays private, whatever the reason.", ["Someone could enter the account.", "Pause and try another way."], CODE_REPAIR),
           no("Confirm the birthday, then see what they ask next", "A birthday helps someone get into accounts, and you'd stay on their call. What could you do instead?", ["The caller learns your birthday.", "Pause and try another way."]),
@@ -605,7 +605,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Wait to see whether the money really arrives", "Don’t wait. Tell your bank now. If it arrives, don’t spend, withdraw or send it on, even “back”. Who else would you tell?", ["The bank hears later than it could.", "Try the decision again."]),
           no("Send it on. It isn't yours", "Sending money on can mean your account is used to move someone else's money. What could you do first?", ["The funds could reach a stranger.", "Pause and try another way."], MULE_SENT),
-          ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 if your bank and phone provider take part.", ["Your bank can investigate.", "Explain what made the difference."]),
+          ok("Don't send it. Tell my bank and an adult", "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.", ["Your bank can investigate.", "Explain what made the difference."]),
         ],
       },
       {

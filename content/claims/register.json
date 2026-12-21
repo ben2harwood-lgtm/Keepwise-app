@@ -3768,7 +3768,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "661d99cf0058373e72a58ca7a5e3d5206f86905e1c1da813bfb8f0dd6d6e0b3b",
+          "fingerprint": "c6ded1e9a0b3e0bcc4c5fc702e1928f2bf815b14219d3fe5d44916e0753ad27e",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -3933,7 +3933,7 @@
                 "Example: \"If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have.\"",
                 "Make your callback card",
                 "If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.",
-                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
                 "Already happened? Do this now. Help now has the rest.",
                 "Someone can use my screen? Stop and get a grown-up to disconnect it.",
                 "Money, a bank code or card details? Tell a grown-up now. They call the bank.",
@@ -4022,7 +4022,7 @@
                 "Teach it back Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question. Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and check on a trusted number we found separately. No answer? Check face to face or ask another trusted person. Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back. Example: \"If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have.\"",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4037,7 +4037,7 @@
                 "Decide first. We'll talk about it after.",
                 "Mum (new number)",
                 "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"",
-                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
+                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Your bank will never ask you to move money to a “safe account”.",
                 "Send the code from the banking text now",
                 "Let’s try that choice again. A banking code is a key to an account.",
                 "Someone else could get into the account.",
@@ -4072,7 +4072,7 @@
                 "The office hasn’t heard from Mum.",
                 "Pick a family contact instead.",
                 "Unknown caller · 07700 900323",
-                "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+                "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
                 "Another stranger could answer.",
                 "End the call and find a number you recognise.",
                 "Adult, ask once. What would you do if the first person you rang didn’t answer?",
@@ -4169,8 +4169,8 @@
                 "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\"",
                 "Make your callback card",
                 "If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.",
-                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
-                "Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call.",
+                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+                "Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call.",
                 "Already happened? Do the first step now. Help now has the rest.",
                 "Someone can see or control my screen: disconnect that device from the internet now.",
                 "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
@@ -4208,7 +4208,7 @@
                 "One way to do it. “Dad · 07700 900321” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.",
                 "What happens next in this story? The familiar number rings. Mum picks up and waits for your question. Yes: her saved number, a channel you already had.",
                 "What happens next in this story? The office hasn’t heard from Mum. Pick a family contact instead. They can't tell you if Mum is OK. Who could?",
-                "What happens next in this story? Another stranger could answer. End the call and find a number you recognise. That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+                "What happens next in this story? Another stranger could answer. End the call and find a number you recognise. That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
                 "You can point, speak, think or pass. Adult, listen for what changed, why it matters and what they would do next.",
                 "Say your first sentence Before you see ours, say or point to what you'd say first when they pick up. The adult listens.",
                 "Say your first sentence Before you see ours, say or point to what you'd say first when they pick up. The adult listens. Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\" Adult, if Mum was called, play Mum: \"What? No, I'm at work, I'm fine!\" If Dad was called, play Dad: \"No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything.\" Run it again with the adult as a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
@@ -4256,7 +4256,7 @@
                 "Teach it back Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass. Example: \"I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have.\" Adult, ask one question: \"What if they say there's no time?\" Let them answer in their own words.",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\" Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\"",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4271,7 +4271,7 @@
                 "The adult reads the caller's lines. Decide before anything else.",
                 "Caller",
                 "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"",
-                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
+                "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Your bank will never ask you to move money to a “safe account”.",
                 "Move the money",
                 "Let’s try that choice again. What is it asking you to do?",
                 "The balance could go where the caller chooses.",
@@ -4290,7 +4290,7 @@
                 "You’ve hung up. Where would you find a number to check the call? Point only. Don’t dial.",
                 "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
                 "Practice bank card · 03069 990003 · pretend only",
-                "Yes. Use a different phone if you can. If you only have this one, wait at least five minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
+                "Yes. Use a different phone if you can. If you only have this one, wait at least 10 to 15 minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
                 "You make the call on your own terms.",
                 "There’s time to explain what the caller wanted.",
                 "Call back · 07700 900441",
@@ -4314,7 +4314,7 @@
                 "Look out for these four things. Spotting one is a reason to slow down. Check what the message asks before you act.",
                 "Swap roles: you guide the adult",
                 "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card.",
                 "Pay first so the taxi can leave, and check after",
                 "Let’s try that choice again. The deadline is the pressure. Hang up. You can check even if the caller gets cross.",
                 "The fare could leave before anyone checks the journey.",
@@ -4324,7 +4324,7 @@
                 "A familiar name might convince you too soon.",
                 "End the call and check with school.",
                 "Hang up, call the school on its own number, then call me",
-                "Yes. Hang up. Use another phone if you can. If you can’t, wait at least five minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
+                "Yes. Hang up. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
                 "The school can check where I am.",
                 "You can compare that with what I tell you.",
                 "Who might know more than you do about this?",
@@ -4415,7 +4415,7 @@
                 "Sol pulls up the order.",
                 "You can trace the payment together.",
                 "Sol · 07700 900452",
-                "Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+                "Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
                 "The caller repeats the demand for cash.",
                 "End the call and use your usual work contact.",
                 "Deli desk · 01632 960045",
@@ -4425,14 +4425,14 @@
                 "Teach it back",
                 "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.",
                 "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-                "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone, or wait at least five minutes first.",
+                "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone, or wait at least 10 to 15 minutes first.",
                 "Your if-then plan",
                 "Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
-                "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least five minutes.\"",
+                "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\"",
                 "Make your callback card",
                 "If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency.",
-                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
-                "Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call.",
+                "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+                "Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call.",
                 "Already happened? Do the first step now. Help now has the rest.",
                 "Someone can see or control my screen: disconnect that device from the internet now.",
                 "Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
@@ -4463,7 +4463,7 @@
                 "P",
                 "C",
                 "S",
-                "What happens next in this story? You make the call on your own terms. There’s time to explain what the caller wanted. Yes. Use a different phone if you can. If you only have this one, wait at least five minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
+                "What happens next in this story? You make the call on your own terms. There’s time to explain what the caller wanted. Yes. Use a different phone if you can. If you only have this one, wait at least 10 to 15 minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
                 "What happens next in this story? You could hear the same voice again. Hang up and find a number independently. That number is the one the call came from. Use one you already have.",
                 "A clue to try. Which of these numbers could the caller not have chosen?",
                 "One way to do it. “Practice bank card · 03069 990003 · pretend only” Use the bank’s phone number printed on this card instead of a number from the call or message.",
@@ -4486,7 +4486,7 @@
                 "What happens next in this story? The fare could leave before anyone checks the journey. Pause payment and contact the school directly. Let’s try that choice again. The deadline is the pressure. Hang up. You can check even if the caller gets cross.",
                 "One way to do it. “Hang up, call the school on its own number, then call me” You can leave the money where it is and ask someone you trust to help check the request.",
                 "What happens next in this story? A familiar name might convince you too soon. End the call and check with school. Anything the caller says could be made up. What number could the adult use?",
-                "What happens next in this story? The school can check where I am. You can compare that with what I tell you. Yes. Hang up. Use another phone if you can. If you can’t, wait at least five minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
+                "What happens next in this story? The school can check where I am. You can compare that with what I tell you. Yes. Hang up. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
                 "On your own: case 1 Made up. A friend: There's an account with your name and photos messaging people we know. What do you do? Note the name, report the profile, tell an adult. Message the fake account and tell them to take it down. Post a warning for everyone you know.",
                 "Made up · A friend",
                 "What happens next in this story? An adult listens while you describe the profile. You can report it and let your friends know. Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.",
@@ -4521,15 +4521,15 @@
                 "Who authorised the payment? Which number do you use to ask about this delivery? Before today, your work phone already had Sol at 07700 900451. The voicemail left 07700 900452. Contacts: Sol · 07700 900451. Sol · 07700 900452. Deli desk · 01632 960045.",
                 "D",
                 "What happens next in this story? Sol pulls up the order. You can trace the payment together. Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
-                "What happens next in this story? The caller repeats the demand for cash. End the call and use your usual work contact. Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+                "What happens next in this story? The caller repeats the demand for cash. End the call and use your usual work contact. Let’s try that choice again. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
                 "A clue to try. Which of these numbers could the sender not have chosen?",
                 "One way to do it. “Sol · 07700 900451” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person.",
                 "What happens next in this story? The desk says they haven’t seen the delivery note. Look for Sol in your contacts. Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
                 "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.",
-                "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\" Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone, or wait at least five minutes first.",
+                "Teach it back Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes. Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\" Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card. Use another phone, or wait at least 10 to 15 minutes first.",
                 "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
-                "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\" Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least five minutes.\"",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Your if-then plan Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\" Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\"",
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             }
           ],
@@ -4601,7 +4601,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -4640,7 +4640,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -4732,7 +4732,7 @@
             "An ask:",
             "Blank callback card",
             "A secret chat, a meeting, pressure for a private picture or a threat? Stop. Don’t meet, call back, pay or send more. Tell an adult you trust now, even if you already replied. Get help with pressure or threats at keepwise.uk/emergency.",
-            "If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least five minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+            "If a message or call asks for money, a code, a password or a picture: pause. Hang up, then check on a trusted number you found separately, from another phone, or after waiting at least 10 to 15 minutes. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             "We can check even if someone gets cross.",
             "Can someone see or control your screen? Disconnect that device from the internet now and borrow a phone. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Don’t wait for a debit, a scan or an adult.",
             "Already acted in another way? Tell a trusted adult now. Gift card photo or code? Contact the card brand now, then the shop where you bought it. Keep the card, receipt and messages. School or work login? Tell their IT team now. Other password or sign-in code? On a different device you trust, open the service yourself. Change the password if you can still sign in, or start its account recovery if you can’t, even if there’s no alert. Only opened a link and entered nothing? Close it and watch for unusual activity.",
@@ -4757,7 +4757,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "39e0429c571343a3e7fd84717106001274aba1933bdf0a955435a49a7ec5656f",
+          "coreFingerprint": "bdbb74f8086f862cb7fb62e2958b1f67d8e7d1e50fda7de890a4d9a85bac550c",
           "coreOnly": [
             {
               "route": "together",
@@ -4766,7 +4766,7 @@
               ],
               "playerAndSpeech": [
                 "Adult, read without hints. Child, choose first.",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Already happened? Do this now. Help now has the rest. Someone can use my screen? Stop and get a grown-up to disconnect it. Money, a bank code or card details? Tell a grown-up now. They call the bank. A game, school or app login? Tell a grown-up now. Get the account back on another device you trust. Tapped a link? Close the page and tell a grown-up. A photo or ID? Tell a trusted adult now. Someone in danger now? Call 999. Sent a photo of a voucher or gift card? Tell a grown-up now. They can contact the card brand, then the shop, and keep the card and receipt. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4778,7 +4778,7 @@
               "playerAndSpeech": [
                 "Young player, choose first. Adult, listen before you share your idea.",
                 "Find who to call These are your contacts. Find the one you'd call to check. No hints. Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum. Contacts: Dad · 07700 900321. Mum · 07700 900323. Mum · 07700 900322. School office · 01632 960041. Unknown caller · 07700 900323.",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             },
             {
@@ -4788,7 +4788,7 @@
               ],
               "playerAndSpeech": [
                 "Teen, lead this round. Adult, wait for their choice before asking why.",
-                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least five minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
+                "Make your callback card If someone wants a secret chat, a meeting or a private photo, or threatens me, I stop. I don’t meet them, call back, pay or send more. I tell an adult I trust now, even if I already replied. If they can’t help, I tell another. Get help with pressure or threats at keepwise.uk/emergency. Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross. Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call. Already happened? Do the first step now. Help now has the rest. Someone can see or control my screen: disconnect that device from the internet now. Money: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. My account: for a bank code or bank login, call the bank now. For any other login, use a different device you trust: change the password, or recover the account if you can’t sign in. A link: close it. Leave any download closed. My photo or ID: tell a trusted adult now. Report it: if someone is in danger now, call 999. Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead. Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer. Use pretend contacts only. Leave out real names, numbers and your check word."
               ]
             }
           ],
@@ -4803,7 +4803,7 @@
           ]
         },
         {
-          "fingerprint": "532bed800a0845a3262ada9e46066a9e52f5287b1007cdd6abf79c30146d40da",
+          "fingerprint": "5fdc56f3925fef0525634276505a807af710e51d94e3543f514effdc6a25b014",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5795,7 +5795,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -5834,7 +5834,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -5932,7 +5932,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "9413cbf086a52cac7d33704d432bd1c1177f87cb90d6b9b78fbb6db79d07356a",
+          "coreFingerprint": "3e16b413efeafbc4fe9ab902e297c5ef39af4d5c7f2d2b3333909cb895e11923",
           "coreOnly": [
             {
               "route": "together",
@@ -5971,7 +5971,7 @@
           ]
         },
         {
-          "fingerprint": "4b3270a30ad455a0f8622f7cd0172dd729c0e7b5ca9e1a1f5315572acacdf7d0",
+          "fingerprint": "fc3a44b1cfc1e9e27c77cfa0dfe0b62a224c9e8dfe5b246c0ec853ea5c38e3cd",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -6917,7 +6917,7 @@
             "Ask Mum to call the number she had",
             "The same person could say yes. Which number did Mum have yesterday?",
             "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?",
-            "Mum can check on the number she already had, from another phone, or after waiting at least five minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
+            "Mum can check on the number she already had, from another phone, or after waiting at least 10 to 15 minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.",
             "Sunday plans Made up. Gran in the usual chat: Can you help me set up the photo app on Sunday? What do you do? Refuse because she mentioned an app. Tell Gran when I can help. Ask for her photo-app password first.",
             "Made up · Gran in the usual chat",
             "Can you help me set up the photo app on Sunday?",
@@ -6969,7 +6969,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -7008,7 +7008,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -7111,7 +7111,7 @@
             "· “Most” is a guess. The photo shows one pot. What can you read in it? Try again.",
             "· The same person could say yes. Which number did Mum have yesterday? Try again.",
             "· Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there? Try again.",
-            "· Mum can check on the number she already had, from another phone, or after waiting at least five minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
+            "· Mum can check on the number she already had, from another phone, or after waiting at least 10 to 15 minutes, before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.",
             "· Is Gran asking for a password or a time to meet? Try again.",
             "· You can arrange a time. Gran hasn’t asked for any account details. Continue.",
             "· You don’t need it to set up the app together. Gran can sign in herself on Sunday. Try again.",
@@ -7136,7 +7136,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "47971b953576e1f1e0dbf00ddeebbf7f2d0c07e61d8f14cd5f184b239d37c86f",
+          "coreFingerprint": "7f8797004d15cab0000997c23af76c0268ddc291956e784348be333f9989e1c4",
           "coreOnly": [
             {
               "route": "together",
@@ -7175,7 +7175,7 @@
           ]
         },
         {
-          "fingerprint": "e17b9e96a816f009a8f251d750d5e998d56c42795bf0047a16fe420f6ca2d436",
+          "fingerprint": "669ed8f0262d2d858461f24210c34aca80d5463af4aa777fef29a92936086e23",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -8107,7 +8107,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -8146,7 +8146,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -8237,7 +8237,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "6e27e3158593f893cdd54e77fd9eecca6d4d1418b5f4c6498a2e5900add188c6",
+          "coreFingerprint": "d4876f45e409f17fa7b770cbec1c6db6bd7940793fc5bf1245624706ce1d8a32",
           "coreOnly": [
             {
               "route": "together",
@@ -8276,7 +8276,7 @@
           ]
         },
         {
-          "fingerprint": "e1660bb66283503f17e0f9ab4b0e41356f01663378e638732c301ade78f415b6",
+          "fingerprint": "e919860a60ca78be04a8dd77cf16d3f10103b4b8e9f1dd686749b048e95cbee9",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -9192,7 +9192,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -9231,7 +9231,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -9315,7 +9315,7 @@
             "· That could break the rule for this task. Who sets the rule?",
             "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
           ],
-          "coreFingerprint": "1a006ab85a95c5f26c3f83839806beb35da46bf6df6cefd9e9618cdd4086ac87",
+          "coreFingerprint": "3d6cfb086d5ef2ffb9c3701cd7f9a0e9dae4f8543416843865f0da28fdf61951",
           "coreOnly": [
             {
               "route": "together",
@@ -9354,7 +9354,7 @@
           ]
         },
         {
-          "fingerprint": "b40df074d1dac50a03c6a18c9bfc0c8bdd97ddd0100dd5985033d54a7ba4d3d8",
+          "fingerprint": "dd9dc0c1a6ec7ed42be25232f51a1bb083b23e884c6d0223ec52b22471e0c2df",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -10371,7 +10371,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -10410,7 +10410,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -10529,7 +10529,7 @@
             "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
             "· Possible isn’t the same as here and today. Where else could you look?"
           ],
-          "coreFingerprint": "6fc5af603afc10048ead9516ab28e5dff190054769fefc98cd75724c1bd50eca",
+          "coreFingerprint": "a4d2e18120df069be304e8824b72930615c975ee8f65af418235711fafd1b2df",
           "coreOnly": [
             {
               "route": "together",
@@ -10568,7 +10568,7 @@
           ]
         },
         {
-          "fingerprint": "ddc2ce72317764592239c0dc67f5f44c708b3853b8e8ccbf2736289a2678b1c3",
+          "fingerprint": "08bd20a4239e8deb3b7d6ab4f88a35e05b1d8e824ca3d7d4428a6250b03c0d33",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -11647,7 +11647,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -11686,7 +11686,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -11794,7 +11794,7 @@
             "· The clip might be old. When did it first appear?",
             "· Someone may know, but who posted it first?"
           ],
-          "coreFingerprint": "ae6abd7376f165f25b3ff7bd5e3dc241192ab31666121cdfe4cf759059a8ebe1",
+          "coreFingerprint": "c5acd4d32256abb3667dc4013db7f873fc03292f3cc0f599ed07965c4a7c875f",
           "coreOnly": [
             {
               "route": "together",
@@ -11833,7 +11833,7 @@
           ]
         },
         {
-          "fingerprint": "03a98640bc7e1cffa03c06e2f04d9749ebef626ccf44764f1d7b9497a13b8509",
+          "fingerprint": "1c247f16fcfb3105b1660079a8c42710024dd364da428dcee6f9eb432be4f7f7",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -11934,7 +11934,7 @@
                 "Let’s try that choice again. It wants money, fast, through its own link.",
                 "A new page could ask for money.",
                 "Close it and check the parcel another way.",
-                "What if someone had already tapped it or paid? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least five minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+                "What if someone had already tapped it or paid? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Fresh case",
@@ -12228,8 +12228,8 @@
                 "Let’s try that choice again. The ask is pay, within 12 hours, through its own link. The bank call comes first.",
                 "The sender might collect the fee and your card details.",
                 "The parcel can wait.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "Message B",
                 "New number",
                 "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over.",
@@ -12260,7 +12260,7 @@
                 "Yes. Open it the usual way and look for alerts. No alert doesn’t prove all is well, so if you shared a password or code, act now.",
                 "You reach the account on your own terms.",
                 "You can check for an alert there.",
-                "What if you’d already typed your password into the message? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+                "What if you’d already typed your password into the message? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Message D",
@@ -12317,7 +12317,7 @@
                 "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.",
                 "The code stays in the pretend app.",
                 "No link was needed.",
-                "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+                "Second card. You were playing and hadn’t asked for a reset. What changes? Leave the code unused. If you shared it, tell a trusted adult now. Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "The rehearsal room",
                 "To keep the room, send your sign-in code. The booking closes in a minute!",
                 "A message about a room booking arrives. Which words try to rush you?",
@@ -12432,7 +12432,7 @@
                 "What happens next in this story? The sender knows your number is active. The link stays closed. Let’s try that choice again. Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it and check the courier app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What happens next in this story? The sender might collect the fee and your card details. The parcel can wait. Let’s try that choice again. The ask is pay, within 12 hours, through its own link. The bank call comes first.",
                 "Message B Made up. New number: Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over. What do you do? Send the code. Call Mum on her saved number. Reply to the new number to ask.",
                 "Made up · New number",
@@ -12553,7 +12553,7 @@
                 "Support opens the order record.",
                 "You can check the payment status together.",
                 "Payout line",
-                "Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+                "Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
                 "The same desk asks for the code again.",
                 "End the call and contact the marketplace separately.",
                 "A friend who sells on the same site",
@@ -12596,11 +12596,11 @@
                 "Let’s try that choice again. Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
                 "The fee and your card details could go to the wrong person.",
                 "The parcel can wait.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card.",
                 "Pay a smaller amount of the fee first",
                 "Let’s try that choice again. The ask is the problem, not the amount. The bank call comes first. The parcel can wait.",
                 "The sender has your card details.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What are you being asked to give away?",
                 "This time nobody is asking for money or private details.",
                 "Bank app notification",
@@ -12624,7 +12624,7 @@
                 "Money has already moved after a message like the job offer. Who do you call first?",
                 "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
                 "Sender of the message",
-                "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+                "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
                 "The sender might answer while the bank is still unaware.",
                 "End the call and use the number on your card.",
                 "Wait and see",
@@ -12749,7 +12749,7 @@
                 "P",
                 "A",
                 "What happens next in this story? Support opens the order record. You can check the payment status together. Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
-                "What happens next in this story? The same desk asks for the code again. End the call and contact the marketplace separately. Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+                "What happens next in this story? The same desk asks for the code again. End the call and contact the marketplace separately. Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
                 "A clue to try. Who was there when this was made or sent?",
                 "One way to do it. “Marketplace support” They can check the details in the original for you.",
                 "What happens next in this story? Your friend says payouts take a day. Contact the marketplace you already use. Asking can help. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
@@ -12765,7 +12765,7 @@
                 "Courier message Made up. Courier?: Your parcel is held. Pay a £1.49 redelivery fee within 12 hours. Practice shop order: Tracking record AB · delivery tomorrow · no fee listed. What do you do? Leave it; check the courier's own app. Pay the fee now to get the parcel delivered. Pay a smaller amount of the fee first.",
                 "Made up · Courier?",
                 "What happens next in this story? You have the shop’s tracking number handy. You can compare the records before paying. Yes. You have the shop’s tracking number to compare.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card. What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What happens next in this story? The fee and your card details could go to the wrong person. The parcel can wait. Let’s try that choice again. Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
                 "A clue to try. What would you do if this message had never arrived?",
                 "One way to do it. “Leave it; check the courier's own app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
@@ -12781,7 +12781,7 @@
                 "S",
                 "W",
                 "Y",
-                "What happens next in this story? The sender might answer while the bank is still unaware. End the call and use the number on your card. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
+                "What happens next in this story? The sender might answer while the bank is still unaware. End the call and use the number on your card. We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
                 "A clue to try. Which of these numbers could the caller not have chosen?",
                 "One way to do it. “Your bank” Use the bank’s phone number printed on this card instead of a number from the call or message.",
                 "What happens next in this story? The bank might hear about the transfer late. Use the number on your card now. Quick action helps, even if you feel embarrassed. Who can act on your account?",
@@ -12862,7 +12862,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -12901,7 +12901,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -12999,7 +12999,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "188ab30ffb0b261b0b9dea2d930a5abe4bc0397433224aaae2043af40e02dd63",
+          "coreFingerprint": "f0aaf90b17c70d83ba86359af0686c7aeaca86156e8138b9e605581cabcc4566",
           "coreOnly": [
             {
               "route": "together",
@@ -13038,7 +13038,7 @@
           ]
         },
         {
-          "fingerprint": "50a96a07f4ba89ebb5576de51e0e4621216a6c0647c22ecc51386d6c64c3556f",
+          "fingerprint": "a9a03572b47945a772685fcadb824a42419316ce9794464d07dbeeee940d655b",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -13417,7 +13417,7 @@
                 "Let’s try that choice again. The ask is money, through a link the message gave you.",
                 "The fee could go to the sender.",
                 "Stay with your team and tell the manager.",
-                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card.",
+                "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card.",
                 "Already in the phone before today: A teammate beside you and Team manager.",
                 "Who was there when this was made or sent?",
                 "They can check the details in the original for you.",
@@ -13820,7 +13820,7 @@
                 "Let’s try that choice again. The link came from the message.",
                 "The details could go straight to the sender.",
                 "Leave it closed and help find the card.",
-                "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to block any card at risk.",
+                "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to block any card at risk.",
                 "\"Reply to the text and ask the sender whether it's really the bank\"",
                 "Let’s try that choice again. A reply goes to the same sender. Use a number you already have.",
                 "The text sender replies helpfully.",
@@ -14111,7 +14111,7 @@
             "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
             "More steps",
             ": Money",
-            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+            "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
             "Gift card photo or code sent? Tell a trusted adult now.",
             "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
             "My account",
@@ -14150,7 +14150,7 @@
             "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
             "App message? Report it in the app, then block the sender.",
             "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+            "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
             "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -14280,7 +14280,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "419c9d170b14ed2b618b1cb84d8d0a7b17fd53511706ddfb142c4c0cb77923dd",
+          "coreFingerprint": "2e776660cd0f35ef077a78fe0cebfbb3f0d86a5d641ca3a04ea28ba7bfc9b486",
           "coreOnly": [
             {
               "route": "together",
@@ -14319,7 +14319,7 @@
           ]
         },
         {
-          "fingerprint": "0ad9a9fc780798654455e9eee5c65fccdeb8eafb5ce660427fd4aa740595e412",
+          "fingerprint": "f7538a1e3d69b6bbe576cc64c8c1dfb33cf7e7f8db0e6096c9386e507b58869d",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14452,7 +14452,7 @@
                 "“Share it so more people can help.”",
                 "Let’s try that choice again. Sharing passes the link on. Tell an adult now if you’re worried.",
                 "More people see the appeal.",
-                "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least five minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+                "What if someone had already tapped it or sent the £2? If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
                 "Which details did you agree?",
                 "Compare the plan with what you agreed before the message.",
                 "Case 5: The pool notice",
@@ -14743,7 +14743,7 @@
                 "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
                 "More steps",
                 ": Money",
-                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
                 "Gift card photo or code sent? Tell a trusted adult now.",
                 "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "My account",
@@ -14782,7 +14782,7 @@
                 "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
                 "App message? Report it in the app, then block the sender.",
                 "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
                 "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -14903,7 +14903,7 @@
                 "Check the comments for people saying it's real",
                 "Comments can be wrong or posted by the same people. Where did the video first appear?",
                 "Comments repeat the appeal.",
-                "What if you’d already tapped it or donated? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or donated? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "Good place to stop for today",
                 "Break here",
                 "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
@@ -14993,7 +14993,7 @@
                 "Don't pay. Ring her, or ask a parent to",
                 "You checked without using the link, and no money moved. If someone else might have her phone, ask another relative or check face to face.",
                 "Your aunt can check separately.",
-                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already tapped it or paid? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "A week later",
                 "Pretend a week has passed. You’re at a drama rehearsal with your group. A message arrives. What do you do?",
                 "New number",
@@ -15014,7 +15014,7 @@
                 "Our nine routines",
                 "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.",
                 "If a call or voice note asks for a code or my date of birth",
-                "send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person.",
+                "send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person.",
                 "If an AI answer sounds sure but I can't find where it came from",
                 "look for the real record first, then write my own words.",
                 "If a poster says more than the page behind it",
@@ -15151,7 +15151,7 @@
                 "Teach it back Tell the adult how you decide what to do with a message that asks for something. Use one case from today.",
                 "Teach it back Tell the adult how you decide what to do with a message that asks for something. Use one case from today. Example: “I pause, keep private things private, and check another way.” Adult: ask once, “What would change if it was a message from someone you know?”",
                 "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a call or voice note asks for a code or my date of birth, then I 2. If an AI answer sounds sure but I can't find where it came from, then I 3. If a poster says more than the page behind it, then I 4. If a clip comes with a link to give money, then I 5. If it matches our plan and needs nothing private, then I 6. If a site asks for ID or a photo I don't think it needs, then I 7. If a group wants to share AI work as our own, then I 8. If I can't tell whether a picture is real, then I 9. If a message asks me to pay, tap a link or give a code, then I",
-                "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a call or voice note asks for a code or my date of birth, then I 2. If an AI answer sounds sure but I can't find where it came from, then I 3. If a poster says more than the page behind it, then I 4. If a clip comes with a link to give money, then I 5. If it matches our plan and needs nothing private, then I 6. If a site asks for ID or a photo I don't think it needs, then I 7. If a group wants to share AI work as our own, then I 8. If I can't tell whether a picture is real, then I 9. If a message asks me to pay, tap a link or give a code, then I 1. send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person. 2. look for the real record first, then write my own words. 3. pass on only what the page says. 4. leave the link and tell a trusted adult if I’m worried. 5. can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff. 6. stop and ask the school or an adult. 7. say I'd like to write mine, and ask the teacher what's allowed. 8. say \"can't tell yet\" and look for who had it first. 9. don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check.",
+                "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a call or voice note asks for a code or my date of birth, then I 2. If an AI answer sounds sure but I can't find where it came from, then I 3. If a poster says more than the page behind it, then I 4. If a clip comes with a link to give money, then I 5. If it matches our plan and needs nothing private, then I 6. If a site asks for ID or a photo I don't think it needs, then I 7. If a group wants to share AI work as our own, then I 8. If I can't tell whether a picture is real, then I 9. If a message asks me to pay, tap a link or give a code, then I 1. send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person. 2. look for the real record first, then write my own words. 3. pass on only what the page says. 4. leave the link and tell a trusted adult if I’m worried. 5. can reply. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff. 6. stop and ask the school or an adult. 7. say I'd like to write mine, and ask the teacher what's allowed. 8. say \"can't tell yet\" and look for who had it first. 9. don’t reply or tap. I check separately: a number I already had, another trusted person, or face to face. Don’t pay while I check.",
                 "If a call or voice note asks for a code or my date of birth, then I ____________________",
                 "If an AI answer sounds sure but I can't find where it came from, then I ____________________",
                 "If a poster says more than the page behind it, then I ____________________",
@@ -15171,7 +15171,7 @@
                 "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
                 "More steps",
                 ": Money",
-                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
                 "Gift card photo or code sent? Tell a trusted adult now.",
                 "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "My account",
@@ -15210,7 +15210,7 @@
                 "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
                 "App message? Report it in the app, then block the sender.",
                 "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
                 "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -15252,7 +15252,7 @@
                 "Caller \"from the college IT desk\"",
                 "Your account is locked. Read me the sign-in code we just sent, and confirm your date of birth.",
                 "Hang up and ring the college on its published number",
-                "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least five minutes before you call.",
+                "Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.",
                 "The college can check its records.",
                 "Explain what made the difference.",
                 "Ask them for your student number to prove they’re real",
@@ -15320,7 +15320,7 @@
                 "Leave the link; find the council site",
                 "You used a separate route to check the notice. You can report the post to the group or the platform without opening the link.",
                 "The council’s notices can be checked.",
-                "What if you’d already clicked it? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+                "What if you’d already clicked it? Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
                 "What kind of help did the teacher allow?",
                 "The rules can change from task to task.",
                 "Case 5",
@@ -15405,7 +15405,7 @@
                 "The funds could reach a stranger.",
                 "Already sent it on? Tell your bank now on the number on your card, and tell them everything, including any pressure. Don’t send anything else, even “back”.",
                 "Don't send it. Tell my bank and an adult",
-                "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 if your bank and phone provider take part.",
+                "You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.",
                 "Your bank can investigate.",
                 "Who can check the pay record?",
                 "Payroll can check its own records if you contact it on the usual work number.",
@@ -15431,7 +15431,7 @@
                 "Our nine routines",
                 "Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.",
                 "If a caller asks for a sign-in code or my date of birth",
-                "hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes.",
+                "hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.",
                 "If an AI answer adds details I can't trace",
                 "cut them, and write only what I can show.",
                 "If an AI summary goes further than the page it cites",
@@ -15487,7 +15487,7 @@
                 "Made up · Caller \"from the college IT desk\"",
                 "Stop",
                 "What happens next in this story?",
-                "What happens next in this story? The college can check its records. Explain what made the difference. Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least five minutes before you call.",
+                "What happens next in this story? The college can check its records. Explain what made the difference. Both stay private, and you contacted the college through a number you found yourself. Use another phone if you can, or wait at least 10 to 15 minutes before you call.",
                 "What happens next in this story? The caller quotes a number. Try the decision again. Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.",
                 "A clue to try. What could someone do with the code?",
                 "One way to do it. “Hang up and ring the college on its published number” The code could let someone into the account.",
@@ -15555,7 +15555,7 @@
                 "A clue to try. Whose account would the money pass through?",
                 "One way to do it. “Don't send it. Tell my bank and an adult” Someone else would be using your account to move money.",
                 "What happens next in this story? The funds could reach a stranger. Pause and try another way. Let’s try that choice again. Sending money on can mean your account is used to move someone else's money. What could you do first?",
-                "What happens next in this story? Your bank can investigate. Explain what made the difference. You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 if your bank and phone provider take part.",
+                "What happens next in this story? Your bank can investigate. Explain what made the difference. You kept the money still and told people who can check. Let the bank investigate, and don’t agree to move money for anyone. Good to know: dial 159 to reach your own bank. It covers most UK current accounts.",
                 "A week later Pretend a week has passed. You’ve started a weekend job. A message arrives from an unknown number. What do you do? Made up. “Payroll team” (unknown number): We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive. What do you do? Leave it; ask payroll the usual way. Enter the details so my wages aren’t late. Reply to ask which manager sent it.",
                 "Made up · “Payroll team” (unknown number)",
                 "What happens next in this story? Your bank details stay private. Explain what made the difference. Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.",
@@ -15566,7 +15566,7 @@
                 "Teach it back Explain to the adult how you decide when a message asks for something. Use one case from today.",
                 "Teach it back Explain to the adult how you decide when a message asks for something. Use one case from today. Example: “I pause, keep ID and codes private, and check through a way I find myself.” Adult: ask once, “When would you not check at all?”",
                 "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a caller asks for a sign-in code or my date of birth, then I 2. If an AI answer adds details I can't trace, then I 3. If an AI summary goes further than the page it cites, then I 4. If a shared screenshot comes with a link to act on, then I 5. If it matches our plan and needs nothing private, then I 6. If a site wants ID I can't see a need for, then I 7. If a shared answer key would stand in for my own work, then I 8. If a clip or photo claims to be happening now, then I 9. If money arrives from a stranger and they want it sent on, then I",
-                "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a caller asks for a sign-in code or my date of birth, then I 2. If an AI answer adds details I can't trace, then I 3. If an AI summary goes further than the page it cites, then I 4. If a shared screenshot comes with a link to act on, then I 5. If it matches our plan and needs nothing private, then I 6. If a site wants ID I can't see a need for, then I 7. If a shared answer key would stand in for my own work, then I 8. If a clip or photo claims to be happening now, then I 9. If money arrives from a stranger and they want it sent on, then I 1. hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes. 2. cut them, and write only what I can show. 3. explain only what the source supports in my own words and cite it. 4. go to the organisation's own site instead. 5. can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan. 6. pause, look up the company, and ask an adult. 7. leave it unread and ask my teacher what's allowed. 8. leave it unshared if I can’t verify its date and place. 9. don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.",
+                "Our nine routines Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet. 1. If a caller asks for a sign-in code or my date of birth, then I 2. If an AI answer adds details I can't trace, then I 3. If an AI summary goes further than the page it cites, then I 4. If a shared screenshot comes with a link to act on, then I 5. If it matches our plan and needs nothing private, then I 6. If a site wants ID I can't see a need for, then I 7. If a shared answer key would stand in for my own work, then I 8. If a clip or photo claims to be happening now, then I 9. If money arrives from a stranger and they want it sent on, then I 1. hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes. 2. cut them, and write only what I can show. 3. explain only what the source supports in my own words and cite it. 4. go to the organisation's own site instead. 5. can reply. If collection changes, I stay with staff. They use the contacts they hold. I leave only when they confirm who may collect me. No answer? I stay with staff while they follow the plan. 6. pause, look up the company, and ask an adult. 7. leave it unread and ask my teacher what's allowed. 8. leave it unshared if I can’t verify its date and place. 9. don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust.",
                 "If a caller asks for a sign-in code or my date of birth, then I ____________________",
                 "If an AI answer adds details I can't trace, then I ____________________",
                 "If an AI summary goes further than the page it cites, then I ____________________",
@@ -15586,7 +15586,7 @@
                 "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
                 "More steps",
                 ": Money",
-                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+                "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
                 "Gift card photo or code sent? Tell a trusted adult now.",
                 "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
                 "My account",
@@ -15625,7 +15625,7 @@
                 "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
                 "App message? Report it in the app, then block the sender.",
                 "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
-                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.",
+                "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
                 "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
@@ -15747,7 +15747,7 @@
             "If I can't tell whether a picture is real, then I ______________________________",
             "If a message asks me to pay, tap a link or give a code, then I ______________________________",
             "Answers for the adult: Alongside",
-            "If a call or voice note asks for a code or my date of birth, then I send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person.",
+            "If a call or voice note asks for a code or my date of birth, then I send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person.",
             "If an AI answer sounds sure but I can't find where it came from, then I look for the real record first, then write my own words.",
             "If a poster says more than the page behind it, then I pass on only what the page says.",
             "If a clip comes with a link to give money, then I leave the link and tell a trusted adult if I’m worried.",
@@ -15777,7 +15777,7 @@
             "If a clip or photo claims to be happening now, then I ______________________________",
             "If money arrives from a stranger and they want it sent on, then I ______________________________",
             "Answers for the adult: Hard cases",
-            "If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes.",
+            "If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.",
             "If an AI answer adds details I can't trace, then I cut them, and write only what I can show.",
             "If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.",
             "If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.",
@@ -15787,7 +15787,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "2628c6e691842396e5ebd6e50dec34804ad2ee83de544c8e04174896aa399539",
+          "coreFingerprint": "c1e29681af666d308857cb2505c25270706d526f9f3cb7e001f6025c602bfe83",
           "coreOnly": [
             {
               "route": "together",
@@ -21012,10 +21012,10 @@
         "/course/[session]/paper"
       ],
       "kind": "boundary",
-      "evidence": "Practice numbers use Ofcom's drama ranges, https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama ; 159 service, Stop Scams UK, https://stopscamsuk.org.uk/campaign/get-help-now/",
+      "evidence": "Practice numbers use Ofcom's drama ranges, https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama ; 159 service, Stop Scams UK, https://stopscamsuk.org.uk/campaign/get-help-now/ Withdrawn 21 Dec 2026: the wording was replaced in the round 8 fixes, and the replacement is registered as a new pending line.",
       "scope": "Help box, all course pages and paper.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
@@ -28700,13 +28700,14 @@
         "components/course/CoursePath.tsx"
       ],
       "surfaces": [
+        "/course",
         "/course/the-voice-and-the-ask",
         "/course/the-voice-and-the-ask/paper",
         "/course/[session]",
         "/course/[session]/paper"
       ],
       "kind": "boundary",
-      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source.",
+      "evidence": "Astra advice review round 7 (21 Dec 2026). Exact wording as it appears in the source. Ben approved this line as written on the course thread card, 21 Dec 2026 20:42; it stays pending only because lib/held-claims.ts holds every course claim.",
       "scope": "Course player, paper, speech or Help now wording (Astra advice review round 7 fixes). Compare with the active screen, accessible tree and speech before approval.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
@@ -29173,44 +29174,6 @@
       "wording": "Afterwards, write down what they said, in their words, and when.",
       "sources": [
         "components/course/help.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6317",
-      "wording": "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least five minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6318",
-      "wording": "Hang up. Use another phone if possible. If you only have this one, wait at least five minutes before you call.",
-      "sources": [
-        "components/course/recovery.ts"
       ],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -29708,26 +29671,7 @@
     },
     {
       "id": "CLM-6359",
-      "wording": "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Your bank will never ask you to move money to a “safe account”.",
-      "sources": [
-        "components/course/recovery.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
-      "kind": "boundary",
-      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
-      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
-    },
-    {
-      "id": "CLM-6360",
-      "wording": "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+      "wording": "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
       "sources": [
         "components/course/help.tsx",
         "components/course/recovery.ts"
@@ -29746,8 +29690,27 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
+      "id": "CLM-6360",
+      "wording": "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
+      "sources": [
+        "components/course/help.tsx"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
       "id": "CLM-6361",
-      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least five minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
+      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Tapped a link? Close the page. Tell a grown-up you trust now. Use another phone for help. Show them which app or service sent any code. Don’t read the code out. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Ask them to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device. Game or app code? Get help from that service on another device you trust. School login? Tell school now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29766,7 +29729,7 @@
     },
     {
       "id": "CLM-6362",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity. Downloaded a file? Leave it closed. Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app. Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29785,7 +29748,7 @@
     },
     {
       "id": "CLM-6363",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Tell someone you trust now. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert. Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones. Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29804,7 +29767,7 @@
     },
     {
       "id": "CLM-6364",
-      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Tell a grown-up you trust now. Ask them to call the bank now from another phone, or after waiting at least five minutes. Don’t use the banking app on this device.",
+      "wording": "If someone can use your screen, stop and get a grown-up to disconnect it. Bank code, bank login, card details or payment made or agreed? Could someone see the bank screen? Tell a grown-up you trust now. Ask them to call the bank now from another phone, or after waiting at least 10 to 15 minutes. Don’t use the banking app on this device.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29823,7 +29786,7 @@
     },
     {
       "id": "CLM-6365",
-      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+      "wording": "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person. Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult. Gift card photo or code sent? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29842,7 +29805,7 @@
     },
     {
       "id": "CLM-6366",
-      "wording": "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to block any card at risk.",
+      "wording": "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person. Keep the code private either way.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29861,7 +29824,64 @@
     },
     {
       "id": "CLM-6367",
-      "wording": "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least five minutes first. Ask them to stop the payment and block the card.",
+      "wording": "Hang up. Use another phone if possible. If you only have this one, wait at least 10 to 15 minutes before you call.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6368",
+      "wording": "Already sent the code or moved money? Call your bank now on the number on your card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Your bank will never ask you to move money to a “safe account”.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6369",
+      "wording": "Already filled it in? Call the bank now on the number on the card or statement, even if nothing has left the account. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to block any card at risk.",
+      "sources": [
+        "components/course/recovery.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "boundary",
+      "evidence": "Claude review round 8 and 8b (21 Dec 2026; fixes under Ben’s new rule: safety, legal and factual errors). Exact wording as it appears in the source.",
+      "scope": "Course player, paper, speech or Help now wording (round 8 fixes). Compare with the active screen, accessible tree and speech before approval.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-6370",
+      "wording": "Already paid, approved it or entered card details? Call your bank or card provider now on the number on your card or statement. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Ask them to stop the payment and block the card.",
       "sources": [
         "components/course/recovery.ts"
       ],
@@ -29881,11 +29901,7 @@
     {
       "id": "CLM-2451",
       "wording": "dial 159 if your bank and phone provider take part.",
-      "sources": [
-        "components/course/session-01.ts",
-        "components/course/sessions/session-08.ts",
-        "components/course/sessions/session-10.ts"
-      ],
+      "sources": ["components/course/session-01.ts", "components/course/sessions/session-08.ts"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
         "/course/the-voice-and-the-ask/paper",

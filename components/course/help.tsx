@@ -22,7 +22,7 @@ export const HELP_SECTIONS = [
   ] },
   { heading: "Money", lines: [
     "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
-    "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least five minutes first. Don’t wait for a scan or an adult.",
+    "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
     "Gift card photo or code sent? Tell a trusted adult now.",
     "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
   ] },
@@ -68,7 +68,7 @@ export const HELP_SECTIONS = [
 export const HELP_NOW: readonly string[] = [...HELP_URGENT, ...HELP_SECTIONS.flatMap(section => section.lines)];
 
 /** Practice numbers versus real help numbers. */
-export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 can connect you to your bank if your bank and phone provider take part. Call charges vary.";
+export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.";
 
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
 export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing.";

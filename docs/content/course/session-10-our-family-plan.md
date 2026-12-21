@@ -160,7 +160,7 @@ Route Together's routines:
 
 Route Alongside's routines:
 
-1. If a call or voice note asks for a code or my date of birth, then I send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least five minutes. No answer? Check face to face or ask another trusted person.
+1. If a call or voice note asks for a code or my date of birth, then I send nothing. Hang up, and ring the person on a trusted number from another phone, or after waiting at least 10 to 15 minutes. No answer? Check face to face or ask another trusted person.
 2. If an AI answer sounds sure but I can't find where it came from, then I look for the real record first, then write my own words.
 3. If a poster says more than the page behind it, then I pass on only what the page says.
 4. If a clip comes with a link to give money, then I leave the link and tell a trusted adult if I’m worried.
@@ -172,7 +172,7 @@ Route Alongside's routines:
 
 Route Hard cases's routines:
 
-1. If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least five minutes.
+1. If a caller asks for a sign-in code or my date of birth, then I hang up and ring the organisation on a number I find myself, from another phone, or after waiting at least 10 to 15 minutes.
 2. If an AI answer adds details I can't trace, then I cut them, and write only what I can show.
 3. If an AI summary goes further than the page it cites, then I explain only what the source supports in my own words and cite it.
 4. If a shared screenshot comes with a link to act on, then I go to the organisation's own site instead.
