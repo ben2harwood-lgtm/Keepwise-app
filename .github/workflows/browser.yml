@@ -53,5 +53,12 @@ jobs:
           if [ -n "$id" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md >/dev/null
           else gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md >/dev/null; fi
       - name: Pass only if every part ran and passed
-        env: { RESULT: "${{ needs.pages.result }}" }
-        run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.pages.result }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        # A stacked pull request was only compared with its parent branch, and its result would still count after its
+        # base is changed to ultimate. So it can't pass until it targets ultimate and is marked ready again.
+        run: |
+          echo "pages $RESULT, base $BASE"
+          test "$RESULT" = success
+          test "$BASE" = ultimate

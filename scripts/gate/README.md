@@ -23,6 +23,14 @@ gh api -X POST repos/{owner}/{repo}/pulls/{n}/ccr/convert_to_draft   # from a Cl
 gh api -X POST repos/{owner}/{repo}/pulls/{n}/ccr/ready_for_review
 ```
 
+If the check stays missing after you mark it ready:
+
+- A pull request opened as ready never sent the signal. Convert it to a draft and back.
+- GitHub runs nothing while there is a merge conflict. Resolve it, then convert and mark ready again.
+- A pull request stacked on another branch can't pass. Change its base to `ultimate`, then convert and mark ready again.
+- The source watcher's pull requests start no checks at all, because a workflow opened them. Close and reopen the
+  pull request by hand for the quick checks, then convert it and mark it ready.
+
 GitHub counts a skipped job as passed. So no required check may have an `if:` or a path filter that could skip it.
 `tests/gate/browser-workflow.test.ts` holds that rule.
 

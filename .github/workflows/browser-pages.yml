@@ -29,7 +29,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: "24" }
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund
       - id: plan
         env:
           BASE_REF: ${{ inputs.base_sha }}

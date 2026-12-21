@@ -17,7 +17,10 @@ const required: Record<string, string> = {
   bundle: "cloudflare-build.yml",
   "Axe, Lighthouse, screenshots": "browser.yml",
 };
-type Job = { name?: string; if?: string; strategy?: { matrix?: { release?: string[] } } };
+const runs = (script: string, env: Record<string, string>) => {
+  try { execFileSync("bash", ["-e", "-c", script], { env: { PATH: process.env.PATH, ...env } as never }); return true; } catch { return false; }
+};
+type Job = { name?: string; if?: string; needs?: string | string[]; strategy?: { matrix?: { release?: string[] } } };
 const jobs = files.flatMap((file) => Object.entries(workflow(file).jobs as Record<string, Job>).flatMap(([id, job]) => {
   const releases = job.strategy?.matrix?.release;
   const name = job.name ?? id;
@@ -28,7 +31,8 @@ describe("required checks", () => {
   it.each(Object.entries(required))("%s comes from one job, which can't be skipped", (name, file) => {
     const found = jobs.filter((job) => job.name === name);
     expect(found.map((job) => job.file)).toEqual([file]);
-    expect([undefined, "always()"]).toContain(found[0].job.if);
+    // Without always(), a job that needs a failed job is skipped, and so counted as passed.
+    expect(found[0].job.if).toBe(found[0].job.needs ? "always()" : undefined);
     const { on } = workflow(file);
     expect(on).toHaveProperty("pull_request");
     expect(on.pull_request?.paths ?? on.pull_request?.["paths-ignore"]).toBeUndefined();
@@ -38,15 +42,25 @@ describe("required checks", () => {
     const { on, jobs: { result } } = workflow("browser.yml");
     expect(on).toEqual({ pull_request: { types: ["ready_for_review"] } });
     expect(result.needs).toBe("pages");
-    expect(result.steps.at(-1)).toMatchObject({ env: { RESULT: "${{ needs.pages.result }}" }, run: 'test "$RESULT" = success' });
-    expect(result.steps.at(-1)).not.toHaveProperty("if");
-    expect(result.steps.at(-1)).not.toHaveProperty("continue-on-error");
+    const last = result.steps.at(-1);
+    expect(last).not.toHaveProperty("if");
+    expect(last).not.toHaveProperty("continue-on-error");
+    expect(last.env).toEqual({ RESULT: "${{ needs.pages.result }}", BASE: "${{ github.event.pull_request.base.ref }}" });
+    expect(runs(last.run, { RESULT: "success", BASE: "ultimate" })).toBe(true);
+    expect(runs(last.run, { RESULT: "success", BASE: "claude/parent" })).toBe(false);
+    for (const RESULT of ["failure", "cancelled", "skipped", ""]) expect(runs(last.run, { RESULT, BASE: "ultimate" }), RESULT).toBe(false);
+  });
+
+  it("installs packages in every job that runs the repository's scripts", () => {
+    for (const file of files) for (const [id, job] of Object.entries(workflow(file).jobs as Record<string, { steps?: { run?: string }[] }>)) {
+      const steps = (job.steps ?? []).map((step) => step.run ?? "");
+      const script = steps.findIndex((run) => run.includes("node scripts/gate/"));
+      if (script >= 0) expect(steps.slice(0, script).some((run) => run.includes("npm ci")), `${file} ${id}`).toBe(true);
+    }
   });
 
   const verdict = workflow("browser-pages.yml").jobs.verdict;
-  const passes = (PLAN: string, COUNT: string, CHECK: string) => {
-    try { execFileSync("bash", ["-e", "-c", verdict.steps[0].run], { env: { PATH: process.env.PATH, PLAN, COUNT, CHECK } as never }); return true; } catch { return false; }
-  };
+  const passes = (PLAN: string, COUNT: string, CHECK: string) => runs(verdict.steps[0].run, { PLAN, COUNT, CHECK });
   it("fails when a part failed, was cancelled or was skipped", () => {
     expect(verdict.if).toBe("always()");
     expect(verdict.needs).toEqual(["plan", "check"]);
