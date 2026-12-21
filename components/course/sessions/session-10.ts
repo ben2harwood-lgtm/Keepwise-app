@@ -398,7 +398,7 @@ export const ROUTES: readonly Route[] = [
         title: "Case 5",
         lead: "You're making a poster for your class. What does it say?",
         message: { from: "A poster in the group chat", text: "Free rides for under-16s at the fair!" },
-        cards: [{ from: "The council's page", text: "Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days." }],
+        cards: [{ from: "The council's page (made up)", text: "Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days." }],
         options: [
           hmm("Free rides for under-16s on Saturday 14th, says the council", "The page gives hours too. What is missing from your line?", ["Visitors may arrive too late.", "Try the decision again."]),
           ok("Free rides for under-16s, Saturday 14th, 10 to 12 only", "You kept the day and the hours. The poster said more than the page did, and you fixed that.", ["The poster includes both limits.", "Explain what made the difference."]),

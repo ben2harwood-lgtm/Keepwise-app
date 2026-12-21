@@ -3768,7 +3768,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "b276216fe733a9e5b4fcd6b0604a9052292250ec8e91df30d36b1b628d57fe56",
+          "fingerprint": "957761855afd3a806e68b21910feb954f12915985bb7ca837092b3fb9f6df740",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4674,7 +4674,7 @@
             "Fictional practice. No call or message is sent. Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
             "Cover the next step until you’ve both chosen. Keep the adult key separate.",
             "What would you do first?",
-            "Pat from your team (new number) (made up)",
+            "Pat from your team (new number)",
             "Which number would you try?",
             "What about this one?",
             "Pat in the usual team chat (made up)",
@@ -4692,7 +4692,6 @@
             "· This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.",
             "· That works. You can wait or choose a shirt now. What was different about the gift card? This also works. Ask for their reason before you continue. This time nobody is asking for money or private details. Continue.",
             "Together: ages 8 to 11",
-            "Grandma (new phone) (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "Grandma picks up. Child, say or point to what you'll say first. The grown-up listens. You can pass or ask for an example.",
@@ -4707,7 +4706,6 @@
             "This also works. Ask for their reason before you continue.",
             "“Rewind” is never a telling-off: say “Let’s try that choice again.”",
             "Alongside: ages 12 to 14",
-            "Mum (new number) (made up)",
             "Before you see ours, say or point to what you'd say first when they pick up. The adult listens. You can pass or ask for an example.",
             "jess_new_acc (made up)",
             "Gran · 07700 900461 (made up)",
@@ -4757,7 +4755,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "58a3ef5439dc43d6bf7deb351686ba6c560fe1787032dea3b515ca4384457c5f",
+          "coreFingerprint": "3bfd49e641b81768811cd5d6f9978781e1027094608b5a47003a1745fb49fa0e",
           "coreOnly": [
             {
               "route": "together",
@@ -4803,7 +4801,7 @@
           ]
         },
         {
-          "fingerprint": "41b03b79198c4f9b72ef804e6d9a89107f76c0d393139b25182aab657cb0d46c",
+          "fingerprint": "7e049d57b9d0ed246e587c9c010d29bc6c0672641d2aa14bd8987ce431b8a252",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5175,7 +5173,7 @@
                 "An AI wrote this for your homework. Decide first: what do you do with it?",
                 "AI briefing",
                 "Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.",
-                "NASA",
+                "NASA (real dates, in summary)",
                 "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24.",
                 "Encyclopedia",
                 "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair.",
@@ -5379,7 +5377,7 @@
                 "One way to do it. “Brindle club secretary” They can check the details in the original for you.",
                 "What happens next in this story? The secretary pulls up the report. You can check the final result together. The secretary reads the match report. “Brindle won by two goals.” The programme only lists the teams. Credit the report if you include the result.",
                 "What happens next in this story? The editor has the draft caption. Try the club that played. Asking can help, and the editor may know. But they only have what was sent to them. Who keeps the match record?",
-                "A history briefing An AI wrote this for your homework. Decide first: what do you do with it? Made up. AI briefing: Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'. NASA: Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24. Encyclopedia: The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair. What do you do? Check each sentence. Hand it in as it is, then fix any mistakes later. Hold all of it until I have checked it.",
+                "A history briefing An AI wrote this for your homework. Decide first: what do you do with it? Made up. AI briefing: Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'. NASA (real dates, in summary): Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24. Encyclopedia: The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair. What do you do? Check each sentence. Hand it in as it is, then fix any mistakes later. Hold all of it until I have checked it.",
                 "Made up · AI briefing",
                 "What happens next in this story? Three separate lines sit in front of you. Each can have its own verdict. Good. One at a time.",
                 "Rewind and try again",
@@ -5387,7 +5385,7 @@
                 "A clue to try. Which words, if any, back up that part of the story?",
                 "One way to do it. “Check each sentence” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? The draft waits while you check. Check one sentence at a time. That works. Hold the draft while you check each line. Some of it can be checked now.",
-                "Sentence 1: Apollo 11 launched on July 20, 1969 NASA: Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24. What do you do? Keep it. Correct it to July 16. Hold it: not checked yet.",
+                "Sentence 1: Apollo 11 launched on July 20, 1969 NASA (real dates, in summary): Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24. What do you do? Keep it. Correct it to July 16. Hold it: not checked yet.",
                 "What happens next in this story? The rocket might launch on the landing date. Match the date to the word “launched”. Look at the NASA line again. What does it say about the launch?",
                 "One way to do it. “Correct it to July 16” A source can agree with part of a story and say nothing about the rest.",
                 "What happens next in this story? The rocket now launches on the right day. There’s room for a separate landing date. Yes. The source contradicts it. July 20 is when they landed on the Moon.",
@@ -5894,7 +5892,6 @@
             "From last time: what are the four things to look out for, and what is the check? Say it in your own words. The adult listens. You can pass or ask for an example.",
             "AI caption tool (made up)",
             "AI briefing (made up)",
-            "NASA (made up)",
             "Encyclopedia (made up)",
             "AI summary (made up)",
             "Museum card (made up)",
@@ -5906,8 +5903,6 @@
             "Hard cases: ages 15 to 18",
             "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens. You can pass or ask for an example.",
             "AI quote assistant (made up)",
-            "Library catalogue (practice) (made up)",
-            "Health page (practice) (made up)",
             "Source note (made up)",
             "Draft (made up)",
             "Travel chatbot (made up)",
@@ -5932,7 +5927,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "66c27c80b4ebc42b105a260176d808a0554ceeb090725d91932a69f9fb94b55e",
+          "coreFingerprint": "24e39254bc4887731f6042804db287a360b99d7f0356e4e8ebf356809e03fc3c",
           "coreOnly": [
             {
               "route": "together",
@@ -5971,7 +5966,7 @@
           ]
         },
         {
-          "fingerprint": "3bc4cacd4e0e26a34b4df99bc656263ffa6b57a584e0aab49b29c3676797e8d9",
+          "fingerprint": "d1c81de74bc62a771d1da4f910f66dd968ab04ea0687afaaeccf405069dab8ac",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -7044,7 +7039,6 @@
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "A post (made up)",
-            "Garden Animal Facts (made up for practice) (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "School newsletter (made up)",
             "School calendar (made up)",
@@ -7068,8 +7062,6 @@
             "Alongside: ages 12 to 14",
             "From last time: an AI gives you a quote and a source. What are the three labels you can give a sentence once you've looked? Say them in your own words. The adult listens. You can pass or ask for an example.",
             "Band chat (made up)",
-            "Source A (made-up study summary) (made up)",
-            "Source B (made-up article) (made up)",
             "Fill this in for Source B. Say it, point or write it: \"This source is about ____, but the claim says ____.\" You can pass or ask for an example.",
             "Video caption (made up)",
             "Linked summary (made up)",
@@ -7081,9 +7073,6 @@
             "Hard cases: ages 15 to 18",
             "From last time: an AI hands you a reference. What do you do before it goes in your work, and what if you can't find it? Say it, point or write it. The adult listens. You can pass or ask for an example.",
             "Trainee forum (made up)",
-            "[1] Study summary (made up) (made up)",
-            "[2] Survey page (made up) (made up)",
-            "[3] News article (made up) (made up)",
             "In one sentence, tell the adult why [3] doesn't count. You can pass or ask for an example.",
             "Council timetable (made up)",
             "Stallholders’ chat (made up)",
@@ -7136,7 +7125,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "fd85f966f951cce4f96a7999c423b6ff13fbccd9d2752e11ebba3bd1bf00f6a5",
+          "coreFingerprint": "ddc7feb015251440f99a422eefc3eb4054b7dc8e27f370bc88e8e32bbd1f649b",
           "coreOnly": [
             {
               "route": "together",
@@ -7175,7 +7164,7 @@
           ]
         },
         {
-          "fingerprint": "0d089df3bfd529f05cc742532de8280bf3e39411c7c1179aa0cd73c5c1cb73ed",
+          "fingerprint": "145eeac9592d8e298904618e3fcdbee1b571ffbcbb09765ad788a6953afca583",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -8215,7 +8204,6 @@
             "Last time a claim came with a reference. What changed your judgement? Why? You can pass or ask for an example.",
             "AI rota planner (made up)",
             "Draft prompt (made up)",
-            "Pretend app settings (made up) (made up)",
             "AI portfolio builder (made up)",
             "Explain to the adult why the AI didn't need Jordan's details. Then say your plan: \"If I'm about to paste ____, then I ____.\" You can pass or ask for an example.",
             "Answers for the adult: Hard cases",
@@ -8237,7 +8225,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "3fdc8fe31bed4b3c04c7b15ced603bd147dea18f22377ab262017d9687acfdb1",
+          "coreFingerprint": "0a1e4e21e07531200213d95bfb6620d7f7c2c549121e0e3ea3b16e7902bfc057",
           "coreOnly": [
             {
               "route": "together",
@@ -11833,7 +11821,7 @@
           ]
         },
         {
-          "fingerprint": "391063a72c58fc52531f82f953e6098386ce348bdd008c3c77f2c6cf20e2c6a4",
+          "fingerprint": "075c4d988f1b1cddb17d1410964893ca532ba7a1253545ac6d621135f87759eb",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12937,7 +12925,6 @@
             "Clay Shed bookings (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
-            "Parcel company? (with logo) (made up)",
             "Football club (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "Practice library app (made up)",
@@ -12972,7 +12959,6 @@
             "Hard cases: ages 15 to 18",
             "Which details mattered in last time’s post? Why? You can pass or ask for an example.",
             "Marketplace payout desk (made up)",
-            "Job offer (text from an unknown number) (made up)",
             "Practice shop order (made up)",
             "Your bank's own app (made up)",
             "Café payroll update (made up)",
@@ -12999,7 +12985,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "28d0acea4e74d18eb5041309e728377357720cd9032c6928f53c829af3336be9",
+          "coreFingerprint": "506c2e0372b6746ff1dd2975e9c2433fad066b532261f42a7778ce506fdef68b",
           "coreOnly": [
             {
               "route": "together",
@@ -13038,7 +13024,7 @@
           ]
         },
         {
-          "fingerprint": "7f45c7576653914c2f524418ee936f503c2d61c17ad582578468110d17efb155",
+          "fingerprint": "78c8956d429bb109d14a93f4f014022534e47c31fff20911af2946c46729328e",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -14188,7 +14174,6 @@
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "A classmate's name in your game (made up)",
             "Pop-up (made up)",
-            "Grandma (saved) (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "Grandad (made up)",
             "Made up: Your game account will close unless you sign in here, and don’t tell anyone.",
@@ -14214,7 +14199,6 @@
             "Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens. You can pass or ask for an example.",
             "New travel chat (made up)",
             "Parent · you already agreed to eat pasta at home (made up)",
-            "Prize draw (unknown number) (made up)",
             "Classmate (made up)",
             "Friend's account (made up)",
             "Unknown (made up)",
@@ -14267,7 +14251,7 @@
             "Print the seven-day key",
             "Seven days later: the question (open it next week)",
             "Keep this page aside. Open it together in about seven days. It’s a new case. Don’t look back at the session first. Read it aloud or silently. The youngest player can point, answer or pass. Keep your answers private. You don’t need to send them anywhere.",
-            "Session 9 · Seven days later · Lee, football club leader (saved contact) (made up)",
+            "Session 9 · Seven days later · Lee, football club leader (saved contact)",
             "Your grown-up opens the usual club page separately. It confirms tonight’s change.",
             "Training is in the sports hall tonight because the field is wet. Same time.",
             "What would you do?",
@@ -14280,7 +14264,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "b911e7f90399cc5e45d0ec00757bf3b639e173258fcbc7e516b99d5ccd793d24",
+          "coreFingerprint": "8e90f697f7bb7b79ca5d9687fcb41e6681d1e35029dc5c533f669d73f41a709f",
           "coreOnly": [
             {
               "route": "together",
@@ -14319,7 +14303,7 @@
           ]
         },
         {
-          "fingerprint": "e97507d2b7df77bd42b31ca532a98f8041817303a08634a8fd4c70d716751f32",
+          "fingerprint": "8d2216ef936c126e410149c59a4b3ac8d69faaf945753d23e76c0729ca68d8d1",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14917,7 +14901,7 @@
                 "You're making a poster for your class. What does it say?",
                 "A poster in the group chat",
                 "Free rides for under-16s at the fair!",
-                "The council's page",
+                "The council's page (made up)",
                 "Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days.",
                 "Free rides for under-16s on Saturday 14th, says the council",
                 "The page gives hours too. What is missing from your line?",
@@ -15105,7 +15089,7 @@
                 "Good place to stop for today You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose. When you come back, the second half starts with one question about the first half.",
                 "Welcome back One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.",
                 "Welcome back One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. Example: name a message from the first half, what it asked for, and how you checked it.",
-                "Case 5 You're making a poster for your class. What does it say? Made up. A poster in the group chat: Free rides for under-16s at the fair! The council's page: Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days. What do you do? Free rides for under-16s on Saturday 14th, says the council. Free rides for under-16s, Saturday 14th, 10 to 12 only. Put the poster up as it is.",
+                "Case 5 You're making a poster for your class. What does it say? Made up. A poster in the group chat: Free rides for under-16s at the fair! The council's page (made up): Free rides for under-16s on Saturday 14th, 10 to 12 only. Pay on the other days. What do you do? Free rides for under-16s on Saturday 14th, says the council. Free rides for under-16s, Saturday 14th, 10 to 12 only. Put the poster up as it is.",
                 "Made up · A poster in the group chat",
                 "What happens next in this story? Visitors may arrive too late. Try the decision again. The page gives hours too. What is missing from your line?",
                 "A clue to try. Which words, if any, back up that part of the story?",
@@ -15687,7 +15671,6 @@
             "Last time, what did we do when the message arrived? Why? You can pass or ask for an example.",
             "From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass. You can pass or ask for an example.",
             "Which warning signs can you remember? Point, say them or pass. You can pass or ask for an example.",
-            "Ravi_Lego22 (a new name) (made up)",
             "Pause here",
             "Adult: read the matching step in the adult key now. You can point, pass, ask for an example or stop.",
             "Chatbot (made up)",
@@ -15699,7 +15682,6 @@
             "Class art app (made up)",
             "Your school letter (made up)",
             "Friend group chat (made up)",
-            "Gran (saved) (made up)",
             "Lantern club (made up)",
             "Tell your grown-up what you do when a message asks for something. Use the team invite, the flood photo or Gran's link as your example. You can pass or ask for an example.",
             "If someone asks me for a code or my school name, then I ______________________________",
@@ -15731,11 +15713,9 @@
             "Group chat (made up)",
             "One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough. You can pass or ask for an example.",
             "A poster in the group chat (made up)",
-            "The council's page (made up)",
             "Study-help app (made up)",
             "Group project chat (made up)",
             "Account made last week (made up)",
-            "Aunt (saved) (made up)",
             "New number (made up)",
             "Tell the adult how you decide what to do with a message that asks for something. Use one case from today. You can pass or ask for an example.",
             "If a call or voice note asks for a code or my date of birth, then I ______________________________",
@@ -15759,14 +15739,12 @@
             "Caller \"from the college IT desk\" (made up)",
             "Chatbot draft (made up)",
             "AI summary (made up)",
-            "The exam centre's page (made up) (made up)",
             "New account in the local group (made up)",
             "Study group chat (made up)",
             "Jobs app (made up)",
             "Your manager (made up)",
             "Work rota (made up)",
             "Unknown number (made up)",
-            "“Payroll team” (unknown number) (made up)",
             "Explain to the adult how you decide when a message asks for something. Use one case from today. You can pass or ask for an example.",
             "If a caller asks for a sign-in code or my date of birth, then I ______________________________",
             "If an AI answer adds details I can't trace, then I ______________________________",
@@ -15787,7 +15765,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "4e166fef5154ced24e661a041167b2f0ca114000f8c99fc384688d411c719530",
+          "coreFingerprint": "630adc348e8a239af7d7f65b602a0250f33bd6934249970dfa104fe50daef017",
           "coreOnly": [
             {
               "route": "together",
@@ -27684,7 +27662,7 @@
     },
     {
       "id": "CLM-6223",
-      "wording": "Session {number} · Seven days later · {card.message.from} (made up)",
+      "wording": "Session {number} · Seven days later · {madeUpLabel(card.message.from)}",
       "sources": [
         "components/course/SevenDayPaper.tsx"
       ],

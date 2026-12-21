@@ -6,7 +6,7 @@ import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import { courseHints } from "./hints";
 import type { MixedReview } from "./mixed-review";
-import { CONSEQUENCE_HEADING, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
+import { CONSEQUENCE_HEADING, madeUpLabel, RETRY, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 
@@ -56,10 +56,10 @@ function stepHtml(step: Step): string {
     out += step.messages.map((m, i) => p(`${i + 1}. ${m.text}`) + p(SORT_ACTIONS.join(" / "))).join("");
   }
   if (step.kind === "choice" && step.message) {
-    out += `<blockquote class="${styles.message}"><span class="${styles.from}">${esc(step.message.from)} (made up)</span>${esc(step.message.text)}</blockquote>`;
+    out += `<blockquote class="${styles.message}"><span class="${styles.from}">${esc(madeUpLabel(step.message.from))}</span>${esc(step.message.text)}</blockquote>`;
   }
   if ((step.kind === "read" || step.kind === "choice") && step.cards) {
-    out += step.cards.map((c) => `<blockquote class="${styles.message}"><span class="${styles.from}">${esc(c.from)} (made up)</span>${esc(c.text)}</blockquote>`).join("");
+    out += step.cards.map((c) => `<blockquote class="${styles.message}"><span class="${styles.from}">${esc(madeUpLabel(c.from))}</span>${esc(c.text)}</blockquote>`).join("");
   }
   const list = choices(step);
   if (list.length) out += `<ul class="${styles.boxes}">${list.map((o) => `<li>${esc(o.label)}</li>`).join("")}</ul>`;

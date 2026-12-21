@@ -3,6 +3,7 @@ import { SEVEN_DAY_CASES } from "./seven-day";
 import { SEVEN_DAY_INTRO, sevenDayEnabled } from "./returns";
 import { PrintLater } from "./PrintSession";
 import styles from "./PaperSession.module.css";
+import { madeUpLabel } from "./types";
 
 /**
  * The reserved seven-day case (Astra advice review round 6, addendum 2). Hidden from the day-one print and printed
@@ -22,7 +23,7 @@ export function SevenDayPaper({ number }: { number: number }) {
       <summary className={styles.summary}>Seven days later: the question (open it next week)</summary>
       <p>{SEVEN_DAY_INTRO}</p>
       <section className={styles.card}>
-        <h3 className={styles.h3}>Session {number} · Seven days later · {card.message.from} (made up)</h3>
+        <h3 className={styles.h3}>Session {number} · Seven days later · {madeUpLabel(card.message.from)}</h3>
         {card.lead && <p>{card.lead}</p>}
         <p>{card.message.text}</p>
         <p>What would you do?</p>

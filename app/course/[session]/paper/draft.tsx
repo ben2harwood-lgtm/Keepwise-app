@@ -12,6 +12,7 @@ import { mixedReview } from "../../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../../../lib/course/sessions";
 import styles from "../../../../components/course/PaperSession.module.css";
+import { madeUpLabel } from "../../../../components/course/types";
 
 /** /course/[session]/paper — paper version of sessions 2 to 10 (Team 8). No script needed to read it. */
 export const dynamicParams = false;
@@ -44,7 +45,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
               <p>Keep the help sheet with the cards. Pick a different card next time. Read it aloud or silently. The youngest player can point, answer or pass. Adult, open the separate answer key after they choose.</p>
               {cards.map(({ message, options, lead }, i) => (
                 <section key={message.from} className={styles.card}>
-                  <h3 className={styles.h3}>Session {meta.number} · Card {i + 1} · {message.from} (made up)</h3>
+                  <h3 className={styles.h3}>Session {meta.number} · Card {i + 1} · {madeUpLabel(message.from)}</h3>
                   {lead && <p>{lead}</p>}
                   <p>{message.text}</p>
                   <p>What would you do?</p>

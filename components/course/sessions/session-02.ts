@@ -227,7 +227,7 @@ export const ROUTES: readonly Route[] = [
           text: "Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.",
         },
         cards: [
-          { from: "NASA", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." },
+          { from: "NASA (real dates, in summary)", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." },
           { from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." },
         ],
         options: [
@@ -243,7 +243,7 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "Sentence 1: Apollo 11 launched on July 20, 1969",
-        cards: [{ from: "NASA", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." }],
+        cards: [{ from: "NASA (real dates, in summary)", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." }],
         options: [
           hmm("Keep it", "Look at the NASA line again. What does it say about the launch?",
             ["The rocket might launch on the landing date.", "Match the date to the word “launched”."]),

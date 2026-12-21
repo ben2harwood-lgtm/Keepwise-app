@@ -25,6 +25,10 @@ interface StepHelp {
   answerReason?: string;
 }
 
+// Paper labels every sender as made up, unless the label already says what it is,
+// for example a real organisation's facts given in summary.
+export const madeUpLabel = (from: string) => (/\)$/.test(from.trim()) ? from : `${from} (made up)`);
+
 export const SORT_ACTIONS = ["Go ahead", "Check first", "Leave alone"] as const;
 export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
 
