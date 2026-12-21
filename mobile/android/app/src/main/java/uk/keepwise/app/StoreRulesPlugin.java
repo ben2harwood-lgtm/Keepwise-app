@@ -1,6 +1,8 @@
 package uk.keepwise.app;
 
+import android.content.Context;
 import android.net.Uri;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -25,6 +27,32 @@ public class StoreRulesPlugin extends Plugin {
             call.resolve();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/check-in.html");
         });
+    }
+
+    // Help from any website page opens the bundled contacts, which work with no connection.
+    @PluginMethod
+    public void openEmergency(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            call.resolve();
+            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
+        });
+    }
+
+    // A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
+    private static final String PLAN_SAVED = "kw.planSaved";
+
+    @PluginMethod
+    public void setPlanSaved(PluginCall call) {
+        boolean saved = Boolean.TRUE.equals(call.getBoolean("saved"));
+        getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).edit().putBoolean(PLAN_SAVED, saved).apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void planSaved(PluginCall call) {
+        JSObject result = new JSObject();
+        result.put("saved", getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).getBoolean(PLAN_SAVED, false));
+        call.resolve(result);
     }
 
     @Override

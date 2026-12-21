@@ -18,7 +18,7 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
-| Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx` |
+| Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx`; native `openEmergency`, `setPlanSaved`, `planSaved`; needs A3's `householdUnlocked` |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
 Planned next: Face ID / fingerprint lock for the household plan, widgets.

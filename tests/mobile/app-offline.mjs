@@ -23,6 +23,17 @@ try {
     await context.addCookies([{ name: SESSION_COOKIE, value: await memberCookie({ server, outboxUrl }),
       url: server, httpOnly: true, secure: true, sameSite: "Lax" }]);
   }
+  // Stand-in for the native bridge (StoreRules). window.__kwLock is what A3's householdUnlocked would answer;
+  // openEmergency records the call instead of loading the bundled page.
+  await context.addInitScript(() => {
+    window.__kwLock = { unlocked: true };
+    window.__kwEmergency = 0;
+    window.Capacitor = { Plugins: { StoreRules: {
+      householdUnlocked: async () => window.__kwLock,
+      openEmergency: async () => { window.__kwEmergency++; localStorage.setItem("kw-a4-emergency", String(window.__kwEmergency)); },
+      setPlanSaved: async ({ saved }) => { localStorage.setItem("kw-a4-plan-saved", String(saved)); },
+    } } };
+  });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -70,21 +81,46 @@ try {
     }
   }
 
+  // Help on a saved page opens the bundled contacts (native), not the uncached /emergency.
+  await page.locator('.app-tabs a:has-text("Help")').click();
+  await page.waitForFunction(() => localStorage.getItem("kw-a4-emergency") === "1");
+  assert.equal(new URL(page.url()).pathname, household);
+  assert.equal(await page.evaluate(() => localStorage.getItem("kw-a4-plan-saved")), "true");
+
+  // Without a passed device lock (A3 missing, or not passed) the plan never opens offline.
+  for (const answer of [null, { unlocked: false }]) {
+    await page.addInitScript(value => {
+      const rules = window.Capacitor.Plugins.StoreRules;
+      window.__kwLock = value;
+      if (value) rules.householdUnlocked = async () => window.__kwLock;
+      else delete rules.householdUnlocked;
+    }, answer);
+    await page.goto(server + household, { waitUntil: "load" });
+    await page.getByText("Saved choices are unavailable").waitFor({ timeout: 15_000 });
+    assert.doesNotMatch(await page.locator("body").innerText(), /Saved on this phone/);
+  }
+  await page.close();
+  const fresh = await context.newPage();
+  fresh.on("pageerror", error => errors.push(error.message));
+
   for (const path of kept) {
-    assert.equal((await page.goto(server + path, { waitUntil: "load" }))?.status(), 200, path);
-    await page.locator(".app-tabs [aria-current=page]").waitFor({ timeout: 15_000 });
-    assert.doesNotMatch(await page.locator("body").innerText(), /Saved choices are unavailable/, path);
+    assert.equal((await fresh.goto(server + path, { waitUntil: "load" }))?.status(), 200, path);
+    await fresh.locator(".app-tabs [aria-current=page]").waitFor({ timeout: 15_000 });
+    assert.doesNotMatch(await fresh.locator("body").innerText(), /Saved choices are unavailable/, path);
   }
 
   // 3. Pages that were never kept still fail closed offline rather than showing a stale or member copy.
-  await assert.rejects(page.goto(server + "/library", { waitUntil: "load" }));
+  await assert.rejects(fresh.goto(server + "/library", { waitUntil: "load" }));
 
   // 4. Back online and signed out: the copies go.
   await context.setOffline(false);
-  await page.goto(server + household, { waitUntil: "networkidle" });
-  const status = await page.evaluate(async () => (await fetch("/auth/sign-out", { method: "POST", redirect: "manual" })).status);
-  await page.waitForFunction(async () => !(await caches.keys()).includes("kw-offline-app-v1"), null, { timeout: 10_000 })
+  await fresh.goto(server + household, { waitUntil: "networkidle" });
+  const status = await fresh.evaluate(async () => (await fetch("/auth/sign-out", { method: "POST", redirect: "manual" })).status);
+  await fresh.waitForFunction(async () => !(await caches.keys()).includes("kw-offline-app-v1"), null, { timeout: 10_000 })
     .catch(() => assert.fail(`app copies survived sign-out (POST answered ${status})`));
+  // The next page in the app tells the home there is no saved plan any more.
+  await fresh.goto(server + "/guides", { waitUntil: "networkidle" });
+  await fresh.waitForFunction(() => localStorage.getItem("kw-a4-plan-saved") === "false", null, { timeout: 10_000 });
   assert.deepEqual(errors.filter(message => !/Failed to fetch|NetworkError|Load failed/.test(message)), []);
   console.log("A4 offline walk passed:", [household, ...kept].join(", "), preview ? "(preview: chip and note shown)" : "(live: pending copy hidden)");
 } finally {

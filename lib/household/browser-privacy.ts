@@ -6,34 +6,71 @@ import { isStoreApp } from "../store-app";
 export type CheckSession = typeof browserSession;
 type Account = NonNullable<Awaited<ReturnType<CheckSession>>>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
-/** Store app only (A4): the last checked account digest and its sign-in expiry, never the download key. */
+/**
+ * Store app only (A4): the last checked account digest, that sign-in's expiry, when it was checked and the
+ * latest time the app has seen. Never the download key.
+ */
 export const OFFLINE_KEY = "keepwise:member-offline:v1";
 const CLEARING = "clearing";
 const owner = () => window.localStorage.getItem(OWNER_KEY);
 const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
+type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
 
 function rememberOffline(account: Account | null) {
   try {
-    if (account && inApp()) window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ owner: account.owner, expires: account.expires }));
-    else window.localStorage.removeItem(OFFLINE_KEY);
+    const now = Date.now();
+    if (account && inApp()) {
+      const pass: OfflinePass = { owner: account.owner, expires: account.expires, issued: now, seen: now };
+      window.localStorage.setItem(OFFLINE_KEY, JSON.stringify(pass));
+    } else window.localStorage.removeItem(OFFLINE_KEY);
   } catch { /* Offline opening is optional. */ }
+}
+
+type LockBridge = { householdUnlocked?: () => Promise<{ unlocked?: unknown } | undefined> };
+
+/**
+ * The native household lock (A3) must be set up and passed in this app session. Missing, unavailable,
+ * switched off or failing: no. A page's own clock can be wound back, so offline opening never rests on it alone.
+ */
+export async function householdLockPassed(): Promise<boolean> {
+  const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: LockBridge } } })
+    .Capacitor?.Plugins?.StoreRules;
+  if (typeof bridge?.householdUnlocked !== "function") return false;
+  try {
+    return (await bridge.householdUnlocked())?.unlocked === true;
+  } catch {
+    return false;
+  }
 }
 
 /**
  * With no connection the account can't be checked. In the store app only, reopen the same adult's plan
- * until that sign-in would have expired anyway. Any other failure, owner, a pending clear or an expired
- * sign-in still blocks. The download key is never available offline, so backups need a connection.
+ * when the device lock has just been passed, until that sign-in would have expired, and never when the
+ * clock reads earlier than the check or the latest time seen (a wound-back clock). Any other failure,
+ * owner, a pending clear or an expired sign-in still blocks. The download key is never available offline,
+ * so backups need a connection.
  */
-function offlineAccount(previous: string | null, error: unknown): Account | null {
+async function offlineAccount(previous: string | null, error: unknown): Promise<Account | null> {
   if (!inApp() || !previous || previous === CLEARING) return null;
   if (!(error instanceof TypeError) && navigator.onLine !== false) return null;
+  let pass: Partial<OfflinePass> | null;
   try {
-    const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY) ?? "null") as { owner?: unknown; expires?: unknown } | null;
-    if (pass?.owner === previous && typeof pass.expires === "number" && pass.expires > Date.now()) {
-      return { owner: previous, backup: "", expires: pass.expires };
-    }
-  } catch { /* A damaged record never opens anything. */ }
-  return null;
+    pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY) ?? "null");
+  } catch {
+    return null; // A damaged record never opens anything.
+  }
+  const fresh = () => {
+    const now = Date.now();
+    return pass?.owner === previous && [pass.expires, pass.issued, pass.seen].every(Number.isFinite) &&
+      now >= pass.issued! && now >= pass.seen! && now < pass.expires!;
+  };
+  if (!fresh() || !(await householdLockPassed()) || !fresh()) return null;
+  try {
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, seen: Date.now() }));
+  } catch {
+    return null;
+  }
+  return { owner: previous, backup: "", expires: pass!.expires! };
 }
 
 // A mounted document is bound to one adult. A queued callback from a previous document must
@@ -130,7 +167,7 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   try {
     account = await check();
   } catch (error) {
-    account = offlineAccount(previous, error);
+    account = await offlineAccount(previous, error);
     if (!account) throw error;
     checked = false;
   }

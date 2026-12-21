@@ -140,11 +140,18 @@ test("home keeps local destinations and leaves the lock and code word unavailabl
   assert.match(home, /id="greeting"/);
 });
 
-test("A4: only the Plan link stays live offline, and only when the build says the site keeps the plan", () => {
+test("A4: only the Plan link stays live offline, and only when the build allows it and the app holds a saved plan", async () => {
   assert.match(read("site.js"), /^window\.KW_PLAN_OFFLINE = false;$/m);
   assert.deepEqual([...home.matchAll(/<a [^>]*data-offline-plan[^>]*>/g)].map(([tag]) => tag.match(/data-site="([^"]+)"/)[1]),
     ["/library/household"]);
-  for (const [accounts, planOffline] of [[true, true], [true, false], [false, true], [true, undefined]]) {
+  const saved = value => ({ planSaved: async () => ({ saved: value }) });
+  const cases = [
+    [true, true, saved(true), true], [true, true, saved(false), false], [true, true, saved("yes"), false],
+    [true, true, { planSaved: async () => { throw new Error("no"); } }, false], [true, true, {}, false],
+    [true, true, undefined, false], [true, false, saved(true), false], [false, true, saved(true), false],
+    [true, undefined, saved(true), false],
+  ];
+  for (const [accounts, planOffline, rules, live] of cases) {
     const listeners = {};
     const links = [...home.matchAll(/<a ([^>]*data-site="([^"]+)"[^>]*)>/g)].map(([, attrs, path]) => ({
       path, offline: attrs.includes("data-offline-plan"), clicks: [],
@@ -155,7 +162,8 @@ test("A4: only the Plan link stays live offline, and only when the build says th
     const elements = {};
     const context = vm.createContext({
       navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null }, scrollTo() {},
-      addEventListener(name, fn) { listeners[name] = fn; },
+      addEventListener(name, fn) { listeners[name] = fn; }, Promise,
+      Capacitor: rules === undefined ? undefined : { Plugins: { StoreRules: rules } },
       document: {
         getElementById(id) { return elements[id] ??= { addEventListener() {} }; },
         querySelectorAll(selector) { return selector === "[data-site]" ? links : []; },
@@ -165,7 +173,8 @@ test("A4: only the Plan link stays live offline, and only when the build says th
     vm.runInContext(read("site.js"), context);
     Object.assign(context, { KW_ACCOUNTS: accounts, KW_PLAN_OFFLINE: planOffline });
     for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
-    const live = accounts && planOffline === true;
+    for (const link of links) assert.equal(link.href, undefined, "nothing is live before the app answers");
+    await new Promise(resolve => setImmediate(resolve));
     assert.equal(elements["offline-note"].hidden, false);
     for (const link of links) {
       const kept = live && link.offline;
@@ -174,5 +183,19 @@ test("A4: only the Plan link stays live offline, and only when the build says th
       link.clicks.forEach(fn => fn({ preventDefault() { prevented = true; } }));
       assert.equal(prevented, !kept, link.path);
     }
+  }
+});
+
+test("A4: Help opens the bundled contacts, and the saved-plan flag is a yes or no only, on both platforms", () => {
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  const java = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java", import.meta.url), "utf8");
+  for (const name of ["openEmergency", "setPlanSaved", "planSaved"]) assert.match(swift, new RegExp(`CAPPluginMethod\\(name: "${name}"`));
+  assert.match(swift, /func openEmergency[\s\S]*?appStartServerURL\.appendingPathComponent\("emergency\.html"\)/);
+  assert.match(java, /public void openEmergency[\s\S]*?getLocalUrl\(\) \+ "\/emergency\.html"/);
+  assert.match(swift, /func setPlanSaved[\s\S]*?call\.getBool\("saved"\) == true/);
+  assert.match(java, /public void setPlanSaved[\s\S]*?Boolean\.TRUE\.equals\(call\.getBoolean\("saved"\)\)/);
+  for (const source of [swift, java]) {
+    const body = source.slice(source.indexOf("openEmergency"), source.indexOf("shouldOverrideLoad"));
+    assert.doesNotMatch(body, /getString\(|call\.getString|getUrl/);
   }
 });

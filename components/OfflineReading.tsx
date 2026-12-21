@@ -9,14 +9,66 @@ import { isStoreApp } from "../lib/store-app";
  * web: the installable website's offline guides (KW161). app: the member pages the store app keeps so the
  * household plan opens with no connection (A4). Each side registers the worker only when its own flag is on.
  */
+const PLAN = "/library/household";
+const APP_CACHE = "kw-offline-app-v1";
+
+async function retireWebWorker() {
+  try {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    const ours = registrations.filter(registration => [registration.active, registration.waiting, registration.installing]
+      .some(worker => worker?.scriptURL === location.origin + workerPath));
+    if (!ours.length) return;
+    await Promise.all(ours.map(registration => registration.unregister()));
+    if (typeof caches !== "undefined") {
+      const names = await caches.keys();
+      await Promise.all(names.filter(name => name.startsWith("kw-offline-")).map(name => caches.delete(name)));
+    }
+  } catch { /* Nothing to retire. */ }
+}
+
+type PlanBridge = { setPlanSaved?: (options: { saved: boolean }) => Promise<void> };
+
+async function reportPlanSaved() {
+  const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: PlanBridge } } }).Capacitor?.Plugins?.StoreRules;
+  if (typeof bridge?.setPlanSaved !== "function") return;
+  let saved = false;
+  try {
+    saved = typeof caches !== "undefined" &&
+      !!(await caches.match(location.origin + PLAN, { cacheName: APP_CACHE }));
+  } catch { /* Unknown means no. */ }
+  try {
+    await bridge.setPlanSaved({ saved });
+  } catch { /* Older app builds. */ }
+}
+
 export function OfflineReading({ web = true, app = [] }: { web?: boolean; app?: readonly string[] }) {
   const path = usePathname();
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
-    if (isStoreApp(navigator.userAgent) ? !app.length : !web) return;
+    const inApp = isStoreApp(navigator.userAgent);
+    // Web rollback (KW161): with the web flag off, a browser that installed the worker earlier drops it,
+    // even while the app flag keeps the worker script live for the apps.
+    if (!inApp && !web) {
+      void retireWebWorker();
+      return;
+    }
+    if (inApp && !app.length) return;
     void navigator.serviceWorker.register(workerPath, { scope: "/", updateViaCache: "none" })
       .catch(() => { /* Online reading still works without service workers. */ });
   }, [web, app.length]);
+
+  // A4: tell the app whether a saved plan exists, so its home keeps the Plan link live offline only then.
+  useEffect(() => {
+    if (!isStoreApp(navigator.userAgent) || !app.includes(PLAN)) return;
+    let stop = false;
+    const report = () => { if (!stop) void reportPlanSaved(); };
+    report();
+    const later = window.setTimeout(report, 5_000); // After this visit's save has had time to finish.
+    return () => {
+      stop = true;
+      window.clearTimeout(later);
+    };
+  }, [path, app]);
 
   // Next links normally load a component payload, not an HTML document. Ask
   // for a clean public copy after a visit, including the first uncontrolled load.

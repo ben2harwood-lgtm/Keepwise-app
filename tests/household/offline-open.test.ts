@@ -1,4 +1,5 @@
-// A4: in the store app with no connection, the same adult's plan reopens until that sign-in would have expired.
+// A4: in the store app with no connection, the same adult's plan reopens only after the device lock (A3) has been
+// passed, until that sign-in would have expired, and never on a clock wound back past the check.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { beginSignOut, checkMember, openBrowser, OFFLINE_KEY, OWNER_KEY, verifyAccount } from "../../lib/household/browser-privacy";
@@ -11,9 +12,10 @@ const adult = (owner: string, expires = Date.now() + 60_000) => ({ owner, backup
 const choose = vi.fn(async () => "attach" as const);
 const offline = vi.fn(async () => { throw new TypeError("Load failed"); });
 
+const lock = vi.fn(async () => ({ unlocked: true as unknown }));
 function browser() {
   const map = new Map<string, string>();
-  return { dispatchEvent: () => true, localStorage: {
+  return { dispatchEvent: () => true, Capacitor: { Plugins: { StoreRules: { householdUnlocked: lock } } }, localStorage: {
     get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
     getItem: (key: string) => map.get(key) ?? null,
     setItem: (key: string, value: string) => map.set(key, value),
@@ -23,6 +25,8 @@ function browser() {
 const phone = (userAgent: string, onLine = true) => vi.stubGlobal("navigator", { userAgent, onLine });
 
 beforeEach(() => {
+  lock.mockReset();
+  lock.mockResolvedValue({ unlocked: true });
   vi.stubGlobal("window", browser());
   vi.stubGlobal("indexedDB", new IDBFactory());
   phone(APP);
@@ -36,7 +40,7 @@ it("reopens the same adult's plan offline in the app, without the download key",
   await openBrowser(async () => adult("a"), choose);
   updateMember(schema, member => ({ ...member, lessons: { one: "2026-12-20" } }));
   const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
-  expect(Object.keys(pass).sort()).toEqual(["expires", "owner"]);
+  expect(Object.keys(pass).sort()).toEqual(["expires", "issued", "owner", "seen"]);
   expect(pass.owner).toBe("a");
 
   phone(APP, false);
@@ -48,6 +52,7 @@ it("reopens the same adult's plan offline in the app, without the download key",
   expect(window.localStorage.getItem(MEMBER_KEY)).toContain("2026-12-21");
   await expect(verifyAccount()).rejects.toThrow(); // Backups need the server.
   expect(choose).not.toHaveBeenCalled();
+  expect(lock).toHaveBeenCalledTimes(1);
 });
 
 it("treats a failed request as offline even when the phone still reports a connection", async () => {
@@ -58,6 +63,21 @@ it("treats a failed request as offline even when the phone still reports a conne
 });
 
 it.each([
+  ["without the native lock call (A3 not in this build)", async () => { delete (window as { Capacitor?: unknown }).Capacitor; }],
+  ["when the lock was not passed", async () => { lock.mockResolvedValue({ unlocked: false }); }],
+  ["when the lock answers anything but true", async () => { lock.mockResolvedValue({ unlocked: "true" }); }],
+  ["when the lock is unavailable", async () => { lock.mockRejectedValue(new Error("Authentication unavailable")); }],
+  ["when the clock reads earlier than the check", async () => {
+    const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, issued: Date.now() + 60_000 }));
+  }],
+  ["when the clock reads earlier than the latest time seen", async () => {
+    const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, seen: Date.now() + 1_000 }));
+  }],
+  ["with an older record that has no check time", async () => {
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ owner: "a", expires: Date.now() + 60_000 }));
+  }],
   ["on the website", async () => { phone("Mobile Safari", false); }],
   ["after the sign-in expired", async () => {
     window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ owner: "a", expires: Date.now() - 1 }));
@@ -80,4 +100,28 @@ it("never writes the record on the website", async () => {
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).toBeNull();
   expect(window.localStorage.getItem(OWNER_KEY)).toBe("a");
+});
+
+it("refuses a clock wound back to before an earlier offline opening, and records the latest time seen", async () => {
+  const now = Date.now();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+  await openBrowser(async () => adult("a", now + 3_600_000), choose);
+  phone(APP, false);
+  clock.mockReturnValue(now + 1_800_000);
+  await openBrowser(offline, choose);
+  expect(JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!).seen).toBe(now + 1_800_000);
+  // Someone sets the clock back inside the window to buy more time.
+  clock.mockReturnValue(now + 600_000);
+  await expect(openBrowser(offline, choose)).rejects.toThrow();
+  // Past the expiry, setting it back to before the check also fails.
+  clock.mockReturnValue(now - 1);
+  await expect(openBrowser(offline, choose)).rejects.toThrow();
+});
+
+it("asks for the lock only after the record checks out, so a refused record never prompts", async () => {
+  await openBrowser(async () => adult("a"), choose);
+  window.localStorage.setItem(OWNER_KEY, "b");
+  phone(APP, false);
+  await expect(openBrowser(offline, choose)).rejects.toThrow();
+  expect(lock).not.toHaveBeenCalled();
 });

@@ -6,11 +6,21 @@
 import React, { useEffect, useState } from "react";
 import { useStoreApp } from "../useStoreApp";
 import type { OfflinePlanCopy } from "../../lib/household/offline-copy";
+import { checkMember } from "../../lib/household/browser-privacy";
 
-function useOnline() {
-  const [online, setOnline] = useState(true);
+// Only once the library's browser check has opened this plan for a member (never on a refused page).
+function planOpen() {
+  try {
+    return !!checkMember();
+  } catch {
+    return false;
+  }
+}
+
+function useConnection() {
+  const [state, setState] = useState({ online: true, open: false });
   useEffect(() => {
-    const update = () => setOnline(navigator.onLine !== false);
+    const update = () => setState({ online: navigator.onLine !== false, open: planOpen() });
     update();
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
@@ -19,13 +29,13 @@ function useOnline() {
       window.removeEventListener("offline", update);
     };
   }, []);
-  return online;
+  return state;
 }
 
 export function SavedOnPhone({ copy, syncOn = false }: { copy: OfflinePlanCopy; syncOn?: boolean }) {
   const inApp = useStoreApp();
-  const online = useOnline();
-  if (!inApp || (!copy.chip && (online || !copy.offline))) return null;
+  const { online, open } = useConnection();
+  if (!inApp || !open || (!copy.chip && (online || !copy.offline))) return null;
   return <div className="no-print" data-kw-offline-plan="">
     {copy.chip && <p><span className="chip chip-green">{copy.chip}</span></p>}
     {!online && copy.offline && <p role="status">
