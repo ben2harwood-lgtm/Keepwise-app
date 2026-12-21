@@ -1,6 +1,11 @@
 name: Cloudflare bundle (no deploy)
 on:
   pull_request:
+# Cancel a PR's older runs when a newer commit is pushed. Main keeps every run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:

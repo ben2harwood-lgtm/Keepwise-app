@@ -1,0 +1,47 @@
+{
+  "slug": "pinterest",
+  "name": "Pinterest",
+  "kind": "social",
+  "whatItIs": "An app for collecting ideas and pictures on boards, with comments and messages.",
+  "whoUsesIt": "Teens and adults. The teen defaults depend on the date of birth on the account.",
+  "settings": [
+    {
+      "name": "Private account",
+      "where": "Account privacy settings",
+      "what": "Personal accounts are private for 13 to 15 year olds, and start private at 16 and 17. Private profiles do not show up in search.",
+      "sources": ["pinterest-teen-options"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Comments and messages",
+      "where": "Social permissions",
+      "what": "Comments on under-18s' Pins are off by default. Under 16s can only message people who follow them and whom they follow back.",
+      "sources": ["pinterest-teen-options"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Settings passcode",
+      "where": "Account settings",
+      "what": "A passcode that locks the account, privacy and social settings so they cannot be changed without it.",
+      "sources": ["pinterest-teen-options"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Is the date of birth on your account right?",
+    "Who can see your boards and message you?",
+    "Who should know the settings passcode?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "pinterest-teen-options",
+      "title": "Pinterest Help: teen safety options",
+      "publisher": "Pinterest",
+      "url": "https://help.pinterest.com/en/article/teen-safety-options",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/pinterest-and-bereal.mdx"
+    }
+  ]
+}
