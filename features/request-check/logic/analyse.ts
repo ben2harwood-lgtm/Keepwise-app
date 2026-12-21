@@ -30,7 +30,9 @@ const FUNCTION_WORDS = new Set(("the a an and or but so if of to in on at by for
   "not no yes do does did dont cant wont im ive ill id youre theyre thats whats have has had will would can could should may might must just now then than too very please pls plz hi hey hello thanks thank also about after before again all any more some one two get got go going come back out up down over into only own same such through under while no nor").split(" "));
 /** English-positive: a message of six or more words in which few words are common English function words is not read as English. */
 function lowOnEnglish(input: string): boolean {
-  const words = input.replace(/\S*(?:[/\\:@]|\w\.\w)\S*/g, " ").toLowerCase().replace(/[’‘ʼ]/g, "'").match(/\p{L}+(?:'\p{L}+)?/gu) ?? [];
+  // Addresses and file names are left out word by word: a split, not a backtracking pattern, so a long run with no
+  // spaces stays linear (Neon review, PR 312 finding 11).
+  const words = input.split(/\s+/).filter((token) => !/[/\\:@]|\w\.\w/.test(token)).join(" ").toLowerCase().replace(/[’‘ʼ]/g, "'").match(/\p{L}+(?:'\p{L}+)?/gu) ?? [];
   if (words.length < 6) return false;
   const known = (word: string) => FUNCTION_WORDS.has(word.replace(/'/g, "")) || FUNCTION_WORDS.has(word.split("'")[0]) || ENGLISH_WORDS.has(word);
   return words.filter(known).length / words.length < 0.4;

@@ -17,7 +17,9 @@ const CONFUSABLES: Record<string, string> = {
 const INVISIBLE = /[\u200b-\u200f\u2060\ufeff\u00ad\u202a-\u202d\u202f\u2066-\u2069\ufe00-\ufe0f\u{e0000}-\u{e007f}\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu;
 const SMALL_CAPS: Record<string, string> = { "ᴀ": "a", "ʙ": "b", "ᴄ": "c", "ᴅ": "d", "ᴇ": "e", "ꜰ": "f", "ɢ": "g", "ʜ": "h", "ɪ": "i", "ᴊ": "j", "ᴋ": "k", "ʟ": "l", "ᴍ": "m", "ɴ": "n", "ᴏ": "o", "ᴘ": "p", "ǫ": "q", "ʀ": "r", "ꜱ": "s", "ᴛ": "t", "ᴜ": "u", "ᴠ": "v", "ᴡ": "w", "ʏ": "y", "ᴢ": "z" };
 /** Characters that have no business inside ordinary Latin text and are used to slip past checks. */
-const DISGUISE = /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff\u202a-\u202e\u2066-\u2069\u{e0000}-\u{e007f}\ufe00-\ufe0f]|[A-Za-z][\u0300-\u036f]/gu;
+// A variation selector after an emoji ("❤️") is how phones send emoji, so only one after a letter counts (Neon review,
+// PR 312 finding 9). An invisible character between two letters ("s\u200bend") is a disguise (finding 4).
+const DISGUISE = /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff\u202a-\u202e\u2066-\u2069\u{e0000}-\u{e007f}]|[A-Za-z][\u0300-\u036f\ufe00-\ufe0f]|(?<=[A-Za-z])[\u200b-\u200f\u2060\ufeff\u034f](?=[A-Za-z])/gu;
 /** Look-alike characters sitting inside otherwise Latin words: a word that mixes scripts is a disguise, not a language. */
 export function mixedScriptWords(input: string): number {
   return (input.match(/\S+/g) ?? []).filter((word) => /[A-Za-z]/.test(word) && /[\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u2c80-\u2cff\ua4d0-\ua4ff\uff21-\uff5a\u1d00-\u1d7f\ua730-\ua7ff]/u.test(word)).length;
@@ -36,8 +38,14 @@ const NOT_LEET = /^\d+(?:st|nd|rd|th|am|pm|g|gb|mb|kb|kg|km|mph|p|k|m|x|s|hrs?|m
 const TLD_ENDING = /\.(?:com|net|org|uk|io|me|app|info|co|gov|edu|xyz|top|online)$/i;
 
 // Use the link checker's domain rules before folding accents or look-alikes into a different host.
-const isLinkLike = (token: string) => /[/\\]|:\S|^www\.|@\p{L}+\./iu.test(token)
-  || (/[.。．｡]/u.test(token) && findLinks(token).length > 0);
+// A slash or colon alone is not an address ("send/share", "mum/dad"): it needs a scheme, "www.", or a dot before it
+// (Neon review, PR 312 finding 4), so hidden characters in slash-joined words are still read.
+const dotBeforeSlash = (token: string) => {
+  const at = token.search(/[/\\:]/);
+  return at > 0 && /[.。．｡]/u.test(token.slice(0, at));
+};
+const isLinkLike = (token: string) => /^[^\p{L}\p{N}]*(?:[a-z][a-z0-9+.-]*:\/\/|(?:mailto|data|javascript|tel|sms):)|^[^\p{L}\p{N}]*www\.|@\p{L}+\./iu.test(token)
+  || dotBeforeSlash(token) || (/[.。．｡]/u.test(token) && findLinks(token).length > 0);
 
 function readToken(token: string): string {
   let t = token.normalize("NFD").replace(/([A-Za-z])[\u0300-\u036f]+/g, "$1").normalize("NFKC").replace(INVISIBLE, "").replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g, (c) => SMALL_CAPS[c] ?? c);
@@ -65,20 +73,22 @@ export function readAsWritten(input: string): string {
     if (/^\p{L}(?:[._\-*~]\p{L}){2,}[.,!?:;]*$/u.test(t)) t = t.replace(/(?<=\p{L})[._\-*~](?=\p{L})/gu, "");
     // "send_the_code_now": underscores are spaces.
     else if (/\p{L}_\p{L}/u.test(t) && !/[\p{L}\p{N}]\.[\p{L}\p{N}]/u.test(t)) t = t.replace(/_+/g, " ");
+    // "don't/tell your mum/dad, meet/me": a slash between words is a word break (same length, so offsets hold).
+    t = t.replace(/(?<=\p{L})\/(?=\p{L})/gu, " ");
     // "s*end c*ode", "s~end": a stray mark right after a word's first letter.
     if (/^\p{L}[*~]\p{L}{2,}[.,!?:;]*$/u.test(t)) t = t.replace(/[*~]/g, "");
     return t;
   });
   // "Se.nd me th.e 6-di.git co.de": only join whole ASCII words, never part of an internationalised host.
   const dottedWord = /(?<=(?:^|\s)(?:\d+-)?)[a-zA-Z]+(?:\.[a-zA-Z]+)+(?=[.,!?:;]*(?:\s|$))/g;
-  const dotted = text.match(dottedWord)?.filter((word) => !/^www\./i.test(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? [];
-  if (dotted.length >= 2) {
+  const dotted = new Set(text.match(dottedWord)?.filter((word) => !/^www\./i.test(word) && !TLD_ENDING.test(word) && word.split(".").some((part) => part.length <= 2)) ?? []);
+  if (dotted.size >= 2) {
     // "Se.nd" and "co.de" look like addresses too. Only join them inside a code request.
     // Pad the trial reading so its phrase offsets still point into the original text.
     const trial = text.replace(dottedWord, (word) => word.replace(/\./g, "").padEnd(word.length));
     const requests = [...trial.matchAll(/\b(?:please\s+)?(?:send|give|tell|read|share|enter)\s+(?:(?:me|us|the|your|a)\s+)*(?:\d+-digit\s+)?(?:codes?|pin|otp)\b(?:\s+please)?/gi)];
     text = text.replace(dottedWord, (word, offset: number) => {
-      if (!dotted.includes(word)) return word;
+      if (!dotted.has(word)) return word;
       if (isLinkLike(word) && !requests.some((match) => offset >= match.index && offset < match.index + match[0].length)) return word;
       return word.replace(/\./g, "");
     });

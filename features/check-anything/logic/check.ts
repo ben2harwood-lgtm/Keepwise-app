@@ -72,8 +72,15 @@ export function partlyReadScreenshot(text: string, confidence: number) {
 
 let counter = 0;
 
+/**
+ * Far past what the analyser reads (MAX_INPUT_CHARACTERS), so the text is never cleaned up or scanned for disguises:
+ * the analyser turns it away as too long at once, and a huge paste can't freeze the page (Neon review, PR 312 finding 11).
+ */
+export const HARD_INPUT_CEILING = 32_000;
+
 export function checkText(input: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
-  const text = readAsWritten(input);
+  const huge = typeof input === "string" && input.length > HARD_INPUT_CEILING;
+  const text = huge ? input : readAsWritten(input);
   const analyse = createRequestAnalyser(release.rules, release.advice, options.mode === "preview" ? "development" : "published");
   const runId = `check-${++counter}`;
   const result: ScamAnalysisResult = analyse(text, { runId, today: options.today, language: "en" });
@@ -205,7 +212,7 @@ export function checkText(input: string, release: RequestCheckRelease, options: 
   if (cutShort) verdict = "could-not-check";
 
   // Look-alike, hidden or reversed characters are how messages slip past checks, so they are never passed over.
-  const disguised = disguiseCount(input) >= 3 || /\u202e/.test(input);
+  const disguised = !huge && (disguiseCount(input) >= 3 || /\u202e/.test(input));
   let issue: string | null = null;
   if (disguised && verdict === "second-look") verdict = "check-first";
   else if (disguised && verdict === "nothing-matched") { verdict = mixedScriptWords(input) >= 2 ? "check-first" : "could-not-check"; issue = "disguised-text"; }
