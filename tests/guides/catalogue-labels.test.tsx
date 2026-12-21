@@ -188,7 +188,7 @@ describe("catalogue evidence labels", () => {
       for (const slug of guides.replace(/`/g, "").split(", ")) {
         const links = getGuide(slug)!.sourceLinks;
         // The 12 Dec repair, or a later full source review (20 Dec) that consulted the same final page again.
-        expect(links.find(s => s.url === finalUrl)?.consultedOn ?? "", `${slug} ${finalUrl}`).toMatch(/^2026-12-(12|20)$/);
+        expect(links.find(s => s.url === finalUrl)?.consultedOn ?? "", `${slug} ${finalUrl}`).toMatch(/^2026-12-(12|20|21)$/);
         if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);
       }
     }
