@@ -13,6 +13,19 @@ export const metadata: Metadata = {
     "A calm list of the right place to go for each online-safety situation. Free, ungated routing to the UK services set up to help.",
 };
 
+/** Changed 21 December 2026. Each line is registered word for word in content/claims/register.json. */
+const COPY = {
+  IMG_WARNING: "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.",
+  REPORT_REMOVE: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
+  TAKE_IT_DOWN: "can help stop an image taken when someone was under 18 from spreading on platforms that take part, including one you're worried will be shared.",
+  GROOMING_WHO: "Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.",
+  CEOP_SCOPE: "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For those, use the harmful content card below.",
+  SCAM_SCREEN: "Can someone see or control your screen? Disconnect that device from the internet now, then use a different phone.",
+  SCAM_BANK: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.",
+  HARM_KINDS: "Bullying, fake accounts, or harmful material.",
+  HACKED: "Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.",
+} as const;
+
 /**
  * /emergency — the emergency signpost (spec §2 + §7.7). HARD GUARDRAILS:
  *  - UNGATED: reachable without login or purchase (this is a public route with no
@@ -21,7 +34,8 @@ export const metadata: Metadata = {
  *    minimal header/footer (Home + Privacy only), NOT the marketing SiteHeader.
  *  - ROUTING ONLY: signposts to the proper authorities; no bespoke incident advice.
  *  - Numbers/links match the current route-source log (checked 2026-06-27;
- *    distress routes re-checked 2026-11-20; a closed crisis line was removed).
+ *    distress routes re-checked 2026-11-20; a closed crisis line was removed;
+ *    scam, image, grooming and harmful content cards re-checked 2026-12-21).
  *
  * Do not add tracking beyond the plain global pageview, and do not add any
  * purchase prompt to this file — both are tested guardrails.
@@ -102,21 +116,21 @@ export default function EmergencyPage() {
               <h3>A nude or sexual image of an under-18 — shared or threatened</h3>
               <p>Including fake or AI-generated &quot;nudify&quot; images.</p>
               <p>
+                <strong>{COPY.IMG_WARNING}</strong>
+              </p>
+              <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
                   Report Remove
                 </a>{" "}
-                (Childline + Internet Watch Foundation) helps under-18s get an
-                image removed or pre-emptively blocked. You can also use{" "}
-                <a href="https://takeitdown.ncmec.org/">Take It Down</a>.
+                {COPY.REPORT_REMOVE}{" "}
+                <a href="https://takeitdown.ncmec.org/">Take It Down</a>{" "}
+                {COPY.TAKE_IT_DOWN}
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>Suspected grooming</h3>
-              <p>
-                An adult contacting a child sexually, or pressuring them to move
-                to a private or secret app.
-              </p>
+              <p>{COPY.GROOMING_WHO}</p>
               <p>
                 <strong>If a child is in immediate danger, call 999 now.</strong>{" "}
                 To report suspected abuse to the police when there is no immediate
@@ -124,25 +138,24 @@ export default function EmergencyPage() {
               </p>
               <p>
                 You can also report to{" "}
-                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. CEOP
-                is for online child sexual abuse and grooming — for bullying, fake
-                accounts or hacking, use the platform and Report Harmful Content
-                (below).
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.{" "}
+                {COPY.CEOP_SCOPE}
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
+              <p>{COPY.SCAM_SCREEN}</p>
               <p>
+                <strong>{COPY.SCAM_BANK}</strong>
+              </p>
+              <p>
+                Then report it:{" "}
                 <a href="https://www.reportfraud.police.uk/">
                   Report Fraud (formerly Action Fraud)
                 </a>{" "}
-                · 0300 123 2040 (England, Wales, NI). In Scotland, report to
-                Police Scotland on 101.
-              </p>
-              <p>
-                If money moved through a bank account, contact the bank
-                immediately.
+                · 0300 123 2040 (England, Wales, Northern Ireland). In Scotland,
+                report to Police Scotland on 101.
               </p>
               <p>
                 <Link href="/first-hour">What to do in the first hour after a scam</Link>
@@ -151,7 +164,7 @@ export default function EmergencyPage() {
 
             <article className="emergency-card">
               <h3>Harmful content or abuse on a platform</h3>
-              <p>Bullying, fake accounts, hacking, or harmful material.</p>
+              <p>{COPY.HARM_KINDS}</p>
               <p>
                 Report it to the platform first. If that doesn&apos;t resolve it,
                 use{" "}
@@ -161,6 +174,7 @@ export default function EmergencyPage() {
                 for platform-reporting guidance. It is not the route for sexual images of
                 under-18s; use the image route above for that.
               </p>
+              <p>{COPY.HACKED}</p>
             </article>
 
             <article className="emergency-card">
@@ -250,7 +264,9 @@ export default function EmergencyPage() {
             Internet Watch Foundation, NSPCC, Childline, Samaritans, Shout,
             Report Fraud, GOV.UK police guidance, and the UK Safer Internet
             Centre. Distress routes (Childline, Shout, Samaritans, NSPCC)
-            re-checked 20 November 2026. This is general signposting, not
+            re-checked 20 November 2026. Scam, image, grooming and harmful
+            content cards re-checked 21 December 2026, including Take It Down
+            and Report Harmful Content. This is general signposting, not
             professional, legal, clinical, or emergency advice. {brand.name} is
             not an emergency service, safeguarding authority, legal adviser or
             clinical service.
