@@ -25,9 +25,20 @@ const PAGES = ["app/library/advanced/page.tsx", "app/library/advanced/[track]/pa
 const CONTENT = readdirSync(join(ROOT, "content/academy-advanced")).map((f) => `content/academy-advanced/${f}`);
 
 const allSessionText = () => ADVANCED_TRACKS.flatMap((t) => [t.name, t.who, t.how, ...t.sessions.flatMap((s) => [
-  s.title, s.summary, ...s.scenario, s.choice.title, s.choice.lead, ...s.choice.options.flatMap((o) => [o.label, o.feedback]),
-  s.action.title, ...s.action.steps, ...s.talk,
+  s.title, s.aim, s.summary, ...s.rule, ...[s.scene, ...s.cases].flatMap((c) => [c.title, c.lead, ...c.options.flatMap((o) => [o.label, o.feedback])]),
+  s.say.prompt, ...s.say.example, s.recall, s.back, s.action.title, ...s.action.steps, ...s.talk, s.facilitator,
 ])]);
+
+const everySession = ADVANCED_TRACKS.flatMap((track) => track.sessions.map((s) => ({ at: `${track.id}/${s.id}`, track, s, choices: [s.scene, ...s.cases] })));
+const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
+
+/** Flesch-Kincaid grade with a simple syllable count: a guard against drift, not an exact score. */
+function grade(texts: string[]): number {
+  const sentences = texts.flatMap((t) => t.split(/[.!?:]+/)).filter((t) => /[a-z]/i.test(t)).length;
+  const list = texts.join(" ").toLowerCase().match(/[a-z’]+/g) ?? [];
+  const syllables = list.reduce((n, w) => n + Math.max(1, (w.replace(/([^aeiouyl])e$/, "$1").match(/[aeiouy]+/g) ?? []).length), 0);
+  return 0.39 * (list.length / sentences) + 11.8 * (syllables / list.length) - 15.59;
+}
 
 describe("advanced library flag", () => {
   it("is off by default", () => {
@@ -70,22 +81,87 @@ describe("advanced library content", () => {
     }
   });
 
-  it("gives every session the four parts: scenario, choice, feedback and family action", () => {
-    for (const track of ADVANCED_TRACKS) for (const s of track.sessions) {
-      const at = `${track.id}/${s.id}`;
-      expect(s.scenario.length, at).toBeGreaterThan(0);
-      expect(s.scenario.every((p) => p.trim().length > 20), at).toBe(true);
-      expect(s.choice.lead.trim().length, at).toBeGreaterThan(10);
-      expect(s.choice.options.length, at).toBeGreaterThanOrEqual(2);
-      expect(s.choice.options.some((o) => o.outcome === "next"), at).toBe(true);
-      expect(s.choice.options.some((o) => o.outcome !== "next"), at).toBe(true);
-      for (const o of s.choice.options) expect(o.feedback.trim().length, `${at}: ${o.label}`).toBeGreaterThan(10);
-      expect(s.action.title.trim().length, at).toBeGreaterThan(3);
-      expect(s.action.steps.length, at).toBeGreaterThanOrEqual(2);
-      const steps = sessionSteps(s);
-      expect(steps.map((x) => x.kind)).toEqual(["read", "choice", "end"]);
-      expect(sessionRoute(track, s).steps).toEqual(steps);
+  it.each(everySession)("$at: chooses first, then hears the rule, then says it back", ({ track, s }) => {
+    expect(s.aim).toMatch(/^After this, you can /);
+    const steps = sessionSteps(s);
+    expect(steps.map((x) => x.kind)).toEqual(["choice", "read", ...s.cases.map(() => "choice"), "say", "end"]);
+    expect(sessionRoute(track, s).steps).toEqual(steps);
+    const rule = steps[1];
+    if (rule.kind !== "read") throw new Error("Missing rule");
+    expect(rule.title).toBe("What you just did");
+    expect(rule.body).toEqual([...s.rule, s.summary]);
+    expect(rule.body.length).toBeGreaterThanOrEqual(2);
+    expect(rule.body.length).toBeLessThanOrEqual(4);
+    expect(s.say.prompt).toMatch(/finish: “If .+, then I \.\.\.”/);
+    expect(s.say.example.join(" ")).toMatch(/“If .+, then /);
+    const end = steps.at(-1)!;
+    if (end.kind !== "end") throw new Error("Missing end");
+    expect(end.body).toEqual([s.recall, s.back, advancedCopy.end]);
+    expect(s.recall).toMatch(/^Without scrolling up, /);
+    expect(s.back).toMatch(/^Come back .+Nothing is stored\.$/);
+  });
+
+  it.each(everySession)("$at: has a changed case and one where the answer is yes", ({ s }) => {
+    expect(s.cases.length).toBeGreaterThanOrEqual(2);
+    expect(s.cases.length).toBeLessThanOrEqual(3);
+    expect(s.cases.filter((c) => c.kind === "genuine")).toHaveLength(1);
+    expect(s.cases.some((c) => c.kind === "changed")).toBe(true);
+  });
+
+  it.each(everySession)("$at: gives each choice one best answer, one partial and one wrong turn, with a next thing to look at", ({ choices }) => {
+    for (const c of choices) {
+      expect(c.lead, c.title).toMatch(/\?$/);
+      expect(c.options.map((o) => o.outcome).sort(), c.title).toEqual(["next", "retry", "stay"]);
+      for (const o of c.options) {
+        expect(o.feedback, o.label).not.toMatch(/what the trick wanted|^(?:no|wrong)\b/i);
+        if (o.outcome === "next") expect(o.feedback, o.label).toMatch(/^Yes\./);
+        else expect(o.feedback, o.label).toMatch(/\?/);
+      }
     }
+  });
+
+  it.each(everySession)("$at: moves the best answer about and doesn’t give it away by length", ({ choices }) => {
+    const spots = [0, 1, 2].map((i) => choices.filter((c) => c.options[i].outcome === "next").length);
+    expect(Math.max(...spots) - Math.min(...spots)).toBeLessThanOrEqual(1);
+    const longest = choices.filter((c) => {
+      const best = c.options.find((o) => o.outcome === "next")!;
+      return c.options.every((o) => o === best || o.label.length < best.label.length);
+    });
+    expect(longest.length, longest.map((c) => c.title).join(", ")).toBeLessThanOrEqual(1);
+  });
+
+  it.each(everySession)("$at: ends with an action, two questions and a line for whoever runs it", ({ track, s }) => {
+    expect(s.action.title.trim().length).toBeGreaterThan(3);
+    expect(s.action.steps.length).toBeGreaterThanOrEqual(3);
+    expect(s.action.steps.length).toBeLessThanOrEqual(5);
+    expect(s.action.steps.join(" ")).toMatch(/\b(?:Pick an? (?:day|evening|meal)|Before the next visit)\b/);
+    expect(s.action.steps.at(-1)).toMatch(/if-then.*“If .+, then /);
+    expect(s.talk).toHaveLength(2);
+    expect(s.facilitator).toMatch(track.id === "teens" ? /^Adult: / : /^Facilitator: /);
+    expect(s.facilitator).toMatch(/“.+”/);
+    expect(s.facilitator).toMatch(/\b(?:Stop if|we can stop)\b/);
+  });
+
+  it.each(everySession)("$at: states an honest length and stays readable", ({ track, s, choices }) => {
+    expect(s.minutes).toBeLessThanOrEqual(track.id === "teens" ? 20 : 9);
+    // Every option read, one feedback line heard per choice plus one retry, time to think, and a minute or more to talk.
+    const teens = track.id === "teens";
+    const heard = [s.aim, ...s.rule, s.summary, s.say.prompt, ...s.say.example, s.recall, s.back, s.facilitator,
+      ...choices.flatMap((c) => [c.title, c.lead, ...c.options.map((o) => o.label), ...c.options.slice(0, 2).map((o) => o.feedback)])];
+    const minutes = words(heard.join(" ")) / (teens ? 130 : 160) + choices.length * 0.4 + (teens ? 1.5 : 1);
+    expect(minutes).toBeLessThanOrEqual(s.minutes + 0.5);
+    expect(minutes).toBeGreaterThan(s.minutes - 2);
+    const all = [s.aim, ...s.rule, s.summary, s.say.prompt, ...s.say.example, s.recall, s.back, ...s.action.steps, ...s.talk,
+      ...choices.flatMap((c) => [c.lead, ...c.options.flatMap((o) => [o.label, o.feedback])])];
+    expect(grade(all)).toBeLessThan(teens ? 7 : 9);
+  });
+
+  it("cites only NCSC pages, for facts about AI tools", () => {
+    for (const { at, s } of everySession) {
+      const named = JSON.stringify(s).match(/NCSC|National Cyber Security Centre|\bICO\b/);
+      if (named) expect(at).toMatch(/^ai-at-work\/|ai-and-homework$/);
+    }
+    for (const f of ["teens", "ai-at-work"]) expect(read(`content/academy-advanced/${f}.ts`)).toContain("https://www.ncsc.gov.uk/");
   });
 
   it("references only claim ids that exist, in its own range, pending Ben", () => {
@@ -120,8 +196,9 @@ describe("advanced library content", () => {
   it("passes content-lint and keeps to the wording rules", () => {
     const text = [...allSessionText(), ...Object.values(advancedCopy)];
     for (const line of text) expect(lintText(line, { filePath: "content/academy-advanced/x.ts", allow: [] }), line).toEqual([]);
-    const banned = /\b(safe|safer|safely|protect\w*|verified|certif\w*|guarantee\w*|reviewed|certificate|monitor\w*|spy\w*|secretly|track(?:ing)? (?:their|your child)|read (?:their|your child’s) messages|proven|effective\w*)\b/i;
+    const banned = /\b(safe|safer|safely|protect\w*|verified|certif\w*|guarantee\w*|reviewed|certificate|monitor\w*|spy\w*|secretly|track(?:ing)? (?:their|your child)|read (?:their|your child’s) messages|proven|coach\w*|detects?|better than|per cent|effective\w*)\b/i;
     for (const line of text) expect(line, line).not.toMatch(banned);
+    for (const line of text) expect(line, line).not.toMatch(/[—–'"]|\d ?%/);
     // UK spelling for the words this content uses.
     for (const line of text) expect(line, line).not.toMatch(/\b(color|realize|organize|apologize|program\b|behavior)/i);
   });
@@ -136,6 +213,19 @@ describe("advanced library content", () => {
 });
 
 describe("advanced library routes", () => {
+  it("show the aim first and keep the rule for after the first choice", () => {
+    expect(read(PAGES[1])).toContain("{s.aim}");
+    expect(read(PAGES[2])).toContain("{session.aim}");
+    for (const f of PAGES) expect(read(f), f).not.toMatch(/\.summary\b/);
+    expect(read(PAGES[2]).indexOf("{session.facilitator}")).toBeLessThan(read(PAGES[2]).indexOf('id="practice"'));
+  });
+
+  it("carry the disclosure script wherever a child may be in the room", () => {
+    const src = read(PAGES[2]);
+    expect(src).toContain('const family = track.id !== "ai-at-work";');
+    for (const line of ["Thank you for telling me. We can stop.", "find someone who can help", "0800 1111", "/emergency"]) expect(src).toContain(line);
+  });
+
   it("404 when the flag is off, then require library access, and are noindex", () => {
     for (const f of PAGES) {
       const src = read(f);
