@@ -33718,7 +33718,7 @@
     },
     {
       "id": "CLM-7824",
-      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or places. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in.",
+      "wording": "The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser unless you share your household plan, and then every approved adult in the household sees it. Accounts and memberships are for adults. Children do not sign in.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -33798,7 +33798,7 @@
     },
     {
       "id": "CLM-7829",
-      "wording": "The list of what other adults see has grown since sharing started here. This browser hasn’t sent the new details yet. If you agree, every approved adult will see them:",
+      "wording": "The list of what other adults see now names more child details. Age-band confirmation dates, phone charging places and phone replacement dates were already shared; this browser hasn’t sent your school rules, spending rules or two-homes choices yet. If you agree, every approved adult will see all of these:",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -33814,7 +33814,7 @@
     },
     {
       "id": "CLM-7830",
-      "wording": "If you’d rather not share them, set those choices back to “Not answered yet” or “One home” on the Household page.",
+      "wording": "If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -34774,7 +34774,7 @@
     },
     {
       "id": "CLM-7434",
-      "wording": "If you can’t reach the parent and you’re worried about a child’s safety or suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).",
+      "wording": "Call 999 if a child is in immediate danger. Otherwise, if you can’t reach the parent and you’re worried about a child’s safety, or if you suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],

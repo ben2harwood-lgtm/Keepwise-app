@@ -82,7 +82,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
     </div>
 
     <p className={styles.briefBig}>If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.</p>
-    <p className={styles.briefLine}>If you can’t reach the parent and you’re worried about a child’s safety or suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).</p>
+    <p className={styles.briefLine}>Call 999 if a child is in immediate danger. Otherwise, if you can’t reach the parent and you’re worried about a child’s safety, or if you suspect abuse, call the police on 101 or contact local children’s social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).</p>
     <p className={styles.briefLine}>Don’t open, save, screenshot, copy or forward a nude or sexual image of anyone under 18, even to show us.</p>
     <p className={`${styles.briefLine} ${styles.muted}`}>We’d always rather you called.</p>
   </section>;

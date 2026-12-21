@@ -158,7 +158,7 @@ describe("carer and two-home views", () => {
     expect(page).toContain(`${GIVER} Write their name and number here Co-parent`);
     expect(page).toContain("If anyone is in immediate danger or badly hurt, call 999 first. If something else feels wrong, stop and call the parent on a number written on this sheet.");
     expect(page).toContain("You don't need to look through anyone's phone or messages.");
-    const fallback = "If you can't reach the parent and you're worried about a child's safety or suspect abuse, call the police on 101 or contact local children's social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).";
+    const fallback = "Call 999 if a child is in immediate danger. Otherwise, if you can't reach the parent and you're worried about a child's safety, or if you suspect abuse, call the police on 101 or contact local children's social services (in Northern Ireland, the Gateway team at the local Health and Social Care Trust).";
     expect(page).toContain(fallback);
     expect(page).toContain("Don't open, save, screenshot, copy or forward a nude or sexual image of anyone under 18, even to show us.");
     expect(page.replace("If anyone is in immediate danger or badly hurt, call 999 first.", "").replace(fallback, "")).not.toMatch(FORBIDDEN);

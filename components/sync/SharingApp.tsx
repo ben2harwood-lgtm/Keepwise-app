@@ -272,9 +272,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       </section>}
       {detailsHeld && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="details-h">
         <h2 id="details-h" className={styles.h2}>New child details on your plan</h2>
-        <p>The list of what other adults see has grown since sharing started here. This browser hasn’t sent the new details yet. If you agree, every approved adult will see them:</p>
+        <p>The list of what other adults see now names more child details. Age-band confirmation dates, phone charging places and phone replacement dates were already shared; this browser hasn’t sent your school rules, spending rules or two-homes choices yet. If you agree, every approved adult will see all of these:</p>
         <ul className={styles.points}><li>{CHILD_DETAILS}</li></ul>
-        <p className={styles.small}>If you’d rather not share them, set those choices back to “Not answered yet” or “One home” on the Household page.</p>
+        <p className={styles.small}>If you’d rather not share the school rules, spending rules or two-homes choices, set them back to “Not answered yet” or “One home” on the Household page.</p>
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
             await agreeToNewDetails();
