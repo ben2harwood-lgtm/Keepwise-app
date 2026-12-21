@@ -6,6 +6,8 @@
 
 Why: Steam's own help pages (help.steampowered.com, including the Steam Families FAQ and the Steam Guard page) returned only navigation and footer text to the web reader. Steps that rely only on Valve's help could not be checked against an official page.
 
+Rechecked 21 December 2026: the Steam Families FAQ still returns only navigation and footer text. Still OPEN. Next step: read it in a real browser (Mac bridge).
+
 | Step | What the guide says | Source read | Result |
 |---|---|---|---|
 | Intro | Nobody under 13 can have a Steam account | Steam Subscriber Agreement | Match ("You may not become a Subscriber if you are under the age of 13"). |

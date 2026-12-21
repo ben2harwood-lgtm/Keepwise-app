@@ -12,6 +12,16 @@ import * as watch from "../../lib/trust/rechecks";
 import state from "../../content/watch/state.json";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+// A fixed snapshot of the Roblox guide's sources (as of 20 Dec 2026), so these checks of the mark's
+// rules don't move whenever the live guide is re-checked against its sources.
+const { robloxLinks } = vi.hoisted(() => ({ robloxLinks: [{"title": "Roblox Help: monthly spending limits", "url": "https://en.help.roblox.com/hc/en-us/articles/55228551609620-Monthly-Spending-Limits"}, {"title": "Roblox Help: how do I add trusted friends?", "url": "https://en.help.roblox.com/hc/en-us/articles/46158344285204"}, {"title": "Roblox Help: how do I change my age?", "url": "https://en.help.roblox.com/hc/en-us/articles/360031323611"}, {"title": "Roblox Help: what happens as my child gets older on Roblox", "url": "https://en.help.roblox.com/hc/en-us/articles/30428367965460"}, {"title": "Roblox: age checks required to chat", "url": "https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat"}, {"title": "Roblox: what families should know about Roblox Kids and Roblox Select", "url": "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select", "consultedOn": "2026-12-12"}, {"title": "Roblox: about facial age estimation", "url": "https://about.roblox.com/age-estimation"}, {"title": "Roblox Help: Parental Controls FAQ", "url": "https://en.help.roblox.com/hc/en-us/articles/30428248050068-Parental-Controls-FAQ", "consultedOn": "2026-12-20"}] }));
+vi.mock("../../lib/guides", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../../lib/guides")>();
+  const pin = <T extends { slug: string } | undefined>(g: T): T =>
+    g && g.slug === "roblox-chat-and-spending" ? ({ ...g, sourceLinks: robloxLinks, sourcesCheckedOn: undefined } as T) : g;
+  return { ...real, getGuide: (slug: string) => pin(real.getGuide(slug)), getGuides: () => real.getGuides().map(pin), guideForPlatform: (slug: string) => pin(real.guideForPlatform(slug)) };
+});
+
 vi.mock("next/server", () => ({ connection: vi.fn() }));
 
 const guide = getGuide("roblox-chat-and-spending")!;

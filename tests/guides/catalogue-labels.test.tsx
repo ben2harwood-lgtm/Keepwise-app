@@ -144,7 +144,7 @@ describe("catalogue evidence labels", () => {
       expect(html).toContain("UK terms say 13 or over to use it on your own");
       expect(html).toMatch(/Check whether a parent-managed account is available in the UK.*wait until 13/);
       expect(html).toContain("Pointer to the maker’s help");
-      expect(html).toContain('Source consulted <time dateTime="2026-12-12">');
+      expect(html).toContain('Source consulted <time dateTime="2026-12-21">');
       expect(html).not.toContain("Device-tested");
     }
   });
@@ -227,7 +227,7 @@ describe("catalogue evidence labels", () => {
       expect(html).toContain("Full guide");
       expect(html).toContain("Pointer to the maker’s help");
       expect(html).toContain(`href="${app.parentPages[0].url}"`);
-      expect(html).toContain('Source consulted <time dateTime="2026-12-12">12 December 2026</time>');
+      expect(html).toContain('Source consulted <time dateTime="2026-12-21">21 December 2026</time>');
       expect(html).toContain("Reader ages 5 to 10");
       expect(html).toContain(`href="${app.source}"`);
       expect(html).toContain("Roblox’s minimum age and account rules");

@@ -167,8 +167,8 @@ describe("shared instructions in first-hour help and free guides", () => {
     expect(guide("deepfake-of-your-child")).toContain("Call 999 now if someone is in immediate danger or your child needs an emergency ambulance.");
     expect(guide("ai-companions")).toContain("If they may have taken an overdose, have seriously hurt themselves, or you cannot keep them from harm, call 999 and ask for an ambulance now.");
     expect(guide("ai-companions")).toContain("call 999 if their life may be at risk.");
-    const followUp = "If you become unsure you can keep them from harm, call 999.";
-    expect(instructions(web, distress).join(" ")).toContain(followUp);
-    expect(guide("ai-companions")).toContain(followUp);
+    // Same instruction, different words: an identical pending sentence would twin the approved /emergency line.
+    expect(instructions(web, distress).join(" ")).toContain("If you become unsure you can keep them from harm, call 999.");
+    expect(guide("ai-companions")).toContain("If at any point you are not sure you can keep them from harm, call 999.");
   });
 });
