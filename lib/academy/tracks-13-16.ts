@@ -5,7 +5,7 @@ import type { Activity } from "./tracks";
 /* ---------- Ages 13 to 14 ---------- */
 
 export const AGES_13_14: Activity[] = [{
-  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 14,
+  id: "ad-or-opinion", title: "Ad or opinion?", pillar: "spot", minutes: 9,
   summary: "After this, you can say how you’d tell if a post is paid, and what you’d check before you buy. Creators and friends can both gain from a post.",
   practice: [
     { kind: "choice", title: "A creator you like", lead: "A creator you follow posts a glowing review. You’ve liked their videos for a year. What do you make of it?", cards: [{ from: "Creator post (made up)", text: "obsessed with this skin serum, cleared my skin in 3 DAYS 😍 use my code GLOW20 #gifted" }], options: [
@@ -47,7 +47,7 @@ export const AGES_13_14: Activity[] = [{
   ] },
   talk: ["Which creators do you trust most, and why?", "Have you ever bought something because of a post?", "Adult: if your teen got one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 12,
+  id: "lost-phone-plan", title: "If your phone is lost", pillar: "setup", minutes: 6,
   summary: "After this, you can say your plan for getting your accounts back if your phone goes missing, and set up the way in before you need it.",
   practice: [
     { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re at a friend’s house now. It has your messages, photos and the codes for your accounts. What do you do first?", options: [
@@ -82,7 +82,7 @@ export const AGES_13_14: Activity[] = [{
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
   talk: ["Which account would be worst to lose?", "Who would you contact first?", "Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
-  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 12,
+  id: "screenshot-problem", title: "The screenshot problem", pillar: "grow", minutes: 6,
   summary: "After this, you can say what you’d do before passing on someone else’s message or photo, and what you’d do if you’ve already shared one.",
   practice: [
     { kind: "choice", title: "A private message", lead: "Your friend Sam sends you a private message about falling out with Jo. A classmate hears about it and messages you.", message: { from: "Classmate (made up)", text: "send me a screenshot of what Sam said about Jo 👀" }, options: [
@@ -119,7 +119,7 @@ export const AGES_13_14: Activity[] = [{
   ], link: { href: "/guides/instagram-teen-accounts", label: "Open the Instagram guide" } },
   talk: ["Has a screenshot ever caused trouble at school?", "What would you do if a photo of you was shared without asking?", "Adult: if your teen says they’ve shared something, say “thanks for telling me, what would help now?” Don’t ask who else. Stop if it gets heated."],
 }, {
-  id: "why-this-feed", title: "Why am I seeing this?", pillar: "grow", minutes: 10,
+  id: "why-this-feed", title: "Why am I seeing this?", pillar: "grow", minutes: 6,
   summary: "After this, you can say why your feed shows what it does and name two things you can do to change it.",
   practice: [
     { kind: "choice", title: "Your feed changes", lead: "After a few clips of one game, your feed is nearly all that game, and your evenings vanish into it. What do you do?", options: [
@@ -155,7 +155,7 @@ export const AGES_13_14: Activity[] = [{
   ], link: { href: "/guides/tiktok-family-pairing", label: "Open the TikTok guide" } },
   talk: ["What does your feed think you like? Is it right?", "How do you feel after an hour of scrolling?", "Adult: if your teen says it’s fine, say “good, I’m glad” and let it go. Stop if it turns into a lecture."],
 }, {
-  id: "going-live", title: "Before you go live", pillar: "grow", minutes: 14,
+  id: "going-live", title: "Before you go live", pillar: "grow", minutes: 9,
   summary: "After this, you can check three things before you go live: who can watch, what they can see and hear, and how you’ll stop.",
   practice: [
     { kind: "choice", title: "Ten seconds to go", lead: "You want to go live from your bedroom and play a new song. The app says “Who can watch: everyone”. Your school hoodie hangs behind you. Through the window you can see the street sign. What do you do first?", options: [
@@ -204,7 +204,7 @@ export const AGES_13_14: Activity[] = [{
 /* ---------- Ages 15 to 16 ---------- */
 
 export const AGES_15_16: Activity[] = [{
-  id: "easy-money", title: "“Easy money” job offers", pillar: "spot", minutes: 15,
+  id: "easy-money", title: "“Easy money” job offers", pillar: "spot", minutes: 10,
   summary: "After this, you can tell a real job from one that wants your money or your bank account, and say what you’d do about each.",
   practice: [
     { kind: "choice", title: "A job post", lead: "You want some weekend money. You see this in a local jobs group. What do you do?", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
@@ -248,7 +248,7 @@ export const AGES_15_16: Activity[] = [{
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
   talk: ["What would a real first job ask you for, and what would it never ask for?", "If a friend told you about a job that pays into your account, what would you say?", "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row."],
 }, {
-  id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 12,
+  id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 7,
   summary: "After this, you can check what comes up when someone searches a name, change what you can on your own pages, and tell a friend privately about theirs.",
   practice: [
     { kind: "choice", title: "Your name, searched", lead: "You search your own name. The top result is a public account from when you were 12. It shows your full name, your school and a photo in uniform. What do you do first?", options: [
@@ -285,7 +285,7 @@ export const AGES_15_16: Activity[] = [{
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
   talk: ["What came up when you searched your name, and what would you change?", "What would you say to a friend whose old page shows where they live?", "Adult: if your teen finds something they’d rather hide, say “thanks for showing me, what would help?” Don’t ask for the details. Stop if it feels like a telling-off."],
 }, {
-  id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 12,
+  id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 7,
   summary: "After this, you can set up a strong sign-in for an account and say what to do when someone asks you for a code.",
   practice: [
     { kind: "choice", title: "A leak", lead: "An email says a site you used once has had its passwords leaked. You don’t tap the link. You open the site yourself, and it says the same. You used that password for your email too. What do you do first?", options: [
@@ -322,7 +322,7 @@ export const AGES_15_16: Activity[] = [{
   ] },
   talk: ["Which account would you most hate to lose, and is it locked with two-step yet?", "What would you say if a friend asked you for a code?", "Adult: if your teen says they’ve shared a code or password, say “thanks for telling me, let’s change it now.” Don’t ask whose fault it was. Stop if it gets heated."],
 }, {
-  id: "buying-and-selling", title: "Buying and selling online", pillar: "spot", minutes: 15,
+  id: "buying-and-selling", title: "Buying and selling online", pillar: "spot", minutes: 8,
   summary: "After this, you can keep a deal in the app, and check a payment is real before you hand anything over.",
   practice: [
     { kind: "choice", title: "A buyer", lead: "You’re selling an old pair of trainers on a marketplace app. A buyer messages you. What do you do?", message: { from: "Buyer (made up)", text: "I'll pay extra if you take payment by bank transfer instead, and message me on WhatsApp, easier" }, options: [
@@ -364,7 +364,7 @@ export const AGES_15_16: Activity[] = [{
   ] },
   talk: ["What was the last thing you bought or sold online, and how did you pay?", "What would you say to a buyer who wants to move the chat to another app?", "Adult: if your teen says a deal went wrong, say “that happens, what would you do differently?” and leave it there. Stop if it turns into a lecture."],
 }, {
-  id: "someone-posted-your-details", title: "Someone posted your details", pillar: "grow", minutes: 14,
+  id: "someone-posted-your-details", title: "Someone posted your details", pillar: "grow", minutes: 10,
   summary: "After this, you can say the first steps if someone posts an address, school or phone number without consent, and choose not to pass on anyone else’s.",
   practice: [
     { kind: "choice", title: "Your address, in a post", lead: "You fell out with someone over a game. Tonight they posted your address and phone number on a page that half your year follows. People are starting to comment. What do you do first?", options: [

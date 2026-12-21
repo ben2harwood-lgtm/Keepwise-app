@@ -9,6 +9,8 @@ import { findTrack, type TrackId } from "./tracks";
 export const PARKED = [
   "SIM-01-C", "SIM-05", "SIM-06-B", "SIM-07-B", "SIM-10", "SIM-14-A",
   "MIS-05", "MIS-07-A", "MIS-10",
+  // These two send the reader to practice tools that no page has yet.
+  "MIS-14-A", "MIS-15-B",
 ] as const;
 
 export const isParked = (id: string) => PARKED.some((parked) => id === parked || id.startsWith(`${parked}-`));

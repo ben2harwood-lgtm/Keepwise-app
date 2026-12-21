@@ -20,7 +20,7 @@ export const SIMULATION_FILES = [
 export const MISSION_FILES = [
   "MIS-02-A", "MIS-02-B", "MIS-03-A", "MIS-03-B", "MIS-04-A", "MIS-04-B", "MIS-06-A", "MIS-06-B",
   "MIS-08-A", "MIS-08-B", "MIS-09-A", "MIS-09-B", "MIS-11-A", "MIS-11-B", "MIS-12-B", "MIS-13-A",
-  "MIS-13-B", "MIS-14-A", "MIS-14-B", "MIS-15-A", "MIS-15-B", "MIS-16-A", "MIS-16-B", "MIS-17-A",
+  "MIS-13-B", "MIS-14-B", "MIS-15-A", "MIS-16-A", "MIS-16-B", "MIS-17-A",
   "MIS-17-B", "MIS-18-A", "MIS-18-B",
 ] as const;
 

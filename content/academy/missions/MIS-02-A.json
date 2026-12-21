@@ -153,7 +153,7 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the adult who helps with your schoolwork or the person who shares your AI tools. Say their name aloud; do not write it down. Pick one time: before the next new assignment. Tell them your plan: “If I want to use AI for a task, then I use made-up details and check the task rule with you first.” Then ask them to say it back to you.",
+      "instruction": "Make a real plan. Pick one person: someone who shares your AI tools, or a child whose schoolwork you help with. Say their name aloud; do not write it down. Pick one time: before the next new assignment. Tell them your plan: “If I want to use AI for a task, then I use made-up details, and we check the rule for that task first.” Then ask them to say it back to you.",
       "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],

@@ -187,9 +187,9 @@
         {
           "id": "contact-old-account",
           "text": "Pay the old account as usual and tell the sender.",
-          "kind": "alternative",
+          "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "Using the details already on file can be a sound fallback. Tell the payment team about the change request first so they can check it.",
+          "feedback": "The old details are known to you, but the change is still unexplained. Hold the payment and tell the payment team about the request first.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],

@@ -43,16 +43,16 @@ describe("which practice stories and missions are shown", () => {
     const kept = (files: typeof simFiles) => files.filter((entry) => !out(entry)).map(({ record }) => record.content.id).sort();
     expect(SIMULATIONS.map(({ id }) => id).sort()).toEqual(kept(simFiles));
     expect(MISSIONS.map(({ id }) => id).sort()).toEqual(kept(missionFiles));
-    expect([SIMULATIONS.length, MISSIONS.length]).toEqual([29, 27]);
+    expect([SIMULATIONS.length, MISSIONS.length]).toEqual([29, 25]);
     // One file for each id, so an address can only ever mean one story.
-    expect(new Set([...SIMULATIONS, ...MISSIONS].map(({ id }) => id)).size).toBe(56);
+    expect(new Set([...SIMULATIONS, ...MISSIONS].map(({ id }) => id)).size).toBe(54);
   });
 
   it("parks each named id in every folder", () => {
-    expect([...PARKED].sort()).toEqual(["MIS-05", "MIS-07-A", "MIS-10", "SIM-01-C", "SIM-05", "SIM-06-B", "SIM-07-B", "SIM-10", "SIM-14-A"]);
+    expect([...PARKED].sort()).toEqual(["MIS-05", "MIS-07-A", "MIS-10", "MIS-14-A", "MIS-15-B", "SIM-01-C", "SIM-05", "SIM-06-B", "SIM-07-B", "SIM-10", "SIM-14-A"]);
     const parked = [...simFiles, ...missionFiles].filter(({ record }) => isParked(record.content.id)).map(({ file }) => file).sort();
     expect(parked).toEqual([
-      "MIS-05-A.json", "MIS-05-B.json", "MIS-07-A.json", "MIS-10-A.json", "MIS-10-B.json",
+      "MIS-05-A.json", "MIS-05-B.json", "MIS-07-A.json", "MIS-10-A.json", "MIS-10-B.json", "MIS-14-A.json", "MIS-15-B.json",
       "SIM-01-C.json", "SIM-05-A.json", "SIM-05-B.json", "SIM-05-C.json", "SIM-06-B.json", "SIM-07-B.json",
       "SIM-10-A.json", "SIM-10-B.json", "SIM-10-C.json", "SIM-14-A.json",
       "adult/MIS-05-A.json", "adult/MIS-05-B.json", "teen/MIS-05-A.json", "teen/MIS-10-B.json",

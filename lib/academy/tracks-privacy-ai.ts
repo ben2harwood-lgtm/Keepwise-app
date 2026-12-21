@@ -20,7 +20,7 @@ import type { Activity } from "./tracks";
 /* ---------- Ages 13 to 14 ---------- */
 
 export const L3_13_14: Activity[] = [{
-  id: "what-your-photo-carries", title: "What your photo carries", pillar: "grow", minutes: 8,
+  id: "what-your-photo-carries", title: "What your photo carries", pillar: "grow", minutes: 9,
   summary: "After this, you can name the three places a photo can give away where you are, and choose what to check or change before you post it.",
   practice: [
     { kind: "choice", title: "A photo of a new bike", lead: "Mia has a new bike. She takes a photo of it on her driveway and is about to post it to a chat with 40 people. Her phone camera is set to save where photos are taken. What should she check first?", options: [

@@ -180,7 +180,7 @@
   "steps": [
     {
       "id": "compare-choose",
-      "instruction": "Use the fictional cards below. They use placeholders and show illustrative checker wording for this lesson. Keep the exercise in text. You do not need to paste anything or open the live checker.",
+      "instruction": "Use the fictional cards below. They use placeholders and show example checker wording. Keep the exercise in text. You do not need to paste anything or open the live checker.",
       "alternative": "Have someone read each card and its example response aloud, with a pause before the explanation."
     },
     {

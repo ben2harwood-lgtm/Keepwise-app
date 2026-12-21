@@ -21794,6 +21794,310 @@
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
       "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9010",
+      "wording": "Apple calls it Ask to Buy.",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10"
+      ],
+      "kind": "sources",
+      "evidence": "https://support.apple.com/en-us/105055 read 2026-12-21: with Ask to Buy on, a child's app downloads and in-app purchases go to a parent to approve; updates and redownloads of the child's own purchases do not. (read as a page summary by the builder).",
+      "scope": "Name of the setting only; ask-before-you-tap mission",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9011",
+      "wording": "Google’s Family Link calls it purchase approvals.",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10"
+      ],
+      "kind": "sources",
+      "evidence": "https://support.google.com/families/answer/7039872 read 2026-12-21 (tool served a stored copy retrieved 2026-12-07): Family Link 'Require approval for' options; applies only to Google Play's billing system. (read as a page summary by the builder).",
+      "scope": "Descriptive name; the menu reads 'Purchases & download approvals' in the existing register entry. ask-before-you-tap mission",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9012",
+      "wording": "Some apps start the next video by themselves. That’s called autoplay.",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10"
+      ],
+      "kind": "sources",
+      "evidence": "https://support.google.com/youtube/answer/6327615 read 2026-12-21 (tool served a stored copy retrieved 2026-12-02): when Autoplay is on, another related video plays after a video ends; can be switched off. (read as a page summary by the builder).",
+      "scope": "YouTube as the example of 'some apps'; when-the-video-wont-stop",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9013",
+      "wording": "In the UK, a person who makes a picture or a song most often gets copyright in it. They don’t have to sign up.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.gov.uk/copyright (read 2026-12-21): copyright is automatic, with no application or fee; covers artistic work and music (read as a page summary by the builder).",
+      "scope": "Academy 11-12 whose-work-is-it, UK, general information",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9014",
+      "wording": "Copyright means others often need a yes to use it. Not always. The law lets people use some work without asking, such as for some teaching. If you’re not sure, ask your teacher.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.gov.uk/copyright (stops others using work without permission) and https://www.gov.uk/guidance/exceptions-to-copyright (exceptions include teaching), both read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Academy 11-12 whose-work-is-it, UK, general information",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9015",
+      "wording": "Live means people see it as it happens. You can’t check it first, and viewers can record it and share it without asking.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. NSPCC, https://www.nspcc.org.uk/keeping-children-safe/online-safety/livestreaming-online-video-apps/: livestreaming is broadcasting in real time; conversations and livestreams can be recorded and shared across other social networks without knowledge or consent. (read as a page summary by the builder).",
+      "scope": "Ages 13 to 14, going-live",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9016",
+      "wording": "Check that the app isn’t sharing your location.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. NSPCC, same livestreaming page: make sure location settings are switched off. (read as a page summary by the builder).",
+      "scope": "Ages 13 to 14, going-live",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9017",
+      "wording": "Sharing someone’s private details online without their consent is called doxxing. It’s often done to scare or punish someone.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. Police Scotland, https://www.scotland.police.uk/advice/cybercrime/doxxing/: someone shares your information online without your consent, usually done to scare or punish you. (read as a page summary by the builder).",
+      "scope": "Ages 15 to 16, someone-posted-your-details. No claim about the law.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9018",
+      "wording": "First steps: tell an adult you trust. Screenshot the post, and note where and when. Report it in the app. Block the account once you’ve saved what you need.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. Police Scotland doxxing page: report to the platform, save or screenshot the posts, block the sender. Report Harmful Content child page, https://reportharmfulcontent.com/child/?lang=en-gb: talk to an adult you trust, keep evidence, report, block. UK Government Security, https://www.security.gov.uk/services-resources/gsecs/security-education-and-awareness-centre-seac/campaigns/doxing: screenshots with URLs and timestamps. Order (save before report and block) is our editorial choice. (read as a page summary by the builder).",
+      "scope": "Ages 15 to 16, someone-posted-your-details",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9019",
+      "wording": "Companies House is the official list of UK companies. It’s one check, and it works best with others. A dishonest business can be listed. A small, honest employer may not be, because some are sole traders and not companies.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/guidance/searching-the-companies-house-register: a close review of each document during registration is not always possible. Small Business Commissioner, https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/guide-to-types-of-businesses/: companies require registration with Companies House, sole traders register with HMRC. GOV.UK, https://www.gov.uk/become-sole-trader: sole traders can take on employees. That a dishonest business can be listed is an inference from the first source, not a quote. (read as a page summary by the builder).",
+      "scope": "Ages 15 to 16, easy-money",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9020",
+      "wording": "The rule: a real job pays you. It doesn’t ask you to pay first, for a kit, training or a sign-up fee.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/government/news/new-year-jobseekers-urged-to-watch-out-for-7-signs-of-job-scams: don’t ever send money before starting a job, including training, uniforms or DBS checks. (read as a page summary by the builder).",
+      "scope": "Ages 15 to 16, easy-money. Wording was already in the file.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9021",
+      "wording": "NCSC says passkeys are an easier and more secure way to sign in than passwords.",
+      "sources": [
+        "lib/academy/tracks-accounts-backup.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Adults, one-password-each. UK advice, general.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9022",
+      "wording": "The Financial Ombudsman Service is free to use.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Adults, money-back-and-routes. UK.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9023",
+      "wording": "You have 6 months from the date on your bank’s final letter.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Adults, money-back-and-routes. Other time limits can also apply; the letter gives the limit.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9024",
+      "wording": "You don’t need to pay anyone to use the ombudsman.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Adults, money-back-and-routes. UK.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9025",
+      "wording": "The UK’s National Cyber Security Centre (NCSC) recommends not putting sensitive information into public chatbots.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk, read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Advanced library session “What not to paste”, “What you just did” step",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9026",
+      "wording": "The NCSC recommends not putting sensitive information into public chatbots.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk, read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Advanced library session “Your own details in chatbots”, “What you just did” step",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9027",
+      "wording": "The NCSC says AI tools can present incorrect statements as facts.",
+      "sources": [
+        "content/academy-advanced/ai-at-work.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/ai-at-work"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/guidance/ai-and-cyber-security-what-you-need-to-know, read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Advanced library session “Check the output”, “What you just did” step",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9028",
+      "wording": "The UK’s National Cyber Security Centre says AI tools can present incorrect statements as facts.",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.ncsc.gov.uk/guidance/ai-and-cyber-security-what-you-need-to-know, read 2026-12-21 (read as a page summary by the builder).",
+      "scope": "Advanced library session “AI and homework”, “What you just did” step",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
     }
   ]
 }

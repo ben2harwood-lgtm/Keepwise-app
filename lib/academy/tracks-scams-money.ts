@@ -17,7 +17,7 @@ const addressRule = "Skip https:// or http:// if it’s at the start. In these e
 /* ---------- Ages 13 to 14 ---------- */
 
 export const L1_13_14: Activity[] = [{
-  id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 14,
+  id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 9,
   summary: "After this, you can point to the part of a web address that shows who it belongs to, and say what you’d do when you can’t read it.",
   practice: [
     { kind: "choice", title: "A cinema offer", lead: "A link lands in a group chat. It looks like the cinema’s offer. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
@@ -47,14 +47,14 @@ export const L1_13_14: Activity[] = [{
       no("Tap it, because your friend sent it and you trust them", "A friend’s account can be taken over, and then links come from them without them knowing. If you can’t read where it goes, leave it."),
       no("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
       hmm("Reply in the chat and ask your friend what it is", "Good to ask. If someone else is using their account, that person will answer you. How else could you reach your friend?"),
-      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If you still can’t read it, a quick call or a new message to your friend, outside that chat, settles it."),
+      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If a picture of the page opens instead, close it. If you still can’t read it, a quick call or a new message to your friend, outside that chat, settles it."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Teen, show your adult how you read an address, using one of the made-up links above. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I don’t tap it. I open the app or type the site myself.”"] },
     end("check where three links in your messages go, without tapping them.", ["Recall: without scrolling up, say which part of an address shows who owns it.", "Come back in a week and try it on a real link. Nothing is stored."]),
   ],
   mission: { title: "Where does it go?", steps: [
     "Pick a time this week when you and your adult are both around, and open your messages or email.",
-    "Find three links. Press and hold each to show its address, and say aloud who it belongs to. Don’t tap them.",
+    "Find three links. Press and hold each to show its address, and say aloud who it belongs to. If a picture of the page opens instead, close it. Don’t tap them.",
     "If one is a scam text, you can forward it. Most phone providers let you forward a scam text to 7726 for free. Ask your adult before you do.",
     "Agree one if-then: “If I can’t read where a link goes, then I don’t tap it and I open the site myself.”",
   ] },
@@ -64,7 +64,7 @@ export const L1_13_14: Activity[] = [{
 /* ---------- Ages 15 to 16 ---------- */
 
 export const L1_15_16: Activity[] = [{
-  id: "scan-before-you-open", title: "Scan before you open", pillar: "spot", minutes: 15,
+  id: "scan-before-you-open", title: "Scan before you open", pillar: "spot", minutes: 8,
   summary: "After this, you can say what to check before you open a QR code, and where to go instead when the check doesn’t settle it.",
   practice: [
     { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address, and hasn’t opened anything yet. The festival’s own site, printed on its tickets, is meadow-weekend.example. What do you do?", cards: [{ from: "Your camera (made up)", text: "https://win-fest-tickets.example/enter" }], options: [

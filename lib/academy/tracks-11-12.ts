@@ -12,7 +12,7 @@ import type { Activity } from "./tracks";
 /* ---------- Ages 11 to 12 ---------- */
 
 export const AGES_11_12: Activity[] = [{
-  id: "first-group-chat", title: "Your first big group chat", pillar: "grow", minutes: 12,
+  id: "first-group-chat", title: "Your first big group chat", pillar: "grow", minutes: 9,
   summary: "After this, you can make a busy group chat quiet. You can also say what to do when someone in it is being picked on.",
   practice: [
     { kind: "choice", title: "Late at night", lead: "It’s 10.30pm. The class chat has 140 new messages and your phone keeps buzzing. What do you do?", cards: [{ from: "Class chat (made up)", text: "who's still up?? 😂😂" }], options: [
@@ -54,7 +54,7 @@ export const AGES_11_12: Activity[] = [{
   ], link: { href: "/library/platforms/whatsapp", label: "Open the WhatsApp guide" } },
   talk: ["What’s the best thing about your group chats, and what’s the worst?", "What would make it easier to tell someone if a friend was being unkind?", "Grown-up: if they pick a wrong option, say “That one is tempting. Who else could help J?” Don’t ask to read their chats. If they tell you about a real one, say “I’m glad you told me” and stop the practice there."],
 }, {
-  id: "free-skins", title: "The “free skins” offer", pillar: "spot", minutes: 12,
+  id: "free-skins", title: "The “free skins” offer", pillar: "spot", minutes: 9,
   summary: "After this, you can check if a free game offer is real. You open the game yourself and look for it there.",
   practice: [
     { kind: "choice", title: "A trading site", lead: "You find a site that says it can swap your old skins for rare ones. A button says “Sign in with your game account to start trading”. What do you do?", options: [
@@ -95,7 +95,7 @@ export const AGES_11_12: Activity[] = [{
   ], link: { href: "/guides/roblox-chat-and-spending", label: "Open the Roblox guide" } },
   talk: ["What free things have you got in a game that were real?", "Who would you tell first if you lost your account?", "Grown-up: if they pick a wrong option, say “That one looks real. Where could we check?” If they’ve signed in to a site like this before, say “Thanks for telling me. Let’s change the password together.” Stop if it starts to feel like a telling-off."],
 }, {
-  id: "who-sees-where", title: "Who sees where you are", pillar: "setup", minutes: 12,
+  id: "who-sees-where", title: "Who sees where you are", pillar: "setup", minutes: 9,
   summary: "After this, you can ask three things before you share where you are: who sees it, for how long, and how to turn it off.",
   practice: [
     { kind: "choice", title: "An app asks", lead: "You’ve just got a new drawing app. You want to start. A box pops up: “Share your location with friends?” What do you do?", options: [
@@ -136,7 +136,7 @@ export const AGES_11_12: Activity[] = [{
   ], link: { href: "/guides/snapchat-family-center", label: "Open the Snapchat guide (for ages 13 and over)" } },
   talk: ["When does it help to share where you are?", "When would you want it off, and how would you tell us?", "Grown-up: if they pick a wrong option, say “You found one answer. What are the other two?” If you follow their location, tell them so and say why. Stop if it turns into a row about being checked on."],
 }, {
-  id: "streaks-and-pings", title: "Streaks and pings", pillar: "grow", minutes: 12,
+  id: "streaks-and-pings", title: "Streaks and pings", pillar: "grow", minutes: 9,
   summary: "After this, you can tell a ping that needs you from one that just wants you back, and choose what gets through.",
   practice: [
     { kind: "choice", title: "The streak", lead: "It’s bedtime. You and your friend have sent each other a photo each day for 87 days. You forgot today. What do you do?", cards: [{ from: "App (made up)", text: "🔥 Your 87-day streak ends in 1 hour!" }], options: [
@@ -181,7 +181,7 @@ export const AGES_11_12: Activity[] = [{
   ], link: { href: "/guides/screen-time-agreement", label: "Open the screen time agreement guide" } },
   talk: ["Which app is hardest to put down, for each of us?", "Which pings do you like to get?", "Grown-up: if they pick a wrong option, say “I do that one too. Who needs an answer here?” Share one ping you find hard to leave. Stop if it turns into a talk about how much time they spend."],
 }, {
-  id: "the-dare-everyone-is-doing", title: "The dare everyone is doing", pillar: "grow", minutes: 12,
+  id: "the-dare-everyone-is-doing", title: "The dare everyone is doing", pillar: "grow", minutes: 10,
   summary: "After this, you can ask two questions before you join in with a dare. You can also say no and still be friends.",
   practice: [
     { kind: "choice", title: "Already filming", lead: "It’s break time. Your friend Kai wants you to try a dare. It looks like one that could hurt someone. Six people are watching. What do you do?", cards: [{ from: "Kai, holding up a phone (made up)", text: "Everyone’s doing it! I’m filming. You’re next. Go!" }], options: [
@@ -223,7 +223,7 @@ export const AGES_11_12: Activity[] = [{
   ] },
   talk: ["What’s the most fun challenge you’ve seen?", "What makes it hard to say no when people are watching?", "Grown-up: if they pick a wrong option, say “That’s hard with people watching. Which question would help?” Don’t name or look up a risky dare to make the point. If they say they’ve done one, say “I’m glad you told me. Are you OK?” Then stop the practice and listen."],
 }, {
-  id: "whose-work-is-it", title: "Whose work is it?", pillar: "grow", minutes: 12,
+  id: "whose-work-is-it", title: "Whose work is it?", pillar: "grow", minutes: 11,
   summary: "After this, you can ask who made a picture or song. You can check if you may use it, and say whose it is.",
   practice: [
     { kind: "choice", title: "The owl photo", lead: "You’re making a school slide about owls. You find a great owl photo on a blog. There’s no name under it. What do you do first?", options: [

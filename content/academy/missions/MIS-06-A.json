@@ -59,7 +59,7 @@
         "rationale": "An adult can confirm the choice they saw after reopening the setting. This does not measure how any real chat was handled.",
         "acceptedAlternatives": [
           "Keep the step open if setup cannot be matched.",
-          "Use the lesson’s paper rehearsal as practice."
+          "Say the steps aloud as practice."
         ],
         "permitsUncertainty": true,
         "prerequisiteSkill": null
@@ -104,7 +104,7 @@
     {
       "id": "scope",
       "instruction": "Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.",
-      "alternative": "Use the fictional choices in CUR-06-L2 if no eligible account or PIN is available."
+      "alternative": "If no eligible account or PIN is available, say aloud which you would choose: no Epic voice, or voice with eligible friends."
     },
     {
       "id": "read",
