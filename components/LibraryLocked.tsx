@@ -50,6 +50,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
 export function LibraryLockedView({ email, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
+  // r0m (members, no checkout): nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   const sales = salesShown();
   return (
     <main data-membership-state={email && shown === "none" ? "unpaid" : undefined}>
@@ -57,11 +58,11 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
         <div className="container narrow">
           <p className="eyebrow">Members only</p>
           <h1 className="page-title">This is part of the household membership.</h1>
-          {shown === "none" && <p className="page-lede">{offer.whatItIs}</p>}
+          {shown === "none" && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link href="/sign-in?next=/library">Sign in with your email</Link>.</p>
           ) : shown === "none" ? (
-            <p role="status">Signed in as {email}. This account has no membership yet. {unpaidMessage()}</p>
+            <p role="status">Signed in as {email}. This account has no membership yet. {sales ? unpaidMessage() : "Nothing is being charged."}</p>
           ) : (
             <StandingNote standing={shown} state={state} payment={payment} />
           )}
@@ -70,9 +71,16 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             <p data-kw-store-only><Link className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
+          {shown === "none" && !sales && (
+            <div data-members-only>
+              <p>Been invited? <Link className="button button-primary" href="/founding">Use your Founding Families code</Link></p>
+              <p className="fine">Membership can&apos;t be bought here at the moment.</p>
+            </div>
+          )}
           {shown === "none" && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
-          {sales && shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {email && shown === "none" && <p><Link href="/account">Purchase details and account controls</Link></p>}
+          {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
+          {shown === "ended" && !sales && <p>Your free year has ended. Membership can&apos;t be bought here at the moment.</p>}
+          {email && shown === "none" && <p><Link href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>
     </main>

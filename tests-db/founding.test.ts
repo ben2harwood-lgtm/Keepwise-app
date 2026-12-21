@@ -39,6 +39,19 @@ const redeem = (user: string, value: string) => rows("select kw_redeem_founding(
 const window = (user: string) => rows<{ access_starts: string; access_ends: string; via_gift: boolean; subscription_ends: string | null }>(
   "select * from kws_access_window($1)", [user]);
 
+const b64 = (n: number) => randomBytes(n).toString("base64");
+async function home() {
+  return (await rows<{ id: string }>("insert into sync_households(iv, ciphertext) values ($1, $2) returning id",
+    [b64(12), b64(24 * 1024 + 16)]))[0].id;
+}
+async function link(household: string, user: string, status: "active" | "pending" = "active") {
+  return (await rows<{ id: string }>(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+    values ($1, $2, $3, $4, case when $4 = 'active' then '{"v":1}'::jsonb end, case when $4 = 'active' then 1 end) returning id`,
+    [household, user, b64(91), status]))[0].id;
+}
+const householdWindow = async (user: string) =>
+  (await rows<{ access_ends: Date }>("select * from kws_household_window($1)", [user])).map(w => w.access_ends.toISOString());
+
 describe("founding families", () => {
   it("opens a 12-month window that is not a purchase", async () => {
     const user = await adult(); const c = await code("round 1");
@@ -113,5 +126,29 @@ describe("founding families", () => {
 
   it("rejects a label that is too long", async () => {
     await expect(rows("insert into kw_founding_grants (code_hash, label) values ($1, $2)", [digest("x"), "x".repeat(41)])).rejects.toThrow();
+  });
+
+  // E-06 (Ben, 19 Dec 2026): one Founding grant covers the redeemer's whole synced household, like a paid Family membership.
+  it("covers every adult linked to the redeemer's household, and only while the grant and the link last", async () => {
+    const redeemer = await adult(); const partner = await adult(); const pending = await adult(); const outsider = await adult();
+    const c = await code("household");
+    const h = await home();
+    await link(h, redeemer); const partnerDevice = await link(h, partner); await link(h, pending, "pending");
+    await redeem(redeemer, c.value);
+    const [own] = await window(redeemer);
+    expect(await householdWindow(partner)).toEqual([new Date(own.access_ends).toISOString()]);
+    expect(await householdWindow(pending)).toEqual([]);
+    expect(await householdWindow(outsider)).toEqual([]);
+    // The covered adult's own record shows no purchase and no grant of their own.
+    expect(await rows("select 1 from kw_founding_grants where recipient_id = $1", [partner])).toHaveLength(0);
+    expect(await rows("select 1 from billing_intents where user_id = $1", [partner])).toHaveLength(0);
+    // Leaving the household ends the cover at once.
+    await rows("delete from sync_devices where id = $1", [partnerDevice]);
+    expect(await householdWindow(partner)).toEqual([]);
+    // Revoking the grant ends it for the whole household.
+    const again = await adult(); await link(h, again);
+    expect(await householdWindow(again)).toHaveLength(1);
+    await rows("select kw_revoke_founding($1)", [c.id]);
+    expect(await householdWindow(again)).toEqual([]);
   });
 });

@@ -4,6 +4,7 @@ import { chromium, type Browser, type Page } from "playwright-core";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { claims } from "../../content/claims/register.json";
 import { isLaunchPath } from "../../lib/launch";
+import { isSalesPath } from "../../lib/release";
 import { gbpPence } from "../../lib/pricing";
 import { auditPage, parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { axeViolations, isMemberRoute, layoutProblems } from "../../scripts/gate/browser.mjs";
@@ -17,6 +18,7 @@ const base = "http://localhost:3101";
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const release = process.env.KEEPWISE_RELEASE;
 const free = release === "r0";
+const sales = release === "r1";
 const { open, closed } = releaseWalk(release, read(".next/required-server-files.json").config.env,
   read(".next/prerender-manifest.json").routes);
 
@@ -50,10 +52,10 @@ it.each(open)("checks the rendered public page %s", async path => {
     const body = parsePage(await page.locator("body").innerHTML());
     for (const el of body.querySelectorAll("script, style")) el.remove();
     const served = (target: string) => open.includes(target) ||
-      (!free && isLaunchPath(target) && (isMemberRoute(target) || target.startsWith("/api/")));
+      (!free && (sales || !isSalesPath(target)) && isLaunchPath(target) && (isMemberRoute(target) || target.startsWith("/api/")));
     expect(auditPage(path, body, base, served, free)).toEqual([]);
     if (path === "/checkout/system") expect(isClosedCheckoutPage(body.toString())).toBe(true);
-    if (path === "/") expect(await page.locator('a[href="/pricing"]').count() > 0).toBe(!free);
+    if (path === "/") expect(await page.locator('a[href="/pricing"]').count() > 0).toBe(sales);
     await accessibility(page);
   } finally {
     await page.close();

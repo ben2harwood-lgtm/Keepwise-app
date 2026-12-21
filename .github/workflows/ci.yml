@@ -62,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [r0, r1]
+        release: [r0, r0m, r1]
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       KEEPWISE_RELEASE: ${{ matrix.release }}
