@@ -1,9 +1,11 @@
+import { CourseOffline } from "@/components/course/CourseOffline";
 import { ROUTES } from "@/components/course/session-01";
 import { SESSION_ROUTES } from "@/components/course/sessions";
 import { COURSE_SESSIONS } from "@/lib/course/sessions";
 import { getGuides } from "@/lib/guides";
 import { isLaunchPath } from "@/lib/launch";
 import { isPreviewSite } from "@/lib/preview";
+import { pwaEnabled } from "@/lib/pwa/config";
 import { servedPath } from "@/lib/release";
 import { getEvidenceCards } from "@/lib/trust/evidence";
 import { Learn } from "./Learn";
@@ -39,6 +41,7 @@ export default function LearnPage() {
     <main className="app-learn app-emerald">
       <h1>{heading}{accent && <span> {accent}</span>}</h1>
       <Learn sessions={sessions()} guides={guides} research={research} memberCourses={!!servedPath("/library/courses")} />
+      {pwaEnabled() && <CourseOffline />}
     </main>
   );
 }

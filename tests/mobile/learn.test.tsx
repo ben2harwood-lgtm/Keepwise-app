@@ -47,7 +47,7 @@ it("opens the bundled home without passing any URL to native code", async () => 
   vi.stubGlobal("window", { Capacitor: { Plugins: { StoreRules: { openHome: home } } } });
   await openHome({ preventDefault });
   expect(preventDefault).toHaveBeenCalledOnce();
-  expect(home).toHaveBeenCalledWith();
+  expect(home).toHaveBeenCalledWith({ course: 0 }); // Nothing saved: no card on the bundled home.
   expect(readFileSync("mobile/ios/App/App/KeepWiseBridge.swift", "utf8")).toMatch(/func openHome[^]*?appStartServerURL.appendingPathComponent\("index.html"\)/);
   expect(readFileSync("mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java", "utf8")).toMatch(/void openHome[^]*?getLocalUrl\(\) \+ "\/index.html"/);
 });
