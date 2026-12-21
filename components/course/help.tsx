@@ -22,7 +22,7 @@ export const HELP_SECTIONS = [
   ] },
   { heading: "Money", lines: [
     "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
-    "Ask them to stop the payment and block any card at risk. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes first. Don’t wait for a scan or an adult.",
+    "Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan or an adult.",
     "Gift card photo or code sent? Tell a trusted adult now.",
     "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
   ] },

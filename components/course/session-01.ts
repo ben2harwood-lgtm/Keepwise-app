@@ -249,7 +249,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
           },
           {
-            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+            label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             consequence: ["Another stranger could answer.", "End the call and find a number you recognise."],
           },
         ],
@@ -389,7 +389,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The caller rang from 07700 900441 and gave you 07700 900442.",
         contacts: [
           {
-            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Use a different phone if you can. If you only have this one, wait at least 10 to 15 minutes before you call. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
+            label: "Practice bank card · 03069 990003 · pretend only", outcome: "next", feedback: "Yes. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on the card or the bank’s own app. You can also dial 159 if your bank and phone provider take part.",
             consequence: ["You make the call on your own terms.", "There’s time to explain what the caller wanted."],
           },
           {
@@ -436,7 +436,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["A familiar name might convince you too soon.", "End the call and check with school."],
           },
           {
-            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
+            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
             consequence: ["The school can check where I am.", "You can compare that with what I tell you."],
           },
         ],
@@ -517,7 +517,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Sol · 07700 900451", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.",
             ["Sol pulls up the order.", "You can trace the payment together."]),
-          no("Sol · 07700 900452", "We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If you can’t, wait at least 10 to 15 minutes before you call. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
+          no("Sol · 07700 900452", "We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
             ["The caller repeats the demand for cash.", "End the call and use your usual work contact."]),
           hmm("Deli desk · 01632 960045", "Someone at the desk may not know what Sol arranged. Which number do you already have for Sol?",
             ["The desk says they haven’t seen the delivery note.", "Look for Sol in your contacts."]),
