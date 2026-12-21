@@ -24,7 +24,12 @@ export function storeHousehold(current: Slices, next: HouseholdMap | null): Slic
     const runs = gone.reduce(withoutPerson, readProgrammes(slices[PROGRAMMES_SLICE]) ?? EMPTY);
     if (runs.runs.length) slices[PROGRAMMES_SLICE] = runs; else delete slices[PROGRAMMES_SLICE];
   }
-  const [map, marks] = splitHousehold(prune(next, new Set(allActions(next).map(({ key }) => key))));
+  const live = new Set(allActions(next).map(({ key }) => key));
+  // Preserve existing provider marks while the new guidance is held.
+  for (const person of next.people) {
+    if (person.role !== "child" && person.account !== "none" && person.account !== "unsure") live.add(`twostep:${person.id}`);
+  }
+  const [map, marks] = splitHousehold(prune(next, live));
   slices[SLICE] = map;
   if (Object.keys(marks.marks).length) slices[MARKS_SLICE] = marks; else delete slices[MARKS_SLICE];
   return slices;
