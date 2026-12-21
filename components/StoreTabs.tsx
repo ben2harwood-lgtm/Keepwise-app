@@ -38,13 +38,31 @@ export async function openEmergency(event: Pick<React.MouseEvent, "preventDefaul
   }
 }
 
-/** A4: in the app, every link to /emergency (signposts on saved pages too) opens the bundled contacts. */
+type EmergencyBridge = { openEmergency?: () => Promise<void> };
+
+/**
+ * A4: in the app, every link to /emergency opens the bundled contacts, including the signposts on saved pages
+ * (a Next <Link> among them). Runs in the capture phase, before React, and stops the click there, so neither
+ * the website navigation nor a second call happens. Older apps without the native method keep the website page.
+ */
 export function emergencyClick(event: MouseEvent) {
-  if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return;
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!(event.target instanceof Element)) return;
   const link = event.target.closest("a[href]");
   if (!(link instanceof HTMLAnchorElement)) return;
   const url = new URL(link.href, location.href);
-  if (url.origin === location.origin && url.pathname.replace(/\/+$/, "") === "/emergency" && !url.search) void openEmergency(event);
+  if (url.origin !== location.origin || url.pathname.replace(/\/+$/, "") !== "/emergency" || url.search) return;
+  const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: EmergencyBridge } } }).Capacitor?.Plugins?.StoreRules;
+  if (typeof bridge?.openEmergency !== "function") return;
+  event.stopPropagation();
+  void openEmergency(event);
+}
+
+/** A4: with no connection, Plan opens the saved household plan instead of the family dashboard, which isn't kept. */
+export function openPlan(event: Pick<React.MouseEvent, "preventDefault">) {
+  if (navigator.onLine !== false) return;
+  event.preventDefault();
+  window.location.assign("/library/household");
 }
 
 export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
@@ -52,8 +70,8 @@ export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
   const inApp = useStoreApp();
   useEffect(() => {
     if (!inApp || typeof document === "undefined") return;
-    document.addEventListener("click", emergencyClick);
-    return () => document.removeEventListener("click", emergencyClick);
+    document.addEventListener("click", emergencyClick, true);
+    return () => document.removeEventListener("click", emergencyClick, true);
   }, [inApp]);
   if (!inApp) return null;
   const current = /^\/(app\/learn|course|guides|research|trust\/evidence)(\/|$)/.test(path) ? "Learn"
@@ -66,7 +84,7 @@ export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
         const disabled = label === "Plan" && !planAvailable;
         return (
           <a key={label} href={disabled ? undefined : href} aria-disabled={disabled || undefined}
-             aria-current={current === label ? "page" : undefined} onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : undefined}>
+             aria-current={current === label ? "page" : undefined} onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : label === "Plan" ? openPlan : undefined}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={icon} />

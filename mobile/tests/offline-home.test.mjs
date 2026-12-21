@@ -211,3 +211,26 @@ test("A4: Help opens the bundled contacts, and the saved-plan flag is a yes or n
     assert.doesNotMatch(body, /getString\(|call\.getString|getUrl/);
   }
 });
+
+test("A4: returning to the home asks again, so a plan removed by sign-out turns the offline Plan link off", async () => {
+  const listeners = {};
+  let saved = true;
+  const link = { path: "/library/household", getAttribute: () => "/library/household", hasAttribute: () => true,
+    addEventListener() {}, setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; } };
+  const context = vm.createContext({
+    navigator: { onLine: false }, location: { hash: "" }, localStorage: { getItem: () => null }, scrollTo() {}, Promise,
+    addEventListener(name, fn) { listeners[name] = fn; },
+    Capacitor: { Plugins: { StoreRules: { planSaved: async () => ({ saved }) } } },
+    document: { getElementById: () => ({ addEventListener() {} }), querySelectorAll: s => s === "[data-site]" ? [link] : [] },
+  });
+  context.window = context;
+  vm.runInContext(read("site.js"), context);
+  Object.assign(context, { KW_ACCOUNTS: true, KW_PLAN_OFFLINE: true });
+  for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(link.href, "https://keepwise.uk/library/household");
+  saved = false;
+  listeners.pageshow();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(link.href, undefined);
+});

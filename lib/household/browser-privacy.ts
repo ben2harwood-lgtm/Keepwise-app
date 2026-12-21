@@ -2,9 +2,12 @@
 
 import type { browserSession } from "./browser-session";
 import { isStoreApp } from "../store-app";
+import { OFFLINE_WINDOW_MS } from "./offline-window";
 
-export type CheckSession = typeof browserSession;
-type Account = NonNullable<Awaited<ReturnType<CheckSession>>>;
+type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
+// member and offline (A4) are optional: without them nothing is kept for offline opening.
+type Account = Omit<Checked, "member" | "offline"> & Partial<Pick<Checked, "member" | "offline">>;
+export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
 /**
  * Store app only (A4): the last checked account digest, that sign-in's expiry, when it was checked and the
@@ -16,11 +19,13 @@ const owner = () => window.localStorage.getItem(OWNER_KEY);
 const inApp = () => typeof navigator !== "undefined" && isStoreApp(navigator.userAgent);
 type OfflinePass = { owner: string; expires: number; issued: number; seen: number };
 
+/** Only for a member, for the window the server measured; anything else (signed out, membership over) removes it. */
 function rememberOffline(account: Account | null) {
   try {
     const now = Date.now();
-    if (account && inApp()) {
-      const pass: OfflinePass = { owner: account.owner, expires: account.expires, issued: now, seen: now };
+    const window_ = Math.min(account?.offline ?? 0, OFFLINE_WINDOW_MS);
+    if (account && account.member === true && window_ > 0 && inApp()) {
+      const pass: OfflinePass = { owner: account.owner, expires: now + window_, issued: now, seen: now };
       window.localStorage.setItem(OFFLINE_KEY, JSON.stringify(pass));
     } else window.localStorage.removeItem(OFFLINE_KEY);
   } catch { /* Offline opening is optional. */ }
@@ -62,15 +67,18 @@ async function offlineAccount(previous: string | null, error: unknown): Promise<
   const fresh = () => {
     const now = Date.now();
     return pass?.owner === previous && [pass.expires, pass.issued, pass.seen].every(Number.isFinite) &&
+      pass.expires! - pass.issued! <= OFFLINE_WINDOW_MS &&
       now >= pass.issued! && now >= pass.seen! && now < pass.expires!;
   };
   if (!fresh() || !(await householdLockPassed()) || !fresh()) return null;
+  // A sign-out or another adult while the lock was asked: never write the record back.
+  if (owner() !== previous || window.localStorage.getItem(OFFLINE_KEY) === null) return null;
   try {
     window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, seen: Date.now() }));
   } catch {
     return null;
   }
-  return { owner: previous, backup: "", expires: pass!.expires! };
+  return { owner: previous, backup: "", expires: pass!.expires!, member: true, offline: 0 };
 }
 
 // A mounted document is bound to one adult. A queued callback from a previous document must
@@ -173,6 +181,8 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   }
   const next = account?.owner ?? null;
   if (generation !== started || owner() !== previous) throw new Error("Account changed");
+  // A server that says signed out or expired ends offline opening at once, whatever happens next.
+  if (checked && !account) rememberOffline(null);
   // An expired session is not a request to erase a returning adult's work.
   if (!next && previous && previous !== CLEARING && !signedOut) return "expired" as const;
 

@@ -3,12 +3,15 @@
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { beginSignOut, checkMember, openBrowser, OFFLINE_KEY, OWNER_KEY, verifyAccount } from "../../lib/household/browser-privacy";
+import { OFFLINE_WINDOW_MS } from "../../lib/household/offline-window";
 import { updateMember } from "../../lib/member/browser";
 import { MEMBER_KEY } from "../../lib/member/state";
 
 const APP = "Mozilla/5.0 Mobile KeepWiseApp/1 (android)";
 const schema = { lessonKeys: ["one"], practice: [], tools: [], phoneStepKeys: [], sliceReaders: {} };
-const adult = (owner: string, expires = Date.now() + 60_000) => ({ owner, backup: btoa(owner.repeat(32)), expires });
+// As browserSession answers: the sign-in's expiry, whether the library is open, and the offline window the server measured.
+const adult = (owner: string, expires = Date.now() + 60_000, member = true, offline = expires - Date.now()) =>
+  ({ owner, backup: btoa(owner.repeat(32)), expires, member, offline });
 const choose = vi.fn(async () => "attach" as const);
 const offline = vi.fn(async () => { throw new TypeError("Load failed"); });
 
@@ -84,6 +87,15 @@ it.each([
   }],
   ["after sign-out started", async () => { beginSignOut(); }],
   ["after a signed-out check", async () => { await openBrowser(async () => null, choose, true); }],
+  ["after the server says the sign-in expired or was revoked", async () => {
+    expect(await openBrowser(async () => null, choose)).toBe("expired");
+    expect(window.localStorage.getItem(OWNER_KEY)).toBe("a"); // The adult's own work is kept for signing in again.
+  }],
+  ["after a check that finds the membership over", async () => { await openBrowser(async () => adult("a", Date.now() + 60_000, false), choose); }],
+  ["with a record that claims longer than the offline window", async () => {
+    const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
+    window.localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...pass, expires: pass.issued + OFFLINE_WINDOW_MS + 1 }));
+  }],
   ["for another adult's record", async () => { window.localStorage.setItem(OWNER_KEY, "b"); }],
   ["with a damaged record", async () => { window.localStorage.setItem(OFFLINE_KEY, "{"); }],
   ["with no record", async () => { window.localStorage.removeItem(OFFLINE_KEY); }],
@@ -124,4 +136,33 @@ it("asks for the lock only after the record checks out, so a refused record neve
   phone(APP, false);
   await expect(openBrowser(offline, choose)).rejects.toThrow();
   expect(lock).not.toHaveBeenCalled();
+});
+
+it("never writes the record for a signed-in adult without library access", async () => {
+  await openBrowser(async () => adult("a", Date.now() + 60_000, false), choose);
+  expect(window.localStorage.getItem(OFFLINE_KEY)).toBeNull();
+});
+
+it("measures the window on the server's clock, so a phone clock set back before the check can't stretch it", async () => {
+  const phoneNow = Date.UTC(2026, 10, 1); // The phone thinks it is weeks earlier than the server.
+  vi.spyOn(Date, "now").mockReturnValue(phoneNow);
+  // The server's expiry is weeks ahead of the phone's clock, but it measured 20 minutes left.
+  await openBrowser(async () => adult("a", phoneNow + 50 * 86_400_000, true, 20 * 60_000), choose);
+  const pass = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
+  expect(pass.expires - pass.issued).toBe(20 * 60_000);
+  // Never more than the one window, whatever the server answer says.
+  await openBrowser(async () => adult("a", phoneNow + 50 * 86_400_000, true, 50 * 86_400_000), choose);
+  const capped = JSON.parse(window.localStorage.getItem(OFFLINE_KEY)!);
+  expect(capped.expires - capped.issued).toBe(OFFLINE_WINDOW_MS);
+  phone(APP, false);
+  vi.spyOn(Date, "now").mockReturnValue(phoneNow + OFFLINE_WINDOW_MS);
+  await expect(openBrowser(offline, choose)).rejects.toThrow();
+});
+
+it("never writes the record back when sign-out starts while the lock is being asked", async () => {
+  await openBrowser(async () => adult("a"), choose);
+  phone(APP, false);
+  lock.mockImplementation(async () => { beginSignOut(); return { unlocked: true }; });
+  await expect(openBrowser(offline, choose)).rejects.toThrow();
+  expect(window.localStorage.getItem(OFFLINE_KEY)).toBeNull();
 });

@@ -48,7 +48,8 @@ export default function RootLayout({
         {children}
         <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
-        {(pwaEnabled() || appOffline().length > 0) && <OfflineReading web={pwaEnabled()} app={appOffline()} />}
+        {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
+        <OfflineReading web={pwaEnabled()} app={appOffline()} />
       </body>
     </html>
   );

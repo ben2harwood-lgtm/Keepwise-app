@@ -86,6 +86,15 @@ try {
   await page.waitForFunction(() => localStorage.getItem("kw-a4-emergency") === "1");
   assert.equal(new URL(page.url()).pathname, household);
   assert.equal(await page.evaluate(() => localStorage.getItem("kw-a4-plan-saved")), "true");
+  // So does the signpost at the top of the page, a Next <Link> (it would otherwise navigate to the uncached page).
+  await page.locator('.emergency-band a[href="/emergency"]').click();
+  await page.waitForFunction(() => localStorage.getItem("kw-a4-emergency") === "2");
+  assert.equal(new URL(page.url()).pathname, household);
+  // Offline, the Plan tab opens the saved plan, not the dashboard (never kept).
+  await page.locator('.app-tabs a:has-text("Plan")').click();
+  await page.waitForURL(url => new URL(url).pathname === household, { timeout: 15_000 });
+  await page.locator(".app-tabs [aria-current=page]").waitFor({ timeout: 15_000 });
+  assert.equal(await page.getByRole("heading", { level: 1 }).first().innerText(), "Your household");
 
   // Without a passed device lock (A3 missing, or not passed) the plan never opens offline.
   for (const answer of [null, { unlocked: false }]) {
