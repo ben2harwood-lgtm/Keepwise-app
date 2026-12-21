@@ -33,7 +33,7 @@ export const AGES_13_14: Activity[] = [{
     { kind: "choice", title: "No label at all", lead: "A video from a creator has no “ad” label. They say: “Not sponsored, just my honest opinion.” The product is a sleep supplement they say “fixes your sleep”. The label rule doesn’t help here. What do you do?", options: [
       no("No label means nobody paid them, so the video is just an honest opinion", "A missing label doesn’t tell you what is behind the video. Look at the clues in the video and where the claim comes from."),
       hmm("See if they’ve posted about the same brand before, and how often", "That’s a useful clue. It doesn’t tell you if the claim is true, so you need a second check."),
-      ok("Ask what they might gain, and check the sleep claim somewhere else", "Yes. An opinion is worth hearing. A claim about sleep needs a source that isn’t the person selling or sharing it, such as the NHS."),
+      ok("Ask what they might gain, and check the sleep claim somewhere else", "Yes. An opinion is worth hearing. Check a sleep claim with a source that isn’t selling or sharing it, such as the NHS, and ask an adult or pharmacist before you take any supplement."),
       no("Ignore every creator from now on, because they’re all selling something", "Many opinions are real, and a lot of what you watch is just people enjoying things. What could help you sort the two?"),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult how you’d tell an ad from an opinion, in your own words. Then finish: “If a post makes me want to buy, then I ...” Adult: just listen, then ask “what would you check next?”", example: ["Example: “If a post makes me want to buy, then I look for ‘ad’ or a code, ask what they gain, and check the claim somewhere else.”"] },
@@ -210,7 +210,7 @@ export const AGES_15_16: Activity[] = [{
   practice: [
     { kind: "choice", title: "A job post", lead: "You want some weekend money. You see this in a local jobs group. What do you do?", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
       hmm("Scroll past it", "That’s a fair choice, and you’ve kept your money. Add one step: report the post to the group admin so others don’t pay."),
-      no("Pay the £30, you get it back in a week", "Not quite. Once the money has gone, nothing makes them send it back. Look at who is paying who before any work starts."),
+      no("Pay the £30, you get it back in a week", "Not quite. A promise to refund it doesn’t mean you’ll get it. Look at who is paying who before any work starts. If you’ve already paid, tell an adult and your bank straight away."),
       ok("Don’t pay. A fee before you start is the stop sign", "Yes. You can stop there, however good the rest looks. Looking up the company is an extra check, not a reason to pay."),
       no("Look the company up on Companies House, and pay if it’s listed there", "Checking is a good habit, but being listed doesn’t prove a business is honest. They still want your money before you start. Look at that first."),
     ] },
@@ -222,7 +222,7 @@ export const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, a cheque for £250 is paid into your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
       no("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank may take it back from you. Look at who has really lost out here."),
       ok("Send nothing. Tell your bank who asked and why", "Yes. Being paid first, then asked to pass money on, is a known pattern."),
-      no("Wait until it shows as cleared in your account, then send it", "Not quite. A cheque that looks cleared can be taken back once the bank finds it was fake. Look at your bank’s own help page on payments you didn’t expect."),
+      no("Wait until it shows as cleared in your account, then send it", "Not quite. Cleared means the money has arrived. It doesn’t tell you whose money it is. If it came from a crime, passing it on can get your account closed, and may be against the law. Don’t send it. Tell your bank and an adult you trust."),
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
     ] },
     { kind: "choice", title: "The Saturday job", lead: "A café you know has a card in the window for Saturday help. You went in with an adult, met the owner and saw where you’d work. The owner is a sole trader, so the café isn’t on Companies House. She offers you the job and gives you a form. It shows your hours and pay, and asks for your name, sort code and account number for your wages.", options: [
@@ -235,7 +235,7 @@ export const AGES_15_16: Activity[] = [{
       hmm("Ask your friend who the money belongs to, and what the account is for, before you decide", "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money."),
       no("Share only your sort code and account number, and keep your card to yourself", "Not quite. Those two numbers let money be paid in. That’s fine for your own wages. Look at whose money this would be."),
       no("Try it once with a small amount", "Not quite. One payment is enough for your account to be used. Look for the question that matters: whose money is it?"),
-      ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and may be against the law."),
+      ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and may be against the law. Tell an adult you trust, as your friend may need help. If you’ve already shared your details or had money come in, tell your bank too."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "Tell the adult how the café job was different from the other three. Then finish this in your own words, and say it out loud: “If a job wants me to pay first, or to pass money on, then I ...”", example: ["Example: “If a job wants me to pay first, or to pass money on, then I stop, don’t send anything, and tell my bank and a grown-up.”"] },
     end("check your bank app’s settings together.", ["Recall: without scrolling up, name the two things that mean stop: one about paying, one about your account.", "Come back in a week and say them again, then tell someone about one job post you saw. Nothing is stored.", "Adult alongside: if they pick a wrong option, ask “what would you look at next?” and let them try again. Keep it light. Stop if it gets long, and carry on another day."]),
@@ -306,7 +306,7 @@ export const AGES_15_16: Activity[] = [{
       ok("A passkey, or a long password from a password manager", "Yes. The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy."),
     ] },
     { kind: "choice", title: "A friend asks for a code", lead: "Passwords aren’t the only thing people ask for. A text arrives with a sign-in code you didn’t ask for. Seconds later, your friend messages you.", message: { from: "Your friend (made up)", text: "omg sorry, I typed your number by mistake. Can you send me the code that just came? I’m locked out" }, options: [
-      ok("Send nothing. Tell them to ask the app for a new code", "Yes. A code is only for the person it’s sent to, even if you trust them."),
+      ok("Send nothing. Warn your friend another way, and tell an adult", "Yes. A code sent to your phone is for you only, even if you trust who’s asking. Their account may have been taken over, so ring them on a number you already have. Tell an adult too."),
       no("Send it, it’s your friend", "Not quite. A code opens an account, and it may not be your friend sending this. Look at who the code is really for."),
       hmm("Call your friend to check it’s really them who is asking", "Calling is never wrong. But even if it’s them, don’t pass the code on. Tell them to ask the app to send a new code to their own phone."),
       no("Send a screenshot of the text so they can read it themselves", "Not quite. A screenshot still hands over the code. Look for a way to help that doesn’t pass it on."),
@@ -339,7 +339,7 @@ export const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "A bargain", lead: "A console is half the usual price. The seller wants payment first, by bank transfer. What do you do?", options: [
       ok("Walk away, or pay through the app checkout", "Yes. A low price plus “pay first by transfer” is a pattern."),
       hmm("Ask for more photos of the console from the seller", "Fine to ask. Photos can be copied from elsewhere, so look at the payment method too."),
-      no("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent with no help if it goes wrong. Look at what the app’s checkout would offer."),
+      no("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent outside the app, and it can be hard to get back. Look at what the app’s checkout would offer. If you’ve already sent money this way, tell an adult and your bank straight away."),
     ] },
     { kind: "choice", title: "A buyer in a hurry", lead: "Someone buys your old headphones through the app, at the price you asked. You open the app yourself, and the order shows as paid. Then they send this.", message: { from: "Buyer, in the app’s chat (made up)", text: "Hi! Could you post them tomorrow please? It’s for my brother’s birthday on Friday 🎂" }, options: [
       no("Cancel the sale, because anyone who rushes you is up to something", "A hurry can be a clue. Look at what they want you to do. Has anything moved off the app?"),
@@ -363,7 +363,7 @@ export const AGES_15_16: Activity[] = [{
     "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
     "Agree one if-then: “If anyone asks me to move a deal off the app, then I say no and tell a grown-up.”",
   ] },
-  talk: ["What was the last thing you bought or sold online, and how did you pay?", "What would you say to a buyer who wants to move the chat to another app?", "Adult: if your teen says a deal went wrong, say “that happens, what would you do differently?” and leave it there. Stop if it turns into a lecture."],
+  talk: ["What was the last thing you bought or sold online, and how did you pay?", "What would you say to a buyer who wants to move the chat to another app?", "Adult: if your teen says a deal went wrong, say “thank you for telling me, it isn’t your fault.” If they sent money or shared bank details, help them call the bank straight away, on the number on their card. Then report it in the app and to Report Fraud on 0300 123 2040, or call 101 in Scotland. Stop if it turns into a lecture."],
 }, {
   id: "someone-posted-your-details", title: "Someone posted your details", pillar: "grow", minutes: 10,
   summary: "After this, you can say the first steps if someone posts an address, school or phone number without consent, and choose not to pass on anyone else’s.",
@@ -387,7 +387,7 @@ export const AGES_15_16: Activity[] = [{
       no("Post a different school and time in the comments, to throw people off", "It’s a clever idea, but it keeps the post busy, and could send people to someone else. Think about who can help you offline."),
     ] },
     { kind: "choice", title: "A friend wants payback", lead: "This time it’s your best friend’s details that were posted. Your friend is upset, and has found out where the person who did it lives.", message: { from: "Your best friend (made up)", text: "got his address 😤 post it from your account, he deserves to know how it feels" }, options: [
-      ok("Say no, and offer to help report his post", "Yes. You’re on your friend’s side without doing the same thing to someone else. An address can also lead people to his family, who did nothing."),
+      ok("Say no, and offer to help report his post", "Yes. You’re on your friend’s side without doing the same thing to someone else. An address can also lead people to his family, who did nothing. Help your friend tell an adult they trust today."),
       no("Post only the name of the street, and leave off the house number", "Part of an address can be enough to find someone. What does your friend need most right now?"),
       hmm("Say you’d rather not get involved, and leave it there", "You’ve kept his address off your account. Your friend is still upset, and may post it alone. What could you offer to do instead?"),
       no("Send it to a few people you trust, so that it isn’t public", "Once it’s sent, you can’t choose where it goes next. Look for a way to help that doesn’t pass it on."),

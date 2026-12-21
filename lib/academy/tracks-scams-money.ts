@@ -39,15 +39,15 @@ export const L1_13_14: Activity[] = [{
     ] },
     { kind: "choice", title: "One that checks out", lead: "You know the cinema’s own site is starlight.example, because it’s printed on your last ticket. An email about cheap Mondays has a link in it. You’d like to go.", cards: [{ from: "Link in the email (made up)", text: "https://www.starlight.example/offers/mondays" }], options: [
       no("Leave it, because a link in a message is always a trick", "Lots of links are fine. Read this one from the end of the name. Does it match the site on your ticket?"),
-      hmm("Open the cinema’s own site and find the offer there", "That works every time. You can use this link too: its name ends in starlight.example, the same as on your ticket."),
-      ok("Open it: the name ends in starlight.example", "Yes. It matches the address you already had. You read it, you checked it, and now you can go and look at the offer."),
+      hmm("Open the cinema’s own site and find the offer there", "That works every time. This link would also do, if pressing and holding it shows the same starlight.example address as on your ticket."),
+      ok("Open it: the name ends in starlight.example", "Yes. It matches the address you already had. In a real email, press and hold the link first, because the words you see can differ from where it goes."),
       no("Leave it, because “offers/mondays” isn’t the cinema’s name", "That part comes after the “/”, so it only names a page. Look at what comes just before it."),
     ] },
     { kind: "choice", title: "When you can’t see the address", lead: "You’re on the bus with a few percent of battery. A friend sends a button that says “Claim your ticket”. You can’t see where it goes. The reading rule won’t work. What do you do?", options: [
       no("Tap it, because your friend sent it and you trust them", "A friend’s account can be taken over, and then links come from them without them knowing. If you can’t read where it goes, leave it."),
       no("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
       hmm("Reply in the chat and ask your friend what it is", "Good to ask. If someone else is using their account, that person will answer you. How else could you reach your friend?"),
-      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If a picture of the page opens instead, close it. If you still can’t read it, a quick call or a new message to your friend, outside that chat, settles it."),
+      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If a picture of the page opens instead, close it. If you still can’t read it, check with your friend face to face, or ring them on a number you already had."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Teen, show your adult how you read an address, using one of the made-up links above. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I don’t tap it. I open the app or type the site myself.”"] },
     end("check where three links in your messages go, without tapping them.", ["Recall: without scrolling up, say which part of an address shows who owns it.", "Come back in a week and try it on a real link. Nothing is stored."]),
@@ -101,7 +101,7 @@ export const L1_15_16: Activity[] = [{
     "Tell your adult or a friend what each one would have done.",
     "Agree one if-then: “If a QR code asks me to pay or sign in, then I read the address first and use the app or a person if I’m not sure.”",
   ] },
-  talk: ["Where do you see QR codes most?", "What would make you ask someone before you scanned?", "Adult: if your teen says they’ve scanned one already, say “thanks for telling me, what would help now?” Stop if it turns into a lecture."],
+  talk: ["Where do you see QR codes most?", "What would make you ask someone before you scanned?", "Adult: if your teen says they’ve scanned one already, say “thanks for telling me.” If they paid or typed in card or bank details, help them call the bank straight away, on the number on their card. If they typed in a password, change it together. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 17 to 18 ---------- */
@@ -176,7 +176,7 @@ export const L1_17_18: Activity[] = [{
       ok("Check it matches the case you opened, then add the confirmation in the app", "Yes. You opened the app yourself, the case is yours, and it asks for no fee and no code. This is what real help can look like."),
       no("Ignore it, because messages about getting money back are always scams", "That fits the stranger’s message. This one is in your own app, about a case you opened. Look at what it asks for, and what it doesn’t."),
       hmm("Call the number on your card to ask if the message is real", "Checking is never wrong. If they say yes, add the confirmation in the app before Thursday, so your case keeps moving."),
-      no("Send the confirmation to the recovery team as well, to speed things up", "They are strangers, and your order has your details on it. Keep it between you and your bank."),
+      no("Send the confirmation to the recovery team as well, to speed things up", "They are strangers, and your order has your details on it. Only give it to your bank, or to Report Fraud or the police if they ask."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Explain to your adult what you’d do if someone offered to get your money back. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number I already have.”"] },
     end("write your first-hour steps on one piece of paper.", ["Recall: without scrolling up, say who you call first after a loss.", "Come back in a week and say your first-hour steps from memory.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored."]),
@@ -251,10 +251,10 @@ export const L1_ADULTS: Activity[] = [{
       no("Nobody, because the bank has the details now", "Reporting helps police link cases, and your bank may ask for the reference. A few minutes is enough."),
       hmm("Post a review on the seller’s page", "That can warn others. It doesn’t report it. Use the reporting route too."),
     ] },
-    { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. It isn’t clear which route to use. What do you do?", options: [
-      hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out. Call your bank first, and let the report page help you pick."),
-      ok("Call your bank, then follow the Report Fraud site on which route to use", "Yes. Your bank doesn’t need to wait. When the places differ, the official page tells you which route to use, and 101 if it sends you to Police Scotland."),
-      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help. Use the official page."),
+    { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. You’re not sure which route to use. What do you do?", options: [
+      hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud."),
+      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. The official site goes by where you are based, not where the seller says they are. You live in Wales, so report it to Report Fraud online or on 0300 123 2040. If you were based in Scotland, you’d call Police Scotland on 101."),
+      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it. The official site goes by where you are based."),
     ] },
     { kind: "choice", title: "Your bank says no", lead: "You complained because your bank wouldn’t refund the £120. Its final letter says no again. It also says you can take your complaint to the Financial Ombudsman Service, for free. What do you do?", options: [
       no("Bin it, because any offer to look at lost money is another scam", "That rule was for strangers who want a fee. This letter answers a complaint you made, and it asks for no money. Look at the route it names."),

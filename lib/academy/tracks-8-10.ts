@@ -65,7 +65,7 @@ export const AGES_8_10: Activity[] = [{
       "The rule: find the clues, change what you need to, then choose who sees it.",
     ] },
     { kind: "choice", title: "Grandad wants to see", lead: "Kit’s grandad loves hedgehogs. He would love to see that cake. Kit and a grown-up want to share it. What is a good way?", options: [
-      ok("Take a new one by a plain wall, and send it just to Grandad", "Yes. No badge, no door number, and one happy grandad. Sharing can be lovely when you choose who sees it."),
+      ok("Hide the badge, take a new one by a plain wall, and send it just to Grandad", "Yes. No badge, no door number, and one happy grandad. Sharing can be lovely when you choose who sees it."),
       no("Post the first photo where anyone can see it, so Grandad finds it", "Grandad might find it. So might lots of people Kit doesn’t know. How could it go to just one person?"),
       hmm("Don’t send any photo at all", "That’s never wrong. Nobody has to share a photo. But Kit wants Grandad to see the hedgehog. What could Kit change so it can go?"),
     ] },
@@ -79,7 +79,7 @@ export const AGES_8_10: Activity[] = [{
       hmm("Ask Sam to cut out the wall, then send it to the chat", "Great spotting. That takes the clue away. The photo still goes to 30 people. Who could help you both choose who sees it?"),
       ok("Show Sam the words, and wait for a grown-up to help", "Yes. You found the clue, and you’ll have help to choose who sees it. The best hair day ever will still be there later."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Child, show your grown-up how a photo detective looks at Kit’s first photo. Point to where the clues would be. Then finish this: “If we want to share a photo, then first I ...”", example: ["Example: “If we want to share a photo, then first I look for clues in the picture and the words, and then we choose who sees it.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Child, show your grown-up how a photo detective looks at Kit’s first photo. Say where the clues were. Then finish this: “If we want to share a photo, then first I ...”", example: ["Example: “If we want to share a photo, then first I look for clues in the picture and the words, and then we choose who sees it.”"] },
     end("look at three photos together and find the clues.", ["Without scrolling up, can you name the two places a clue can be?", "Come back in a week and be a detective with one new photo. Nothing is stored."]),
   ],
   mission: { title: "Photo detectives at home", steps: [
@@ -88,7 +88,7 @@ export const AGES_8_10: Activity[] = [{
     "Find the clues: badges, signs, numbers, and words that say where you are. If there are none, say so. That counts too.",
     "Agree who can see photos of you, and who will ask you first.",
     "Agree one if-then: “If we want to share a photo, then we check for clues first.”",
-  ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
+  ], link: { href: "/guides/what-a-photo-gives-away", label: "For grown-ups: read what a photo gives away" } },
   talk: ["Which photos of you are you happy for people to see?", "Who do you want to ask you before they share one?", "Grown-up: if they miss a clue, say “Good looking. What’s in the corner?” If they don’t like a photo you have shared, say “Thank you for telling me. I’ll take it down.” Stop if they start to worry about old photos, and pick one to fix together another day."],
 }, {
   id: "passwords-stay-private", title: "Passwords stay private", pillar: "setup", minutes: 10,
@@ -109,7 +109,7 @@ export const AGES_8_10: Activity[] = [{
       hmm("Don’t sign in, because passwords are private", "Keeping it private is a good habit, and waiting is never wrong. But how did you get to this page? Who is there to check it with you?"),
       no("Read it out loud, so your grown-up can check the spelling", "It would save time! But the whole library would hear, even the man asleep by the maps. How could you put it in quietly?"),
     ] },
-    { kind: "choice", title: "A message that looks official", lead: "You’re playing on your own. Your grown-up is outside with the bins. A message pops up in the game chat. What do you do?", message: { from: "Player called GAME TEAM (made up)", text: "Game team here. Type your password in this chat now to keep your account." }, options: [
+    { kind: "choice", title: "A message that looks official", lead: "Your grown-up is outside with the bins. You’re playing an online game with a friend. A message pops up in the game chat. What do you do?", message: { from: "Player called GAME TEAM (made up)", text: "Game team here. Type your password in this chat now to keep your account." }, options: [
       hmm("Ask the friend you’re playing with if it’s real", "It’s good to ask someone. Your friend may not know, though. Who helps with your account?"),
       ok("Type nothing, and tell your grown-up", "Yes. Anyone can choose the name “Game Team”. You typed nothing, and your grown-up can help you check your account."),
       no("Type it in, so you don’t lose your account", "Losing your account would feel horrid, so this one pulls hard. Look at where it wants you to type. Who else might read that chat?"),
@@ -119,7 +119,7 @@ export const AGES_8_10: Activity[] = [{
       hmm("Say no, and change the subject to ducks", "Saying no was the big bit, and ducks are always a good subject. One thing is left. Who could you tell later?"),
       ok("Say, “No, it’s private,” and tell your grown-up later", "Yes. You said no, and you know who to tell. Jo can ask a grown-up for help with a new password too. Then you can both go back to the duck."),
     ] },
-    { kind: "say", title: "Practise saying no", prompt: "Grown-up, ask for the password in a silly voice. Child, say no in your own words. Then finish this: “If anyone asks for my password, then I ...” Say the name of the grown-up you would tell.", example: ["Example: “If anyone asks for my password, then I say ‘No thanks, it’s private,’ and I tell my grown-up.”"] },
+    { kind: "say", title: "Practise saying no", prompt: "Grown-up, pretend to be a friend and ask for the password in a silly voice. Child, say no in your own words. Then finish this: “If anyone asks for my password, then I ...” Say the name of the grown-up you would tell.", example: ["Example: “If anyone asks for my password, then I say ‘No thanks, it’s private,’ and I tell my grown-up.”"] },
     end("check who looks after each of your accounts.", ["Without scrolling up, can you say who a password is for?", "Come back in a week and try the silly voice again. Nothing is stored."]),
   ],
   mission: { title: "Who looks after each account?", steps: [

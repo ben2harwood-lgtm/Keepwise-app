@@ -64,7 +64,7 @@ export const AGES_11_12: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "You left the offer and went to the game. That’s the check.",
-      "Some sites make up a prize to get your sign-in. With it, they could take your account.",
+      "Some sites make up a prize to get your sign-in. With it, they could take your account. If you’ve already signed in on one, tell a grown-up and change your password together.",
       "The rule: don’t sign in from an offer. Open the game yourself and look for the offer there.",
     ] },
     { kind: "choice", title: "The code maker", lead: "A video shows an app that makes free gift card codes. It says: “Just type your account name and do a quick survey.” What do you do?", options: [

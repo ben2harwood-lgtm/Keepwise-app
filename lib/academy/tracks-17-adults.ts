@@ -26,7 +26,7 @@ export const AGES_17_18: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "Bank transfers and payment apps move money in seconds. That is handy, and it is why scammers like them.",
-      "The check: see it or meet them, check the name matches, then pay. A hurry is a reason to slow down.",
+      "The check: see what you’re paying for, check who you’re paying, then pay. A hurry is a reason to slow down.",
     ] },
     { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
       hmm("Ring the number the landlord texted from, and ask if the name is right", "Asking someone is never wrong. This number came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
@@ -52,7 +52,7 @@ export const AGES_17_18: Activity[] = [{
       no("Tap pay without opening it, as it’s only a small amount", "It may well be fine. A wrong name or amount is easy to miss, though. Open it and look before you tap."),
       hmm("Leave it until tonight and ask Dana if it’s hers", "Asking is never wrong. Here you can also check it yourself now. Do the name and amount match the bill?"),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If someone new asks me to pay, or a message says to hurry, then I ...”", example: ["Example: “If someone new asks me to pay, or a message says to hurry, then I stop, and check the name and who they are on a number I already trust.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then say it aloud to the adult: “If someone new asks me to pay, or a message says to hurry, then I ...”", example: ["Example: “If someone new asks me to pay, or a message says to hurry, then I stop, and check the name and who they are on a number or site I found myself.”"] },
     done17("set up payment alerts and a spending limit.", "say your payment check without looking, then pick one thing to change.", ["Recall: without scrolling up, what do you check before you pay someone new?"]),
   ],
   mission: { title: "Payment set-up", steps: [
@@ -99,7 +99,7 @@ export const AGES_17_18: Activity[] = [{
     "Show the page to one friend by Friday, so you both know where to go.",
     "Agree one if-then: “If a ticket offer says bank transfer only, then I walk away and use official resale.”",
   ] },
-  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, what would help now?” and don’t ask for details. Stop if it gets heated."],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 6,
   summary: "After this, you can move your accounts to your own recovery details, and sort out shared logins when someone moves in or out.",
@@ -107,7 +107,7 @@ export const AGES_17_18: Activity[] = [{
     { kind: "choice", title: "Recovery details", lead: "First, recall: what is your check before paying someone new? Say it, then try this. You’re packing to move out. Your Apple or Google account still recovers to a parent’s phone number. What do you do?", options: [
       hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. Plan to move it."),
       ok("Add your own number first, then agree with them when theirs comes off", "Yes. Your own number first, so you’re never without a way in."),
-      no("Delete the recovery number and add nothing", "Then there is no way back in if you forget your password. Add your own before you remove theirs."),
+      no("Delete the recovery number and add nothing", "Then it can be much harder to get back in if you forget your password. Add your own before you remove theirs."),
       ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it."),
     ] },
     { kind: "read", title: "What you just did", body: [
@@ -156,10 +156,10 @@ export const AGES_17_18: Activity[] = [{
     { kind: "choice", title: "When you’re not there", lead: "Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?", options: [
       no("Hang up, then ring the bank back from the landline straight away", "Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes."),
       no("Read the code to him so he can check it’s her", "A code can let someone into her account, and he rang her. Tell her to keep it to herself and hang up."),
-      hmm("Hang up, share nothing, and wait until I’m home so we can ring together", "Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring it herself while you’re at work."),
+      hmm("Hang up, share nothing, and wait until I’m home so we can ring together", "Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring the number on her card from her mobile while you’re at work."),
       ok("Hang up, use her mobile, and ring the number on her card", "Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open."),
     ] },
-    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have.”"] },
+    { kind: "say", title: "Say it as an if-then", prompt: "Finish this in your own words, then explain the callback rule to the adult as you would to a grandparent: “If a relative asks me to set up or fix something with money or logins, then I ...”", example: ["Example: “If a relative asks me to set up something with money or logins, then I sit with them, they tap, and I never keep their passwords or codes.”", "The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have. If the landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”"] },
     done17("help one relative check one setting, with them doing it.", "say the one thing you never keep, and name who you helped."),
   ],
   mission: { title: "Help one person", steps: [
@@ -244,7 +244,7 @@ export const ADULTS: Activity[] = [{
     ] },
     { kind: "choice", title: "“That’s spying”", lead: "Your 16-year-old says you’ve got no right to see their screen time or their location. “That’s spying.” What do you say?", options: [
       ok("“Fair. Let’s look at what’s on and agree what stays.”", "Yes. You’re treating them as someone with a say, and you keep your worry in the conversation."),
-      no("“While you live under my roof, you do as you’re told.”", "That can end the talk, and the setting stays beaten. Try again: ask what feels unfair, and agree something together."),
+      no("“While you live under my roof, you do as you’re told.”", "That can end the talk, and they may just hide more. Try again: ask what feels unfair, and agree something together."),
       hmm("“Okay, I’ll turn everything off and we’ll see how it goes.”", "It shows you listened. But you may still want some of it. Go through the settings together and keep what you both agree on."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Choose one setting you use. Say aloud why, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “Purchases need my OK so nothing gets bought by accident.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we agree a new one.”"] },

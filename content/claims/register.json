@@ -21681,11 +21681,11 @@
     },
     {
       "id": "CLM-2453",
-      "wording": "A cheque that looks cleared can be taken back once the bank finds it was fake.",
+      "wording": "Cleared means the money has arrived. It doesn’t tell you whose money it is.",
       "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Action Fraud, counterfeit cheques (actionfraud.police.uk/fraud-protection/counterfeit-cheques): when the banking system identifies a cheque as a fake, the bank debits its value from your account. Lloyds Bank cheque-fraud guidance: check with the bank that a cheque has definitely been paid in. Wording is about fake cheques only.",
+      "evidence": "Reworded 2026-12-21 after the 15 to 16 age-group review. Read 2026-12-21: Lloyds Bank cheque clearing (lloydsbank.com/legal/current-accounts/cheque-clearing.html), a cheque can be returned unpaid up to 11.59pm on the next working day; Financial Ombudsman Service, cheques and bankers’ drafts, once a cheque has cleared the money is the customer’s. So the older line about a cleared cheque being taken back was too flat. This wording says only that clearing does not show where the money came from.",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, a made-up cheque paid in by a fake employer.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
@@ -22293,6 +22293,38 @@
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
       "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-9042",
+      "wording": "The official site goes by where you are based, not where the seller says they are.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. Report Fraud (reportfraud.police.uk/should-i-report-to-report-fraud and /faqs): England, Wales and Northern Ireland use Report Fraud, 0300 123 2040; people based in Scotland call Police Scotland on 101. Nothing there routes by where the seller is.",
+      "scope": "Adults academy lesson on the first hour after a loss.",
+      "owner": "KW-EDU",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
+    },
+    {
+      "id": "CLM-9043",
+      "wording": "new chats aren’t used to improve the model",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21 by the adults age-group reviewer. OpenAI data controls (help.openai.com/en/articles/7730893-data-controls-faq): with the setting off, new conversations are not used for training. A second reviewer could not open the page, so it needs one more look before approval.",
+      "scope": "Adults academy lesson, a made-up ChatGPT setting change.",
+      "owner": "KW-EDU",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, the source page or its advice changes."
     }
   ]
 }
