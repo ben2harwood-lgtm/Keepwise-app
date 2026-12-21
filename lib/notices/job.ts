@@ -133,7 +133,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         contractMade: new Date(r.contract_made),
         lastPaid: r.last_paid_pence && r.last_paid_at
           ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null,
-        anchor: r.anchor_at ? new Date(r.anchor_at) : null }) });
+        // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
+        anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
   // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
   const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
@@ -249,11 +250,21 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     if (d.lastSafeDay && d.lastSafeDay <= today)
       report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay, reason });
   }
+  // The query can still return a reminder on renewal day before the charge.
+  // An early reminder also expires as soon as the final window opens.
+  function skipExpiredReminder(d: Due) {
+    if (!d.kind.startsWith("renewal_") || !d.lastSafeDay) return false;
+    if (d.lastSafeDay >= today && (dryRun || d.lastSafeDay >= ukDate(new Date()))) return false;
+    report.skipped.expired += 1;
+    report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay, reason: "expired" });
+    return true;
+  }
 
   let budget = await remainingBudget(db, sender, options);
   let stopped = false;
   let nextSend = 0;
   for (const d of due.sort(byDeadline)) {
+    if (skipExpiredReminder(d)) continue;
     report.due[d.kind] += 1;
     if (stopped) { pending(d, "providerStopped"); continue; }
     if (budget <= 0) { report.skipped.capped += 1; pending(d, "capped"); continue; }
@@ -276,6 +287,11 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
     budget -= 1;
+    // Pacing or the claim itself may have crossed UK midnight. No provider call was made.
+    if (skipExpiredReminder(d)) {
+      await rpcValue(db, "kwn_finish", { send: claim, outcome: "failed", provider: null, at: new Date().toISOString() });
+      continue;
+    }
     // The ledger's basis stays the same while an earlier try may have gone (an unknown outcome inside the
     // provider's window), so the retry sends the same words under the same key and the provider dedupes it.
     // A new basis (nothing went, or the window has passed) gets a new key.

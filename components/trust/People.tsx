@@ -4,6 +4,7 @@ import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import profiles from "../../content/trust/people.json";
+import block from "../../content/trust/about-block.json";
 import { trustClaim } from "../../lib/trust/claims";
 import { TrustShell } from "./TrustShell";
 import { Research } from "./Research";
@@ -11,22 +12,19 @@ import { Testimonials } from "./Testimonials";
 import styles from "./Trust.module.css";
 
 type Person = typeof profiles[number];
-const headline = "Built by an educator and a neuroscientist, for parents.";
+const headline = "Built by an educator and a father, for families facing the AI age.";
 const storyTitle = "Why we started";
 export const lede = "The people responsible for KeepWise, and the AI tools that do much of the work.";
 
-// Portraits are two fixed local files, so no data-driven image address is ever built.
+// The portrait is one fixed local file, so no data-driven image address is ever built.
 function Portrait({ person }: { person: Person }) {
   const { photo, alt, photoConsent } = person;
-  const known = photo === "/people/ben.jpg" ? "ben" : photo === "/people/lisa.jpg" ? "lisa" : "";
-  if (photoConsent !== true || !alt.trim() || !known ||
+  if (photoConsent !== true || !alt.trim() || photo !== "/people/ben.jpg" ||
       !fs.existsSync(path.join(process.cwd(), "public", photo))) return null;
-  return known === "ben"
-    ? <Image src="/people/ben.jpg" alt={alt} width={128} height={128} unoptimized />
-    : <Image src="/people/lisa.jpg" alt={alt} width={128} height={128} unoptimized />;
+  return <Image src="/people/ben.jpg" alt={alt} width={128} height={128} unoptimized />;
 }
 
-export function People({ people, showHeadline = true }: { people: Person[]; showHeadline?: boolean }) {
+export function People({ people, showHeadline = true, afterHeadline = null }: { people: Person[]; showHeadline?: boolean; afterHeadline?: React.ReactNode }) {
   const confirmed = people.filter(p => p.confirmed === true && p.name.trim() && p.role.trim());
   const taught = confirmed.some(p => p.hasTaught === true);
   const visible = confirmed.filter(p => taught || !/\bteachers\b/i.test([p.name, p.role, p.alt, ...p.credentials].join(" ")));
@@ -35,7 +33,8 @@ export function People({ people, showHeadline = true }: { people: Person[]; show
   const story = ben?.story.trim();
   return (
     <>
-      {showHeadline && ben && visible.some(p => p.id === "lisa") && <p className={styles.lede}>{headline}</p>}
+      {showHeadline && ben && <p className={styles.lede}>{headline}</p>}
+      {visible.length > 0 && afterHeadline}
       {visible.map(person => (
         <section key={person.id} className={`kw-glass ${styles.panel}`}>
           <Portrait person={person} />
@@ -60,12 +59,28 @@ export function PeopleContent({ current }: { current: "/about" | "/trust/people"
   // Ben, founder
   const people = profiles.filter(p => p.confirmed && confirmed(`${p.name}, ${p.role}`)).map(p => ({
     ...p,
-    credentials: p.credentials.filter(confirmed),
+    credentials: p.credentials
+      .map(c => (c === "Master’s degree" && p.degree?.trim() ? `Master’s degree in ${p.degree.trim()}` : c))
+      .filter(confirmed),
     story: confirmed(storyTitle) && confirmed(p.story) ? p.story : "",
   }));
+  const youGet = block.youGet.filter(confirmed);
+  const showBlock = current === "/about" && confirmed(block.heading);
+  const blockEl = showBlock ? (
+
+        <section className={`kw-glass ${styles.panel}`} aria-labelledby="what-it-is">
+          <h2 id="what-it-is" className={styles.h2}>{block.heading}</h2>
+          <div className={styles.prose}>
+            {confirmed(block.what) && <p>{block.what}</p>}
+            {youGet.length > 0 && <ul>{youGet.map(line => <li key={line}>{line}</li>)}</ul>}
+            {confirmed(block.isnt) && <p>{block.isnt}</p>}
+            {confirmed(block.button) && <p><Link href={block.href}>{block.button}</Link></p>}
+          </div>
+        </section>
+  ) : null;
   return (
     <TrustShell current={current} title="Who is behind KeepWise" lede={lede}>
-      <People people={people} showHeadline={confirmed(headline)} />
+      <People people={people} showHeadline={confirmed(headline)} afterHeadline={blockEl} />
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="ai-title">
         <h2 id="ai-title" className={styles.h2}>The AI tools we use</h2>
         <div className={styles.prose}>

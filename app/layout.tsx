@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./glass.css";
 import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { OfflineReading } from "@/components/OfflineReading";
+import { manifestPath, pwaEnabled } from "@/lib/pwa/config";
 
 export const metadata: Metadata = {
+  ...(pwaEnabled() ? { manifest: manifestPath } : {}),
   title: {
     default: `${brand.name} — first-phone set-up for UK parents`,
     template: `%s — ${brand.name}`,
@@ -25,6 +29,9 @@ export default function RootLayout({
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
+        {/* Version B type: the two faces above the fold load first (app/tokens.css section 0). */}
+        <link rel="preload" href="/fonts/manrope-var.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/newsreader-60pt-regular.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
           `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)}))document.documentElement.classList.add("kw-store-app")`
@@ -34,6 +41,7 @@ export default function RootLayout({
         <PreviewBanner />
         {children}
         <Analytics />
+        {pwaEnabled() && <OfflineReading />}
       </body>
     </html>
   );

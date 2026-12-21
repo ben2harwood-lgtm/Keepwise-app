@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSources, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -14,7 +14,10 @@ import ResearchLibrary from "../../app/research/page";
 import { isOverdue } from "../../components/research/OverdueNotice";
 import { DigestView } from "../../components/research/DigestView";
 import DigestRoute from "../../app/research/[slug]/page";
+import TopicRoute, { generateStaticParams as topicParams } from "../../app/research/topics/[topic]/page";
+import { HELD_TOPICS } from "../../lib/research/topics";
 import config from "../../scripts/gate/config.json";
+import { topicHasPage } from "../../lib/research/hub";
 
 /** Research library (docs/research/DESIGN.md): data rules, one-claim checking, review dates, G2 hold, live links. */
 
@@ -45,7 +48,7 @@ describe("library data", () => {
   });
 
   it("refuses a percentage without its denominator, and a claim nobody opened", () => {
-    const s = getSources()[0];
+    const s = getSourcesForChecks()[0];
     const claim = { ...s.claims[0], id: "bad", statement: "It rose by 12%.", denominator: undefined, checks: [{ by: "claude" as const, on: "2026-12-11", result: "not-opened" as const }] };
     const problems = checkLibrary([], [{ ...s, id: "src-bad", claims: [claim] }]).join("\n");
     expect(problems).toContain("needs its denominator");
@@ -71,14 +74,14 @@ describe("library data", () => {
   it("makes none of the claims KeepWise never makes", () => {
     const text = [
       ...getDigests().map((d) => JSON.stringify({ ...d, links: [] })),
-      ...getSources().flatMap((s) => s.claims.map((c) => c.statement)),
+      ...getSourcesForChecks().flatMap((s) => s.claims.map((c) => c.statement)),
     ].join("\n");
     for (const n of NEVER) {
       n.re.lastIndex = 0;
       expect(text.match(n.re), n.label).toBeNull();
     }
     expect(text).not.toMatch(/expert[\s-]reviewed/i);
-    for (const re of G2_HELD_TERMS) expect(getSources().flatMap((s) => s.claims).filter((c) => digestClaimIds as never && re.test(c.statement)).map((c) => c.id), String(re)).toEqual([]);
+    for (const re of G2_HELD_TERMS) expect(getSourcesForChecks().flatMap((s) => s.claims).filter((c) => digestClaimIds as never && re.test(c.statement)).map((c) => c.id), String(re)).toEqual([]);
   });
 
   it("says plainly how each claim was checked, and never that a person checked it until one has", () => {
@@ -118,7 +121,7 @@ describe("safeguarding and checking promises", () => {
   });
 
   it("requires every research review to say when its search ended", () => {
-    for (const s of getSources().filter((x) => x.kind === "research-review")) expect(s.lastSearch, s.id).toBeTruthy();
+    for (const s of getSourcesForChecks().filter((x) => x.kind === "research-review")) expect(s.lastSearch, s.id).toBeTruthy();
   });
 });
 
@@ -172,6 +175,7 @@ function deadLinks(html: string): string[] {
   return [...html.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]).filter((href) => {
     if (href.startsWith("/guides/")) return !guides.has(href.slice(8));
     if (href.startsWith("/trust/evidence/")) return !cards.has(href.slice(16));
+    if (href.startsWith("/research/topics/")) return !topicHasPage(href.slice(17));
     if (href.startsWith("/research/")) return !digests.has(href.slice(10));
     return !fs.existsSync(path.join(process.cwd(), "app", href, "page.tsx"));
   });
@@ -213,5 +217,35 @@ describe("pages", () => {
     const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
     expect(html).toContain("Review due by");
     expect(html).not.toContain("data-overdue");
+  });
+
+  it("renders every hub topic brief in the fixed format, with no dead links and no held topic", async () => {
+    const params = topicParams();
+    expect(params.length).toBeGreaterThan(0);
+    for (const { topic } of params) {
+      expect(HELD_TOPICS.has(topic), topic).toBe(false);
+      const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
+      expect(html, topic).toContain("The short answer");
+      for (const re of G2_HELD_TERMS) expect(re.test(html.replace(/<[^>]+>/g, " ")), `${topic}: ${re}`).toBe(false);
+      expect(deadLinks(html), topic).toEqual([]);
+    }
+  });
+
+  it("keeps held topics off the hub home and samples topic briefs in the gate", () => {
+    const text = renderToStaticMarkup(<ResearchLibrary />).replace(/<[^>]+>/g, " ");
+    for (const re of G2_HELD_TERMS) expect(re.test(text), String(re)).toBe(false);
+    const samples = (config.dynamicSamples as Record<string, string[]>)["/research/topics/[topic]"];
+    for (const s of samples) expect(topicParams().some((p) => `/research/topics/${p.topic}` === s), s).toBe(true);
+  });
+});
+
+describe("hub figures", () => {
+  it("draws a share of a group to scale, but never a change or a ratio", async () => {
+    const { figureScale } = await import("../../lib/research/hub");
+    expect(figureScale({ value: 42, unit: "%", of: "use chatbots for schoolwork" })).toBe(42);
+    expect(figureScale({ value: 40, unit: "%", of: "less time taken" })).toBeNull();
+    expect(figureScale({ value: 10, unit: "%", of: "higher odds per extra high-frequency activity" })).toBeNull();
+    expect(figureScale({ value: 50, unit: "%", of: "higher depressive symptom scores" })).toBeNull();
+    expect(figureScale({ value: 3, unit: "hours" })).toBeNull();
   });
 });

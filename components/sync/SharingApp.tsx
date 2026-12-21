@@ -22,6 +22,7 @@ import {
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
+import { approved } from "../../lib/household/copy";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -45,7 +46,7 @@ const PROBLEMS: Record<string, string> = {
   not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
   use_leave: "To take this browser or your own account out, use Stop sharing below.",
   cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
-  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use Clear saved household choices on the Household page again, then stop sharing below.",
+  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
 };
@@ -58,6 +59,7 @@ function WhatIsShared() {
   return <>
     <h3 className={styles.h3}>What every adult in the household can see</h3>
     <ul className={styles.points}>
+      {approved("times") && <li>Everyone you approve can see and change the family’s phone times and phone-free places. Changes made while sharing is paused will be sent when it resumes.</li>}
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>

@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { claims } from "../../content/claims/register.json";
 import sourcesData from "../../content/research/sources.json";
 import changesData from "../../content/research/changes.json";
 import { LABELS } from "../trust/evidence";
 import { getRechecks, type Recheck } from "../trust/rechecks";
+import { AGE_BANDS, DESIGNS, HELD_TOPICS, TOPICS, type AgeBand, type StudyDesign, type TopicId } from "./topics";
 
 /**
  * Research library (/research): plain-English digests of selected studies, official advice, statistics and law.
@@ -75,6 +77,18 @@ export interface Claim {
   checks: ClaimCheck[];
   /** Set only when Ben has checked this claim against the original himself. */
   ben: { on: string; passage: string } | null;
+  /** Research hub: a figure the page may chart. `value` must appear in the statement. */
+  figure?: { value: number; unit: "%" | "x" | "hours" | "minutes" | "people" | "studies" | "per-cent-points"; of?: string };
+  /** Research hub: how sure anyone can be about this finding, with the reason. Never derived from the design alone. */
+  certainty?: Certainty;
+  certaintyWhy?: string;
+}
+
+/** How we confirmed a hub record exists and what we read of it. */
+export interface Verified {
+  exists: "crossref" | "pubmed" | "openalex" | "publisher-page";
+  on: string;
+  read: "abstract" | "full-text" | "summary-page";
 }
 
 export interface Source {
@@ -92,6 +106,26 @@ export interface Source {
   /** How we weighed a review or study: shared studies, risk of bias, precision and follow-up. */
   appraisal?: { overlap: string; bias: string; precision: string; followUp: string };
   claims: Claim[];
+  // Research hub fields (content/research/library/*.json). Optional only for the older digest sources.
+  topics?: TopicId[];
+  ages?: AgeBand[];
+  year?: number;
+  design?: StudyDesign;
+  sample?: { n: number; unit: string };
+  country?: string;
+  /** One plain sentence, no figures: what this source found or says. */
+  headline?: string;
+  /** Claim id for the card's big number. */
+  keyClaim?: string;
+  /** "Orben A, Przybylski AK" style; organisations by name. */
+  authors?: string;
+  /** Journal, or the publisher for a report. */
+  venue?: string;
+  doi?: string;
+  pmid?: string;
+  /** Plain sentences: what this source can't tell us. */
+  caveats?: string[];
+  verified?: Verified;
 }
 
 export const SHELVES = [
@@ -182,9 +216,64 @@ export interface Digest {
 }
 
 const DIGESTS = path.join(process.cwd(), "content", "research", "digests");
+const LIBRARY = path.join(process.cwd(), "content", "research", "library");
+const HELD = path.join(process.cwd(), "content", "research", "held");
+
+function readShelfFiles(dir: string): Source[] {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { sources: Source[] }).sources);
+}
+
+/** The study's main finding: its key claim, else its first claim with a certainty, else its first claim. */
+export function mainClaim(s: Source): Claim | undefined {
+  return s.claims.find((c) => c.id === s.keyClaim) ?? s.claims.find((c) => c.certainty) ?? s.claims[0];
+}
+
+// An entry can cover a headline and several lines. Figures may have separate entries.
+const approvedLines = new Set(claims
+  .filter((c) => c.status === "approved" && c.surfaces?.includes("/research"))
+  .flatMap((c) => [c.wording, ...(c.lines ?? [])]));
+
+export function isApprovedStudy(s: Source): boolean {
+  if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
+  if (!s.headline || !s.claims.length || !s.caveats?.length) return false;
+  const main = mainClaim(s);
+  const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
+  if (main?.certainty) lines.push(main.certaintyWhy ?? "");
+  return lines.every((line) => approvedLines.has(line));
+}
+
+const digestSourcesData = sourcesData.sources as unknown as Source[];
+let libraryCache: Source[] | undefined;
+let approvedCache: Source[] | undefined;
+
+/** Validation must still cover every draft. Never use this list to render pages. */
+export function getLibrarySourcesForChecks(): Source[] {
+  return libraryCache ??= readShelfFiles(LIBRARY);
+}
+
+export function getSourcesForChecks(): Source[] {
+  return [...digestSourcesData, ...getLibrarySourcesForChecks()];
+}
+
+/** Studies eligible for public pages, including the search data sent to the browser. */
+export function getLibrarySources(): Source[] {
+  return approvedCache ??= getLibrarySourcesForChecks().filter(isApprovedStudy);
+}
 
 export function getSources(): Source[] {
-  return (sourcesData as unknown as { sources: Source[] }).sources;
+  return [...digestSourcesData, ...getLibrarySources()];
+}
+
+/**
+ * Records on held topics (G2). Kept in content/research/held/ and never merged into getSources(), so no public page
+ * can render them by accident. Only the safeguarding review may move a record out.
+ */
+export function getHeldSources(): Source[] {
+  return readShelfFiles(HELD);
 }
 
 const sourceIndex = () => new Map(getSources().map((s) => [s.id, s]));
@@ -286,7 +375,7 @@ export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRec
 const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
 
 /** Problems with the library's data; the tests fail on any. */
-export function checkLibrary(digests = getDigests(), sources = getSources()): string[] {
+export function checkLibrary(digests = getDigests(), sources = getSourcesForChecks()): string[] {
   const p: string[] = [];
   const claimIds = new Set<string>();
   const sourceIds = new Set<string>();
@@ -297,8 +386,9 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
     if (!(s.kind in KIND_NAMES)) p.push(`${s.id}: unknown kind ${s.kind}`);
     if (!DAY.test(s.published)) p.push(`${s.id}: published must be a date`);
     for (const f of ["title", "publisher", "where", "method"] as const) if (!s[f] || s[f].trim().length < 2) p.push(`${s.id}: ${f} is required`);
-    if ((s.kind === "research-review" || s.kind === "study") && !s.appraisal) p.push(`${s.id}: reviews and studies need an appraisal (overlap, bias, precision, follow-up)`);
-    if (s.kind === "research-review" && !s.lastSearch) p.push(`${s.id}: a research review must say when its search ended (or "not stated")`);
+    // Hub records (with topics) carry caveats instead; checkHubRecords requires them.
+    if (!s.topics && (s.kind === "research-review" || s.kind === "study") && !s.appraisal) p.push(`${s.id}: reviews and studies need an appraisal (overlap, bias, precision, follow-up)`);
+    if (!s.topics && s.kind === "research-review" && !s.lastSearch) p.push(`${s.id}: a research review must say when its search ended (or "not stated")`);
     if (s.kind === "industry-figures" && !/industry|bank/i.test(`${s.publisher} ${s.method}`)) p.push(`${s.id}: industry figures must say whose figures they are`);
     for (const c of s.claims) {
       if (claimIds.has(c.id)) p.push(`${c.id}: duplicate claim id`);
@@ -342,6 +432,52 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
     if (/expert[\s-]reviewed|reviewed by experts/i.test(text)) p.push(`${at}: never say "expert reviewed"`);
   }
   for (const c of getChanges()) for (const re of G2_HELD_TERMS) if (re.test(c.text)) p.push(`change ${c.date}: uses a held topic`);
+  return p;
+}
+
+const FIGURE_IN_TEXT = /\d/;
+
+/** Problems with research hub records (public and held); the tests fail on any. */
+export function checkHubRecords(publicRecords = getLibrarySourcesForChecks(), held = getHeldSources()): string[] {
+  const p: string[] = [];
+  const topicIds = new Set<string>(TOPICS.map((t) => t.id));
+  const seen = new Set<string>();
+  const dois = new Set<string>();
+  for (const [s, isHeld] of [...publicRecords.map((r) => [r, false] as const), ...held.map((r) => [r, true] as const)]) {
+    const at = s.id;
+    if (seen.has(at)) p.push(`${at}: duplicate id across library and held`);
+    seen.add(at);
+    if (s.doi) {
+      if (dois.has(s.doi.toLowerCase())) p.push(`${at}: duplicate DOI ${s.doi}`);
+      dois.add(s.doi.toLowerCase());
+      if (!/^10\.\d{4,}\//.test(s.doi)) p.push(`${at}: DOI must look like 10.xxxx/...`);
+    }
+    if (!s.topics?.length) p.push(`${at}: needs at least one topic`);
+    for (const t of s.topics ?? []) if (!topicIds.has(t)) p.push(`${at}: unknown topic ${t}`);
+    const heldTopic = (s.topics ?? []).some((t) => HELD_TOPICS.has(t));
+    if (heldTopic && !isHeld) p.push(`${at}: sits on a held topic, so it belongs in content/research/held/`);
+    if (!isHeld && !heldTopic) for (const re of G2_HELD_TERMS) if (re.test(JSON.stringify(s))) p.push(`${at}: uses a held term (${re}); move it to held/ or reword`);
+    if (!s.ages?.length) p.push(`${at}: needs ages`);
+    for (const a of s.ages ?? []) if (!(AGE_BANDS as readonly string[]).includes(a)) p.push(`${at}: unknown age band ${a}`);
+    if (!s.design || !(s.design in DESIGNS)) p.push(`${at}: unknown design ${s.design}`);
+    if (!s.year || s.year < 1990 || s.year > 2027) p.push(`${at}: needs a year`);
+    if (!s.country) p.push(`${at}: needs a country`);
+    if (!s.authors || !s.venue) p.push(`${at}: needs authors and venue`);
+    if (!s.headline || s.headline.length < 20) p.push(`${at}: needs a headline`);
+    else if (FIGURE_IN_TEXT.test(s.headline)) p.push(`${at}: headline must not contain figures (put them in a claim)`);
+    if (!s.caveats?.length) p.push(`${at}: needs at least one caveat`);
+    if (!s.verified || !/^\d{4}-\d{2}-\d{2}$/.test(s.verified.on)) p.push(`${at}: needs a dated verification`);
+    if (s.verified?.exists === "crossref" && !s.doi) p.push(`${at}: verified by Crossref but has no DOI`);
+    if (!/^https:\/\//.test(s.url)) p.push(`${at}: url must be https`);
+    if (!s.claims.length) p.push(`${at}: needs at least one finding`);
+    if (s.keyClaim && !s.claims.some((c) => c.id === s.keyClaim)) p.push(`${at}: keyClaim ${s.keyClaim} is not one of its claims`);
+    if (/expert[\s-]reviewed|reviewed by experts/i.test(JSON.stringify(s))) p.push(`${at}: never say "expert reviewed"`);
+    for (const c of s.claims) {
+      if (c.figure && !c.statement.includes(String(c.figure.value))) p.push(`${c.id}: figure ${c.figure.value} must appear in the statement`);
+      if (c.certainty && !(c.certainty in CERTAINTY)) p.push(`${c.id}: unknown certainty`);
+      if (c.certainty && (!c.certaintyWhy || c.certaintyWhy.length < 10)) p.push(`${c.id}: certainty needs a reason`);
+    }
+  }
   return p;
 }
 

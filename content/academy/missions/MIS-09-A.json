@@ -12,7 +12,8 @@
       "mis-09-a-trial-one-routine"
     ],
     "behaviours": [
-      "Try one agreed, reversible routine over seven days and use the planned review to choose whether to keep, adjust or stop it."
+      "Try one agreed, reversible routine over seven days and use the planned review to choose whether to keep, adjust or stop it.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -33,7 +34,9 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What broad change did you pick? What helped and what got in the way?"
         ]
       }
     ],
@@ -112,9 +115,14 @@
       "id": "record",
       "instruction": "Keep only the broad chosen change and review date. The adult can confirm having tried the routine in the household conversation. Keep examples and explanations out of the activity record.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: the person you share the routine with, such as a parent, a partner or your family group. Say their name aloud; do not write it down. Pick one time: on the review day seven days from the start. Tell them your plan: “If the routine gets in the way of something important, then I undo it and tell you what happened.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "One broad routine choice and its review date, plus a spoken keep, adjust or stop decision after the trial.",
+  "expectedOutput": "One broad routine choice and its review date, plus a spoken keep, adjust or stop decision after the trial. One if-then plan told to a named person at a set time.",
   "safeStop": "Restore the previous routine if contact or an accessibility function stops working. If the choice is no longer agreed, end the trial without assigning fault.",
   "evidence": "adult-confirmed",
   "checkId": null,

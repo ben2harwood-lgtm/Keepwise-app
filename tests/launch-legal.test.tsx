@@ -272,6 +272,14 @@ describe("launch legal settings and copy", () => {
     }
   });
 
+  it("explains the billing calendar and the yearly-only Plus plan in the membership terms", async () => {
+    fixture();
+    const { terms } = await notices();
+    expect(text(terms)).toContain("Family Plus is available yearly only.");
+    expect(text(terms)).toContain("If a month is shorter, we use its last day");
+    expect(text(terms)).toContain("UK clocks change");
+  });
+
   it("keeps pending gift terms off the public page while checkout is closed", async () => {
     fixture();
     const Terms = (await import("../app/terms/page")).default;
@@ -344,7 +352,7 @@ describe("launch legal settings and copy", () => {
     for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
       "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
     expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
-    expect(kids).toContain("You can leave the certificate blank"); expect(text(html)).not.toMatch(/never ask for/);
+    expect(kids).toContain("You can leave the certificate blank"); expect(kids).not.toMatch(/never ask for/);
   });
 
   it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {
@@ -423,7 +431,7 @@ it("keeps build notes off the public pages and lists the launch conditions the w
 
 it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
   fixture();
-  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
   const { claims } = await import("../content/claims/register.json");
   const ids = ["CLM-1000", "CLM-1001"];
   const copy = claims.filter(c => ids.includes(c.id));

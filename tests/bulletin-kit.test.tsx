@@ -57,7 +57,7 @@ it("links every item from the gated index and keeps the pages free of forms and 
   }
 });
 
-it.each(bulletins)("%s offers plain text with the right dated source and pending wording", (slug, guide, host) => {
+it.each(bulletins)("%s offers plain text with the right dated source and approved wording", (slug, guide, host) => {
   vi.stubEnv("KEEPWISE_BULLETIN_KIT", "1");
   const page = render(slug);
   const copy = page.querySelector("textarea[readonly]")!.text.trim();
@@ -72,7 +72,7 @@ it.each(bulletins)("%s offers plain text with the right dated source and pending
   const source = getGuide(guide)!.sourceLinks.find(s => s.consultedOn && new URL(s.url).hostname === host)!;
   expect(page.querySelector("main a")!.getAttribute("href")).toBe(source.url);
   expect(page.querySelector("time")!.getAttribute("datetime")).toBe(source.consultedOn);
-  expect(claims.find(c => c.wording === copy && c.surfaces.includes(base + "/" + slug))?.status).toBe("pending-ben");
+  expect(claims.find(c => c.wording === copy && c.surfaces.includes(base + "/" + slug))?.status).toBe("approved");
 });
 
 it("captions both phones and prints a sheet covering both phone types", () => {

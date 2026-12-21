@@ -38,6 +38,17 @@ We email you about 30 days and again about 7 days before each yearly renewal, wi
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
 See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
 
+Before sales, check both founding cohorts against those examples. Compare the checkout summary,
+account page and purchase confirmation with the dates and cancellation link in both reminder emails.
+Record the UK send dates and delivery events in the restricted rehearsal record. Verify that Stripe's
+upcoming-renewal and trial-ending emails are off in the target account. A payment receipt is separate.
+If a reminder fails, use the recovery steps below. Do not switch on a second sender.
+
+Standard yearly memberships use the same two windows. Monthly memberships use only the final
+window. The 175-day gap runs from the send time of a delivered monthly reminder for that subscription.
+It prevents repeats. Check the separate promise of at least one reminder every six months across
+short months and delayed deliveries before offering monthly billing.
+
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
 ## How a run works
@@ -140,8 +151,12 @@ the `users` row and cascades to the choices, action records, sends and deliverie
 - The next eligible run retries automatically. Refusals and bounces wait at least five minutes, increasing to
   six hours. An unknown outcome reuses the same key within 23 hours. Later retries use a fresh key. An accepted
   email without a delivery event becomes due again after 24 hours. The second reminder replaces the early one
-  when its window opens. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
-  visible to support even when no longer due.
+  when its window opens. Never resend a reminder on the UK renewal day, even before the charge, or after
+  cancellation. Unresolved failures remain visible to support even when no longer due.
+- Both run modes report a reminder returned after its window closes as `expired` and exclude it from the
+  send budget. If UK midnight passes during a claim, the claim still costs a slot. The job closes it
+  as `failed` without contacting the provider and reports `expired`. Record the missed window and
+  escalate it to Team 2. Check the next eligible notice separately.
 
 ## Support: staffed hours and a demonstrated deputy handover
 
@@ -162,7 +177,7 @@ with Ben alone. Keep paid sales within what one person can support.
    `key`, UK `lastSafeDay` and `reason`, without an email address. Dry runs predict last-day overflow
    and flag already missed deadlines even when the job has room to catch up (`overdue`).
    Send runs list unsent items on or past the last safe day, plus late sends (`sentLate`) and expired
-   corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
+   reminders or corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
    window replaces the early reminder or the renewal removes the final one.
 3. Act the same day. Check remaining provider quota, errors and delivery events. For a refusal or 429,
    fix the cause or wait for the provider retry interval. For an active claim or retry backoff, allow it to
@@ -233,3 +248,104 @@ Until step 3, `/library/emails` shows quarterly reminders as unavailable and the
 
 For development, `NOTICES_SENDER=outbox` writes each email as a JSON file in `.local-stack/notices-outbox`
 (never in production).
+
+## Bundled app fonts
+
+Both files in `mobile/www/fonts/` use the SIL Open Font License 1.1 reproduced below.
+
+- `newsreader-latin-var.woff2` — Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+- `manrope-latin-var.woff2` — Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+```text
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```

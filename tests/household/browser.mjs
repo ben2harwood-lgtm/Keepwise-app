@@ -18,17 +18,48 @@ const { outputFiles } = await build({
   loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' },
   banner: { js: "var process = { env: {} };" },
+  plugins: [{ name: "household-navigation", setup(builder) {
+    builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
+    builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
+      contents: `
+        function push(href) {
+          // Like Next, keep the temporary answers in memory until the plan offers the choice to save.
+          if (href !== "/plan") return location.assign(href);
+          history.pushState(null, "", href);
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        }
+        export const useRouter = () => ({ push, replace: href => location.assign(href) });
+        export const usePathname = () => location.pathname;
+      `,
+    }));
+  } }],
   stdin: { resolveDir: root, contents: `
     import React from "react";
     import { createRoot } from "react-dom/client";
+    import { BrowserGate } from "./components/household/BrowserBoundary";
     import { HouseholdApp } from "./components/household/HouseholdApp";
     import { HouseholdWithSlices } from "./features/household-data/ui/household-with-slices";
     import { apps, pairings, steps } from "./lib/first-phone/facts";
-    const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
+    import { publicFacts } from "./lib/first-phone/plan";
+    import { FirstPhoneQuestions } from "./components/FirstPhoneQuestions";
+    import { FirstPhonePlan } from "./components/FirstPhonePlan";
+    import { FirstPhoneWalkthrough, keysFor } from "./components/FirstPhoneWalkthrough";
+    import { FirstPhonePack } from "./components/FirstPhonePack";
+    const facts = { apps, pairings, steps };
+    const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: keysFor({ steps: Object.values(steps).flat() }) };
+    const root = createRoot(document.querySelector("main"));
+    const pages = {
+      "/start": React.createElement(FirstPhoneQuestions),
+      "/plan": React.createElement(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false }),
+      "/library/first-phone": React.createElement(FirstPhoneWalkthrough, { facts }),
+      "/library/first-phone/pack": React.createElement(FirstPhonePack, { facts, signpost: "Help" }),
+    };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
-    createRoot(document.querySelector("main")).render(React.createElement(React.Fragment, null,
+    const render = () => root.render(pages[location.pathname] ?? React.createElement(BrowserGate, { checkAction: window.testSession },
       React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
-      React.createElement(HouseholdWithSlices, { schema: baseSchema, facts: { apps, pairings, steps }, courses: [], tools: [] })));
+      React.createElement(HouseholdWithSlices, { schema: baseSchema, facts, courses: [], tools: [] })));
+    window.addEventListener("popstate", render);
+    render();
   ` },
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
@@ -40,14 +71,23 @@ const html = `<!doctype html><html lang="en-GB"><meta name="viewport" content="w
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
 try {
   for (const [name, viewport, scheme] of [["phone", { width: 375, height: 800 }, "light"], ["desktop", { width: 1280, height: 900 }, "dark"]]) {
-    const context = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: shots ? 2 : 1 });
+    const context = await browser.newContext({ viewport, colorScheme: scheme, timezoneId: "Europe/London", deviceScaleFactor: shots ? 2 : 1 });
     const outside = [];
-    await context.route("**/*", (route) => route.request().url() === `${origin}/`
+    let adult = "a";
+    const session = () => adult && ({ owner: adult, backup: btoa(adult.repeat(32)), expires: Date.now() + 3600000 });
+    await context.exposeFunction("nodeSession", session);
+    await context.addInitScript(() => {
+      // Expiry follows the page clock, so steps that move the clock keep the session.
+      window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
+    });
+    const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
+    await context.route("**/*", (route) => route.request().isNavigationRequest() && pages.includes(route.request().url())
       ? route.fulfill({ contentType: "text/html", body: html })
       : (outside.push(route.request().url()), route.abort()));
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript(() => { window.print = () => { window.printRequested = true; }; });
     await page.goto(`${origin}/`);
     const shot = async (label) => shots && page.screenshot({ path: `${shots}/${name}-${label}.png`, fullPage: true });
 
@@ -65,7 +105,8 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     };
     const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
-    const who = page.getByRole("heading", { name: "Who would you like to start with?" });
+    const firstRun = (tab) => tab.getByRole("heading", { name: "Who would you like to start with?" });
+    const who = firstRun(page);
     await who.waitFor();
     await checkQuestion("person");
     await shot("1-who");
@@ -235,12 +276,17 @@ try {
     const relativeView = page.getByRole("region", { name: "If a call, text or message feels wrong" });
     await relativeView.getByText("I check with").waitFor();
     await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
-    await relativeView.getByText("Call back using a number you already know.", { exact: true }).waitFor();
+    await relativeView.getByText("Call back on a number you already know.", { exact: true }).waitFor();
+    // Grandad is the fictional grandparent. Only the adult uses the plan.
+    await relativeView.getByText(/fictional caller/).waitFor();
+    assert.equal(await relativeView.locator("input, textarea, select").count(), 0);
     await relativeView.getByRole("button", { name: "We practised together" }).click();
     const practised = await readSlices();
     assert.deepEqual(practised["household-map"], added["household-map"]);
     assert.equal(practised["household-marks"].marks["practised:p5"], added["household-map"].madeOn + "/1");
     await relativeView.getByText("Practised together on").waitFor();
+    await button("Print it").click();
+    assert.equal(await page.evaluate(() => window.printRequested), true);
     await shot("4b-relative");
     await page.addScriptTag({ content: axeSource });
     const foundRelative = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
@@ -250,7 +296,7 @@ try {
     // Printed, only the relative view shows: its text is visible and the rest of the page is hidden.
     await page.emulateMedia({ media: "print" });
     await relativeView.getByText("Practised together on").waitFor();
-    await relativeView.getByText("Call back using a number you already know.", { exact: true }).waitFor();
+    await relativeView.getByText("Call back on a number you already know.", { exact: true }).waitFor();
     const printed = await page.evaluate(() => ({
       title: getComputedStyle(document.getElementById("relative-title")).visibility,
       line: getComputedStyle(document.querySelector("[data-relative-view] dd")).visibility,
@@ -305,6 +351,18 @@ try {
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
+    const download = async () => {
+      const event = page.waitForEvent("download");
+      await page.getByRole("button", { name: "Download household JSON" }).click();
+      const file = await event;
+      return readFileSync(await file.path());
+    };
+    const restore = (buffer) => page.locator('input[type="file"]').setInputFiles({
+      name: "household-choices.json", mimeType: "application/json", buffer,
+    });
+    const retained = await download();
+    assert.ok(!retained.includes("household-map"));
+
     // Agreeing and printing a rule leave the phone check open.
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
     const bedtimeKey = "bedtime:p3";
@@ -349,9 +407,9 @@ try {
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
     assert.ok(await clearAll.evaluate((button) => button === document.activeElement));
     await clearAll.click();
-    const download = page.waitForEvent("download");
+    const dialogDownload = page.waitForEvent("download");
     await dialog.getByRole("button", { name: "Download first" }).click();
-    const backup = await (await download).path();
+    const backup = await (await dialogDownload).path();
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
     await dialog.getByRole("button", { name: "Confirm clear everything" }).click();
     await who.waitFor();
@@ -367,6 +425,168 @@ try {
     await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
 
+    await restore(retained);
+    await page.getByRole("button", { name: "Replace saved choices" }).click();
+    await page.getByText("Household choices restored in this browser.").waitFor();
+    assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")))["household-map"], after);
+
+    // Leave a preview open, then follow the sign-out redirect, go back as B, reload and restart.
+    await restore(retained);
+    await page.getByRole("heading", { name: "Preview household download" }).waitFor();
+    await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "a"));
+    adult = null;
+    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
+    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((key) =>
+      key.startsWith("member:") || /first-phone|course/.test(key))), []);
+    assert.deepEqual(await page.evaluate(() => caches.keys()), []);
+    adult = "b";
+    await page.goBack();
+    await who.waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Preview household download" }).count(), 0);
+    // Chromium automation can disable the back-forward cache. Exercise its persisted events too.
+    assert.equal(await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      return document.documentElement.hidden;
+    }), true);
+    await Promise.all([
+      page.waitForEvent("load"),
+      page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))),
+    ]);
+    await who.waitFor();
+    await page.reload();
+    await who.waitFor();
+    await restore(retained);
+    await page.getByText(/Choose a household download made with this account/).waitFor();
+    assert.equal(await page.getByRole("button", { name: "Replace saved choices" }).count(), 0);
+    await restore(await download());
+    await page.getByText("No choices from additional tools.").waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+
+    const restarted = await browser.newContext({ storageState: await context.storageState({ indexedDB: true }) });
+    await restarted.exposeFunction("nodeSession", session);
+    await restarted.addInitScript(() => {
+      // Expiry follows the page clock, so steps that move the clock keep the session.
+      window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
+    });
+    await restarted.route("**/*", (route) => route.request().url() === `${origin}/`
+      ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+    const fresh = await restarted.newPage();
+    await fresh.goto(`${origin}/`);
+    await firstRun(fresh).waitFor();
+    await restarted.close();
+
+    // A direct account switch, then a first sign-in with anonymous choices.
+    await page.evaluate(() => localStorage.setItem("member:slices:v2", "previous"));
+    adult = "c";
+    await page.reload();
+    await who.waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+    adult = null;
+    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
+    await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "anonymous"));
+    adult = "d";
+    await page.reload();
+    await page.getByRole("button", { name: "Use my saved choices" }).waitFor();
+    assert.equal(await who.count(), 0);
+    await page.getByRole("button", { name: "Use my saved choices" }).click();
+    await who.waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("keepwise:course:v1")), "anonymous");
+
+    // Enter the free tool, then open the member screens with the same browser record.
+    await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
+    await page.goto(origin + "/start");
+    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) await button(answer).click();
+    assert.equal(page.url(), origin + "/plan");
+    await page.locator("[data-plan]").getByText(/You use an Android phone/).waitFor();
+    const keep = page.getByRole("checkbox", { name: /^Keep my answers on this device/ });
+    assert.equal(await keep.isChecked(), false);
+    await keep.check();
+    await page.goto(origin + "/");
+    const preview = page.getByRole("region", { name: "Start with your free first-phone plan" });
+    await preview.getByText(/Child aged 11 to 12 · iPhone · Your phone: Android phone/).waitFor();
+    await preview.getByText("Fictional member example").waitFor();
+    await button("Add these choices to my plan").waitFor();
+    assert.equal(await readSlices(), null, "preview alone does not create a map");
+    await shot("6-preview");
+
+    await button("Add these choices to my plan").click();
+    await week.waitFor();
+    assert.deepEqual((await mapSlice()).people.map(p => p.devices), [["android-phone"], ["iphone"]]);
+    assert.equal((await readSlices())["household-marks"], undefined);
+    await whole.getByText("Still to do").click();
+    await whole.getByText("Run the phone settings check with your child").waitFor();
+    await button("Clear only the household map").click();
+    await page.getByRole("dialog").getByRole("button", { name: "Confirm clear map" }).click();
+    await preview.getByRole("link", { name: "Finish the walkthrough" }).click();
+    for (const next of ["Continue to agree together", "Continue to after three days", null]) {
+      const boxes = page.locator(".first-phone-stage").getByRole("checkbox");
+      await boxes.first().waitFor();
+      for (const box of await boxes.all()) await box.check();
+      if (next) await button(next).click();
+    }
+    await page.locator("[data-record]").getByText(/Re-check on 31 December 2026/).waitFor();
+    async function printPack() {
+      await page.goto(origin + "/library/first-phone/pack");
+      await button("Print or save as PDF").click();
+      assert.equal(await page.evaluate(() => window.printRequested), true);
+      await page.emulateMedia({ media: "print" });
+      await page.locator('[data-pack-section="agreement"]').getByText(/again together on 31 December 2026/).waitFor();
+      await page.emulateMedia({ media: "screen" });
+    }
+    await printPack();
+    await page.clock.setFixedTime(new Date("2026-12-11T12:00:00Z"));
+    await printPack();
+    await page.goto(origin + "/");
+    await preview.getByText("See the agreement you’ll add").click();
+    await preview.getByText(/We check new apps together before they go on/).waitFor();
+    assert.equal(await readSlices(), null);
+    await button("Add these choices and our agreement to my plan").click();
+    await week.waitFor();
+    const imported = await readSlices();
+    assert.deepEqual(imported["household-map"].people.map(p => p.devices), [["android-phone"], ["iphone"]]);
+    assert.deepEqual(imported["household-map"].people[1].apps, []);
+    assert.deepEqual(imported["household-marks"].marks, { "agreement:p2": "2026-12-01/1" });
+    await page.reload();
+    await week.waitFor();
+    assert.equal(await preview.count(), 0);
+    assert.deepEqual(await readSlices(), imported);
+
+    await button("Add an adult").click();
+    await button("Done editing").click();
+    await whole.getByText("Still to do").click();
+    const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
+    await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+    await charging.getByLabel("Overnight charging place").selectOption("kitchen");
+    await charging.getByLabel("Phone away on school nights").selectOption("20:30");
+    await charging.getByText("I checked Downtime on the phone").click();
+    await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
+    assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Downtime checked on 11 December 2026").waitFor();
+    await whole.getByText(/We check new apps together before they go on/).waitFor();
+    await whole.getByText(/look again 31 December 2026/).waitFor();
+    await page.emulateMedia({ media: "screen" });
+
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00Z"));
+    await page.reload();
+    await onlyChild.getByText("Got a new phone?").click();
+    await onlyChild.getByRole("button", { name: "Android phone" }).click();
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText(why).first().waitFor();
+    assert.equal(await whole.getByText(why).count(), 2);
+    await whole.getByText(/look again 31 December 2026/).waitFor();
+    await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
+    await page.emulateMedia({ media: "screen" });
+    await page.clock.setFixedTime(new Date("2026-12-31T12:00:00Z"));
+    await page.reload();
+    const review = week.getByRole("article").filter({ hasText: "first-phone agreement" });
+    await review.getByText(/Review due 31 December 2026/).waitFor();
+    await shot("7-review");
+    await review.getByText("Mark done").click();
+    assert.equal((await readSlices())["household-marks"].marks["agreement:p2"], "2026-12-31/1");
+    await printPack();
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
     await context.close();

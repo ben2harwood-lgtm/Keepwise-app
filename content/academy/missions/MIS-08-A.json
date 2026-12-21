@@ -12,7 +12,8 @@
       "mis-08-a-redact-and-recheck-copy"
     ],
     "behaviours": [
-      "Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose."
+      "Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose.",
+      "Tell a named person an if-then plan at a set time."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -33,7 +34,9 @@
         ],
         "region": "GB",
         "limits": [
-          "UK English offline exercise. No service or account required."
+          "UK English offline exercise. No service or account required.",
+          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Talk questions: What did you remove from the copy? What could still be in a real photo that this check cannot see?"
         ]
       }
     ],
@@ -113,9 +116,14 @@
       "id": "finish",
       "instruction": "Keep the optional fictional copy offline or discard it. Practice stops before any sharing.",
       "alternative": null
+    },
+    {
+      "id": "if-then-plan",
+      "instruction": "Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you posts a picture. Tell them your plan: “If I share a picture, then I check what the picture and the file details show before I send it.” Then ask them to say it back to you.",
+      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
     }
   ],
-  "expectedOutput": "A separate redacted fictional copy and a spoken or written check of the two details removed.",
+  "expectedOutput": "A separate redacted fictional copy and a spoken or written check of the two details removed. One if-then plan told to a named person at a set time.",
   "safeStop": "If the copy still includes a line you meant to remove, make a new copy and check again. If an editor might sync elsewhere, use paper. Keep real photos and files out of this activity.",
   "evidence": "read-reflect",
   "checkId": null,

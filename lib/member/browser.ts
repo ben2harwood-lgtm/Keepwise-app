@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import { SLICE, portableMap, readHouseholdMap } from "../household/state";
+import { checkMember, currentAccount } from "../household/browser-privacy";
+import { belongsToAccount, sealBackup } from "../household/backup";
 import { forgetTemporaryAnswers, readAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
@@ -16,6 +19,7 @@ function announce() {
 }
 
 export function readMember(schema: MemberSchema): MemberState {
+  checkMember();
   const storage = window.localStorage;
   const raw = storage.getItem(MEMBER_KEY);
   if (raw !== null && raw.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
@@ -40,6 +44,10 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
     progress: storedProgress === null ? emptyBackup().progress : JSON.parse(storedProgress),
   }, schema);
   if (!backup) throw new Error("Invalid saved choices");
+  if (backup.version === 2) {
+    const map = readHouseholdMap(backup.member.slices[SLICE]);
+    if (map) backup.member.slices[SLICE] = portableMap(map);
+  }
   return backup;
 }
 export function readBackup(schema: MemberSchema): MemberBackup {
@@ -55,6 +63,7 @@ function memberEntries(member: MemberState): StorageEntry[] {
   return entries;
 }
 function replaceEntries(entries: readonly StorageEntry[]): void {
+  checkMember();
   const storage = window.localStorage;
   const before = entries.map(([key]) => [key, storage.getItem(key)] as const);
   function write([key, value]: StorageEntry) {
@@ -73,6 +82,9 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
 export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
+  if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
+    throw new Error("Invalid backup account");
+  }
   replaceEntries([
     ...memberEntries(parsed.member),
     [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
@@ -95,19 +107,30 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
 export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
-  const url = URL.createObjectURL(new Blob([JSON.stringify(parsed, null, 2)], { type: "application/json" }));
+  const account = checkMember();
+  if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
+  // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
+  if (!account) return saveFile(JSON.stringify(parsed, null, 2));
+  return sealBackup(parsed).then((file) => {
+    if (currentAccount() !== account) throw new Error("Account changed");
+    saveFile(file);
+  });
+}
+function saveFile(file: string) {
+  const url = URL.createObjectURL(new Blob([file], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url; anchor.download = "household-choices.json"; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));
+  const [readError, setReadError] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
     const load = () => {
-      try { setState(readMember(schema)); setMessage(""); }
-      catch { setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
+      try { setState(readMember(schema)); setReadError(false); setMessage(""); }
+      catch { setState(emptyMember(schema)); setReadError(true); setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
       setReady(true);
     };
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
@@ -124,5 +147,5 @@ export function useMember(schema: MemberSchema) {
       return false;
     }
   }
-  return { state, ready, message, update };
+  return { state, ready, readError, message, update };
 }
