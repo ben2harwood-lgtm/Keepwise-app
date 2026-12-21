@@ -21287,6 +21287,22 @@
         "The first hour",
         "Find official help"
       ]
+    },
+    {
+      "id": "CLM-2400",
+      "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
+      "sources": [
+        "lib/academy/tracks.ts"
+      ],
+      "surfaces": [
+        "/academy/13-14"
+      ],
+      "kind": "sources",
+      "evidence": "ASA/CAP, Influencers' guide to making clear that ads are ads (2026 edition), https://www.asa.org.uk/resource/influencers-guide.html, read 18 Dec 2026: content that is advertising needs to be disclosed clearly. 'Many do, some don't' is an observation, not a figure.",
+      "scope": "Ages 13-14 academy activity 'Ad or opinion?' only. No statistic.",
+      "owner": "KW-EDU-K1",
+      "status": "pending-ben",
+      "withdrawWhen": "The ASA/CAP guidance changes, or the wording changes."
     }
   ]
 }
