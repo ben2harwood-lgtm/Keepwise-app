@@ -22150,7 +22150,7 @@
     },
     {
       "id": "CLM-9033",
-      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
+      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
       "sources": [
         "components/academy/SomethingReal.tsx"
       ],
@@ -22159,7 +22159,7 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the course script (PR 349, 5733b969) after Gemini passed it on 2026-12-21.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -22167,7 +22167,7 @@
     },
     {
       "id": "CLM-9034",
-      "wording": "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111. If someone is in danger now, call 999.",
+      "wording": "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Children can call Childline free on 0800 1111.",
       "sources": [
         "components/academy/SomethingReal.tsx"
       ],
@@ -22176,7 +22176,7 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the course script (PR 349, 5733b969) after Gemini passed it on 2026-12-21.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
