@@ -51,7 +51,7 @@ export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
           : <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setConfirm(true)}>Clear academy progress</button>}
       </p>
     </>}
-    {message && <p role="status" style={{ margin: "var(--kw-space-2) 0 0" }}>{started.length === 0 && message.startsWith("Saved") ? "Academy progress cleared from this browser." : message}</p>}
+    {message && <p role="status" style={{ margin: "var(--kw-space-2) 0 0" }}>{started.length === 0 && message.startsWith("Saved") && !message.startsWith("Saved choices could not") ? "Academy progress cleared from this browser." : message}</p>}
   </div>;
 }
 

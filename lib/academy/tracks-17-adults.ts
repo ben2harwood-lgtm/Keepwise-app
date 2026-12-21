@@ -6,7 +6,7 @@ import type { Activity } from "./tracks";
 /* ---------- Ages 17 to 18 ---------- */
 
 /** Shared adult note and return hook for the 17-18 track. The hook stores nothing: it is a prompt to say aloud. */
-const NOTE_17_18 = "For the adult: if they pick a wrong option, ask what made it look right, then say what is hard about it. Asking or calling someone is never wrong. Keep it light, and stop if it gets tense. Nothing here is stored.";
+const NOTE_17_18 = "For the adult: if they pick a wrong option, ask what made it look right, then say what is hard about it. Asking someone you trust for help is never wrong. Keep it light, and stop if it gets tense. Nothing here is stored.";
 const done17 = (mission: string, back: string, recall: string[] = []): Step => end(mission, [
   ...recall,
   "Say your if-then aloud to the adult before you finish, in your own words.",
@@ -29,7 +29,7 @@ export const AGES_17_18: Activity[] = [{
       "The check: see what you’re paying for, check who you’re paying, then pay. A hurry is a reason to slow down.",
     ] },
     { kind: "choice", title: "Your bank warns you", lead: "You’re about to pay a landlord whose agent gave you the account details. Your bank app shows a warning. What do you do?", cards: [{ from: "Bank app (made up)", text: "The account name doesn’t match the name you entered." }], options: [
-      hmm("Ring the number the landlord texted from, and ask if the name is right", "Asking someone is never wrong. This number came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
+      hmm("Ring the number the landlord texted from, and ask if the name is right", "Checking is a good idea, but not on this number. It came from the message, so the person who answers may not be the agent. Ring the agent’s number from their own website or app instead."),
       no("Send £1 first to see if it works", "A small payment can go through and still tell you nothing about who owns the account. Let the warning decide."),
       ok("Pause, and check the name with the agent’s own website or a number you found", "Yes. The warning is there for a reason. Wait for a name that matches."),
       no("Send it anyway, the name is probably just spelled differently on the account", "It might be. If you can’t tell, don’t guess with money. Check the name first."),
@@ -68,7 +68,7 @@ export const AGES_17_18: Activity[] = [{
   summary: "After this, you can spot what makes a ticket offer risky, find the official resale, and buy a spare ticket once you’ve checked it.",
   practice: [
     { kind: "choice", title: "Before you read on", lead: "First, from the last activity: what is your check before paying someone new? Say it, then try this. A gig you want has sold out and you see this post. What do you do?", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
-      no("DM fast, before someone else gets there first and the tickets are gone", "First to DM and bank transfer only push you to hurry and leave you no way back. Look for another way to buy."),
+      no("DM fast, before someone else gets there first and the tickets are gone", "“First to DM” pushes you to hurry, and money sent by bank transfer can be hard to get back. Look for another way to buy."),
       hmm("Ask for a screenshot of the tickets first", "Asking is fine. A screenshot can be copied or sold to several people. Look for the official route as well."),
       hmm("Check whether the seller’s account is new, or has other posts", "That’s a good clue to look at. A real-looking account can still be hacked or bought, so it can’t be the only check."),
       ok("Skip it, and use the event’s official resale instead", "Yes. Official resale is the route the event itself runs, so start there, even if there’s a small fee."),
@@ -280,7 +280,7 @@ export const ADULTS: Activity[] = [{
     { kind: "choice", title: "Grandma’s post", lead: "Your mum posts a photo of your 7-year-old in school uniform, with their full name, on a public page. You can’t control her account. What do you do?", options: [
       no("Message her: “Take that down now, it’s not your photo.”", "It may be hurtful, and she meant it kindly. Try again: thank her first, then explain."),
       ok("Thank her, and ask her to share with family only", "Yes. You keep it warm, and you give her something she can do. Offer to show her the setting."),
-      hmm("Say nothing, because it’s only family who’ll see it", "A public page isn’t only family. Say a gentle word, and offer to show her the setting."),
+      no("Say nothing, because it’s only family who’ll see it", "A public page isn’t only family. Say a gentle word, and offer to show her the setting."),
     ] },
     { kind: "choice", title: "“Please delete it”", lead: "Your 13-year-old says they hate a photo of them you posted years ago, and wants it gone. What do you do?", options: [
       hmm("Say you’ll think about it, and talk at the weekend", "That can sound like no. Give them a clear answer, and a time, so they know it’s being heard."),

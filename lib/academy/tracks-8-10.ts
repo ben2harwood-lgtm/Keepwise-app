@@ -56,7 +56,7 @@ export const AGES_8_10: Activity[] = [{
   practice: [
     { kind: "choice", title: "The hedgehog cake", lead: "Kit is made up. In a photo, Kit stands on the front step in school uniform, holding a cake shaped like a hedgehog. The school badge is clear. So is the big number 14 on the door. What could a stranger work out?", options: [
       hmm("Which school Kit goes to, because of the badge", "Yes, the badge can tell them that. There’s one more clue. Look behind Kit’s head."),
-      no("Only that Kit has a very funny cake", "The hedgehog does grab your eye first! Now look past it. What is on the jumper? What is on the door?"),
+      no("Only that Kit has a very funny cake", "The hedgehog does grab your eye first! Now look past it. What is on Kit’s uniform? What is on the door?"),
       ok("Kit’s school, and the number on Kit’s house", "Yes. You looked past the cake and found both clues. One clue is small. Two clues together tell people more."),
     ] },
     { kind: "read", title: "What you just did", body: [
@@ -95,7 +95,7 @@ export const AGES_8_10: Activity[] = [{
   summary: "After this, you can say no when a friend asks for your password. You can also tell the grown-up who helps you with it.",
   practice: [
     { kind: "choice", title: "At playtime", lead: "You’re stuck on a level with a giant angry duck. It has beaten you nine times. Your friend Jo wants to help. What do you say?", message: { from: "Jo, a friend (made up)", text: "Tell me your password and I’ll beat the duck for you tonight!" }, options: [
-      no("Tell Jo, because best friends share everything", "Jo sounds kind, and sharing crisps is great. A password is different. You can’t take it back once it’s told. How could Jo help without it?"),
+      no("Tell Jo, because best friends share everything", "Jo sounds kind, and sharing crisps is great. A password is different. Once someone knows it, they know it. How could Jo help without it?"),
       hmm("“I’ll ask my grown-up first”", "Asking is never wrong. You can also say no right now, all by yourself. What words could you use?"),
       ok("“No thanks, it’s private. Got any duck tips?”", "Yes. You kept your password private, and you kept your friend. Jo can still help you beat the duck."),
     ] },

@@ -209,7 +209,7 @@ export const AGES_11_12: Activity[] = [{
       no("Film it, so that Kai isn’t doing it all alone", "You want to be there for Kai. But a camera can push people to go on. What could you say to help Kai stop?"),
       hmm("Say “No thanks” and carry on walking home", "You said no, and that’s a big thing. Kai may still do it. What could you say to give Kai a way out too?"),
       no("Do it too, so that you can look out for each other", "You’re a loyal friend. But then two of you could get hurt. Use the first question. What could you do in its place?"),
-      ok("Say “I’m out. Don’t do it, Kai. Come and get chips”", "Yes. You said no, and you gave Kai an easy way to stop. If Kai won’t stop, move back and don’t film. If anyone is badly hurt or in danger now, call 999 first. Then get a grown-up right away."),
+      ok("Say “I’m out. Don’t do it, Kai. Come and get chips”", "Yes. You said no, and you gave Kai an easy way to stop. If Kai won’t stop, move back, don’t film, and get a grown-up. If anyone is badly hurt or in danger now, call 999 first, then get a grown-up."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Tell your grown-up the two questions. Then say no to a dare in your own voice. Make it short. A joke is fine. Then finish: “If someone dares me and I’m not sure, then I ...”", example: ["Example: “If someone dares me and I’m not sure, then I say ‘hang on’ and ask my two questions.”", "Example of a no: “Not for me. I’ll do the sock one, though.”"] },
     end("do one fun challenge that gets two good answers.", ["Recall: without scrolling up, say the two questions.", "Come back in a week and try the two questions on a new challenge. Nothing is stored."]),
@@ -249,7 +249,7 @@ export const AGES_11_12: Activity[] = [{
     ] },
     { kind: "choice", title: "Moon Drums", lead: "Now you need a drum beat for a science video. It will go on the class page. Your grown-up is out. You find this on Jo P’s own music page. What do you do?", cards: [{ from: "Jo P’s page (made up)", text: "Moon Drums. I made this! Free to use in school videos. Please say it’s by Jo P." }], options: [
       no("Leave it, because it’s wrong to use other people’s music", "It’s good that you care. But some people want to share. Read Jo’s page again. What does it say you can do?"),
-      hmm("Write to Jo P, and wait for a yes before you use it", "That’s polite, and never wrong. But look at the page once more. Has Jo said yes by now?"),
+      hmm("Write to Jo P, and wait for a yes before you use it", "That’s polite. But don’t message someone you don’t know without a grown-up. Look at the page once more. Has Jo said yes by now?"),
       no("Use it with no name, because the page says it’s free", "You’re right that you can use it. Jo asks for one thing back. Read the last line. What is it?"),
       ok("Use it, and put “Moon Drums by Jo P” in the video", "Yes. You know who made it, you know you may use it, and you said whose it is. That’s all three."),
     ] },

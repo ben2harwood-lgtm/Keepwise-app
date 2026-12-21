@@ -31,7 +31,7 @@ export const L2_ADULTS: Activity[] = [{
       "Some accounts offer a passkey. NCSC says passkeys are an easier and more secure way to sign in than passwords.",
     ] },
     { kind: "choice", title: "A computer other people use", lead: "Sam is on a shared family computer. Everyone uses the same profile. The browser asks: “Save this password?”", options: [
-      ok("Choose not to save, then sign in later from a device only Sam can open", "Yes. Saving on a profile others can open could let them in."),
+      ok("Choose not to save, then sign in later from a device only Sam can open", "Yes. Saving on a profile others can open could let them in. If you’ve already signed in here, sign out before you leave the computer."),
       no("Save it, because it will be quicker next time and nobody else is likely to look at the saved list", "Quicker, but anyone who opens that profile could use it. Say no to the offer, then sign in from a device you control."),
       hmm("Ask whoever owns the computer if Sam can have a separate profile", "A good idea for next time. For today, choose not to save."),
     ] },
@@ -72,7 +72,7 @@ export const L2_ADULTS: Activity[] = [{
       no("Ask a helper online who says they can get her back into the account if she shares a few details", "Anyone who offers to get into an account for you may be after it. Use the provider’s own recovery steps."),
     ] },
     { kind: "choice", title: "A different device", lead: "Priya’s brother has a work laptop. His IT team looks after it, and it asks for an update. He wants to just follow Priya’s steps.", options: [
-      no("Follow Priya’s steps, because laptops are all much the same", "Work devices have their own rules and may be managed. Follow the steps for your own device, not hers."),
+      no("Follow Priya’s steps, because laptops are all much the same", "Work devices have their own rules and may be managed. Try again: ask the people who look after this laptop."),
       hmm("Leave it alone, because the IT team will sort it out", "They may do. Some updates wait for the person to restart or say yes, though. One message to the team would tell him."),
       ok("Ask the IT team, who manage that laptop and its updates", "Yes. Asking is never wrong, and here it is the right route."),
     ] },

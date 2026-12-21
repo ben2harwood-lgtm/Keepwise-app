@@ -52,7 +52,7 @@ export const AGES_13_14: Activity[] = [{
   practice: [
     { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re at a friend’s house now. It has your messages, photos and the codes for your accounts. What do you do first?", options: [
       hmm("Ring your number from your friend’s phone", "Worth a try, but lock it first. Someone could open it before they answer. Then ring."),
-      no("Sign in to your accounts on the first computer you can find, to check for messages", "Another person’s device can keep your sign-in. Use your own settings or a device you trust to find and lock the phone."),
+      no("Sign in to your accounts on the first computer you can find, to check for messages", "Another person’s device can keep your sign-in. Use another device of your own, or one you trust, to find and lock the phone."),
       hmm("Wait a day to see if someone hands it in, since buses often send things to lost property", "It might turn up. In the meantime it can still open your accounts, so lock it."),
       ok("Use a device you trust to lock or find it with Find My or Find Hub, then tell your adult", "Yes. Lock first, then look for it. Your adult can help you ring the bus company and your mobile provider."),
     ] },
@@ -94,7 +94,7 @@ export const AGES_13_14: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Even disappearing messages can be screenshotted. Once something is shared on, you can’t control where it goes.",
       "The rule: ask who it was written for before you pass it on. That’s true for messages, photos and voice notes.",
-      "Asking for help is different. If a message worries you, show it to an adult you trust on your own phone. That isn’t spreading it.",
+      "Asking for help is different. If the words in a message worry you, show them to an adult you trust on your own phone. That isn’t spreading it. If there’s a private picture or video of someone, don’t show it or send it on. Tell the adult what happened instead.",
     ] },
     { kind: "choice", title: "When your close friend sends it to you", lead: "Your best friend sends you a screenshot from a group chat you’re not in.", message: { from: "Your best friend (made up)", text: "look what Alex said about you!! 😳 should I send this round?" }, options: [
       hmm("Say nothing back for now, and try to work out why Alex would say that about you", "Taking time is a good start. Your friend is still waiting to send it round. What do you want to tell them?"),
@@ -108,7 +108,7 @@ export const AGES_13_14: Activity[] = [{
       ok("Take it down, say sorry, and ask people not to pass it on", "Yes. You can’t undo it all. You can still limit it."),
       hmm("Ask a grown-up to get it removed", "Asking is never wrong. Here you can take it down yourself first, and an adult can help if it spreads."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I ask the person it’s about before I pass it on.”"] },
+    { kind: "say", title: "Teach it back", prompt: "Teen, explain to your adult what you’d do before sharing a message or photo that isn’t just yours. Then finish: “If a message or photo isn’t mine, then I ...”", example: ["Example: “If a message or photo isn’t mine, then I don’t pass it on unless the person who wrote or took it, and anyone in it, says yes.”"] },
     end("check who can see your stories and posts.", ["Recall: without scrolling up, say the question to ask before you pass something on.", "Come back in a week and name one time you stopped before you forwarded something. Nothing is stored."]),
   ],
   mission: { title: "Who sees your posts", steps: [
@@ -199,7 +199,7 @@ export const AGES_13_14: Activity[] = [{
     "Agree what you’ll say if a comment pushes you, such as “no, not doing that”. Then agree who you’d tell.",
     "Agree one if-then: “If I’m about to go live, then I check who can watch, what they’ll see and hear, and how I’ll stop.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
-  talk: ["What makes it hard to stop when people are watching?", "How would you like a friend to ask before you’re in their video?", "Adult: if your teen tells you a live went wrong, say “thanks for telling me, what would help now?” Don’t ask to see it straight away. Stop if it turns into a telling-off."],
+  talk: ["What makes it hard to stop when people are watching?", "How would you like a friend to ask before you’re in their video?", "Adult: if your teen tells you a live went wrong, say “thanks for telling me, what would help now?” Don’t ask to see it, or any recording of it. Stop if it turns into a telling-off."],
 }];
 
 /* ---------- Ages 15 to 16 ---------- */
@@ -333,7 +333,7 @@ export const AGES_15_16: Activity[] = [{
       hmm("Stop replying and let the message sit", "That’s a fair choice. Add one step: report the message in the app so others are warned."),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "Selling old clothes or buying a second-hand console is normal. Many problems start when someone moves the deal off the app.",
+      "Selling old clothes or buying a second-hand console is normal. Some marketplace apps are for over-18s, so check the age rule first. If you’re under it, only buy or sell with an adult, through their account, and only if the app allows that. Many problems start when someone moves the deal off the app.",
       "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t. The rule: payment and chat stay in the app.",
     ] },
     { kind: "choice", title: "A bargain", lead: "A console is half the usual price. The seller wants payment first, by bank transfer. What do you do?", options: [
@@ -357,7 +357,7 @@ export const AGES_15_16: Activity[] = [{
     end("check the buyer and seller help on the app you use.", ["Recall: without scrolling up, say how you check a payment is real in the app, and how you check a bank transfer.", "Come back in a week and say both checks again, before your next sale. Nothing is stored.", "Adult alongside: if they pick a wrong option, say what makes it hard, then ask what they’d check next. Keep it light. Stop if it gets long, and carry on another day."]),
   ],
   mission: { title: "Know your app’s help", steps: [
-    "Pick a day this week and an adult you trust. Open the help pages of the marketplace you use, and find what help you get if you pay in the app.",
+    "Pick a day this week and an adult you trust. Look up a marketplace app’s age rule together. If you’re under it, use the app only with an adult, through their account, and only if the app allows that. Then find what help a buyer gets for paying in the app.",
     "Agree two things with them: an amount you’ll always check together first, and that an adult is there if anyone meets you to buy or sell.",
     "If you sell through the app’s checkout, check that the order shows as paid in the app before you post the item.",
     "If a buyer pays you directly by bank transfer, check that the money has arrived in your own bank account before you hand over the item.",
@@ -382,7 +382,7 @@ export const AGES_15_16: Activity[] = [{
     ] },
     { kind: "choice", title: "Nobody’s home yet", lead: "Another evening, another post. This one shows your school and the time you walk home. You’ve saved it and reported it, and the app says it will take a look. The adult you live with is at work until midnight. What now?", options: [
       no("Leave it there, because you’ve reported it and the app will sort it out", "You’ve done two good things. The post may still be up tomorrow, when you walk home. Who needs to know before then?"),
-      ok("Call another adult you trust, and plan tomorrow’s journey", "Yes. The app deals with the post. A person can help with tomorrow, and with telling the school."),
+      ok("Call another adult you trust, and plan tomorrow’s journey", "Yes. You’ve asked the app to act on the post. A person can help with tomorrow, and with telling the school."),
       hmm("Wait up and tell the adult at home when they get in", "They do need to know. Midnight is a long time to carry this alone. Who else could you ring now?"),
       no("Post a different school and time in the comments, to throw people off", "It’s a clever idea, but it keeps the post busy, and could send people to someone else. Think about who can help you offline."),
     ] },

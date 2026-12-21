@@ -22,7 +22,7 @@ export function PaperActivity({ title, steps }: { title: string; steps: readonly
       {step.kind === "choice" && <>
         {step.lead && <p>{step.lead}</p>}
         {[...(step.message ? [step.message] : []), ...(step.cards ?? [])].map((m, j) =>
-          <blockquote key={j} className={styles.message}><strong>{m.from}</strong> (made up): {m.text}</blockquote>)}
+          <blockquote key={j} className={styles.message}><strong>{m.from}</strong>{m.from.endsWith("(made up)") ? "" : " (made up)"}: {m.text}</blockquote>)}
         <ul>{step.options.map((o) => <li key={o.label}>{o.label}</li>)}</ul>
       </>}
       {step.kind === "say" && <p>{step.prompt}</p>}
