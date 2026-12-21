@@ -40,7 +40,7 @@
     }
   ],
   "uncertainty": "The refund figure counts money, not people, and only eligible claims. It can't tell you your own chance of getting money back.",
-  "implication": "If you've paid a scammer, contact your bank now using the number on your card, even if some time has passed, and report it.",
+  "implication": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account. Then report it.",
   "evidence": [
     {
       "claims": [
@@ -90,7 +90,7 @@
     ]
   },
   "wedDo": {
-    "text": "Stop when a message rushes you, hang up and call back on a number you already have, and call your bank as soon as you can if money has gone.",
+    "text": "Stop when a message rushes you, hang up and call back on a number you already have, and if money has gone, call your bank or card provider now on the number on your card or statement.",
     "why": "The regulator says to report as soon as possible, and you can still claim up to 13 months after the last payment."
   },
   "changeMind": "Evidence that warnings or payment delays at banks cut real losses, which would change what we suggest families ask their bank for.",
