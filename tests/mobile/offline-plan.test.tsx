@@ -1,4 +1,5 @@
 // A4: "Saved on this phone" and the offline note on the household plan, and the app's worker registration.
+import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -220,7 +221,7 @@ it("in the app, Help and every /emergency link open the bundled contacts; other 
   const openEmergency = vi.fn(async () => {});
   const { emergencyClick } = await import("@/components/StoreTabs");
   const click = (href: string | null, fields: object = {}) => {
-    const event = { button: 0, defaultPrevented: false, preventDefault: vi.fn(), ...fields,
+    const event = { button: 0, defaultPrevented: false, preventDefault: vi.fn(), stopPropagation: vi.fn(), ...fields,
       target: new FakeElement(href === null ? null : new FakeAnchor(new URL(href, origin).href)) };
     emergencyClick(event as unknown as MouseEvent);
     return event.preventDefault;
@@ -231,8 +232,58 @@ it("in the app, Help and every /emergency link open the bundled contacts; other 
   for (const href of ["/emergency?from=x", "/emergency-extra", "/first-hour", "https://elsewhere.test/emergency", null]) {
     expect(click(href), String(href)).not.toHaveBeenCalled();
   }
-  expect(click("/emergency", { defaultPrevented: true })).not.toHaveBeenCalled(); // The Help tab's own handler ran.
+  expect(click("/emergency", { defaultPrevented: true })).not.toHaveBeenCalled(); // Already handled.
+  for (const key of ["metaKey", "ctrlKey", "shiftKey", "altKey"]) expect(click("/emergency", { [key]: true }), key).not.toHaveBeenCalled();
   appWindow({}); // An older app without the native method keeps the website page.
   expect(click("/emergency")).not.toHaveBeenCalled();
   expect(openEmergency).toHaveBeenCalledTimes(3);
+});
+
+it("registers emergency routing in the capture phase, ahead of the website's Link, and stops the click there", async () => {
+  const source = readFileSync("components/StoreTabs.tsx", "utf8");
+  expect(source).toMatch(/document\.addEventListener\("click", emergencyClick, true\)/);
+  expect(source).toMatch(/document\.removeEventListener\("click", emergencyClick, true\)/);
+  expect(source).toMatch(/event\.stopPropagation\(\);\s*void openEmergency\(event\)/);
+});
+
+it("offline, the Plan tab opens the saved household plan instead of the family dashboard", async () => {
+  const { openPlan } = await import("@/components/StoreTabs");
+  const assign = vi.fn();
+  for (const [onLine, opened] of [[false, true], [true, false], [undefined, false]] as const) {
+    assign.mockClear();
+    vi.stubGlobal("navigator", { onLine });
+    vi.stubGlobal("window", { location: { assign } });
+    const event = { preventDefault: vi.fn() };
+    openPlan(event);
+    expect(event.preventDefault).toHaveBeenCalledTimes(opened ? 1 : 0);
+    expect(assign.mock.calls).toEqual(opened ? [["/library/household"]] : []);
+  }
+  expect(readFileSync("components/StoreTabs.tsx", "utf8")).toMatch(/label === "Plan" \? openPlan/);
+});
+
+it("app rollback: with the app flag off, the app drops the worker and its copies and tells the home no plan is saved", async () => {
+  const { OfflineReading } = await import("@/components/OfflineReading");
+  const unregister = vi.fn(async () => true);
+  const { register, serviceWorker } = serviceWorkers();
+  const registrations = [{ active: { scriptURL: origin + "/kw-offline.js" }, unregister }];
+  vi.stubGlobal("navigator", { userAgent: APP, serviceWorker: Object.assign(serviceWorker, { getRegistrations: async () => registrations }) });
+  vi.stubGlobal("location", new URL(origin + "/library/household"));
+  const names = ["kw-offline-app-v1", "someone-else"];
+  const match = vi.fn(async () => new Response("plan")); // Still there until the worker is retired.
+  vi.stubGlobal("caches", { match, keys: async () => [...names], delete: vi.fn(async (name: string) => names.splice(names.indexOf(name), 1).length > 0) });
+  const setPlanSaved = vi.fn(async () => {});
+  appWindow({ setPlanSaved });
+  // Even while the web flag is still on.
+  renderToStaticMarkup(<OfflineReading web={true} app={[]} />);
+  await vi.waitFor(() => expect(names).toEqual(["someone-else"]));
+  expect(unregister).toHaveBeenCalled();
+  expect(register).not.toHaveBeenCalled();
+  await vi.waitFor(() => expect(setPlanSaved).toHaveBeenCalledWith({ saved: false }));
+  expect(setPlanSaved).not.toHaveBeenCalledWith({ saved: true });
+});
+
+it("renders the worker component in every build, so either rollback reaches devices that installed it", () => {
+  const layout = readFileSync("app/layout.tsx", "utf8");
+  expect(layout).toMatch(/\n\s*<OfflineReading web=\{pwaEnabled\(\)\} app=\{appOffline\(\)\} \/>/);
+  expect(layout).not.toMatch(/&&\s*<OfflineReading/);
 });

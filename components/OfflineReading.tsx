@@ -12,7 +12,7 @@ import { isStoreApp } from "../lib/store-app";
 const PLAN = "/library/household";
 const APP_CACHE = "kw-offline-app-v1";
 
-async function retireWebWorker() {
+async function retireWorker() {
   try {
     const registrations = await navigator.serviceWorker.getRegistrations();
     const ours = registrations.filter(registration => [registration.active, registration.waiting, registration.installing]
@@ -28,12 +28,12 @@ async function retireWebWorker() {
 
 type PlanBridge = { setPlanSaved?: (options: { saved: boolean }) => Promise<void> };
 
-async function reportPlanSaved() {
+async function reportPlanSaved(kept: boolean) {
   const bridge = (window as Window & { Capacitor?: { Plugins?: { StoreRules?: PlanBridge } } }).Capacitor?.Plugins?.StoreRules;
   if (typeof bridge?.setPlanSaved !== "function") return;
   let saved = false;
   try {
-    saved = typeof caches !== "undefined" &&
+    saved = kept && typeof caches !== "undefined" &&
       !!(await caches.match(location.origin + PLAN, { cacheName: APP_CACHE }));
   } catch { /* Unknown means no. */ }
   try {
@@ -48,20 +48,22 @@ export function OfflineReading({ web = true, app = [] }: { web?: boolean; app?: 
     const inApp = isStoreApp(navigator.userAgent);
     // Web rollback (KW161): with the web flag off, a browser that installed the worker earlier drops it,
     // even while the app flag keeps the worker script live for the apps.
-    if (!inApp && !web) {
-      void retireWebWorker();
+    // Likewise inside the app with the app flag off (KEEPWISE_APP_OFFLINE rollback), even while the web flag is on.
+    if (inApp ? !app.length : !web) {
+      void retireWorker();
       return;
     }
-    if (inApp && !app.length) return;
     void navigator.serviceWorker.register(workerPath, { scope: "/", updateViaCache: "none" })
       .catch(() => { /* Online reading still works without service workers. */ });
   }, [web, app.length]);
 
   // A4: tell the app whether a saved plan exists, so its home keeps the Plan link live offline only then.
   useEffect(() => {
-    if (!isStoreApp(navigator.userAgent) || !app.includes(PLAN)) return;
+    // Always in the app, flags on or off, so a rollback also turns the home's offline Plan link off.
+    if (!isStoreApp(navigator.userAgent)) return;
     let stop = false;
-    const report = () => { if (!stop) void reportPlanSaved(); };
+    const kept = app.includes(PLAN);
+    const report = () => { if (!stop) void reportPlanSaved(kept); };
     report();
     const later = window.setTimeout(report, 5_000); // After this visit's save has had time to finish.
     return () => {

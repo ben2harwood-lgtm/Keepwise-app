@@ -38,15 +38,18 @@
 
   window.addEventListener("online", updateConnection);
   window.addEventListener("offline", updateConnection);
-  window.addEventListener("pageshow", updateConnection);
+  // On return the saved plan is asked about again (sign-out elsewhere may have removed it).
+  window.addEventListener("pageshow", function () { updateConnection(); askPlanSaved(); });
   updateConnection();
   var rules = planOffline && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StoreRules;
-  if (rules && typeof rules.planSaved === "function") {
+  function askPlanSaved() {
+    if (!rules || typeof rules.planSaved !== "function") return;
     Promise.resolve().then(function () { return rules.planSaved(); }).then(function (result) {
       planSaved = !!result && result.saved === true;
       updateConnection();
-    }, function () { /* Unknown: the Plan link stays offline-disabled. */ });
+    }, function () { planSaved = false; updateConnection(); });
   }
+  askPlanSaved();
   if (!document.getElementById("checker-soon-note")) return; // Everything below is home-only.
 
   // Keep the form out of the OFF document, even before scripts run.

@@ -187,3 +187,35 @@ it("retires the worker and its copies when the build turns the flag off", async 
   expect(w.unregister).toHaveBeenCalled();
   expect(w.listeners.has("fetch")).toBe(false);
 });
+
+it("removes every app copy when any kept page is refused, and on membership changes", async () => {
+  const filled = async () => {
+    const w = await worker();
+    await w.saveApp(household);
+    await w.saveApp(pack);
+    expect(w.entries("kw-offline-app-v1")).toEqual(expect.arrayContaining([household, pack, chunk]));
+    return w;
+  };
+  // A refused save of one page (the library redirect after membership ends).
+  let w = await filled();
+  w.network.mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: "/library" } }));
+  await w.saveApp(pack);
+  expect(w.entries("kw-offline-app-v1")).toEqual([]);
+  // A redirected connected visit to the other page.
+  w = await filled();
+  w.network.mockResolvedValueOnce(Object.defineProperty(html("Library"), "redirected", { value: true }));
+  await (await w.fetchEvent(household).result);
+  expect(w.entries("kw-offline-app-v1")).toEqual([]);
+  // Refund, ending now or leaving a household on Account: the POST itself is left to the browser.
+  for (const path of ["/api/account/membership", "/api/account/refund", "/api/account/household"]) {
+    w = await filled();
+    const change = w.fetchEvent(path, "POST", "cors");
+    expect(change.result).toBeUndefined();
+    await change.done;
+    expect(w.entries("kw-offline-app-v1"), path).toEqual([]);
+  }
+  // Other posts leave the copies alone.
+  w = await filled();
+  await w.fetchEvent("/api/notices/choices", "POST", "cors").done;
+  expect(w.entries("kw-offline-app-v1")).toContain(household);
+});
