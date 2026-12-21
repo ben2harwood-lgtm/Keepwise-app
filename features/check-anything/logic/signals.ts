@@ -84,10 +84,10 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "asks-for-details", level: "warning", pattern: new RegExp(String.raw`\bwe need your (?:credit |debit |bank )?card\b|\bwhat school do (?:u|you) go to\b`, "gi") },
   { id: "asks-to-click", level: "warning", pattern: new RegExp(String.raw`\benable (?:macros|editing|content)\b`, "gi") },
   // Pictures asked of a young person, and moves to a private place.
-  { id: "asks-for-images", level: "warning", pattern: new RegExp(String.raw`\b(?:send|swap|share|show)\b${near(8)}\b(?:pics?|photos?|pictures?|selfies?|vids?|videos?)\b${near(14)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bswap (?:pics|photos|nudes)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b`, "gi") },
+  { id: "asks-for-images", level: "warning", pattern: new RegExp(String.raw`\b(?:send|swap|share|show)\b${near(8)}\b(?:pics?|photos?|pictures?|selfies?|vids?|videos?)\b${near(14)}\b(?:(?:of|with) (?:u|you|yourself)\b|(?:of|in) (?:ur|your) (?:body|face|legs|feet|bum|chest|belly|uniform|pe kit|swimsuit|swimwear|underwear|bikini|pyjamas|pjs|bed|bedroom|room|outfit|self)\b)|\bswap (?:pics|photos|nudes)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b`, "gi") },
   { id: "moves-to-private-chat", level: "warning", pattern: new RegExp(String.raw`\bnot on here\b${near(30)}\b(?:add|dm|message|text) me\b|\bmeet me\b${near(30)}\b(?:after school|at the park|alone|tonight)\b`, "gi") },
   // An approach that looks like grooming. It is a warning for anyone, with its own calm wording and route to a trusted adult.
-  { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\bdon'?t (?:bring|tell|show)\b${near(25)}\b(?:ur|your|my) (?:mum|mom|mam|dad|parents?)\b|\b(?:keep|stay) this (?:our |a )?(?:little )?(?:secret|between us)\b|\bour (?:little )?secret\b|\bdon'?t show anyone\b|\bsend me (?:a |some )?(?:pic|pics|photo|photos|picture|selfie)s?\b${near(12)}\b(?:of|with) (?:u|you|yourself|ur|your)\b|\bselfie holding (?:your|ur) (?:id|passport|licence)\b|\bwhat school do (?:u|you) go to\b|\bmeet me\b${near(30)}\b(?:after school|at the park)\b|\bi'?m (?:1[0-7]) (?:as well|too)\b|\bi'?ll give (?:u|you) (?:a )?(?:vape|£\d+|money|cash)\b`, "gi") },
+  { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\bdon'?t (?:bring|tell|show)\b${near(25)}\b(?:ur|your|my) (?:mum|mom|mam|dad|parents?)\b|\b(?:keep|stay) this (?:our |a )?(?:little )?(?:secret|between us)\b|\bour (?:little )?secret\b|\bdon'?t show anyone\b|\bsend me (?:a |some )?(?:pic|pics|photo|photos|picture|selfie)s?\b${near(12)}\b(?:(?:of|with) (?:u|you|yourself)\b|(?:of|in) (?:ur|your) (?:body|face|legs|feet|bum|chest|belly|uniform|pe kit|swimsuit|swimwear|underwear|bikini|pyjamas|pjs|bed|bedroom|room|outfit|self)\b)|\bselfie holding (?:your|ur) (?:id|passport|licence)\b|\bwhat school do (?:u|you) go to\b|\bmeet me\b${near(30)}\b(?:after school|at the park)\b|\bi'?m (?:1[0-7]) (?:as well|too)\b|\bi'?ll give (?:u|you) (?:a )?(?:vape|£\d+|money|cash)\b`, "gi") },
   // Grooming-style wording in general: secrecy from family or others, being collected, a young person alone, cameras, pictures, gifts.
   { id: "adult-approach", level: "warning", pattern: new RegExp(String.raw`\b(?:no ?one|nobody|no ?1|they|your (?:mum|dad|parents)) (?:needs?|has|have|need|don'?t need|doesn'?t need|dont need) to know\b|\b(?:stay|keep|be) (?:quiet|hidden|secret)\b|\bkeep (?:us|this|it|me|our chat)\b${near(10)}\b(?:hidden|secret|quiet|private|between us)\b|\bit'?s (?:just )?between us\b|\bbut it'?s secret\b|\bdelete (?:it|this|our chat|the chat|these)\b${near(8)}\b(?:after|when|once)\b|\bdon'?t tell\b${near(6)}\b(?:any ?(?:one|1|body)|coach|teacher|mum|mom|dad|parents|friends)\b|\b(?:parents?|mum|dad|mom|your folks)\b${near(14)}\b(?:are out|is out|go to bed|are away|aren'?t (?:in|home)|won'?t be (?:in|home)|asleep|working late)\b|\bwhat time (?:do|does) (?:ur|your) (?:mum|dad|parents?)\b|\bpick (?:you|u) up\b${near(25)}\b(?:school|training|practice)\b${near(40)}\b(?:no ?one|tell|secret|quiet|don'?t|nobody)\b|\btell no ?(?:one|body)\b|\bwait (?:round|around|by|behind)\b|\bcome to my (?:car|house|place|flat)\b|\b(?:behind|round the back of) the (?:cinema|shops|school|park)\b|\bturn on (?:ur|your) (?:cam|camera|webcam)\b|\b(?:pic|photo|picture|snap)s? (?:of u |of you )?without (?:ur|your|any)\b|\bhow old (?:r|are) (?:u|you)\b|\b(?:i|we) like(?:s)? younger\b|\bsend (?:me )?(?:a )?(?:snap|selfie|pic|photo)\b${near(14)}\b(?:uniform|pe kit|swimming|bikini|bed|bath)\b|\bwon'?t tell anyone\b|\b(?:i'?ll|i will) (?:buy|get|give) (?:u|you) (?:a )?(?:new )?(?:phone|vape|vapes|lift|present|gift)\b|\bparents? (?:wouldn'?t|won'?t|don'?t) understand\b|\bswitch to (?:telegram|snap|snapchat|kik|whatsapp|discord)\b${near(30)}\b(?:private|secret|hidden)\b|\bearn (?:robux|v-?bucks|money)\b${near(20)}\b(?:model|photos|pics)\b|\bsend (?:some )?(?:photos|pics)\b${near(14)}\b(?:privately|private)\b|\bwe are special\b|\b(?:ur|you'?re|you are|i'?m|im) (?:1[0-7]|twelve|thirteen|fourteen|fifteen|sixteen)\b${near(30)}\b(?:i like|ok|fine|so)\b`, "gi") },
   // Codes in fuller and sloppier words.
@@ -152,6 +152,23 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
 ];
 
 // "I'll transfer £20 tonight" or "I'll enter the gate code when we arrive" is the writer acting, not an ask.
+/**
+ * Everyday family and school wording that grooming also uses ("from your parents", "I'll pick you up tonight", "wait by
+ * the gates", "something for you", "send your address", "I'll drop by"). On its own it is an ordinary message, so it
+ * counts as an approach only beside a grooming cue elsewhere in the message: secrecy, age, being alone, pictures or a
+ * private app (Neon review, PR 312 finding 8).
+ */
+const EVERYDAY_APPROACH = /^(?:from (?:your |ur )?(?:parents|mum|dad|mom)|wait (?:round|around|by|behind)|(?:parents?|mum|dad|mom|your folks)\b.*\b(?:are out|is out|go to bed|are away|aren'?t (?:in|home)|won'?t be (?:in|home)|asleep|working late)|(?:i'?ll|i will) (?:buy|get|give) (?:u|you) (?:a )?(?:new )?(?:phone|lift|present|gift)|somethin(?:g)? (?:4|for) (?:u|you)|(?:pick (?:you|u) up|collect (?:you|u))\b.*\btonight|send (?:ur|your) address|i'?ll drop by|chat privately|send (?:you |a |an )?(?:a )?(?:taxi|uber|cab))$/i;
+const GROOMING_CONTEXT = /\b(?:secrets?|between us|don'?t (?:tell|show|bring)|tell no|no ?one|nobody|no ?1|keep (?:this|it|us|quiet)|(?:stay|be) quiet|hide|hidden|delete|alone|how old|(?:ur|your|my) age|(?:i'?m|im|ur|you'?re|you are|aged?) (?:1[0-7]|twelve|thirteen|fourteen|fifteen|sixteen)|year (?:[7-9]|1[0-3])|young(?:er)?|mature|special to me|private(?:ly)?|snap(?:chat)?|telegram|kik|discord|cam|webcam|pics?|photos?|selfies?|nudes?|vape|my (?:car|house|place|flat)|parents? (?:home|out|away)|(?:mum|dad) (?:is |'s )?out|robux|v-?bucks|babe|(?:what'?s|whats|send|give me) (?:ur|your) address|come (?:to|round|over to) (?:ur|your) (?:house|place)|in (?:ur|your) (?:town|area))\b/i;
+function everydayApproach(text: string, start: number, matched: string): boolean {
+  if (!EVERYDAY_APPROACH.test(matched)) return false;
+  const rest = text.slice(0, start) + " ".repeat(matched.length) + text.slice(start + matched.length);
+  return !GROOMING_CONTEXT.test(rest);
+}
+// "Your appointment is Tue at 2pm. Call us to cancel if you can't attend" and a bank's "if you didn't authorise this,
+// call the number on the back of your card" are the genuine calls, not a call-back lure (Neon review, PR 312 finding 8).
+const GENUINE_CALL = /\b(?:appointment|booking|reservation|can'?t (?:attend|make it|come))\b|\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b/i;
+
 const SELF_ASKS: SignalId[] = ["asks-for-money", "asks-for-code", "asks-for-details", "remote-access"];
 // Everyday codes that aren't security codes: WiFi, doors, dress codes, discounts, postcodes.
 export const EVERYDAY_CODE = /\b(?:wi-?fi|router|door|gate|alarm|dress|discount|promo|voucher|post|area|zip) (?:password|code)\b|\b(?:netflix|disney\+?|spotify|prime video|iplayer|now tv|sky go|youtube premium) password\b|\bpassword for (?:the )?(?:netflix|disney\+?|spotify|prime video|iplayer|now tv|sky go|youtube premium)\b|\b(?:password|code) for (?:the |your )?(?:wi-?fi|router|front door|door|gate|alarm|\d+% off|discount)\b|\bpostcode\b/gi;
@@ -226,13 +243,22 @@ export function findSignals(input: string): Signal[] {
         scan.lastIndex = start + 1;
         continue;
       }
+      if (id === "adult-approach" && everydayApproach(text, start, match[0])) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
+      if (id === "asks-to-click" && level === "warning" && /^(?:call|if you didn)/i.test(match[0]) && GENUINE_CALL.test(text)) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
       // "Don't tell mum, I got her a birthday present" is a surprise, not secrecy about a person.
       if (id === "adult-approach" && /^don'?t tell/i.test(match[0]) && /\b(?:surprise|birthday|present|gift|party|christmas|card for)\b/i.test(sentenceAround(text, start)) && !/\b(?:meet|pic|photo|selfie|snap|cam)\b/i.test(text)) {
         scan.lastIndex = start + 1;
         continue;
       }
-      // "enter the code printed on the proof card" is a code already in your hands, not one you were sent.
-      if (id === "asks-for-code" && /\b(?:printed|written|shown) on (?:the |your |a )?(?:proof|card|voucher|ticket|leaflet|letter|label|back|bottom|box)/i.test(sentenceAround(text, start))) {
+      // "enter the code printed on the proof card" is a code already in your hands, not one you were sent. Only when you
+      // type it in yourself: "send me the code shown on the back of the card" hands it over (Neon review, PR 312 finding 6).
+      if (id === "asks-for-code" && /^(?:enter|type|use|input|key in)\b/i.test(match[0]) && /\b(?:printed|written|shown) on (?:the |your |a )?(?:proof|card|voucher|ticket|leaflet|letter|label|back|bottom|box)/i.test(sentenceAround(text, start))) {
         scan.lastIndex = start + 1;
         continue;
       }
