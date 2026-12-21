@@ -5,14 +5,14 @@ import { getGuides, type Guide } from "../guides";
  * between real checks against its official sources before it is due a recheck. "Checked" means a person or agent
  * opened the listed official pages and compared every step, not that the file was edited.
  *
- * Windows (Team 10 decision, 7 Dec 2026): app and device menus and scam patterns move often, so 90 days; AI apps
- * change fastest, so 60; family habit guides rest on slower-moving official advice, so 180.
+ * Windows (Team 10 decision, 7 Dec 2026; family guides capped at 90 by the 10/10 standard U11, Astra round 6 B4):
+ * app and device menus and scam patterns move often, so 90 days; AI apps change fastest, so 60; family guides 90.
  */
 export const FRESHNESS_DAYS: Record<string, number> = {
   "Setup guide": 90,
   "Scam guide": 90,
   "AI guide": 60,
-  "Family guide": 180,
+  "Family guide": 90,
 };
 export const DEFAULT_FRESHNESS_DAYS = 90;
 
@@ -44,11 +44,16 @@ export function windowFor(kind: string): number {
   return FRESHNESS_DAYS[kind] ?? DEFAULT_FRESHNESS_DAYS;
 }
 
-export function guideFreshness(guide: Pick<Guide, "slug" | "title" | "kind" | "updatedAt">, today: string): GuideFreshness {
+/**
+ * Freshness counts only a recorded full source check (`sourcesCheckedOn`). An edit date or a single dated link
+ * never stands in for it: with none recorded the state is "unknown" (Astra round 5, B7).
+ */
+export function guideFreshness(guide: Pick<Guide, "slug" | "title" | "kind" | "sourcesCheckedOn">, today: string): GuideFreshness {
   const windowDays = windowFor(guide.kind);
-  const checked = guide.updatedAt ? parseDay(guide.updatedAt) : null;
+  const checked = guide.sourcesCheckedOn ? parseDay(guide.sourcesCheckedOn) : null;
   const now = parseDay(today);
-  if (checked === null || now === null) {
+  // A check dated in the future is not a recorded check.
+  if (checked === null || now === null || checked > now) {
     return { slug: guide.slug, title: guide.title, kind: guide.kind, checkedOn: null, windowDays, dueOn: null, state: "unknown" };
   }
   const due = checked + windowDays * DAY_MS;
@@ -67,6 +72,8 @@ export interface FreshnessSummary {
   today: string;
   total: number;
   inWindow: number;
+  due: number;
+  unknown: number;
   guides: GuideFreshness[];
 }
 
@@ -76,5 +83,6 @@ export function freshnessSummary(today: string, guides = getGuides()): Freshness
   const list = guides
     .map((g) => guideFreshness(g, today))
     .sort((a, b) => rank[a.state] - rank[b.state] || (a.dueOn ?? "").localeCompare(b.dueOn ?? "") || a.title.localeCompare(b.title));
-  return { today, total: list.length, inWindow: list.filter((g) => g.state === "in-window").length, guides: list };
+  const count = (state: FreshnessState) => list.filter((g) => g.state === state).length;
+  return { today, total: list.length, inWindow: count("in-window"), due: count("due"), unknown: count("unknown"), guides: list };
 }

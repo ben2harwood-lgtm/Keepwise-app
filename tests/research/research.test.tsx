@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, CHECKED_LINES, digestClaimIds, getClaim, getDigests, getSourcesForChecks, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -86,8 +86,23 @@ describe("library data", () => {
 
   it("says plainly how each claim was checked, and never that a person checked it until one has", () => {
     const { claim } = getClaim("ons-fraud-total")!;
-    expect(checkedLine(claim)).toBe("AI source check recorded by two AI models; not yet checked by a person.");
-    expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toContain("Ben checked this");
+    const base = { ...claim, ben: null };
+    const k = (by: "claude" | "astra", result: "matches" | "corrected" | "not-opened") => ({ by, on: "2026-12-20", result });
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches")] })).toBe("Two checks by the same AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches"), k("claude", "matches")] })).toBe("Three checks by the same AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "corrected")] })).toBe("Two source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("claude", "matches"), k("astra", "corrected")] })).toBe("Three source checks by two different AI models. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, ben: { on: "2026-12-21" }, checks: [k("claude", "matches")] } as never)).toBe("Ben checked this against the source on 2026-12-21.");
+    expect(checkedLine({ ...base, checks: [k("claude", "matches"), k("astra", "not-opened")] })).toBe("One check by an AI reviewer. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [k("claude", "not-opened")] })).toBe("No successful source check is recorded. No human source check is recorded.");
+    expect(checkedLine({ ...base, checks: [] })).toBe("No successful source check is recorded. No human source check is recorded.");
+    // Every line it can print for up to five checks is written out, so each can be registered (Astra round 6, B5).
+    for (let n = 0; n <= 5; n++) for (const second of [false, true]) {
+      const checks = Array.from({ length: n }, (_, i) => k(second && i === 0 ? "astra" : "claude", "matches"));
+      expect(CHECKED_LINES as readonly string[]).toContain(checkedLine({ ...base, checks }));
+    }
+    expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toBe("Ben checked this against the source on 2026-12-12.");
   });
 });
 
@@ -145,7 +160,7 @@ describe("review dates", () => {
 
   it("puts the law digest's next review before Ofcom's consultation closes", () => {
     const law = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    expect(reviewFor(law, "2026-12-11", []).reviewBy).toBe("2027-01-10");
+    expect(reviewFor(law, "2026-12-20", []).reviewBy).toBe("2027-01-19");
   });
 
   it("tells a changed source apart from a recheck a person has started", () => {
@@ -209,12 +224,12 @@ describe("pages", () => {
 
   it("the served page flags the Q8 deadline on the reader's clock, with no rebuild", () => {
     const q8 = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
-    const review = reviewFor(q8, "2026-12-11");
-    expect(review.reviewBy).toBe("2027-01-10");
-    expect(isOverdue(review.reviewBy, new Date("2027-01-10T12:00:00"))).toBe(false);
-    expect(isOverdue(review.reviewBy, new Date("2027-01-11T09:00:00"))).toBe(true);
+    const review = reviewFor(q8, "2026-12-20");
+    expect(review.reviewBy).toBe("2027-01-19");
+    expect(isOverdue(review.reviewBy, new Date("2027-01-19T12:00:00"))).toBe(false);
+    expect(isOverdue(review.reviewBy, new Date("2027-01-20T09:00:00"))).toBe(true);
     // The static build (rendered "today") carries the client check beside every checked status.
-    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
+    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-20" />);
     expect(html).toContain("Review due by");
     expect(html).not.toContain("data-overdue");
   });
@@ -225,7 +240,8 @@ describe("pages", () => {
     for (const { topic } of params) {
       expect(HELD_TOPICS.has(topic), topic).toBe(false);
       const html = renderToStaticMarkup(await TopicRoute({ params: Promise.resolve({ topic }) }));
-      expect(html, topic).toContain("The short answer");
+      // A topic without an approved brief shows its main findings, never a placeholder summary (Astra round 6, S7).
+      expect(html, topic).toMatch(/The short answer|Main findings/);
       for (const re of G2_HELD_TERMS) expect(re.test(html.replace(/<[^>]+>/g, " ")), `${topic}: ${re}`).toBe(false);
       expect(deadLinks(html), topic).toEqual([]);
     }

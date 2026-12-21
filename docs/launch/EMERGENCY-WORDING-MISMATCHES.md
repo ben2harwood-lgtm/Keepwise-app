@@ -3,7 +3,7 @@
 PR 227 first recorded differences at `f0985bd`. The offline copy now gives each blackmail condition
 its own 999 link before 101 and stopping contact. It includes the same-day distress step and the
 Northern Ireland routes. The fraud card spells out Northern Ireland and keeps bank contact first.
-The cyberbullying guide still lists Childline and the NSPCC before the emergency instruction.
+The cyberbullying guide now opens with the 999 instruction (PR 366, waiting for Ben's editor sign-off) and gives 101 for a crime with no emergency. Round 5 of PR 366 adds a call link for 999, the threat-to-share step before the image steps, and the NSPCC helpline hours.
 Ben and an independent human editor should review the final wording and action order before merge.
 
 The table compares the web signpost at `/emergency` with `mobile/www/emergency.html`, `/first-hour` and the named
@@ -21,13 +21,12 @@ No entry represents approval or a recommendation to replace one version with the
 | /first-hour | In Scotland, report to Police Scotland on 101. | Scotland: call Police Scotland on 101. |
 | hi-mum-texts | In Scotland, report to Police Scotland on 101. | In Scotland, call Police Scotland on 101. |
 | parcel-texts | In Scotland, report to Police Scotland on 101. | In Scotland, call Police Scotland on 101. |
-| cyberbullying • Helpline | 0808 800 5000 (phone Mon–Fri 10am–4pm) | 0808 800 5000, for adults who want advice |
+| cyberbullying • Helpline | 0808 800 5000 (phone Mon–Fri 10am–4pm) | 0808 800 5000, Monday to Friday, 10am to 4pm, for adults who want advice |
 | deepfake-of-your-child • Helpline | 0808 800 5000 (phone Mon–Fri 10am–4pm) | 0808 800 5000 (10am to 4pm, Monday to Friday) |
-| cyberbullying • Police | If anyone is in immediate danger or someone is threatening violence, call 999 now. | If there are threats of violence, or someone is in danger now, call 999. |
+| cyberbullying • Police | If anyone is in immediate danger or someone is threatening violence, call 999 now. | If anyone is in immediate danger or a crime is happening now, call [999](tel:999). |
 | nudify-apps • Police | If anyone is in immediate danger or someone is threatening violence, call 999 now. | Call 999 if anyone is in immediate danger. |
 | ai-companions • Police | If anyone is in immediate danger or someone is threatening violence, call 999 now. | If anyone is in immediate danger, call 999 now. |
 | deepfake-of-your-child • Police | If anyone is in immediate danger or someone is threatening violence, call 999 now. If there is no immediate danger, contact the police on 101 now. | If someone is asking for sexual pictures, money or a meeting, making threats, or you suspect grooming or sexual abuse, contact the police promptly: 999 for immediate danger, 101 otherwise. |
-| cyberbullying • Order | 999 → Childline → NSPCC | Childline → NSPCC → 999 |
 
 `tests/free-tools/emergency-wording.test.ts` compares the exact differences with this table. A new, changed or
 resolved difference fails the test. For any future wording change, follow the human source check and sign-off

@@ -1,0 +1,3590 @@
+{
+ "$comment": "Official help pages and guidance that back the guides and the community-desk answer bank (added 20 Dec 2026 from COMBINED-FIX-LIST section C). One record per page. Each sentence is a pending-ben claim in content/claims/register.json.",
+ "sources": [
+  {
+   "id": "snapchat-help-remove-my-ai",
+   "title": "How do I unpin or remove My AI?",
+   "publisher": "Snapchat Support",
+   "published": "undated",
+   "url": "https://help.snapchat.com/hc/en-gb/articles/13387249333780",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Snapchat Support, read on 2026-12-20.",
+   "topics": [
+    "ai-chatbots",
+    "parental-controls"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Snapchat users can unpin or remove its My AI chatbot from their Chat feed.",
+   "authors": "Snapchat Support",
+   "venue": "Snapchat Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Removing My AI from the feed doesn't erase data already shared with it."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "snapchat-help-remove-my-ai-1",
+     "statement": "Snapchat's help says users can unpin or remove My AI from their Chat feed. To change its notifications, press and hold My AI, then open Chat and Notification Settings.",
+     "question": "How do I unpin or remove My AI?",
+     "population": "Snapchat users, usual minimum 13",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "snapchat-help-my-ai-family-centre",
+   "title": "How do I limit my teen's access to My AI?",
+   "publisher": "Snapchat Support",
+   "published": "undated",
+   "url": "https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Snapchat Support, read on 2026-12-20.",
+   "topics": [
+    "ai-chatbots",
+    "parental-controls"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Parents enrolled in Snapchat's Family Centre can stop My AI replying to their teen.",
+   "authors": "Snapchat Support",
+   "venue": "Snapchat Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Only works for parents enrolled in Family Centre with their teen."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "snapchat-help-my-ai-family-centre-1",
+     "statement": "In Family Centre, a parent can scroll to Settings, expand it and turn on Disable My AI; Snapchat says My AI then won't store or process the teen's questions or reply to them.",
+     "question": "How do I limit my teen's access to My AI?",
+     "population": "Linked parent and teen 13–17",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "meta-2026-teen-ai-insights",
+   "title": "Helping parents understand the conversations their teens are having with AI",
+   "publisher": "Meta",
+   "published": "2026-04-23",
+   "url": "https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/",
+   "kind": "announcement",
+   "where": "International",
+   "method": "Official help or guidance page from Meta, read on 2026-12-20.",
+   "topics": [
+    "ai-chatbots",
+    "parental-controls"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "report",
+   "country": "International",
+   "headline": "Meta lets supervising parents see the topics their teen has asked its AI about, not the conversations themselves.",
+   "authors": "Meta",
+   "venue": "Meta",
+   "caveats": [
+    "A company announcement, not an independent assessment.",
+    "Check Insights separately in each supervised app."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "meta-2026-teen-ai-insights-1",
+     "statement": "Meta said supervising parents in the UK and other countries could see the topics their teen had asked Meta AI about in Facebook, Messenger and Instagram over the past week, but not the conversations. In each app you supervise, Insights shows topics from that app over the past week.",
+     "question": "What does \"Helping parents understand the conversations their teens are having with AI\" say?",
+     "population": "Supervising parent of a teen in a supported region",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Newsroom post, 23 April 2026, with an update on 5 October 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Newsroom post, 23 April 2026, with an update on 5 October 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-10-05"
+  },
+  {
+   "id": "apple-help-ask-to-buy",
+   "title": "Use Ask to Buy",
+   "publisher": "Apple Support",
+   "published": "2026-09-15",
+   "url": "https://support.apple.com/en-gb/105055",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "in-app-spending"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Apple's Ask to Buy sends a child's eligible purchase and download requests to a parent to approve.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Whether Ask to Buy is on by default depends on the country or region.",
+    "Check that the organiser or approving parent is in your child's contacts."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-ask-to-buy-1",
+     "statement": "Apple says redownloading a child's own purchase, installing updates and using a redemption code don't send an Ask to Buy request.",
+     "question": "What does \"Use Ask to Buy\" say?",
+     "population": "Family organiser or approver",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "apple-help-block-in-app-purchases",
+   "title": "Prevent purchases with Screen Time",
+   "publisher": "Apple Support",
+   "published": "2026-09-17",
+   "url": "https://support.apple.com/en-gb/102470",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "in-app-spending"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Apple's Screen Time can block in-app purchases billed by Apple on a child's iPhone or iPad.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-block-in-app-purchases-1",
+     "statement": "On version 27, start in Settings. Apple's steps are Screen Time, then Apps and Websites, then App Store, then In-app Purchases, then Blocked.",
+     "question": "What does \"Prevent purchases with Screen Time\" say?",
+     "population": "Parent managing Apple billing",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "apple-help-unpair-watch",
+   "title": "What to do before you sell, give away or trade in your Apple Watch, or buy one from someone else",
+   "publisher": "Apple Support",
+   "published": "2026-09-16",
+   "url": "https://support.apple.com/en-gb/102542",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "privacy-and-data"
+   ],
+   "ages": [
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Apple advises unpairing and erasing an Apple Watch before passing it on.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-unpair-watch-1",
+     "statement": "Unpairing from the Apple Watch app turns off Activation Lock. When passing the watch on, remove the plan and contact your network to cancel it.",
+     "question": "What does \"What to do before you sell, give away or trade in your Apple Watch, or buy one from someone else\" say?",
+     "population": "Watch owner transferring the watch",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "apple-help-iphone-alarms",
+   "title": "How to set and change alarms on your iPhone",
+   "publisher": "Apple Support",
+   "published": "2026-12-02",
+   "url": "https://support.apple.com/en-gb/118444",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "sleep-and-screens"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Silent mode and Do Not Disturb don't mute iPhone Clock alarms.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-iphone-alarms-1",
+     "statement": "Apple says Do Not Disturb, the Ring/Silent switch and Silent mode don't affect the alarm sound. Check the alarm sound and volume.",
+     "question": "What does \"How to set and change alarms on your iPhone\" say?",
+     "population": "iPhone Clock user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "apple-help-find-my",
+   "title": "How to turn on Find My on your iPhone, iPad or Mac",
+   "publisher": "Apple Support",
+   "published": "2026-09-16",
+   "url": "https://support.apple.com/en-gb/102648",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Apple's Find My can locate a lost iPhone once Find My iPhone is on, and the separate Find My network setting helps find it when it is offline.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-find-my-1",
+     "statement": "Apple's steps are Settings, your name, Find My, then tap Find My iPhone, switch it on, then check Find My network.",
+     "question": "What does \"How to turn on Find My on your iPhone, iPad or Mac\" say?",
+     "population": "Apple Account holder setting up Find My before loss",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "apple-help-stolen-device-protection",
+   "title": "About Stolen Device Protection for iPhone",
+   "publisher": "Apple Support",
+   "published": "2026-12-01",
+   "url": "https://support.apple.com/en-gb/120340",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Stolen Device Protection asks for Face ID or Touch ID for sensitive actions when an iPhone is away from familiar places.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "It needs two-factor authentication, a passcode, Face ID or Touch ID, Significant Locations and Find My."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-stolen-device-protection-1",
+     "statement": "Away from familiar locations, Stolen Device Protection requires Face ID or Touch ID to use saved passwords or erase the phone, and can add a one-hour security delay to critical account changes. Some changes require another biometric check after the wait. Check whether Require Security Delay is set to Always.",
+     "question": "What does \"About Stolen Device Protection for iPhone\" say?",
+     "population": "iPhone owner using Stolen Device Protection",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "id": "google-help-family-link-search",
+   "title": "Manage Google Search for your child",
+   "publisher": "Google For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/families/answer/7086922?hl=en-GB",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Family Link lets a parent keep SafeSearch filtering on for their child's Google searches.",
+   "authors": "Google For Families Help",
+   "venue": "Google For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Check Chrome and other search apps separately."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-family-link-search-1",
+     "statement": "In Family Link, Controls then Google Search lets a parent keep SafeSearch on Filter; Google says it can't be enforced if the child isn't signed in or uses other search apps, and it's separate from Chrome. If your child signs out or uses another search app, check that app separately.",
+     "question": "What does \"Manage Google Search for your child\" say?",
+     "population": "Parent supervising Google Search",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-family-link-purchases",
+   "title": "Purchase approvals on Google Play",
+   "publisher": "Google For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/googleplay/answer/7039872?hl=en-GB",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "in-app-spending"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Family Link lets a parent require approval for a child's Google Play purchases.",
+   "authors": "Google For Families Help",
+   "venue": "Google For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Google's Family Link app help says apps already installed or approved and apps in your Play Family Library can download again without a new request."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-family-link-purchases-1",
+     "statement": "Approval can be set to all content, paid content only, in-app purchases only or never, and it applies only to purchases through Google Play's billing.",
+     "question": "What does \"Purchase approvals on Google Play\" say?",
+     "population": "Google family manager or parent",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-family-link-apps",
+   "title": "Manage your child's Google Play apps",
+   "publisher": "Google For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/families/answer/7103028",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Family Link app approval has exceptions a parent should know about.",
+   "authors": "Google For Families Help",
+   "venue": "Google For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-family-link-apps-1",
+     "statement": "Apps a parent already installed or approved, and apps in the Play Family Library, don't need approval again, and some apps can't be blocked because the device needs them. Check the app list for games your child can install again.",
+     "question": "What does \"Manage your child's Google Play apps\" say?",
+     "population": "Parent of supervised Google Play user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-family-link-location",
+   "title": "Find and manage your child's location",
+   "publisher": "Google For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/families/answer/7103413",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "privacy-and-data"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Family Link shows a child's current device location only when the device is on, connected and sharing.",
+   "authors": "Google For Families Help",
+   "venue": "Google For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Check which device and when it was located. It may not be with your child."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-family-link-location-1",
+     "statement": "The child's device must be on, connected to the internet and recently used, with location settings on, and parents see one device at a time. Check when the location was updated. It shows the device's location.",
+     "question": "What does \"Find and manage your child's location\" say?",
+     "population": "Parent finding a supervised device",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-family-link-downtime",
+   "title": "Set Downtime and School time",
+   "publisher": "Google For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/families/answer/15938652?hl=en-GB",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "sleep-and-screens"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Family Link's Downtime limits a child's phone overnight while keeping calls available.",
+   "authors": "Google For Families Help",
+   "venue": "Google For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Calls remain subject to contact rules."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-family-link-downtime-1",
+     "statement": "Google says calls are always available during Downtime, and a parent can choose other apps to stay available. Check allowed contacts separately. For messages, give the messaging app Unlimited time and allow Unlimited Apps.",
+     "question": "What does \"Set Downtime and School time\" say?",
+     "population": "Parent of supervised Android user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-android-dnd",
+   "title": "Limit interruptions with Modes and Do Not Disturb",
+   "publisher": "Android Help",
+   "published": "undated",
+   "url": "https://support.google.com/android/answer/9069335",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Android Help, read on 2026-12-20.",
+   "topics": [
+    "sleep-and-screens"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Android's Do Not Disturb settings decide whether alarms and calls can get through.",
+   "authors": "Android Help",
+   "venue": "Android Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Settings differ between Android phone makers."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-android-dnd-1",
+     "statement": "On newer phones, open Modes and check which calls and alarms can get through. On Android 8.1 and earlier, Google says Total silence stops alarms making noise and Alarms only lets them through; repeat callers can be allowed through.",
+     "question": "What does \"Limit interruptions with Modes and Do Not Disturb\" say?",
+     "population": "Android user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-assistant-privacy",
+   "title": "How Google Assistant is designed for your privacy",
+   "publisher": "Google Assistant Help",
+   "published": "undated",
+   "url": "https://support.google.com/assistant/answer/11091714",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google Assistant Help, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Google Assistant activity can be saved to a Google Account, where it can be reviewed and deleted.",
+   "authors": "Google Assistant Help",
+   "venue": "Google Assistant Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-assistant-privacy-1",
+     "statement": "Google says that with Web and App Activity on, Assistant interactions may be saved to the account and shown in My Activity, where they can be deleted or set to auto-delete. Check audio recording separately from the activity log.",
+     "question": "What does \"How Google Assistant is designed for your privacy\" say?",
+     "population": "Assistant user with account activity on",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "google-help-backup-codes",
+   "title": "Sign in with backup codes",
+   "publisher": "Google Account Help",
+   "published": "undated",
+   "url": "https://support.google.com/accounts/answer/1187538",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Google Account Help, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Google backup codes let you sign in when your usual two-step verification isn't available.",
+   "authors": "Google Account Help",
+   "venue": "Google Account Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "google-help-backup-codes-1",
+     "statement": "Google gives a set of 10 one-time backup codes, each usable once, and making a new set cancels the old ones. Store codes privately. Google's Advanced Protection Program doesn't allow downloads of backup codes.",
+     "question": "What does \"Sign in with backup codes\" say?",
+     "population": "Two-step verification user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-blog-2026-shorts-controls-europe",
+   "title": "New YouTube Shorts parental controls in Europe",
+   "publisher": "YouTube Official Blog",
+   "published": "2026-04-20",
+   "url": "https://blog.youtube/news-and-events/new-youtube-shorts-parental-controls-europe/",
+   "kind": "announcement",
+   "where": "Europe",
+   "method": "Official help or guidance page from YouTube Official Blog, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "algorithms-and-feeds"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "report",
+   "country": "Europe",
+   "headline": "YouTube says parents in Europe can limit time on the Shorts feed, including turning off scrolling in it.",
+   "authors": "YouTube Official Blog",
+   "venue": "YouTube Official Blog",
+   "caveats": [
+    "A company announcement for Europe; check the option in your own account.",
+    "Zero limits scrolling in Shorts, not other videos."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-blog-2026-shorts-controls-europe-1",
+     "statement": "YouTube said parents in Europe can set daily time limits for scrolling the Shorts feed, including setting it to zero minutes to turn off scrolling in the Shorts feed.",
+     "question": "What does \"New YouTube Shorts parental controls in Europe\" say?",
+     "population": "European supervising parent",
+     "geography": "Europe",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Blog post, 20 April 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Blog post, 20 April 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-supervised-comments",
+   "title": "Video comments for supervised kid accounts",
+   "publisher": "YouTube Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtube/answer/14323217?hl=en-GB",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "On a supervised child account in the UK, the older content settings let children read comments but not post them.",
+   "authors": "YouTube Help",
+   "venue": "YouTube Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-supervised-comments-1",
+     "statement": "On a supervised child account, the two higher levels allow reading comments but not posting them. Comments are off on videos made for children.",
+     "question": "What does \"Video comments for supervised kid accounts\" say?",
+     "population": "Parent of supervised child",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-block-channels",
+   "title": "Block channels for supervised kid accounts",
+   "publisher": "YouTube Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtube/answer/13887963",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "On a computer, parents can block particular YouTube channels for a supervised child.",
+   "authors": "YouTube Help",
+   "venue": "YouTube Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-block-channels-1",
+     "statement": "From a channel's About tab, a linked parent chooses Report user, then Block channel for kids. Choose Continue if asked. Select Block beside the child's name, then Done. Other channels may still show similar videos.",
+     "question": "What does \"Block channels for supervised kid accounts\" say?",
+     "population": "Linked parent on a computer",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-tv-parent-code",
+   "title": "Explore the YouTube app on your TV",
+   "publisher": "YouTube Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtube/answer/7583931",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "The YouTube app on smart TVs has a parent code.",
+   "authors": "YouTube Help",
+   "venue": "YouTube Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-tv-parent-code-1",
+     "statement": "On a smart TV, YouTube's Settings has a Parent code tab where a parent sets a 4-digit code. This code applies to that TV only.",
+     "question": "What does \"Explore the YouTube app on your TV\" say?",
+     "population": "Household using the TV app",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-supervised-accounts",
+   "title": "What is a supervised kid account on YouTube?",
+   "publisher": "YouTube For Families Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtubekids/answer/10314940",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube For Families Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "A supervised child account lets a parent choose a content level for a child under thirteen on YouTube in the UK.",
+   "authors": "YouTube For Families Help",
+   "venue": "YouTube For Families Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "The content level doesn't screen every video."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-supervised-accounts-1",
+     "statement": "YouTube says parents choose a content level for a supervised child account, and children can use it on eligible smart TVs.",
+     "question": "What is a supervised kid account on YouTube?",
+     "population": "UK supervised child under 13",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-livestreaming",
+   "title": "Get started with live streaming",
+   "publisher": "YouTube Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtube/answer/2474026",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
+   "topics": [
+    "livestreaming"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "YouTube sets a minimum age for live streaming and limits streams by younger teens without an adult.",
+   "authors": "YouTube Help",
+   "venue": "YouTube Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-livestreaming-1",
+     "statement": "YouTube says you must be 16 to stream on your own. A stream that breaks the age rule can be taken down. An adult must be visibly present with a 13- to 15-year-old.",
+     "question": "What does \"Get started with live streaming\" say?",
+     "population": "Would-be streamer",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "youtube-help-autoplay",
+   "title": "Autoplay videos",
+   "publisher": "YouTube Help",
+   "published": "undated",
+   "url": "https://support.google.com/youtube/answer/6327615",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from YouTube Help, read on 2026-12-20.",
+   "topics": [
+    "algorithms-and-feeds",
+    "healthy-habits"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "YouTube turns autoplay off by default for teenagers.",
+   "authors": "YouTube Help",
+   "venue": "YouTube Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "youtube-help-autoplay-1",
+     "statement": "YouTube says autoplay is off by default for users aged 13 to 17. On supervised accounts, parents can keep autoplay off.",
+     "question": "What does \"Autoplay videos\" say?",
+     "population": "Teen 13–17 or supervising parent",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ncsc-second-hand-devices",
+   "title": "Guidance for buying and selling second-hand devices",
+   "publisher": "National Cyber Security Centre",
+   "published": "2020-12-28",
+   "url": "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from National Cyber Security Centre, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data",
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2020,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "The NCSC advises erasing a device before selling it and avoiding second-hand phones that no longer get updates.",
+   "authors": "National Cyber Security Centre",
+   "venue": "National Cyber Security Centre",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ncsc-second-hand-devices-1",
+     "statement": "The NCSC says to back up and then erase all content and settings before passing a device on, and to avoid buying phones the maker no longer supports with security updates.",
+     "question": "What does \"Guidance for buying and selling second-hand devices\" say?",
+     "population": "Second-hand device buyer or seller",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page, reviewed 7 November 2022",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page, reviewed 7 November 2022. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ncsc-2024-qr-codes",
+   "title": "QR codes: what's the real risk?",
+   "publisher": "National Cyber Security Centre",
+   "published": "2024-02-08",
+   "url": "https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from National Cyber Security Centre, read on 2026-12-20.",
+   "topics": [
+    "scams"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2024,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "The NCSC highlights unexpected QR codes in emails and codes in open spaces such as car parks.",
+   "authors": "National Cyber Security Centre",
+   "venue": "National Cyber Security Centre",
+   "caveats": [
+    "A blog post, not formal guidance.",
+    "Check where the code takes you before entering details."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ncsc-2024-qr-codes-1",
+     "statement": "The NCSC highlights unexpected email QR codes and codes in open spaces such as car parks. Use the phone's built-in scanner.",
+     "question": "QR codes: what's the real risk?",
+     "population": "People scanning unfamiliar QR codes",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Blog post, 8 February 2024",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Blog post, 8 February 2024. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "minecraft-realm-share-links",
+   "title": "Invite players to a Realm using share links",
+   "publisher": "Minecraft",
+   "published": "undated",
+   "url": "https://www.minecraft.net/en-us/realms/invite-using-share-links",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Minecraft, read on 2026-12-20.",
+   "topics": [
+    "gaming"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Anyone with a working Bedrock invite link to a Minecraft Realm can join that Realm.",
+   "authors": "Minecraft",
+   "venue": "Minecraft",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Ask the owner to review access and who already joined."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "minecraft-realm-share-links-1",
+     "statement": "Minecraft says anyone with a Bedrock Realm's share link can join it, and advises not posting the link in public places. Remove a shared link if it reaches someone you didn't invite.",
+     "question": "What does \"Invite players to a Realm using share links\" say?",
+     "population": "Bedrock Realm owner or invitee",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "steam-subscriber-agreement",
+   "title": "Steam Subscriber Agreement (Valve subscriber terms)",
+   "publisher": "Valve",
+   "published": "undated",
+   "url": "https://store.steampowered.com/subscriber_agreement/",
+   "kind": "terms",
+   "where": "International",
+   "method": "Official help or guidance page from Valve, read on 2026-12-20.",
+   "topics": [
+    "age-checks",
+    "gaming"
+   ],
+   "ages": [
+    "11-13",
+    "parents"
+   ],
+   "design": "terms",
+   "country": "International",
+   "headline": "Valve's terms say children under the minimum age cannot have a Steam account.",
+   "authors": "Valve",
+   "venue": "Valve",
+   "caveats": [
+    "These are Valve's account terms. Check the current terms for your country before creating an account."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "steam-subscriber-agreement-1",
+     "statement": "Steam's subscriber agreement says nobody under 13 can become a subscriber.",
+     "question": "What does \"Steam Subscriber Agreement (Valve subscriber terms)\" say?",
+     "population": "Prospective Steam account holder",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Section 1",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Section 1. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-09-10"
+  },
+  {
+   "id": "gambling-commission-2017-loot-boxes",
+   "title": "Loot boxes within video games",
+   "publisher": "Gambling Commission",
+   "published": "2017-11-24",
+   "url": "https://www.gamblingcommission.gov.uk/news/article/loot-boxes-within-video-games",
+   "kind": "official-advice",
+   "where": "Great Britain",
+   "method": "Official help or guidance page from Gambling Commission, read on 2026-12-20.",
+   "topics": [
+    "gambling-and-loot-boxes",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2017,
+   "design": "guidance",
+   "country": "Great Britain",
+   "headline": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if loot box rewards stay in the game and cannot be cashed out.",
+   "authors": "Gambling Commission",
+   "venue": "Gambling Commission",
+   "caveats": [
+    "Dated 2017; Parliament, not the regulator, sets the legal definition of gambling."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "gambling-commission-2017-loot-boxes-1",
+     "statement": "In Great Britain, the Gambling Commission says a licence is unlikely to be needed if the rewards stay in the game and cannot be cashed out; the key question is whether items won by chance count as money or money's worth. A game can still cost money even when no gambling licence is needed.",
+     "question": "What does \"Loot boxes within video games\" say?",
+     "population": "GB family buying random rewards",
+     "geography": "Great Britain",
+     "period": "Page as read on 2026-12-20",
+     "locator": "News article, 24 November 2017",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: News article, 24 November 2017. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "london-fire-brigade-chargers",
+   "title": "Batteries and chargers",
+   "publisher": "London Fire Brigade",
+   "published": "undated",
+   "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from London Fire Brigade, read on 2026-12-20.",
+   "topics": [
+    "sleep-and-screens",
+    "physical-health"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "London Fire Brigade advises against leaving phones charging overnight.",
+   "authors": "London Fire Brigade",
+   "venue": "London Fire Brigade",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "london-fire-brigade-chargers-1",
+     "statement": "London Fire Brigade says to unplug a phone when it is charged, that it's best not to leave a phone plugged in overnight, and never to cover a device while it charges.",
+     "question": "What does \"Batteries and chargers\" say?",
+     "population": "Household charging a phone",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Safety advice page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Safety advice page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ofcom-2026-scam-calls-texts",
+   "title": "What to do about a scam call, text or message",
+   "publisher": "Ofcom",
+   "published": "2026-07-15",
+   "url": "https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Ofcom, read on 2026-12-20.",
+   "topics": [
+    "scams"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Ofcom advises not engaging with scam calls or texts, reporting them, and contacting the bank straight away if money or details were shared.",
+   "authors": "Ofcom",
+   "venue": "Ofcom",
+   "caveats": [
+    "Official guidance can change; check the page for the current version.",
+    "If you clicked a suspicious link or installed something on your phone, avoid banking on it and contact your mobile provider."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ofcom-2026-scam-calls-texts-1",
+     "statement": "Ofcom says that if you gave out bank details or sent money, contact your bank now. Report the fraud to Report Fraud, or call Police Scotland on 101 in Scotland. Forward suspicious texts to 7726 free.",
+     "question": "What does \"What to do about a scam call, text or message\" say?",
+     "population": "UK recipient of a suspicious message",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page, updated 24 August 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page, updated 24 August 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-08-24"
+  },
+  {
+   "id": "moneyhelper-section-75-chargeback",
+   "title": "Section 75 and chargeback protection",
+   "publisher": "MoneyHelper",
+   "published": "undated",
+   "url": "https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from MoneyHelper, read on 2026-12-20.",
+   "topics": [
+    "scams"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Paying by card can give a way to get money back when a purchase goes wrong.",
+   "authors": "MoneyHelper",
+   "venue": "MoneyHelper",
+   "caveats": [
+    "Covers failed or faulty purchases; protection after a scam depends on the circumstances.",
+    "Ask the card issuer now. The chargeback deadline can depend on the expected service date."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "moneyhelper-section-75-chargeback-1",
+     "statement": "MoneyHelper says Section 75 covers eligible credit card purchases where the item costs over £100 and no more than £30,000. Chargeback is a card-scheme process, not a legal right, so ask your card provider straight away. For a future event the 120 days can run from the event date.",
+     "question": "What does \"Section 75 and chargeback protection\" say?",
+     "population": "UK card purchaser",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "vinted-help-seller-paid",
+   "title": "Getting paid for a completed sale",
+   "publisher": "Vinted",
+   "published": "undated",
+   "url": "https://www.vinted.co.uk/help/235",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Vinted, read on 2026-12-20.",
+   "topics": [
+    "scams"
+   ],
+   "ages": [
+    "14-17",
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Vinted pays sellers only after an order is completed, not when the buyer pays.",
+   "authors": "Vinted",
+   "venue": "Vinted",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "vinted-help-seller-paid-1",
+     "statement": "For a private sale, Vinted says the order completes when the buyer selects Everything is OK or two days after delivery if no problem is reported. Resolve any dispute first. After the order completes, allow up to two days for your available balance to update. A transfer to your bank is separate. Vinted processes withdrawals on business days. Pro sales differ.",
+     "question": "What does \"Getting paid for a completed sale\" say?",
+     "population": "UK private seller",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "gov-uk-bullying-outside-school",
+   "title": "Bullying at school: bullying outside school",
+   "publisher": "GOV.UK",
+   "published": "undated",
+   "url": "https://www.gov.uk/bullying-at-school/bullying-outside-school",
+   "kind": "official-advice",
+   "where": "England",
+   "method": "Official help or guidance page from GOV.UK, read on 2026-12-20.",
+   "topics": [
+    "cyberbullying",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "England",
+   "headline": "In England, head teachers of state schools have powers over pupils' behaviour outside school, including bullying.",
+   "authors": "GOV.UK",
+   "venue": "GOV.UK",
+   "caveats": [
+    "Applies to England; Scotland, Wales and Northern Ireland have their own rules."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "gov-uk-bullying-outside-school-1",
+     "statement": "GOV.UK says head teachers have the legal power to make sure pupils behave outside school premises (state schools only), including bullying anywhere off the premises.",
+     "question": "What does \"Bullying at school: bullying outside school\" say?",
+     "population": "English state-school families",
+     "geography": "England",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ico-make-a-complaint",
+   "title": "How to make a data protection complaint to an organisation",
+   "publisher": "Information Commissioner's Office",
+   "published": "undated",
+   "url": "https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Information Commissioner's Office, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "The ICO asks people to complain to the organisation first before bringing a data protection complaint to the regulator.",
+   "authors": "Information Commissioner's Office",
+   "venue": "Information Commissioner's Office",
+   "caveats": [
+    "Official guidance can change; check the page for the current version.",
+    "The 30 days are for acknowledgement, not a final answer."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ico-make-a-complaint-1",
+     "statement": "The ICO says to complain to the organisation first. It has 30 days to acknowledge your complaint. It should keep you updated and give its decision without unjustified delay. If it ignores you or you disagree, contact the ICO.",
+     "question": "What does \"How to make a data protection complaint to an organisation\" say?",
+     "population": "UK data complainant",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "dfe-2026-mobile-phones-in-schools",
+   "title": "Mobile phones in schools",
+   "publisher": "Department for Education",
+   "published": "2024-02-19",
+   "url": "https://www.gov.uk/government/publications/mobile-phones-in-schools",
+   "kind": "official-advice",
+   "where": "England",
+   "method": "Official help or guidance page from Department for Education, read on 2026-12-20.",
+   "topics": [
+    "phones-in-schools",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2024,
+   "design": "guidance",
+   "country": "England",
+   "headline": "The Department for Education's guidance on phones in schools is now statutory in England.",
+   "authors": "Department for Education",
+   "venue": "Department for Education",
+   "caveats": [
+    "This applies in England. It excludes 16 to 19 academies and free schools, further education and sixth-form colleges, and other standalone post-16 institutions."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "dfe-2026-mobile-phones-in-schools-1",
+     "statement": "GOV.UK says the guidance on prohibiting phone use through the school day became statutory on 29 June 2026, for schools to follow from 1 September 2026.",
+     "question": "What does \"Mobile phones in schools\" say?",
+     "population": "Schools within English guidance",
+     "geography": "England",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Publication page, updated 29 June 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Publication page, updated 29 June 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "reddit-help-teen-defaults",
+   "title": "How is Reddit using my age information?",
+   "publisher": "Reddit Help",
+   "published": "undated",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/36429514849428",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Reddit Help, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Reddit sets teen accounts' chat and profile settings to their most private options by default.",
+   "authors": "Reddit Help",
+   "venue": "Reddit Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "reddit-help-teen-defaults-1",
+     "statement": "Reddit says chat, followers and profile discoverability are set to their most private state for teens, who can't receive chat requests except from moderators of communities they join.",
+     "question": "How is Reddit using my age information?",
+     "population": "Reddit teen",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-12-07"
+  },
+  {
+   "id": "ncsc-recovering-hacked-account",
+   "title": "Recovering a hacked account",
+   "publisher": "National Cyber Security Centre",
+   "published": "2018-12-17",
+   "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from National Cyber Security Centre, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2018,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "The NCSC sets out steps to take back a hacked account and stop it being taken over again.",
+   "authors": "National Cyber Security Centre",
+   "venue": "National Cyber Security Centre",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ncsc-recovering-hacked-account-1",
+     "statement": "Start with the provider's recovery process. Check for email filters or forwarding rules you didn't set up. Remove those rules. Change the password and any reused copies. Sign out other sessions, switch on two-step verification and update your devices. Warn your contacts and check bank and shopping accounts for anything unexpected.",
+     "question": "What does \"Recovering a hacked account\" say?",
+     "population": "Account owner recovering access",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "snapchat-help-ghost-mode",
+   "title": "How do I turn on Ghost Mode?",
+   "publisher": "Snapchat Support",
+   "published": "undated",
+   "url": "https://help.snapchat.com/hc/en-us/articles/7012322854932",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Snapchat Support, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data",
+    "parental-controls"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Snapchat's Ghost Mode hides a user's location on the Snap Map from other people.",
+   "authors": "Snapchat Support",
+   "venue": "Snapchat Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Ghost Mode is separate from Live Location shares with friends.",
+    "Ghost Mode does not cancel a separate live share."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "snapchat-help-ghost-mode-1",
+     "statement": "Snapchat says that in Ghost Mode a user's location is still shared with Snap but isn't visible to anyone else on the Map, and Snaps submitted to the Map may still appear there. Check live shares separately.",
+     "question": "How do I turn on Ghost Mode?",
+     "population": "Snapchat user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-read-receipts",
+   "title": "How to check read receipts",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/665923838265756",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "friendship-and-belonging",
+    "privacy-and-data"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "You can check WhatsApp read receipts in Privacy settings.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-read-receipts-1",
+     "statement": "Check Read receipts in Privacy and review group settings separately.",
+     "question": "What does \"How to check read receipts\" say?",
+     "population": "WhatsApp user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-group-privacy",
+   "title": "Group privacy settings",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/3307102709559968",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp lets users choose who can add them to groups.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-group-privacy-1",
+     "statement": "WhatsApp's help says users can limit who adds them to groups. Check the group members before joining.",
+     "question": "What does \"Group privacy settings\" say?",
+     "population": "Ordinary group member",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-mute",
+   "title": "How to mute or unmute notifications",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/694350718331007",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "healthy-habits"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp chats and groups can be muted without leaving them.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-mute-1",
+     "statement": "Check the chat's notification settings.",
+     "question": "What does \"How to mute or unmute notifications\" say?",
+     "population": "Chat participant",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-group-admin",
+   "title": "Group admin controls",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/902091421605313",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp group admins can approve who joins.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-group-admin-1",
+     "statement": "Check how admins approve new members.",
+     "question": "What does \"Group admin controls\" say?",
+     "population": "Group administrator",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-family-safety",
+   "title": "WhatsApp family safety",
+   "publisher": "WhatsApp",
+   "published": "undated",
+   "url": "https://www.whatsapp.com/familysafety",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp, read on 2026-12-20.",
+   "topics": [
+    "age-checks",
+    "parental-controls"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp describes parent-managed accounts for younger children where they are offered.",
+   "authors": "WhatsApp",
+   "venue": "WhatsApp",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Availability depends on the country and WhatsApp's terms for that region.",
+    "Pre-teen accounts and optional controls on existing teen accounts are different."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-family-safety-1",
+     "statement": "WhatsApp's family safety page describes accounts that a parent or guardian sets up and manages for a younger child.",
+     "question": "What does \"WhatsApp family safety\" say?",
+     "population": "Managing parent of an eligible pre-teen",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Product page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Product page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-two-step",
+   "title": "How to manage two-step verification settings",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/1920866721452534",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts"
+   ],
+   "ages": [
+    "14-17",
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp's two-step verification adds a second secret to protect an account from takeover.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-two-step-1",
+     "statement": "Follow the two-step verification prompts on this phone. Check which recovery option the app offers before you finish. Never share a registration code.",
+     "question": "What does \"How to manage two-step verification settings\" say?",
+     "population": "PIN or password user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-help-unrequested-code",
+   "title": "Receiving a verification code you didn't request",
+   "publisher": "WhatsApp Help Centre",
+   "published": "undated",
+   "url": "https://faq.whatsapp.com/479314433984258",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from WhatsApp Help Centre, read on 2026-12-20.",
+   "topics": [
+    "passwords-and-accounts",
+    "scams"
+   ],
+   "ages": [
+    "14-17",
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "WhatsApp warns never to share a verification code you didn't ask for.",
+   "authors": "WhatsApp Help Centre",
+   "venue": "WhatsApp Help Centre",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "whatsapp-help-unrequested-code-1",
+     "statement": "WhatsApp's help says never to share a registration code.",
+     "question": "What does \"Receiving a verification code you didn't request\" say?",
+     "population": "Recipient of unexpected code",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed. The reviewer could not read the help text, so only the precaution is kept."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "roblox-help-getting-older",
+   "title": "What happens as my child or teen gets older on Roblox?",
+   "publisher": "Roblox Help",
+   "published": "undated",
+   "url": "https://en.help.roblox.com/hc/en-us/articles/30428367965460",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Roblox Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "in-app-spending"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Some Roblox parental controls pass to the young person as they get older.",
+   "authors": "Roblox Help",
+   "venue": "Roblox Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "roblox-help-getting-older-1",
+     "statement": "Roblox says its parental spending limit stops applying at 13. Check Spending Insights, then Spending Notifications.",
+     "question": "What happens as my child or teen gets older on Roblox?",
+     "population": "Linked parent at 13, 16 and 18",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "roblox-help-spending-limits",
+   "title": "Monthly spending limits",
+   "publisher": "Roblox Help",
+   "published": "undated",
+   "url": "https://en.help.roblox.com/hc/en-us/articles/55228551609620-Monthly-Spending-Limits",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Roblox Help, read on 2026-12-20.",
+   "topics": [
+    "in-app-spending",
+    "parental-controls"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Roblox lets a linked parent set a monthly spending limit for a child under thirteen.",
+   "authors": "Roblox Help",
+   "venue": "Roblox Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "roblox-help-spending-limits-1",
+     "statement": "Roblox says spending limits don't affect gift card redemptions or spending through Xbox, and may not apply on some consoles.",
+     "question": "What does \"Monthly spending limits\" say?",
+     "population": "Linked parent of an under-13",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "roblox-help-trusted-friends",
+   "title": "How do I add trusted friends?",
+   "publisher": "Roblox Help",
+   "published": "undated",
+   "url": "https://en.help.roblox.com/hc/en-us/articles/46158344285204",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Roblox Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "friendship-and-belonging"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Roblox Trusted Friends lets age-checked users chat more freely with people they know.",
+   "authors": "Roblox Help",
+   "venue": "Roblox Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "roblox-help-trusted-friends-1",
+     "statement": "Roblox's help says under-13s need parental approval to add Trusted Friends, and a Trusted Friend can be outside the user's age group. A linked parent who is already a friend becomes a Trusted Friend automatically if both accounts are age-checked.",
+     "question": "How do I add trusted friends?",
+     "population": "Age-checked Roblox user",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "roblox-help-change-age",
+   "title": "How do I change my age?",
+   "publisher": "Roblox Help",
+   "published": "undated",
+   "url": "https://en.help.roblox.com/hc/en-us/articles/360031323611",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Roblox Help, read on 2026-12-20.",
+   "topics": [
+    "age-checks"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Roblox lets a linked parent correct a child's birthday in some cases.",
+   "authors": "Roblox Help",
+   "venue": "Roblox Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "roblox-help-change-age-1",
+     "statement": "Roblox says a linked parent can usually correct a child's birthday once after an age check, but not after the age has been verified with government ID. If there's no arrow beside the birthday, you can't change it here.",
+     "question": "How do I change my age?",
+     "population": "Linked parent correcting age",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "epic-help-friend-invites",
+   "title": "Friend invite permission",
+   "publisher": "Epic Games Help",
+   "published": "undated",
+   "url": "https://www.epicgames.com/help/c-5719365892123/a22547432?lang=en-US",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Epic Games Help, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "friendship-and-belonging"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "Fortnite's Friend Invite Permission controls incoming friend requests, and a setting can require the existing parental PIN for Epic friend requests.",
+   "authors": "Epic Games Help",
+   "venue": "Epic Games Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "epic-help-friend-invites-1",
+     "statement": "Friend Invite Permission controls incoming requests. Select No One and choose Apply. Turn on Require a PIN to Add Friends to require your existing Parental Controls PIN when your child sends or accepts an Epic friend request. Check console friends separately.",
+     "question": "What does \"Friend invite permission\" say?",
+     "population": "Epic parent or player",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "epic-help-paid-random-items",
+   "title": "Paid random items",
+   "publisher": "Epic Games Help",
+   "published": "undated",
+   "url": "https://www.epicgames.com/help/c-34254770/c-39122868/a10044230?lang=en-US",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Epic Games Help, read on 2026-12-20.",
+   "topics": [
+    "gambling-and-loot-boxes"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Epic says paid random items aren't offered to children in the UK.",
+   "authors": "Epic Games Help",
+   "venue": "Epic Games Help",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "epic-help-paid-random-items-1",
+     "statement": "Epic's help says paid random items are not available to players under 18 in the UK.",
+     "question": "What does \"Paid random items\" say?",
+     "population": "UK Fortnite player under 18",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Help article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Help article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "nintendo-uk-parental-controls-faq",
+   "title": "Parental controls for Nintendo Switch 2 and Nintendo Switch: overview FAQ",
+   "publisher": "Nintendo UK",
+   "published": "undated",
+   "url": "https://www.nintendo.com/en-gb/Support/Parental-Controls/Parental-Controls-for-Nintendo-Switch-2-and-Nintendo-Switch-Overview-FAQ-1494768.html",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Nintendo UK, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "gaming"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Nintendo's parental control presets block games at or above a chosen age rating, mostly across the whole console.",
+   "authors": "Nintendo UK",
+   "venue": "Nintendo UK",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "nintendo-uk-parental-controls-faq-1",
+     "statement": "Each Nintendo preset blocks games at or above its threshold: 8 (Young Child), 13 (Child) and 17 (Teen). Most settings apply to everyone on the console.",
+     "question": "What does \"Parental controls for Nintendo Switch 2 and Nintendo Switch: overview FAQ\" say?",
+     "population": "Switch household",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Support FAQ",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Support FAQ. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "nintendo-uk-friend-requests",
+   "title": "Turning off friend requests",
+   "publisher": "Nintendo UK",
+   "published": "undated",
+   "url": "https://www.nintendo.com/en-gb/Support/Troubleshooting/I-don-t-want-to-receive-friend-requests-How-do-I-turn-them-off-1208424.html",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Nintendo UK, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "friendship-and-belonging"
+   ],
+   "ages": [
+    "8-10",
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Nintendo Switch users can turn off incoming friend requests.",
+   "authors": "Nintendo UK",
+   "venue": "Nintendo UK",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "nintendo-uk-friend-requests-1",
+     "statement": "Nintendo's support says to choose System Settings, User, the player, then Friend Settings, and switch off Receive Friend Requests. This is separate from approving GameChat.",
+     "question": "What does \"Turning off friend requests\" say?",
+     "population": "Switch user",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Support article",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "astra",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Support article. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ico-children-uk-gdpr-consent",
+   "title": "What are the rules about an ISS and consent?",
+   "publisher": "Information Commissioner's Office",
+   "published": "undated",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-are-the-rules-about-an-iss-and-consent",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Information Commissioner's Office, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data",
+    "age-checks",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "11-13",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from thirteen.",
+   "authors": "Information Commissioner's Office",
+   "venue": "Information Commissioner's Office",
+   "caveats": [
+    "Applies only where a service relies on consent.",
+    "The minimum age for using an app comes from its own terms."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ico-children-uk-gdpr-consent-1",
+     "statement": "When an online service offered directly to children relies on consent to use their data, UK children can generally consent for themselves from 13. Below 13, someone with parental responsibility must give or authorise consent, and online counselling and preventive services have an exception.",
+     "question": "What are the rules about an ISS and consent?",
+     "population": "UK family where a service relies on consent",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ico-2024-childrens-code-progress",
+   "title": "Children's code strategy progress update",
+   "publisher": "Information Commissioner's Office",
+   "published": "2024-08",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/children-s-code-strategy-progress-update/",
+   "kind": "regulator-review",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Information Commissioner's Office, read on 2026-12-20.",
+   "topics": [
+    "privacy-and-data",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2024,
+   "design": "report",
+   "country": "United Kingdom",
+   "headline": "The ICO reviewed social media and video apps for how they treat children's data.",
+   "authors": "Information Commissioner's Office",
+   "venue": "Information Commissioner's Office",
+   "caveats": [
+    "The ICO described further changes in a March 2025 update.",
+    "This is a regulator's review of one sample at one time. It can't show today's defaults."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ico-2024-childrens-code-progress-1",
+     "statement": "The ICO reviewed 34 social media and video sharing platforms and found most set children's profiles to private by default, but some didn't, and it wrote to several about defaults, location and age checks.",
+     "question": "What does \"Children's code strategy progress update\" say?",
+     "population": "ICO’s sample of 34 services, August 2024",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Progress update",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Progress update. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ofcom-age-checks-for-users",
+   "title": "Age checks for online safety: what you need to know as a user",
+   "publisher": "Ofcom",
+   "published": "2025-06-26",
+   "url": "https://www.ofcom.org.uk/online-safety/protecting-children/age-checks-for-online-safety--what-you-need-to-know-as-a-user",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Ofcom, read on 2026-12-20.",
+   "topics": [
+    "age-checks",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "14-17",
+    "parents",
+    "all"
+   ],
+   "year": 2025,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Ofcom explains the kinds of age check people may now meet online.",
+   "authors": "Ofcom",
+   "venue": "Ofcom",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ofcom-age-checks-for-users-1",
+     "statement": "Ofcom lists methods sites may use, including facial age estimation, open banking, digital identity, credit card checks, email-based estimation, mobile network checks and photo-ID matching, and says ticking a box is no longer enough on adult sites. Check what information the provider wants and how it will use it before choosing a method.",
+     "question": "What does \"Age checks for online safety: what you need to know as a user\" say?",
+     "population": "UK user encountering age checks",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page, 26 June 2025",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page, 26 June 2025. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ofcom-complain-harmful-content",
+   "title": "Complain about harmful content on a website or app",
+   "publisher": "Ofcom",
+   "published": "undated",
+   "url": "https://www.ofcom.org.uk/complaints/online-services-sites-apps/sites-and-apps/harmful-content",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Ofcom, read on 2026-12-20.",
+   "topics": [
+    "harmful-content",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Ofcom takes complaints about harmful online content but doesn't investigate individual cases.",
+   "authors": "Ofcom",
+   "venue": "Ofcom",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ofcom-complain-harmful-content-1",
+     "statement": "Ofcom says it can't respond to or investigate individual complaints about harmful content. Report the post to the service first. Ofcom uses complaints to spot wider problems.",
+     "question": "What does \"Complain about harmful content on a website or app\" say?",
+     "population": "Person reporting harmful content",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Complaints page",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Complaints page. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ofcom-super-complaints",
+   "title": "Online safety super-complaints",
+   "publisher": "Ofcom",
+   "published": "2026-01-02",
+   "url": "https://www.ofcom.org.uk/online-safety/online-safety-super-complaints",
+   "kind": "official-advice",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Ofcom, read on 2026-12-20.",
+   "topics": [
+    "law-and-regulation"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "United Kingdom",
+   "headline": "Only eligible organisations, not individuals, can bring super-complaints about online services to Ofcom.",
+   "authors": "Ofcom",
+   "venue": "Ofcom",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ofcom-super-complaints-1",
+     "statement": "Ofcom says eligible organisations must represent users or the public, act independently of regulated services, contribute regularly and substantially to public debate as experts, and take Ofcom's guidance into account.",
+     "question": "What does \"Online safety super-complaints\" say?",
+     "population": "UK organisations considering a super-complaint",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page, updated 10 February 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page, updated 10 February 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-02-10"
+  },
+  {
+   "id": "dsit-2026-u16-explanatory-memorandum",
+   "title": "Raising the age of access to social media: explanatory memorandum",
+   "publisher": "Department for Science, Innovation and Technology",
+   "published": "2026-12-08",
+   "url": "https://www.gov.uk/government/publications/raising-the-age-of-access-to-social-media-explanatory-memorandum",
+   "kind": "policy",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from Department for Science, Innovation and Technology, read on 2026-12-20.",
+   "topics": [
+    "age-checks",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "report",
+   "country": "United Kingdom",
+   "headline": "The government's explanatory memorandum sets out how draft rules would make covered services check ages, if Parliament approves them.",
+   "authors": "Department for Science, Innovation and Technology",
+   "venue": "Department for Science, Innovation and Technology",
+   "caveats": [
+    "Draft regulations, not yet law.",
+    "This is a government proposal. It applies only if Parliament approves the draft regulations. Checked on 20 December 2026."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "dsit-2026-u16-explanatory-memorandum-1",
+     "statement": "If Parliament approves the draft, covered services would need highly effective age checks and would have to take reasonable steps to prevent people getting round them.",
+     "question": "What does \"Raising the age of access to social media: explanatory memorandum\" say?",
+     "population": "Providers covered by the draft",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Publication page, 8 December 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Publication page, 8 December 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "ni-2016-addressing-bullying-act-s2",
+   "title": "Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2",
+   "publisher": "legislation.gov.uk",
+   "published": "2016",
+   "url": "https://www.legislation.gov.uk/nia/2016/25/section/2",
+   "kind": "law",
+   "where": "Northern Ireland",
+   "method": "Official help or guidance page from legislation.gov.uk, read on 2026-12-20.",
+   "topics": [
+    "cyberbullying",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2016,
+   "design": "law",
+   "country": "Northern Ireland",
+   "headline": "In Northern Ireland, governors of grant-aided schools must set measures on bullying involving their pupils at school, on the way to and from school, and in other supervised settings.",
+   "authors": "legislation.gov.uk",
+   "venue": "legislation.gov.uk",
+   "caveats": [
+    "This is Northern Ireland law for grant-aided schools. It doesn't set duties in England, Scotland or Wales."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "ni-2016-addressing-bullying-act-s2-1",
+     "statement": "Section 2 requires governors of grant-aided schools to set measures on bullying involving registered pupils on the premises during the school day, travelling to and from school in term, under staff supervision, and during education the school arranges elsewhere. Outside those situations, governors may consider reasonable measures at school to tackle bullying by electronic communication if it is likely to harm a registered pupil's education there.",
+     "question": "What does \"Addressing Bullying in Schools Act (Northern Ireland) 2016, section 2\" say?",
+     "population": "Governors of grant-aided NI schools",
+     "geography": "Northern Ireland",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Section 2",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Section 2. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "scot-gov-2024-respect-for-all",
+   "title": "Respect for All: anti-bullying guidance for adults working with children and young people",
+   "publisher": "Scottish Government",
+   "published": "2024-11-13",
+   "url": "https://www.gov.scot/publications/respect-national-approach-anti-bullying/pages/8/",
+   "kind": "official-advice",
+   "where": "Scotland",
+   "method": "Official help or guidance page from Scottish Government, read on 2026-12-20.",
+   "topics": [
+    "cyberbullying",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2024,
+   "design": "guidance",
+   "country": "Scotland",
+   "headline": "Scotland's national anti-bullying guidance sets out the legal duties schools and education authorities weigh when tackling bullying.",
+   "authors": "Scottish Government",
+   "venue": "Scottish Government",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "scot-gov-2024-respect-for-all-1",
+     "statement": "The Scottish Government's guidance says public authorities must respect children's rights when carrying out relevant functions, and education authorities and some schools also have equality duties when tackling bullying, online bullying included.",
+     "question": "What does \"Respect for All: anti-bullying guidance for adults working with children and young people\" say?",
+     "population": "Scottish authorities and schools",
+     "geography": "Scotland",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Appendix 1: legal framework",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Appendix 1: legal framework. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "welsh-gov-challenging-bullying",
+   "title": "Challenging bullying and harassment",
+   "publisher": "Welsh Government",
+   "published": "2026-05-07",
+   "url": "https://www.gov.wales/challenging-bullying-and-harassment-html",
+   "kind": "official-advice",
+   "where": "Wales",
+   "method": "Official help or guidance page from Welsh Government, read on 2026-12-20.",
+   "topics": [
+    "cyberbullying",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "5-7",
+    "8-10",
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "guidance",
+   "country": "Wales",
+   "headline": "The Welsh Government publishes anti-bullying guidance for schools in Wales.",
+   "authors": "Welsh Government",
+   "venue": "Welsh Government",
+   "caveats": [
+    "Official guidance can change; check the page for the current version.",
+    "Ask the school how it records and follows up reports."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "welsh-gov-challenging-bullying-1",
+     "statement": "The guidance covers how schools and local authorities in Wales should prevent and respond to bullying.",
+     "question": "What does \"Challenging bullying and harassment\" say?",
+     "population": "Welsh schools and local authorities",
+     "geography": "Wales",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Guidance page, updated 11 September 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Guidance page, updated 11 September 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ],
+   "updated": "2026-09-11"
+  },
+  {
+   "id": "apple-help-lock-hide-app",
+   "title": "Lock or hide an app on iPhone",
+   "publisher": "Apple Support",
+   "published": "undated",
+   "url": "https://support.apple.com/en-gb/guide/iphone/iph00f208d05/27/ios/27",
+   "kind": "official-advice",
+   "where": "International",
+   "method": "Official help or guidance page from Apple Support, read on 2026-12-20.",
+   "topics": [
+    "parental-controls",
+    "privacy-and-data"
+   ],
+   "ages": [
+    "11-13",
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "International",
+   "headline": "An iPhone user can lock some apps behind Face ID, Touch ID or a passcode, but in Family Sharing children under thirteen can't lock or hide apps.",
+   "authors": "Apple Support",
+   "venue": "Apple Support",
+   "caveats": [
+    "Help pages change when the app updates, so menus and options may differ.",
+    "Locking and hiding apply only to that iPhone."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "apple-help-lock-hide-app-1",
+     "statement": "Apple says a hidden app moves to a Hidden folder in the App Library that needs Face ID, Touch ID or the passcode to open. In Family Sharing, children under 13 can't lock or hide apps. Teens aged 13 to 17 can. A parent or guardian can still see that an app was downloaded and how long it was used. They can restrict it in Screen Time.",
+     "question": "What does \"Lock or hide an app on iPhone\" say?",
+     "population": "Family Sharing users",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "iPhone User Guide, iOS 27",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: iPhone User Guide, iOS 27. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "tiktok-2026-safety-forum-family-pairing",
+   "title": "Updates from the 2026 TikTok Safety and Innovation Forum",
+   "publisher": "TikTok Newsroom",
+   "published": "2026-11-23",
+   "url": "https://newsroom.tiktok.com/TikTok-updates-from-the-2026-tiktok-safety-and-innovation-forum?lang=en-150",
+   "kind": "announcement",
+   "where": "International",
+   "method": "Official help or guidance page from TikTok Newsroom, read on 2026-12-20.",
+   "topics": [
+    "parental-controls"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "year": 2026,
+   "design": "report",
+   "country": "International",
+   "headline": "TikTok announced a redesigned Family Pairing that gives parents more insight into how teens use the app.",
+   "authors": "TikTok Newsroom",
+   "venue": "TikTok Newsroom",
+   "caveats": [
+    "A company announcement; the post doesn't confirm UK availability.",
+    "Check current setup steps in TikTok's help."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "tiktok-2026-safety-forum-family-pairing-1",
+     "statement": "TikTok said in November 2026 that its redesigned Family Pairing gives parents greater visibility into how their teens use the platform. Check which options appear in your account.",
+     "question": "What does \"Updates from the 2026 TikTok Safety and Innovation Forum\" say?",
+     "population": "Families using Family Pairing",
+     "geography": "International",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Newsroom post, 23 November 2026",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Newsroom post, 23 November 2026. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "uk-online-safety-act-2023-s239",
+   "title": "Online Safety Act 2023, section 239 (extent)",
+   "publisher": "legislation.gov.uk",
+   "published": "2023",
+   "url": "https://www.legislation.gov.uk/ukpga/2023/50/section/239",
+   "kind": "law",
+   "where": "United Kingdom",
+   "method": "Official help or guidance page from legislation.gov.uk, read on 2026-12-20.",
+   "topics": [
+    "law-and-regulation"
+   ],
+   "ages": [
+    "parents",
+    "all"
+   ],
+   "year": 2023,
+   "design": "law",
+   "country": "United Kingdom",
+   "headline": "The Online Safety Act extends across the whole United Kingdom, with some provisions extending only to particular nations.",
+   "authors": "legislation.gov.uk",
+   "venue": "legislation.gov.uk",
+   "caveats": [
+    "This section sets where the Act applies. Check the specific provision before inferring a local duty."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "uk-online-safety-act-2023-s239-1",
+     "statement": "Section 239 says the Act extends to England and Wales, Scotland and Northern Ireland. Some provisions extend only to particular nations.",
+     "question": "What does \"Online Safety Act 2023, section 239 (extent)\" say?",
+     "population": "Readers checking territorial extent",
+     "geography": "United Kingdom",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Section 239",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Section 239. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  },
+  {
+   "id": "qualifications-scotland-2026-launch",
+   "title": "Launching our new digital service",
+   "publisher": "Qualifications Scotland",
+   "published": "undated",
+   "url": "https://qualifications.gov.scot/launching-our-new-digital-services",
+   "kind": "official-advice",
+   "where": "Scotland",
+   "method": "Official help or guidance page from Qualifications Scotland, read on 2026-12-20.",
+   "topics": [
+    "phones-in-schools",
+    "law-and-regulation"
+   ],
+   "ages": [
+    "14-17",
+    "parents"
+   ],
+   "design": "guidance",
+   "country": "Scotland",
+   "headline": "Qualifications Scotland has replaced the Scottish Qualifications Authority.",
+   "authors": "Qualifications Scotland",
+   "venue": "Qualifications Scotland",
+   "caveats": [
+    "Official guidance can change; check the page for the current version."
+   ],
+   "verified": {
+    "exists": "publisher-page",
+    "on": "2026-12-20",
+    "read": "summary-page"
+   },
+   "claims": [
+    {
+     "id": "qualifications-scotland-2026-launch-1",
+     "statement": "Qualifications Scotland replaced the SQA on 1 February 2026, and some materials still carry SQA branding during the changeover.",
+     "question": "What does \"Launching our new digital service\" say?",
+     "population": "Scottish families using older resources",
+     "geography": "Scotland",
+     "period": "Page as read on 2026-12-20",
+     "locator": "Opening paragraph, transition on 1 February 2026.",
+     "sourceVersion": "Web page as read on 2026-12-20",
+     "checks": [
+      {
+       "by": "claude",
+       "on": "2026-12-20",
+       "result": "matches",
+       "note": "Read with a fetch tool on 20 Dec 2026, which may serve a stored copy. Section: Opening paragraph, transition on 1 February 2026.. Live page not confirmed."
+      }
+     ],
+     "ben": null
+    }
+   ]
+  }
+ ]
+}

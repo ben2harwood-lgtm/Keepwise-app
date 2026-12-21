@@ -40,7 +40,8 @@ describe("free guides", () => {
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
       expect(before).not.toMatch(/screenshot|keep the evidence/i);
-      expect(after).toMatch(/Note usernames and links instead\..*For text-only messages[^.]*no image visible, take screenshots/s);
+      // Round 6 (B2): don't ask for a copy, and note the account and link only without opening the image.
+      expect(after).toMatch(/Don&#x27;t ask for a copy\. Note the account and link only if you can do that without opening the image\..*For text-only messages[^.]*no image visible, take screenshots/s);
     }
   });
 
@@ -200,7 +201,7 @@ describe("free guides", () => {
     expect(older).toMatch(/UK.*at least 13.*own WhatsApp account/i);
     expect(older.match(/^### \d+\./gm)).toHaveLength(6);
     expect(guide.sourceLinks.map(({ url }) => url)).toContain("https://faq.whatsapp.com/695318248185629");
-    expect(guide.updatedAt).toBe("2026-12-20");
+    expect(guide.updatedAt).toBe("2026-12-21");
   });
 
   it("shows both UK account options on the public WhatsApp app page", async () => {

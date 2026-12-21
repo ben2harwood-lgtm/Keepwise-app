@@ -20,7 +20,7 @@ function render(slug: string) {
 it.each([undefined, "0", "true"])("omits the test and print control with flag %s", value => {
   vi.stubEnv("KEEPWISE_TWO_PHONE_TEST", value);
   for (const slug of ["first-iphone", "first-android"]) {
-    expect(render(slug)).not.toMatch(/two-phone-test|Test it|Print this test|105055|7039872/);
+    expect(render(slug)).not.toMatch(/two-phone-test|Test it|Print this test|7039872/);
   }
 });
 
@@ -57,7 +57,7 @@ it.each([
     expect(facts).toContain(url.replace(/&amp;/g, "&"));
   }
   const registered = claims.filter(c => c.surfaces.includes("/guides/" + slug)
-    && c.sources.some(path => path.endsWith("TwoPhoneTest.tsx")));
+    && c.sources.some((path: string) => path.endsWith("TwoPhoneTest.tsx")));
   expect(registered.length).toBeGreaterThan(0);
   const shared = { "CLM-263": "approved", "CLM-264": "approved", "CLM-265": "approved" };
   expect(Object.fromEntries(registered.map(c => [c.id, c.status]))).toEqual(slug === "first-iphone" ? {

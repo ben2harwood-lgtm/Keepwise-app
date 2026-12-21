@@ -14,6 +14,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
 const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "comparison", "outcome"]);
 
+// A real calendar day: "2999-02-31" has the right shape but no such day (Astra round 6, B5).
+export function realDay(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
 /** @returns {string[]} problems */
 export function checkRegister(register, { root = ROOT, today = new Date().toISOString().slice(0, 10) } = {}) {
   const problems = [];
@@ -36,15 +43,30 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
         problems.push(`${at}: ${area} claims are held pending audience-specific checks and Ben's decision`);
       }
     }
-    if (c.status === "approved" && (c.approvedBy !== "Ben" || !/^\d{4}-\d{2}-\d{2}$/.test(c.approvedOn ?? ""))) {
-      problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn YYYY-MM-DD`);
+    if (c.status === "approved" && (c.approvedBy !== "Ben" || !realDay(c.approvedOn))) {
+      problems.push(`${at}: an approved claim needs approvedBy "Ben" and approvedOn as a real day (YYYY-MM-DD)`);
+    } else if (c.status === "approved" && c.approvedOn > today) {
+      problems.push(`${at}: approvedOn ${c.approvedOn} is in the future`);
     }
+    if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day (YYYY-MM-DD)`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
     if (c.kind === "testing" && !(c.testing && ["build", "participants", "task", "result"].every((k) => c.testing[k]))) {
       problems.push(`${at}: a testing claim records build, participants, task and result`);
     }
     if (c.endsOn && c.status === "approved" && c.endsOn < today) problems.push(`${at}: expired on ${c.endsOn}; withdraw or renew`);
     if (!Array.isArray(c.sources) || c.sources.length === 0) problems.push(`${at}: list at least one source file`);
+    // "records" binds a research-library line to named records, so approving it for one card can't approve another.
+    if (c.records !== undefined) {
+      if (!Array.isArray(c.records) || c.records.length === 0) problems.push(`${at}: records must list at least one record id`);
+      else if (c.status !== "withdrawn") {
+        // A line the card template writes for each record (the check line, what the reviewer read) is sourced to the
+        // template, lib/research/library.ts; its records then live in the record-bound library files (Astra round 6, B5).
+        const recordFiles = (c.sources ?? []).includes("lib/research/library.ts")
+          ? ["content/research/library/official-help.json", "content/research/library/answer-bank-studies.json"] : [];
+        const texts = [...(c.sources ?? []), ...recordFiles].map((file) => join(root, file)).filter(existsSync).map((path) => readFileSync(path, "utf8"));
+        for (const id of c.records) if (!texts.some((t) => t.includes(`"id": "${id}"`))) problems.push(`${at}: record ${id} is not in its source files`);
+      }
+    }
     if (c.status !== "withdrawn") {
       for (const file of c.sources ?? []) {
         const path = join(root, file);

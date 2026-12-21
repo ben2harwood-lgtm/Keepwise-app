@@ -10,7 +10,7 @@ import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
-import { trustClaim } from "../../lib/trust/claims";
+import { guideTemplateClaim, templateClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
@@ -36,6 +36,8 @@ function SourceList({ heading, links, showDates = true }: { heading: string; lin
  * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
  * source and device records, and links to the pages consulted.
  */
+const URGENT = "Something happened? Get urgent help";
+
 export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshness?: boolean }) {
   const area = guideArea(guide);
   return (
@@ -56,6 +58,10 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
               )}
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
+            {/* Urgent help comes before the summary and details on every guide (Astra round 6, S5). */}
+            {templateClaim(URGENT, "components/guides/GuidePage.tsx", "/guides/[slug]") && (
+              <p className={styles.urgent}><Link href="/emergency">{URGENT}</Link></p>
+            )}
             <p className={styles.lede}>{guide.summary}</p>
             <GuideDetails guide={guide} freshness={showFreshness && (
               <FreshnessMark guide={guide} page={`/guides/${guide.slug}`} />
@@ -76,7 +82,9 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
                 <SourceList heading="Further reading" links={guide.sourceLinks} showDates={false} />
               ) : (
                 <>
-                  <SourceList heading="Checked against" links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
+                  {/* "Checked against" only after a recorded full check; a single consulted date is not a full check. */}
+                  <SourceList heading={recordedDay(guide.sourcesCheckedOn) ? "Checked against" : "Sources consulted"}
+                    links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
                   <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
                 </>
               )}
@@ -97,8 +105,15 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
-          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
-            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          {/* An edit is not a source check. Only a recorded full review of every step earns "Sources checked". */}
+          {recordedDay(guide.updatedAt) && guideTemplateClaim("Updated [date]", guide.slug) && (
+            <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          {recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim("Sources checked on [date]", guide.slug) && (
+            <p className={styles.note}>Sources checked on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time></p>
+          )}
+          {!recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim("Full source check not recorded.", guide.slug) && (
+            <p className={styles.note}>Full source check not recorded.</p>
           )}
           <Research surface="/guides/[slug]" />
           <p className={styles.back}>

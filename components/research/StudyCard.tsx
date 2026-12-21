@@ -1,5 +1,5 @@
 import React from "react";
-import { checkedLine, isApprovedStudy, type Source } from "../../lib/research/library";
+import { READ_LINES, checkedLine, figureCaption, isApprovedStudy, UNDATED, type Source } from "../../lib/research/library";
 import { AGE_NAMES, designName, figureLabel, figureScale, mainClaim, studyAges } from "../../lib/research/hub";
 import { dateLabel } from "./DigestView";
 import { Strength } from "./Strength";
@@ -30,17 +30,27 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
 
       {key?.figure && (
         <div className={styles.keyNumber}>
-          <p className={styles.keyValue}>{figureLabel(key.figure)}</p>
+          <p className={styles.keyValue} aria-hidden="true">{figureLabel(key.figure)}</p>
           <div className={styles.keyText}>
+            <p className={styles.keyOf}>{figureCaption(key)}</p>
             <p>{key.statement}</p>
             {scale !== null && (
-              <span className={styles.scale} role="img" aria-label={`${figureLabel(key.figure)} of a full bar`}>
+              <span className={styles.scale} aria-hidden="true">
                 <span className={styles.scaleFill} style={{ width: `${scale}%` }} />
               </span>
             )}
           </div>
         </div>
       )}
+
+      {source.links && source.links.length > 0 && (
+        <ul className={styles.sureList}>
+          {source.links.map((l) => <li key={l.url}><a href={l.url} rel="noopener noreferrer">{l.label}</a></li>)}
+        </ul>
+      )}
+
+      {/* With a certainty rating but no big number, the finding itself would otherwise never show. */}
+      {main?.certainty && !key?.figure && <p className={styles.finding}>{main.statement}</p>}
 
       {main?.certainty && (
         <div className={styles.sure}>
@@ -64,7 +74,10 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
       <dl className={styles.who}>
         {source.sample && <div><dt>People</dt><dd>{source.sample.n.toLocaleString("en-GB")} {source.sample.unit}</dd></div>}
         {(source.country ?? source.where) && <div><dt>Where</dt><dd>{source.country ?? source.where}</dd></div>}
-        <div><dt>Published</dt><dd>{dateLabel(source.published)}</dd></div>
+        {source.published === UNDATED
+          ? source.verified && <div><dt>Checked</dt><dd>{dateLabel(source.verified.on)}</dd></div>
+          : <div><dt>Published</dt><dd>{dateLabel(source.published)}</dd></div>}
+        {source.updated && <div><dt>Updated</dt><dd>{dateLabel(source.updated)}</dd></div>}
         <div><dt>In</dt><dd>{source.venue ?? source.publisher}</dd></div>
       </dl>
 
@@ -72,10 +85,10 @@ export function StudyCard({ source, headingLevel = 3 }: { source: Source; headin
         <summary>Limits and the original</summary>
         {source.caveats && source.caveats.length > 0 && <ul>{source.caveats.map((c) => <li key={c}>{c}</li>)}</ul>}
         <p className={styles.cite}>
-          {source.authors ? `${source.authors}. ` : ""}{source.title}. {source.venue ?? source.publisher}.{" "}
+          {source.authors ? `${source.authors}. ` : ""}{source.title}{source.subtitle ? ` ${source.subtitle}` : ""}. {source.venue ?? source.publisher}.{" "}
           <a href={source.url} rel="noopener noreferrer">Read the original</a>
         </p>
-        {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` We read the ${source.verified.read.replace("-", " ")}.` : ""}</p>}
+        {main && <p className={styles.cite}>{checkedLine(main)}{source.verified ? ` ${READ_LINES[source.verified.read]}` : ""}</p>}
       </details>
     </article>
   );

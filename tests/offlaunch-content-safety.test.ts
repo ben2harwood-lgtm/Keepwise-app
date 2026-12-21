@@ -109,14 +109,19 @@ describe("off-launch content safety wording", () => {
     expect(raw).toMatch(/^version: 2$/m);
   });
 
-  it("(e) deepfake law is stated for England and Wales and the 1978 Act covers under-18s", () => {
+  it("(e) deepfake law is stated for England and Wales, and the changes page gives the action instead of a blanket legal claim", () => {
     const whats = read("content/currency/whats-changing.mdx");
     const school = read("content/playbooks/ai-schoolwork.mdx");
-    for (const text of [whats, school]) {
-      expect(text).toContain("England and Wales");
-      expect(text).not.toMatch(/deepfake of someone without their consent/);
-    }
-    expect(whats).toContain("Protection of Children Act 1978");
+    expect(school).toContain("England and Wales");
+    for (const text of [whats, school]) expect(text).not.toMatch(/deepfake of someone without their consent/);
+    // Astra round 3: "already illegal" collapsed separate offences and nations. Give the safe action instead.
+    expect(whats).not.toMatch(/already illegal/);
+    // Astra round 5: urgent action first. 999 and 101 lead, then the threat, image handling and Report Remove.
+    const section = whats.slice(whats.indexOf("## If someone shares or threatens to share"));
+    const order = ["call [999]", "call **101**", "If someone threatens to share a sexual image", "Don't save, screenshot or forward", "[Report Remove]", "[CEOP]"]
+      .map((s) => section.indexOf(s));
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
   it("(f) NSPCC email hours are 11am–4pm, not any time", () => {

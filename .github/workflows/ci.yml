@@ -17,7 +17,9 @@ jobs:
   build-and-guardrails:
     runs-on: ubuntu-latest
     steps:
+      # Full history so the new-sentence test can compare with the real base commit.
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
 
       - uses: actions/setup-node@v4
         with:
@@ -39,6 +41,8 @@ jobs:
         run: npm run typecheck
 
       - name: Guardrail + unit tests
+        env:
+          GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           npm test -- --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/unit.json"
           node scripts/gate/critical.mjs unit "$RUNNER_TEMP/unit.json"

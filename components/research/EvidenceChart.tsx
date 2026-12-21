@@ -1,6 +1,6 @@
 import React from "react";
 import { CERTAINTY, isApprovedStudy, type Source } from "../../lib/research/library";
-import { LANES, designName, mainClaim } from "../../lib/research/hub";
+import { LANES, designName, mainClaim, studyAges } from "../../lib/research/hub";
 import styles from "./Hub.module.css";
 
 /**
@@ -19,7 +19,7 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
   const level = (s: Source) => mainClaim(s)?.certainty ?? "none";
   return (
     <figure className={styles.chart}>
-      <figcaption>Each mark is one study, placed by year and by how it was done. Its shape shows how sure we can be about what it found.</figcaption>
+      <figcaption>Each mark represents one dated source, placed by year and by type. Its shape shows how sure we can be about what it found.</figcaption>
       <div className={styles.plot} aria-hidden="true">
         {lanes.map((l) => (
           <div key={l.id} className={styles.lane}>
@@ -29,7 +29,7 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
                 // Studies from the same year stack in a small grid instead of covering each other.
                 const k = l.studies.slice(0, i).filter((o) => o.year === s.year).length;
                 return (
-                  <span key={s.id} className={styles.dot} data-level={level(s)} title={`${s.year}: ${s.headline ?? s.title}`}
+                  <span key={s.id} className={styles.dot} data-level={level(s)} data-ages={studyAges(s).join(" ")} title={`${s.year}: ${s.headline ?? s.title}`}
                     style={{ left: `calc(${x(s.year!).toFixed(1)}% + ${Math.floor(k / 3) * 16}px)`, top: `${4 + (k % 3) * 13}px` }} />
                 );
               })}
@@ -43,11 +43,11 @@ export function EvidenceChart({ studies }: { studies: Source[] }) {
         <li><span className={styles.dot} data-level="none" />Not rated</li>
       </ul>
       <div className={styles.srOnly}><table>
-        <caption>Studies on this topic by year, type and how sure we can be</caption>
+        <caption>Sources on this topic by year, type and how sure we can be</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Found</th><th scope="col">How sure</th></tr></thead>
         <tbody>
           {dated.map((s) => (
-            <tr key={s.id}><td>{s.year}</td><td>{designName(s)}</td><td>{s.headline ?? s.title}</td><td>{level(s) === "none" ? "Not rated" : CERTAINTY[level(s) as keyof typeof CERTAINTY].name}</td></tr>
+            <tr key={s.id} data-ages={studyAges(s).join(" ")}><td>{s.year}</td><td>{designName(s)}</td><td>{s.headline ?? s.title}</td><td>{level(s) === "none" ? "Not rated" : CERTAINTY[level(s) as keyof typeof CERTAINTY].name}</td></tr>
           ))}
         </tbody>
       </table></div>

@@ -31,11 +31,17 @@ describe("app cards: the shipped set", () => {
   });
 
   it("records an access date for each source that the repository also records", () => {
+    // The 12 December guide audit records every page it opened that day.
+    const audit = readFileSync(join(ROOT, "docs/content/guides-qa-2026-12.md"), "utf8");
     for (const card of appCards) for (const s of card.sources) {
       const text = readFileSync(join(ROOT, s.repoRef), "utf8");
       const at = text.indexOf(s.url);
       const near = text.slice(at, at + s.url.length + 80);
-      expect(near, `${card.slug}: ${s.url}`).toContain(s.accessed);
+      // The repository keeps the latest consultation; a later re-check of the same page doesn't undo the card's read.
+      const recorded = near.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+      expect(at, `${card.slug}: ${s.url}`).toBeGreaterThanOrEqual(0);
+      const audited = s.accessed === "2026-12-12" && audit.includes(`(${s.url})`);
+      expect(near.includes(s.accessed) || (!!recorded && recorded >= s.accessed) || audited, `${card.slug}: ${s.url} recorded ${recorded}, card read ${s.accessed}`).toBe(true);
     }
   });
 

@@ -3,8 +3,7 @@ import Link from "next/link";
 import { checkedLabel } from "../topics/PlatformEntryPage";
 import {
   CERTAINTY, KIND_NAMES, LEGAL_STATUS, SHELVES, benCheckedAll, checkedLine, digestSources, getClaim, reviewFor,
-  type Answer, type Digest, type Part, type Source,
-} from "../../lib/research/library";
+  type Answer, type Digest, type Part, type Source, DRAFT_ANSWER } from "../../lib/research/library";
 import trust from "../trust/Trust.module.css";
 import styles from "./Research.module.css";
 import { OverdueNotice } from "./OverdueNotice";
@@ -119,6 +118,7 @@ export function DigestView({ digest, today }: { digest: Digest; today: string })
           {digest.answers.map((a) => (
             <li key={a.heading} className={trust.section}>
               <h3 className={trust.h3}>{a.heading}</h3>
+              {digest.approval.status !== "approved" && <p className={trust.note}><strong>{DRAFT_ANSWER}</strong></p>}
               <p className={trust.prose}>{a.text}</p>
               <p className={trust.labelLine}>
                 <AnswerChip answer={a} />{" "}
