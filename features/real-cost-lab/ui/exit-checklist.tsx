@@ -128,7 +128,7 @@ export function ExitChecklist({ schema }: { schema: MemberSchema }) {
     <p>KeepWise does not access bank accounts, make purchases, contact billers or cancel subscriptions. Every status is your own report.</p>
     <p>Choose a follow-up date if you want one. It appears in the list for you to check when you return.</p>
     <p>Opening help leaves your progress as it is. Choose a status based on what you did or saw.</p>
-    <p><a href="/library/x/household-data">Manage household browser data</a></p>
+    <p><a href="/library/household">Manage household browser data</a></p>
     <CommitmentForm disabled={entries === null || entries.length >= maxCommitments} onSave={(entry) => save((current) => [...current, entry])} />
     {entries?.length === maxCommitments && <p>The checklist is full. Remove an entry to add another.</p>}
     <p role="status">{message}</p>
