@@ -10,7 +10,12 @@ import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
+<<<<<<< HEAD
 import { AgeUpCards } from "./AgeUp";
+=======
+import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
+import { LearnRow } from "./LearnRow";
+>>>>>>> wave3-w4
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
@@ -36,7 +41,9 @@ function SavedGlance({ baseSchema, childCard }: { baseSchema: MemberSchema; chil
   const here = useSharingHere(true);
   const display = householdDisplay(member, here);
   const today = useLocalDay();
-  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} />;
+  const slices = member.state.version === 2 ? member.state.slices : {};
+  const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
+  if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy} />;
   return <section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready}>
     <h2>Your household</h2>
     {display.view === "empty" ? <>
@@ -70,13 +77,15 @@ function StepIcon({ pillar }: { pillar: Pillar }) {
 /** Picture tiles under the plan. Only pages switched on in this release appear. */
 const TILES = [
   { href: "/code-word", picture: "scam", title: "Family code word", text: "For calls and messages that feel wrong" },
+  // Wave 3 (w3-learn): short "look closer" rounds from the academy's Spot the fakes cards.
+  { href: "/library/academy/look-closer", picture: "scam", title: "Look closer", text: "Practise pausing before you tap or pay", group: "w3-learn" },
   { href: "/library/practice", picture: "book", title: "Learning", text: "Practise a conversation" },
   { href: "/research", picture: "research", title: "Research", text: "Studies explained" },
   { href: "/library/platforms", picture: "research", title: "Guides", text: "Apps, devices and consoles" },
 ] as const;
 
-export function Glance({ map, viewer, today, childCard = false }: {
-  map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean;
+export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_ACADEMY }: {
+  map: HouseholdMap; viewer: PersonId | null; today: string; childCard?: boolean; academy?: AcademyProgress;
 }) {
   if (!approved("dashboard") || !servedPath(home)) return null;
   const plan = buildPlan(map, today, allActions(map, viewer));
@@ -94,11 +103,15 @@ export function Glance({ map, viewer, today, childCard = false }: {
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
+<<<<<<< HEAD
   const tiles = TILES.filter(t => servedPath(t.href)).slice(0, 3);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
+=======
+  const tiles = TILES.filter(t => servedPath(t.href) && (!("group" in t) || approved(t.group))).slice(0, 3);
+>>>>>>> wave3-w4
   return <div className={styles.stack} data-household-entry>
     <div className={styles.top}>
       <section className={styles.hero} aria-labelledby="tonight-heading">
@@ -149,6 +162,8 @@ export function Glance({ map, viewer, today, childCard = false }: {
         <span className={styles.arrow} aria-hidden="true">↗</span>
       </NextLink>)}
     </nav>}
+
+    <LearnRow map={map} plan={plan} today={today} academy={academy} />
 
     <section className={`kw-glass ${styles.household}`} aria-labelledby="household-heading">
       <header>
