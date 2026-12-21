@@ -33154,6 +33154,317 @@
       ]
     },
     {
+      "id": "CLM-7600",
+      "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Coming up",
+        "What’s due this week",
+        "Family check-in",
+        "Due now",
+        "Back on your list ",
+        "Recheck due ",
+        "more in your household plan"
+      ]
+    },
+    {
+      "id": "CLM-7601",
+      "wording": "No rechecks or set-aside steps come back in the next seven days.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7602",
+      "wording": "A calendar file says only “Household recheck” or “Household review”.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/due.ts and tests/household/learn.test.tsx. Dates come from the saved plan only; check empty, due-now and returning states.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7603",
+      "wording": "Calendar file prepared. Open it in your calendar app to add the date. Nothing was sent anywhere.",
+      "sources": [
+        "features/calendar-reminders/ui/button.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "features/calendar-reminders/logic.ts and tests/ult/t16/calendar-reminders.test.ts. The file is made in the browser; its summary is only Household review or Household recheck.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Add ",
+        "recheck",
+        "review",
+        " date to calendar",
+        "Could not prepare the calendar file in this browser."
+      ]
+    },
+    {
+      "id": "CLM-7604",
+      "wording": "It goes with a step still open in your household plan.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Suggested next lesson",
+        "Open the lesson",
+        "about",
+        "min"
+      ]
+    },
+    {
+      "id": "CLM-7605",
+      "wording": "It fits a device or app on your household map.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7606",
+      "wording": "It’s the next one in a track you’ve started.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7607",
+      "wording": "It fits an age band on your household map.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7608",
+      "wording": "A short one for the adults who hold the plan.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/next-lesson.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7609",
+      "wording": "Practise pausing before you tap or pay",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Look closer"
+      ]
+    },
+    {
+      "id": "CLM-7610",
+      "wording": "Short practice rounds to play together, three made-up cards at a time.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Look closer"
+      ]
+    },
+    {
+      "id": "CLM-7611",
+      "wording": "The habit is the same every time: slow down, then check where it came from before you tap, pay or reply.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7612",
+      "wording": "No practice round can tell you whether a real message is fake.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7613",
+      "wording": "Check it another way, such as the official app or a number you already have.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7614",
+      "wording": "Every card is made up.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7615",
+      "wording": "Answers stay on this screen and are not saved or sent.",
+      "sources": [
+        "app/library/academy/look-closer/page.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-7616",
+      "wording": "Talk about it: what made each one worth a closer look?",
+      "sources": [
+        "components/academy/LookCloser.tsx"
+      ],
+      "surfaces": [
+        "/library/academy/look-closer"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/academy/look-closer.ts and tests/household/learn.test.tsx. Cards are the academy's own Spot the fakes choice steps; nothing is saved or sent.",
+      "scope": "Member dashboard and academy practice. Adult-held; local plan dates and fixed choices only.",
+      "owner": "KW-352/w3-learn",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Cards for",
+        "All ages",
+        "Card ",
+        "of",
+        "Next card",
+        "Finish the round",
+        "Round finished",
+        "Play another round",
+        "Back to Today"
+      ]
+    },
+    {
       "id": "CLM-1813",
       "wording": "Create a map to set phone times",
       "sources": [
