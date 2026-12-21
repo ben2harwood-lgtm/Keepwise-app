@@ -73,9 +73,9 @@ export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the pra
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
 export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing.";
 export const DISCLOSURE_STEPS = [
-  "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-  "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-  "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+  "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+  "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+  "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Afterwards, write down what they said, in their words, and when.",
 ] as const;
 

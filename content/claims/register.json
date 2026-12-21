@@ -3858,7 +3858,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "1ba8b4382b8cf08e0d71896582a664076942e0b0afa7ae67c4f568b0fdfbba97",
+          "fingerprint": "053faf8956e5146f55d4f5d50cc5bdd42b42cf0875288a41ea26ca6acfe8d06c",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4674,12 +4674,12 @@
             "Let the youngest player choose first, then talk it through together. You can switch routes at any time.",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -4733,9 +4733,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -4847,7 +4847,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "9fbd45b71157bd1cbe2e8188f7d2a5390c7d1c1847a10b40d7fa6967367ec3fb",
+          "coreFingerprint": "9be3628adda76b3d657b42b9476c606f3345dfe62018e7732397942f07055e66",
           "coreOnly": [
             {
               "route": "together",
@@ -4893,7 +4893,7 @@
           ]
         },
         {
-          "fingerprint": "4b693a5acc842bde5842bbf0f6e6c5a598f271c03260d3327da774c2962fb15f",
+          "fingerprint": "168cd239637bdc515499982788b48a123f8f44f5802bad45e6e151804552ff39",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5868,12 +5868,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -5927,9 +5927,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -6021,7 +6021,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "0548c87f358cf7bb6bfcaa87f32e535ea736fd3b07d6b1d60c43d02a9200564f",
+          "coreFingerprint": "e0cd251fb3233850d502989fc7b0dfd9b09d0b9b920b3fd10d774b28b706d7e0",
           "coreOnly": [
             {
               "route": "together",
@@ -6060,7 +6060,7 @@
           ]
         },
         {
-          "fingerprint": "cf2f0f34e002e3f66901ce1f9a031bfd68eab649715e9083d1303a98a0da62c9",
+          "fingerprint": "1d58ba235b2835327953531390ef2548200c322b19107bd7e56ba6aac0467f03",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -7041,12 +7041,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -7100,9 +7100,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -7221,7 +7221,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "b0e47f7a05b95dfb10892d5620c25dfe040a591c15a087ec1157fb7227a84fbe",
+          "coreFingerprint": "04ada944499ea78960d26f18f89b4b90ce7da4c663e734689ef0c5f76a5b5285",
           "coreOnly": [
             {
               "route": "together",
@@ -7260,7 +7260,7 @@
           ]
         },
         {
-          "fingerprint": "c260863db9d133a55b5c6720cb63641d7066add91c7a26eaa0d55932eb661a58",
+          "fingerprint": "7acd2bab3bc5f778f752a79786464f88331f28d3fac5196a3749f568e97440ae",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -8130,12 +8130,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -8189,9 +8189,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -8276,7 +8276,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "5bfa450627f0413fc5d01b079fc64ad4bd6ec67444a9b68016d91abc61988d0c",
+          "coreFingerprint": "e85c323b45666f45d95de7e1d635c996ae5263ce23cec6e23e8aaa70036d1f38",
           "coreOnly": [
             {
               "route": "together",
@@ -8315,7 +8315,7 @@
           ]
         },
         {
-          "fingerprint": "481150495123f9501087f2d1fc78d843583538ed7c0c7eb4e59c7b7bc54fcc95",
+          "fingerprint": "07aad325b50cbe7dcfbc60f4cf91648d201730edc31c2497c5c7e4b467d3a90a",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -9169,12 +9169,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -9228,9 +9228,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -9309,7 +9309,7 @@
             "· That could break the rule for this task. Who sets the rule?",
             "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
           ],
-          "coreFingerprint": "e8773d8b21bfa7852f1b0e0e24c8d536a506224b236db06b6da1325368e0da5f",
+          "coreFingerprint": "2981c0336004052940ed4eb446d97a1206be30a0d683d2e817e60710ef1e4155",
           "coreOnly": [
             {
               "route": "together",
@@ -9348,7 +9348,7 @@
           ]
         },
         {
-          "fingerprint": "ec152c0df28245a258416e5e27043a893c08ea302654b4994599b42bd31b9f6a",
+          "fingerprint": "e7f44a44f2ccb53f0a16fc2a8136da191d07500c963625dbb512408cf71bf7c8",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -10350,12 +10350,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -10409,9 +10409,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -10525,7 +10525,7 @@
             "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
             "· Possible isn’t the same as here and today. Where else could you look?"
           ],
-          "coreFingerprint": "f9ad9d4cc8c8e6326ce2ccd5694614d969eb3a2ea295978fddfa666ab07c83fe",
+          "coreFingerprint": "f197ad60f6815aa8dc17a4214aa889e8e1207d51dc96835b98313c812a090276",
           "coreOnly": [
             {
               "route": "together",
@@ -10564,7 +10564,7 @@
           ]
         },
         {
-          "fingerprint": "9cb8986b0fcadd0841c3936a01c652b1bcb3412cef4e653438b5cbb616b35907",
+          "fingerprint": "03fb8b2bbdbdc2730bda6a79063284daee695ef451937b433a4db7f4a61d32fe",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -11626,12 +11626,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -11685,9 +11685,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -11790,7 +11790,7 @@
             "· The clip might be old. When did it first appear?",
             "· Someone may know, but who posted it first?"
           ],
-          "coreFingerprint": "c07f586d7b4848c8091ac1167c64753ba8654298322a0ab1f055cd44a729bae4",
+          "coreFingerprint": "69ff1fb3919fa1ead013d43bdcad1652e0f577818d3a0dabcf7e00b5df8bb048",
           "coreOnly": [
             {
               "route": "together",
@@ -11829,7 +11829,7 @@
           ]
         },
         {
-          "fingerprint": "47edb50385a12442f78dfade73c5328c114be226bde7a5b677a46c7dd9de590a",
+          "fingerprint": "c091f483525468ff57029e3950616a0e12380e5a9a0c779727f470e0b08dc63b",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12841,12 +12841,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -12900,9 +12900,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -12995,7 +12995,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "41da8860dcb8465fa4ca68c554c89ad5c9d67b5227313f1479d940c04e372e04",
+          "coreFingerprint": "a7afce0b0c57d4af0a87878026b231985764fdb7f9870c5fee93c34f889fecd9",
           "coreOnly": [
             {
               "route": "together",
@@ -13034,7 +13034,7 @@
           ]
         },
         {
-          "fingerprint": "c6dce45bebc94bc513509788dce872e35a58b12d20d36c6d01f160397da96a99",
+          "fingerprint": "be4a135e9cdd68c0175bd2ec8f4c67ff1352740c0ce5abbc44aadc6d4209fc31",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -14090,12 +14090,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
@@ -14149,9 +14149,9 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-            "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-            "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
             "keepwise.uk/emergency",
@@ -14276,7 +14276,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "0f4f172f0a3ce5c9b1fbad129bad048e12254476b55677ee24f74470c73363c9",
+          "coreFingerprint": "bc59eb727c0f96cf609df0fa94ea25be9a0e814e4401b5b166e62d0aa2559e45",
           "coreOnly": [
             {
               "route": "together",
@@ -14315,7 +14315,7 @@
           ]
         },
         {
-          "fingerprint": "9243b42ba7fc43553a786049394fd0f40de0ca6559f72deaed6514034cc763e9",
+          "fingerprint": "e12996e54d7962ac5a45f9c631f331f765e87bbf48391f81e78106ff07401ca5",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14781,9 +14781,9 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-                "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-                "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
                 "keepwise.uk/emergency",
@@ -15209,9 +15209,9 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-                "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-                "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
                 "keepwise.uk/emergency",
@@ -15624,9 +15624,9 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
-                "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
-                "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
                 "keepwise.uk/emergency",
@@ -15651,12 +15651,12 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "101",
+            ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
             ", Monday to Friday, 10am to 4pm. Children can call Childline free on",
             "0800 1111",
-            ". If someone is in danger now, call",
-            "999",
             ".",
             "See what to do now",
             "Read together",
@@ -15781,7 +15781,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "20b6b49f30aa40dc458506e51d84de5458482b1828dc6c072e7b49e4b3d9f326",
+          "coreFingerprint": "4537cfc747d0c404bf88969402ab447c2657e2c946bed9940b6914d5632ac6aa",
           "coreOnly": [
             {
               "route": "together",
@@ -34044,7 +34044,7 @@
     },
     {
       "id": "CLM-2947",
-      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now.",
+      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
       "sources": ["components/course/help.tsx"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -34061,7 +34061,7 @@
     },
     {
       "id": "CLM-2948",
-      "wording": "Don’t investigate, ask to see pictures, forward anything, promise to keep it secret or confront anyone. Tell them who you’ll tell and what happens next.",
+      "wording": "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
       "sources": ["components/course/help.tsx"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -34078,7 +34078,7 @@
     },
     {
       "id": "CLM-2949",
-      "wording": "If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "wording": "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "sources": ["components/course/help.tsx"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
