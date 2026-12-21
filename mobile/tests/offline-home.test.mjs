@@ -17,13 +17,17 @@ test("home and help work from the bundle before any script runs", () => {
   assert.match(help, /href="tel:999"/);
   assert.doesNotMatch(help, /<script|<form|(?:src|href)="https?:[^"]+"[^>]*rel="stylesheet"/i);
   assert.doesNotMatch(help, /\bsrc=|<link\b(?![^>]*href="app\.css")/i);
-  assert.doesNotMatch(read("app.css"), /@import|url\(/i);
+  const css = read("app.css");
+  const fonts = ['url("fonts/newsreader-latin-var.woff2")', 'url("fonts/manrope-latin-var.woff2")'];
+  assert.deepEqual(css.match(/url\([^)]+\)/gi), fonts);
+  assert.doesNotMatch(css.replace(fonts[0], "").replace(fonts[1], ""), /@import|url\(/i);
 });
 
 test("Delete my account continues in the sign-in view and recovers offline without a local form", () => {
   assert.match(home, /<a href="account-deletion\.html">Delete my account<\/a>/);
   const info = read("account-deletion.html");
-  assert.match(info, /http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"/);
+  assert.equal(info.match(/font-src 'self'; /g)?.length, 1);
+  assert.match(info.replace("font-src 'self'; ", ""), /http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"/);
   assert.doesNotMatch(info, /<form|<input|<iframe|http-equiv="refresh"|target=|data-kw-buy|checkout|£/i);
   assert.deepEqual([...info.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["app.css", "index.html"]);
   assert.match(info, /payment records for six years/);
@@ -124,4 +128,14 @@ test("offline contacts and reminders lead the home, with no visible checker prom
   const visible = home.replace(/<section [^>]* hidden>[\s\S]*?<\/section>/g, "");
   assert.doesNotMatch(visible, /check-title|check-form|check-intro|checker-off-note|Not sure about a message/);
   assert.match(visible, /<h1 [^>]*>Something happening now\?<\/h1>[\s\S]*href="emergency.html"[\s\S]*Family check-in reminder[\s\S]*<nav/);
+});
+
+test("home keeps local destinations and leaves the lock and code word unavailable", () => {
+  assert.match(home, /<button [^>]*disabled[^>]*aria-label="App lock unavailable"/);
+  assert.doesNotMatch(home, /code.word|Face ID|Blue kettle/i);
+  assert.match(home, /<nav [^>]*aria-label="Main"[^>]*>[\s\S]*aria-current="page"[\s\S]*href="emergency.html"/);
+  assert.match(home, /href="check-in.html"/);
+  assert.match(home, /data-site="\/first-hour"[\s\S]*data-site="\/guides"/);
+  assert.match(home, /id="today"/);
+  assert.match(home, /id="greeting"/);
 });

@@ -7,11 +7,24 @@ const css = read("www/app.css");
 const help = read("www/emergency.html");
 
 test("pressed urgent button keeps at least 4.5:1 against white even in dark mode", () => {
-  const [, hex] = css.match(/\.button--urgent:active\s*\{\s*background: #([a-f0-9]{6}); color: #fff;/) || [];
+  assert.match(css, /\.button--urgent:active\s*\{\s*background: var\(--urgent-pressed\); color: var\(--white\);/);
+  assert.match(css, /\.band a::before\s*\{[^}]*background: var\(--urgent-pressed\);/);
+  assert.match(css, /\.band\s*\{[^}]*color: var\(--white\); background: var\(--urgent\);/);
+  assert.match(css, /--white: #fff;/);
+  const [, hex] = css.match(/--urgent-pressed: #([a-f0-9]{6});/) || [];
   assert.ok(hex);
   const [r,g,b] = hex.match(/../g).map(pair => parseInt(pair,16) / 255)
     .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
   assert.ok(1.05 / (0.2126*r + 0.7152*g + 0.0722*b + 0.05) >= 4.5);
+});
+
+test("sage mist is the default and only dark mode switches to Night Forest", () => {
+  const defaults = css.match(/:root\s*\{([^}]+)\}/)[1];
+  assert.match(defaults, /--canvas: #edf2ec;/);
+  assert.match(defaults, /--glass: rgba\(255,255,255,\.72\);/);
+  assert.match(css, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*--canvas: var\(--forest\);/);
+  const components = css.split("* { box-sizing:")[1];
+  assert.doesNotMatch(components, /#[a-f\d]{3,8}\b|rgba?\(|:\s*white\b/i);
 });
 
 test("bundled text scales and reflows, with roomy footer and emergency targets", () => {
@@ -54,4 +67,16 @@ test("extension results remain readable at large sizes until Done", () => {
   assert.match(ext, /#selector\(dismissResult\)/);
   assert.match(ext, /func dismissResult\(\)[^{]*\{\s*extensionContext\?\.completeRequest/);
   assert.match(ext, /UIAccessibility.post\(notification: \.layoutChanged, argument: label\)/);
+});
+
+test("all four pages allow only local fonts and support solid glass fallbacks", () => {
+  for (const page of ["index", "emergency", "check-in", "account-deletion"]) {
+    const html = read("www/" + page + ".html");
+    assert.match(html, /Content-Security-Policy" content="[^"]*font-src 'self';/);
+    assert.doesNotMatch(html, /unsafe-inline|unsafe-eval|style=|@import/i);
+  }
+  assert.match(css, /prefers-reduced-transparency: reduce/);
+  assert.match(css, /prefers-color-scheme: light/);
+  assert.match(css, /Newsreader, Georgia, serif/);
+  assert.match(css, /Manrope, system-ui, sans-serif/);
 });

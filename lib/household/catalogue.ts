@@ -62,7 +62,53 @@ export const CHARGE_PLACES = {
   "own-room": "their own room",
   "not-decided": "Not decided yet",
 } as const;
-export const AWAY_TIMES = ["19:30", "20:00", "20:30", "21:00", "21:30", "not-decided"] as const;
+/** Evening "phone away" times in 15-minute steps, 18:00 to 23:00. Any kind of night uses the same list. */
+export const EVENING_TIMES = [
+  "18:00", "18:15", "18:30", "18:45", "19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30",
+  "20:45", "21:00", "21:15", "21:30", "21:45", "22:00", "22:15", "22:30", "22:45", "23:00",
+] as const;
+/** School nights keep their original field ("away"), now with the full evening list. */
+export const AWAY_TIMES = [...EVENING_TIMES, "not-decided"] as const;
+export type AwayTime = typeof AWAY_TIMES[number];
+/** "Phone not before" on school mornings, 15-minute steps, 06:00 to 09:00. */
+export const MORNING_TIMES = [
+  "06:00", "06:15", "06:30", "06:45", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:45", "09:00", "not-decided",
+] as const;
+export type MorningTime = typeof MORNING_TIMES[number];
+
+/** Which set of times applies now, for the whole household. Term time is the default. */
+export const MODES = {
+  term: "Term time",
+  holiday: "Holidays",
+  exams: "Exams",
+} as const;
+export type Mode = keyof typeof MODES;
+export const MODE_HINTS: Record<Mode, string> = {
+  term: "School-night times Sunday to Thursday, weekend times on Friday and Saturday.",
+  holiday: "Holiday times every night.",
+  exams: "School-night times every night, weekends included.",
+};
+
+/**
+ * Trusted grown-ups a child can go to, beyond the adults on the map. Fixed choices only: never a name.
+ * A child's list may also hold adults and older relatives from the map, by person id.
+ */
+export const TRUSTED_OUTSIDE = {
+  teacher: "A teacher at school",
+  other: "Another grown-up they trust",
+} as const;
+export type TrustedOutside = keyof typeof TRUSTED_OUTSIDE;
+export const MAX_TRUSTED = 4;
+
+/** Places and times the household agrees are phone-free, for everyone. Fixed choices only. */
+export const FREE_PLACES = {
+  bedrooms: "Bedrooms at night",
+  table: "The dinner table",
+  car: "Short car journeys",
+  homework: "While doing homework",
+  "family-time": "Family time, like a film night",
+} as const;
+export type FreePlace = keyof typeof FREE_PLACES;
 
 /** Things the whole household shares, recorded once rather than per person. */
 export const SHARED = {

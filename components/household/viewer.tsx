@@ -17,6 +17,11 @@ export interface PageFlags {
   clearedHere?: boolean;
   /** The public correction log (/trust/corrections) is served, so it can be linked. */
   corrections: boolean;
+  /**
+   * The child's card may be shown: preview site or LAUNCH_ALL only, until the safeguarding review (G2), KW152 and
+   * testing with children (lib/household/kids.ts). There is no child route or account (spec §2).
+   */
+  childCard?: boolean;
 }
 const NO_FLAGS: PageFlags = { syncOn: false, shared: false, corrections: false };
 

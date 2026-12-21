@@ -1,8 +1,11 @@
 /* ============================================================
-   KEEPWISE DESIGN TOKENS: "LIQUID GLASS"
-   Chosen by Ben on 5 Dec 2026 (direction 1 of 5).
-   Frosted, layered panels over soft green and warm light.
-   Light and dark ("Night Forest") follow the device setting.
+   KEEPWISE DESIGN TOKENS: "LIQUID GLASS", VERSION B
+   Liquid glass chosen by Ben on 5 Dec 2026; Version B (deep
+   emerald, warm brass, Newsreader over Manrope) chosen on
+   19 Dec 2026 and ported here from website-v6/build/B.css.
+   Light pages: sage mist with warm light. Deep bands (.kw-deep):
+   emerald with brass labels and dark glass.
+   Dark mode ("Night Emerald") follows the device setting.
    <html data-theme="light"> or "dark" pins one mode.
 
    Rules:
@@ -14,33 +17,87 @@
    - Spec: docs/design/DESIGN-SYSTEM.md
    ============================================================ */
 
+/* ---------- 0. Fonts (self-hosted, SIL OFL: public/fonts) ----------
+   "KW Display" is one family made of two files: Newsreader for
+   weights up to 500 (the serif display voice) and Manrope for 550
+   and above, so a bold title written against the display token
+   gets real Manrope bold instead of a faked serif bold. */
+@font-face {
+  font-family: "KW Display";
+  src: url("/fonts/newsreader-60pt-regular.woff2") format("woff2");
+  font-weight: 200 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KW Display";
+  src: url("/fonts/newsreader-60pt-italic.woff2") format("woff2");
+  font-weight: 200 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KW Display";
+  src: url("/fonts/manrope-var.woff2") format("woff2");
+  font-weight: 550 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-60pt-regular.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-60pt-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   /* ---------- 1. Primitives (do not use directly) ---------- */
-  --kw-forest-950: #0a0f0d;
-  --kw-forest-900: #0f1613;
-  --kw-forest-850: #17201c;
-  --kw-forest-800: #0f3b2e;
-  --kw-forest-700: #16483d;
-  --kw-forest-600: #1a5c45;
-  --kw-forest-500: #2e6b55;
-  --kw-forest-400: #4c9674;
-  --kw-sage-300: #8fb5a2;
-  --kw-sage-200: #bfd9c9;
-  --kw-sage-100: #dce9e1;
-  --kw-sage-50: #edf4f0;
-  --kw-mist-100: #eef1ec;
-  --kw-mist-50: #f6f8f5;
+  /* Emerald (B.css hero, bands and ink) */
+  --kw-forest-950: #051d18;
+  --kw-forest-900: #082d28;
+  --kw-forest-850: #0d3128;
+  --kw-forest-800: #0b392f;
+  --kw-forest-700: #255646;
+  --kw-forest-600: #1f5a47;
+  --kw-forest-500: #2e7a5f;
+  --kw-forest-400: #3a9a78;
+  --kw-forest-glow: #16463b;
+  --kw-sage-300: #8fc0a8;
+  --kw-sage-200: #c6e2d3;
+  --kw-sage-100: #dcebe2;
+  --kw-sage-50: #e9f1eb;
+  --kw-mist-100: #edf2ec;
+  --kw-mist-50: #f6f7f1;
   --kw-white: #ffffff;
-  --kw-ink-900: #0e1512;
-  --kw-ink-700: #2b3530;
-  --kw-ink-600: #3c4a43;
-  --kw-ink-500: #4d5b54;
-  --kw-ink-400: #5f6d66;
-  --kw-ink-200: #cdd5d0;
-  --kw-ink-100: #dfe5e1;
-  --kw-sand-300: #ead9b8;
-  --kw-sand-100: #f6efe1;
-  --kw-brass-400: #d6b67a;
+  --kw-ivory: #fbfbf3;
+  --kw-ink-900: #0b392f;
+  --kw-ink-700: #113d33;
+  --kw-ink-600: #2d5246;
+  --kw-ink-500: #4a635a;
+  --kw-ink-400: #56695f;
+  --kw-ink-200: #c9d6ce;
+  --kw-ink-100: #dbe4dd;
+  /* Warm brass (B.css --light and labels) */
+  --kw-sand-300: #eed9b0;
+  --kw-sand-100: #f7eedb;
+  --kw-brass-200: #f4d49e;
+  --kw-brass-300: #d9b978;
+  --kw-brass-400: #efd6a7;
   --kw-brass-700: #8a6a33;
   --kw-brass-800: #73572a; /* small brass labels: 4.5:1 or better on every light surface */
   --kw-plum-600: #4b3f58;
@@ -62,8 +119,8 @@
   --kw-color-text-muted: var(--kw-ink-500);
   --kw-color-text-subtle: var(--kw-ink-400);
   --kw-color-text-on-accent: var(--kw-white);
-  --kw-color-border: var(--kw-ink-100);
-  --kw-color-border-strong: var(--kw-ink-200);
+  --kw-color-border: rgba(24, 63, 56, 0.14);
+  --kw-color-border-strong: rgba(24, 63, 56, 0.26);
   --kw-color-accent: var(--kw-forest-800);
   --kw-color-accent-hover: var(--kw-forest-700);
   --kw-color-accent-soft: var(--kw-sage-50);
@@ -71,15 +128,17 @@
   --kw-color-link: var(--kw-forest-600);
   --kw-color-highlight: var(--kw-brass-800);
   --kw-color-highlight-soft: var(--kw-sand-100);
-  --kw-color-focus: var(--kw-forest-600);
+  --kw-color-focus: var(--kw-forest-800);
   --kw-color-info: var(--kw-plum-600);
   --kw-color-info-soft: var(--kw-plum-50);
   --kw-color-caution: var(--kw-amber-700);
   --kw-color-caution-soft: var(--kw-amber-50);
   --kw-color-urgent: var(--kw-red-700);
   --kw-color-urgent-soft: var(--kw-red-50);
+  /* Green section labels ("kickers") on light ground (B.css .why .kicker). */
+  --kw-color-label: #43715d;
   /* The exact words a scam message is asking for get this mark. */
-  --kw-color-mark: #f1e5c8;
+  --kw-color-mark: #f6e1b6;
 
   /* Fixed colours inside fictional content pictures (e.g. practice
      posters). They stay the same in light and dark. */
@@ -87,73 +146,137 @@
   --kw-art-cream: #fff4d7;
   --kw-art-lamp: #f1bd5f;
 
-  /* ---------- 3. Glass ---------- */
-  --kw-glass-bg: rgba(255, 255, 255, 0.58);
-  --kw-glass-bg-strong: rgba(255, 255, 255, 0.78);
+  /* ---------- 3. Glass (B.css --gl, --edge-l, --spec-l) ---------- */
+  --kw-glass-bg: rgba(255, 255, 255, 0.72);
+  --kw-glass-bg-strong: rgba(255, 255, 255, 0.86);
   --kw-glass-border: rgba(255, 255, 255, 0.78);
-  --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --kw-glass-blur: blur(28px) saturate(180%);
-  --kw-glass-tinted-bg: rgba(15, 59, 46, 0.84);
-  --kw-glass-tinted-text: #f2f5f2;
-  /* Soft light field behind heroes and glass. */
+  --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --kw-glass-shadow: 0 18px 40px -22px rgba(10, 50, 40, 0.45);
+  --kw-glass-shadow-lift: 0 26px 50px -24px rgba(30, 130, 100, 0.6), 0 0 0 1px rgba(60, 175, 135, 0.35);
+  --kw-glass-blur: blur(24px) saturate(160%);
+  --kw-glass-tinted-bg: rgba(11, 46, 38, 0.86);
+  --kw-glass-tinted-text: var(--kw-ivory);
+  /* Light-section canvas: sage mist with warm light (B.css .why:before). */
   --kw-backdrop:
-    radial-gradient(900px 600px at 78% 20%, rgba(191, 217, 201, 0.9) 0%, rgba(191, 217, 201, 0) 70%),
-    radial-gradient(700px 520px at 12% 85%, rgba(234, 217, 184, 0.75) 0%, rgba(234, 217, 184, 0) 70%),
-    var(--kw-color-bg);
+    radial-gradient(34% 36% at 8% 12%, rgba(120, 196, 160, 0.42), transparent 72%),
+    radial-gradient(30% 34% at 94% 38%, rgba(238, 205, 140, 0.4), transparent 72%),
+    radial-gradient(36% 36% at 40% 96%, rgba(110, 190, 200, 0.26), transparent 72%),
+    #eef3ee;
+  /* Three more light fields, so consecutive light sections differ (B.css #check, #courses, #pricing). */
+  --kw-field-check:
+    radial-gradient(40% 40% at 6% 4%, rgba(110, 190, 160, 0.42), transparent 70%),
+    radial-gradient(38% 40% at 96% 98%, rgba(238, 205, 140, 0.5), transparent 70%),
+    #e7eee6;
+  --kw-field-learn:
+    radial-gradient(38% 36% at 94% 6%, rgba(238, 205, 140, 0.42), transparent 70%),
+    radial-gradient(40% 40% at 4% 92%, rgba(110, 190, 160, 0.38), transparent 70%),
+    #e9f0ea;
+  --kw-field-price:
+    radial-gradient(44% 34% at 20% 8%, rgba(70, 190, 150, 0.34), transparent 70%),
+    radial-gradient(40% 36% at 92% 44%, rgba(238, 205, 140, 0.46), transparent 70%),
+    radial-gradient(40% 30% at 20% 96%, rgba(110, 190, 200, 0.28), transparent 70%),
+    #e9efe7;
 
-  /* ---------- 3b. Home (v2, Team 7, 6 Dec 2026) ---------- */
-  /* Aurora lights behind the home hero, and the deep forest band. */
-  --kw-aurora-1: rgba(76, 150, 116, 0.42);
-  --kw-aurora-2: rgba(214, 182, 122, 0.38);
-  --kw-aurora-3: rgba(143, 181, 162, 0.5);
+  /* ---------- 3a. Deep emerald bands (.kw-deep, B.css hero) ---------- */
+  --kw-deep-bg:
+    radial-gradient(34% 46% at 12% 78%, rgba(58, 170, 132, 0.26), transparent 70%),
+    radial-gradient(28% 40% at 42% 6%, rgba(217, 185, 120, 0.16), transparent 70%),
+    radial-gradient(ellipse at 45% 4%, var(--kw-forest-glow), transparent 72%),
+    var(--kw-forest-900);
+  /* The flat colour under the deep gradients: what contrast is measured against. */
+  --kw-deep-base: var(--kw-forest-900);
+  --kw-deep-text: var(--kw-ivory);
+  --kw-deep-text-muted: #d5e2da;
+  --kw-deep-label: var(--kw-brass-400);
+  --kw-deep-em: var(--kw-brass-200);
+  --kw-deep-link: var(--kw-ivory);
+  --kw-deep-accent: #f4d6a5;
+  --kw-deep-accent-hover: var(--kw-brass-400);
+  --kw-deep-on-accent: #0e372e;
+  --kw-deep-focus: var(--kw-brass-400);
+  --kw-deep-rule: rgba(255, 255, 255, 0.2);
+  --kw-deep-urgent: #f4b3a8;
+  --kw-deep-glass-bg: rgba(11, 46, 38, 0.72);
+  --kw-header-bg: rgba(8, 38, 31, 0.84);
+  --kw-deep-glass-bg-strong: rgba(8, 38, 31, 0.86);
+  --kw-deep-glass-border: rgba(255, 255, 255, 0.24);
+  --kw-deep-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --kw-deep-glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65);
+  --kw-deep-chip-bg: rgba(255, 255, 255, 0.1);
+  --kw-deep-chip-bg-hover: rgba(255, 255, 255, 0.18);
+  --kw-deep-chip-border: rgba(255, 255, 255, 0.28);
+  /* Light pill on deep glass (header CTA, B.css #top .bar .cta). */
+  --kw-deep-pill-bg: rgba(255, 255, 255, 0.94);
+  --kw-deep-pill-text: var(--kw-forest-800);
+  --kw-shadow-cta: inset 0 1px 1px rgba(255, 255, 255, 0.47), 0 4px 18px rgba(4, 25, 22, 0.1);
+
+  /* ---------- 3b. Home ---------- */
+  /* Aurora lights behind heroes, and the deep emerald band (B.css #year). */
+  --kw-aurora-1: rgba(58, 170, 132, 0.36);
+  --kw-aurora-2: rgba(238, 205, 140, 0.42);
+  --kw-aurora-3: rgba(110, 190, 200, 0.3);
   --kw-band-bg:
-    radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.35) 0%, rgba(76, 150, 116, 0) 70%),
-    radial-gradient(600px 400px at 0% 100%, rgba(214, 182, 122, 0.16) 0%, rgba(214, 182, 122, 0) 70%),
-    var(--kw-forest-800);
-  --kw-band-text: #f2f5f2;
-  --kw-band-text-muted: #bfd9c9;
+    radial-gradient(36% 22% at 14% 8%, rgba(60, 175, 135, 0.3), transparent 70%),
+    radial-gradient(30% 20% at 90% 36%, rgba(217, 185, 120, 0.2), transparent 70%),
+    radial-gradient(40% 22% at 26% 82%, rgba(40, 150, 160, 0.24), transparent 70%),
+    linear-gradient(#07241e, var(--kw-forest-800));
+  --kw-band-text: var(--kw-ivory);
+  --kw-band-text-muted: #d5e2da;
   --kw-band-label: var(--kw-brass-400);
-  --kw-phone-frame: var(--kw-ink-900);
-  --kw-phone-screen: #f4f6f3;
+  --kw-phone-frame: #0a1d18;
+  --kw-phone-screen: #f7f8f3;
   --kw-phone-text: var(--kw-ink-900);
   --kw-phone-muted: var(--kw-ink-500);
-  --kw-bubble-bg: #e5e9e4;
+  --kw-bubble-bg: #e6ebe4;
   --kw-rule-bg: var(--kw-forest-800);
-  --kw-rule-text: #f2f5f2;
-  --kw-text-hero: clamp(2.5rem, 5.2vw + 0.5rem, 4.75rem); /* 40 to 76 */
+  --kw-rule-text: var(--kw-ivory);
+  /* Home hero picture: a real kitchen table, shaded so text never sits on bright wood. */
+  --kw-hero-photo: url("/images/home/timber.webp");
+  --kw-hero-photo-shade: linear-gradient(90deg, rgba(8, 44, 40, 0.47), transparent 60%), linear-gradient(rgba(4, 25, 21, 0.93), transparent 26%, transparent 62%, var(--kw-forest-900));
+  --kw-mask-fade-x: linear-gradient(90deg, transparent, #000 34%);
+  --kw-mask-fade-y: linear-gradient(transparent, #000 30%);
+  --kw-forest-screen: #0f3b31;
+  --kw-white-paper: #fffefa;
+  --kw-bubble-text: var(--kw-ink-900);
+  --kw-phone-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  --kw-phone-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.8);
+  --kw-text-hero: clamp(2.625rem, 4.2vw + 0.6rem, 4.5rem); /* 42 to 72 */
 
   /* ---------- 4. Shape, depth, type, space, motion ---------- */
   --kw-radius-xs: 8px;
-  --kw-radius-sm: 12px;
+  --kw-radius-sm: 14px;
   --kw-radius-md: 20px;
-  --kw-radius-lg: 28px;
-  --kw-radius-xl: 36px;
+  --kw-radius-lg: 24px;
+  --kw-radius-xl: 28px;
   --kw-radius-pill: 999px;
 
-  --kw-shadow-1: 0 1px 2px rgba(14, 21, 18, 0.05), 0 8px 24px rgba(14, 21, 18, 0.05);
-  --kw-shadow-2: 0 1px 2px rgba(14, 21, 18, 0.04), 0 24px 60px rgba(14, 21, 18, 0.09);
-  --kw-shadow-3: 0 30px 80px rgba(14, 21, 18, 0.14);
-  --kw-shadow-accent: 0 10px 30px rgba(15, 59, 46, 0.28);
+  --kw-shadow-1: 0 1px 2px rgba(10, 50, 40, 0.05), 0 8px 24px rgba(10, 50, 40, 0.05);
+  --kw-shadow-2: 0 18px 40px -22px rgba(10, 50, 40, 0.45);
+  --kw-shadow-3: 0 30px 60px -34px rgba(10, 50, 40, 0.55);
+  --kw-shadow-accent: 0 10px 26px -10px rgba(11, 57, 47, 0.55);
 
-  --kw-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --kw-font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --kw-font-display: "KW Display", Newsreader, Georgia, "Times New Roman", serif;
+  --kw-font-serif: Newsreader, Georgia, "Times New Roman", serif;
+  --kw-font-text: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --kw-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
-  --kw-text-display-xl: clamp(3rem, 6vw + 1rem, 5rem);   /* 48 to 80 */
-  --kw-text-display: clamp(2.5rem, 4vw + 1rem, 4rem);    /* 40 to 64 */
-  --kw-text-title-1: clamp(1.75rem, 2vw + 1rem, 2.5rem); /* 28 to 40 */
-  --kw-text-title-2: 1.625rem;                            /* 26 */
-  --kw-text-title-3: 1.25rem;                             /* 20 */
-  --kw-text-body-lg: 1.3125rem;                           /* 21 */
-  --kw-text-body: 1.0625rem;                              /* 17 */
-  --kw-text-small: 0.9375rem;                             /* 15 */
-  --kw-text-caption: 0.8125rem;                           /* 13 */
-  --kw-tracking-display: -0.04em;
-  --kw-tracking-title: -0.025em;
-  --kw-tracking-body: -0.01em;
+  --kw-text-display-xl: clamp(2.75rem, 3.6vw + 1.25rem, 4.75rem); /* 44 to 76 */
+  --kw-text-display: clamp(2.5rem, 3.2vw + 1rem, 4.25rem);        /* 40 to 68 */
+  --kw-text-title-1: clamp(1.875rem, 1.9vw + 1.1rem, 2.875rem);   /* 30 to 46 */
+  --kw-text-title-2: 1.75rem;                                      /* 28 */
+  --kw-text-title-3: 1.25rem;                                      /* 20 */
+  --kw-text-body-lg: 1.25rem;                                      /* 20 */
+  --kw-text-body: 1.0625rem;                                       /* 17 */
+  --kw-text-small: 0.9375rem;                                      /* 15 */
+  --kw-text-caption: 0.8125rem;                                    /* 13 */
+  --kw-text-label: 0.75rem;                                        /* 12, uppercase kickers */
+  --kw-tracking-display: -0.042em;
+  --kw-tracking-title: -0.03em;
+  --kw-tracking-body: -0.005em;
+  --kw-tracking-label: 0.13em;
   --kw-leading-tight: 1.04;
-  --kw-leading-title: 1.2;
-  --kw-leading-body: 1.5;
+  --kw-leading-title: 1.14;
+  --kw-leading-body: 1.55;
 
   --kw-space-1: 4px;
   --kw-space-2: 8px;
@@ -165,7 +288,7 @@
   --kw-space-8: 64px;
   --kw-space-9: 96px;
   --kw-space-10: 128px;
-  --kw-measure: 1180px;
+  --kw-measure: 1240px;
   --kw-measure-text: 68ch;
   --kw-tap: 44px;
 
@@ -174,6 +297,7 @@
   --kw-duration-slow: 360ms;
   --kw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --kw-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --kw-ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
 
   /* ---------- 5. Legacy aliases (pages written before tokens) ---------- */
   --font-display: var(--kw-font-display);
@@ -212,64 +336,64 @@
   --shadow-report: var(--kw-shadow-3);
 }
 
-/* ---------- Dark mode: "Night Forest" ---------- */
+/* ---------- Dark mode: "Night Emerald" ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --kw-color-bg: var(--kw-forest-950);
   --kw-color-bg-raised: var(--kw-forest-900);
   --kw-color-surface: var(--kw-forest-850);
-  --kw-color-surface-2: #1b2621;
+  --kw-color-surface-2: #113a30;
   --kw-color-surface-sunken: var(--kw-forest-900);
-  --kw-color-text-strong: #eef2ee;
-  --kw-color-text: #d9e0db;
-  --kw-color-text-muted: #a7b2ab;
-  --kw-color-text-subtle: #8f9b94;
-  --kw-color-text-on-accent: var(--kw-forest-950);
-  --kw-color-border: rgba(255, 255, 255, 0.09);
-  --kw-color-border-strong: rgba(255, 255, 255, 0.16);
-  --kw-color-accent: #dcebe2;
-  --kw-color-accent-hover: #ffffff;
-  --kw-color-accent-soft: rgba(143, 181, 162, 0.12);
-  --kw-color-accent-tint: rgba(143, 181, 162, 0.2);
-  --kw-color-link: #9fd0b6;
+  --kw-color-text-strong: var(--kw-ivory);
+  --kw-color-text: #dbe6df;
+  --kw-color-text-muted: #b3c4bb;
+  --kw-color-text-subtle: #9cb0a6;
+  --kw-color-text-on-accent: var(--kw-deep-on-accent);
+  --kw-color-border: rgba(255, 255, 255, 0.1);
+  --kw-color-border-strong: rgba(255, 255, 255, 0.2);
+  --kw-color-accent: var(--kw-deep-accent);
+  --kw-color-accent-hover: var(--kw-brass-400);
+  --kw-color-accent-soft: rgba(143, 192, 168, 0.12);
+  --kw-color-accent-tint: rgba(143, 192, 168, 0.2);
+  --kw-color-link: #a9dcc3;
   --kw-color-highlight: var(--kw-brass-400);
-  --kw-color-highlight-soft: rgba(214, 182, 122, 0.12);
-  --kw-color-focus: #9fd0b6;
+  --kw-color-highlight-soft: rgba(239, 214, 167, 0.12);
+  --kw-color-focus: var(--kw-brass-400);
   --kw-color-info: #cfc4e0;
   --kw-color-info-soft: rgba(207, 196, 224, 0.1);
   --kw-color-caution: #e6c27f;
   --kw-color-caution-soft: rgba(230, 194, 127, 0.1);
   --kw-color-urgent: #f0a99f;
   --kw-color-urgent-soft: rgba(240, 169, 159, 0.1);
-  --kw-color-mark: rgba(214, 182, 122, 0.3);
+  --kw-color-label: var(--kw-brass-400);
+  --kw-color-mark: rgba(239, 214, 167, 0.3);
 
-  --kw-glass-bg: rgba(23, 32, 28, 0.62);
-  --kw-glass-bg-strong: rgba(23, 32, 28, 0.82);
-  --kw-glass-border: rgba(255, 255, 255, 0.1);
-  --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --kw-glass-tinted-bg: rgba(76, 150, 116, 0.22);
-  --kw-glass-tinted-text: #eef2ee;
-  --kw-backdrop:
-    radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
-    var(--kw-color-bg);
+  --kw-glass-bg: var(--kw-deep-glass-bg);
+  --kw-glass-bg-strong: var(--kw-deep-glass-bg-strong);
+  --kw-glass-border: var(--kw-deep-glass-border);
+  --kw-glass-highlight: var(--kw-deep-glass-highlight);
+  --kw-glass-shadow: var(--kw-deep-glass-shadow);
+  --kw-glass-tinted-bg: rgba(58, 170, 132, 0.22);
+  --kw-glass-tinted-text: var(--kw-ivory);
+  --kw-backdrop: var(--kw-deep-bg);
+  --kw-field-check: var(--kw-deep-bg);
+  --kw-field-learn: var(--kw-deep-bg);
+  --kw-field-price: var(--kw-deep-bg);
 
-  --kw-aurora-1: rgba(76, 150, 116, 0.3);
-  --kw-aurora-2: rgba(214, 182, 122, 0.12);
-  --kw-aurora-3: rgba(46, 107, 85, 0.35);
-  --kw-band-bg:
-    radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.3) 0%, rgba(76, 150, 116, 0) 70%),
-    var(--kw-forest-900);
+  --kw-aurora-1: rgba(58, 170, 132, 0.3);
+  --kw-aurora-2: rgba(217, 185, 120, 0.14);
+  --kw-aurora-3: rgba(40, 150, 160, 0.24);
   --kw-phone-frame: #000000;
-  --kw-phone-screen: #121a16;
-  --kw-phone-text: #eef2ee;
-  --kw-phone-muted: #a7b2ab;
-  --kw-bubble-bg: #26312c;
+  --kw-phone-screen: #0f2a23;
+  --kw-phone-text: var(--kw-ivory);
+  --kw-phone-muted: #b3c4bb;
+  --kw-bubble-bg: #1d3c33;
   --kw-rule-bg: var(--kw-forest-700);
 
   --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
-  --kw-shadow-3: 0 30px 90px rgba(0, 0, 0, 0.55);
-  --kw-shadow-accent: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --kw-shadow-2: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  --kw-shadow-3: 0 30px 90px -20px rgba(0, 0, 0, 0.7);
+  --kw-shadow-accent: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
 /* Follow the device setting unless the page pins light. */
@@ -279,59 +403,58 @@
     --kw-color-bg: var(--kw-forest-950);
     --kw-color-bg-raised: var(--kw-forest-900);
     --kw-color-surface: var(--kw-forest-850);
-    --kw-color-surface-2: #1b2621;
+    --kw-color-surface-2: #113a30;
     --kw-color-surface-sunken: var(--kw-forest-900);
-    --kw-color-text-strong: #eef2ee;
-    --kw-color-text: #d9e0db;
-    --kw-color-text-muted: #a7b2ab;
-    --kw-color-text-subtle: #8f9b94;
-    --kw-color-text-on-accent: var(--kw-forest-950);
-    --kw-color-border: rgba(255, 255, 255, 0.09);
-    --kw-color-border-strong: rgba(255, 255, 255, 0.16);
-    --kw-color-accent: #dcebe2;
-    --kw-color-accent-hover: #ffffff;
-    --kw-color-accent-soft: rgba(143, 181, 162, 0.12);
-    --kw-color-accent-tint: rgba(143, 181, 162, 0.2);
-    --kw-color-link: #9fd0b6;
+    --kw-color-text-strong: var(--kw-ivory);
+    --kw-color-text: #dbe6df;
+    --kw-color-text-muted: #b3c4bb;
+    --kw-color-text-subtle: #9cb0a6;
+    --kw-color-text-on-accent: var(--kw-deep-on-accent);
+    --kw-color-border: rgba(255, 255, 255, 0.1);
+    --kw-color-border-strong: rgba(255, 255, 255, 0.2);
+    --kw-color-accent: var(--kw-deep-accent);
+    --kw-color-accent-hover: var(--kw-brass-400);
+    --kw-color-accent-soft: rgba(143, 192, 168, 0.12);
+    --kw-color-accent-tint: rgba(143, 192, 168, 0.2);
+    --kw-color-link: #a9dcc3;
     --kw-color-highlight: var(--kw-brass-400);
-    --kw-color-highlight-soft: rgba(214, 182, 122, 0.12);
-    --kw-color-focus: #9fd0b6;
+    --kw-color-highlight-soft: rgba(239, 214, 167, 0.12);
+    --kw-color-focus: var(--kw-brass-400);
     --kw-color-info: #cfc4e0;
     --kw-color-info-soft: rgba(207, 196, 224, 0.1);
     --kw-color-caution: #e6c27f;
     --kw-color-caution-soft: rgba(230, 194, 127, 0.1);
     --kw-color-urgent: #f0a99f;
     --kw-color-urgent-soft: rgba(240, 169, 159, 0.1);
-    --kw-color-mark: rgba(214, 182, 122, 0.3);
+    --kw-color-label: var(--kw-brass-400);
+    --kw-color-mark: rgba(239, 214, 167, 0.3);
 
-    --kw-glass-bg: rgba(23, 32, 28, 0.62);
-    --kw-glass-bg-strong: rgba(23, 32, 28, 0.82);
-    --kw-glass-border: rgba(255, 255, 255, 0.1);
-    --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --kw-glass-tinted-bg: rgba(76, 150, 116, 0.22);
-    --kw-glass-tinted-text: #eef2ee;
-    --kw-backdrop:
-      radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
-      var(--kw-color-bg);
+    --kw-glass-bg: var(--kw-deep-glass-bg);
+    --kw-glass-bg-strong: var(--kw-deep-glass-bg-strong);
+    --kw-glass-border: var(--kw-deep-glass-border);
+    --kw-glass-highlight: var(--kw-deep-glass-highlight);
+    --kw-glass-shadow: var(--kw-deep-glass-shadow);
+    --kw-glass-tinted-bg: rgba(58, 170, 132, 0.22);
+    --kw-glass-tinted-text: var(--kw-ivory);
+    --kw-backdrop: var(--kw-deep-bg);
+    --kw-field-check: var(--kw-deep-bg);
+    --kw-field-learn: var(--kw-deep-bg);
+    --kw-field-price: var(--kw-deep-bg);
 
-    --kw-aurora-1: rgba(76, 150, 116, 0.3);
-    --kw-aurora-2: rgba(214, 182, 122, 0.12);
-    --kw-aurora-3: rgba(46, 107, 85, 0.35);
-    --kw-band-bg:
-      radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.3) 0%, rgba(76, 150, 116, 0) 70%),
-      var(--kw-forest-900);
+    --kw-aurora-1: rgba(58, 170, 132, 0.3);
+    --kw-aurora-2: rgba(217, 185, 120, 0.14);
+    --kw-aurora-3: rgba(40, 150, 160, 0.24);
     --kw-phone-frame: #000000;
-    --kw-phone-screen: #121a16;
-    --kw-phone-text: #eef2ee;
-    --kw-phone-muted: #a7b2ab;
-    --kw-bubble-bg: #26312c;
+    --kw-phone-screen: #0f2a23;
+    --kw-phone-text: var(--kw-ivory);
+    --kw-phone-muted: #b3c4bb;
+    --kw-bubble-bg: #1d3c33;
     --kw-rule-bg: var(--kw-forest-700);
-  --kw-rule-bg: var(--kw-forest-700);
 
     --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
-    --kw-shadow-3: 0 30px 90px rgba(0, 0, 0, 0.55);
-    --kw-shadow-accent: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --kw-shadow-2: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+    --kw-shadow-3: 0 30px 90px -20px rgba(0, 0, 0, 0.7);
+    --kw-shadow-accent: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
   }
 }
 
