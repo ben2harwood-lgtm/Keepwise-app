@@ -619,9 +619,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "The strategies reflect what parents in one Dutch survey said they did."
+          "ben": null
         },
         {
           "id": "nikken-2014-parental-mediation-young-children-2",
@@ -702,9 +700,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "The findings describe one UK survey carried out in 2004."
+          "ben": null
         },
         {
           "id": "livingstone-2008-parental-mediation-internet-2",

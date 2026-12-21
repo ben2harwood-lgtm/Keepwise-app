@@ -1253,7 +1253,7 @@
       "caveats": [
         "This test cannot tell us how well people spot newer tools or a real scam call.",
         "Family suggestion — Call back on a number you already know before sending money.",
-        "The fakes were generic computer voices made from public recordings, not copies of someone the listener knew."
+        "Each fake imitated one speaker from a public recording set, not someone the listener knew."
       ],
       "verified": {
         "exists": "crossref",
@@ -1279,7 +1279,7 @@
             }
           ],
           "ben": null,
-          "denominator": "2,522 computer-generated clips heard one at a time; 529 adult listeners took part in total",
+          "denominator": "2,522 plays of computer-generated clips heard one at a time; 529 adult listeners took part in total",
           "figure": {
             "value": 73,
             "unit": "%",

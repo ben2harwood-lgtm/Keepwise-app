@@ -91,7 +91,7 @@
       "publisher": "The International Journal of Children’s Rights",
       "published": "2024-10-24",
       "url": "https://doi.org/10.1163/15718182-32030001",
-      "kind": "research-review",
+      "kind": "policy",
       "where": "Europe",
       "method": "Combined legal analysis of European age assurance rules with research on company compliance and family life.",
       "topics": [
@@ -133,9 +133,7 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "A legal and social research analysis in Europe, not a measurement study."
+          "ben": null
         },
         {
           "id": "livingstone-2024-age-assurance-childrens-rights-2",
@@ -154,13 +152,10 @@
               "note": "Checked against the published abstract; full text not read."
             }
           ],
-          "ben": null,
-          "certainty": "limited",
-          "certaintyWhy": "An analysis of rights, drawing on law and research."
+          "ben": null
         }
       ],
-      "doi": "10.1163/15718182-32030001",
-      "lastSearch": "Not stated in the abstract"
+      "doi": "10.1163/15718182-32030001"
     },
     {
       "id": "oecd-2024-digital-safety-by-design",

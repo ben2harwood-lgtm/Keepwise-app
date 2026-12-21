@@ -9323,7 +9323,6 @@
       "wording": "In this UK survey, only limits on peer contact were linked to fewer reported risks among teenagers.",
       "lines": [
         "Parents favoured active co-use and rules over technical restrictions such as filters or monitoring software.",
-        "The findings describe one UK survey carried out in 2004.",
         "In this UK survey, only limits on peer contact were linked to fewer reported risks among twelve- to seventeen-year-olds.",
         "A snapshot survey; cannot show cause.",
         "The 2004 UK Children Go Online survey included 1,511 young people and 906 parents in total. The analysis focused on teenagers and appeared in 2008.",
@@ -9402,9 +9401,7 @@
       "wording": "The authors found that some checks used in Europe fell short and could interfere with children’s privacy and other rights.",
       "lines": [
         "The authors found shortcomings in some European age checks in their 2024 review.",
-        "A legal and social research analysis in Europe, not a measurement study.",
         "They raised concerns about children’s privacy, equal treatment and right to be heard.",
-        "An analysis of rights, drawing on law and research.",
         "The review did not test today’s individual services."
       ],
       "sources": [
@@ -9712,7 +9709,7 @@
       "id": "CLM-1440",
       "wording": "In a listening test, people missed some computer-generated speech even after hearing examples.",
       "lines": [
-        "The fakes were generic computer voices made from public recordings, not copies of someone the listener knew.",
+        "Each fake imitated one speaker from a public recording set, not someone the listener knew.",
         "This test cannot tell us how well people spot newer tools or a real scam call.",
         "Family suggestion — Call back on a number you already know before sending money."
       ],
@@ -9783,7 +9780,7 @@
       "owner": "Research hub (evidence library)",
       "status": "pending-ben",
       "withdrawWhen": "The source is corrected, retracted or superseded, or a recheck finds a finding no longer matches the original.",
-      "evidence": "mai-2023-speech-deepfakes#fig1 | Mai KT, Bray S, Davies T, Griffin LD (2023). Warning: Humans cannot reliably detect speech deepfakes. PLOS ONE. doi:10.1371/journal.pone.0285333 | Results, Tables 3 and 4 (full text in PMC) | Denominator: 2,522 computer-generated clips heard one at a time; 529 adult listeners took part in total. | Astra source review, 20 December 2026. Pending Ben’s check.",
+      "evidence": "mai-2023-speech-deepfakes#fig1 | Mai KT, Bray S, Davies T, Griffin LD (2023). Warning: Humans cannot reliably detect speech deepfakes. PLOS ONE. doi:10.1371/journal.pone.0285333 | Results, Tables 3 and 4 (full text in PMC) | Denominator: 2,522 plays of computer-generated clips heard one at a time; 529 adult listeners took part in total. | Astra source review, 20 December 2026. Pending Ben’s check.",
       "lines": [
         "The volunteers rated recorded clips in a test, away from the pressures of a real call."
       ]
@@ -10791,7 +10788,6 @@
       "wording": "Parents described going online together, talking, setting rules, watching what children did and helping with settings.",
       "lines": [
         "Dutch parents of children aged 2–12 described going online together, talking, setting rules, watching what children did and helping with settings.",
-        "The strategies reflect what parents in one Dutch survey said they did.",
         "Parents used more mediation when they expected the internet to have effects, particularly negative ones.",
         "Parents reported both their expectations and how they guided their children.",
         "One country.",
