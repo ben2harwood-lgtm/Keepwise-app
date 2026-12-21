@@ -43941,18 +43941,6 @@
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-7770",
-      "wording": "Invites expire after seven days.",
-      "sources": ["content/guides/instagram-teen-accounts.mdx"],
-      "surfaces": ["/guides/instagram-teen-accounts"],
-      "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-7771",
       "wording": "open the **Insights** tab: you can see the topics your teen asked Meta AI about on Instagram in the past seven days, but not the conversation,",
       "sources": ["content/guides/instagram-teen-accounts.mdx"],
@@ -45441,18 +45429,6 @@
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-7897",
-      "wording": "Your teen can post more than once.",
-      "sources": ["content/platforms/pinterest-bereal.mdx"],
-      "surfaces": ["/guides/pinterest-and-bereal", "/library/platforms/pinterest-bereal"],
-      "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
-      "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
-      "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-7898",
       "wording": "Reddit doesn't give you a parent dashboard.",
       "sources": ["content/guides/reddit-for-teens.mdx"],
@@ -46570,7 +46546,7 @@
     },
     {
       "id": "CLM-7993",
-      "wording": "Your [broadband router](/guides/broadband-router) filter covers everything on your home wi-fi, and [a screen time agreement](/guides/screen-time-agreement) helps with the rules you agree together.",
+      "wording": "Your [broadband router](/guides/broadband-router) filter adds a check on your home wi-fi, but it can miss what happens inside apps, and [a screen time agreement](/guides/screen-time-agreement) helps with the rules you agree together.",
       "sources": ["content/guides/tablets.mdx"],
       "surfaces": ["/guides/tablets"],
       "kind": "sources",
@@ -47770,7 +47746,7 @@
     },
     {
       "id": "CLM-8094",
-      "wording": "Your [broadband router](/guides/broadband-router) filter covers everything on your home wi-fi.",
+      "wording": "Your [broadband router](/guides/broadband-router) filter adds a check on your home wi-fi, but it can miss what happens inside apps.",
       "sources": ["content/guides/windows-pc.mdx"],
       "surfaces": ["/guides/windows-pc"],
       "kind": "sources",
