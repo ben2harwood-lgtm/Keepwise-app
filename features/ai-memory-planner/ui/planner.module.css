@@ -1,0 +1,46 @@
+/* KW116 layout. Version B tokens only. */
+.surfaces {
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.surface {
+  padding: var(--kw-space-3) var(--kw-space-4);
+}
+
+.surface summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.surface p,
+.surface label {
+  margin: var(--kw-space-2) 0 0;
+}
+
+.surface label {
+  display: grid;
+  gap: var(--kw-space-2);
+}
+
+.surface select {
+  border-radius: var(--kw-radius-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+}
+
+.plan {
+  padding: var(--kw-space-4);
+}
+
+.plan h2 {
+  margin: 0 0 var(--kw-space-2);
+  font-size: var(--kw-text-title-3);
+}

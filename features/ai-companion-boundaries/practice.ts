@@ -16,10 +16,12 @@ export const situations = [
     id: "warmth", label: "A warm reply in a story app",
     prompt: "Sam opens an imaginary character app for story ideas. Its reply sounds caring and offers to decide how Sam should resolve a real disagreement. What could Sam do next?",
     choices: [
+      { id: "creative-use", text: "Keep the app for story ideas and talk the disagreement through with a trusted person", nextNodeId: "boundary",
+        feedback: "Sam can keep the useful creative part and talk to someone who can listen, ask questions and follow up." },
       { id: "delegate", text: "Let the character decide what to say", nextNodeId: "pause",
         feedback: "A warm-sounding reply can still miss what matters about a real situation. Keep the decision with Sam." },
-      { id: "creative-use", text: "Keep the app for story ideas and ask a trusted person to talk through the disagreement", nextNodeId: "boundary",
-        feedback: "Sam can keep the useful creative part and talk to someone who can listen, ask questions and follow up." },
+      { id: "ask-again", text: "Ask the character the same question in a different way to see whether its advice changes", nextNodeId: "pause",
+        feedback: "A different answer from the same app is still the app's view. Sam can use the story ideas and talk the real disagreement through with someone who knows the situation." },
     ],
   },
   {
@@ -28,6 +30,8 @@ export const situations = [
     choices: [
       { id: "keep-secret", text: "Keep the decision inside the app", nextNodeId: "pause",
         feedback: "The app's suggestion does not set the rules. Lee can discuss the prompt without retelling the whole chat." },
+      { id: "delete-quietly", text: "Delete the chat and carry on brainstorming without mentioning the suggestion to anyone", nextNodeId: "pause",
+        feedback: "Deleting the chat does not answer the question Lee had. The suggestion is still worth a second view, and Lee can mention it without retelling the whole chat." },
       { id: "talk", text: "Close the app and ask a trusted person for their view", nextNodeId: "boundary",
         feedback: "Lee chooses what to share with a real person and can say only that a prompt felt worth talking through." },
     ],
@@ -40,6 +44,8 @@ export const situations = [
         feedback: "The praise and the purchase prompt appeared together. Jo can leave the paid decision for later and choose another way to finish the poem." },
       { id: "leave", text: "Dismiss the offer and close the app", nextNodeId: "boundary",
         feedback: "Jo can finish the poem away from the app or ask someone for ideas. The paid prompt can wait." },
+      { id: "use-up", text: "Ignore the offer for now and keep chatting until the free messages run out", nextNodeId: "pause",
+        feedback: "Jo avoids paying for now, but the chat carries on and the offer can come back. Jo can close the app once the rhyme ideas are done." },
     ],
   },
   {
@@ -50,6 +56,8 @@ export const situations = [
         feedback: "Replying leaves the reminders in place. Kit can look for the reminders control or stop using the app." },
       { id: "change-reminders", text: "Pause the chat, review the reminders, and choose when to return for craft ideas", nextNodeId: "boundary",
         feedback: "Kit keeps the creative choice and sets the pace. A trusted person could help find the setting if needed." },
+      { id: "mute-evening", text: "Mute every notification on the device for the evening", nextNodeId: "pause",
+        feedback: "Muting gives Kit a quiet evening, but the reminders stay on and return later. Kit can change the reminder setting in the app." },
     ],
   },
 ] as const;
@@ -65,4 +73,10 @@ export function makePractice(situation: (typeof situations)[number]) {
 }
 
 export const boundaries = ["Use it for a short creative task", "Keep personal decisions with people", "Leave paid features off"] as const;
+export const adultNotes = [
+  "There is no score. You can skip or leave any story.",
+  "If an answer misses something, say what it gets right, then ask what else the person in the story could do.",
+  "Pause if the talk moves to a real chat or relationship. Stop the practice if anyone is upset, and listen first.",
+  "If you are worried about someone, talk to a person you trust or use the official help link at the end of this page.",
+] as const;
 export const exits = ["Close the app and take a break", "Discuss the prompt with a trusted person", "Ask someone to help review reminders or paid settings"] as const;
