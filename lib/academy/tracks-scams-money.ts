@@ -17,7 +17,7 @@ const addressRule = "Skip https:// or http:// if it’s at the start. In these e
 /* ---------- Ages 13 to 14 ---------- */
 
 export const L1_13_14: Activity[] = [{
-  id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 12,
+  id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 14,
   summary: "After this, you can point to the part of a web address that shows who it belongs to, and say what you’d do when you can’t read it.",
   practice: [
     { kind: "choice", title: "A cinema offer", lead: "A link lands in a group chat. It looks like the cinema’s offer. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
@@ -37,9 +37,16 @@ export const L1_13_14: Activity[] = [{
       no("To starlight.example, because I can see it just after https://", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
       hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who the first link belonged to: tickets-now.example, not the cinema."),
     ] },
+    { kind: "choice", title: "One that checks out", lead: "You know the cinema’s own site is starlight.example, because it’s printed on your last ticket. An email about cheap Mondays has a link in it. You’d like to go.", cards: [{ from: "Link in the email (made up)", text: "https://www.starlight.example/offers/mondays" }], options: [
+      no("Leave it, because a link in a message is always a trick", "Lots of links are fine. Read this one from the end of the name. Does it match the site on your ticket?"),
+      hmm("Open the cinema’s own site and find the offer there", "That works every time. You can use this link too: its name ends in starlight.example, the same as on your ticket."),
+      ok("Open it: the name ends in starlight.example", "Yes. It matches the address you already had. You read it, you checked it, and now you can go and look at the offer."),
+      no("Leave it, because “offers/mondays” isn’t the cinema’s name", "That part comes after the “/”, so it only names a page. Look at what comes just before it."),
+    ] },
     { kind: "choice", title: "When you can’t see the address", lead: "You’re on the bus with a few percent of battery. A friend sends a button that says “Claim your ticket”. You can’t see where it goes. The reading rule won’t work. What do you do?", options: [
       no("Tap it, because your friend sent it and you trust them", "A friend’s account can be taken over, and then links come from them without them knowing. If you can’t read where it goes, leave it."),
-      hmm("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
+      no("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
+      hmm("Reply in the chat and ask your friend what it is", "Good to ask. If someone else is using their account, that person will answer you. How else could you reach your friend?"),
       ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If you still can’t read it, a quick call or a new message to your friend, outside that chat, settles it."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Teen, show your adult how you read an address, using one of the made-up links above. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I don’t tap it. I open the app or type the site myself.”"] },
@@ -60,11 +67,11 @@ export const L1_15_16: Activity[] = [{
   id: "scan-before-you-open", title: "Scan before you open", pillar: "spot", minutes: 15,
   summary: "After this, you can say what to check before you open a QR code, and where to go instead when the check doesn’t settle it.",
   practice: [
-    { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address at the top of the screen, and hasn’t opened anything yet. What do you do?", cards: [{ from: "Your camera (made up)", text: "https://win-fest-tickets.example/enter" }], options: [
+    { kind: "choice", title: "A poster at the bus stop", lead: "A poster at the bus stop says “Win 2 festival tickets. Scan to enter.” You point your phone camera at it. Your camera shows an address, and hasn’t opened anything yet. The festival’s own site, printed on its tickets, is meadow-weekend.example. What do you do?", cards: [{ from: "Your camera (made up)", text: "https://win-fest-tickets.example/enter" }], options: [
       no("Open it and look at the page, but don’t type anything into it", "Opening a page can be enough for it to ask you to sign in or install something. Read the address before you open it."),
       hmm("Look for the festival’s name and a company name on the poster", "A good clue to look for. A poster can copy those, so read the address too."),
       no("Enter right away, because a poster in a public place must be from a real company", "Anyone can put up a poster or stick a new code over an old one. Read the address first."),
-      ok("Read the address first: win-fest-tickets.example isn’t the festival’s own site", "Yes. A code is a picture of an address. You can read it before you decide, and here you don’t open it."),
+      ok("Read the address first: win-fest-tickets.example isn’t the festival’s own site", "Yes. A code is a picture of an address. You can read it before you decide, and here you don’t open it. If the prize is real, the festival’s own site should say so."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "A QR code is a picture that holds a web address or other text, so you can’t tell where it goes by looking. Many phone cameras show the web address before you open it.",
@@ -73,10 +80,11 @@ export const L1_15_16: Activity[] = [{
       "Ask if it matches who the poster says it is from.",
       "A match doesn’t prove the poster is honest. It means the first check passed, and a second check may still be needed.",
     ] },
-    { kind: "choice", title: "A sticker on the café table", lead: "In a café, a sticker on your table says “Scan to order and pay”. Your camera shows brightbean.example/pay, and the café is called Bright Bean. The name matches. Do you pay?", options: [
+    { kind: "choice", title: "A sticker on the café table", lead: "In a café, a sticker on your table says “Scan to order and pay”. Your camera shows brightbean.example/pay, and the café is called Bright Bean. The name matches, and staff are at the counter. You’re hungry. What do you do?", options: [
+      ok("Ask the staff if it’s their code, and use it if they say yes", "Yes. The name matches, and a person who works there says it’s theirs. Two checks, a few seconds, and you can order and pay."),
       no("Pay, because the name matches the café", "A match is a good sign. The rule alone isn’t enough here, because a sticker can be stuck over the real one. Staff can tell you in seconds."),
-      hmm("Check the sticker isn’t stuck over another one, and pay if it’s flat", "Good thing to look at. A neat copy can look flat too. Staff can say for sure."),
-      ok("Ask the staff if it’s their code, or order at the counter", "Yes. Asking is never wrong, and here it’s the quickest check. A person who works there can tell you."),
+      hmm("Skip the code and order at the counter", "Always fine, and you still get your lunch. You don’t have to give up on the code, though. Who could tell you if it’s real?"),
+      no("Pay if the sticker is flat, with no other sticker under it", "It’s a good thing to look at. A neat copy can look flat too, so it doesn’t settle it. Staff can tell you."),
     ] },
     { kind: "choice", title: "A code in an email", lead: "Later, an email that says it’s from your bank (made up) has a code and the words “Scan to confirm your account”. You’re on a laptop, so you’d use your phone. Your camera shows bank-confirm.example/login. What do you do?", options: [
       no("Scan it with your phone, because it’s a different device from your laptop", "A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message."),

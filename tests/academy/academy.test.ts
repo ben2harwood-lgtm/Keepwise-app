@@ -252,6 +252,26 @@ describe("academy tracks", () => {
     expect(example).not.toMatch(/bank|own account/i);
   });
 
+  it.each([
+    ["13-14", "ad-or-opinion", "An ad that says so", /^Buy it/],
+    ["13-14", "read-the-address", "One that checks out", /^Open it/],
+    ["13-14", "going-live", "Friday’s song", /^Go live/],
+    ["15-16", "easy-money", "The Saturday job", /take the job/],
+    ["15-16", "buying-and-selling", "A buyer in a hurry", /^Say yes/],
+    ["15-16", "scan-before-you-open", "A sticker on the café table", /use it if they say yes/],
+  ])("%s %s accepts something genuine after a check, so always refusing fails", (band, id, title, accept) => {
+    const step = findActivity(band, id)!.activity.practice.find((s) => s.title === title);
+    if (step?.kind !== "choice") throw new Error(`Missing genuine case in ${id}`);
+    expect(step.options.filter((o) => o.outcome === "next").map((o) => o.label)).toEqual([expect.stringMatching(accept)]);
+  });
+
+  it("treats paying first as the stop sign, whether or not the company is listed", () => {
+    const post = findActivity("15-16", "easy-money")!.activity.practice[0];
+    if (post.kind !== "choice") throw new Error("Missing job post choice");
+    expect(post.options.find((o) => o.outcome === "next")?.label).toMatch(/fee before you start is the stop sign/);
+    expect(post.options.find((o) => o.label.includes("Companies House"))?.outcome).toBe("retry");
+  });
+
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
     const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
     for (const t of TRACKS) for (const a of t.activities) {
