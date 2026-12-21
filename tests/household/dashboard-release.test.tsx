@@ -41,7 +41,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(rows.every(c => c.status === (c.owner === "KW-352/child" ? "approved" : "pending-ben"))).toBe(true);
   expect(dashboardApprovals()).toBe("child");
   const signed = rows.map(c => ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"}));
-  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory");
+  expect(dashboardApprovals(signed,"2026-12-11")).toBe("dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-homes,w3-learn");
   expect(dashboardApprovals(signed.slice(1))).not.toContain("dashboard");
   expect(dashboardApprovals(signed.map(c => ({...c,editor:""})))).toBe("");
   expect(dashboardApprovals(signed.map(c => ({...c,approvedOn:"2026-02-30"})))).toBe("");

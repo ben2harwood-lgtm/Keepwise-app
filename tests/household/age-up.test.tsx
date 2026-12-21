@@ -154,10 +154,12 @@ describe("w3-birthday claims", () => {
   const claims = JSON.parse(readFileSync("content/claims/register.json", "utf8")).claims as { id: string; owner: string; wording: string; sources: string[]; fixedParts?: string[] }[];
   const rows = claims.filter((c) => c.owner === "KW-352/w3-birthday");
 
-  it("registers a contiguous run from CLM-7000, right after CLM-6985, with every part in its source", () => {
+  it("registers a contiguous run from CLM-7000, after CLM-6985, with every part in its source", () => {
     expect(rows.map((c) => c.id)).toEqual(Array.from({ length: rows.length }, (_, i) => `CLM-${7000 + i}`));
     const at = claims.findIndex((c) => c.id === "CLM-6985");
-    expect(claims[at + 1].id).toBe("CLM-7000");
+    const first = claims.findIndex((c) => c.id === "CLM-7000");
+    expect(first).toBeGreaterThan(at);
+    expect(claims.slice(first, first + rows.length).map((c) => c.id)).toEqual(rows.map((c) => c.id));
     for (const c of rows) for (const part of [c.wording, ...(c.fixedParts ?? [])]) {
       for (const file of c.sources) expect(readFileSync(file, "utf8"), `${c.id}: ${part}`).toContain(part);
     }

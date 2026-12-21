@@ -10,12 +10,9 @@ import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, type HouseholdMap, type PersonId } from "../../lib/household/state";
 import { approved } from "../../lib/household/copy";
-<<<<<<< HEAD
 import { AgeUpCards } from "./AgeUp";
-=======
 import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
 import { LearnRow } from "./LearnRow";
->>>>>>> wave3-w4
 import { servedPath } from "../../lib/release";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { householdDisplay, useLocalDay } from "./display";
@@ -103,15 +100,11 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
   const toCheck = map.people.reduce((n, p) => n + uncoveredDevices(plan, p).length +
     deviceStatuses(plan, p).filter(d => d.state === "due" || d.state === "not-checked").length, 0);
-<<<<<<< HEAD
-  const tiles = TILES.filter(t => servedPath(t.href)).slice(0, 3);
+  const tiles = TILES.filter(t => servedPath(t.href) && (!("group" in t) || approved(t.group))).slice(0, 3);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
   const rules = approved("w3-school");
   const kids = map.people.some(p => p.role === "child");
   const spendingTool = servedPath(SPENDING_TOOL);
-=======
-  const tiles = TILES.filter(t => servedPath(t.href) && (!("group" in t) || approved(t.group))).slice(0, 3);
->>>>>>> wave3-w4
   return <div className={styles.stack} data-household-entry>
     <div className={styles.top}>
       <section className={styles.hero} aria-labelledby="tonight-heading">
