@@ -11829,7 +11829,7 @@
           ]
         },
         {
-          "fingerprint": "4ef645e303339bafff431ed313f187cb9d134e8a08be8b73ede2506f337f575d",
+          "fingerprint": "5bf1e2d427a71a7e509ba21747924a861a3fe9f9415d97cff4316ad58852468c",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12302,7 +12302,7 @@
                 "Practice email",
                 "[practice code] or use this reset link.",
                 "Use the email link instead",
-                "Let’s try that choice again. A quick reply doesn’t prove who sent it.",
+                "Let’s try that choice again. A link in an email doesn’t prove who sent it. Use the box in the app you opened.",
                 "The link could take you elsewhere.",
                 "Return to the app you opened.",
                 "Request another email to check the first",
@@ -12460,7 +12460,7 @@
                 "What happens next in this story? The link could collect your login. Close the page. Let’s try that choice again. The link came from inside the message: same channel, in disguise.",
                 "Your password reset You started the reset in your usual game app. It’s waiting for a code. Made up. Practice email: [practice code] or use this reset link. What do you do? Use the email link instead. Request another email to check the first. Use the box in the game app.",
                 "Made up · Practice email",
-                "What happens next in this story? The link could take you elsewhere. Return to the app you opened. Let’s try that choice again. A quick reply doesn’t prove who sent it.",
+                "What happens next in this story? The link could take you elsewhere. Return to the app you opened. Let’s try that choice again. A link in an email doesn’t prove who sent it. Use the box in the app you opened.",
                 "One way to do it. “Use the box in the game app” You can check with a trusted adult. Use the usual app, website or phone number instead of following the message.",
                 "What happens next in this story? A second email arrives. Look at the box you opened. What would another email prove?",
                 "What happens next in this story? The code stays in the pretend app. No link was needed. Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.",
@@ -12995,7 +12995,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "2141215b1ddce836e96cf0b358a170af59c2eb670d9eb0dc06853d3ddf3ddc8e",
+          "coreFingerprint": "8c1d3cfcce7659f9155dc692501ce204ab5c8f7f3f67dc8b5d2aa4803abda371",
           "coreOnly": [
             {
               "route": "together",

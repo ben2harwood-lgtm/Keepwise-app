@@ -209,7 +209,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
       lead: "You started the reset in your usual game app. It’s waiting for a code.",
       message: {from:"Practice email",text:"[practice code] or use this reset link."},
       options: [
-        no("Use the email link instead", "A quick reply doesn’t prove who sent it.", ["The link could take you elsewhere.", "Return to the app you opened."]),
+        no("Use the email link instead", "A link in an email doesn’t prove who sent it. Use the box in the app you opened.", ["The link could take you elsewhere.", "Return to the app you opened."]),
         hmm("Request another email to check the first", "What would another email prove?", ["A second email arrives.", "Look at the box you opened."]),
         ok("Use the box in the game app", "Use that box only. Ignore the email link. If you didn’t start it or someone asks for the code, stop and get help.", ["The code stays in the pretend app.", "No link was needed."]),
       ],
