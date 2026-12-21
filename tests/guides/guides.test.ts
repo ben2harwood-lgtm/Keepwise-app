@@ -9,7 +9,8 @@ import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
 import { WhyWeAdvise } from "../../components/trust/WhyWeAdvise";
 import { Mdx } from "../../components/Mdx";
-import { getPlaybookOrModule } from "../../lib/content";
+import { claims } from "../../content/claims/register.json";
+import { AGE_BANDS, getAgeBand, getPlaybookOrModule } from "../../lib/content";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -30,6 +31,46 @@ describe("free guides", () => {
   const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
 
   afterEach(() => vi.unstubAllGlobals());
+
+  it("acts on messages the account owner did not send even if sign-in works", () => {
+    const plan = getGuide("hacked-account-or-lost-phone")!.body.split("## If..., then I...")[1].split("##")[0];
+    expect(plan).toMatch(/message.*I didn't send.*then\*\* I follow.*A hacked account.*warn my contacts.*even if I can still sign in/i);
+    expect(plan).not.toContain("If I can't");
+  });
+
+  it("distinguishes self-reporting from reporting for a child under 13", () => {
+    const step = getPlaybookOrModule("cyberbullying")!.body.split("\n").find(line => line.includes("**Report Harmful Content**"))!;
+    expect(step).toMatch(/13 or over to submit your own report/i);
+    expect(step).toMatch(/under 13.*parent or guardian must fill in the form on their behalf/i);
+    expect(step).not.toContain("open to everyone");
+    const claim = claims.find(c => c.id === "CLM-3106")!;
+    expect(step).toContain(claim.wording);
+    expect(claim.wording).toMatch(/13 or over.*under 13.*parent or guardian/);
+  });
+
+  it("separates investment fraud, threats and online sexual abuse in the crypto playbook", () => {
+    const body = getPlaybookOrModule("crypto-finance")!.body;
+    expect(body).toMatch(/If money has gone.*Call the bank, then report to \*\*Report Fraud\*\*/);
+    const help = body.split("## When to get help")[1].split("##")[0];
+    expect(help).toMatch(/Danger now.*999.*threatens.*no immediate danger.*police.*101/is);
+    expect(help.split("\n").filter(line => line.includes("CEOP"))).toEqual([
+      expect.stringMatching(/If you suspect online child sexual abuse or grooming.*CEOP.*https:\/\/www\.ceop\.police\.uk\/ceop-reporting\//),
+    ]);
+  });
+
+  it.each(["livestreaming", ...AGE_BANDS])("separates CEOP from threats and harassment in %s", (slug) => {
+    const doc = slug === "livestreaming" ? getPlaybookOrModule(slug)! : getAgeBand(slug)!;
+    const help = doc.body.split("## When to get help")[1].split("##")[0];
+    const referrals = help.split("\n").filter(line => line.includes("CEOP"));
+    expect(referrals).toEqual([
+      expect.stringMatching(/^- If you suspect online child sexual abuse or grooming, report it to \*\*CEOP\*\*.*https:\/\/www\.ceop\.police\.uk\/ceop-reporting\//),
+    ]);
+    expect(help).toMatch(/Danger now.*999.*threats.*no immediate danger.*police.*101/is);
+    expect(help).toMatch(/Report online harassment to the platform/i);
+    if (slug === "livestreaming") {
+      expect(doc.body.split("\n").filter(line => line.includes("CEOP"))).toEqual(referrals);
+    }
+  });
 
   it("renders the warning before any text-only screenshot step in both cyberbullying articles", async () => {
     vi.stubGlobal("React", React);
