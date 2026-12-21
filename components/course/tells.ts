@@ -9,5 +9,6 @@ export const TELLS = [
  * Unaided recall first, reveal later (Astra advice review round 6, addendum 17). The prompt never names the four.
  * The reveal and an applied example sit in the step's example, shown on request and in the adult key.
  */
-export const TELLS_CHECK = "Which warning signs can you remember? Point, say them or pass. Need a clue? Think about what a message wants you to do, and how fast.";
-export const TELLS_REVEAL = ["The four warning signs: trouble, a deadline, a secret, an ask.", "For example, “before it goes” sets a deadline. You can still stop and check."];
+export const TELLS_CHECK = "Which warning signs can you remember? Point, say them or pass.";
+export const TELLS_CLUE = "Need a clue? Think about what a message wants you to do, and how fast.";
+export const TELLS_REVEAL = ["Trouble · a deadline · a secret · an ask.", "For example, ‘before the bell’ sets a deadline. Which fact still needs checking?"];

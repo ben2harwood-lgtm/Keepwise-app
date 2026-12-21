@@ -164,7 +164,7 @@ export const ROUTES: readonly Route[] = [
             ["Someone might think the class met a dragon.", "Add a note about how you made it."]),
           hmm("Keep it off the wall for good", "Made pictures can be fun and honest if we say what they are.",
             ["The class's work stays hidden.", "Try it again with a sticker."]),
-          ok(STICKER, "Yes. It's made, and we say so. Write on the sticker how the class made it.",
+          ok(STICKER, "Yes. It's made, and we say so. Ask first. If we can show it, add a label saying how we made it.",
             ["Visitors notice the sticker.", "You can tell them how the class made the dragon."]),
         ],
       },

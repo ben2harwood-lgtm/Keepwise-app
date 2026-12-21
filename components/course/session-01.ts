@@ -4,7 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CALL_LINE, COURSEWORK_REPAIR, FAKE_PROFILE, FORWARD, OPENED, OPENED_YOUNG, PRESSURE, REPORT, WAGES } from "./recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CALL_LINE, COURSEWORK_REPAIR, ESSAY_REPAIR, FAKE_PROFILE, FORWARD, OPENED, OPENED_YOUNG, PRESSURE, REPORT, TILL_REPAIR, WAGES } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
@@ -164,7 +164,7 @@ export const ROUTES: readonly Route[] = [
           },
           ok("Wait, let’s check first", "They want £20 and say “Don’t ring”. Which number would you use to check? Try calling your child on their saved number, from another phone if you can. No answer, or someone else might have their phone? Check face to face or ask another trusted person. Leave the new number alone.",
             ["The money stays put.", "You and your grown-up can check the bus story."]),
-          hmm("Ask another grown-up what they think", "Asking another grown-up is never wrong. Then ring your child on the number you already have. Which number is that?",
+          hmm("Ask another grown-up what they think", "Asking another grown-up can help. To check with your child, which number did you already have?",
             ["Another grown-up reads the message too.", "You can still ring your child on their saved number."]),
         ],
       },
@@ -336,7 +336,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           no("Nell · 07700 900432", "We don’t know who would answer that number. Don’t reply or use redial.",
             ["The same voice asks again.", "End the call and look for Nell in contacts."]),
-          hmm("Music teacher · 01632 960044", "Asking the teacher is never wrong, and you can tell them too. Only Nell can say if she sent it. Which number is Nell’s?",
+          hmm("Music teacher · 01632 960044", "Asking an adult can help. To check this request with Nell herself, which number did you already have?",
             ["The teacher hasn’t heard from Nell today.", "Look for Nell in your contacts."]),
           ok("Nell · 07700 900431", "Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.",
             ["Nell checks her bag.", "You can ask whether she needs a copy."]),
@@ -460,9 +460,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           {
             label: "Pay", outcome: "retry", feedback: `${RETRY} Your school's rules say what help counts. Who could tell you?`,
-            consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."],
+            consequence: ["You could end up with someone else’s essay.", "Leave the offer and start from your notes."], repair: ESSAY_REPAIR,
           },
-          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Just received an offer? Don’t reply or buy it. Paid or shared payment details? Call your bank or payment provider now. Then report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
+          ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
             ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
             ["The sender is blocked for now, but offers can come back.", "You still have questions about what help is allowed."]),
@@ -480,7 +480,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The milk makes it onto the shopping list.", "The errand is sorted."],
           },
           {
-            label: "It's a scam", outcome: "stay", feedback: "Careful, but this one's ordinary. Letting genuine messages through matters too.",
+            label: "It's a scam", outcome: "stay", feedback: "This sounds like an ordinary errand. You can wait, reply or check separately. No photo is needed.",
             consequence: ["Someone might still be waiting for milk.", "Read the request again and look at what it asks."],
           },
           {
@@ -499,11 +499,11 @@ export const ROUTES: readonly Route[] = [
           hmm("Ask the driver to confirm the amount and show me the delivery note", "The driver can quote a price without knowing what Sol agreed.",
             ["The driver quotes a price but has no payment record.", "Check the order with the shop."]),
           no("Pay now, and write the amount down so I can show Sol later", "A note won’t get the cash back if the order was already paid for.",
-            ["The shop might pay twice.", "Rewind and check the invoice before cash changes hands."]),
+            ["The shop might pay twice.", "Rewind and check the invoice before cash changes hands."], TILL_REPAIR),
           ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for.",
             ["The till stays closed.", "You can check the delivery records before paying."]),
         ],
-        followUp: "Keep the cash in the till. Already paid? Tell the manager now on the usual number and keep any receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
+        followUp: "What if you’d already paid? Tell your manager now on the usual number and keep the receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
       },
       {
         kind: "contacts",

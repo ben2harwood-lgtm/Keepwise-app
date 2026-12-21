@@ -18,22 +18,23 @@ export const HELP_URGENT = [
 
 export const HELP_SECTIONS = [
   { heading: "Someone can see or control my screen", lines: [
-    "Someone can see or control your screen? Disconnect that device from the internet. Borrow another phone or get help in person.",
+    "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person.",
   ] },
   { heading: "Money", lines: [
-    "Could they see or use your banking, or did you share bank details, approve a payment or send money? Call the bank or payment provider now using the number on your card or statement. Don’t wait for a scan.",
-    "Ask them to stop the payment and block any card at risk. Use another phone if you can.",
+    "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
+    "Ask them to stop the payment and block any card at risk. Use another phone if you can. Don’t wait for a scan or an adult.",
     "Gift card photo or code sent? Tell a trusted adult now.",
     "Contact the seller straight away and the card brand too if different. Keep the card, receipt and messages.",
   ] },
   { heading: "My account", lines: [
-    "Shared a password or sign-in code? Tell school or work IT now if it’s their login. For anything else, use another device you trust and the service’s own recovery page now, even if you see no alert.",
+    "Bank password, banking code, card details or a payment you approved? Call the bank now, even if nothing has left the account. Use the number on your card or statement.",
+    "School or work login? Tell their IT team now. Another password or sign-in code? Use a different device you trust to start the service’s own account recovery now, even if you see no alert.",
     "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
     "If someone got into your real account, use the service’s account recovery now. For a separate profile pretending to be you, report impersonation on the platform.",
   ] },
   { heading: "A link", lines: [
-    "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unexpected activity.",
+    "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
     "Downloaded a file? Leave it closed.",
     "Installed something or think someone has access? Don’t bank on that device until it’s checked.",
     "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
@@ -47,8 +48,9 @@ export const HELP_SECTIONS = [
     "For a crime happening now, contact local police straight away. If it isn’t an emergency, call 101. Don’t wait for an online report.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
     "Asked to receive money and pass it on for someone? Tell police on 101 and report the account too.",
-    "For impersonation or bullying only: keep the profile link, username, date and the platform’s full reply if you get one. Report it there first, then block it. Warn friends another way.",
-    "Still unresolved after at least 48 hours? Check whether reportharmfulcontent.com covers the platform. Send the link and any reply.",
+    "Threats, blackmail or suspected abuse? Get police help now. For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.",
+    "Keep the direct link to the exact post or profile, the username, date and the platform’s reply. Warn friends another way if it’s pretending to be you.",
+    "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
     "Under 13? Ask a parent or guardian to submit it.",
     "You may get no reply. Don’t wait for this if there’s abuse or danger.",
     "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
@@ -113,8 +115,9 @@ export function HelpStrip({ id, className, headingClass, onHear }: { id?: string
       ))}
       <p>{PRETEND_NUMBERS}</p>
       <p>
-        <strong>For the adult:</strong> if a child tells you something worrying, stop the activity and say, &ldquo;{DISCLOSURE_SAY}&rdquo; {DISCLOSURE_STEPS.join(" ")}
+        <strong>For the adult:</strong> if a child tells you something worrying, stop the activity and say, &ldquo;{DISCLOSURE_SAY}&rdquo;
       </p>
+      {DISCLOSURE_STEPS.map(line => <p key={line}>{line}</p>)}
       <p>More on what to do now, including pressure or threats: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
     </aside>
   );

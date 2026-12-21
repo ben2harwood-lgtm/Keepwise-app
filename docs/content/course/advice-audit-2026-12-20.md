@@ -184,3 +184,37 @@ Source: `astra-advice-review-pr349-round6.md` and its addendum. Every item was a
 
 Status at this revision: 963 claims, including 716 pending Ben's approval. tsc, content-lint, claims lint, the claims check and the full suite pass.
 
+
+## Round 8 fixes (Astra advice round 7, FAIL 5/10)
+
+Source: `astra-advice-review-pr349-round7.md`. The emergency wording (999) still needs a human editor, and G2 is still Ben's call.
+
+- **Blocker 1 (disconnect step missing from route endings).** The screen line is now first in every course repair set and in Help now: "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person." The young-route sets begin with "If someone can use your screen, stop and get a grown-up to disconnect it."
+- **Blocker 2 (bank code on the wrong branch).** Help now and the repair sets put a bank login, bank code, card details, an approved payment or a seen bank screen on the bank branch, with a call to the bank now, even if nothing has left the account. Other passwords and sign-in codes go to the service's own recovery from a different device you trust.
+- **Blocker 3 (parcel before bank on the paid branch).** In session 8, each pay option carries a repair (call the bank or card provider first), and the scene says "The parcel can wait."
+- **Blocker 4 (recovery missing on some paths).** A new `repair` field on risky options appears first in the feedback. It applies on screen, in speech and in the paper key, in both the core and full courses. It now covers the S1 essay and till, the S8 parcel, payroll, game login and reading alert, the S9 bus, friend login and bike sign-in, and the S10 payroll. A "What if" follow-up shows with the repair as soon as a risky choice is made.
+- **Blocker 5 (venue change taught as asking for nothing).** The S9 seven-day case now has the grown-up confirm the change on the usual club page. The model answer agrees how to get there and who will meet them. A reply to the sender is marked as unable to prove who sent the message. Decision table 8A.5 and 8B.7 are updated.
+- **Blocker 6 (invented refund route).** The S7 changed-fact step now says the notice names no deadline and no payer. The model answer tells friends that Saturday is off and that ticket holders get an email about refunds. It also says to use the original booking and leave unexpected refund links alone.
+- **Blocker 7 (public wording not registered).** All new and changed strings are registered as CLM-6229 to 6292 (pending-ben). The S5 lead claims CLM-2857 to 2859 now carry the new leads. Thirty-seven replaced round 6 lines that were never approved are deleted. Seven older lines are withdrawn.
+- **Blocker 8 (emergency destination conflicts with the lesson).** The public pages are unchanged in this PR. The urgent write-up of the live wording problems is the first section of `public-help-held-2026-12-20.md`, for Ben to decide on.
+- **Blockers 9 to 11 and 23 (held proposal).** Fixed in the held doc:
+  - The first-hour page no longer sends people back to a phone someone controls.
+  - The blackmail card adds removal routes.
+  - The harmful-content card keeps the other categories.
+  - The school staff and CEOP lines are reworded.
+- **Should-fix items.**
+  - 12: the seven-day case is kept out of every other print, and its key prints separately.
+  - 13: seven-day answer positions are 3/3/3, with shorter model answers.
+  - 14: say-step clues are separate and come only after "Show a clue". Recall prompts end "Try first, or pass."
+  - 15: the "Which card says it?" step shows its cards, and the bell line names what we haven't checked.
+  - 16 to 20: privacy, save-failure and record-page wording; "can help" softening; the S4 statement stays private; the S5 JCQ wording on naming the tool and date is updated; Scotland now reads "Qualifications Scotland".
+  - 21: disclosure steps are separate paragraphs.
+  - 22: the paper lede now says "Pause here".
+  - 24: maker checks 9 and 10 are rewritten.
+- **Still open.**
+  - The age mapping in the exemplar benchmark (24).
+  - Shortening the long end cards (21).
+  - A per-section "Hear this section" control in the in-lesson Help strip. The opening Read Help now has one.
+  - A human comparison of print, speech and render.
+
+Status at this revision: 988 claims, including 734 pending Ben's approval. tsc, content-lint, claims lint, the claims check, the full suite (4,714 tests) and the mobile tests (119) pass. CLM-232: 704 scenes.

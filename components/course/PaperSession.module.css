@@ -222,10 +222,16 @@ details[open] > .summary {
   :global(html:not([data-print-later])) .later {
     display: none !important;
   }
-  :global(html[data-print-later]) .page *:not(.later, .later *, :has(.later)) {
+  :global(html[data-print-later]) .page *:not(.later, .later *, :has(.later), .help, .help *, :has(.help)) {
     display: none !important;
   }
-  :global(html[data-print-later]) .later .answers {
+  :global(html[data-print-later-key]) .page *:not(.later, .later *, :has(.later)) {
+    display: none !important;
+  }
+  :global(html[data-print-later-key]) .later > :not(.answers) {
+    display: none !important;
+  }
+  :global(html[data-print-later-key]) .later .answers {
     display: block !important;
   }
   :global(html[data-print-key]) .answers {

@@ -78,7 +78,7 @@ const pools: Record<string, [Card, Card, Card]> = {
     card("Model railway builder", "I added steam to this picture on my tablet. Can you label it for the show?",
       hmm("Leave the steam out of the picture and show the train alone", "Leaving it out is one way, but visitors can enjoy your edit too. Which part did you add? Say so on the label."),
       retry("Call it a working steam engine", "Visitors might expect real steam. Which part did the builder add?"),
-      ok("Label it as a model with steam added", "The label explains the change and visitors can still enjoy the picture.")),
+      ok("Label it as a model with steam added", "Label it as an edit. Before showing it, ask the organiser to check we can use the original and the edit here and how to credit them. Check everyone shown agrees.")),
     card("Nature diary group", "Can we include this pink leaf? Our gardener took the photo and showed us the same leaf on the tree.",
       ok("Ask the gardener first", "You have the photographer’s account and the leaf to compare it with. Ask the gardener if we can include it and how to credit it."),
       retry("Reject it because the colour looks strange", "You might lose a real example. What did you see on the tree?"),

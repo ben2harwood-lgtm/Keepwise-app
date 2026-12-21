@@ -2,8 +2,25 @@
 
 import React, { useEffect } from "react";
 
+// The reserved seven-day case never opens with the rest of the session (Astra round 7, finding 12).
+const LATER = "#seven-days, #seven-days details";
+
 function openAll() {
-  document.querySelectorAll("main details:not(details details)").forEach((el) => el.setAttribute("open", ""));
+  document.querySelectorAll("main details:not(details details)").forEach((el) => { if (!el.matches(LATER)) el.setAttribute("open", ""); });
+}
+
+/** Opens the matching sections for one print, then puts every section back as it was, printed or cancelled. */
+function printWith(attribute: string, selector: string) {
+  const root = document.documentElement;
+  const all = [...document.querySelectorAll<HTMLDetailsElement>("main details")];
+  const before = all.map((el) => el.open);
+  document.querySelectorAll(selector).forEach((el) => el.setAttribute("open", ""));
+  root.setAttribute(attribute, "");
+  window.addEventListener("afterprint", () => {
+    root.removeAttribute(attribute);
+    all.forEach((el, i) => { el.open = before[i]; });
+  }, { once: true });
+  window.print();
 }
 
 /** Prints the paper session with every route open, whether printed from this button or the browser menu. */
@@ -36,11 +53,7 @@ export function PrintSession({ separateKeys = false }: { separateKeys?: boolean 
         className="button button-secondary"
         onClick={() => {
           // A separate adult answer sheet, so a family with no second screen keeps the feedback (Astra round 3, 16).
-          const root = document.documentElement;
-          root.setAttribute("data-print-key", "");
-          window.addEventListener("afterprint", () => root.removeAttribute("data-print-key"), { once: true });
-          document.querySelectorAll("main details").forEach((el) => el.setAttribute("open", ""));
-          window.print();
+          printWith("data-print-key", "main details:not(#seven-days, #seven-days details)");
         }}
       >
         Print the adult answer sheet
@@ -49,21 +62,19 @@ export function PrintSession({ separateKeys = false }: { separateKeys?: boolean 
   );
 }
 
-/** Prints only the seven-day page, with its key, so it can be kept aside (Astra round 6, addendum 2). */
+export const SEVEN_DAY_PRINT_NOTE = "Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.";
+
+/** Prints the seven-day question with the help sheet, or its key on its own (Astra round 7, finding 12). */
 export function PrintLater() {
   return (
-    <button
-      type="button"
-      className="button button-secondary"
-      onClick={() => {
-        const root = document.documentElement;
-        root.setAttribute("data-print-later", "");
-        window.addEventListener("afterprint", () => root.removeAttribute("data-print-later"), { once: true });
-        document.querySelectorAll("#seven-days, #seven-days details").forEach((el) => el.setAttribute("open", ""));
-        window.print();
-      }}
-    >
-      Print the seven-day page
-    </button>
+    <>
+      <p>{SEVEN_DAY_PRINT_NOTE}</p>
+      <button type="button" className="button button-secondary" onClick={() => printWith("data-print-later", "#seven-days")}>
+        Print the seven-day question
+      </button>{" "}
+      <button type="button" className="button button-secondary" onClick={() => printWith("data-print-later-key", LATER)}>
+        Print the seven-day key
+      </button>
+    </>
   );
 }

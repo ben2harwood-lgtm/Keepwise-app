@@ -37,8 +37,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={meta.number} title={meta.title} routes={routes} review={mixedReview(meta.number)}>
-          <SevenDayPaper number={meta.number} />
+        <PaperSession number={meta.number} title={meta.title} routes={routes} review={mixedReview(meta.number)} later={<SevenDayPaper number={meta.number} />}>
           {cards && (
             <details id="return-cards" className={styles.block}>
               <summary className={styles.summary}><h2 className={styles.h2}>Try another message</h2></summary>

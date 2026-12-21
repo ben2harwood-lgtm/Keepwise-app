@@ -392,7 +392,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Leave them out and write my own true example privately", "Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.",
             ["Nothing has been uploaded.", "Now check the referee line."]),
-          no("Write a paragraph with more detail", "Health and family details are private, and you can't tell where they end up. The AI can improve other parts without them.",
+          no("Write a paragraph with more detail", "Health and family details are private, and you can't tell where they end up. Keep this paragraph out too. Decide privately what belongs in your statement.",
             ["Your personal history could reach a wider audience.", "Say you'd rather leave that out and ask about another paragraph."]),
           fine("Ask a trusted adult whether that part belongs in the statement", "That works. Decide together what belongs in your own statement. Keep the whole draft private.",
             ["Nothing has been uploaded.", "Now check the referee line."]),
@@ -484,10 +484,10 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Before I paste anything into AI",
         body: [
-          "My rule: before I paste anything into AI, I take out names, contact details, other people's details and anything private.",
+          "My rule: my real personal statement stays private, whole. For other things, before I paste anything into AI, I take out names, contact details, other people's details and anything private. If details together could still identify someone, I leave it out.",
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.",
-          "If I'm about to paste something with a name or a private detail, then I take it out first.",
+          "If I'm about to paste something with a name or a private detail, then I leave it out. My statement stays private, and I ask only general writing questions with a made-up example.",
           DATA_SENT,
           ACCOUNT_STEPS,
           WORK_DATA,

@@ -67,7 +67,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 - Keep it light: all messages are made up. Laugh at the silly logos.
 - Stop if it feels heavy. Do the parcel case only, and the if-then plan.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time we saw a surprising post. What did we do next? Why?
 
@@ -131,14 +131,14 @@ It shows a parcel company's logo and colours. Ignore those, and read out loud wh
 
 **After the choice.** Let the child try again if needed. Yes. Urgent, but it asks for nothing.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Tell your grown-up what we do with a sign-in code, and why. Say it in your own words.
 
 - Example: "A code is like a key. I keep it private, even if someone I know asks. Then I check in the real app."
 - Grown-up, ask one question: "Who would you ask instead?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Finish this plan out loud: "If a message asks for a code or for money, then I ..."
 
@@ -193,7 +193,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 - Keep it light: a typo or a good logo doesn't decide anything. Say so out loud.
 - Stop after any message. Message B (the "Mum" text) can be tense for some families; skip it if so.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 What did you do before passing on last time’s news? Why?
 
@@ -289,14 +289,14 @@ Next: four messages, some with perfect logos. Ignore the look. Read the ask and 
 
 **After the choice.** Let the child try again if needed. Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours.
 
 - Example: "I ignore the logo and the spelling. I read the ask and the deadline. If the way to check came from the message, I check somewhere else."
 - Adult, ask one question: "What would you do if it said it was from someone you know?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Finish this plan out loud: "If a message wants a code, a login or money fast, then I ..."
 
@@ -351,7 +351,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 - Keep it light: the job offer case is about what the job asks, not about being gullible.
 - Stop at any point. Skip the job offer case if it feels too close to home, and come back later.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Which details mattered in last time’s post? Why?
 
@@ -397,7 +397,7 @@ Next: a job message. Read the ask first.
 - Block the number and say nothing to anyone about it
 - Don’t move the money. Get help now if already involved.
 
-If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
+If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now. Even if I already moved it, I tell my bank now. I tell police on 101 and report the recruiter where they contacted me.
 
 **Courier message**
 
@@ -433,20 +433,20 @@ Scene card: The number for your bank is printed on the back of your card. The me
 - Wait and see
 - Your bank
 
-**After the check.** Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also use 159 for participating banks after an unexpected financial call.
+**After the check.** Yes. Tell your bank now, using the number on your card. Tell them everything, even if you're worried. You can also dial 159 yourself if your bank and phone provider take part.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words.
 
-If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now.
+If someone offers me a cut to pass money through my account, I don’t move it. If I agreed, shared details or received money, I tell my bank and a trusted adult now. Even if I already moved it, I tell my bank now. I tell police on 101 and report the recruiter where they contacted me.
 - Adult, ask one question: "Which number would you use?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Write or say: "If a message wants my login, a code, or my bank account, then I ..."
 
-If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help. Even if I already moved it, I tell my bank now. I tell police on 101 and report the recruiter in the app.
+If someone asks for a sign-in code, I keep it private. If they want to move money through my account, I stop contact and get help. Even if I already moved it, I tell my bank now. I tell police on 101 and report the recruiter where they contacted me.
 
 **A week later**
 

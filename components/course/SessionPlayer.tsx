@@ -28,6 +28,13 @@ const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 const isRecovery = (text: string) => text.startsWith("What if");
 const done = (picked: Picked) => picked?.option.outcome === "next" || picked?.option.outcome === "fine";
 
+/** What to do if a risky choice has already happened: the option's repair, then any "What if" follow-up. Before any clue or rewind. */
+export function recoveryFor(step: Step, picked: Picked): string {
+  if (!picked || done(picked) || (step.kind !== "choice" && step.kind !== "contacts")) return "";
+  const followUp = step.followUp && isRecovery(step.followUp) ? step.followUp : undefined;
+  return [picked.option.repair, followUp].filter(Boolean).join(" ");
+}
+
 export function stepFeedback(step: Step, picked: Picked, misses: number) {
   const feedback = picked?.option.feedback;
   if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
@@ -62,7 +69,7 @@ export function roles(route: Route | typeof SAMPLE, step: Step) {
 }
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[]): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequenceOrDraft?: string[], recovery?: string): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if (step.kind === "read" && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -76,14 +83,17 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
   }
   if (step.kind === "phrase") parts.push(step.lead, `Made up. ${step.whole}`, "Choices:", ...step.options.map((o) => o.label));
   if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
-  if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (step.kind === "say") parts.push(step.prompt, ...(revealed ? [...(step.clue ? [step.clue] : []), ...step.example] : []));
   if (step.kind === "plan") {
     parts.push(step.prompt, ...step.routines.map((r, i) => `${i + 1}. ${r.when}, then I`));
     if (revealed) parts.push(...step.routines.map((r, i) => `${i + 1}. ${r.example}`));
   }
   if (step.kind === "order" || step.kind === "sort") {
     parts.push(step.lead, ...arrangementSpeech(step, consequenceOrDraft ?? []));
-  } else if (feedback && consequenceOrDraft) {
+  } else if (feedback && recovery) {
+    parts.push(recovery);
+  }
+  if (step.kind !== "order" && step.kind !== "sort" && feedback && consequenceOrDraft) {
     parts.push(CONSEQUENCE_HEADING, ...consequenceOrDraft);
   }
   if (feedback) parts.push(feedback);
@@ -237,6 +247,7 @@ export function SessionPlayer({
   const [picked, setPicked] = useState<Picked>(null);
   const [misses, setMisses] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [clued, setClued] = useState(false);
   const [draft, setDraft] = useState<string[]>([]);
   const step = changing ? undefined : steps?.[index];
   const reading = useReadAloud(step, picked, revealed, draft);
@@ -277,6 +288,7 @@ export function SessionPlayer({
     setMisses(0);
     setPicked(null);
     setRevealed(false);
+    setClued(false);
     setDraft([]);
   }
 
@@ -291,6 +303,7 @@ export function SessionPlayer({
     setMisses(0);
     setPicked(null);
     setRevealed(false);
+    setClued(false);
     setDraft([]);
   }
 
@@ -464,10 +477,10 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, feedback, consequenceOrDraft),
+      stepSpeech(step, revealed, feedback, consequenceOrDraft, recoveryFor(step, picked)),
       endReview?.title,
       step.kind === "contacts" && done(picked) && step.after?.join(" "),
-      (step.kind === "choice" || step.kind === "contacts") && step.followUp && (done(picked) || (picked?.option.outcome === "retry" && isRecovery(step.followUp))) && step.followUp,
+      (step.kind === "choice" || step.kind === "contacts") && step.followUp && done(picked) && step.followUp,
     ].filter(Boolean).join(" "));
   };
 
@@ -533,6 +546,8 @@ export function SessionPlayer({
         picked={picked}
         feedback={feedback}
         revealed={revealed}
+        clued={clued}
+        onClue={() => setClued(true)}
         draft={draft}
         onDraft={setDraft}
         onPick={(value) => {
@@ -591,6 +606,8 @@ export function StepBody({
   feedback,
   showRewind = true,
   revealed,
+  clued = false,
+  onClue = () => {},
   draft,
   onDraft,
   onPick,
@@ -603,6 +620,8 @@ export function StepBody({
   feedback?: string;
   showRewind?: boolean;
   revealed: boolean;
+  clued?: boolean;
+  onClue?: () => void;
   draft: string[];
   onDraft: (draft: string[]) => void;
   onPick: (value: Picked) => void;
@@ -632,39 +651,7 @@ export function StepBody({
     );
   }
 
-  if (step.kind === "say") {
-    return (
-      <>
-        <p className={styles.text}>{step.prompt}</p>
-        <div aria-live="polite" className={styles.live}>
-          {revealed && (
-            <div className={`${styles.feedback} ${styles.next}`}>
-              {step.example.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className={styles.actions}>
-          {revealed ? (
-            <button type="button" className="button button-primary" onClick={onNext}>
-              Continue
-            </button>
-          ) : (
-            <>
-              <button type="button" className="button button-secondary" onClick={onReveal}>
-                Show an example
-              </button>
-              <button type="button" className="button button-primary" onClick={onNext}>
-                Continue without an example
-              </button>
-            </>
-          )}
-        </div>
-      </>
-    );
-  }
-
+  if (step.kind === "say") return sayStep({ step, revealed, clued, onClue, onReveal, onNext });
   if (step.kind === "plan") return <PlanStep step={step} revealed={revealed} onReveal={onReveal} onNext={onNext} />;
 
   if (step.kind === "order" || step.kind === "sort") {
@@ -733,6 +720,7 @@ export function StepBody({
       <div aria-live="polite" aria-atomic="true">
         {feedback !== undefined && (
           <div className={`${styles.feedback} ${styles[picked?.option.outcome === "fine" ? "next" : picked?.option.outcome ?? "stay"]}`}>
+            {recoveryFor(step, picked) && <p><strong>{recoveryFor(step, picked)}</strong></p>}
             {picked?.option.consequence && (
               <>
                 <strong>{CONSEQUENCE_HEADING}</strong>
@@ -747,7 +735,7 @@ export function StepBody({
                 ))}
               </ul>
             )}
-            {"followUp" in step && step.followUp && (resolved || (picked?.option.outcome === "retry" && isRecovery(step.followUp))) && <p>{step.followUp}</p>}
+            {"followUp" in step && step.followUp && resolved && <p>{step.followUp}</p>}
           </div>
         )}
       </div>
@@ -851,4 +839,46 @@ function Tells() {
       ))}
     </ul>
   );
+}
+
+/** Recall first, then an optional clue, then the answer: never the answer with the question (Astra round 7, finding 14). */
+function sayStep({ step, revealed, clued, onClue, onReveal, onNext }: {
+  step: Extract<Step, { kind: "say" }>; revealed: boolean; clued: boolean; onClue: () => void; onReveal: () => void; onNext: () => void;
+}) {
+    return (
+      <>
+        <p className={styles.text}>{step.prompt}</p>
+        <div aria-live="polite" className={styles.live}>
+          {step.clue && (clued || revealed) && <p className={styles.text}>{step.clue}</p>}
+          {revealed && (
+            <div className={`${styles.feedback} ${styles.next}`}>
+              {step.example.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.actions}>
+          {revealed ? (
+            <button type="button" className="button button-primary" onClick={onNext}>
+              Continue
+            </button>
+          ) : (
+            <>
+              {step.clue && !clued && (
+                <button type="button" className="button button-secondary" onClick={onClue}>
+                  Show a clue
+                </button>
+              )}
+              <button type="button" className="button button-secondary" onClick={onReveal}>
+                Show an example
+              </button>
+              <button type="button" className="button button-primary" onClick={onNext}>
+                Continue without an example
+              </button>
+            </>
+          )}
+        </div>
+      </>
+    );
 }

@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, FORWARD, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, REPORT, WAGES } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CARD_REPAIR, FORWARD, LOGIN_REPAIR, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, REPORT, WAGES } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -85,7 +85,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time we saw a surprising post. What did we do next? Why?",
-        example: ["Example: \"We checked when it first appeared.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: we traced it back.\""],
+        clue: "Grown-up: if they can’t remember, say \"Here’s a clue: we traced it back.\"", example: ["Example: \"We checked when it first appeared.\""],
       },
       ...OPENING,
       {
@@ -205,8 +205,8 @@ export const ROUTES: readonly Route[] = [
             ["The link stays closed.", "You can look for the parcel in the app."]),
           no("Reply \"stop\" to the sender to end the texts", "Replying to a text you don't recognise tells the sender your number works. Leave it and check the courier's own app.",
             ["The sender knows your number is active.", "The link stays closed."]),
-          no("Pay through the link", "The ask is pay, within 12 hours, through its own link.",
-            ["The sender might collect the fee and your card details.", "Call your bank or card provider now using the number on your card or statement, with an adult if you can. Ask them to block the card and stop any payment. The parcel can wait."]),
+          no("Pay through the link", "The ask is pay, within 12 hours, through its own link. The bank call comes first.",
+            ["The sender might collect the fee and your card details.", "The parcel can wait."], CARD_REPAIR),
         ],
         followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
@@ -264,7 +264,7 @@ export const ROUTES: readonly Route[] = [
           ok("Check in the game itself", "Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message.",
             ["The game opens without the message.", "You can look for a notice there."]),
           no("Log in through the link", "The link came from inside the message: same channel, in disguise.",
-            ["The link could collect your login.", "Close it. If you entered a password or gave away a code, use a different device you trust to recover the account now. For a school login, tell school IT now."]),
+            ["The link could collect your login.", "Close the page."], LOGIN_REPAIR),
         ],
       },
       ...exemplarSteps(8, "alongside"),
@@ -280,7 +280,7 @@ export const ROUTES: readonly Route[] = [
           no("Reply asking how many points I have left", "A convincing answer still wouldn’t tell you where the link goes, and it keeps the chat going.",
             ["A number comes back from the same sender.", "Leave the chat and check your card elsewhere."]),
           no("Sign in through the alert", "You could give your login to whoever made the page.",
-            ["Your login could go to the wrong place.", "Close it. If you entered a password or gave away a code, use a different device you trust to recover the account now. For a school login, tell school IT now."]),
+            ["Your login could go to the wrong place.", "Close the page."], LOGIN_REPAIR),
         ],
       },
       {
@@ -390,10 +390,10 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("Leave it; check the courier's own app", "Yes. You have the shop’s tracking number to compare.",
             ["You have the shop’s tracking number handy.", "You can compare the records before paying."]),
-          no("Pay the fee now to get the parcel delivered", "Pay is the ask, through their route.",
-            ["The fee could go to the wrong person.", "Pause and match the order to the courier record."]),
-          no("Pay a smaller amount of the fee first", "The ask is the problem, not the amount. Check the courier's own app.",
-            ["The sender has your card details.", "Call your bank or card provider now using the number on your card or statement. Use another phone if you can. Ask them to block the card and stop any payment. The parcel can wait."]),
+          no("Pay the fee now to get the parcel delivered", "Pay is the ask, through their route. The bank call comes first. The parcel can wait.",
+            ["The fee and your card details could go to the wrong person.", "The parcel can wait."], CARD_REPAIR),
+          no("Pay a smaller amount of the fee first", "The ask is the problem, not the amount. The bank call comes first. The parcel can wait.",
+            ["The sender has your card details.", "The parcel can wait."], CARD_REPAIR),
         ],
         followUp: `What if you’d already tapped it or paid? ${OPENED}`,
       },
@@ -446,7 +446,7 @@ export const ROUTES: readonly Route[] = [
           no("Reply with the date of my first shift as a test", "The sender already knows that date. A reply stays in the same conversation.",
             ["A familiar date might make the sender sound genuine.", "Leave the thread and contact work separately."]),
           no("Use the link before noon", "You’d be giving bank details to a page chosen by the sender.",
-            ["Your bank details could go outside work.", "Leave the form and check with payroll directly."]),
+            ["Your bank details could go outside work.", "Stop and get the bank and payroll on the line."], PAYROLL_REPAIR),
         ],
       },
       {

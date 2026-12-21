@@ -14,13 +14,13 @@ function retry(label: string, feedback: string): Option {
  */
 export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
   1: {
-    card: { kind: "choice", title: "Seven days later", message: { from: "Unknown number", text: "It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone." },
+    card: { kind: "choice", title: "Seven days later", lead: "Your phone has had Uncle Sam’s number saved for years.", message: { from: "Unknown number", text: "It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone." },
       options: [
         retry("Send £15 because it’s only a ticket", "Small amounts get asked for too. Which number could you use to check?"),
-        ok("Leave it and call Uncle Sam on his saved number", "His saved number works, so you can check without replying. No answer? Check face to face or ask another trusted adult."),
+        ok("Check on Uncle Sam’s saved number", "Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking."),
         hmm("Reply to ask which station he’s at", "A reply goes back to the same sender. Which number do you already have for him?"),
       ] },
-    key: "New case: a text from an uncle at a station, not a voice. It asks for money and says don’t call. Good answer: leave it and check on the saved number.",
+    key: "New case: a text from an uncle at a station, not a voice. It asks for money and says don’t call. Good answer: leave it and check on the saved number. Don’t pay while checking.",
   },
   2: {
     card: { kind: "choice", title: "Seven days later", message: { from: "Quiz night helper bot", text: "The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?" },
@@ -36,7 +36,7 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
       options: [
         hmm("Share it and add ‘check the link’", "Others would still hear a promise. Can you find the rules yourself first?"),
         retry("Share it because there’s a link", "A link isn’t the words. What do the swap’s own rules say?"),
-        ok("Find the swap’s own rules yourself and look for the words", "The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."),
+        ok("Find the swap rules yourself", "The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."),
       ] },
     key: "New case: a plant swap post with a link as proof. Good answer: leave the link, find the rules yourself and look for the words.",
   },
@@ -45,14 +45,14 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
       options: [
         retry("Add both for the best story", "A badge shows where you go to school. What could go in its place?"),
         hmm("Add the bedroom photo only", "A bedroom photo can still show private things. What could stand in for it?"),
-        ok("Use a made-up room and leave the badge out", "The story still works, and nothing private goes in."),
+        ok("Invent the room. Skip the badge", "The story still works, and nothing private goes in."),
       ] },
     key: "New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.",
   },
   5: {
-    card: { kind: "choice", title: "Seven days later", lead: TOOL_CHECK, message: { from: "Homework group chat", text: "Just paste the history question into an AI and copy the answer. Everyone’s doing it." },
+    card: { kind: "choice", title: "Seven days later", lead: "This is pretend. Keep the app closed. What would you do first?", message: { from: "Homework group chat", text: "Just paste the history question into an AI and copy the answer. Everyone’s doing it." },
       options: [
-        ok("Check what the teacher allows for this task first", "The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself."),
+        ok("Check the task rule first", "The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself."),
         retry("Copy the AI answer", "That could break the rule for this task. Who sets the rule?"),
         hmm("Use the AI answer but change some words", "Changed words are still AI work handed in as yours. What does the teacher allow for this task?"),
       ] },
@@ -77,23 +77,23 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
     key: "New case: a clip about a bakery queue. Good answer: find when and where it first appeared before passing it on.",
   },
   8: {
-    card: { kind: "choice", title: "Seven days later", message: { from: "Climbing wall bookings", text: "Your session has moved to 4pm. To confirm, send us the 6-digit code we just texted you." },
+    card: { kind: "choice", title: "Seven days later", lead: "Your phone already has the centre’s number from when you booked.", message: { from: "Climbing wall bookings", text: "Your session has moved to 4pm. To confirm, send us the 6-digit code we just texted you." },
       options: [
         hmm("Reply to ask why they need it", "A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?"),
-        ok("Keep the code private and call the centre on a number you already had", "The centre hasn’t moved your session. Never read out or send a sign-in code."),
-        retry("Send the code so you keep the slot", "Someone could use it to sign in. How could you reach the centre another way?"),
+        ok("Keep it private. Call the usual desk.", "You call the centre. Staff confirm your original slot. Never read out or send a sign-in code."),
+        { ...retry("Send the code so you keep the slot", "Someone could use it to sign in. How could you reach the centre another way?"),
+          repair: "Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back." },
       ] },
     key: "New case: a climbing wall booking, not a game. It asks for a code. Good answer: keep it private and check with the centre on a number you already had.",
   },
   9: {
-    card: { kind: "choice", title: "Seven days later", lead: "You look at the club page. It says the same.", message: { from: "Lee, football club leader (saved contact)", text: "Training is in the sports hall tonight because the field is wet. Same time." },
+    card: { kind: "choice", title: "Seven days later", lead: "Your grown-up opens the usual club page separately. It confirms tonight’s change.", message: { from: "Lee, football club leader (saved contact)", text: "Training is in the sports hall tonight because the field is wet. Same time." },
       options: [
-        retry("Ignore it in case it’s fake", "You’d miss training. What does it ask you to do?"),
-        ok("Go to the sports hall", "It comes from a saved contact, asks for nothing and matches the club page. You can act on it."),
-        hmm("Reply to check it’s really Lee", "Replying is fine but not needed here. It asks for nothing and matches the club page."),
+        retry("Ignore it in case it’s fake", "The club page, opened separately, confirms it. You’d miss training. What would you agree with your grown-up?"),
+        hmm("Reply to check it’s really Lee", "A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that."),
+        ok("Agree how I’ll get there and who will meet me", "Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."),
       ] },
-    key: "New case: a genuine message. It comes from a saved contact, asks for nothing and matches the club page. Good answer: act on it.",
+    key: "New case: a genuine change of venue. The club page, opened separately, confirms it. Good answer: agree how to get there and who will meet you, then go. A reply can’t prove who sent it. Ages 12 and up can agree to travel on their own.",
   },
 };
 
-export const SEVEN_DAY_PRINT = "Print the seven-day page";

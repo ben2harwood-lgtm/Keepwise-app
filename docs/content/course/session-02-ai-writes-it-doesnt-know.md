@@ -266,7 +266,7 @@ Already in the phone before today: Moss Hall desk and Town newsletter editor.
 - Moss Hall desk
 - Town newsletter editor
 
-**After the check.** The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.
+**After the check.** The hall guide says families gave old teaspoons for the bell. We haven’t checked what went into it. You can say that, and say where you found it.
 
 ### Route B · Alongside
 

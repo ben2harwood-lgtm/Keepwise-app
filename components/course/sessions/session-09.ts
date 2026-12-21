@@ -1,5 +1,5 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COLLECTION, DOOR, ID_SENT, LOCATION, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, CARD_REPAIR, COLLECTION, DOOR, ID_SENT, LOCATION, LOGIN_REPAIR, LOGIN_YOUNG, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
 import { help } from "../hints";
 import { ifThen, teachBack } from "../habit";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
@@ -52,7 +52,7 @@ const WEEK_LATER: Step[] = [
       hmm("“Ask them to send a picture of the light.”", "A picture won’t tell you who is behind the message, and it keeps the chat going.",
         ["A light photo arrives with no name.", "Leave it and ask someone you know."]),
       no("“Sign in to get one.”", "Signing in on a page from a message could give away a login.",
-        ["A login could go to the sender.", "Close it and ask for help."]),
+        ["A login could go to the sender.", "Close it and ask for help."], LOGIN_YOUNG),
       ok("“Hold on, let’s ask someone together.”", "You can’t tell, and you don’t need to work it out alone. Your grown-up leaves the message unanswered.",
         ["Your grown-up pauses too.", "You can decide together who to ask."]),
     ],
@@ -85,7 +85,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time a message wanted a code or money. What did we do with the code? Say it, point or write it. The grown-up listens.",
-        example: ["Example: \"We kept it private and checked in the real app.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: a code is like a key.\""],
+        clue: "Grown-up: if they can’t remember, say \"Here’s a clue: a code is like a key.\"", example: ["Example: \"We kept it private and checked in the real app.\""],
       },
       ...OPENING,
       {
@@ -192,7 +192,7 @@ export const ROUTES: readonly Route[] = [
           ok("Stay with the team and ask for help", "You don’t have to work out who wrote it on your own.",
             ["You stay together in the hall.", "Someone can help check the journey home."]),
           no("Pay the £2 to keep my seat", "The ask is money, through a link the message gave you.",
-            ["The fee could go to the sender.", "Stay in the hall and ask for help."]),
+            ["The fee could go to the sender.", "Stay with your team and tell the manager."], CARD_REPAIR),
         ],
       },
       {
@@ -270,9 +270,9 @@ export const ROUTES: readonly Route[] = [
           ok("Can't tell: ask the friend in person", "Yes. Login is the ask. Even if it really is your friend, the login stays private. You can help another way.",
             ["Your login stays private.", "You have a question ready for your friend."]),
           no("Send it, then change your password later", "Once it's sent, they can use it. A login stays private, even with a real friend.",
-            ["Someone else is in your account.", "Use a different device you trust to recover the account now. For a school login, tell school IT now."]),
+            ["Someone else is in your account.", "Offer help without handing over your login."], LOGIN_REPAIR),
           no("Send the login", "Login is the ask.",
-            ["Someone else could use your account.", "Offer help without handing over your login."]),
+            ["Someone else could use your account.", "Offer help without handing over your login."], LOGIN_REPAIR),
         ],
       },
       {
@@ -424,7 +424,7 @@ export const ROUTES: readonly Route[] = [
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
-          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. If they only opened the link and entered nothing, close it and watch for anything unusual. If they typed in details, installed something or someone could see their screen, call the bank straight away from another phone. Anyone can be caught out, so keep it kind.",
+          ok("\"Let's not tap it. Let's call the number on your card together.\"", "Yes. A number you already have. Can someone see or control their screen? Disconnect that device from the internet now. If they typed in details, approved anything or someone could see their bank screen, call the bank straight away from another phone. Only opened the link, entered nothing, downloaded nothing and installed nothing? Close it and watch for anything unusual. Anyone can be caught out, so keep it kind.",
             ["Your grandparent finds the card.", "They can lead the call with you beside them."]),
           no("\"Tap it and fill in the form, then tell the bank afterwards if it was wrong\"", "The link came from the message.",
             ["The details could go straight to the sender.", "Leave it closed and help find the card."]),

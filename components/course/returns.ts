@@ -1,5 +1,5 @@
 import { help } from "./hints";
-import { TELLS_CHECK, TELLS_REVEAL } from "./tells";
+import { TELLS_CHECK, TELLS_CLUE, TELLS_REVEAL } from "./tells";
 import { hmm, ok, type Message, type Route, type Step } from "./types";
 
 /**
@@ -33,7 +33,7 @@ const EARLIER: Record<number, Recall> = {
     answer: "Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have." },
 };
 
-export const RECALL_CLUE = "Try first, or pass. Need a clue?";
+export const RECALL_CLUE = "Try first, or pass.";
 
 export function earlierRecall(session: number, routeId?: Route["id"]): Step | undefined {
   const e = EARLIER[session];
@@ -41,21 +41,22 @@ export function earlierRecall(session: number, routeId?: Route["id"]): Step | un
   return {
     kind: "say",
     title: "And before that",
-    prompt: `From session ${e.session}: ${e.prompt} ${RECALL_CLUE} ${e.clue}`,
+    prompt: `From session ${e.session}: ${e.prompt} ${RECALL_CLUE}`,
+    clue: `Need a clue? ${e.clue}`,
     example: [e.answer, ...(e.older && routeId === "hard-cases" ? [e.older] : [])],
   };
 }
 
 /** Sessions 7 to 10 open with unaided recall of the four warning signs. The reveal is on request (addendum 17). */
 export function tellsRecall(): Step {
-  return { kind: "say", title: "Warning signs", prompt: TELLS_CHECK, example: [...TELLS_REVEAL] };
+  return { kind: "say", title: "Warning signs", prompt: TELLS_CHECK, clue: TELLS_CLUE, example: [...TELLS_REVEAL] };
 }
 
 export const MAKER_LATE: Record<number, string> = {
   7: "Maker check: on a pretend notice, cover the date. Show your partner what changes. Put it back and say where you’d look for the first copy.",
   8: "Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.",
-  9: "Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Show your partner what changes. Put it back.",
-  10: "Maker check: on a pretend notice, cover the date. Show your adult what changes. Put it back.",
+  9: "Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back.",
+  10: "Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass.",
 };
 
 export const COMPARE_LEAD = "Read the post first. Then point to the result that repeats the claim.";
@@ -82,7 +83,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       options: [
         hmm("The operator’s update", "That one gives different details. Which result uses the post’s own words?",
           ["The update says something new.", "Find the result that copies the post."]),
-        ok("The local chat page", "Yes. It uses the post’s own words. Repeating a claim doesn’t make it true. Next, who runs the pool?",
+        ok("The local chat page", "Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool?",
           ["You’ve found a copy, not a source.", "Look for whoever runs the pool."]),
         hmm("The swim club newsletter", "It’s older and about training. Which result uses the post’s own words?",
           ["The newsletter talks about something else.", "Find the result that copies the post."]),
@@ -116,7 +117,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
     {
       kind: "choice", ...help.source, title: "Three results", lead: COMPARE_LEAD, message: FEST_POST, cards: FEST,
       options: [
-        ok("The fan forum", "Yes. It repeats the rumour, with no source. Next, who runs the festival?",
+        ok("The fan forum", "Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival?",
           ["You’ve found a copy, not a source.", "Look for the organiser’s own update."]),
         hmm("The organiser’s own site", "That one gives different details. Which result repeats the screenshot’s claim?",
           ["The site says something new.", "Find the result that copies the claim."]),
@@ -127,7 +128,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
     {
       kind: "choice", ...help.source, title: "Who runs the festival?", lead: COMPARE_SOURCE, message: FEST_POST, cards: FEST,
       options: [
-        ok("The organiser’s own site", "Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page.",
+        ok("The organiser’s own site", "Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Late-night stage tickets are the exception.",
           ["Saturday ticket holders keep their plans.", "The “refunds today only” rumour stops with you."]),
         hmm("The fan forum", "It repeats the post. Who runs the festival?",
           ["The rumour appears again.", "Look for the organiser’s own page."]),
@@ -136,15 +137,15 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       ],
     },
     {
-      kind: "choice", ...help.source, title: "The update changes", lead: "The organiser now says all Saturday shows are cancelled. What changes?",
+      kind: "choice", ...help.source, title: "The update changes", lead: "It’s 2pm. Read the new notice. What has changed?",
       cards: [{ from: "Festival organiser’s own site · updated 2pm today", text: "Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds." }],
       options: [
         hmm("Keep saying Saturday goes ahead, because you checked this morning", "That was right this morning. What does the organiser say now?",
           ["Friends travel to a cancelled show.", "Read the newest update."]),
-        ok("Tell friends Saturday is off and refunds come by the organiser’s email", "Yes. Same source, newer update. Refunds come from the organiser, so ignore anyone else offering one.",
-          ["Friends stay home and wait for the email.", "Nobody chases a fake refund."]),
-        hmm("Share the screenshot now, since it turned out right", "The screenshot said refunds today only. That part still isn’t true. Where will refunds come from?",
-          ["The refund deadline spreads again.", "Point friends to the organiser instead."]),
+        ok("Tell friends Saturday is off and ticket holders get an email about refunds", "Yes. Same source, newer update. The notice doesn’t say who pays, how or by when. Use your original booking details to check with the official seller. Leave unexpected refund links alone.",
+          ["Friends stay home.", "They check refunds through their own booking."]),
+        hmm("Share the screenshot now, since it turned out right", "The screenshot said refunds today only. The notice gives no deadline. What does the notice actually say about refunds?",
+          ["The made-up deadline spreads again.", "Point friends to the organiser’s notice instead."]),
       ],
     },
   ],

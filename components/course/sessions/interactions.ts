@@ -105,22 +105,22 @@ const practice: Partial<Record<number, Step[]>> = {
   ],
   5: [
     {
-      kind: "phrase", title: "The homework sheet", whole: "Write a story about winter. Use the class app to practise. Hand it in on Friday.", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. Which words on the sheet tell you what help is allowed?",
+      kind: "phrase", title: "The homework sheet", whole: "Write a story about winter. Use the class app to practise. Hand it in on Friday.", lead: "This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?",
       options: [
         hmm("Write a story about winter.", "That’s the task. Which words say what help you can use?"),
-        ok("Use the class app to practise.", "Those words name the help. Use that app, and do the thinking yourself."),
+        ok("Use the class app to practise.", "Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself."),
         hmm("Hand it in on Friday.", "That’s the deadline. Which words are about help?"),
       ],
     },
     {
       kind: "order", title: "Can I use AI for this?",
-      lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. You want help with a school task. How do you find out what is allowed?",
+      lead: "This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?",
       items: [rules[2], rules[0], rules[1]], answer: rules,
       hint: "Start with what you already have in front of you: the task.",
       feedback: "The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.",
     },
     {
-      kind: "sort", title: "Group project chat", lead: "This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. Your group is making a poster about rivers. What would you do with each message?",
+      kind: "sort", title: "Group project chat", lead: "This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message?",
       messages: [
         { text: "Your teacher’s class page says: practise your spellings on the class app tonight.", action: "Go ahead", why: "Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },

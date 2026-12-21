@@ -84,11 +84,12 @@ function answerHtml(step: Step, showScenes: boolean): string {
       const next = option.outcome === "next" ? reason + after + p("Continue")
         : option.outcome === "fine" ? p(FINE_NOTE) + reason + after + p("Continue")
         : p("Rewind and try again");
-      return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
+      const repair = option.repair ? p(option.repair) : "";
+      return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${repair}${scene}${p(option.feedback)}${next}</li>`;
     });
     return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul>${followUp}</li>`;
   }
-  if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
+  if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.clue ? p(step.clue) : ""}${step.example.map(p).join("")}</li>`;
   if (step.kind === "plan") return `<li><strong>${esc(step.title)}</strong><ol>${step.routines.map(r => `<li>${esc(r.when)}, then I ${esc(r.example)}</li>`).join("")}</ol></li>`;
   if (step.kind === "read" && !step.cards && !step.paperTitle) return `<li><strong>${esc(step.title)}</strong>${p(READ_TOGETHER)}${step.body.map(p).join("")}</li>`;
   return `<li><strong>${esc(step.kind === "read" && step.paperTitle ? step.paperTitle : step.title)}</strong></li>`;
@@ -154,6 +155,7 @@ export function PaperSession({
   review,
   tells = false,
   children,
+  later,
 }: {
   number: number;
   title: string;
@@ -161,6 +163,8 @@ export function PaperSession({
   review?: MixedReview;
   tells?: boolean;
   children?: React.ReactNode;
+  /** The reserved seven-day case, outside every other section. */
+  later?: React.ReactNode;
 }) {
   const separateKeys = routes.some(route => route.separateKey);
   return (
@@ -172,7 +176,7 @@ export function PaperSession({
               Every case from all three routes. Open your route, cover the next step and let the youngest player decide first.{" "}
               {separateKeys
                 ? "Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check."
-                : "After each choice, read the matching step in the adult key now."}{" "}
+                : "When the sheet says ‘Pause here’, read the matching step in the adult key now."}{" "}
               Print the questions, and print the adult answer sheet separately if you have no second screen.
             </p>
             <div className={styles.noPrint}>
@@ -223,6 +227,7 @@ export function PaperSession({
               {children}
             </details>
           ) : children}
+          {later}
         </div>
   );
 }

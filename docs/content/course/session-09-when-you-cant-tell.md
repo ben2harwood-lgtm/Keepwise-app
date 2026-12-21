@@ -68,7 +68,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 - Keep it light: say out loud that you are glad when they ask you.
 - Think of someone outside home, like a teacher. You can keep their name to yourself.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time a message wanted a code or money. What did we do with the code? You can use notes, point, write, say it or pass. The grown-up listens.
 
@@ -147,14 +147,14 @@ Grown-up, in your own words: you're glad when they ask you. And if you're not th
 
 Think of someone outside home, like a teacher. You can keep their name to yourself. If they can’t help, tell another adult you trust.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Tell your grown-up what we do when we can’t tell. Use the game, the pop-up or Grandma as an example.
 
 - Example: "We don't guess. We ask someone we trust. We looked at a game, a pop-up and Grandma."
 - What if the first person can’t help? You can think or pass.
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Finish this plan out loud: "If I can't tell whether a message is real, then I ..."
 
@@ -205,7 +205,7 @@ In a week, think privately about who else could help if your first choice was un
 - Keep it light: no timer, no score.
 - Stop if it turns into a worry about a real message. Help them check that one now.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time: a message wanted a code, a login or money fast. What did you do first? Say it in your own words. The adult listens.
 
@@ -311,14 +311,14 @@ If you can't tell, ask someone you trust, on a channel you already have. Asking 
 
 Think of someone outside home, like a teacher. You can keep their name to yourself. If they can’t help, tell another adult you trust.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Explain to your adult why a plan that rejects everything is broken. Use one of the five messages as your example.
 
 - Example: "If I'd rejected the message from home, I'd have missed it. So I ask when I can't tell, and I let the real ones through."
 - Adult, ask one question: "What would make you check a saved number by calling?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Finish this plan out loud: "If I can't tell and it asks me to go somewhere, pay or share a login, then I ..."
 
@@ -366,7 +366,7 @@ In a week, think privately about who else could help if your first choice was un
 - Keep it light: you play the family member and can be a bit silly.
 - Stop at any point. Their trusted adult outside home is theirs to name, privately, and they don't have to say who.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time you read a message for what it asks. If money had already moved, what would you do first? Say it in your own words.
 
@@ -438,13 +438,13 @@ Now you are the one being asked. The adult plays each family member.
 
 **After the choice.** Let the child try again if needed. Yes. It's genuine, and that's still a good habit.
 
-**The phrase** (say it out loud first)
+**The phrase** (use notes, point, write, say it or pass)
 
 Think of someone outside home, like a teacher. You can keep their name to yourself. What could you say if someone asks for help?
 
 - Example: "Let's check together: who sent it, what does it ask, and how can we check on a number we already have?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Write or say: "If someone asks me whether a message is real and I can't tell, then I ..."
 

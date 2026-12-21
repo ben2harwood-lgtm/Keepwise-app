@@ -13,10 +13,14 @@ export function SevenDayPaper({ number }: { number: number }) {
   if (!sevenDayEnabled() || !entry) return null;
   const { card, key } = entry;
   return (
-    <details id="seven-days" className={`${styles.block} ${styles.later}`}>
-      <summary className={styles.summary}><h2 className={styles.h2}>Seven days later</h2></summary>
-      <p>{SEVEN_DAY_INTRO}</p>
+    <>
+    <div className={styles.noPrint}>
+      <h2 className={styles.h2}>Seven days later</h2>
       <PrintLater />
+    </div>
+    <details id="seven-days" className={`${styles.block} ${styles.later}`}>
+      <summary className={styles.summary}>Seven days later: the question (open it next week)</summary>
+      <p>{SEVEN_DAY_INTRO}</p>
       <section className={styles.card}>
         <h3 className={styles.h3}>Session {number} · Seven days later · {card.message.from} (made up)</h3>
         {card.lead && <p>{card.lead}</p>}
@@ -29,5 +33,6 @@ export function SevenDayPaper({ number }: { number: number }) {
         {card.options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.feedback}</p>)}
       </details>
     </details>
+    </>
   );
 }

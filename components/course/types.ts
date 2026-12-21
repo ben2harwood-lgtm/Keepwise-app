@@ -11,6 +11,8 @@ export interface Option {
   outcome: Outcome;
   feedback: string;
   consequence?: [string, string] | [string, string, string];
+  /** The urgent repair if this has already happened. Shown and read first, in core and full, on screen and paper (Astra round 7, finding 4). */
+  repair?: string;
 }
 
 export interface Message {
@@ -36,7 +38,7 @@ export type Step =
     /** Scene card: which contact the family had before today. The labels stay neutral so they never give the answer. */
     known?: string })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
-  | { kind: "say"; title: string; prompt: string; example: string[] }
+  | { kind: "say"; title: string; prompt: string; /** Offered on its own before any example (Astra round 7, finding 14). */ clue?: string; example: string[] }
   /** The family plan: each "If ..., then I ..." is said aloud first. The printed sheet has blank spaces only. */
   | { kind: "plan"; title: string; prompt: string; routines: { when: string; example: string }[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
@@ -56,10 +58,10 @@ export interface Route {
 export const RETRY = "Let’s try that choice again.";
 export const ok = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
   ({ label, outcome: "next", feedback, consequence });
-export const no = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
-  ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}`, consequence });
-export const hmm = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
-  ({ label, outcome: "stay", feedback, consequence });
+export const no = (label: string, feedback: string, consequence?: Option["consequence"], repair?: string): Option =>
+  ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}`, consequence, ...(repair ? { repair } : {}) });
+export const hmm = (label: string, feedback: string, consequence?: Option["consequence"], repair?: string): Option =>
+  ({ label, outcome: "stay", feedback, consequence, ...(repair ? { repair } : {}) });
 /** A careful choice that also works: Continue is offered, but it is not the model answer. */
 export const fine = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
   ({ label, outcome: "fine", feedback, consequence });

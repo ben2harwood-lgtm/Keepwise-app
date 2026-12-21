@@ -64,7 +64,7 @@ Methods used: retrieval practice at the start ("Before we start"), worked-then-f
 - Keep it light: one case at a time, and stop whenever they want to. Two or three cases is a good sitting.
 - Stop if they are tired or upset. We don’t save practice answers, so you lose nothing.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time we saw a picture. What could we tell about it? Why?
 
@@ -137,14 +137,14 @@ Sometimes a real picture gets a wrong label. Like a photo of snow from years ago
 
 **After the choice.** Let the child try again if needed. Yes. The school posted it itself, today. Not every surprising post is old.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Tell your grown-up how we checked the park photo. Say what we looked for and what we found.
 
 - Example: "We looked for when the photo first appeared. It was in the paper three years ago."
 - Grown-up, ask one question: "What would you have told the group?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Finish this plan out loud: "If something surprising comes and I want to share it, then I ..."
 
@@ -199,7 +199,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 - Keep it light: ask once, then wait. Don't quiz.
 - Stop after any case if they want to. The if-then plan matters more than finishing.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Last time we saw a picture. How did you decide what to believe? Why?
 
@@ -289,14 +289,14 @@ Decide first. Then follow the trail.
 
 **After the choice.** Let the child try again if needed. Yes. The street matches the report on the news site.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Explain to your adult how you would trace a video back. Say your steps out loud before you see ours.
 
 - Example: "Find the first time it appeared, read what it said then, and check where it was."
 - Adult, ask one question: "What would change your mind?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 What if a clip worries you? What if it’s ordinary news?
 
@@ -326,7 +326,7 @@ If a clip rushes or worries me, I stop. I can tell a trusted adult straight away
 - The local chat page
 - The swim club newsletter
 
-*Adult key.* Think again: “The operator’s update” That one gives different details. Which result uses the post’s own words? Continue: “The local chat page” Yes. It uses the post’s own words. Repeating a claim doesn’t make it true. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result uses the post’s own words?
+*Adult key.* Think again: “The operator’s update” That one gives different details. Which result uses the post’s own words? Continue: “The local chat page” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool? Think again: “The swim club newsletter” It’s older and about training. Which result uses the post’s own words?
 
 **Who runs the pool?** Which source runs it? Choose its update and point to the words that change your decision.
 
@@ -410,7 +410,7 @@ In a week, say your if-then plan out loud again. Can you still say it without lo
 - Keep it light: they lead, you ask one question at the end.
 - Stop at any point. They can return to the correction case later.
 
-**Before we start** (say it out loud first)
+**Before we start** (use notes, point, write, say it or pass)
 
 Which check changed your view of the picture last time? Why?
 
@@ -474,14 +474,14 @@ You realise you shared a different wrong post last week. It happens to everyone.
 
 **After the choice.** Let the child try again if needed. Yes. Correcting yourself is what careful people do.
 
-**Teach it back** (say it out loud first)
+**Teach it back** (use notes, point, write, say it or pass)
 
 Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.
 
 - Example: "Find the first post and its date. If I shared something wrong, I delete it, say so and share the correction."
 - Adult, ask one question: "What would you check first?"
 
-**Your if-then plan** (say it out loud first)
+**Your if-then plan** (use notes, point, write, say it or pass)
 
 Write or say: "If I've shared something and then find it was wrong, then I ..."
 
@@ -514,7 +514,7 @@ Before the week-later decision, use **7C.L** A station update, **7C.C** Today’
 - The organiser’s own site
 - The local paper
 
-*Adult key.* Continue: “The fan forum” Yes. It repeats the rumour, with no source. Next, who runs the festival? Think again: “The organiser’s own site” That one gives different details. Which result repeats the screenshot’s claim? Think again: “The local paper” That story is from last year. Which result repeats today’s claim?
+*Adult key.* Continue: “The fan forum” Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival? Think again: “The organiser’s own site” That one gives different details. Which result repeats the screenshot’s claim? Think again: “The local paper” That story is from last year. Which result repeats today’s claim?
 
 **Who runs the festival?** Which source runs it? Choose its update and point to the words that change your decision.
 
@@ -538,19 +538,19 @@ Before the week-later decision, use **7C.L** A station update, **7C.C** Today’
 - The fan forum
 - The local paper
 
-*Adult key.* Continue: “The organiser’s own site” Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Think again: “The fan forum” It repeats the post. Who runs the festival? Think again: “The local paper” Check the date. Which result is today’s update from the organiser?
+*Adult key.* Continue: “The organiser’s own site” Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Late-night stage tickets are the exception. Think again: “The fan forum” It repeats the post. Who runs the festival? Think again: “The local paper” Check the date. Which result is today’s update from the organiser?
 
-**The update changes** The organiser now says all Saturday shows are cancelled. What changes?
+**The update changes** It’s 2pm. Read the new notice. What has changed?
 
 > Festival organiser’s own site · updated 2pm today
 >
 > Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds.
 
 - Keep saying Saturday goes ahead, because you checked this morning
-- Tell friends Saturday is off and refunds come by the organiser’s email
+- Tell friends Saturday is off and ticket holders get an email about refunds
 - Share the screenshot now, since it turned out right
 
-*Adult key.* Think again: “Keep saying Saturday goes ahead, because you checked this morning” That was right this morning. What does the organiser say now? Continue: “Tell friends Saturday is off and refunds come by the organiser’s email” Yes. Same source, newer update. Refunds come from the organiser, so ignore anyone else offering one. Think again: “Share the screenshot now, since it turned out right” The screenshot said refunds today only. That part still isn’t true. Where will refunds come from?
+*Adult key.* Think again: “Keep saying Saturday goes ahead, because you checked this morning” That was right this morning. What does the organiser say now? Continue: “Tell friends Saturday is off and ticket holders get an email about refunds” Yes. Same source, newer update. The notice doesn’t say who pays, how or by when. Use your original booking details to check with the official seller. Leave unexpected refund links alone. Think again: “Share the screenshot now, since it turned out right” The screenshot said refunds today only. The notice gives no deadline. What does the notice actually say about refunds?
 
 **A week later**
 

@@ -41,7 +41,7 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
           </p>
         ) : state.kind === "failed" ? (
           <p className={styles.text}>
-            This browser didn&apos;t let us keep it, so nothing was saved. Your callback card on paper is what counts.
+            We couldn&apos;t save this session in this browser. You can mark it on your paper record.
           </p>
         ) : (
           <p className={styles.text}>

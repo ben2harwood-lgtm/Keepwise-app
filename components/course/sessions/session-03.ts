@@ -91,7 +91,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens.",
-        example: ["Example: \"We found it before we used it. We looked for the book.\"", "Grown-up: if they can't remember, say \"Here's a clue: we didn't use it until we'd found it.\""],
+        clue: "Grown-up: if they can't remember, say \"Here's a clue: we didn't use it until we'd found it.\"", example: ["Example: \"We found it before we used it. We looked for the book.\""],
       },
       ...OPENING,
       {

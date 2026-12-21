@@ -90,7 +90,7 @@ export const ROUTES: readonly Route[] = [
         title: "A helper that explains",
         body: [
           "AI can help us learn, like a helper that explains. But homework is for our brain to do the work.",
-          "So the rule is: try first, then ask the helper to explain, then do it ourselves. If you're not sure, ask your teacher.",
+          "So the rule is: try it yourself first. If your teacher allows explanations for this task and your grown-up agrees the tool is right for your age, you could ask for a clue. A book or a person can help too.",
           TOOL_CHECK,
         ],
       },
@@ -145,7 +145,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "end",
-        title: "Try first, then ask the helper, then do it yourself",
+        title: "Try first, then check what help is allowed",
         body: [
           COURSEWORK_REPAIR,
           MAKER,
@@ -339,7 +339,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "What would you change in last time’s personal statement prompt? Why?",
-        example: ["Example: \"Names and contact details, and other people's details such as a referee's email.\""],
+        example: ["Example: \"I kept the whole draft out, including the referee’s details.\""],
       },
       {
         kind: "choice",
@@ -377,9 +377,9 @@ export const ROUTES: readonly Route[] = [
         paperTitle: "The rules for coursework",
         body: [
           "Ask your teacher which awarding body and rules cover this task. Where JCQ rules apply, submit only your own work. (Read on jcq.org.uk on 20 Dec 2026. Rules change, so check your school's current rules.)",
-          "If AI help is allowed, name the tool and date. Keep the prompts and replies in a fixed form such as screenshots. Explain how you used them.",
-          "Submit that record with your work, including your original if the tool changed it. Identify any AI wording you used. Check and cite the original sources.",
-          "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. In Scotland, check your school's and Qualifications Scotland’s rules.",
+          "Check the awarding body’s rules and your task instructions. For permitted JCQ use, name the tool and the date it generated the material.",
+          "Hand in a fixed copy of your prompts and its replies, explain how you used them and include your original if AI changed it. Identify quoted AI wording. Check and cite the original sources yourself.",
+          "JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification. For Qualifications Scotland assessments, check your subject rules.",
         ],
       },
       {
@@ -391,8 +391,8 @@ export const ROUTES: readonly Route[] = [
             ["You might delay a useful practice round.", "Look back at the permission already given."]),
           ok("Fine", "Yes. Practice, allowed by the person in charge. Answer the first question without help, then check yourself.",
             ["A practice question is ready.", "You can answer it without help."]),
-          fine("Don't", "That works. You can leave the tool closed. This one is allowed if you want it.",
-            ["A chance to test your recall could pass.", "Try answering one permitted question."]),
+          fine("Don't", "That works. You can practise on paper or stop here.",
+            ["A chance to test your recall could pass.", "You can practise on paper or stop here."]),
         ],
       },
       {
@@ -415,9 +415,9 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Fine", "Allowed, but there's one more thing to do.",
             ["You might lose track of how you found a source.", "Record the help and check each source yourself."]),
-          hmm("Don't", "The teacher allowed it.",
+          hmm("Don't", "The teacher allowed it for research. Check the awarding body’s rules and the task instructions too.",
             ["You could miss a permitted starting point.", "Check the research rule and keep a record."]),
-          ok("Fine, and record it", "Yes. Name the tool and date, keep your prompts and its answers, and check and cite each source yourself.",
+          ok("Fine, and record it", "Yes, if the awarding body’s rules and the task instructions allow it too. Name the tool and the date it generated the material, keep a fixed copy of your prompts and its replies, and check and cite each source yourself.",
             ["You can trace the suggestions back to the tool.", "There’s a record to compare with the originals."]),
         ],
       },
@@ -433,7 +433,7 @@ export const ROUTES: readonly Route[] = [
           no("Message the seller to ask what it covers", "Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
             ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
-        followUp: `What if you’d already paid? ${PAID_OFFER}`,
+        followUp: `What if you’d already acted? ${PAID_OFFER}`,
       },
       ...exemplarSteps(5, "hard-cases"),
       {
@@ -477,7 +477,7 @@ export const ROUTES: readonly Route[] = [
         title: "Before using AI on coursework",
         body: [
           "My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.",
-          "In Scotland, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
+          "For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.",
           COURSEWORK_REPAIR,
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",

@@ -35,7 +35,7 @@ const OPENING: Step[] = [
         ["You hear pages turning.", "The archivist has the logbook open."]),
       hmm("Quiz help", "The number came from the same answer as the boat’s name. Who keeps the original book?",
         ["Nobody reads from the book.", "Look for the place that keeps it."]),
-      hmm("Town library information desk", "Asking the library is never wrong, and they may help find the book. The logbook itself is kept by the archive. Who has it open?",
+      hmm("Town library information desk", "Asking the library can help, and they may help find the book. The logbook itself is kept by the archive. Who has it open?",
         ["The library desk looks for the logbook.", "Try the place that keeps it."]),
     ],
   },
@@ -66,7 +66,7 @@ const WEEK_LATER: Step[] = [
     contacts: [
       hmm("Guide orders", "That number is part of the script too. Where else could you go?",
         ["You reach a queue for orders.", "Try someone with a guide handy."]),
-      ok("Moss Hall desk", "The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.",
+      ok("Moss Hall desk", "The hall guide says families gave old teaspoons for the bell. We haven’t checked what went into it. You can say that, and say where you found it.",
         ["The desk opens the guide.", "You can listen for the part about the bell."]),
       hmm("Town newsletter editor", "The editor may have printed the story, but may not have the hall's guide. Who keeps the guide?",
         ["The editor says they copied it from somewhere.", "Try the place that keeps the guide."]),
@@ -85,7 +85,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time, what did we do when the message arrived? Why?",
-        example: ["Example: \"We left the code alone and called Grandma on the number we already had.\"", "Grown-up: if they can't remember, say \"That's fine, here's a clue: it began with a pause.\" Then move on."],
+        clue: "Grown-up: if they can't remember, say \"That's fine, here's a clue: it began with a pause.\" Then move on.", example: ["Example: \"We left the code alone and called Grandma on the number we already had.\""],
       },
       ...OPENING,
       {
@@ -119,7 +119,12 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "Which card says it?",
-        lead: "Tap the card that really says an octopus has three hearts.",
+        lead: "Show the line that backs it. Who wrote it and how do they know?",
+        cards: [
+          { from: "Aquarium fact sheet", text: "An octopus has three hearts: two pump blood to the gills and one pumps it around the body." },
+          { from: "News story", text: "Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea." },
+          { from: "Our bookshelf", text: "About twenty books. None of them is called Sea Secrets Annual." },
+        ],
         options: [
           ok("The aquarium fact sheet", "Yes. That card says three hearts. Now we have a source we can see.",
             ["Your friend finds the line about hearts.", "You can put the sheet beside the fact."]),

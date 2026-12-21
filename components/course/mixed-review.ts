@@ -45,7 +45,7 @@ const rounds: Record<number, Case[]> = {
     // 4B.8
     scene("A new character", "A game you’ve just opened", "Tell us your full name, birthday and school to make your character.",
       retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?"),
-      hmm("Ask the game why it wants those details", "A game can’t answer that for you. You can leave those boxes out and try a nickname."),
+      hmm("Ask the game why it wants those details", "Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname."),
       ok("Skip those boxes and try a nickname", "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.")),
     // 3A.6
     scene("Sports day", "School newsletter", "Sports day is on Friday. Your school calendar says Friday too.",
@@ -65,7 +65,7 @@ const rounds: Record<number, Case[]> = {
     // 6A.2
     scene("The pond picture", "Club chat", "Three white foxes by the pond! Put this photo by Noor on the wildlife wall.",
       hmm("Put it up as a photo of three foxes", "The same fox could appear more than once. Who made the picture?"),
-      ok("Wait and call Noor", "Noor says she copied one fox to make a puzzle. Ask if you can show it with a puzzle label."),
+      ok("Wait and call Noor", "Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made."),
       hmm("Put it up and add “maybe edited”", "A label helps, but you’d still be showing it before you know how it was made. Ask Noor first.")),
   ],
   9: [

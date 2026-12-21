@@ -131,7 +131,7 @@ export function CoursePath() {
         </h2>
         <p className={styles.summary} aria-live="polite">
           {finished === 0
-            ? "Nothing is kept yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
+            ? "This browser hasn’t kept any sessions yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
             : `${finished} of ${COURSE_SESSIONS.length} sessions finished on this device.`}
         </p>
         <ol className={styles.path}>

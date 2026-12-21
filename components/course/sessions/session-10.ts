@@ -1,5 +1,5 @@
 import { courseHints, help } from "../hints";
-import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, EXAM_LEAK, ID_SENT, LOCATION, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, SECRET, SHARED_DETAILS } from "../recovery";
+import { ACCOUNT_STEPS, ACCOUNT_YOUNG, COURSEWORK_REPAIR, EXAM_LEAK, ID_SENT, LOCATION, MULE_PLAN, MULE_REPORT, OPENED, OPENED_YOUNG, PAYROLL_REPAIR, SECRET, SHARED_DETAILS } from "../recovery";
 import { PAUSE_PAPER_TITLE, PAUSE_TITLE, RECAP_TITLE } from "../two-part";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
@@ -199,7 +199,7 @@ export const ROUTES: readonly Route[] = [
         title: PAUSE_TITLE,
         paperTitle: PAUSE_PAPER_TITLE,
         body: [
-          "This is a good place to stop for today. You can finish later today or another day. Nothing is kept, so there is nothing to lose.",
+          "This is a good place to stop for today. You can finish later today or another day. We don’t save practice answers. If you mark a session finished, this browser keeps the session and day.",
           "When you come back, the second half starts with one question about the first half.",
         ],
       },
@@ -621,7 +621,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "“Payroll team” (unknown number)", text: "We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive." },
         options: [
           ok("Leave it; ask payroll the usual way", "Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.", ["Your bank details stay private.", "Explain what made the difference."]),
-          no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "Pause and try another way."]),
+          no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "Stop and get the bank and payroll on the line."], PAYROLL_REPAIR),
           hmm("Reply to ask which manager sent it", "A reply goes back to the same sender. How else could you check with work?", ["The sender names a manager.", "Try the decision again."]),
         ],
       },

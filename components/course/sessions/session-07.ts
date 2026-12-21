@@ -83,7 +83,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "Last time we saw a picture. What could we tell about it? Why?",
-        example: ["Example: \"We held it and asked who shared it first.\"", "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\""],
+        clue: "Grown-up: if they can’t remember, say \"Here’s a clue: we didn’t pass it on.\"", example: ["Example: \"We held it and asked who shared it first.\""],
       },
       ...OPENING,
       {
@@ -233,7 +233,7 @@ export const ROUTES: readonly Route[] = [
             ["A genuine recording could get dismissed.", "Match the earlier date and city."]),
           ok("Old video, new story", "Yes. An older video with a new caption. Sharing it could worry a lot of people.",
             ["The old clip isn’t passed on as new.", "The local warning stops here."]),
-          no("Old video, but share it in case it helps", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new would worry people.",
+          no("Old video, but share it in case it helps", "This copy was online four years ago. Its caption names another city. We haven’t checked where it was filmed or whether anyone edited it. Sharing it as new could worry people.",
             ["The old queue video spreads as a warning.", "Match the earlier date and city."]),
         ],
       },

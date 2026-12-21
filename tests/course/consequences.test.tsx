@@ -63,7 +63,8 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
           expect(stepSpeech(step, false, undefined, lines)).not.toContain(scene);
           const result = [heading, scene, option.feedback].join(" ");
           expect(stepSpeech(step, false, option.feedback, lines)).toContain(result);
-          expect(key).toContain([option.label, result].join(" "));
+          // Round 7, finding 4: an urgent repair comes first in the key, before the story.
+          expect(key).toContain([option.label, ...(option.repair ? [option.repair] : []), result].join(" "));
         }
       }
     }
