@@ -176,7 +176,7 @@ export const L3_17_18: Activity[] = [{
       ok("Check the account says cancelled with an end date, and save the confirmation", "Yes. An end date on the account page or a confirmation email is the proof. Save it."),
     ] },
     { kind: "choice", title: "The hard-to-cancel site", lead: "Another site only offers “Pause” and “Call us on a number during office hours”. Tom is at school until 4. What does he do?", options: [
-      ok("Ask in writing too, note the date, and ask for help if it stalls", "Yes. A written request leaves proof. Asking for help is never wrong."),
+      ok("Ask to cancel in writing, note the date, and ask for help if it stalls", "Yes. A written request leaves proof. Asking for help is never wrong."),
       no("Choose “Pause” and think of it as cancelled, because the page says it stops the charge", "Pause usually means the subscription starts again later. Check what the page says about when. Then ask to cancel."),
       hmm("Set a reminder and ring them when he’s next free", "Ringing can work. A call leaves less proof, though, and a payment could go out first. What could he send today?"),
     ] },
@@ -292,7 +292,7 @@ export const L3_ADULTS: Activity[] = [{
       "The rule: check what goes in, then check each place it may stay, one at a time. Menus move, so search the setting name.",
     ] },
     { kind: "choice", title: "Training is off. Is the chat gone?", lead: "Sam turns off “Improve the model for everyone”. Later Sam looks in the chat list. The pasted email is still there. Why?", options: [
-      no("The setting didn’t work, so Sam should turn it off and on again to try once more", "It worked, and it does one thing: it stops chats being used to improve the model. The chat list is a different place."),
+      no("The setting didn’t work, so Sam should turn it off and on again to try once more", "It worked, and it does one thing: new chats aren’t used to improve the model. It doesn’t delete anything, and it may not cover what was shared before. The chat list is a different place."),
       ok("It’s a different setting. Sam can delete the chat in the chat list", "Yes. Each place has its own control. Turning one off doesn’t clear the others."),
       hmm("It will disappear after a few days, as chats often do", "Some tools do delete after a time, and many don’t. Look at what your tool says, and delete the chat yourself if you want it gone."),
     ] },

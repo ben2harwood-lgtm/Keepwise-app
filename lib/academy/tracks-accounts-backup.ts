@@ -158,7 +158,7 @@ export const L2_ADULTS: Activity[] = [{
   ],
   mission: { title: "A harmless restore test", steps: [
     "Pick one person who can watch you do it, and a day this week.",
-    "Choose a spare file you do not need, such as a copy of a photo. Keep real files out of it.",
+    "Choose a spare file you do not need, such as a copy of a photo that is already in your backup. Keep real files out of it.",
     "Restore only that file, following your maker’s guide. Stop before anything is overwritten.",
     "Write down: what came back, on what date, from where, and what was not tested.",
     "Agree one if-then: “If a restore test matches, then I write down what it covered and what it did not.”",

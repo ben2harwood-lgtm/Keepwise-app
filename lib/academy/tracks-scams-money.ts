@@ -100,7 +100,7 @@ export const L1_15_16: Activity[] = [{
     "Tell your adult or a friend what each one would have done.",
     "Agree one if-then: “If a QR code asks me to pay or sign in, then I read the address first and use the app or a person if I’m not sure.”",
   ] },
-  talk: ["Where do you see QR codes most?", "What would make you ask someone before you scanned?", "Adult: if your teen says they’ve scanned one already, say “thanks for telling me, what would help now?” Stop if it turns into a lecture."],
+  talk: ["Where do you see QR codes most?", "What would make you ask someone before you scanned?", "Adult: if your teen says they’ve scanned one already, say “thanks for telling me.” If they paid or typed in card or bank details, help them call the bank straight away, on the number on their card. If they typed in a password, change it together. Stop if it turns into a lecture."],
 }];
 
 /* ---------- Ages 17 to 18 ---------- */
@@ -231,10 +231,10 @@ export const L1_ADULTS: Activity[] = [{
       no("Nobody, because the bank has the details now", "Reporting helps police link cases, and your bank may ask for the reference. A few minutes is enough."),
       hmm("Post a review on the seller’s page", "That can warn others. It doesn’t report it. Use the reporting route too."),
     ] },
-    { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. It isn’t clear which route to use. What do you do?", options: [
-      hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out. Call your bank first, and let the report page help you pick."),
-      ok("Call your bank, then follow the Report Fraud site on which route to use", "Yes. Your bank doesn’t need to wait. When the places differ, the official page tells you which route to use, and 101 if it sends you to Police Scotland."),
-      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help. Use the official page."),
+    { kind: "choice", title: "When it’s unclear", lead: "A different case. You live in Wales and the seller says they’re in Scotland. You’re not sure which route to use. What do you do?", options: [
+      hmm("Wait until you know for sure where the seller is, before you do anything at all", "You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud."),
+      ok("Call your bank, then report it to Report Fraud", "Yes. Your bank doesn’t need to wait. The official site goes by where you are based, not where the seller says they are. You live in Wales, so report it to Report Fraud online or on 0300 123 2040. If you were based in Scotland, you’d call Police Scotland on 101."),
+      no("Ask the seller where they are and report there once they say", "A scammer’s answer won’t help, and you don’t need it. The official site goes by where you are based."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Say to someone you trust what you’d do after a loss, in order. Then finish: “If someone offers to get my money back, then I ...”", example: ["Example: “If someone offers to get my money back, then I stop, don’t pay, and call my bank on the number I already have. Then I report it.”"] },
     end("write down your own first-hour steps.", ["Recall: without scrolling up, say who you call first after a loss.", "If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored."]),
