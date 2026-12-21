@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { forgetTemporaryAnswers, readAnswers } from "../first-phone/browser";
@@ -43,6 +44,10 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
     progress: storedProgress === null ? emptyBackup().progress : JSON.parse(storedProgress),
   }, schema);
   if (!backup) throw new Error("Invalid saved choices");
+  if (backup.version === 2) {
+    const map = readHouseholdMap(backup.member.slices[SLICE]);
+    if (map) backup.member.slices[SLICE] = portableMap(map);
+  }
   return backup;
 }
 export function readBackup(schema: MemberSchema): MemberBackup {
@@ -119,12 +124,13 @@ function saveFile(file: string) {
 }
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));
+  const [readError, setReadError] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
     const load = () => {
-      try { setState(readMember(schema)); setMessage(""); }
-      catch { setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
+      try { setState(readMember(schema)); setReadError(false); setMessage(""); }
+      catch { setState(emptyMember(schema)); setReadError(true); setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
       setReady(true);
     };
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
@@ -141,5 +147,5 @@ export function useMember(schema: MemberSchema) {
       return false;
     }
   }
-  return { state, ready, message, update };
+  return { state, ready, readError, message, update };
 }

@@ -141,10 +141,10 @@ describe("returning to a household", () => {
     for (const charge of ["kitchen", "parent-room", "hall", "own-room", "not-decided"]) {
       expect(read({ charge })?.people[2].charge).toBe(charge);
     }
-    for (const away of ["19:30", "20:00", "20:30", "21:00", "21:30", "not-decided"]) {
+    for (const away of ["18:00", "19:30", "20:15", "21:00", "22:45", "23:00", "not-decided"]) {
       expect(read({ away })?.people[2].away).toBe(away);
     }
-    for (const bad of ["somewhere", "20:15", "22:00", null, 20, ["kitchen"]]) {
+    for (const bad of ["somewhere", "20:10", "17:45", "23:15", null, 20, ["kitchen"]]) {
       expect(read({ charge: bad })).toBeNull();
       expect(read({ away: bad })).toBeNull();
     }
