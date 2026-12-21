@@ -15,7 +15,11 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-const sheet = buildSync({ entryPoints: ["app/globals.css"], bundle: true, write: false }).outputFiles[0].text;
+// Both global sheets, in the order app/layout.tsx loads them. Fonts and pictures are served from public/.
+const sheet = buildSync({
+  stdin: { contents: '@import "./globals.css";\n@import "./glass.css";', resolveDir: "app", loader: "css" },
+  bundle: true, write: false, external: ["/fonts/*", "/images/*"],
+}).outputFiles[0].text;
 
 // Conservatively flag explicit hiding in any media rule, including on ancestors.
 // Leave the cascade, geometry and actual click targets to browser.ts.

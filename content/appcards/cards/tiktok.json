@@ -1,0 +1,54 @@
+{
+  "slug": "tiktok",
+  "name": "TikTok",
+  "kind": "social",
+  "whatItIs": "Short videos, chosen for each person by TikTok's recommendations, with comments and messages.",
+  "whoUsesIt": "Anyone 13 or over can have an account. Many teen settings depend on the date of birth on the account.",
+  "settings": [
+    {
+      "name": "Teen defaults",
+      "where": "Set by the date of birth on the account",
+      "what": "Every account under 18 starts with a 60-minute daily screen time limit and no push notifications at night. Under 16s get a wind-down screen after 10pm and cannot send or receive direct messages.",
+      "sources": ["tiktok-uk-parents"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Family Pairing",
+      "where": "Your own TikTok account, Settings and privacy, Family Pairing",
+      "what": "Links your account with your teen's. You can set their daily screen time limit, see who they follow, who follows them and who they have blocked, and set the account back to private.",
+      "sources": ["tiktok-uk-parents"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Time Away",
+      "where": "Family Pairing",
+      "what": "Sets times when TikTok cannot be used, such as school or bedtime. Your teen can ask for more time and you decide.",
+      "sources": ["tiktok-uk-parents"],
+      "basis": "source-only"
+    },
+    {
+      "name": "Not interested",
+      "where": "Press and hold a video",
+      "what": "Tells the feed to show less of something. The feed can also be refreshed in settings.",
+      "sources": ["tiktok-uk-parents"],
+      "basis": "source-only"
+    }
+  ],
+  "askYourChild": [
+    "Is your account private, and who can see your videos?",
+    "What does your feed show you most, and is there anything you would rather not see?",
+    "If someone asks for photos, personal details, money, a login code or to move to another app, what will you do?"
+  ],
+  "lastChecked": "2026-12-12",
+  "expiresOn": "2027-03-12",
+  "sources": [
+    {
+      "id": "tiktok-uk-parents",
+      "title": "New ways we're supporting parents and helping teens build balanced digital habits (UK)",
+      "publisher": "TikTok",
+      "url": "https://newsroom.tiktok.com/new-ways-we-are-supporting-parents-and-helping-teens-build-balanced-digital-habits-uk?lang=en-GB",
+      "accessed": "2026-12-12",
+      "repoRef": "content/guides/tiktok-family-pairing.mdx"
+    }
+  ]
+}

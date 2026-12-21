@@ -65,11 +65,18 @@ test("every bundled contact card has its exact wording in the claims register", 
 });
 
 test("the same-day step and renewed emergency call precede the listening services", () => {
-  const raw = offline.split("Your child is distressed, or at risk of self-harm")[1].split("</section>")[0];
+  const raw = offline.split("<h2>Your child is distressed, or at risk of self-harm</h2>")[1].split("</section>")[0];
   assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
   const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
   assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
   for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
     assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
   }
+});
+
+test("the offline chip and 999 stay outside all eight script-free disclosures", () => {
+  assert.match(offline, /Works offline[\s\S]*href="tel:999"[\s\S]*<details>/);
+  const cards = [...offline.matchAll(/<details>\s*<summary>([^<]+)<\/summary>\s*<section class="card">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>\s*<\/details>/g)];
+  assert.equal(cards.length, 8);
+  for (const [, label, heading] of cards) assert.equal(label, heading);
 });

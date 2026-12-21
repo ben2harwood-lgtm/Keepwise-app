@@ -22,6 +22,7 @@ import {
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
+import { approved } from "../../lib/household/copy";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -58,6 +59,7 @@ function WhatIsShared() {
   return <>
     <h3 className={styles.h3}>What every adult in the household can see</h3>
     <ul className={styles.points}>
+      {approved("times") && <li>Everyone you approve can see and change the family’s phone times and phone-free places. Changes made while sharing is paused will be sent when it resumes.</li>}
       <li>Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.</li>
       <li>Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.</li>
       <li>Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.</li>

@@ -92,20 +92,25 @@ export default function HomePage() {
     <>
       <SiteHeader descriptor="For families" />
       <main className="kw-home">
-        {/* First screen: what is changing, plus urgent help that is always visible */}
-        <div className="kw-home-hero kw-home-hero--short">
-          <div className="kw-home-hero__aurora" aria-hidden="true" />
-          <div className="container">
-            <p className="kw-home-label">{brand.name} for families</p>
-            <h1 id="kw-home-title" className="kw-home-title kw-home-title--wide">What&apos;s changing in your family?</h1>
-            <p className="kw-home-lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
-            <nav className="kw-home-more" aria-label="Device guides">
-              <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account?</Link>
-              <Link href="/guides/tablets" prefetch={false}>Set up an iPad or Fire tablet</Link>
-              <Link href="/guides/windows-pc" prefetch={false}>Set up a Windows laptop or PC</Link>
-            </nav>
+        {/* First screen (Version B): what is changing, the fictional text on a real table, and urgent help */}
+        <div className="kw-home-hero kw-deep kw-deep--under-header kw-b-hero">
+          <div className="kw-b-hero__photo" aria-hidden="true" />
+          <div className="container kw-b-hero__grid">
+            <div className="kw-b-hero__intro">
+              <p className="kw-kicker">{brand.name} for families</p>
+              <h1 id="kw-home-title" className="kw-b-hero__title">
+                What&apos;s changing <em>in your family?</em>
+              </h1>
+              <p className="kw-b-hero__lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
+              <nav className="kw-b-choose__guides" aria-label="Device guides">
+                <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account?</Link>
+                <Link href="/guides/tablets" prefetch={false}>Set up an iPad or Fire tablet</Link>
+                <Link href="/guides/windows-pc" prefetch={false}>Set up a Windows laptop or PC</Link>
+              </nav>
+            </div>
+            <FakeTextExample />
           </div>
-          <section className="container" aria-labelledby="kw-home-title">
+          <section className="container kw-b-choose" aria-labelledby="kw-home-title">
             {/* Red-team 18 Dec (L2): two clear routes, so a parent whose child is being blackmailed
                 doesn't land on the adult bank-scam steps. The child route comes first. */}
             <div className="kw-home-urgent" role="group" aria-labelledby="kw-home-urgent-label">
@@ -113,63 +118,64 @@ export default function HomePage() {
               <div className="kw-home-urgent__choices">
                 <Link href="/emergency#child-threatened" prefetch={false} className="kw-home-urgent__choice kw-home-urgent__choice--child">
                   <span className="kw-home-urgent__text"><strong>My child is being threatened or blackmailed.</strong> Who to call first and how to report it.</span>
-                  <span className="kw-home-urgent__cta">The child steps <span aria-hidden="true">→</span></span>
+                  <span className="kw-home-urgent__cta">The child steps <span className="kw-arrow" aria-hidden="true">→</span></span>
                 </Link>
                 <Link href="/first-hour" prefetch={false} className="kw-home-urgent__choice">
                   <span className="kw-home-urgent__text"><strong>Think you’ve been scammed?</strong> Official numbers first. Free, no account.</span>
-                  <span className="kw-home-urgent__cta">The first hour <span aria-hidden="true">→</span></span>
+                  <span className="kw-home-urgent__cta">The first hour <span className="kw-arrow" aria-hidden="true">→</span></span>
                 </Link>
               </div>
             </div>
-            <div className="kw-home-doors kw-home-doors--choices">
+            <div className="kw-home-doors kw-b-doors kw-home-doors--choices">
               {choices.map((c) => (
-                <Link key={c.label} href={c.href} prefetch={false} className="kw-home-door kw-home-door--accent">
-                  <span className="kw-home-door__label">{c.label}</span>
-                  <span className="kw-home-door__title">{c.title}</span>
-                  <span className="kw-home-door__body">{c.body}</span>
-                  <span className="kw-home-door__cta">{c.cta} <span aria-hidden="true">→</span></span>
+                <Link key={c.label} href={c.href} prefetch={false} className="kw-glass kw-glass--lift kw-b-door">
+                  <span className="kw-b-door__label">{c.label}</span>
+                  <span className="kw-b-door__title">{c.title}</span>
+                  <span className="kw-b-door__body">{c.body}</span>
+                  <span className="kw-b-door__cta">{c.cta} <span className="kw-arrow" aria-hidden="true">→</span></span>
                 </Link>
               ))}
             </div>
           </section>
         </div>
 
-        {/* Why this matters, with the fictional example and the offer */}
-        <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-about-title">
-          <div className="container kw-home-hero__grid">
-            <div className="kw-home-hero__copy">
-              <p className="kw-home-label">Family safety for the AI age</p>
-              <h2 id="kw-about-title" className="kw-home-h2">
-                AI can now fake a voice, a face and a text <span className="kw-home-muted">from your child.</span>
+        {/* The AI-age lead and the offer, on a light field */}
+        <section className="kw-field kw-b-lead" aria-labelledby="kw-about-title">
+          <div className="container kw-b-lead__grid">
+            <div>
+              <p className="kw-kicker">Family safety for the AI age</p>
+              <h2 id="kw-about-title" className="kw-b-h2">
+                AI can now fake a voice, a face and a text <em>from your child.</em>
               </h2>
-              <p className="kw-home-lede">
+            </div>
+            <div className="kw-home-hero__copy">
+              <p className="kw-home-lede kw-b-sub">
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
               </p>
               {showHomeEntries() && (
-                <div className="mt-5 grid gap-4 rounded-kw-lg border border-solid border-kw-border-strong bg-kw-surface p-4">
+                <div className="kw-glass kw-b-lead__entries">
                   <div role="group" aria-labelledby="first-phone-question">
-                    <h3 id="first-phone-question" className="m-0 text-base text-kw-strong">{firstPhoneQuestion}</h3>
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    <h3 id="first-phone-question" className="kw-b-lead__question">{firstPhoneQuestion}</h3>
+                    <div className="kw-b-lead__pair">
                       <Link className="button button-secondary" href="/first-phone#iphone" prefetch={false}>iPhone</Link>
                       <Link className="button button-secondary" href="/first-phone#android" prefetch={false}>Android</Link>
                     </div>
                   </div>
-                  <Link className="flex min-h-12 flex-wrap items-center justify-between gap-2 text-kw-strong no-underline hover:underline"
-                    href="/first-hour" prefetch={false}>
-                    <strong>Worried about a call or text?</strong>
-                    <span className="kw-home-door__cta">Get free help <span aria-hidden="true">→</span></span>
+                  <Link className="kw-link" href="/first-hour" prefetch={false}>
+                    Worried about a call or text? Get free help <span className="kw-arrow" aria-hidden="true">→</span>
                   </Link>
                 </div>
               )}
+              <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               {servedPath("/everything-we-cover") && (
-                <p className="kw-home-more">
-                  <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
+                <p className="kw-b-lead__more">
+                  <Link className="kw-link" href="/everything-we-cover" prefetch={false}>
+                    Everything we cover, A to Z <span className="kw-arrow" aria-hidden="true">→</span>
+                  </Link>
                 </p>
               )}
-              <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
             </div>
-            <FakeTextExample />
           </div>
         </section>
 
@@ -177,10 +183,10 @@ export default function HomePage() {
         <WhyNow />
 
         {/* The whole package */}
-        <section className="kw-home-section" aria-labelledby="kw-offer-title">
+        <section className="kw-home-section kw-field--learn" aria-labelledby="kw-offer-title">
           <div className="container">
             <div className="kw-home-head">
-              <p className="kw-home-label">One-stop family safety</p>
+              <p className="kw-kicker">One-stop family safety</p>
               <h2 id="kw-offer-title" className="kw-home-h2">Stop piecing it together from a dozen websites.</h2>
               <p className="kw-home-sub">
                 Scam help, AI rules, app and device set-up, screen time, privacy and what to do when something goes
@@ -197,9 +203,9 @@ export default function HomePage() {
         </section>
 
         {/* The callback rule: free advice worth keeping even if you leave now */}
-        <section className="kw-home-band" aria-labelledby="kw-band-title">
+        <section className="kw-home-band kw-deep kw-deep--band" aria-labelledby="kw-band-title">
           <div className="container kw-home-band__inner">
-            <p className="kw-home-label kw-home-label--on-dark">Free, and yours to keep</p>
+            <p className="kw-kicker">Free, and yours to keep</p>
             <h2 id="kw-band-title" className="kw-home-band__title">
               If a call or message asks for money or a code, hang up. Call back on a number you already have.
             </h2>
@@ -207,7 +213,7 @@ export default function HomePage() {
               Even if the voice sounds right. Even if they know the family code word. A real person will understand.
             </p>
             <p className="kw-home-band__actions">
-              <Link className="button kw-home-band__button" href="/code-word" prefetch={false}>Make your family&apos;s callback card, free</Link>
+              <Link className="button button-primary" href="/code-word" prefetch={false}>Make your family&apos;s callback card, free</Link>
             </p>
           </div>
         </section>
@@ -216,7 +222,7 @@ export default function HomePage() {
         {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-today-title">
           <div className="container kw-home-split">
             <div>
-              <p className="kw-home-label">Membership today</p>
+              <p className="kw-kicker">Membership today</p>
               <h2 id="kw-today-title" className="kw-home-h2">Start with the phone. Come back for every decision after it.</h2>
               <ol className="kw-home-steps">
                 {offer.steps.map((step, i) => (
@@ -238,10 +244,10 @@ export default function HomePage() {
         </section>}
 
         {/* How we work */}
-        <section className="kw-home-section kw-home-section--raised" aria-labelledby="kw-trust-title">
+        <section className="kw-home-section kw-field--check" aria-labelledby="kw-trust-title">
           <div className="container">
             <div className="kw-home-head">
-              <p className="kw-home-label">How we work</p>
+              <p className="kw-kicker">How we work</p>
               <h2 id="kw-trust-title" className="kw-home-h2">Calm, sourced and on your side.</h2>
             </div>
             <div className="kw-home-trust">
@@ -255,7 +261,7 @@ export default function HomePage() {
 
         {/* Price (hidden on the free-only R0 site) */}
         {sales && (
-          <section className="kw-home-section" aria-labelledby="kw-price-title" data-kw-buy>
+          <section className="kw-home-section kw-field--price" aria-labelledby="kw-price-title" data-kw-buy>
             <div className="container narrow">
               <div className="kw-glass kw-home-price">
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
