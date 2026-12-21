@@ -29,7 +29,7 @@ export const PAID = "Can someone see or control your screen? Disconnect that dev
 export const REPORT = "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.";
 
 /** Forwarding suspicious messages. */
-export const FORWARD = "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious call to your mobile? Text the word “Call” and their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.";
+export const FORWARD = "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious call to your mobile? Text the word “Call” and their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.";
 
 /**
  * Secret chats, meetings, private photos and threats. Signpost wording only: detailed harms stay on /emergency

@@ -54,7 +54,7 @@ export const HELP_SECTIONS = [
     "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
     "Under 13? Ask a parent or guardian to submit it.",
     "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-    "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+    "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
     "SMS? Forward it free to 7726.",
     "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
     "Scam email? Forward it to report@phishing.gov.uk.",
@@ -73,8 +73,8 @@ export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the pra
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
 export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing.";
 export const DISCLOSURE_STEPS = [
-  "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-  "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+  "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+  "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
   "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Afterwards, write down what they said, in their words, and when.",
 ] as const;

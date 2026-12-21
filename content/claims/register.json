@@ -3858,7 +3858,7 @@
       ],
       "courseCopy": [
         {
-          "fingerprint": "053faf8956e5146f55d4f5d50cc5bdd42b42cf0875288a41ea26ca6acfe8d06c",
+          "fingerprint": "e2d6b9a36b5f911bfc2e7c67761a2d89ceafb0dbaca74348708ef48aa59e8544",
           "surfaces": [
             "/course/the-voice-and-the-ask",
             "/course/the-voice-and-the-ask/paper"
@@ -4674,7 +4674,7 @@
             "Let the youngest player choose first, then talk it through together. You can switch routes at any time.",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -4723,7 +4723,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -4733,8 +4733,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -4847,7 +4847,7 @@
             "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
             "· A reply goes back to the same sender. Which number do you already have for him?"
           ],
-          "coreFingerprint": "9be3628adda76b3d657b42b9476c606f3345dfe62018e7732397942f07055e66",
+          "coreFingerprint": "df418af8293f630a58b325d6df16dc2aab85eba69349aa0404f9de0778c3b072",
           "coreOnly": [
             {
               "route": "together",
@@ -4893,7 +4893,7 @@
           ]
         },
         {
-          "fingerprint": "168cd239637bdc515499982788b48a123f8f44f5802bad45e6e151804552ff39",
+          "fingerprint": "f56373148e89b2eae2707af54a234b37aed1c11466a4c737f15b86638316b070",
           "surfaces": [
             "/course/ai-writes-it-doesnt-know",
             "/course/ai-writes-it-doesnt-know/paper"
@@ -5868,7 +5868,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -5917,7 +5917,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -5927,8 +5927,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -6021,7 +6021,7 @@
             "· It may just say yes. Where could you see the guide’s own page?",
             "· Naming a guide isn’t the guide’s words. Can you find the page?"
           ],
-          "coreFingerprint": "e0cd251fb3233850d502989fc7b0dfd9b09d0b9b920b3fd10d774b28b706d7e0",
+          "coreFingerprint": "e44e861046e8cb8ec279cf4f45e0892f7b4a4f61f078622fcbb992cba4f641a4",
           "coreOnly": [
             {
               "route": "together",
@@ -6060,7 +6060,7 @@
           ]
         },
         {
-          "fingerprint": "1d58ba235b2835327953531390ef2548200c322b19107bd7e56ba6aac0467f03",
+          "fingerprint": "a8003ebad61b8a2b7828126b496749761cc496b36840f698e9db0c2645bb91a2",
           "surfaces": [
             "/course/a-source-can-exist",
             "/course/a-source-can-exist/paper"
@@ -7041,7 +7041,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -7090,7 +7090,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -7100,8 +7100,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -7221,7 +7221,7 @@
             "· A link isn’t the words. What do the swap’s own rules say?",
             "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
           ],
-          "coreFingerprint": "04ada944499ea78960d26f18f89b4b90ce7da4c663e734689ef0c5f76a5b5285",
+          "coreFingerprint": "9f76f12a6e6c53ca359e7790414abb6d930b54b8028742762df324bf4e276f46",
           "coreOnly": [
             {
               "route": "together",
@@ -7260,7 +7260,7 @@
           ]
         },
         {
-          "fingerprint": "7acd2bab3bc5f778f752a79786464f88331f28d3fac5196a3749f568e97440ae",
+          "fingerprint": "ef3df46132b499f8d55013447614d95a1944d1136f1915d063a89ab4f4e860c1",
           "surfaces": [
             "/course/what-never-goes-in",
             "/course/what-never-goes-in/paper"
@@ -8130,7 +8130,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -8179,7 +8179,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -8189,8 +8189,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -8276,7 +8276,7 @@
             "· A bedroom photo can still show private things. What could stand in for it?",
             "· The story still works, and nothing private goes in."
           ],
-          "coreFingerprint": "e85c323b45666f45d95de7e1d635c996ae5263ce23cec6e23e8aaa70036d1f38",
+          "coreFingerprint": "8ac27b5668d281ed461a4dfa0c004a628083bf7229a7c7d1e0137a0b44a85011",
           "coreOnly": [
             {
               "route": "together",
@@ -8315,7 +8315,7 @@
           ]
         },
         {
-          "fingerprint": "07aad325b50cbe7dcfbc60f4cf91648d201730edc31c2497c5c7e4b467d3a90a",
+          "fingerprint": "80c9d910826dc9b46c65f96cbbb8d9bc1d84fdda0e06a00b5dd27e0a4d361654",
           "surfaces": [
             "/course/ai-and-schoolwork",
             "/course/ai-and-schoolwork/paper"
@@ -9169,7 +9169,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -9218,7 +9218,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -9228,8 +9228,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -9309,7 +9309,7 @@
             "· That could break the rule for this task. Who sets the rule?",
             "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
           ],
-          "coreFingerprint": "2981c0336004052940ed4eb446d97a1206be30a0d683d2e817e60710ef1e4155",
+          "coreFingerprint": "cd5cc2a9c044002e53a35f6ad8787792057b9ddfed8fd2c52250aa5b0a4a3185",
           "coreOnly": [
             {
               "route": "together",
@@ -9348,7 +9348,7 @@
           ]
         },
         {
-          "fingerprint": "e7f44a44f2ccb53f0a16fc2a8136da191d07500c963625dbb512408cf71bf7c8",
+          "fingerprint": "51d1bb18bf650e8769da5bd1a75d24180a53116d68241a4cd9cd92b551a9d111",
           "surfaces": [
             "/course/real-changed-or-cant-tell-yet",
             "/course/real-changed-or-cant-tell-yet/paper"
@@ -10350,7 +10350,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -10399,7 +10399,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -10409,8 +10409,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -10525,7 +10525,7 @@
             "· A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
             "· Possible isn’t the same as here and today. Where else could you look?"
           ],
-          "coreFingerprint": "f197ad60f6815aa8dc17a4214aa889e8e1207d51dc96835b98313c812a090276",
+          "coreFingerprint": "f63b0ce98c4c539bc51f8ad6c73737412f51b7140ce2fee6603c10437302626a",
           "coreOnly": [
             {
               "route": "together",
@@ -10564,7 +10564,7 @@
           ]
         },
         {
-          "fingerprint": "03fb8b2bbdbdc2730bda6a79063284daee695ef451937b433a4db7f4a61d32fe",
+          "fingerprint": "f8a4440e84de95634b02c834ae5d8cd42550913694d5716e680ad2e1716c61f0",
           "surfaces": [
             "/course/who-posted-it-first",
             "/course/who-posted-it-first/paper"
@@ -11626,7 +11626,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -11675,7 +11675,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -11685,8 +11685,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -11790,7 +11790,7 @@
             "· The clip might be old. When did it first appear?",
             "· Someone may know, but who posted it first?"
           ],
-          "coreFingerprint": "69ff1fb3919fa1ead013d43bdcad1652e0f577818d3a0dabcf7e00b5df8bb048",
+          "coreFingerprint": "7e97450151f724b671fea94f2e25a46fa13c9f81d74e3936799b0922136ba4ab",
           "coreOnly": [
             {
               "route": "together",
@@ -11829,7 +11829,7 @@
           ]
         },
         {
-          "fingerprint": "c091f483525468ff57029e3950616a0e12380e5a9a0c779727f470e0b08dc63b",
+          "fingerprint": "4ef645e303339bafff431ed313f187cb9d134e8a08be8b73ede2506f337f575d",
           "surfaces": [
             "/course/the-code-on-your-phone",
             "/course/the-code-on-your-phone/paper"
@@ -12841,7 +12841,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -12890,7 +12890,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -12900,8 +12900,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -12995,7 +12995,7 @@
             "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
             "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
           ],
-          "coreFingerprint": "a7afce0b0c57d4af0a87878026b231985764fdb7f9870c5fee93c34f889fecd9",
+          "coreFingerprint": "2141215b1ddce836e96cf0b358a170af59c2eb670d9eb0dc06853d3ddf3ddc8e",
           "coreOnly": [
             {
               "route": "together",
@@ -13034,7 +13034,7 @@
           ]
         },
         {
-          "fingerprint": "be4a135e9cdd68c0175bd2ec8f4c67ff1352740c0ce5abbc44aadc6d4209fc31",
+          "fingerprint": "58360ecd672614107ee0cbb88bd362ad36c0965b98987d106a23644710aac838",
           "surfaces": [
             "/course/when-you-cant-tell",
             "/course/when-you-cant-tell/paper"
@@ -14090,7 +14090,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -14139,7 +14139,7 @@
             "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
             "Under 13? Ask a parent or guardian to submit it.",
             "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-            "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+            "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
             "SMS? Forward it free to 7726.",
             "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
             "Scam email? Forward it to report@phishing.gov.uk.",
@@ -14149,8 +14149,8 @@
             "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
             "For the adult:",
             "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-            "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+            "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+            "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
             "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
             "Afterwards, write down what they said, in their words, and when.",
             "More on what to do now, including pressure or threats:",
@@ -14276,7 +14276,7 @@
             "· A reply can acknowledge the message. It can’t prove who sent it. The club page check already did that.",
             "· Go with the agreed plan. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
           ],
-          "coreFingerprint": "bc59eb727c0f96cf609df0fa94ea25be9a0e814e4401b5b166e62d0aa2559e45",
+          "coreFingerprint": "f3dbec6890d948c3585a93efae3f3d6cc8f931679211cf17480f81dcd7f9f252",
           "coreOnly": [
             {
               "route": "together",
@@ -14315,7 +14315,7 @@
           ]
         },
         {
-          "fingerprint": "e12996e54d7962ac5a45f9c631f331f765e87bbf48391f81e78106ff07401ca5",
+          "fingerprint": "86143496aa1d5fcac5f5e568b6bd3080dc0ee3bd048b1879fe26ba75dae7b6e1",
           "surfaces": [
             "/course/our-family-plan",
             "/course/our-family-plan/paper"
@@ -14771,7 +14771,7 @@
                 "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
                 "Under 13? Ask a parent or guardian to submit it.",
                 "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-                "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+                "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
                 "SMS? Forward it free to 7726.",
                 "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
                 "Scam email? Forward it to report@phishing.gov.uk.",
@@ -14781,8 +14781,8 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
                 "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
@@ -15199,7 +15199,7 @@
                 "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
                 "Under 13? Ask a parent or guardian to submit it.",
                 "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-                "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+                "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
                 "SMS? Forward it free to 7726.",
                 "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
                 "Scam email? Forward it to report@phishing.gov.uk.",
@@ -15209,8 +15209,8 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
                 "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
@@ -15614,7 +15614,7 @@
                 "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
                 "Under 13? Ask a parent or guardian to submit it.",
                 "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-                "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+                "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
                 "SMS? Forward it free to 7726.",
                 "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
                 "Scam email? Forward it to report@phishing.gov.uk.",
@@ -15624,8 +15624,8 @@
                 "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
                 "For the adult:",
                 "if a child tells you something worrying, stop the activity and say, “Thank you for telling me. I’m listening. You did the right thing.”",
-                "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
-                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+                "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
+                "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
                 "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
                 "Afterwards, write down what they said, in their words, and when.",
                 "More on what to do now, including pressure or threats:",
@@ -15651,7 +15651,7 @@
             "Start part two",
             "Before you start:",
             "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
-            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
+            "If your child tells you something worrying (about a person, a message, an image, or how they feel), stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.” If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next. If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on",
             "101",
             ". For advice about a child, call the NSPCC Helpline on",
             "0808 800 5000",
@@ -15781,7 +15781,7 @@
             "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
             "If money arrives from a stranger and they want it sent on, then I don’t spend, withdraw or send it on, even “back”. Tell my bank now and an adult I trust."
           ],
-          "coreFingerprint": "4537cfc747d0c404bf88969402ab447c2657e2c946bed9940b6914d5632ac6aa",
+          "coreFingerprint": "23e960dc7acb05b40bc33b43ca63c50ed4055a7fe87dea923f9d64d74bc2ff9f",
           "coreOnly": [
             {
               "route": "together",
@@ -34517,7 +34517,7 @@
     },
     {
       "id": "CLM-2947",
-      "wording": "Let them speak at their own pace. Ask only what you need to know to check whether anyone is in danger now. If someone is in danger now, call 999.",
+      "wording": "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
       "sources": ["components/course/help.tsx"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -34534,7 +34534,7 @@
     },
     {
       "id": "CLM-2948",
-      "wording": "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures. Tell them who you’ll tell and what happens next.",
+      "wording": "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
       "sources": ["components/course/help.tsx"],
       "surfaces": [
         "/course/the-voice-and-the-ask",
@@ -36352,7 +36352,7 @@
     },
     {
       "id": "CLM-3048",
-      "wording": "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police.",
+      "wording": "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
       "sources": [
         "components/course/help.tsx"
       ],
@@ -42999,7 +42999,7 @@
     },
     {
       "id": "CLM-6355",
-      "wording": "Forward only ordinary scam messages. Never forward a private picture of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious call to your mobile? Text the word “Call” and their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.",
+      "wording": "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police. SMS? Forward it free to 7726. A suspicious call to your mobile? Text the word “Call” and their number to 7726. Scam email? Forward it to report@phishing.gov.uk. Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link. App message? Report it in the app, then block the sender.",
       "sources": [
         "components/course/recovery.ts"
       ],
