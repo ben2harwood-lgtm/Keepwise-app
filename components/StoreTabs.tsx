@@ -84,7 +84,7 @@ export function StoreTabs({ planAvailable }: { planAvailable: boolean }) {
         const disabled = label === "Plan" && !planAvailable;
         return (
           <a key={label} href={disabled ? undefined : href} aria-disabled={disabled || undefined}
-             aria-current={current === label ? "page" : undefined} onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : label === "Plan" ? openPlan : undefined}>
+             aria-current={current === label ? "page" : undefined} onClick={label === "Home" ? openHome : label === "Help" ? openEmergency : label === "Plan" && !disabled ? openPlan : undefined}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={icon} />

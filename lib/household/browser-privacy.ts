@@ -181,8 +181,8 @@ export async function openBrowser(check: CheckSession, choose: () => Promise<Cho
   }
   const next = account?.owner ?? null;
   if (generation !== started || owner() !== previous) throw new Error("Account changed");
-  // A server that says signed out or expired ends offline opening at once, whatever happens next.
-  if (checked && !account) rememberOffline(null);
+  // A server that says signed out, expired or no membership ends offline opening at once, whatever happens next.
+  if (checked && account?.member !== true) rememberOffline(null);
   // An expired session is not a request to erase a returning adult's work.
   if (!next && previous && previous !== CLEARING && !signedOut) return "expired" as const;
 
