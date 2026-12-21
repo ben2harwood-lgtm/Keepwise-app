@@ -116,7 +116,7 @@ describe("age band and device changes", () => {
     const gone = removePerson(map, "p4");
     expect(recheckState(gone, done, "2028-03-10").due).toBe(false);
     expect(recheckState(gone, done, "2029-01-15")).toMatchObject({ due: true, reasons: ["year"] });
-    expect(finishRecheck(gone, done, "2029-01-15").seen).toEqual({ p3: { band: "11-12", devices: ["iphone", "switch"] } });
+    expect(finishRecheck(gone, done, "2029-01-15").seen).toEqual({ p3: { band: "11-12", devices: ["iphone", "switch"], swapped: null } });
   });
   it("survives plan edits: the bundle is worked out from the map each time", () => {
     let edited = updatePerson(map, "p2", { devices: ["iphone"], apps: ["banking"] });
@@ -180,5 +180,28 @@ describe("the stored record", () => {
     ["not an object", "2028-01-15"],
   ])("rejects %s", (_, value) => {
     expect(readRecheckRecord(value)).toBeNull();
+  });
+});
+
+describe("a phone replaced later on completion day", () => {
+  it("is kept and offered once the 30-day window passes", () => {
+    const map = family("2027-01-15");
+    const done = finishRecheck(map, null, "2028-02-20");
+    const later = replacePhone(map, "p3", "android-phone", "2028-02-20");
+    const today = recheckState(later, done, "2028-02-20");
+    expect(today.due).toBe(false);
+    expect(today.reasons).toContain("device");
+    const after = recheckState(later, done, "2028-03-25");
+    expect(after.due).toBe(true);
+    expect(after.reasons).toContain("device");
+  });
+  it("is not counted when it happened before the bundle was finished", () => {
+    const swapped = replacePhone(family("2027-01-15"), "p3", "android-phone", "2028-02-20");
+    const done = finishRecheck(swapped, null, "2028-02-20");
+    expect(recheckState(swapped, done, "2028-03-25").reasons).not.toContain("device");
+  });
+  it("reads records written before the replacement day was kept", () => {
+    const old = { v: 1, last: "2028-02-20", stopped: false, seen: { p3: { band: "11-12", devices: ["iphone", "switch"] } } };
+    expect(readRecheckRecord(old)).not.toBeNull();
   });
 });

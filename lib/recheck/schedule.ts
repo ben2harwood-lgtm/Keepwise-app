@@ -15,7 +15,13 @@ import { addDays, isPersonId, type PersonId, type StoredMap } from "../household
 export const RECHECK_WINDOW_DAYS = 30;
 export type RecheckReason = "year" | "band" | "device";
 
-export interface ChildSeen { band: AgeBand; devices: DeviceId[] }
+export interface ChildSeen {
+  band: AgeBand;
+  devices: DeviceId[];
+  /** The child's last phone replacement day when the bundle was finished (null if none). Lets a replacement later
+   *  on completion day be told apart from one made before it. Absent in records written before this field. */
+  swapped?: string | null;
+}
 export interface RecheckRecord {
   v: 1;
   /** The day the adult last finished a bundle, or null. */
@@ -73,8 +79,10 @@ export function recheckState(map: StoredMap, record: RecheckRecord | null, today
   })) {
     reasons.push("band");
   }
-  // A phone replaced since the last bundle, or a device type the child didn't have then.
-  if (children.some((c) => (c.swapped && c.swapped > base && c.swapped <= today) ||
+  // A phone replaced since the last bundle, or a device type the child didn't have then. On completion day a
+  // replacement counts only if the record shows the child's replacement day changed after the bundle was finished.
+  if (children.some((c) => (c.swapped && c.swapped <= today && (c.swapped > base ||
+        (c.swapped === r.last && r.seen[c.id] !== undefined && "swapped" in r.seen[c.id]! && r.seen[c.id]!.swapped !== c.swapped))) ||
       (r.seen[c.id] && c.devices.some((d) => !r.seen[c.id]!.devices.includes(d))))) {
     reasons.push("device");
   }
@@ -87,7 +95,7 @@ export function recheckState(map: StoredMap, record: RecheckRecord | null, today
 export function finishRecheck(map: StoredMap, record: RecheckRecord | null, today: string): RecheckRecord {
   const seen: RecheckRecord["seen"] = {};
   for (const c of map.people) {
-    if (c.role === "child" && c.ageBand) seen[c.id] = { band: c.ageBand, devices: [...c.devices].sort() };
+    if (c.role === "child" && c.ageBand) seen[c.id] = { band: c.ageBand, devices: [...c.devices].sort(), swapped: c.swapped ?? null };
   }
   return { v: 1, last: today, stopped: record?.stopped ?? false, seen };
 }
@@ -109,7 +117,8 @@ export function readRecheckRecord(value: unknown): RecheckRecord | null {
 const isChild = (value: unknown) => readRecord<ChildSeen>(value, {
   band: oneOf(AGE_BANDS),
   devices: uniqueTextList(oneOf(DEVICE_IDS), DEVICE_IDS.length),
-}) !== null;
+  swapped: nullable(validDay),
+}, ["swapped"]) !== null;
 
 function isSeen(value: unknown): boolean {
   if (typeof value !== "object" || value === null || Array.isArray(value) || Object.getPrototypeOf(value) !== Object.prototype) return false;
