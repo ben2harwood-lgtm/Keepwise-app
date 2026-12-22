@@ -37,10 +37,15 @@ function addressObservations(result: AddressResult): string[] {
     ...(result.hasQueryOrFragment ? ["The address includes extra parameters or a page fragment. Their contents are hidden."] : []),
     ...(result.expected ? [`Expected host: ${result.expected}`] : []),
     ...(result.relationship ? [hostRelationships[result.relationship]] : []),
+    // A matching host is never read as a sign the site is genuine (CLM-3888, pending). Kept here, not in the
+    // sealed address logic, so the scam checker's pinned files stay as ultimate has them.
+    ...(result.relationship === "exact" ? [EXACT_HOST_LIMIT] : []),
     ...(result.invalidExpected ? ["Enter just the expected host, for example club.example."] : []),
     ...result.notes.map((note) => addressNotes[note]),
   ];
 }
+
+export const EXACT_HOST_LIMIT = "That doesn't show who runs the site.";
 
 function qrObservations(result: QrPayload): string[] {
   switch (result.kind) {

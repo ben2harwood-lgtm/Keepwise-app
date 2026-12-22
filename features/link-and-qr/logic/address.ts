@@ -29,7 +29,7 @@ export const addressNotes = {
 type Note = keyof typeof addressNotes;
 
 export const hostRelationships = {
-  exact: "The parsed host matches the expected host. That doesn't show who runs the site.",
+  exact: "The parsed host matches the expected host.",
   subdomain: "The parsed host is a subdomain of the expected host.",
   "expected-is-subdomain": "The expected host is a subdomain of the parsed host.",
   "different-with-expected-text": "The expected host appears in the text, but the parsed host is a different host.",

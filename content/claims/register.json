@@ -33644,14 +33644,14 @@
       "id": "CLM-3888",
       "wording": "That doesn't show who runs the site.",
       "sources": [
-        "features/link-and-qr/logic/address.ts"
+        "features/link-and-qr/ui/index.tsx"
       ],
       "surfaces": [
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/fin-t2/comparison.test.tsx and tests/ult/t2/address.test.ts",
-      "scope": "Member tool link-and-qr. Adult-held. Follows \"The parsed host matches the expected host.\" (CLM-6539) so a matching host is never read as a sign the site is genuine.",
+      "evidence": "tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Shown in the tool's result straight after \"The parsed host matches the expected host.\" (CLM-6539) so a matching host is never read as a sign the site is genuine.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."

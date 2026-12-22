@@ -63,7 +63,7 @@ describe("QR comparison lifecycle", () => {
     vi.mocked(decodeQrFile).mockResolvedValueOnce(address);
     await screen().choose();
     for (const [expected, observation] of [
-      ["club.example", "The parsed host matches the expected host. That doesn't show who runs the site."],
+      ["club.example", "The parsed host matches the expected host."],
       ["other.example", "The parsed host differs from the expected host."],
       ["https://club.example", "Enter just the expected host, for example club.example."],
       ["", "Parsed host: club.example"],
@@ -86,7 +86,10 @@ describe("QR comparison lifecycle", () => {
     expect(screen().statuses).toContain("Reading image…");
     resolve(address);
     await reading;
-    expect(screen().observations).toContain("The parsed host matches the expected host. That doesn't show who runs the site.");
+    expect(screen().observations).toContain("The parsed host matches the expected host.");
+    // The UI's follow-on line (CLM-3888), straight after the match, so it is never read as the site being genuine.
+    const seen = screen().observations!;
+    expect(seen[seen.indexOf("The parsed host matches the expected host.") + 1]).toBe("That doesn't show who runs the site.");
   });
 
   it("does not resurrect a pending result after Clear and another host edit", async () => {
