@@ -1,0 +1,28 @@
+{
+  "id": "ai-character-under-18",
+  "version": 1,
+  "status": "draft",
+  "url": "https://blog.character.ai/an-update-on-changes-to-our-under-18-experience/",
+  "supportingSection": "Open-ended chat removed for under-18s, starting in the US with other markets to follow.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "769b68041a4956c5c5e2102c427e26947c9b339b59ce9b4cb51b5d8eaf6cce35",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ai-character-terms",
+  "version": 1,
+  "status": "draft",
+  "url": "https://character.ai/tos",
+  "supportingSection": "Under-16s in the UK aren't authorised to use the service.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "61a63ec146b1b60f399935e460d6e0ceb9bbf0fcc389a083128968be7a89473b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ai-meta-parent-insights",
+  "version": 1,
+  "status": "draft",
+  "url": "https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/",
+  "supportingSection": "Parents who supervise a Teen Account see topics from the past seven days, not conversations; extended to the Meta AI app in October 2026.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "bd58644200b839fed80866c9d775abed51525733363993e23b00e79e50d070ae",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

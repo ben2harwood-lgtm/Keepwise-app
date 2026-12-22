@@ -1,0 +1,28 @@
+{
+  "id": "ai-common-sense",
+  "version": 1,
+  "status": "draft",
+  "url": "https://institute.commonsensemedia.org/risk-assessments",
+  "supportingSection": "Risk level and date given to each AI product.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "a4638c78debe6de2e5e915df0658ba27325787e5dec88f6d2a7bc7e61e491c8b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

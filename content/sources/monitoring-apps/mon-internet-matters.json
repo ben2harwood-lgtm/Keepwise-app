@@ -1,0 +1,28 @@
+{
+  "id": "mon-internet-matters",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.internetmatters.org/resources/monitoring-apps-for-kids-a-parents-guide/",
+  "supportingSection": "Be open with children; agree it together at 13 to 15; heavy monitoring rarely works at 16 and over.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "1ab618969188f576d903bf506e2f0ee0e36a5ee3053b77f3e56a0fcf7af2d868",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ai-meta-terms",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.facebook.com/legal/ai-terms",
+  "supportingSection": "Nobody under 13 may use Meta's AIs.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "12edb3bcaa016302f70d77eca32c55f44bce1f8a6baa1588ee72c18b0e6bd189",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

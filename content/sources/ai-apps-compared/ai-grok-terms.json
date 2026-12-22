@@ -1,0 +1,28 @@
+{
+  "id": "ai-grok-terms",
+  "version": 1,
+  "status": "draft",
+  "url": "https://spacexsi.com/legal/terms-of-service",
+  "supportingSection": "Minimum age of 13, a parent's permission from 13 to 17, and the warning about content.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "88c11d5f89eefc20d99df75fd5cd19fe9ff7aacb39db27517c8b17deda65f0f0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

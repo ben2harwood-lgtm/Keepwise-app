@@ -1,0 +1,11 @@
+.checked { margin-block: var(--kw-space-4); color: var(--kw-color-text-muted); }
+.checked[data-stale] { padding: var(--kw-space-3) var(--kw-space-4); border-radius: var(--kw-radius-sm); background: var(--kw-color-caution-soft); color: var(--kw-color-text-strong); }
+.sources { margin-block-start: var(--kw-space-4); font-size: var(--kw-text-small); }
+.sources summary { display: list-item; min-height: 44px; padding-block: var(--kw-space-3); color: var(--kw-color-text-strong); font-weight: 700; cursor: pointer; }
+.sources ul { margin: 0; padding: 0; list-style: none; }
+.sources li { padding-block: var(--kw-space-2); }
+.sources span { display: block; color: var(--kw-color-text-muted); }
+
+@media print {
+  .sources a::after { content: " (" attr(href) ")"; font-weight: 400; }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-features",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.qustodio.com/en/features/",
+  "supportingSection": "Web, app, time, location and message features, and which need the paid plan.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "470c106bc4d9817b22d8ae65fa93356ee80091e4660ce8c7542f84cb6a2b3ebd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

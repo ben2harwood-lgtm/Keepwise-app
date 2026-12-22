@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-ios-messages",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.qustodio.com/hc/en-us/articles/360005220738",
+  "supportingSection": "iPhone calls and SMS monitoring needs a Windows or Mac computer.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "7bd6cf3fc08089132ab21550c91e4de96e7fc234e0705ead26d43e26e2824331",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

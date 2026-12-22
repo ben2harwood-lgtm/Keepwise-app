@@ -1,0 +1,28 @@
+{
+  "id": "ai-meta-characters",
+  "version": 1,
+  "status": "draft",
+  "url": "https://about.fb.com/news/2025/10/teen-ai-safety-approach/",
+  "supportingSection": "Teens' access to AI characters was paused worldwide in January 2026.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "85e5e529af50f1b8456b09ea7bc83bbd333898cce67b8929afae4fe5c07cb3b4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

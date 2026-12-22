@@ -1,0 +1,28 @@
+{
+  "id": "ai-meta-parent-alerts",
+  "version": 1,
+  "status": "draft",
+  "url": "https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/",
+  "supportingSection": "Supervising parents are told if a chat on Instagram, Facebook or Messenger suggests a risk of suicide or self-harm.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "49b5b471dd3b38e667e7a17cc78bdc51cbfe0cfe5b3ee7d8bc5c723623102b9c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

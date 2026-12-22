@@ -1,0 +1,9 @@
+.searches { clear: both; display: grid; gap: var(--kw-space-2); }
+.example { display: block; color: var(--kw-color-text-muted); font-size: var(--kw-text-small); font-weight: 400; }
+.letter { margin-block: var(--kw-space-4); padding: var(--kw-space-4); border-inline-start: var(--kw-space-1) solid var(--kw-color-accent); border-radius: var(--kw-radius-xs); background: var(--kw-color-accent-soft); }
+.letter h4 { margin: 0 0 var(--kw-space-2); }
+.letter pre { margin: 0 0 var(--kw-space-3); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter [role="status"] { margin: var(--kw-space-2) 0 0; }
+.letter [role="status"]:empty { display: none; }
+.date { display: grid; gap: var(--kw-space-2); max-inline-size: 18rem; }
+.date label { font-weight: 700; color: var(--kw-color-text-strong); }
