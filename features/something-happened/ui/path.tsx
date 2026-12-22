@@ -9,6 +9,7 @@ import { account } from "./account";
 import { bullying } from "./bullying";
 import { Path } from "./frame";
 import { money } from "./money";
+import { picture } from "./picture";
 import styles from "./path.module.css";
 
 export function SomethingHappened({ start = null, day }: { start?: Problem | null; day?: string }) {
@@ -16,7 +17,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [visited, setVisited] = useState<readonly Problem[]>(start ? [start] : []);
   const [kept, setKept] = useState<readonly Problem[]>([]);
   const question = useRef<HTMLHeadingElement>(null);
-  const headings = { money: useRef<HTMLHeadingElement>(null), account: useRef<HTMLHeadingElement>(null), bullying: useRef<HTMLHeadingElement>(null) };
+  const headings = { money: useRef<HTMLHeadingElement>(null), account: useRef<HTMLHeadingElement>(null), bullying: useRef<HTMLHeadingElement>(null),
+    picture: useRef<HTMLHeadingElement>(null) };
   const moved = useRef(false);
   const marks = useRef(new Map<string, Problem | null>());
 
@@ -56,6 +58,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     money: <Path plan={money} day={day} headingRef={headings.money} />,
     account: <Path plan={account} day={day} headingRef={headings.account} />,
     bullying: <Path plan={bullying} day={day} headingRef={headings.bullying} />,
+    picture: <Path plan={picture} day={day} headingRef={headings.picture} />,
   };
 
   return <>

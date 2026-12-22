@@ -8,6 +8,7 @@ import { changed, emptyRecord, type PathRecord } from "../../features/something-
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { APPROVED, NEW } from "../../features/something-happened/words";
 import * as accountWords from "../../features/something-happened/words-account";
+import * as pictureWords from "../../features/something-happened/words-picture";
 import * as bullyingWords from "../../features/something-happened/words-bullying";
 
 const called = { on: "2027-01-11", ref: "AB 123" };
@@ -157,6 +158,16 @@ describe("wording", () => {
   });
   it.each(Object.entries(bullyingWords.BULLYING_COPIED))("%s matches the live page or guide word for word", (_, line) => {
     expect(`${urgent} ${guide}`).toContain(line);
+  });
+  it.each(Object.entries(pictureWords.PICTURE_COPIED))("picture: %s matches the live page or guide word for word", (_, line) => {
+    const fake = plain(read("content/guides/deepfake-of-your-child.mdx").replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
+    const emergency = plain(read("app/emergency/page.tsx").replace(/\\"/g, '"'));
+    expect(`${emergency} ${fake}`).toContain(line);
+  });
+  it("never asks anyone to look for, open or keep the picture in that path", () => {
+    expect(JSON.stringify(pictureWords).replace(pictureWords.PICTURE_COPIED.warning, "")).not.toMatch(/screenshot|download|take a photo/i);
+    const ui = read("features/something-happened/ui/picture.tsx");
+    for (const step of ["function Child(", "function Remove("]) expect(ui.slice(ui.indexOf(step), ui.indexOf("\n}", ui.indexOf(step)))).toContain("warning}");
   });
   it("never asks anyone to keep a picture without the under-18 warning first", () => {
     for (const file of ["money", "bullying"]) {

@@ -260,6 +260,34 @@ await Promise.all([
     ok('problems: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
     await w.c.close();
   }),
+  run('picture', async () => {
+    const w = await world();
+    const p = await w.open(P, '2027-01-11T10:00:00Z', 'picture of a child');
+    const shot = (name) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true });
+    const step = (name) => p.getByRole('button', { name }).first().click();
+    ok('the warning is in the top card', (await p.locator('section', { has: p.locator('#next-picture') }).innerText()).includes('Do not save, screenshot'));
+    await shot('picture-1');
+    for (const box of await p.locator('#picture-child input').all()) await box.check();
+    await step(/Say what's happened/);
+    await p.getByLabel(/Nude or sexual/).check();
+    await p.getByLabel("Yes, or I'm not sure").and(p.locator('#picture-what input')).check();
+    ok('picture: the police come first', await p.locator('#next-picture').innerText() === 'Tell the police');
+    await shot('picture-2');
+    await p.getByLabel('No, none of these').and(p.locator('#picture-what input')).check();
+    await step(/Get it taken down/);
+    await p.getByRole('button', { name: "It's been reported" }).click();
+    ok('picture: a day to check', (await p.locator('#picture-remove').innerText()).includes('Thursday 14 January 2027'));
+    await shot('picture-3');
+    await step(/Tell the school/);
+    await p.getByLabel(/Yes, or my child is worried/).check();
+    await shot('picture-4');
+    await step(/Look after your child/);
+    ok('picture: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+    await p.emulateMedia({ media: 'print' });
+    ok('paper never says what it shows', !/nude|sexual|fake/i.test(await p.locator('body').innerText()));
+    ok('picture: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
+    await w.c.close();
+  }),
   run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#money-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#money-report').innerText()).includes('Not added yet')); await keep(p); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#money-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); await p.getByRole('button', { name: 'Go to step 4' }).click(); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => !document.querySelector('#keep-money').innerText.includes("isn't kept or printed yet")); ok('then kept', (await raw(p)).includes('CR 999') && !(await txt(p)).includes("isn't kept or printed yet")); await w.c.close(); }),
 ]);
 console.log(out.join('\n'));

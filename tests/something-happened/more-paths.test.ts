@@ -6,6 +6,10 @@ import {
   bullyingDone, changedBullying, emptyBullying, nextBullying, parseBullying, reviewDate, type BullyingRecord,
 } from "../../features/something-happened/logic/bullying";
 
+import {
+  changedPicture, emptyPicture, nextPicture, parsePicture, pictureDone, type PictureRecord,
+} from "../../features/something-happened/logic/picture";
+
 const on = (day: string) => ({ on: day, ref: "" });
 
 describe("online bullying: what to do next", () => {
@@ -133,5 +137,45 @@ describe("a hacked account: what to do next", () => {
     expect(changedAccount(out, { contacts: { recovery: on("2027-01-13") } }).answerOn).toBeNull();
     expect(parseAccount(out)).toEqual(out);
     expect(parseAccount({ ...out, email: "sam@example.com" })).toBeNull();
+  });
+});
+
+describe("a shared picture: what to do next", () => {
+  const id = (record: PictureRecord, today: string) => nextPicture(record, today).id;
+  const reported: PictureRecord = {
+    ...emptyPicture, startedOn: "2027-01-11", talk: ["listened", "told"], kind: "sexual", pressure: "no", contacts: { removal: on("2027-01-11") },
+    school: "no", checkIns: ["today"],
+  };
+  it("starts with the child, then asks what happened, and puts the police first if there is any pressure", () => {
+    expect(id(emptyPicture, "")).toBe("child");
+    expect(id({ ...reported, kind: null }, "2027-01-11")).toBe("what");
+    expect(id({ ...reported, pressure: null }, "2027-01-11")).toBe("what");
+    expect(id({ ...emptyPicture, pressure: "yes" }, "2027-01-11")).toBe("police");
+  });
+  it("reports it, waits, checks, and goes round again if it is still up", () => {
+    expect(id({ ...reported, contacts: {} }, "2027-01-11")).toBe("remove");
+    expect(nextPicture(reported, "2027-01-11")).toEqual({ id: "wait-removal", step: "remove", on: "2027-01-14" });
+    expect(id(reported, "2027-01-14")).toBe("check-removal");
+    expect(id({ ...reported, down: "no" }, "2027-01-14")).toBe("still-up");
+    expect(id({ ...reported, contacts: { removal: on("2027-01-14") } }, "2027-01-15")).toBe("wait-removal");
+    expect(id({ ...reported, down: "yes" }, "2027-01-15")).toBe("check-in");
+    expect(id({ ...reported, contacts: {}, nothingOnline: true }, "2027-01-11")).toBe("check-in");
+  });
+  it("follows the school up on its own day, or after a week", () => {
+    const told: PictureRecord = { ...reported, down: "yes", school: "yes", checkIns: ["today", "week", "month"] };
+    expect(id(told, "2027-01-11")).toBe("school");
+    const waiting: PictureRecord = { ...told, contacts: { ...told.contacts, school: on("2027-01-11") } };
+    expect(nextPicture(waiting, "2027-01-12")).toMatchObject({ id: "wait-school", on: "2027-01-18" });
+    expect(id({ ...waiting, reviewOn: "2027-01-13" }, "2027-01-13")).toBe("review-school");
+    expect(id({ ...waiting, schoolDone: true }, "2027-01-13")).toBe("finished");
+    expect(changedPicture({ ...waiting, reviewOn: "2027-01-13" }, { contacts: { school: on("2027-01-15") } }).reviewOn).toBeNull();
+  });
+  it("isn't finished while the picture is up or a check-in is left", () => {
+    expect(pictureDone({ ...reported, down: "no" }, "remove")).toBe(false);
+    expect(id({ ...reported, down: "yes", checkIns: ["today", "week", "month"] }, "2027-02-11")).toBe("finished");
+  });
+  it("refuses a record with a link or a name", () => {
+    expect(parsePicture(reported)).toEqual(reported);
+    expect(parsePicture({ ...reported, url: "https://example.com" })).toBeNull();
   });
 });
