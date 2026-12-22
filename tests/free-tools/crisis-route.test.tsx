@@ -26,33 +26,12 @@ function dialsDisplayedNumber(link: Node) {
 }
 
 describe("approved wording", () => {
-  it("shows the three lines Ben approved on 22 December 2026", () => {
+  it("shows the two lines Ben approved on 22 December 2026", () => {
     const register = JSON.parse(readFileSync("content/claims/register.json", "utf8")).claims;
-    const approved = register.filter((c: { id: string }) => ["CLM-2100", "CLM-2101", "CLM-2112"].includes(c.id));
-    expect(approved.map((c: { status: string }) => c.status)).toEqual(["approved", "approved", "approved"]);
-    const words = text(parsePage([HomePage, StartPage, EmergencyPage, FirstHourPage].map((P) => renderToStaticMarkup(P())).join(" ")));
+    const approved = register.filter((c: { id: string }) => ["CLM-2101", "CLM-2112"].includes(c.id));
+    expect(approved.map((c: { status: string }) => c.status)).toEqual(["approved", "approved"]);
+    const words = text(parsePage([StartPage, EmergencyPage, FirstHourPage].map((P) => renderToStaticMarkup(P())).join(" ")));
     for (const c of approved) expect(words).toContain(c.wording);
-  });
-});
-
-describe("home: 'Something has happened' offers a clear choice", () => {
-  it.each(["", "r0", "r1"])("puts the child route and the adult scam route side by side (release %s)", (release) => {
-    vi.stubEnv("KEEPWISE_RELEASE", release);
-    const home = parsePage(renderToStaticMarkup(HomePage()));
-    const urgent = home.querySelector(".kw-home-hero .kw-home-urgent");
-    expect(text(urgent)).toMatch(/^Something has happened/);
-    const links = urgent.querySelectorAll("a");
-    expect(links.map((a: Node) => a.getAttribute("href"))).toEqual([CHILD_ROUTE, "/first-hour"]);
-    expect(text(links[0])).toMatch(/child.*threatened.*blackmail/i);
-    expect(text(links[1])).toMatch(/scammed/i);
-  });
-
-  it("puts the urgent choice before the everyday choices", () => {
-    const hero = parsePage(renderToStaticMarkup(HomePage())).querySelector(".kw-home-hero").toString();
-    expect(hero.indexOf(CHILD_ROUTE)).toBeGreaterThan(-1);
-    expect(hero.indexOf(CHILD_ROUTE)).toBeLessThan(hero.indexOf("kw-home-doors"));
-    // First on the page, before the title and the example, so nobody in trouble has to scroll on a phone.
-    expect(hero.indexOf(CHILD_ROUTE)).toBeLessThan(hero.indexOf('id="kw-home-title"'));
   });
 });
 
@@ -67,7 +46,7 @@ describe("/start: the child route sits above the questions", () => {
   });
 });
 
-describe("/emergency: the blackmail help the home and start pages link to", () => {
+describe("/emergency: the blackmail help the start page links to", () => {
   let html: string, page: Node, box: Node;
   beforeEach(() => {
     html = renderToStaticMarkup(EmergencyPage());

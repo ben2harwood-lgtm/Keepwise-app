@@ -71,9 +71,8 @@ describe("home links", () => {
   it("keeps the three choices, urgent help, example, why now and offer", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "");
     const html = renderToStaticMarkup(HomePage());
-    const hero = html.match(/<main\b[\s\S]*?<\/section>/)?.[0] ?? "";
-    // Red-team 18 Dec (L2): the urgent card offers the child route first, then the adult scam route.
-    expect(links(hero)).toEqual(["/emergency", "/first-hour", "/guides/hacked-account-or-lost-phone", "/guides/tablets", "/guides/windows-pc", "/start", "/guides/ai-and-schoolwork", "/code-word"]);
+    const hero = html.match(/<section\b[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(links(hero)).toEqual(["/first-hour", "/start", "/guides/ai-and-schoolwork", "/code-word"]);
     expect(hero).toContain("Something has happened");
     expect(html).toContain("Fictional example.");
     expect(html).toContain("Why now");

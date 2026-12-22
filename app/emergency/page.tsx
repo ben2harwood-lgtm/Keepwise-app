@@ -133,8 +133,8 @@ export default function EmergencyPage() {
 
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="who-to-contact">
           <h2 id="who-to-contact" className="visually-hidden">Who to contact</h2>
-          {/* One block for every age, first on the page, in the same words as the offline copy. The home and
-              start pages link to #child-threatened. */}
+          {/* One block for every age, first on the page, in the same words as the offline copy. The start
+              page links to #child-threatened. */}
           <div id="child-threatened" className={`container narrow ${styles.crisis}`}>
             <article id="sextortion" className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>

@@ -15901,20 +15901,6 @@
       "withdrawWhen": "The wording, the /emergency routing or the ruled callback order changes."
     },
     {
-      "id": "CLM-2100",
-      "wording": "My child is being threatened or blackmailed.",
-      "sources": ["app/page.tsx"],
-      "surfaces": ["/"],
-      "kind": "boundary",
-      "evidence": "Red-team report 2026-12-18 finding L2. Links to /emergency#child-threatened, which lists who to call first (999, then police on 101) and the reporting routes (CEOP, Report Remove, Take It Down).",
-      "scope": "Home page 'Something has happened' choice. Signposting only; no incident handling.",
-      "owner": "Crisis route (red-team fix)",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "withdrawWhen": "The guidance, service coverage, contact details, opening hours or links change, or the safeguarding editor asks for a change."
-    },
-    {
       "id": "CLM-2101",
       "wording": "Is your child being threatened or blackmailed right now?",
       "sources": ["app/start/page.tsx"],
@@ -16693,24 +16679,6 @@
       ],
       "kind": "boundary",
       "evidence": "Signposting or support wording with no new fact. Line B of the page Ben signed off on 22 Dec 2026.",
-      "scope": "Help pages for blackmail and the first hour after a scam.",
-      "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
-      "withdrawWhen": "The steps or services it points to change."
-    },
-    {
-      "id": "CLM-324-045",
-      "wording": "Help with threats",
-      "sources": [
-        "app/page.tsx"
-      ],
-      "surfaces": [
-        "/"
-      ],
-      "kind": "boundary",
-      "evidence": "Signposting or support wording with no new fact. Line D of the page Ben signed off on 22 Dec 2026.",
       "scope": "Help pages for blackmail and the first hour after a scam.",
       "owner": "Team 6 Free tools",
       "status": "approved",

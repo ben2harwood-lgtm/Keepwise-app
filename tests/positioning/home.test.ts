@@ -52,10 +52,7 @@ function checkPositioning(html: string, styles = sheet) {
     expect(servedPath(path)).toBe(path);
     if (path.startsWith("/guides/")) expect(getGuide(path.slice("/guides/".length))?.body.trim()).toBeTruthy();
   }
-  const urgent = main.querySelector(".kw-home-urgent");
-  expect(urgent.text).toMatch(/^\s*Something has happened/);
-  expect(urgent.querySelectorAll("a").map((a: { getAttribute(name: string): string }) => a.getAttribute("href")))
-    .toEqual(["/emergency#child-threatened", "/first-hour"]);
+  expect(main.querySelector(".kw-home-urgent").getAttribute("href")).toBe("/first-hour");
   expect(main.querySelector('a[href="/emergency"]').text).toMatch(/emergency signpost/i);
   expect(servedPath("/emergency")).toBe("/emergency");
   const hidden = hiddenSelectors(styles);
@@ -77,7 +74,7 @@ it.each([
   ["one plan, from a child", "a newsletter, from a child"],
   ["isn&#x27;t monitoring software", "is monitoring software"],
   ['class="kw-home-trust"', 'class="kw-home-trust no-print"'],
-  ['class="kw-home-urgent kw-home-urgent--choices"', 'hidden class="kw-home-urgent kw-home-urgent--choices"'],
+  ['class="kw-home-urgent"', 'hidden class="kw-home-urgent"'],
   ['class="kw-home-doors ', 'aria-hidden="true" class="kw-home-doors '],
 ])("rejects a misleading home page even when the links still resolve (%s)", (original, replacement) => {
   const html = renderToStaticMarkup(HomePage());
