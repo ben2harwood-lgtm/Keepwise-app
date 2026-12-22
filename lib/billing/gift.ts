@@ -42,7 +42,7 @@ const day = (date: Date) => date.toLocaleDateString("en-GB", { dateStyle: "long"
 const lastDay = (end: Date) => day(new Date(end.getTime() - 1));
 
 export async function giftConfirmation(db: SupabaseClient, buyer: string, intent: string,
-  mode: "test" | "live", origin: string, seller: string | null) {
+  mode: "test" | "live", origin: string, seller: string | null, details: { service: string; complaints: string }) {
   const gift = (await buyerGifts(db, buyer, mode)).find(row => row.intent === intent);
   if (!gift) throw new Error("gift_unavailable");
   const paid = new Date(gift.paid_at);
@@ -60,12 +60,13 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
        "This gift has already been redeemed. This is a record of your purchase only."].join("\n\n")
     : null;
   const receipt = redeemedRecord ? redeemedRecord : seller ? [
-    purchase, GIFT_TERMS, GIFT_REFUNDS,
+    purchase, details.service, GIFT_TERMS, GIFT_REFUNDS,
     `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
     `Your legal cancellation period${extended ? " has been extended and" : ""} ends at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
     `Unless cancelled or refunded, the code is available ${availability} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
     `To cancel without giving a reason, choose "Refund this unused gift" at ${origin}/gift or send us a clear message by email or post using the details above before the deadline. You can use this optional form.`,
     `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. Name ______ Address ______ Date ______ Signature (paper only) ______`,
+    `${details.complaints} Our full terms are at ${origin}/terms.`,
   ].join("\n\n") : null;
   const { data, error } = await db.rpc("kws_save_gift_confirmation", {
     buyer, intent, mode, saved_at: saved.toISOString(), release_at: promised.toISOString(), receipt,

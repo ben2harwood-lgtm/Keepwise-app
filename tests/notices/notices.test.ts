@@ -538,6 +538,18 @@ describe("the gift buyer's confirmation email", () => {
     expect(calls.find((c) => c.name === "kwn_claim")!.args).toMatchObject({ adult: USER, what: "gift_confirmation", send_key: reference });
   });
 
+  it("still sends membership confirmations, and tells support, when the gifts can't be read", async () => {
+    const { db } = fakeDb({ bought: [{ user_id: USER, email: "buyer@example.test", plan: "family-year", amount_pence: 9900, paid_at: "2027-12-20T07:00:00Z",
+      renews_at: "2028-12-19T07:00:00Z", contract_made: "2027-12-20T07:00:00Z", key: "in_1", start_wording: null, start_requested_at: null }] });
+    const rpc = (db as { rpc: (name: string, args: object) => unknown }).rpc;
+    Object.assign(db, { rpc: async (name: string, args: object) => name === "kwn_due_gift_confirmations"
+      ? { data: null, error: { message: "no such function" } } : rpc(name, args) });
+    const report = await runNotices(db, { name: "outbox", send: async () => ({ id: "em_1" }) } as EmailSender,
+      { origin: "https://keepwise.test", now: NOW, dryRun: false, only: "confirmations" });
+    expect(report.sent.purchase_confirmation).toBe(1);
+    expect(report.exceptions).toEqual([{ kind: "gift_confirmation", key: "list-unreadable", lastSafeDay: "2027-12-20", reason: "failed" }]);
+  });
+
   it("carries the whole contract, the least refund time and the next step, and never a code or a release date", () => {
     const { text, html } = giftPurchaseConfirmation(facts);
     for (const part of [GIFT_TERMS, GIFT_REFUNDS, MEMBERSHIP_INCLUDES, "You paid £99 on 12 January 2027", "at least until the end of 26 January 2027 (UK time)",

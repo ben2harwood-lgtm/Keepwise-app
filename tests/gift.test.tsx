@@ -141,7 +141,8 @@ describe("gift page and server actions", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     const copy = await response.text();
     for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
-      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice"]) {
+      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice",
+      "What the recipient gets: One membership for your household", "You need an up-to-date web browser", "Complaints: if something is wrong"]) {
       expect(copy).toContain(phrase);
     }
     expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({

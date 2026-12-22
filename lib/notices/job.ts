@@ -112,8 +112,13 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
+    // Read apart, so a fault with gifts never holds back a membership confirmation or a reminder. Support is told.
     const gifts = await rpc<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
-      db, "kwn_due_gift_confirmations", { at });
+      db, "kwn_due_gift_confirmations", { at }).catch(() => {
+      report.backlog.gift_confirmation += 1;
+      report.exceptions.push({ kind: "gift_confirmation", key: "list-unreadable", lastSafeDay: ukDate(now), reason: "failed" });
+      return [];
+    });
     for (const r of gifts) due.push({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
         paidAt: new Date(r.paid_at), refundUntil: new Date(r.payment_until), asOf: basis }) });
