@@ -205,7 +205,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
     <section className={`kw-glass ${styles.household}`} aria-labelledby="household-heading">
       <header>
         <h2 id="household-heading">Your household</h2>
-        <p className={styles.summary}>{map.people.length} people · {devices} devices · {toCheck} to check</p>
+        <p className={styles.summary}>{map.people.length} {map.people.length === 1 ? "person" : "people"} · {devices}{devices === 1 ? " device · " : " devices · "}{toCheck} to check</p>
       </header>
       <ul className={styles.tiles} aria-label="Everyone in your household">
         {map.people.map(person => {

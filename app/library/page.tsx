@@ -151,7 +151,8 @@ const AREA_ICONS: Record<string, ReactNode> = {
 
 async function MemberHome() {
   const user = await getCurrentUser();
-  const notice = await renewalNotice(user);
+  // The dashboard links to the account beside its title, so the notice never repeats that link underneath.
+  const notice = await renewalNotice(user, { accountLinked: !!servedPath("/account") });
   const refund = await refundablePurchase(user);
   return (
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>

@@ -38,6 +38,13 @@ describe("family dashboard", () => {
     expect(page).not.toMatch(/\b(safe|safer|protected|guarantee)\b/i);
   });
 
+  it("counts people and devices in the singular when there is one", () => {
+    const summary = (map: HouseholdMap) => text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />)).match(/\d+ (people|person) · \d+ devices? · \d+ to check/)?.[0];
+    expect(summary(family())).toBe("4 people · 1 device · 1 to check");
+    expect(summary(updatePerson(family(), "p3", { devices: ["iphone", "switch"] }))).toMatch(/^4 people · 2 devices · /);
+    expect(summary(startMap({ adults: [], children: [], older: [] }, day))).toBe("1 person · 0 devices · 0 to check");
+  });
+
   it("says the time as people say it", () => {
     expect(["06:00", "07:15", "12:00", "19:00", "20:30", "21:45", "00:00"].map(spokenTime))
       .toEqual(["6 am", "7.15 am", "12 pm", "7 pm", "8.30 pm", "9.45 pm", "12 am"]);

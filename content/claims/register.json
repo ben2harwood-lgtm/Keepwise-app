@@ -26396,6 +26396,25 @@
       ]
     },
     {
+      "id": "CLM-3977",
+      "wording": " device · ",
+      "sources": [
+        "components/household/HouseholdGlance.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/HouseholdGlance.tsx (Your household summary line); tests/household/glance.test.tsx.",
+      "scope": "Member dashboard. The singular forms of the approved summary line (CLM-5307) for a household of one person or one device, so it never reads 1 people or 1 devices. Local adult reports only.",
+      "owner": "KW-352/plurals",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "person"
+      ]
+    },
+    {
       "id": "CLM-5308",
       "wording": "Our phone times",
       "sources": [

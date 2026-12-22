@@ -8,8 +8,12 @@ import { endDateWords, renewalOpen } from "../lib/membership";
 import { foundingEnds, giftCoversAccess } from "../lib/billing/founding";
 import { salesOpen } from "../lib/sales-open";
 
-/** Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout. */
-export async function renewalNotice(user: AccessUser | null) {
+/**
+ * Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout.
+ * `accountLinked`: the page already shows its own link to /account (the dashboard's "Your account"), so the bare
+ * "Go to your account" line would only repeat it underneath.
+ */
+export async function renewalNotice(user: AccessUser | null, { accountLinked = false }: { accountLinked?: boolean } = {}) {
   if (!user) return null;
   const sales = await salesOpen();
   let state: MembershipState;
@@ -22,7 +26,7 @@ export async function renewalNotice(user: AccessUser | null) {
     if (!own) return null;
     state = own.state;
     if (!own.sub && user.hasSubscriptionWindow) {
-      return <p data-membership-end><Link prefetch={false} href="/account">Go to your account</Link></p>;
+      return accountLinked ? null : <p data-membership-end><Link prefetch={false} href="/account">Go to your account</Link></p>;
     }
   }
   if (state.kind === "unpaid" && user.viaGift && user.accessEndsAt) {
