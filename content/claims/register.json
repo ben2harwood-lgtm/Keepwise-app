@@ -10754,7 +10754,19 @@
       "scope": "Ages 17-18 activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2857",
@@ -10771,7 +10783,20 @@
       "scope": "Ages 17-18 and adult recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2858",
@@ -10788,7 +10813,20 @@
       "scope": "Recovery scam activities, ages 17-18 and adults. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2859",
@@ -10821,7 +10859,20 @@
       "scope": "Recovery activities; UK only. No amounts or refund promises. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2861",
@@ -10838,7 +10889,20 @@
       "scope": "Recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2862",
@@ -24748,7 +24812,21 @@
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
-      "withdrawWhen": "The wording, the source page or its advice changes."
+      "withdrawWhen": "The wording, the source page or its advice changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-2452",
@@ -24844,7 +24922,19 @@
       "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
       "owner": "KW-EDU-K3",
       "status": "pending-ben",
-      "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes."
+      "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9000",
@@ -24876,7 +24966,19 @@
       "scope": "Ages 17 to 18 activity cancel-it-properly. UK recurring card payments only, not Direct Debits.",
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9010",
@@ -24940,7 +25042,19 @@
       "scope": "Academy 11-12 whose-work-is-it, UK, general information",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9014",
@@ -24956,7 +25070,19 @@
       "scope": "Academy 11-12 whose-work-is-it, UK, general information",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9015",
@@ -25020,7 +25146,19 @@
       "scope": "Ages 15 to 16, someone-posted-your-details",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9019",
@@ -25084,7 +25222,19 @@
       "scope": "Adults, money-back-and-routes. UK.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9023",
@@ -25100,7 +25250,19 @@
       "scope": "Adults, money-back-and-routes. Other time limits can also apply; the letter gives the limit.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+      "withdrawWhen": "The source page or its advice changes, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9024",
@@ -25212,7 +25374,19 @@
       "scope": "Ages 15 to 16, easy-money.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The rule or the wording changes."
+      "withdrawWhen": "The rule or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-recheck.md",
+          "reviewer": "Claude Opus 5.6 reviewer V",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9032",
@@ -25229,7 +25403,24 @@
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The course wording, a number or opening hours change."
+      "withdrawWhen": "The course wording, a number or opening hours change.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10",
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-shared-script.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, course thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9033",
@@ -25246,7 +25437,24 @@
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The course wording, a number or opening hours change."
+      "withdrawWhen": "The course wording, a number or opening hours change.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10",
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-shared-script.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, course thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9034",
@@ -25263,7 +25471,24 @@
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The course wording, a number or opening hours change."
+      "withdrawWhen": "The course wording, a number or opening hours change.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10",
+            "11-12",
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-shared-script.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, course thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9035",
@@ -25279,7 +25504,19 @@
       "scope": "Ages 11 to 12, the-dare-everyone-is-doing. A friend, Kai, is about to do a risky dare and no grown-up is near. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9036",
@@ -25295,7 +25532,19 @@
       "scope": "Ages 15 to 16, someone-posted-your-details. Your home address has been posted online after a row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9037",
@@ -25311,7 +25560,19 @@
       "scope": "Longer session for grandparents, ask-dont-fix. A grandchild says “Don’t tell Mum”. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9038",
@@ -25327,7 +25588,19 @@
       "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9039",
@@ -25343,7 +25616,22 @@
       "scope": "Longer session for teens, group-chat-screenshots. A friend, Kit, has sent a worrying message. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9040",
@@ -25359,7 +25647,19 @@
       "scope": "Ages 8 to 10, someone-is-unkind-in-a-game. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "8-10"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9041",
@@ -25375,7 +25675,19 @@
       "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The guidance, a number or the wording changes."
+      "withdrawWhen": "The guidance, a number or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9042",
@@ -25423,7 +25735,19 @@
       "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The number, hours, routes or wording change."
+      "withdrawWhen": "The number, hours, routes or wording change.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-372-001",
@@ -25440,7 +25764,20 @@
       "scope": "Activities new-bank-details and money-back-and-routes. Follows the line that says 159 works if your bank takes part.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-372-002",
@@ -25456,7 +25793,19 @@
       "scope": "Best answer in the activity money-back-offer. UK only.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-372-003",
@@ -25472,7 +25821,19 @@
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-372-004",
@@ -25488,7 +25849,19 @@
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-372-005",
@@ -25501,10 +25874,25 @@
       ],
       "kind": "sources",
       "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
-      "scope": "Who an adult can talk to, in four adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "scope": "Who an adult can talk to, in three adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-recheck.md",
+          "reviewer": "Claude Opus 5.6 reviewer V",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22",
+          "replaces": [
+            "docs/reviews/academy-sensitive-lines.md"
+          ]
+        }
+      ]
     },
     {
       "id": "CLM-372-006",
@@ -25520,7 +25908,19 @@
       "scope": "Ages 15 to 16 activity easy-money. No legal advice; kept to “may”.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "CLM-9158",
@@ -25536,7 +25936,50 @@
       "scope": "Longer session for teens, group-chat-screenshots. Reply to the best answer (CLM-9039). Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
-      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines.md",
+          "reviewer": "Claude Opus 5.6 reviewer U",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "CLM-372-007",
+      "wording": "A friend, or someone else in the family. If money or bank details are at risk, your relative should ring their bank first, using the callback rule on this page.",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Bank first, then the callback rule spelled out in the same activity (CLM-2501 has the landline step).",
+      "scope": "Adults activity help-without-taking-over, who the adult can talk to. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The activity’s callback rule or the wording changes.",
+      "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-sensitive-lines-recheck-2.md",
+          "reviewer": "Claude Opus 5.6 reviewer Z",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-22"
+        }
+      ]
     }
   ]
 }
