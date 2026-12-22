@@ -194,6 +194,7 @@ export default function EmergencyPage() {
               <h3>{pictureHelpHeld() ? "A nude or sexual image or video of an under-18 — shared or threatened" : PICTURE_HELP.TITLE}</h3>
               {pictureHelpHeld() ? <p>{COPY.NUDIFY}</p> : <>
                 <p><strong><Tappable line={PICTURE_HELP.DANGER} /></strong></p>
+                <p>{PICTURE_HELP.SELF_HARM.ask} <a href="#distress">{PICTURE_HELP.SELF_HARM.link}</a></p>
                 <p>{PICTURE_HELP.BLACKMAIL.ask} <a href="#child-threatened">{PICTURE_HELP.BLACKMAIL.link}</a></p>
                 <p>
                   <strong>{PICTURE_HELP.ORDINARY.lead}</strong> {PICTURE_HELP.ORDINARY.rest}{" "}
@@ -205,11 +206,12 @@ export default function EmergencyPage() {
                 <strong>{COPY.IMG_WARNING}</strong>
               </p>
               {!pictureHelpHeld() && <>
+                <p>{COPY.ALREADY_HAVE}</p>
                 <p><strong><Tappable line={PICTURE_HELP.POLICE.lead} /></strong> {PICTURE_HELP.POLICE.rest}</p>
                 <p><Tappable line={PICTURE_HELP.ADVICE} /></p>
                 <p><strong>{PICTURE_HELP.YOU.lead}</strong> {PICTURE_HELP.YOU.rest}</p>
                 <p><strong>{PICTURE_HELP.SCHOOL.lead}</strong> {PICTURE_HELP.SCHOOL.rest}</p>
-                <p>{PICTURE_HELP.SAYS_NO}</p>
+                <p><Tappable line={PICTURE_HELP.SAYS_NO} /></p>
               </>}
               <p>
                 <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
@@ -236,7 +238,7 @@ export default function EmergencyPage() {
                 <p>{BULLYING_HELP.CHILD}</p>
                 <p><strong>{BULLYING_HELP.SEXUAL.ask}</strong> <a href="#image-shared">{BULLYING_HELP.SEXUAL.link}</a></p>
                 <p>{BULLYING_HELP.RECORD}</p>
-                <p>{BULLYING_HELP.SCHOOL}</p>
+                <p><Tappable line={BULLYING_HELP.SCHOOL} /></p>
                 <p><Tappable line={BULLYING_HELP.TALK} /></p>
                 <p><Link href="/guides/cyberbullying">{BULLYING_HELP.GUIDE}</Link></p>
               </article>
@@ -330,7 +332,7 @@ export default function EmergencyPage() {
               <p>
                 {pictureHelpHeld()
                   ? "If pupils are involved, tell the school's safeguarding or child-protection lead today."
-                  : <>{PICTURE_HELP.SCHOOL_CARD.ask} <a href="#image-shared">{PICTURE_HELP.SCHOOL_CARD.link}</a>. {PICTURE_HELP.SCHOOL_CARD.rest}</>}{" "}
+                  : <>{PICTURE_HELP.SCHOOL_CARD.ask} <a href="#image-shared">{PICTURE_HELP.SCHOOL_CARD.link}</a>. <Tappable line={PICTURE_HELP.SCHOOL_CARD.rest} /></>}{" "}
                 If you need to report a
                 child-protection concern, contact local children&apos;s social
                 services. In Northern Ireland, contact the Gateway team at your
