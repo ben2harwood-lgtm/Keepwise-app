@@ -265,40 +265,28 @@
       "recordedOn": "2026-12-21"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441": {
-      "fingerprint": "e3cd62ac3ef65385",
-      "figures": "e3b0c44298fc1c14",
-      "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "f9857f8d0635da06",
-      "pendingFigures": "8cd882a71fa53570",
-      "pendingDocuments": "5813680f17a107cf"
+      "fingerprint": "f9857f8d0635da06",
+      "figures": "8cd882a71fa53570",
+      "documents": "5813680f17a107cf",
+      "recordedOn": "2026-12-22"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795": {
-      "fingerprint": "e3cd62ac3ef65385",
-      "figures": "e3b0c44298fc1c14",
-      "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "bfdaf98463c76b84",
-      "pendingFigures": "3493831d54d11d58",
-      "pendingDocuments": "2bda572d67bf1655"
+      "fingerprint": "bfdaf98463c76b84",
+      "figures": "3493831d54d11d58",
+      "documents": "2bda572d67bf1655",
+      "recordedOn": "2026-12-22"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050": {
-      "fingerprint": "e3cd62ac3ef65385",
-      "figures": "e3b0c44298fc1c14",
-      "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "9f7cbd4e768515d1",
-      "pendingFigures": "e9e70c0eeae6b985",
-      "pendingDocuments": "e16c60b833bab992"
+      "fingerprint": "9f7cbd4e768515d1",
+      "figures": "e9e70c0eeae6b985",
+      "documents": "e16c60b833bab992",
+      "recordedOn": "2026-12-22"
     },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790": {
-      "fingerprint": "e3cd62ac3ef65385",
-      "figures": "e3b0c44298fc1c14",
-      "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "4b1bd588085b2eba",
-      "pendingFigures": "e6fe8f9fadacc9f4",
-      "pendingDocuments": "b09c35584a893a3d"
+      "fingerprint": "4b1bd588085b2eba",
+      "figures": "e6fe8f9fadacc9f4",
+      "documents": "b09c35584a893a3d",
+      "recordedOn": "2026-12-22"
     },
     "https://pubmed.ncbi.nlm.nih.gov/34973345/": {
       "fingerprint": "8b9f77076617227b",
@@ -970,13 +958,19 @@
       "fingerprint": "49a4953efc5edd2a",
       "figures": "fbc77d6320bd0703",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "141cfc9842c4b0e3",
+      "pendingFigures": "e3b0c44298fc1c14",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://www.gov.scot/publications/scottish-crime-and-justice-survey-2024-25-main-findings/pages/fraud-and-computer-misuse/": {
       "fingerprint": "c62a8f3b46f5c7ab",
       "figures": "e86ddd8813d911f8",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "141cfc9842c4b0e3",
+      "pendingFigures": "e3b0c44298fc1c14",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://www.gov.uk/government/consultations/growing-up-in-the-online-world-a-national-consultation/outcome/growing-up-in-the-online-world-government-response-july-2026": {
       "fingerprint": "0255980d8985ab8e",
@@ -1479,10 +1473,10 @@
   },
   "lastRun": {
     "on": "2026-12-22",
-    "at": "2026-12-22T18:30:16.257Z",
+    "at": "2026-12-22T18:44:16.694Z",
     "total": 308,
     "firstRecorded": 0,
-    "compared": 239,
+    "compared": 236,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1598,10 +1592,31 @@
         ]
       },
       {
-        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441",
         "status": 0,
         "pages": [
-          "source:SRC-02-NIST"
+          "/trust/evidence/phones-out-of-bedrooms-at-night"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/limit-in-game-spending"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
         ]
       },
       {

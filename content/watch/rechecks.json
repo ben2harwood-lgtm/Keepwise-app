@@ -1,50 +1,6 @@
 {
   "rechecks": [
     {
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441",
-      "raisedOn": "2026-12-22",
-      "bits": 24,
-      "figuresChanged": true,
-      "documentsChanged": true,
-      "pages": [
-        "/trust/evidence/phones-out-of-bedrooms-at-night"
-      ],
-      "reason": "The official page changed (its wording, its figures, its linked documents) since it was last recorded."
-    },
-    {
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795",
-      "raisedOn": "2026-12-22",
-      "bits": 27,
-      "figuresChanged": true,
-      "documentsChanged": true,
-      "pages": [
-        "/trust/evidence/limit-in-game-spending"
-      ],
-      "reason": "The official page changed (its wording, its figures, its linked documents) since it was last recorded."
-    },
-    {
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050",
-      "raisedOn": "2026-12-22",
-      "bits": 33,
-      "figuresChanged": true,
-      "documentsChanged": true,
-      "pages": [
-        "/trust/evidence/dont-trust-how-it-looks-or-sounds"
-      ],
-      "reason": "The official page changed (its wording, its figures, its linked documents) since it was last recorded."
-    },
-    {
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
-      "raisedOn": "2026-12-22",
-      "bits": 37,
-      "figuresChanged": true,
-      "documentsChanged": true,
-      "pages": [
-        "/trust/evidence/dont-trust-how-it-looks-or-sounds"
-      ],
-      "reason": "The official page changed (its wording, its figures, its linked documents) since it was last recorded."
-    },
-    {
       "url": "https://www.gov.scot/publications/impacts-digital-media-use-children-young-peoples-mental-health-wellbeing-evidence-review/pages/3/",
       "raisedOn": "2026-12-22",
       "bits": 36,
