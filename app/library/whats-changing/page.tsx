@@ -7,14 +7,13 @@ import { MemberGuideChanges } from "../../../components/guides/MemberGuideChange
 import { FamilyChanges } from "../../../components/changes/FamilyChanges";
 import { familyChanges } from "../../../lib/changes/published";
 import { getMemberSchema } from "../../../lib/member/content";
-import { syncDisclosed } from "../../../lib/sync/switch";
 export const metadata = { title: "What's changed" };
 export default async function WhatsChangingPage() {
   await requireLibraryAccess();
   const changes = familyChanges();
   return (
     <MemberFrame title={metadata.title}>
-      {changes && <FamilyChanges changes={changes} baseSchema={getMemberSchema()} sharingEnabled={syncDisclosed()} />}
+      {changes && <FamilyChanges changes={changes} baseSchema={getMemberSchema()} sharingEnabled />}
       <MemberChanges consultations={getHouseholdConsultations()}>
         <MemberGuideChanges />
       </MemberChanges>
