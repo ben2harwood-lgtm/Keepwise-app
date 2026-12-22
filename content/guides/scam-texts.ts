@@ -144,5 +144,6 @@ export function publishedScamTexts(): Guide[] {
   return scamTextGuides.filter((guide, index) =>
     [guide.title, drafts[index].copy, reportAndShare].every(wording =>
       claims.some(c => c.surfaces.includes(`/guides/${guide.slug}`) && c.wording === wording &&
-        c.status === "approved" && canApprove(c.approvedBy) && validDay(c.approvedOn) && c.approvedOn <= today)));
+        c.status === "approved" && canApprove(c.approvedBy) && validDay(c.approvedOn) && c.approvedOn <= today &&
+        (!("endsOn" in c) || (validDay(c.endsOn) && c.endsOn >= today)))));
 }

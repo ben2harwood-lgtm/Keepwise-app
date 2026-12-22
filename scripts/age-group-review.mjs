@@ -6,8 +6,8 @@
  * "audienceReviews" lists the reviews: { "area": "course", "audience": ["12-14"], "review", "reviewer", "author", "on" }.
  * Each review file is in docs/reviews/ and names the same people and day as the record. Lines and ages can be split over
  * several reviews, but every string the claim publishes needs a verdict, word for word. Changed wording needs a new one.
- * The check knows which ages see an Academy page. It can't tell which course route shows a line, so there the reviewer
- * must name every age group that sees it.
+ * The check knows which ages see an Academy page. It can't tell which course route shows a line, so there every line needs a
+ * pass for every age that any of the claim's reviews lists. Give lines that only some ages see a claim of their own.
  *
  * A rejection in any file in docs/reviews/ blocks those words. If a later review passes the same words, because something
  * around them changed, its record lists the earlier file: "replaces": ["docs/reviews/<earlier file>.md"]. Together the
@@ -98,8 +98,8 @@ function recordProblems(record, area, claim, { root, today, files }) {
 }
 
 /** The ages that must have a verdict on every string: a track page's own group, or all of them on any shared page. */
-function agesNeeded(area, claim) {
-  if (area !== "Academy") return [];
+function agesNeeded(area, claim, records) {
+  if (area !== "Academy") return [...new Set(records.flatMap((record) => record.audience))];
   const surfaces = claim.surfaces?.length ? claim.surfaces : [""];
   return [...new Set(surfaces.flatMap((surface) => {
     const [, section, track] = /^\/library\/(academy|advanced)\/([^/]+)/.exec(surface) ?? [];
@@ -126,7 +126,7 @@ export function audienceReviewProblems(area, claim, { root, today, files = new M
   if (odd.length) return [`docs/reviews/ must hold only review files named like course-session-01.md, not ${odd.join(", ")}`];
   const verdicts = new Map(names.map((file) => [`docs/reviews/${file}`, verdictsIn(join(root, "docs/reviews", file), claim, files)]));
   for (const [file, { unclear }] of verdicts) for (const line of unclear) problems.push(`${file} has an unclear verdict: "${line}"`);
-  const needed = agesNeeded(area, claim);
+  const needed = agesNeeded(area, claim, records);
   for (const text of claimText(claim).map(clean)) {
     const passing = records.map((record) => ({ record, ages: verdicts.get(record.review).passed
       .filter((pass) => pass.area === area && pass.text === text).flatMap((pass) => pass.ages).filter((group) => record.audience.includes(group)) }))

@@ -10,6 +10,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
+import { canApprove } from "../lib/trust/approver.mjs";
 import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
 import { astraProblems } from "./astra-approval.mjs";
 import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
@@ -42,12 +43,14 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
         if (why.length) problems.push(`${at}: ${area} claims are held pending audience-specific checks and an approval (${why.join("; ")})`);
       }
     }
-    if (c.status === "approved" && c.approvedBy === "Astra") {
-      problems.push(...astraProblems(c, { root, today }).map((problem) => `${at}: checked by Astra: ${problem}`));
-    } else if (c.status === "approved" && (c.approvedBy !== "Ben" || !realDay(c.approvedOn) || c.approvedOn > today)) {
+    // Before the choice of who approved it, so a line Astra failed is caught on either route.
+    if (c.status === "approved") problems.push(...astraProblems(c, { root, today, files }).map((problem) => `${at}: Astra's check: ${problem}`));
+    if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }
-    if (c.astraReview !== undefined && c.approvedBy !== "Astra") problems.push(`${at}: only a claim Astra approved names astraReview`);
+    if (c.status !== "approved" && (c.astraReview !== undefined || c.benOverrules !== undefined)) problems.push(`${at}: only an approved claim names astraReview or benOverrules`);
+    if (c.reader !== undefined && c.reader !== "Ben") problems.push(`${at}: reader can only be "Ben"`);
+    if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
     if (c.kind === "testing" && !(c.testing && ["build", "participants", "task", "result"].every((k) => c.testing[k]))) {
       problems.push(`${at}: a testing claim records build, participants, task and result`);
