@@ -1,5 +1,6 @@
 // A7-1: the iPhone purchase screen, its flag, its pending wording, the transaction stub, and the store guard.
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
@@ -79,7 +80,8 @@ afterEach(() => {
   vi.resetModules();
 });
 
-it("is off unless KEEPWISE_APPLE_IAP=1, and stays off in study and LAUNCH_ALL builds", () => {
+it("is off unless KEEPWISE_APPLE_IAP=1, and stays off in study, LAUNCH_ALL and R0 builds", () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
   vi.stubEnv("KEEPWISE_APPLE_IAP", "");
   expect(appleIapEnabled()).toBe(false);
   vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
@@ -89,6 +91,25 @@ it("is off unless KEEPWISE_APPLE_IAP=1, and stays off in study and LAUNCH_ALL bu
   vi.stubEnv("LAUNCH_ALL", "");
   vi.stubEnv("KEEPWISE_STUDY", "1");
   expect(appleIapEnabled()).toBe(false);
+  vi.stubEnv("KEEPWISE_STUDY", "");
+  for (const release of ["r0", "R0", " r0 "]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(appleIapEnabled(), release).toBe(false);
+  }
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(appleIapEnabled()).toBe(true);
+});
+
+it("holds until A7-3: never on outside the preview site, whatever else is set", () => {
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  for (const release of ["", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    expect(appleIapEnabled()).toBe(false);
+    vi.stubEnv("KEEPWISE_PREVIEW", "1");
+    expect(appleIapEnabled()).toBe(true);
+  }
+  expect(readFileSync("lib/apple-iap/config.ts", "utf8")).toMatch(/HOLD, remove in A7-3/);
 });
 
 it("knows the iPhone app only, and takes only a UUID account id as appAccountToken", () => {
@@ -147,14 +168,37 @@ it("serves the screen only in the iPhone app with the flag on, never on Android,
   await expect(paywallPage()).rejects.toThrow("NEXT_NOT_FOUND");
 });
 
-it("middleware answers the screen only for the iPhone app with the flag on, uncached", () => {
+it("middleware answers the screen only for the iPhone app with the flag on, uncached, and keeps the release gates", () => {
   const request = (ua: string) => middleware(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": ua } }));
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
   for (const ua of [IOS, ANDROID, WEB]) expect(request(ua).status).toBe(404);
   vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
   expect(request(IOS).status).toBe(200);
   expect(request(IOS).headers.get("cache-control")).toBe("no-store");
   expect(request(IOS).headers.get("vary")).toContain("User-Agent");
+  expect(request(IOS).headers.get("x-robots-tag")).toContain("noindex");
   for (const ua of [ANDROID, WEB]) expect(request(ua).status).toBe(404);
+  // R0 (free site only) and the hold (no preview) both switch it off.
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  expect(request(IOS).status).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  expect(request(IOS).status).toBe(404);
+});
+
+it("with the flag on outside preview (after the hold), the screen still needs the launch list", async () => {
+  vi.doMock("@/lib/apple-iap/config", async original => ({
+    ...await original<typeof import("@/lib/apple-iap/config")>(), appleIapEnabled: () => true,
+  }));
+  vi.resetModules();
+  const { middleware: gated } = await import("../../middleware");
+  const { isLaunchPath } = await import("@/lib/launch");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(isLaunchPath("/app/membership")).toBe(false);
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(404);
+  vi.stubEnv("LAUNCH_ALL", "1");
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(200);
+  vi.doUnmock("@/lib/apple-iap/config");
 });
 
 it("shows StoreKit's price and period, and buys only with the account id as appAccountToken", async () => {
@@ -218,6 +262,8 @@ it("the transaction route is a stub: 404 with the flag off, 501 with it on, gran
   vi.stubEnv("KEEPWISE_APPLE_IAP", "");
   expect((await POST()).status).toBe(404);
   vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  expect((await POST()).status).toBe(404); // The hold: not outside preview.
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
   const response = await POST();
   expect(response.status).toBe(501);
   expect(await response.json()).toEqual({ error: "not yet" });
@@ -241,4 +287,75 @@ it("leaves the four web-buying guard layers unchanged", () => {
   const guard = require("../../mobile/www/store-guard.js") as { CSS: string; PRICE: RegExp };
   expect(guard.CSS).toContain("[data-kw-buy]");
   expect(guard.PRICE.test("£9.99 a month")).toBe(true);
+});
+
+// A tiny DOM for the rendered markup, enough for the real store guard (mobile/www/store-guard.js).
+type Node = { nodeType: number; nodeValue?: string; tagName?: string; parentElement: El | null; textContent?: string };
+type El = Node & { childNodes: Node[]; attrs: Map<string, string>; hasAttribute(k: string): boolean;
+  toggleAttribute(k: string, on: boolean): void; closest(selector: string): El | null };
+function parse(html: string): El {
+  const make = (tagName: string, attrs: Map<string, string>, parent: El | null): El => ({
+    nodeType: 1, tagName, attrs, childNodes: [], parentElement: parent,
+    hasAttribute(k) { return this.attrs.has(k); },
+    toggleAttribute(k, on) { if (on) this.attrs.set(k, ""); else this.attrs.delete(k); },
+    closest(selector) {
+      const name = selector.match(/^\[([\w-]+)\]$/)![1];
+      for (let at: El | null = this; at; at = at.parentElement) if (at.attrs.has(name)) return at;
+      return null;
+    },
+    get textContent() { return this.childNodes.map(c => c.nodeType === 3 ? c.nodeValue : (c as El).textContent).join(""); },
+  });
+  const root = make("BODY", new Map(), null);
+  let at = root;
+  for (const [, close, tag, rawAttrs, text] of html.matchAll(/<(\/?)(\w+)([^>]*)>|([^<]+)/g)) {
+    if (text !== undefined) {
+      at.childNodes.push({ nodeType: 3, nodeValue: text.replace(/&amp;/g, "&").replace(/&#x27;/g, "'"), parentElement: at });
+    } else if (close) at = at.parentElement!;
+    else {
+      const attrs = new Map([...rawAttrs.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map(([, k, v]) => [k, v ?? ""]));
+      const child = make(tag.toUpperCase(), attrs, at);
+      at.childNodes.push(child);
+      if (!rawAttrs.trim().endsWith("/")) at = child;
+    }
+  }
+  return root;
+}
+
+function guarded(html: string, pathname: string, userAgent: string) {
+  const body = parse(html);
+  const all = (node: Node): Node[] => [node, ...((node as El).childNodes ?? []).flatMap(all)];
+  const document = {
+    body, documentElement: { classList: { contains: () => true, add() {} } }, getElementById: () => ({}),
+    createTreeWalker(root: El, show: number) {
+      const nodes = root.childNodes.flatMap(all).filter(node => show & (1 << (node.nodeType - 1)));
+      return { nextNode: () => nodes.shift() };
+    },
+  };
+  const window = { navigator: { userAgent }, history: { pushState() {}, replaceState() {} }, addEventListener() {} };
+  vm.runInNewContext(readFileSync("mobile/www/store-guard.js", "utf8"), {
+    window, location: { pathname }, document, MutationObserver: class { observe() {} },
+  });
+  const hidden = (text: string) => all(body).some(node => node.nodeType === 1 && (node as El).attrs.has("data-kw-store-price") &&
+    ((node as El).textContent ?? "").includes(text));
+  return { hidden };
+}
+
+it("the real store guard keeps StoreKit's price visible only on the iPhone purchase screen", async () => {
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const store = plugin();
+  store.products.mockResolvedValue({ products: [
+    { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£79.99 a year", periodUnit: "year", periodValue: 1 },
+  ] });
+  stubDevice(IOS, store);
+  const html = await render(<ApplePaywall copy={copy} productIds={APPLE_PRODUCT_IDS} accountToken={ACCOUNT} />);
+  expect(html).toContain("<p>£79.99 a year</p>");
+  expect(html).toContain("data-kw-apple-paywall");
+  expect(guarded(html, "/app/membership", IOS).hidden("£79.99 a year")).toBe(false);
+  for (const path of ["/app/membership/", "/app/membershipx", "/terms", "/account", "/pricing"]) {
+    expect(guarded(html, path, IOS).hidden("£79.99 a year"), path).toBe(true);
+  }
+  for (const ua of [ANDROID, WEB, "Mozilla/5.0 (ios)"]) expect(guarded(html, "/app/membership", ua).hidden("£79.99 a year"), ua).toBe(true);
+  // Outside the screen's root, the same page and app still hide a membership price.
+  const outside = html.replace("data-kw-apple-paywall=\"\"", "");
+  expect(guarded(outside, "/app/membership", IOS).hidden("£79.99 a year")).toBe(true);
 });

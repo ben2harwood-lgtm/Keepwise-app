@@ -33,11 +33,12 @@ export function middleware(request: NextRequest) {
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
-  // A7-1: the iPhone purchase screen exists only in the iPhone app with KEEPWISE_APPLE_IAP=1, preview included.
+  // A7-1: the iPhone purchase screen exists only in the iPhone app with appleIapEnabled() (lib/apple-iap/config.ts).
   const applePaywall = request.nextUrl.pathname.replace(/\/+$/, "") === APPLE_PAYWALL_PATH;
   let response: NextResponse;
   if (storeAppPath && storeApp) response = notFound();
-  else if (applePaywall) response = appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent")) ? NextResponse.next() : notFound();
+  // With it on, the screen still goes through every release gate (R0, the launch list, preview) like any other page.
+  else if (applePaywall) response = appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent")) ? releaseResponse(request) : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.

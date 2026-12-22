@@ -23,9 +23,20 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     private var updates: Task<Void, Never>?
 
+    /// Native build switch, written by scripts/configure.mjs (--apple-iap). False by default: the plugin is not
+    /// registered, and if it were, every method rejects and no transaction listener starts.
+    static var enabled: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWAppleIAP") as? Bool) ?? false }
+
+    private func refuseWhenOff(_ call: CAPPluginCall) -> Bool {
+        if Self.enabled { return false }
+        call.reject("Unavailable")
+        return true
+    }
+
     /// Transactions that arrive outside a purchase call (renewals, Ask to Buy approvals, redelivered unfinished ones)
     /// go to the website as "transaction" events, verified ones only. Kept until the website listens.
     override public func load() {
+        guard Self.enabled else { return }
         updates = Task.detached { [weak self] in
             for await result in Transaction.updates {
                 guard case .verified = result else { continue }
@@ -38,6 +49,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Only KeepWise product ids are looked up. Price and period come from StoreKit, never from the website.
     @objc func products(_ call: CAPPluginCall) {
+        if refuseWhenOff(call) { return }
         let ids = (call.getArray("ids", String.self) ?? []).filter { $0.hasPrefix("uk.keepwise.") }
         Task {
             do {
@@ -63,6 +75,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Never buys without the signed-in KeepWise account id as appAccountToken.
     @objc func purchase(_ call: CAPPluginCall) {
+        if refuseWhenOff(call) { return }
         guard let productId = call.getString("productId"), productId.hasPrefix("uk.keepwise.") else {
             call.reject("Unknown product")
             return
@@ -100,6 +113,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Syncs with the App Store and returns the verified current subscriptions for the website to send on.
     @objc func restore(_ call: CAPPluginCall) {
+        if refuseWhenOff(call) { return }
         Task {
             do {
                 try await AppStore.sync()
@@ -117,6 +131,7 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Apple's own manage-subscription sheet.
     @objc func manageSubscriptions(_ call: CAPPluginCall) {
+        if refuseWhenOff(call) { return }
         Task { @MainActor in
             guard let scene = self.bridge?.viewController?.view.window?.windowScene else {
                 call.reject("Unavailable")

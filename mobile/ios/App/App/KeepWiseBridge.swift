@@ -30,7 +30,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
-        bridge?.registerPluginInstance(appleStore)
+        // A7-1: only builds configured with --apple-iap (KWAppleIAP in Info.plist) have the StoreKit plugin.
+        if AppleStorePlugin.enabled { bridge?.registerPluginInstance(appleStore) }
     }
 
     /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the

@@ -55,3 +55,14 @@ test("the StoreKit test file holds the three placeholder products, marked test-o
   // Not shipped in the app bundle: a project reference only, no Resources entry.
   assert.doesNotMatch(project, /Products\.storekit in Resources/);
 });
+
+test("KWAppleIAP is off by default: plugin not registered, every method rejects, no listener starts", () => {
+  const plist = source("ios/App/App/Info.plist");
+  assert.match(plist, /<key>KWAppleIAP<\/key>\s*<false\/>/);
+  assert.match(plugin, /static var enabled: Bool \{ \(Bundle\.main\.object\(forInfoDictionaryKey: "KWAppleIAP"\) as\? Bool\) \?\? false \}/);
+  assert.match(bridge, /if AppleStorePlugin\.enabled \{ bridge\?\.registerPluginInstance\(appleStore\) \}/);
+  assert.match(plugin, /override public func load\(\) \{\s*guard Self\.enabled else \{ return \}\s*updates = Task/);
+  for (const method of ["products", "purchase", "restore", "manageSubscriptions"]) {
+    assert.match(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\) \\{\\s*if refuseWhenOff\\(call\\) \\{ return \\}`), method);
+  }
+});

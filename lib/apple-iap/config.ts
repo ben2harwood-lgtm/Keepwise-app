@@ -1,12 +1,16 @@
+import { isFreeSiteOnly } from "../account-release.mjs";
 import { isStudyBuild } from "../launch";
+import { isPreviewSite } from "../preview";
 
 /**
  * A7-1: Apple in-app subscriptions on iPhone (Tier 2, payments). Off by default. Separate from every other flag,
  * and off in study and LAUNCH_ALL builds, so nothing switches it on by accident. With it off, the iPhone purchase
- * screen is never served and the web side makes no StoreKit call.
+ * screen is never served and the web side makes no StoreKit call. It also stays off in R0 (free site only).
  */
 export function appleIapEnabled() {
-  return process.env.KEEPWISE_APPLE_IAP === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1";
+  return process.env.KEEPWISE_APPLE_IAP === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1" && !isFreeSiteOnly() &&
+    // HOLD, remove in A7-3: until the server can verify and accept a transaction, only the preview site.
+    isPreviewSite();
 }
 
 /**

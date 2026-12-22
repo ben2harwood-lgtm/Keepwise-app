@@ -105,7 +105,7 @@ export function ApplePaywall({ copy, productIds, accountToken }: {
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
   return (
-    <main className="app-membership">
+    <main className="app-membership" data-kw-apple-paywall="">
       <h1>{copy.heading}</h1>
       {status === "unavailable" ? <p role="status">{copy.unavailable}</p> : null}
       {status === "confirming" ? <p role="status">{copy.confirming}</p> : null}
