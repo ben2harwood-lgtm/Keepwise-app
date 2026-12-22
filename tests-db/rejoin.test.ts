@@ -7,7 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { getDb } from "../lib/db";
 import { accountExport } from "../lib/billing/account";
-import { memberSubscription } from "../lib/billing/membership-account";
+import { memberSubscription, pastMemberships } from "../lib/billing/membership-account";
 import { membershipState } from "../lib/billing/membership-state";
 import { identityStore, resolveAdultSession } from "../lib/auth/session";
 
@@ -37,7 +37,7 @@ async function resolveAdult(client: SupabaseClient, subject: string) {
 
 const DAY = 86_400_000;
 const from = (days: number) => new Date(Date.now() + days * DAY);
-interface Case { status?: string; endedDays?: number | null; refunded?: boolean; asked?: boolean; paid?: boolean }
+interface Case { status?: string; endedDays?: number | null; refunded?: boolean; asked?: boolean; unfinished?: boolean; leaving?: boolean; paid?: boolean }
 const one = async (sql: string, args: unknown[] = []) => (await stack.sql(sql, args)).rows[0];
 
 /** A paid, confirmed subscription on this checkout. */
@@ -57,7 +57,12 @@ async function subscribe(user: string, subject: string, intent: string, start: D
   return { sub, invoice: `in_${tag}` };
 }
 const buy = (subject: string, plan = "family-month") => one("select * from kws_create_intent($1, $2, 'price_madeup', $3, null)", [subject, plan, plan === "family-month" ? 1100 : 9900]);
-const can = async (user: string) => (await one("select kws_can_rejoin($1) as can", [user])).can as boolean;
+/** Asked the way the pages ask, with the server's own role. */
+const can = async (user: string) => {
+  const { data, error } = await db.rpc("kws_can_rejoin", { adult: user });
+  if (error) throw error;
+  return data;
+};
 
 /** An adult whose monthly membership started 40 days ago and was paid for until 9 days ago. */
 async function past(state: Case = {}) {
@@ -69,6 +74,9 @@ async function past(state: Case = {}) {
   await stack.sql("update billing_subscriptions set created_at = $2 where id = $1", [made.sub, from(-40)]);
   if (state.asked) await stack.sql(`insert into notice_acknowledgements(key, user_id, subscription_id, action, invoice_id, channel, notified_at, ends_at, past_due, amount_pence)
     values ($1, $2, $3, 'refund', $4, 'account', now(), now(), false, 1100)`, [randomUUID(), user, made.sub, made.invoice]);
+  if (state.unfinished) await stack.sql(`insert into notice_acknowledgements(key, user_id, subscription_id, action, channel, notified_at, ends_at, past_due)
+    values ($1, $2, $3, 'end-now', 'account', now(), now(), false)`, [randomUUID(), user, made.sub]);
+  if (state.leaving) await stack.sql("insert into kwe_deletion_queue(user_id, subscription_id, due) values ($1, $2, $3)", [user, made.sub, from(-9)]);
   return { user, subject, first: first.id as string, ...made };
 }
 
@@ -92,6 +100,8 @@ it.each<[string, Case]>([
   ["is paused", { status: "paused", endedDays: null }],
   ["was never paid for", { paid: false }],
   ["has a refund being made", { asked: true }],
+  ["has an overdue invoice still being cleared", { unfinished: true }],
+  ["is about to be deleted with its account", { leaving: true }],
 ])("hands back the same checkout when the membership %s", async (_label, state) => {
   const m = await past(state);
   expect(await can(m.user)).toBe(false);
@@ -110,8 +120,15 @@ it("still refuses after a refund, on any earlier membership", async () => {
 });
 it("gives two checkouts at the same moment one purchase", async () => {
   const m = await past();
-  const both = await Promise.all([buy(m.subject), buy(m.subject)]);
-  expect(both[0].id).toBe(both[1].id);
+  // Two real connections. The first holds the adult's row, so the second has to wait and then gets the same checkout.
+  const [a, b] = [await stack.connect(), await stack.connect()];
+  try {
+    const text = "select id from kws_create_intent($1, 'family-month', 'price_madeup', 1100, null)";
+    await a.query("begin"); const first = (await a.query(text, [m.subject])).rows[0].id;
+    let done = false; const second = b.query(text, [m.subject]).then((r: { rows: { id: string }[] }) => { done = true; return r.rows[0].id; });
+    await new Promise(resolve => setTimeout(resolve, 300)); expect(done).toBe(false);
+    await a.query("commit"); expect(await second).toBe(first);
+  } finally { await a.end(); await b.end(); }
   expect((await one("select count(*)::int as n from billing_intents where user_id = $1", [m.user])).n).toBe(2);
 });
 it("keeps the new membership closed until its own confirmation, then opens it, and allows no third", async () => {
@@ -131,8 +148,16 @@ it("keeps the new membership closed until its own confirmation, then opens it, a
   // The export lists both memberships, each with its own payment.
   const copy = await accountExport(db, open);
   expect(copy.subscriptions).toHaveLength(2); expect(copy.payments).toHaveLength(2);
+  expect((await pastMemberships(db, open, second.sub)).map(old => [old.intentId, old.payments.length])).toEqual([[m.first, 1]]);
   // Kept for 24 months after the last one ends, so never due while one is running.
   expect((await one("select kws_membership_due($1) as due", [m.user])).due).toBeNull();
+});
+it("deletes an account that has had two memberships, and keeps both payments without a name", async () => {
+  const m = await past(); const next = await buy(m.subject);
+  await subscribe(m.user, m.subject, next.id, from(-8), from(-1), { status: "canceled", endedDays: -1 });
+  await stack.sql("select kwe_erase_account($1, $2, '[]'::jsonb)", [m.subject, "a".repeat(64)]);
+  expect((await one("select count(*)::int as n from users where id = $1", [m.user])).n).toBe(0);
+  expect((await one("select count(*)::int as n from billing_intents where id = any($1) and user_id is null and paid_at is not null", [[m.first, next.id]])).n).toBe(2);
 });
 it("lets neither a visitor nor a signed-in browser call it", async () => {
   for (const role of ["anon", "authenticated"]) expect((await one("select has_function_privilege($1, 'kws_can_rejoin(uuid)', 'execute') as ok", [role])).ok).toBe(false);

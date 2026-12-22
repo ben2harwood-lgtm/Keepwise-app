@@ -13,23 +13,25 @@ create unique index billing_one_system on billing_intents(user_id)
   where tier = 'system' and retired_at is null and closed_at is null;
 
 -- The membership this checkout paid for is over: Stripe has cancelled it for good and its end has passed. A failed,
--- paused or unpaid subscription can still take money, so it is never over here. Nor is one with a refund, or with a
--- refund asked for and not yet recorded.
+-- paused or unpaid subscription can still take money, so it is never over here. Nor is one with a refund, one with a
+-- refund asked for and not yet recorded, or one whose cancellation is unfinished (an overdue invoice may still be open).
 create function kws_membership_over(intent uuid) returns boolean
 language sql stable set search_path = public, pg_temp as $$
   select exists(select 1 from billing_intents i join billing_subscriptions s on s.intent_id = i.id and s.user_id = i.user_id
     where i.id = intent and i.tier = 'system' and i.paid_at is not null and not i.refunded and i.erased_at is null
       and s.status = 'canceled' and s.ended_at <= now()
       and not exists(select 1 from billing_payments p where p.subscription_id = s.id and p.refunded)
-      and not exists(select 1 from notice_acknowledgements a where a.subscription_id = s.id and a.action = 'refund'
-        and a.resumed_at is null))
+      and not exists(select 1 from notice_acknowledgements a where a.subscription_id = s.id and a.resumed_at is null
+        and (a.action = 'refund' or a.completed_at is null)))
 $$;
 
 -- True when the adult has had a membership, it is over, and nothing else is running or paid for. An unpaid checkout for
--- the next one doesn't count against them. The pages ask this too, so they never offer what checkout would refuse.
+-- the next one doesn't count against them. While the account is waiting to be deleted nothing can be bought: a new
+-- membership would silently stop that deletion. The pages ask this too, so they never offer what checkout would refuse.
 create function kws_can_rejoin(adult uuid) returns boolean
 language sql stable set search_path = public, pg_temp as $$
   select exists(select 1 from billing_intents i where i.user_id = adult and kws_membership_over(i.id))
+    and not exists(select 1 from kwe_deletion_queue q where q.user_id = adult)
     and not exists(select 1 from purchases p where p.user_id = adult and p.tier = 'system')
     and not exists(select 1 from billing_intents i left join billing_subscriptions s on s.intent_id = i.id
       where i.user_id = adult and i.tier = 'system'

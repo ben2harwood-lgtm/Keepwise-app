@@ -23,7 +23,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
@@ -99,7 +99,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately." : state.kind === "ended" ? "" : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -116,6 +116,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  let past: MemberSubscription[] = [];
   const deletion = servedPath("/account/delete");
   const accountDb = deletion && getDb();
   const queue = accountDb ? await deletionState(accountDb, session.user.id).catch(() => null) : null;
@@ -125,6 +126,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
     [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
+    if (membership) past = await pastMemberships(db, session.user, membership.id);
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
       if (config) progress = await endNowProgress(config, membership);
@@ -150,7 +152,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
-  const billing = !unavailable && !queue?.due && own.kind === "ended" && getDb();
+  const billing = !unavailable && own.kind === "ended" && getDb();
   const rejoin = billing ? await canRejoin(billing, session.user) : false;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
@@ -172,10 +174,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Informational only: these promise no outcome, so they need no confirmation from our records.
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
+    "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive.",
     "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
-  if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
+  const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
+  if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
@@ -192,6 +196,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} sales={sales}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
+    {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} sales={sales} queued={false} canUpgrade={false} />)}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
@@ -226,7 +231,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
               <button className="button button-secondary" type="submit">{status === "pending" ? "Confirm fictional refund" : "Request fictional full refund"}</button>
             </form>}
           {local && !purchase.refunded && !refundEligible(purchase) && status !== "pending" && <p>The 14-day self-service refund window has ended.</p>}
-          {!local && <p>{!membership && "Self-service provider refunds are not enabled in this candidate. "}Payment questions: {brand.supportEmail}.</p>}
+          {!local && <p>Self-service provider refunds are not enabled in this candidate. Payment questions: {brand.supportEmail}.</p>}
         </> : <><p>Payment has not been confirmed. Access has not been granted.</p>{local && state.kind === "unpaid" && <form action="/api/billing/local" method="post" data-kw-buy>
           <input type="hidden" name="action" value="pay" /><button className="button button-primary">Complete fictional payment</button>
         </form>}</>}

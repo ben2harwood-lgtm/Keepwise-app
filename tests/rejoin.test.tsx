@@ -87,3 +87,22 @@ it("never starts a second session on a checkout the database says is paid", asyn
   await expect(databaseCheckoutIo(db as unknown as SupabaseClient, adult, create, "price_x").createIntent("adult-1", "system", plan)).rejects.toThrow("checkout_denied");
   expect(create).not.toHaveBeenCalled();
 });
+
+/** A payment from the ended membership, refunded after buying again. */
+const route = vi.hoisted(() => ({ request: vi.fn(async (..._: unknown[]) => true as boolean | null), past: vi.fn(async (..._: unknown[]) => [] as unknown[]) }));
+it.each([["in_1", "past-refund", true], ["in_1", "held", false], ["in_other", "held", true]])("refund of %s after buying again answers %s", async (invoice, result, done) => {
+  vi.resetModules();
+  vi.doMock("../lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", user: adult }) }));
+  vi.doMock("../lib/auth/policy", async original => ({ ...await original<typeof import("../lib/auth/policy")>(), sameOriginPost: () => true }));
+  vi.doMock("../lib/db", () => ({ getDb: () => ({}) }));
+  vi.doMock("../lib/notices/acknowledgement", () => ({ requestCancellation: route.request, withRenewalClaim: vi.fn() }));
+  vi.doMock("../lib/billing/membership-account", () => ({ setRenewal: vi.fn(), pastMemberships: route.past,
+    memberSubscription: async () => ({ ...ended, id: "s2", intentId: NEXT, payments: [{ ...ended.payments[0], invoice: "in_2" }] }) }));
+  route.request.mockResolvedValue(done); route.past.mockResolvedValue([ended]);
+  const { POST } = await import("../app/api/account/membership/route");
+  const response = await POST(new Request("https://keepwise.test/api/account/membership", { method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ action: "refund", invoice }) }));
+  expect(response.headers.get("location")).toBe(`/account?result=${result}`);
+  if (invoice === "in_1") expect(route.request).toHaveBeenCalledWith({}, "adult-1", ended, "refund", "in_1", expect.any(Date));
+  else expect(route.request).not.toHaveBeenCalled();
+});
