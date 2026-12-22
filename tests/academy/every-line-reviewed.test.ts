@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sessionSteps, ADVANCED_TRACKS } from "../../lib/academy/advanced";
 import { TRACKS, TRACK_IDS } from "../../lib/academy/tracks";
@@ -32,7 +32,7 @@ const COURSE_ONLY = [
   "No account needed. This exercise doesn’t save or send your answers.", "Change route or restart",
   "We couldn’t confirm that this browser saved the case number. You can still play.", "Play again", "Choose a full session route",
   "A deadline", "A secret", "Four things to look out for",
-  "Back to Learn", // only with the player’s `course` setting, which no academy page uses (checked below)
+  "Back to Learn", // only when the player is given several routes
 ];
 
 /** The words alone: a review may quote a label with its number, link or neighbour. */
@@ -71,6 +71,7 @@ describe("every line the academy can show has an age-group review", () => {
     for (const file of [...tsx("app/library/academy"), ...LONGER]) {
       const props = componentProps(file);
       if (props) expect(props, file).toEqual(["dataId", "paperHref", "routes", "sessionId"]);
+      if (props) expect(readFileSync(file, "utf8"), file).toContain("routes={summaries([route])}"); // one route only
     }
   });
 });
