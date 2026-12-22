@@ -140,7 +140,12 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
   // The first step matches the picture: in a home with children and no time agreed tonight, agree it first.
   // "Agree tonight's phone time" leads only once its wording (CLM-3897) is approved; until then This week lists the
   // plan's own steps, as before.
-  const steps = todaySteps(map, plan, today, approved("times") && approved("times-step"));
+  const timesStep = approved("times") && approved("times-step");
+  const steps = todaySteps(map, plan, today, timesStep);
+  // The approved count is the plan's own steps. Counting the phone-time step too (agreed tonight: one more done) is a
+  // change to that panel, so it waits behind its switch (design.timesStepCounts).
+  const timesCounted = design.timesStepCounts && timesStep && map.people.some(p => p.role === "child");
+  const counted = { done: plan.done + (timesCounted && tonight ? 1 : 0), total: plan.total + (timesCounted ? 1 : 0) };
   // The Something's happened line (CLM-3896) waits for its own group as well as for its feature.
   const problemHref = approved("problem-line") && problem && servedPath(PROBLEM_HREF);
   // Wave 3 school link: each child's spending rule on their tile, and the way into the school and spending cards.
@@ -172,9 +177,9 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
             <p className={styles.eyebrow}>Today</p>
             <h2 id="today-heading">This week</h2>
           </div>
-          <p className={styles.count}>{plan.done} of {plan.total} things done</p>
+          <p className={styles.count}>{counted.done} of {counted.total} things done</p>
         </header>
-        <progress className={styles.bar} max={Math.max(plan.total, 1)} value={plan.done} aria-hidden="true" />
+        <progress className={styles.bar} max={Math.max(counted.total, 1)} value={counted.done} aria-hidden="true" />
         {reviewDue ? <ol className={styles.steps}><li>
           <NextLink href={home + "#check-in"}><StepIcon pillar="grow" />
             <span><b>Family check-in</b><small>About 15 min · Everyone</small></span><span aria-hidden="true">→</span></NextLink>

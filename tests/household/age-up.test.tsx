@@ -8,6 +8,7 @@ import { AGE_UP, AGE_UP_GUIDE, DRAFT_AGE_RULES, INDEPENDENCE_TOOL, ageUpMoments,
 import { AGE_BANDS } from "../../lib/household/catalogue";
 import { allActions, buildPlan } from "../../lib/household/plan";
 import { addPerson, markDone, personLabel, setFamilyTime, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { DESIGN_CHANGES } from "../../lib/household/design-changes";
 
 const day = "2026-12-11";
 const yearOn = "2027-12-11";
@@ -72,7 +73,7 @@ describe("age-up cards on the Today dashboard and household page", () => {
     // Ben's approved design (20 Dec) shows the card on Today. Showing it only while the yearly age check is due waits
     // for him behind its own closed switch (lib/household/design-changes.ts).
     expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} />))).toContain("What changes at the next age band");
-    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} design={{ ageUpDueOnly: true, phoneTimesNeedChildren: false }} />)))
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={day} design={{ ...DESIGN_CHANGES, ageUpDueOnly: true }} />)))
       .not.toContain("What changes at the next age band");
     const page = renderToStaticMarkup(<AgeUpCards map={map} today={day} label={label(map)} onPage />);
     const words = text(page);
@@ -81,7 +82,7 @@ describe("age-up cards on the Today dashboard and household page", () => {
     expect(words).toContain(AGE_UP[16].title);
     for (const href of [AGE_UP_GUIDE, "/library/age/15-16", INDEPENDENCE_TOOL]) expect(page).toContain(`href="${href}"`);
     expect(words).not.toContain("yearly age check is due");
-    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={yearOn} design={{ ageUpDueOnly: true, phoneTimesNeedChildren: false }} />))).toContain(AGE_UP[16].title);
+    expect(text(renderToStaticMarkup(<Glance map={map} viewer={null} today={yearOn} design={{ ...DESIGN_CHANGES, ageUpDueOnly: true }} />))).toContain(AGE_UP[16].title);
   });
 
   it("never mentions draft rules in a launch build (launch rule 4), and keeps the sentence only where no release is set", () => {

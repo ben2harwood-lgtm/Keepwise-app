@@ -11,6 +11,7 @@ import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
 import { rememberConcern } from "../../lib/household/today";
 import type { HouseholdMap } from "../../lib/household/state";
+import { DESIGN_CHANGES } from "../../lib/household/design-changes";
 
 const day = "2026-12-11"; // a Friday
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/\s+/g, " ");
@@ -113,6 +114,30 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
   const home = (map: HouseholdMap, justMade = false) => text(renderToStaticMarkup(
     <ViewerProvider viewer={null}><MapHome map={map} today={day} justMade={justMade} save={() => true} clear={() => {}} /></ViewerProvider>));
 
+  it("keeps the approved count of the plan's own steps; counting the phone-time step waits behind its switch", () => {
+    // family() has no phone time agreed, so "Agree tonight's phone time" leads.
+    const before = family();
+    const agreedTonight = setFamilyTime(setFamilyTime(before, "school", "19:00"), "weekend", "21:00");
+    const count = (map: HouseholdMap, design = DESIGN_CHANGES) => text(html(map, { design })).match(/(\d+) of (\d+) things done/)!.slice(1).map(Number);
+    const plan = buildPlan(before, day, allActions(before));
+    expect(steps(html(before))[0][1]).toBe("Agree tonight's phone time");
+    expect(steps(html(agreedTonight)).map(([, t]) => t)).not.toContain("Agree tonight's phone time");
+    // Switch off (as built): the count is the plan's and doesn't move when the phone time is agreed.
+    expect(DESIGN_CHANGES.timesStepCounts).toBe(false);
+    expect(count(before)).toEqual([plan.done, plan.total]);
+    expect(count(agreedTonight)).toEqual([plan.done, plan.total]);
+    // Switch on: the step is one of the things, and agreeing it is the first one done.
+    const on = { ...DESIGN_CHANGES, timesStepCounts: true };
+    expect(count(before, on)).toEqual([plan.done, plan.total + 1]);
+    expect(count(agreedTonight, on)).toEqual([plan.done + 1, plan.total + 1]);
+    // Never in a home without children, and never while the step's own group is closed.
+    const adults = startMap({ adults: ["partner"], children: [], older: [] }, day);
+    const adultPlan = buildPlan(adults, day, allActions(adults));
+    expect(count(adults, on)).toEqual([adultPlan.done, adultPlan.total]);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    expect(count(agreedTonight, on)).toEqual([plan.done, plan.total]);
+  });
+
   it("lists the plan's own steps, as before, while the step and the problem line wait for Ben", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
     const map = family();
@@ -205,10 +230,10 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
     // "Our phone times" is on Ben's approved design (20 Dec), so it stays until he says otherwise; hiding it in a home
     // without children waits behind its own closed switch (lib/household/design-changes.ts).
     expect(page).toContain("Phones away by 9 pm on school nights and 10 pm at weekends.");
-    const hidden = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today={day} design={{ ageUpDueOnly: false, phoneTimesNeedChildren: true }} />));
+    const hidden = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today={day} design={{ ...DESIGN_CHANGES, phoneTimesNeedChildren: true }} />));
     expect(hidden).not.toMatch(/school night/i);
     expect(hidden).not.toContain("Our phone times");
-    const monday = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today="2026-12-14" design={{ ageUpDueOnly: false, phoneTimesNeedChildren: true }} />));
+    const monday = text(renderToStaticMarkup(<Glance map={adults} viewer={null} today="2026-12-14" design={{ ...DESIGN_CHANGES, phoneTimesNeedChildren: true }} />));
     // The picture's kicker still names the night (its words wait for Ben); with the switch on, nothing else does.
     expect(monday.match(/school night/gi)).toEqual(["School night"]);
   });
