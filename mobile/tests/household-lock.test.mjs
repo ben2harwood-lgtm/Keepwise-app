@@ -1,0 +1,182 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const read = path => readFileSync(new URL("../www/" + path, import.meta.url), "utf8");
+
+function screen(hash, plugin) {
+  const nodes = {}, listeners = {};
+  function node(id) {
+    return nodes[id] ??= {
+      hidden: true, disabled: true, setAttribute(key, value) { this[key] = value; },
+      addEventListener(event, fn) { this[event] = fn; }, focus() {},
+    };
+  }
+  const context = vm.createContext({
+    Capacitor: { Plugins: { StoreRules: plugin } },
+    location: { hash }, navigator: { onLine: false },
+    addEventListener(name, fn) { listeners[name] = fn; },
+    document: { getElementById: node, addEventListener(name, fn) { listeners[name] = fn; } },
+  });
+  context.window = context;
+  vm.runInContext(read("lock.js"), context);
+  return { node, listeners, context };
+}
+
+test("offline help is a real link before the bridge loads, and the card starts hidden", () => {
+  const html = read("lock.html");
+  assert.match(html, /href="emergency.html"[^>]*>\s*Who to contact never needs unlocking/);
+  assert.match(html, /id="callback" hidden/);
+  assert.doesNotMatch(html, /Blue kettle|<input|<form|unsafe-inline/);
+});
+
+test("a fragment, cancellation and a stale result cannot reveal the callback card", async () => {
+  let resolve;
+  const { node, listeners } = screen("#card", {
+    unlock: () => new Promise(done => { resolve = done; }),
+  });
+  assert.equal(node("callback").hidden, true);
+  let attempt = node("unlock").click();
+  resolve({ success: false });
+  await attempt;
+  assert.equal(node("callback").hidden, true);
+  attempt = node("unlock").click();
+  listeners.pagehide();
+  resolve({ success: true });
+  await attempt;
+  assert.equal(node("callback").hidden, true);
+  attempt = node("unlock").click();
+  resolve({ success: true });
+  await attempt;
+  assert.equal(node("callback").hidden, false);
+  listeners.pagehide();
+  assert.equal(node("callback").hidden, true);
+});
+
+test("client navigation to the plan goes through a document load, including encoded history writes", async () => {
+  const navigations = [], writes = [], listeners = {};
+  const location = new URL("https://keepwise.uk/guides");
+  location.assign = url => navigations.push(url);
+  location.replace = location.assign;
+  const context = vm.createContext({
+    URL, location, DOMException, fetch: async url => url, history: {
+      pushState: (...args) => writes.push(args[2]), replaceState: (...args) => writes.push(args[2]),
+    },
+    document: { addEventListener(name, fn) { listeners[name] = fn; } },
+    addEventListener(name, fn) { listeners[name] = fn; },
+  });
+  context.window = context;
+  context.top = context;
+  vm.runInContext(read("lock-navigation.js"), context);
+  for (const url of ["/library", "/LIBRARY/%68ousehold", "/a/%2E%2e/library%2fhousehold/one?x=1#two"]) {
+    context.history.pushState({}, "", url);
+    assert.equal(navigations.at(-1), new URL(url, location).href);
+  }
+  await assert.rejects(context.fetch("/library/household?_rsc=one"), { name: "AbortError" });
+  assert.equal(await context.fetch("/emergency"), "/emergency");
+  assert.equal(await context.fetch("/api/account"), "/api/account");
+  context.history.replaceState({}, "", "/emergency");
+  assert.deepEqual(writes, ["/emergency"]);
+});
+
+test("home follows native enrolment, cancellation and verified setting changes", async () => {
+  const nodes = {}, listeners = {};
+  const node = id => nodes[id] ??= {
+    hidden: true, disabled: true, setAttribute(key, value) { this[key] = value; },
+    addEventListener(event, fn) { this[event] = fn; }, scrollIntoView() {},
+  };
+  let available = false, enabled = false, allow = false;
+  const rules = {
+    lockStatus: async () => ({ available, enabled }),
+    changeLock: async () => {
+      if (allow) enabled = !enabled;
+      return { success: allow };
+    },
+  };
+  const context = vm.createContext({
+    Capacitor: { Plugins: { StoreRules: rules } },
+    document: { getElementById: node, addEventListener() {} },
+    addEventListener(name, fn) { listeners[name] = fn; },
+  });
+  context.window = context;
+  vm.runInContext(read("lock-settings.js"), context);
+  await listeners.pageshow();
+  const choice = node("lock-choice");
+  assert.equal(choice.disabled, true);
+  assert.equal(node("family-card").hidden, true);
+  available = enabled = true;
+  await listeners.pageshow();
+  node("lock-settings").click();
+  assert.equal(node("lock-options").hidden, false);
+  assert.equal(choice.checked, true);
+  assert.equal(node("family-card").hidden, false);
+  choice.checked = false;
+  await choice.change();
+  assert.equal(choice.checked, true);
+  allow = true;
+  choice.checked = false;
+  await choice.change();
+  assert.equal(choice.checked, false);
+  assert.equal(node("family-card").hidden, false);
+  assert.match(read("index.html"), /href="lock.html#card" hidden/);
+});
+
+test("a missing bridge keeps the card closed and allows retry", async () => {
+  const { node } = screen("#card", undefined);
+  await node("unlock").click();
+  assert.equal(node("callback").hidden, true);
+  assert.equal(node("unlock").disabled, false);
+});
+
+test("only the native-held plan destination can resume, never a JS return URL", async () => {
+  const { node } = screen("#next=/library", { unlock: async (...args) => {
+    assert.equal(args.length, 0);
+    return { success: true };
+  } });
+  await node("unlock").click();
+  assert.equal(node("callback").hidden, true);
+  assert.equal(node("unlock").disabled, true);
+});
+
+const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const plugin = source("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+const bridge = source("ios/App/App/KeepWiseBridge.swift");
+const body = (text, start) => text.slice(text.indexOf(start), text.indexOf("\n    }\n", text.indexOf(start)));
+
+test("Android: a share that only changes the #fragment never leaves the web view hidden", () => {
+  const resume = body(plugin, "void resume()");
+  // Covered for a share only while a locked page is on screen; otherwise the page shows at once.
+  assert.match(resume, /if \(shareNavigation && lockedHere\(\) && SystemClock\.elapsedRealtime\(\) - shareAt < 2_000\)/);
+  assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
+  assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
+  const history = body(plugin, "void checkHistory(");
+  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+});
+
+test("a reminder tap or Home note supersedes a queued lock screen on both platforms", () => {
+  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
+  assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);/);
+  assert.match(body(plugin, "private void supersedeQueuedLock()"), /lockLoad\+\+;[\s\S]*awaitingLockPage = false;[\s\S]*pending = null;/);
+  assert.match(body(bridge, "@objc func openCheckIn("), /self\.supersedeQueuedLock\(\)\s*webView\.load/);
+  assert.match(body(bridge, "private func loadHomeNote("), /rules\.supersedeQueuedLock\(\)\s*webView\.load/);
+  // A locked page still on screen stays hidden after the queued lock screen is dropped.
+  assert.match(body(bridge, "func supersedeQueuedLock()"), /isHidden = covered \|\| \(HouseholdLock\.requiresUnlock\(view\.url\) && !session\.unlocked && enabled\)/);
+});
+
+test("iOS: Back onto a spent lock screen keeps going back instead of bouncing forward", () => {
+  const check = body(bridge, "func checkVisiblePage(");
+  assert.match(check, /let cameBack = lastPage\.map \{ left in history\.forwardList\.contains \{ \$0 === left \} \} \?\? false/);
+  assert.match(check, /if cameBack, let earlier = history\.backList\.last\(where: \{ !bundled\(\$0\.url, "lock\.html"\) \}\) \{\s*view\.go\(to: earlier\)/);
+  assert.match(check, /\} else if !cameBack, view\.canGoForward \{\s*view\.goForward\(\)/);
+  assert.match(check, /if finished \{ lastPage = view\.backForwardList\.currentItem \}/);
+});
+
+test("a fresh unlock forgets time away, so resuming from the credential screen cannot re-lock it", () => {
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"), /void unlock\(\) \{\s*unlocked = true;\s*away = -1;/);
+  assert.match(body(plugin, "private void finish("), /session\.unlock\(\);/);
+  assert.doesNotMatch(plugin, /session\.unlocked = true/);
+  assert.match(source("ios/App/App/HouseholdLock.swift"), /mutating func unlock\(\) \{\s*unlocked = true\s*away = nil/);
+  assert.match(bridge, /self\.session\.unlock\(\)/);
+  assert.doesNotMatch(bridge, /session\.unlocked = true/);
+});
