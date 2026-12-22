@@ -11,15 +11,38 @@ vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
 vi.mock("../lib/sync/server", async (original) => ({
   ...await original<typeof import("../lib/sync/server")>(), handleSync: vi.fn(async () => ({ status: 200, body: { ok: true } })),
 }));
-import { handleSync } from "../lib/sync/server";
+import { handleSync, newInviteToken, readSyncRequest } from "../lib/sync/server";
+import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealKeyLink, sealRecord, wrapForDevice } from "../lib/sync/crypto";
 import { sharingHeld } from "../lib/sync/held";
 import { syncDisclosed, syncLive, syncPaused } from "../lib/sync/switch";
 import { POST as sync } from "../app/api/sync/route";
 
 const ORIGIN = "http://localhost:3000";
-const device = "6f1c2f4e-3b1a-4c5d-8e9f-0a1b2c3d4e5f";
-const call = (action: string) => sync(new Request(`${ORIGIN}/api/sync`, {
-  method: "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: JSON.stringify({ action, device, everywhere: true }),
+const D = "6f1c2f4e-3b1a-4c5d-8e9f-0a1b2c3d4e5f";
+const U = "0b5e7d2c-1a3f-4c6e-8b9d-7e2f4a6c8d10";
+const b64 = (n: number) => Buffer.from(Array.from({ length: n }, (_, i) => (i * 37 + 11) & 255)).toString("base64");
+/** A well-formed request for every action the sync route knows (lib/sync/server.ts readSyncRequest), so each reaches the switch. */
+async function everyAction(): Promise<Array<Record<string, unknown>>> {
+  const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
+  const wrapped = await wrapForDevice(raw, keys.publicKey, { household: U, device: D, epoch: 1 });
+  const sealed = await sealRecord(await importHouseholdKey(raw), { v: 1 }, { household: U, epoch: 1, version: 1 });
+  const link = await sealKeyLink(await importHouseholdKey(makeHouseholdKey()), raw, U, 2);
+  const publicKey = keys.publicKey;
+  return [
+    { action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null },
+    { action: "state", device: D }, { action: "invite", device: D }, { action: "cancel-invites", device: D },
+    { action: "recovery" },
+    { action: "recover", household: U, device: D, publicKey, epoch: 1, wrapped, base: 1, ...sealed, proof: b64(32) },
+    { action: "put", device: D, epoch: 1, base: 1, ...sealed },
+    { action: "join", token: newInviteToken(), publicKey },
+    { action: "approve", device: D, target: U, epoch: 1, wrapped, base: 1, ...sealed },
+    { action: "decline", device: D, target: U },
+    { action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link, removeAdults: [] },
+    { action: "leave", device: D, everywhere: true },
+  ];
+}
+const call = (body: Record<string, unknown>) => sync(new Request(`${ORIGIN}/api/sync`, {
+  method: "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: JSON.stringify(body),
 }));
 // Every switch that could open sharing, alone and together.
 const OPENING: Array<Record<string, string>> = [
@@ -39,7 +62,7 @@ describe("sharing is held off in this build", () => {
     expect(syncLive("1", "r1", undefined)).toBe(false);
     expect(syncPaused()).toBe(false);
     expect(syncDisclosed()).toBe(false);
-    for (const action of ["state", "put", "rotate", "start", "join", "approve", "recovery", "leave"]) expect((await call(action)).status, action).toBe(404);
+    for (const body of await everyAction()) expect((await call(body)).status, String(body.action)).toBe(404);
     expect(handleSync).not.toHaveBeenCalled();
   });
 
@@ -48,10 +71,16 @@ describe("sharing is held off in this build", () => {
       set(env);
       expect(syncLive()).toBe(false);
       expect(syncPaused()).toBe(true);
-      // Refused before the sync handler runs (403 sync_paused, or 400 for a request without a device).
-      for (const action of ["state", "put", "rotate", "start", "join", "approve", "recovery"]) expect([400, 403], action).toContain((await call(action)).status);
+      const bodies = await everyAction();
+      // Every request is well formed, so each reaches the paused branch itself, not the shape check (400).
+      for (const body of bodies) expect(readSyncRequest(body), String(body.action)).not.toBeNull();
+      for (const body of bodies.filter((b) => b.action !== "leave")) {
+        const refused = await call(body);
+        expect(refused.status, String(body.action)).toBe(403);
+        expect(await refused.json()).toEqual({ error: "sync_paused" });
+      }
       expect(handleSync).not.toHaveBeenCalled();
-      expect((await call("leave")).status).toBe(200);
+      expect((await call(bodies.find((b) => b.action === "leave")!)).status).toBe(200);
       expect(handleSync).toHaveBeenCalledTimes(1);
       vi.clearAllMocks();
     }
