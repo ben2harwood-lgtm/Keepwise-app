@@ -5,7 +5,6 @@ import { formatDay } from "../../../lib/first-phone/assemble";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { useMember } from "../../../lib/member/browser";
 import type { MemberSchema } from "../../../lib/member/types";
-import { memberButton, memberInput } from "../../../lib/member/ui";
 import { ResultCard, type ResultObservation } from "../../_kit/result";
 import { sliceReaders } from "../../_shell/generated-state";
 import type { RestoreReceipt } from "../../backup-restore-drill/logic";
@@ -16,6 +15,8 @@ import {
   type BoundaryId, type HandoverDevice, type HandoverKind, type HandoverRole, type StepId,
 } from "../model";
 import { changeScenario, emptyHandover, readSlice, toggleStep, type HandoverState } from "../state";
+import HandBackRehearsal from "./hand-back";
+import styles from "./studio.module.css";
 
 const sliceId = "device-handover";
 const unknownDevice = "The device, its settings, its accounts and the owner’s actual copy remain unknown.";
@@ -70,16 +71,16 @@ function DonorRehearsal({ state }: { state: HandoverState }) {
   }
 
   return <>
-    <section aria-labelledby="handover-copy">
+    <section aria-labelledby="handover-copy" className={styles.block}>
       <h3 id="handover-copy">Practise checking a copy</h3>
       <p>Compare a generated example here, or use the full backup drill to save a sample and bring it back later.</p>
       <p><a href="/library/x/backup-restore-drill">Open the backup restore drill</a></p>
-      <p style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-        <button type="button" className="button button-secondary" style={memberButton} disabled={busy}
+      <div className={styles.actions}>
+        <button type="button" className="button button-secondary" disabled={busy}
           onClick={() => void compare("matching")}>Compare a matching example</button>
-        <button type="button" className="button button-secondary" style={memberButton} disabled={busy}
+        <button type="button" className="button button-secondary" disabled={busy}
           onClick={() => void compare("changed")}>Compare a changed example</button>
-      </p>
+      </div>
       <p role="status">{message}</p>
     </section>
     <ResultCard headingLevel={3} title="Owner rehearsal record"
@@ -110,15 +111,15 @@ function RecipientRehearsal({ state, ready, onBoundary }: {
     })));
   }
   return <>
-    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+    <fieldset disabled={!ready} className={styles.setup}>
       <legend>Fictional recipient boundary check</legend>
-      <p><label htmlFor="handover-boundary">Choose a fictional example</label><br />
-      <select id="handover-boundary" style={memberInput} value={choice}
+      <p className={styles.field}><label htmlFor="handover-boundary">Choose a fictional example</label>
+      <select id="handover-boundary" value={choice}
         onChange={(event) => setChoice(event.target.value as BoundaryId)}>
         {Object.entries(boundaries).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select></p>
-      <button type="button" className="button button-secondary" style={memberButton}
-        onClick={() => onBoundary(choice)}>Run fictional boundary check</button>
+      <div className={styles.actions}><button type="button" className="button button-secondary"
+        onClick={() => onBoundary(choice)}>Run fictional boundary check</button></div>
     </fieldset>
     <ResultCard headingLevel={3} title="Recipient rehearsal record"
       examined="Recipient checklist marks and the account, app session and sample item lists in the selected example."
@@ -126,6 +127,7 @@ function RecipientRehearsal({ state, ready, onBoundary }: {
       next={outcome?.next ?? "Choose a fictional example to practise deciding when to pause."}
       repeat="Choose another fictional example and run the check again."
     />
+    {state.kind === "lend" && <HandBackRehearsal />}
   </>;
 }
 
@@ -143,32 +145,32 @@ export function HandoverView({
   const { kind, device, role, marks } = state;
   const heading = handoverRoles[role];
   return <>
-    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+    <fieldset disabled={!ready} className={styles.setup}>
       <legend>Set up a fictional handover</legend>
       <p>Choose a scenario. Changing the scenario or device starts a fresh rehearsal. This browser keeps the current checklist and example choice.</p>
-      <p><label htmlFor="handover-kind">Scenario</label><br />
-        <select id="handover-kind" style={memberInput} value={kind}
+      <p className={styles.field}><label htmlFor="handover-kind">Scenario</label>
+        <select id="handover-kind" value={kind}
           onChange={(event) => onScenario(event.target.value as HandoverKind, device)}>
           {Object.entries(handoverKinds).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </p>
-      <p><label htmlFor="handover-device">Example device</label><br />
-        <select id="handover-device" style={memberInput} value={device}
+      <p className={styles.field}><label htmlFor="handover-device">Example device</label>
+        <select id="handover-device" value={device}
           onChange={(event) => onScenario(kind, event.target.value as HandoverDevice)}>
           {Object.entries(handoverDevices).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </p>
-      <div role="group" aria-label="Checklist role" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+      <div role="group" aria-label="Checklist role" className={styles.actions}>
         {(Object.keys(handoverRoles) as HandoverRole[]).map((item) => (
-          <button key={item} type="button" className="button button-secondary" style={memberButton}
+          <button key={item} type="button" className="button button-secondary"
             aria-pressed={role === item} onClick={() => onRole(item)}>{handoverRoles[item]}</button>
         ))}
       </div>
     </fieldset>
     <p role="status">{message}</p>
-    <section aria-labelledby="handover-checklist">
+    <section aria-labelledby="handover-checklist" className={styles.block}>
       <h2 id="handover-checklist">{heading} checklist</h2>
-      <ul>{stepsFor(kind, role).map((id) => (
+      <ul className={styles.checklist}>{stepsFor(kind, role).map((id) => (
         <li key={id}><label>
           <input type="checkbox" disabled={!ready} checked={marks[role].some(({ step }) => step === id)}
             onChange={() => onToggle(id)} /> {stepText(id)}

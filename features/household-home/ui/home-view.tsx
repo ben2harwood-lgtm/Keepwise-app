@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import React from "react";
+import React, { useId, useState, type FormEvent } from "react";
 import { formatDay } from "../../../lib/first-phone/assemble";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { ACTIONS, EVENTS, FOCUSES, type ActionId, type Focus, type LifeEvent } from "../journeys";
 import type { buildProgramme } from "../programme";
+import { isFirstRun, STARTERS, type Starter } from "../first-run";
+import { RECHECK_GOAL_IDS, RECHECK_GOALS, recheckSession, recheckText, type RecheckGoal } from "../recheck";
 import { CONFIRMED_BY, OWNERS, type ConfirmedBy, type HouseholdHomeState, type Owner } from "../state";
 import styles from "./home.module.css";
 
@@ -16,13 +18,17 @@ type PlanEdits = {
   onReview?: (id: ActionId, day: string | null) => void;
   onCalendar?: (day: string) => void;
   onConfirmedBy?: (id: ActionId, by: ConfirmedBy) => void;
+  onStart?: (event: LifeEvent, starter: Starter, day: string | null) => void;
+  onGoal?: (goal: RecheckGoal) => void;
 };
 
 export function HouseholdHomeView({
-  home, programme, ready, message, onEvent, onFocus, onToggle,
-  onSkip, onMove, onOwner, onReview, onCalendar, onConfirmedBy,
+  home, programme, ready, message, today = null, onEvent, onFocus, onToggle,
+  onSkip, onMove, onOwner, onReview, onCalendar, onConfirmedBy, onStart, onGoal,
 }: {
   home: HouseholdHomeState;
+  /** Local day (YYYY-MM-DD) for the recheck session record. Without it, no record is offered. */
+  today?: string | null;
   programme: ReturnType<typeof buildProgramme>;
   ready: boolean;
   message: string;
@@ -31,9 +37,11 @@ export function HouseholdHomeView({
   onToggle: (id: ActionId) => void;
 } & PlanEdits) {
   const local = programme.actions.flatMap((item) => item.localId ? [item.localId] : []);
+  const firstRun = Boolean(onStart) && isFirstRun(home);
   return <div className={styles.home}>
-    <fieldset disabled={!ready} className={`kw-glass ${styles.planner}`} style={{ minWidth: 0 }}>
-      <legend>Plan your next step</legend>
+    <p className={styles.intro}>This plan is for adults. Where a young person is involved, an adult runs it with them.</p>
+    {firstRun && onStart ? <FirstRun ready={ready} onStart={onStart} /> : <fieldset disabled={!ready} className={`kw-glass ${styles.planner}`} style={{ minWidth: 0 }}>
+      <h2 className={styles.plannerTitle}>Plan your next step</h2>
       <p><label htmlFor="family-event">What is changing?</label><br />
         <select id="family-event" value={home.event ?? ""} style={memberInput}
           onChange={(event) => onEvent((event.target.value || null) as LifeEvent | null)}>
@@ -48,7 +56,7 @@ export function HouseholdHomeView({
           {Object.entries(FOCUSES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </p>
-    </fieldset>
+    </fieldset>}
     <p role="status">{message}</p>
 
     {home.event && <section className={styles.plan} aria-labelledby="family-actions">
@@ -92,6 +100,9 @@ export function HouseholdHomeView({
       {programme.practiceHref && <p><a href={programme.practiceHref}>Try a fictional practice conversation</a></p>}
     </section>}
 
+    {home.event && onGoal && <RecheckSession home={home} programme={programme} ready={ready} today={today}
+      onGoal={onGoal} onToggle={onToggle} />}
+
     <section className={`card ${styles.record}`} aria-labelledby="family-action-record">
       <h2 id="family-action-record">Action record</h2>
       {programme.records.length === 0 ? <p>Actions you mark complete will appear here.</p> : <ul>
@@ -110,11 +121,6 @@ export function HouseholdHomeView({
           </p>}
         </li>)}
       </ul>}
-      <details>
-        <summary>See a fictional observation</summary>
-        <p>Fictional test fixture · 27 November 2026. In this example, a restored sample matched the original sample.</p>
-        <p>The example covers one sample. Provider and device settings were outside the test.</p>
-      </details>
     </section>
     <nav aria-label="Open a household tool">
       <Link prefetch={false} href="/library/tools">Open tools</Link> · <Link prefetch={false} href="/library/courses">Learn and practise</Link>
@@ -157,4 +163,81 @@ function ActionEdits({ id, title, owner, review, position, count, ready, edits }
     {onSkip && <p><button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
       onClick={() => onSkip(id)}>Set aside for now<span className="sr-only"> · {title}</span></button></p>}
   </details>;
+}
+
+function FirstRun({ ready, onStart }: { ready: boolean; onStart: NonNullable<PlanEdits["onStart"]> }) {
+  const id = useId();
+  const [event, setEvent] = useState("");
+  const [starter, setStarter] = useState<Starter>("adult");
+  const [day, setDay] = useState("");
+  const [error, setError] = useState("");
+  function submit(form: FormEvent<HTMLFormElement>) {
+    form.preventDefault();
+    if (!(event in EVENTS)) {
+      setError("Choose what is changing first.");
+      return;
+    }
+    setError("");
+    onStart(event as LifeEvent, starter, day || null);
+  }
+  return <form className={`kw-glass ${styles.planner}`} onSubmit={submit} aria-labelledby={`${id}-title`}>
+    <h2 id={`${id}-title`} className={styles.plannerTitle}>Start your family plan</h2>
+    <p>Choose one change and who will start. You can change any of this later.</p>
+    <p><label htmlFor={`${id}-event`}>What is changing?</label><br />
+      <select id={`${id}-event`} value={event} style={memberInput} disabled={!ready}
+        aria-describedby={error ? `${id}-error` : undefined} onChange={(change) => setEvent(change.currentTarget.value)}>
+        <option value="">Choose a situation</option>
+        {Object.entries(EVENTS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select>
+    </p>
+    <p><label htmlFor={`${id}-starter`}>Who will start the first action?</label><br />
+      <select id={`${id}-starter`} value={starter} style={memberInput} disabled={!ready}
+        onChange={(change) => setStarter(change.currentTarget.value as Starter)}>
+        {Object.entries(STARTERS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select>
+    </p>
+    <p><label htmlFor={`${id}-day`}>When will you look at it again? (optional)</label><br />
+      <input id={`${id}-day`} type="date" value={day} style={memberInput} disabled={!ready}
+        onChange={(change) => setDay(change.currentTarget.value)} />
+    </p>
+    {error && <p id={`${id}-error`} className={styles.recheck}>{error}</p>}
+    <p><button type="submit" className="button button-primary" style={memberButton} disabled={!ready}>Make my plan</button></p>
+  </form>;
+}
+
+function RecheckSession({ home, programme, ready, today, onGoal, onToggle }: {
+  home: HouseholdHomeState;
+  programme: ReturnType<typeof buildProgramme>;
+  ready: boolean;
+  today: string | null;
+  onGoal: (goal: RecheckGoal) => void;
+  onToggle: (id: ActionId) => void;
+}) {
+  const chosen = home.recheckGoals ?? [];
+  const items = recheckSession(home, programme);
+  return <section className={`card ${styles.session}`} aria-labelledby="family-recheck">
+    <h2 id="family-recheck">Recheck session</h2>
+    <p>Choose what to look at today. Each choice brings up one action from your plan.</p>
+    <div role="group" aria-labelledby="family-recheck-goals" className={styles.goals}>
+      <p id="family-recheck-goals"><strong>Look at</strong></p>
+      {RECHECK_GOAL_IDS.map((goal) => <label key={goal}>
+        <input type="checkbox" checked={chosen.includes(goal)} disabled={!ready} onChange={() => onGoal(goal)} />{" "}
+        {RECHECK_GOALS[goal]}
+      </label>)}
+    </div>
+    {chosen.length === 0 ? <p>Choose at least one thing to look at.</p>
+      : items.length === 0 ? <p>Nothing in your plan needs a recheck for these choices.</p>
+      : <ol>
+        {items.map((item) => <li className="card" key={item.id}>
+          <p><Link prefetch={false} href={item.href}>{item.title}</Link><br />{item.reason} {item.why}</p>
+          <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+            onClick={() => onToggle(item.id)}>Mark complete<span className="sr-only"> · {item.title}</span></button>
+        </li>)}
+      </ol>}
+    {chosen.length > 0 && today && <p>
+      <a download={`recheck-session-${today}.txt`}
+        href={`data:text/plain;charset=utf-8,${encodeURIComponent(recheckText(home, items, today))}`}>Download this session as a text file</a>
+      <br />The file is made in this browser. Nothing is sent anywhere.
+    </p>}
+  </section>;
 }

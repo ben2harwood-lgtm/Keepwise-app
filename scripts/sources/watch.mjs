@@ -188,7 +188,7 @@ function readJson(root, file, fallback) {
  * One watch run. `fetchPage(url)` resolves to { status, html } or throws. Returns the new state, the new rechecks
  * and a report; writes nothing itself.
  */
-export async function runWatch({ root = ROOT, fetchPage, today = new Date().toISOString().slice(0, 10), concurrency = 5 }) {
+export async function runWatch({ root = ROOT, fetchPage, now = new Date().toISOString(), today = now.slice(0, 10), concurrency = 5 }) {
   const sources = collectSources(root);
   const state = readJson(root, STATE, { sources: {} });
   const rechecks = readJson(root, RECHECKS, { rechecks: [] });
@@ -248,6 +248,7 @@ export async function runWatch({ root = ROOT, fetchPage, today = new Date().toIS
   // A first fetch gives us a baseline, but no comparison. A partial run cannot advance full coverage.
   const lastRun = {
     on: today,
+    at: now, // Tells apart two runs on one day (source-watch.yml).
     total: sources.size,
     firstRecorded: report.baseline.length,
     compared: report.unchanged + report.changed.length,
