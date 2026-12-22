@@ -12,6 +12,7 @@ import { Strength } from "../../../../components/research/Strength";
 import {
   AGE_NAMES, FILTER_AGES, LANES, figureLabel, getTopic, mainClaim, publicTopics, studyAges, themeName, topicDigest, topicHasPage, topicStudies,
 } from "../../../../lib/research/hub";
+import { approvedBrief } from "../../../../lib/research/briefs";
 import styles from "../../../../components/research/Hub.module.css";
 
 /** /research/topics/[topic]: one topic brief in the hub's fixed format (docs/research/HUB.md). */
@@ -34,7 +35,11 @@ export default async function TopicRoute({ params }: Props) {
   if (!topic || ("held" in topic && topic.held)) notFound();
   const studies = topicStudies(topic.id);
   const digest = topicDigest(topic.id);
-  const empty = !digest && !studies.length;
+  // A written brief shows only once Ben has approved every line of it (lib/research/briefs.ts).
+  const brief = digest ? undefined : approvedBrief(topic.id);
+  const summary = digest ?? brief;
+  const differ = digest?.differ?.text ?? brief?.differ?.text;
+  const empty = !summary && !studies.length;
   const figures = studies.flatMap((s) => s.claims.filter((c) => c.figure && c.id === s.keyClaim).map((c) => ({ c, s }))).slice(0, 4);
   const ages = FILTER_AGES.filter((a) => studies.some((s) => studyAges(s).includes(a)));
   const scope = "topic-studies";
@@ -42,8 +47,8 @@ export default async function TopicRoute({ params }: Props) {
     ["short", "The short answer"],
     ...(figures.length ? [["numbers", "In numbers"]] : []),
     ...(studies.length > 1 ? [["glance", "The evidence at a glance"]] : []),
-    ...(digest?.differ?.text ? [["differ", "Where findings differ"]] : []),
-    ...(digest ? [["for-you", "What it means for you"]] : []),
+    ...(differ ? [["differ", "Where findings differ"]] : []),
+    ...(summary ? [["for-you", "What it means for you"]] : []),
     ...(studies.length ? [["studies", "The studies"]] : []),
   ];
   const related = publicTopics().filter((t) => t.theme === topic.theme && t.id !== topic.id && topicHasPage(t.id));
@@ -67,7 +72,7 @@ export default async function TopicRoute({ params }: Props) {
             <div className={styles.main} id={scope}>
               <section id="short" className={styles.short} aria-labelledby="short-h">
                 <h2 id="short-h" className={styles.h2}>The short answer</h2>
-                {digest ? digest.answers.map((a) => (
+                {summary ? summary.answers.map((a) => (
                   <div key={a.heading} className={styles.answer}>
                     <div><h3>{a.heading}</h3><p className={styles.prose}>{a.text}</p></div>
                     <div className={styles.why}><Strength certainty={a.certainty} kind={a.kind} /><span>{a.why}</span></div>
@@ -79,8 +84,8 @@ export default async function TopicRoute({ params }: Props) {
                   </div>
                 ))}
                 {empty && <p className={styles.note}>No approved studies to show yet.</p>}
-                {!digest && !empty && <p className={styles.note}>A summary across these studies is being written. Until then, these are the main findings of the strongest studies we hold.</p>}
-                {digest && <p className={styles.note}>Applies to: {digest.appliesTo}</p>}
+                {!summary && !empty && <p className={styles.note}>A summary across these studies is being written. Until then, these are the main findings of the strongest studies we hold.</p>}
+                {summary && <p className={styles.note}>Applies to: {summary.appliesTo}</p>}
               </section>
 
               {figures.length > 0 && (
@@ -104,10 +109,10 @@ export default async function TopicRoute({ params }: Props) {
                 </section>
               )}
 
-              {digest?.differ?.text && (
+              {differ && (
                 <section id="differ" className={styles.section} aria-labelledby="differ-h">
                   <h2 id="differ-h" className={styles.h2}>Where findings differ</h2>
-                  <p className={styles.prose}>{digest.differ.text}</p>
+                  <p className={styles.prose}>{differ}</p>
                 </section>
               )}
 
@@ -116,6 +121,18 @@ export default async function TopicRoute({ params }: Props) {
                   <p className={styles.kicker}>What it means for your family</p>
                   <h2 id="for-you-h" className={styles.h2}>{digest.implication}</h2>
                   <Link className={styles.cta} href={`/research/${digest.slug}`}>Read the full summary and every source</Link>
+                </section>
+              )}
+
+              {brief && (
+                <section id="for-you" className={styles.forYou} aria-labelledby="for-you-h">
+                  <p className={styles.kicker}>What it means for your family</p>
+                  <h2 id="for-you-h" className={styles.h2}>{brief.forYou.text}</h2>
+                  <p className={styles.prose}>{brief.forYou.why}</p>
+                  <h3>What nobody can say yet</h3>
+                  <p className={styles.prose}>{brief.uncertainty}</p>
+                  <h3>What would change this summary</h3>
+                  <p className={styles.prose}>{brief.changeMind}</p>
                 </section>
               )}
 
