@@ -13,6 +13,7 @@ import { getEvidenceCards } from "../../lib/trust/evidence";
 import ResearchLibrary from "../../app/research/page";
 import { isOverdue } from "../../components/research/OverdueNotice";
 import { DigestView } from "../../components/research/DigestView";
+import { StudyCard } from "../../components/research/StudyCard";
 import DigestRoute from "../../app/research/[slug]/page";
 import TopicRoute, { generateStaticParams as topicParams } from "../../app/research/topics/[topic]/page";
 import { HELD_TOPICS } from "../../lib/research/topics";
@@ -240,6 +241,7 @@ describe("pages", () => {
 });
 
 describe("hub figures", () => {
+
   it("draws a share of a group to scale, but never a change or a ratio", async () => {
     const { figureScale } = await import("../../lib/research/hub");
     expect(figureScale({ value: 42, unit: "%", of: "use chatbots for schoolwork" })).toBe(42);

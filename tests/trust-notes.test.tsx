@@ -10,7 +10,7 @@ import Pricing from "../app/pricing/page";
 import Privacy from "../app/privacy/page";
 import Checkout from "../app/checkout/[tier]/page";
 import { getCurrentUser } from "../lib/access";
-import { claims } from "../content/claims/register.json";
+import { claims } from "../lib/trust/claims-slim.generated.json";
 import { configureTestSales } from "./setup/legal-sales";
 import { lintText } from "../lib/content-lint.mjs";
 

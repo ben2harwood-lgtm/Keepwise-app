@@ -76,6 +76,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/track-15-16-k2x7` (PR 325) | Team 11 Programmes and academy | Codex | 1 | Rounds 1 and 2. Keep the payments job refusal unconditional and distinguish app checkout from direct bank transfers for ages 15–16. Wording pending Ben |
 | `claude/academy-17-18-track-k3x7` (PR 327) | Team 11 Programmes and academy | Codex (repair) | 1 | Accept both independent bank-app checks and an agreed backup recovery number in the 17–18 practice rounds and printed answer keys |
 | `claude/lessons-accounts-backup-l2x` (PR 335) | Team 11 Programmes and academy | Codex repair | 1 | Adult password and recovery lessons. Clarify where to change the password and when the spare tablet needs the lost phone. Wording pending Ben. |
+| `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
@@ -138,6 +139,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
+| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly re-check bundle](YEARLY-RECHECK.md), dark behind `KEEPWISE_YEARLY_RECHECK`: in-app card and optional opt-in email. Claims CLM-1700 to CLM-1715 pending Ben |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
@@ -153,6 +155,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check merged dark (PR 43). Now: privacy guard also lists images and scripts loaded in code (`new Image()`, `el.src =`, `setAttribute("src")`); `scripts/gate/privacy-guard.mjs` is Team 1's file, changed with the coordinator's OK because Team 1's thread has finished |
 | `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check (Cloudflare family filter test sites, "in this browser on this network"), home network check (home Wi-Fi vs mobile data) and a dated router walkthrough, as a dark capability at `/library/x/browser-check`; spike record in `docs/device-checks/` |
 | `claude/project-thread-dp8tcb` | Team 11 Programmes and academy | Claude (Opus, cloud) | 2 | Household programmes, then academy age tracks |
+| `claude/kw-ask1` | Family Plus round 3 (KW-ASK1) | Claude | 2 | Ask KeepWise, sourced answers only: dark behind `ASK_KEEPWISE`, stub provider only, `lib/ask/**`, `app/ask/**`, `tests/ask/**`, `tests-db/ask.test.ts`, `supabase/migrations/kw_ask.sql` (local stack only), one `/ask` line in `middleware.ts`. See [docs/ASK-KEEPWISE.md](ASK-KEEPWISE.md) |
 | `claude/kw-security-headers` | Team 1 Gate and release (red-team B1) | Claude | 2 | Security headers on public pages: CSP, HSTS, frame protection, nosniff, Referrer-Policy, Permissions-Policy in `next.config.mjs` |
 | `claude/kw-entitlement` | Team 2 Money, account and legal | Claude | 2 | Inert Family Plus entitlement helper (`lib/entitlement/**`), reading membership state without changing billing |
 | `claude/kw-advlib` | Team 11 Programmes and academy | Claude | 2 | [Advanced library](ADVANCED-LIBRARY.md): teens, AI at work and grandparent tracks, dark behind `ADVANCED_LIBRARY_PREVIEW`, claims CLM-1600 to CLM-1635 pending Ben |

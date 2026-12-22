@@ -1,6 +1,6 @@
 import type { Guide } from "../../lib/guides";
 import { validDay } from "../../contracts/primitives";
-import { claims } from "../claims/register.json";
+import { claims } from "../../lib/trust/claims-slim.generated.json";
 
 // Drafts live outside the automatic MDX scan. Only publishedScamTexts feeds the public catalogue.
 const impersonation = {
