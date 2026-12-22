@@ -258,12 +258,6 @@
       "documents": "e3b0c44298fc1c14",
       "recordedOn": "2026-12-21"
     },
-    "https://pediatrics.jmir.org/2025/1/e70745": {
-      "fingerprint": "141cfc9842c4b0e3",
-      "figures": "e3b0c44298fc1c14",
-      "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
-    },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441": {
       "fingerprint": "f9857f8d0635da06",
       "figures": "8cd882a71fa53570",
@@ -329,6 +323,12 @@
       "figures": "8da8a855e218b8c7",
       "documents": "e3b0c44298fc1c14",
       "recordedOn": "2026-12-21"
+    },
+    "https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html": {
+      "fingerprint": "58d71a334af55a5c",
+      "figures": "e3b0c44298fc1c14",
+      "documents": "e3b0c44298fc1c14",
+      "recordedOn": "2026-12-22"
     },
     "https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html": {
       "fingerprint": "0191f8b155cdf0b9",
@@ -958,19 +958,13 @@
       "fingerprint": "49a4953efc5edd2a",
       "figures": "fbc77d6320bd0703",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "141cfc9842c4b0e3",
-      "pendingFigures": "e3b0c44298fc1c14",
-      "pendingDocuments": "e3b0c44298fc1c14"
+      "recordedOn": "2026-12-21"
     },
     "https://www.gov.scot/publications/scottish-crime-and-justice-survey-2024-25-main-findings/pages/fraud-and-computer-misuse/": {
       "fingerprint": "c62a8f3b46f5c7ab",
       "figures": "e86ddd8813d911f8",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21",
-      "pendingFingerprint": "141cfc9842c4b0e3",
-      "pendingFigures": "e3b0c44298fc1c14",
-      "pendingDocuments": "e3b0c44298fc1c14"
+      "recordedOn": "2026-12-21"
     },
     "https://www.gov.uk/government/consultations/growing-up-in-the-online-world-a-national-consultation/outcome/growing-up-in-the-online-world-government-response-july-2026": {
       "fingerprint": "0255980d8985ab8e",
@@ -1473,10 +1467,10 @@
   },
   "lastRun": {
     "on": "2026-12-22",
-    "at": "2026-12-22T18:44:16.694Z",
+    "at": "2026-12-22T19:11:17.207Z",
     "total": 308,
-    "firstRecorded": 0,
-    "compared": 236,
+    "firstRecorded": 1,
+    "compared": 239,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1592,17 +1586,17 @@
         ]
       },
       {
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
         "status": 0,
         "pages": [
-          "/trust/evidence/phones-out-of-bedrooms-at-night"
+          "source:SRC-02-NIST"
         ]
       },
       {
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795",
+        "url": "https://pediatrics.jmir.org/2025/1/e70745",
         "status": 0,
         "pages": [
-          "/trust/evidence/limit-in-game-spending"
+          "/research#src-zgambo-parent-interventions-2025"
         ]
       },
       {
@@ -1624,13 +1618,6 @@
         "status": 403,
         "pages": [
           "/trust/evidence/use-family-tools-together"
-        ]
-      },
-      {
-        "url": "https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html",
-        "status": 429,
-        "pages": [
-          "/trust/evidence/turn-on-two-step-verification"
         ]
       },
       {
@@ -1662,40 +1649,10 @@
         ]
       },
       {
-        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
-        "status": 403,
-        "pages": [
-          "source:SRC-01-CHILDLINE-CONTACT"
-        ]
-      },
-      {
         "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/getting-help/asking-adult-help/",
         "status": 403,
         "pages": [
           "source:SRC-01-CHILDLINE-ASK"
-        ]
-      },
-      {
-        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/",
-        "status": 403,
-        "pages": [
-          "/guides/deepfake-of-your-child"
-        ]
-      },
-      {
-        "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
-        "status": 403,
-        "pages": [
-          "/guides/cyberbullying",
-          "source:SRC-05-CHILDLINE-SUPPORT",
-          "source:SRC-10-CHILDLINE-BULLYING"
-        ]
-      },
-      {
-        "url": "https://www.childline.org.uk/info-advice/friends-relationships-sex/friends/helping-friend/",
-        "status": 403,
-        "pages": [
-          "source:SRC-01-CHILDLINE-FRIEND"
         ]
       },
       {
@@ -1996,6 +1953,13 @@
         "status": 403,
         "pages": [
           "/research#src-livingstone-stoilova-controls-2023"
+        ]
+      },
+      {
+        "url": "https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf",
+        "status": 0,
+        "pages": [
+          "source:SRC-03-UNESCO"
         ]
       }
     ],
