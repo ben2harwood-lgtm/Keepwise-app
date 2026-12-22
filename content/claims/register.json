@@ -40459,6 +40459,322 @@
       "fixedParts": []
     },
     {
+      "id": "CLM-3636",
+      "wording": "A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Large-type view",
+        "Open your large-type view",
+        "Open the view for"
+      ]
+    },
+    {
+      "id": "CLM-3637",
+      "wording": "Your large-type view. Keep it on your tablet or print it for the fridge.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Back to the map",
+        "Print it"
+      ]
+    },
+    {
+      "id": "CLM-3638",
+      "wording": "Show it on their tablet or print it for the fridge.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Large-type view for",
+        "On the map, you check with",
+        "On your map, they check with"
+      ]
+    },
+    {
+      "id": "CLM-3639",
+      "wording": "Write names and numbers on the printout by hand. We only record the day you practise.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3640",
+      "wording": "If a call, text or message feels wrong",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3641",
+      "wording": "Anyone real will wait while you check.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Stop."
+      ]
+    },
+    {
+      "id": "CLM-3642",
+      "wording": "Never share a code or a password, and never move money because someone asks.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Hang up, or don’t reply."
+      ]
+    },
+    {
+      "id": "CLM-3643",
+      "wording": "Ignore any number they give you, even if they sound right or know our word.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Call back on a number you already know."
+      ]
+    },
+    {
+      "id": "CLM-3644",
+      "wording": "Call the person below before you do anything. Nobody minds being asked.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Not sure? Ask first."
+      ]
+    },
+    {
+      "id": "CLM-3645",
+      "wording": "Callback practice",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Practised together on"
+      ]
+    },
+    {
+      "id": "CLM-3646",
+      "wording": "Numbers to write in by hand",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "I check with",
+        "Someone outside the household",
+        "Write a name and number here"
+      ]
+    },
+    {
+      "id": "CLM-3647",
+      "wording": "Our family word: ask them for it. Never say it first.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-3648",
+      "wording": "Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3649",
+      "wording": "Report a scam to Report Fraud (formerly Action Fraud) on 0300 123 2040 (England, Wales, NI). In Scotland, report to Police Scotland on 101.",
+      "sources": [
+        "components/household/RelativeView.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/RelativeView.tsx (and MapHome.tsx for the entry section); the view opens only when every row in the relative group is approved (lib/household/approval.mjs). Emergency lines reuse Ben's approved /first-hour and /emergency wording where it exists.",
+      "scope": "Relative's large-type view and printout on the household map. Adult-held.",
+      "owner": "KW-352/relative",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "editor": "Ben",
+      "editedOn": "2026-12-22",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-7600",
       "wording": "Rechecks and set-aside steps that come back in the next seven days, from the dates in your plan.",
       "sources": [
