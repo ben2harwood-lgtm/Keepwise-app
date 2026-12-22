@@ -10,6 +10,7 @@ import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
+import { APPLE_PAYWALL_PATH, appleIapEnabled, isIosStoreApp } from "./lib/apple-iap/config";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -32,12 +33,15 @@ export function middleware(request: NextRequest) {
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
+  // A7-1: the iPhone purchase screen exists only in the iPhone app with KEEPWISE_APPLE_IAP=1, preview included.
+  const applePaywall = request.nextUrl.pathname.replace(/\/+$/, "") === APPLE_PAYWALL_PATH;
   let response: NextResponse;
   if (storeAppPath && storeApp) response = notFound();
+  else if (applePaywall) response = appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent")) ? NextResponse.next() : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
-  if (learn || storeAppPath || (storeApp && response.status === 404)) {
+  if (learn || applePaywall || storeAppPath || (storeApp && response.status === 404)) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }

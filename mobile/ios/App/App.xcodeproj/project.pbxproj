@@ -23,6 +23,7 @@
 		57B06DA9EAAA1ED7A8AFC867 /* ShareDeliveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */; };
 		6CE6E5563C2B5DE5B02701D5 /* KeepWiseBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */; };
 		73B06983A5B04D9DB3EC9832 /* HouseholdLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF966711D6C4C88A93E10CE /* HouseholdLock.swift */; };
+		A7A1B2C3D4E5F60718293A4B /* AppleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */; };
 		75027DDDCD81F072ED454339 /* SharedInboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */; };
 		824A5EDD2E7D2FCDE9C43B0A /* CheckThis.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E80D2F009C4AA26F828CE955 /* CheckThis.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
@@ -66,6 +67,8 @@
 		5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeepWiseBridge.swift; sourceTree = "<group>"; };
+		A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppleStore.swift; sourceTree = "<group>"; };
+		A7A1B2C3D4E5F60718293A4D /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
 		3EF966711D6C4C88A93E10CE /* HouseholdLock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HouseholdLock.swift; sourceTree = "<group>"; };
 		027D96B9760A8CE59FD02446 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedInboxTests.swift; sourceTree = "<group>"; };
@@ -186,6 +189,8 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */,
 				3EF966711D6C4C88A93E10CE /* HouseholdLock.swift */,
+				A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */,
+				A7A1B2C3D4E5F60718293A4D /* Products.storekit */,
 				027D96B9760A8CE59FD02446 /* App.entitlements */,
 			);
 			path = App;
@@ -341,6 +346,7 @@
 				3607C0F781FE38781FF7F5CE /* SharedInbox.swift in Sources */,
 				6CE6E5563C2B5DE5B02701D5 /* KeepWiseBridge.swift in Sources */,
 				73B06983A5B04D9DB3EC9832 /* HouseholdLock.swift in Sources */,
+				A7A1B2C3D4E5F60718293A4B /* AppleStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -32,3 +32,7 @@ export function accountToken(id: string | null | undefined): string | null {
   return typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
     ? id.toLowerCase() : null;
 }
+
+/** The iPhone purchase screen (app only) and the one endpoint it sends signed transactions to (a stub until A7-3). */
+export const APPLE_PAYWALL_PATH = "/app/membership";
+export const APPLE_TRANSACTION_PATH = "/api/billing/apple/transaction";
