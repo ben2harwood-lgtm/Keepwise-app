@@ -5215,7 +5215,6 @@
       "wording": "US workers reported using AI across many occupations. In most occupations fewer than half said they used it.",
       "lines": [
         "Across many US occupations, workers reported using generative AI. In most occupations fewer than half reported using it.",
-        "One national survey, a working paper, at a moment of fast change.",
         "A working paper, not yet peer reviewed.",
         "AI use at work is changing quickly."
       ],
@@ -5742,7 +5741,7 @@
         "Older children trusted technological sources more than 3 to 4 year olds did.",
         "A meta-analysis of experiments, but results varied a lot between studies.",
         "Children trusted computers and search engines more than robots and voice assistants, relative to people.",
-        "Based on lab experiments, which may differ from everyday use.",
+        "Results varied a lot between studies. This pattern comes from comparing lab experiments, which may differ from everyday use.",
         "Lab experiments, mostly before generative AI chatbots.",
         "Results varied widely between studies."
       ],
@@ -5852,9 +5851,7 @@
       "wording": "University students were mostly positive about AI for learning, but worried about accuracy, privacy and their own development.",
       "lines": [
         "Students were generally positive about generative AI for personalised support, writing help and research.",
-        "One survey in one city.",
         "Students also raised concerns about accuracy, privacy, ethics and the effect on their personal development and careers.",
-        "Same survey.",
         "University students.",
         "Early in ChatGPT's spread."
       ],
@@ -7510,7 +7507,7 @@
       "lines": [
         "Combining people’s judgements with the model’s often improved accuracy when judging videos.",
         "Short videos with little context, in one study.",
-        "When the model was wrong, people sometimes changed a correct answer to match it.",
+        "After seeing the model’s prediction, people adjusted their confidence in 24% of trials and changed their answer in 12%, and overall accuracy rose from 66% to 73%. When the model was confidently wrong, accuracy fell sharply: on two political deepfakes, from 56% to 34% and from 70% to 55%.",
         "One study; shows a risk of over-trusting automated labels.",
         "Adults judged short clips with little context.",
         "MIT Media Lab member companies funded the research."
@@ -7915,7 +7912,6 @@
       "wording": "Most US teenagers surveyed had tried a chatbot. Nearly half of users reported at least one risk or harmful experience.",
       "lines": [
         "Among the surveyed teenagers, those aged 13 reported higher rates of most negative experiences.",
-        "One survey; group differences were tested, not explained.",
         "Teenagers described their own experiences.",
         "Agree what to do if a bot asks for private details. Stop the chat and show a trusted adult."
       ],
@@ -8560,7 +8556,7 @@
       "id": "CLM-1374",
       "wording": "In this test, adults often mistook altered videos for real ones. Researchers found no clear benefit from warnings or rewards.",
       "lines": [
-        "Adults often mistook altered videos for real ones. Researchers found no clear improvement in accuracy from warnings or rewards.",
+        "Adults judged 57.6% of videos correctly, only modestly better than guessing, and more often mistook altered videos for real ones than the reverse. Warnings and rewards brought no clear improvement.",
         "A pre-registered experiment, but 2021 deepfakes and one sample.",
         "The experiment involved 210 online recruits. Of these, 83.8% were UK citizens."
       ],
@@ -14525,7 +14521,7 @@
       "wording": "Short videos helped adults recognise manipulation techniques. A YouTube test also found better recognition soon afterwards.",
       "lines": [
         "Short videos improved recognition of manipulation techniques soon afterwards in six controlled trials and a YouTube test.",
-        "Six trials and a YouTube test found better short-term recognition in the populations tested.",
+        "Read from the abstract only. One research team's trials, funded by Google Jigsaw, measured recognition soon after the videos.",
         "The controlled trials also found improvements in judging trustworthiness and making sharing choices. The YouTube result concerns recognition only.",
         "Google Jigsaw funded and helped conduct the research."
       ],
