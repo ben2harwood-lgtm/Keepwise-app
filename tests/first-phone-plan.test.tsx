@@ -10,6 +10,7 @@ vi.mock("../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => false) }));
 import { canAccessLibrary } from "../lib/guard";
 import StartPage from "../app/start/page";
 import PlanPage, * as planModule from "../app/plan/page";
+import * as planComponents from "../components/FirstPhonePlan";
 import {
   DEVICE_ONLY_LINE,
   FirstPhoneQuestionsView,
@@ -602,6 +603,22 @@ describe("KW-A2 /plan", () => {
     expect(questions[0]).toContain('class="group-target:hidden">Start your first-phone plan</span>');
     expect(questions[0]).toContain('class="hidden group-target:inline">No first-phone plan on this device yet</span>');
     expect(headings(plan).map((heading) => text(heading).trim())).toEqual(["Before you hand it over"]);
+  });
+
+  it.each(["r0m", "r1"])("%s respects checkout availability once saved answers load", async (release) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const saved = vi.spyOn(planComponents, "FirstPhonePlan").mockImplementation(({ facts, ...props }) =>
+      <FirstPhonePlanView {...props} plan={assemblePlan(facts, good)} />);
+    try {
+      const html = renderToStaticMarkup(await PlanPage());
+      expect(html).toContain("data-boundary");
+      if (release === "r0m") {
+        expect(html).not.toMatch(/href="\/checkout\/|£/);
+        expect(saved.mock.calls[0][0].children).toBeFalsy();
+      } else {
+        expect(html).toContain('href="/checkout/system"');
+      }
+    } finally { saved.mockRestore(); vi.unstubAllEnvs(); }
   });
 
   it("with no saved answers the page shows no plan, only the way to /start", async () => {

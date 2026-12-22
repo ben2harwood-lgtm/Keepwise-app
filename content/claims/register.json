@@ -19772,6 +19772,421 @@
       "withdrawWhen": "The linked page, setting or source changes, or Ben withdraws the outreach or post."
     },
     {
+      "id": "CLM-5501",
+      "wording": "Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Approved with its lead-in: Been invited? Use your Founding Families code. lib/release.ts salesShown() is false in the members release; tests/r0m-no-purchase-offers.test.tsx.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5502",
+      "wording": "Your free year has ended. Membership can’t be bought here at the moment.",
+      "sources": [
+        "components/LibraryLocked.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "components/LibraryLocked.tsx shows it only when an adult's access has ended in the members release.",
+      "scope": "Members release (r0m) only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5503",
+      "wording": "A free year of KeepWise Family, from Ben, for the families who help shape it.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "supabase/migrations/kw_founding_families.sql grants 12 months with no payment row; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only. Closed unless FOUNDING_FAMILIES=1.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5504",
+      "wording": "It ends by itself and will never charge you.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding",
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "Approved with its lead-in: Your Family membership is free until the date shown. kw_founding_grants holds no card, price or renewal; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5505",
+      "wording": "Your code is in the message Ben sent you. It works once.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding refuses a second use; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5506",
+      "wording": "Free Family membership for 12 months, starting the moment you use your code. No card, no payment, nothing to cancel.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Redeeming starts a 12-month window and takes no payment; tests-db/founding.test.ts.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5507",
+      "wording": "It covers your household: adults you link to your KeepWise household get the same free year while they stay linked.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kws_household_window covers linked adults while they stay linked; tests-db/founding.test.ts (household flow).",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5508",
+      "wording": "It ends by itself after 12 months and never turns into a charge. Buying afterwards is your choice, and we’ll tell you before it ends.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "The grant has no renewal. The reminder before the end is NOT built yet: build it, or Ben emails by hand, before the first free year ends.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5509",
+      "wording": "We’d love honest feedback: three short check-ins at about 2, 6 and 12 weeks. You don’t have to say anything nice.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own check-in plan for Founding Families. Nothing in the product enforces it.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5510",
+      "wording": "Quotes are optional. We only use your words with your OK, we’ll say you had a free membership, and you can take it back.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Ben's own undertaking. Any quote needs the person's written OK on file before use.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5511",
+      "wording": "No one is paid and nobody has to promote anything. You can stop at any time by emailing hello@keepwise.uk.",
+      "sources": [
+        "lib/billing/founding.ts"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "No reward or promotion duty exists. Revoke with scripts/founding-codes.mjs.",
+      "scope": "Signed-in invitees only.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5512",
+      "wording": "This invitation page isn’t open. If Ben invited you, he’ll tell you when it is.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "app/founding/page.tsx shows it while FOUNDING_FAMILIES is unset; tests/founding-page.test.tsx.",
+      "scope": "Anyone who opens the page before invitations are switched on.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-21",
+      "withdrawWhen": "The page, terms or how the free year works changes, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5513",
+      "wording": "Each code works once, for one account, and stops working after 60 days.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "kw_redeem_founding clears the code on use and allows one grant per adult; expires_at is 60 days after it was made.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5514",
+      "wording": "If yours has already been used, email hello@keepwise.uk.",
+      "sources": [
+        "app/founding/page.tsx"
+      ],
+      "surfaces": [
+        "/founding"
+      ],
+      "kind": "access",
+      "evidence": "Shown only when the database refuses the code; tests/founding-route.test.ts.",
+      "scope": "The message when a code is refused.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5515",
+      "wording": "We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.",
+      "sources": [
+        "docs/notices/NOTICES.md"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/notices/schedule.ts builds the line from the windows the daily job uses; kwn_due_renewals and tests/notices/schedule.test.ts. The law asks for the period: DMCC Act 2024 s259(3) and Sch 23 para 10.",
+      "scope": "Yearly plans, on the terms, pricing, checkout, account and email pages and in the confirmation email.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5516",
+      "wording": "When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kw_founding_families.sql lists every column kept.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Your free year.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5517",
+      "wording": "We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Feedback.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5518",
+      "wording": "We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. Ben asks before using any quote.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: Quotes.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5519",
+      "wording": "We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "kws_account_due counts the free year; recipient_id is cleared when the account is deleted. Ben deletes feedback by hand.",
+      "scope": "Shown once invitations have opened, and after they stop (FOUNDING_FAMILIES=1 or closed). Heading: How long.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5520",
+      "wording": "When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/request/route.ts refuses a request without the tick and stores nothing about it.",
+      "scope": "Everyone with an account. Replaces a line that said the tick was kept.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5521",
+      "wording": "Your account page lets you download your email address, any purchase details and any free-year record.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "Shown once Founding Families invitations have opened.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5522",
+      "wording": "If you have used a Founding Families invitation, it also includes your free-year record.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts; tests/account-export.test.ts.",
+      "scope": "The account download description.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
+      "id": "CLM-5530",
+      "wording": "If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "FOUNDING_TERMS in lib/billing/founding.ts. The emails are sent by Ben by hand.",
+      "scope": "Emails we send, once Founding Families invitations have opened.",
+      "owner": "KW-R0M",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-22",
+      "withdrawWhen": "The page, terms, records kept or reminder windows change, or Ben withdraws sign-off."
+    },
+    {
       "id": "CLM-3421",
       "wording": "App stores now list AI chat apps alongside the games.",
       "sources": [

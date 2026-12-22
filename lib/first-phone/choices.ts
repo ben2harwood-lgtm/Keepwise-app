@@ -95,7 +95,7 @@ export function serialiseChoices(choices: FirstPhoneChoices): string {
   return JSON.stringify({ ageBand, childPhone, parentPhone, apps }, null, 2);
 }
 
-/** Reads an answers file (or the saved answers). Same rules as `parseChoices`; null for anything else. */
+/** Reads an answers file. Same rules as `parseChoices`; null for anything else. */
 export function parseAnswersFile(text: unknown): FirstPhoneChoices | null {
   if (typeof text !== "string" || text.length > MAX_ANSWERS_FILE_CHARS) return null;
   try {
@@ -103,4 +103,11 @@ export function parseAnswersFile(text: unknown): FirstPhoneChoices | null {
   } catch {
     return null;
   }
+}
+
+/** Only browser records carry the opt-in. An exported file never grants it. */
+export function serialiseKeptChoices(choices: FirstPhoneChoices): string {
+  const checked = parseChoices(choices);
+  if (!checked) throw new Error("Invalid saved choices");
+  return JSON.stringify({ keep: true, choices: checked });
 }

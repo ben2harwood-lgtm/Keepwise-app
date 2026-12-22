@@ -12,6 +12,19 @@ describe("KW-A8 locked library view", () => {
   const signedOut = renderToStaticMarkup(<LibraryLockedView email={null} />);
   const signedIn = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" />);
 
+  it("r0m keeps sign-in, account and safety links without selling or renewing", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    try {
+      const guest = renderToStaticMarkup(<LibraryLockedView email={null} />);
+      const adult = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" />);
+      const expired = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="ended" />);
+      expect(guest).toContain('href="/sign-in?next=/library"');
+      expect(adult).toContain('href="/account"');
+      for (const html of [guest, adult]) expect(html).toContain(offer.boundary);
+      expect(guest + adult + expired).not.toMatch(/href="\/checkout\/|£/);
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it("signed out: a sign-in link and the buy box", () => {
     expect(signedOut).toContain('href="/sign-in?next=/library"');
     expect(signedOut.match(/data-buy-box/g)).toHaveLength(1);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { interestReady, plusCopy, showPlusPanel, withdrawalCopy } from "../../lib/plus-interest";
 import { PlusInterest } from "./PlusInterest";
+import { registerInterest, withdrawInterest } from "./plus-actions";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
@@ -103,10 +104,10 @@ export default async function PricingPage() {
                 <li>{plusCopy.circle}</li>
                 <li>{plusCopy.cards}</li>
               </ul>
-              <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} />
+              <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} actions={{ register: registerInterest, withdraw: withdrawInterest }} />
             </div>
           </section>
-        ) : withdrawal && <PlusInterest withdrawal={withdrawal} />}
+        ) : withdrawal && <PlusInterest withdrawal={withdrawal} actions={{ register: registerInterest, withdraw: withdrawInterest }} />}
       </main>
       <SiteFooter />
     </>

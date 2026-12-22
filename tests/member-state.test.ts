@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getCourses, getTools, getConversations, getMemberSchema } from "../lib/member/content";
 import { MEMBER_KEY, emptyBackup, parseMember, parseBackupFile, parseBackup, parsePhoneProgress, toolDefaults, validField } from "../lib/member/state";
-import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../lib/first-phone/progress";
 import { readBackup, restoreBackup } from "../lib/member/browser";
@@ -80,23 +80,48 @@ describe("actual existing storage contracts", () => {
     storage = { getItem: vi.fn((key: string) => store.get(key) ?? null), setItem: vi.fn((key: string, value: string) => { store.set(key, value); }), removeItem: vi.fn((key: string) => { store.delete(key); }) };
     vi.stubGlobal("window", { localStorage: storage });
   });
-  it("restores and reads exactly three browser keys without a network request", () => {
+  it("restores a household download for this visit without carrying consent into the replacement", async () => {
+    setAnswers(filled().choices);
+    const backup = readBackup(schema);
+    restoreBackup(backup, schema);
+    expect(readBackup(schema)).toEqual(backup);
+    expect(store.has(STORAGE_KEY)).toBe(false);
+    expect(answersKept()).toBe(false);
+    setAnswers(filled().choices, true);
+    const replacement = filled();
+    replacement.choices!.childPhone = "iphone";
+    restoreBackup(replacement, schema);
+    expect(readAnswers()).toEqual(replacement.choices);
+    expect(answersKept()).toBe(false);
+    expect(store.has(STORAGE_KEY)).toBe(false);
+    vi.resetModules();
+    expect((await import("../lib/first-phone/browser")).readAnswers()).toBeNull();
+  });
+  it("writes only progress and member data on restore, and the third key only on opt-in", () => {
     restoreBackup(filled(), schema);
+    expect([...store.keys()].sort()).toEqual([MEMBER_KEY, PROGRESS_KEY].sort());
+    expect(readBackup(schema)).toEqual(filled());
+    setAnswers(readAnswers(), true);
     expect([...store.keys()].sort()).toEqual([MEMBER_KEY, STORAGE_KEY, PROGRESS_KEY].sort());
     expect(readBackup(schema)).toEqual(filled());
     expect(storage.setItem).toHaveBeenCalledTimes(3);
   });
   it("does not change existing bytes for an invalid backup", () => {
-    restoreBackup(filled(), schema); const before = new Map(store);
+    restoreBackup(filled(), schema);
+    setAnswers(readAnswers(), true);
+    const before = new Map(store);
     const bad = filled(); bad.progress.completed.name = "fictional";
     expect(() => restoreBackup(bad, schema)).toThrow(); expect(store).toEqual(before);
   });
   it("restores prior bytes if any write fails", () => {
-    restoreBackup(filled(), schema); const before = new Map(store);
+    restoreBackup(filled(), schema);
+    setAnswers(readAnswers(), true);
+    const before = new Map(store);
     const originalSet = storage.setItem.getMockImplementation()!;
     storage.setItem.mockImplementationOnce(originalSet).mockImplementationOnce(() => { throw new Error("quota"); });
     expect(() => restoreBackup(emptyBackup(), schema)).toThrow("quota");
     expect(store).toEqual(before);
+    expect(answersKept()).toBe(true);
   });
   it("removes temporary first-phone answers on household clear or replacement", () => {
     setAnswers(filled().choices);

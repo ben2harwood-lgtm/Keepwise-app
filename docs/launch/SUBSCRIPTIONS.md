@@ -5,7 +5,7 @@ Ben approved the prices on 13 December 2026. Family Plus is annual only. Public 
 
 **AI review until revenue; solicitor review after revenue (Ben, 13 Dec)**
 
-Use **1 January 2027** as the published implementation date for new subscription contracts. Keep the original contract date for renewals. Before sign-off, verify the separate commencement instrument for the relevant Act provisions, including sections 254, 256 and 264. The supplied AI reviews leave that check open.
+The rules apply to subscription contracts made from **1 January 2027** ([SI 2026/1365](https://www.legislation.gov.uk/uksi/2026/1365/made) starts the Act's rules and [SI 2026/1275](https://www.legislation.gov.uk/uksi/2026/1275/made) adds the cancellation rules, final guidance published 10 December 2026). Keep the original contract date for renewals.
 
 | Plan | ID | First payment and renewal | Test price setting | Stripe lookup key |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Three further P2 holds need PostgreSQL verification and independent Tier 2 revie
 
 ## The law we build to from day one
 
-The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:
+The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) apply to contracts made from 1 January 2027. We build to them now:
 
 1. **Before payment**, the checkout shows clearly:
    - that the membership renews automatically
@@ -102,7 +102,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - how to cancel
 2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
    - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both annual plans.
-   - Monthly plans get a reminder every six months.
+   - Monthly plans get a reminder before the last payment in each six months from the contract (s258): every sixth renewal.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
 4. **Fresh cooling-off after a yearly renewal (s264–266).**
    - **Deadline.** The period runs to the end of the 14th day beginning with the day after renewal, counted on the UK calendar (Europe/London). It is modelled separately from our commercial "14 days from payment" refund, and a request is accepted if either one applies.
@@ -151,9 +151,9 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
 ## Renewal reminder emails
 
-KeepWise sends both reminders via the daily notices job. We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
+KeepWise sends both reminders via the daily notices job. We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
-Monthly Family reminders run in the seven days before renewal, with a 175-day gap between delivered reminders.
+Monthly Family reminders run in the seven days before every sixth renewal payment, counted from the contract.
 
 Use the UK payment day, never a common start date. These examples follow `firstRenewal` (365 UK days)
 and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
@@ -310,3 +310,11 @@ Company details for the Worker build settings: FRM SYSTEMS LTD, company number 1
 Stripe live keys and the live webhook stay for the readiness review, never earlier.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
+
+## Membership holds recorded with the invoice-window fix (18 Dec 2026)
+
+PR 154 fixes the five earlier holds (R0 email transfer, unpaid terms, first-phone opt-in, renewal order, refund deadline). The renewal window now comes only from verified paid invoices. Neon's reviews of 18 Dec left these items open. Payments stay off until the 8 Jan review, and the first must be fixed before any one-off purchase is sold, and the others are safe to accept at launch:
+
+1. **Manual purchase plus a redeemed gift year.** A one-off (non-subscription) purchase that also has gift cover takes its renewal window (`canRenew`) from the gift-extended end date. No one-off non-gift memberships are on sale, so this cannot happen at launch. Fix before any one-off purchase is sold: use the purchase's own period end, not the gift-extended end.
+2. **A stale `past_due` stays shown after the renewal is paid.** We cannot tell a stale `past_due` from a fresh one from our invoice list alone, so a `past_due` subscription always shows the failed-payment state with End now until Stripe's status read clears it (the same as before PR 154). The better display needs a stored `pastDueSince` (or failing invoice id) set on `invoice.payment_failed` and cleared on leaving `past_due`, plus a schema change. Not needed for launch.
+3. **Receipt text after a lagging payments read.** If the invoice list lags behind the access window, the account page can say access has ended while library access is still open. Access itself is decided separately in `lib/access.ts`.

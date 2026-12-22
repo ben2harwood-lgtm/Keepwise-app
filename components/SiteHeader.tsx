@@ -8,17 +8,18 @@ import { salesShown, servedPath } from "../lib/release";
  * token, so the final brand name drops in via env without touching this file.
  */
 function NavigationLinks() {
-  // R0 (lib/release.ts): no pricing, library or account links on the free-only site.
   const sales = salesShown();
+  const library = servedPath("/library");
+  const account = servedPath("/account");
   const about = servedPath("/about");
   return (
     <>
       <Link href="/">Home</Link>
       <Link href="/what-you-get">What you get</Link>
       {sales && <Link href="/pricing" data-kw-buy="">Pricing</Link>}
-      {sales && <Link href="/library">Library</Link>}
+      {library && <Link href={library}>Library</Link>}
       <Link href="/checklist">Free checklist</Link>
-      {sales && <Link href="/account">Your account</Link>}
+      {account && <Link href={account}>Your account</Link>}
       {about && <Link href={about}>About</Link>}
       <Link href="/emergency">Emergency</Link>
       <Link className="button button-primary" href="/start">

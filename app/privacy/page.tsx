@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { foundingDisclosed } from "../../lib/billing/founding";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
@@ -53,7 +54,7 @@ export default async function PrivacyPage() {
             </section>
             <section>
               <h2>Your rights.</h2>
-              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server's list and signs you out, but it does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there. The shared plan stays for any other approved adults."} You can complain to the Information Commissioner&apos;s Office (ico.org.uk) if you are unhappy with how we handle it.{email && ` Email ${email}.`}</p>
+              <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server's list and signs you out, but it does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there. The shared plan stays for any other approved adults."} You can complain to the Information Commissioner&apos;s Office (ico.org.uk) if you are unhappy with how we handle it.{email && ` Email ${email}.`}</p>
             </section>
             <section id="children">
               <h2>For children: {course ? "the family course and the guides" : "reading the guides"}.</h2>
@@ -121,9 +122,9 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <li>Your email address, so you can sign in.</li>
           <li>When your account was made and when you last signed in.</li>
           {membership && <li>Your purchase and membership: each payment&apos;s amount and date, the payment provider&apos;s reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.</li>}
-          <li>That you ticked &quot;I am an adult signing in to my own account&quot;.</li>
           <li>{checked ? <>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks.</> : "When you open a page, we receive your internet address and the page address at the time of the request."}</li>
         </ul>
+        <p>When you ask for a sign-in code, you tick a box to say you are an adult signing in to your own account. We don’t send a code without it, and we don’t keep a record of the tick.</p>
       </section>
       {membership && checked && <section>
         <h2>What we get from Stripe.</h2>
@@ -151,6 +152,13 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <p><strong>On your device.</strong> Your browser keeps its own key, the household key, reference numbers for the household and the browser, version numbers, the last copy it shared and which person on the household map you are, in this site&apos;s storage. Stopping sharing on this browser removes the keys when it reports success, and removes the plan only if you tick “Also remove the household plan from this browser” and it reports the plan as removed. Clearing this site&apos;s data removes everything. Leaving from another device or deleting your account does not: on a shared computer, clear this site&apos;s data there too.</p>
         <p><strong>Why we hold it.</strong> To share the plan between the adults who asked for it, and to check household membership so that approved adults in a member&apos;s household can use the member library while that membership lasts. They see that their access comes from a membership in the household and when it runs until, but not whose it is. For the adult whose membership it is, this is part of our contract. For the other adults, it is our legitimate interest in giving them the sharing and access they asked for, which they can end at any time by leaving. The request count is our legitimate interest in keeping sharing reliable and stopping misuse.</p>
       </section>}
+      {foundingDisclosed() && <section id="founding-families">
+        <h2>If you join as a Founding Family.</h2>
+        <p><strong>Your free year.</strong> When you use an invitation code, we record that your account used one, when you used it and when your free year ends. If we end it early, we record that date too. A code can carry a short note, such as which batch of invitations it came from. We don’t put names in it. We keep unused codes only in a scrambled form. We use this to give you the free year under our contract with you.</p>
+        <p><strong>Feedback.</strong> We email you for feedback about 2, 6 and 12 weeks after you start, and to tell you before your free year ends. Replying is optional and doesn’t affect your free year. We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. To stop the feedback emails, email hello@keepwise.uk.</p>
+        <p><strong>Quotes.</strong> We only quote you with your consent, and we say you had a free membership. You can take your consent back at any time by emailing hello@keepwise.uk, and we will stop using the quote.</p>
+        <p><strong>How long.</strong> We keep the free-year record with your account, and count your free year as a membership when we work out how long to keep the account (see below). If your account is deleted, we keep the dates and the note, with nothing that links them to you. We delete your feedback 24 months after your free year ends, or sooner if you ask.</p>
+      </section>}
       <section>
         <h2>About children.</h2>
         <p>The first-phone questions do not ask for a child&apos;s name, date of birth, school, photos, messages or account names.{course && " The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them."}</p>
@@ -162,6 +170,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>
         </> : <p>We email you a code to sign in.</p>}
+        {foundingDisclosed() && <p>If you join as a Founding Family, we also email you for feedback and to tell you before your free year ends.</p>}
       </section>
       <section>
         <h2>Cookies.</h2>

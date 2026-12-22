@@ -2,7 +2,11 @@
 
 import React, { useEffect, useRef, useState, type FormEventHandler } from "react";
 import type { plusCopy } from "../../lib/plus-interest";
-import { registerInterest, withdrawInterest } from "./plus-actions";
+import type { registerInterest, withdrawInterest } from "./plus-actions";
+
+// The page passes the server actions in. Importing them here would compile a second
+// copy of the claims register into the client-action bundle and break the Worker budget.
+type Actions = { register: typeof registerInterest; withdraw: typeof withdrawInterest };
 
 type Copy = typeof plusCopy;
 type Withdrawal = Pick<Copy, "withdraw" | "withdrawn" | "error">;
@@ -28,7 +32,7 @@ export function PlusForm({ copy, onSubmit, busy }: {
   );
 }
 
-export function PlusInterest({ copy, withdrawal }: { copy?: Copy; withdrawal: Withdrawal }) {
+export function PlusInterest({ copy, withdrawal, actions }: { copy?: Copy; withdrawal: Withdrawal; actions: Actions }) {
   const withdraw = useRef<HTMLButtonElement>(null);
   const [adult, setAdult] = useState(false);
   const [token, setToken] = useState("");
@@ -50,13 +54,13 @@ export function PlusInterest({ copy, withdrawal }: { copy?: Copy; withdrawal: Wi
     setMessage("");
     try {
       if (form && copy) {
-        const receipt = await registerInterest(form);
+        const receipt = await actions.register(form);
         if (!receipt) throw new Error();
         setToken(receipt);
         history.replaceState(history.state, "", `#plus-withdraw=${receipt}`);
         setMessage(copy.receipt);
       } else {
-        if (!await withdrawInterest(token)) throw new Error();
+        if (!await actions.withdraw(token)) throw new Error();
         setToken("");
         setAdult(false);
         history.replaceState(history.state, "", location.pathname);
