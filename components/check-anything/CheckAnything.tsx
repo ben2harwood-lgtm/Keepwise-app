@@ -35,7 +35,7 @@ export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: 
   },
 };
 
-const TEXT_ISSUES: Record<string, string> = {
+export const TEXT_ISSUES: Record<string, string> = {
   "empty-input": "Paste or type the message first.",
   "input-too-long": "That's longer than we can check. Paste the part that asks you to do something.",
   "disguised-text": "This message uses look-alike, hidden or reversed characters. Scammers use them to slip past checks, so treat it with care and check it another way.",
@@ -49,14 +49,14 @@ const TEXT_ISSUES: Record<string, string> = {
   "screenshot-partly-read": "We could only read part of the picture. Check the words above, or paste the message instead.",
 };
 
-const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string> = {
+export const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string> = {
   "too-large": "That picture is too big. Try a screenshot of just the message.",
   "unsupported-image": "Choose a PNG or JPEG screenshot.",
   "unreadable-image": "I could not read this. Try another screenshot or type the message below.",
   "reader-unavailable": "The reader didn't load. Check you're online for the first use, or paste the message instead.",
 };
 
-const LINK_COPY: Record<string, (link: LinkResult) => string> = {
+export const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   "redirects-elsewhere": () => "Passes you on to a different website than the one it starts with.",
   "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.`,
   "brand-lookalike": (l) => `Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.`,
@@ -68,7 +68,7 @@ const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.`,
   "not-encrypted": () => "Isn't a secure (https) address.",
   "unusual-port": () => "Uses an unusual technical setting (a port number).",
-  "risky-host-words": () => "The address is made of words scam sites often use, like \u201cverify\u201d, \u201crefund\u201d or \u201credelivery\u201d.",
+  "risky-host-words": () => "The address is made of words scam sites often use, like “verify”, “refund” or “redelivery”.",
   "cheap-domain-ending": () => "The address ends in a cheap ending that throwaway scam sites often use.",
   "user-hosted": () => "Is on a site where anyone can make a page, so the address doesn't show who made it.",
   "hidden-characters": () => "Has hidden characters or backslashes in it, a trick to slip past checks.",
@@ -76,7 +76,7 @@ const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   official: (l) => `This is ${l.brand}'s own web address. Scam messages sometimes link to real sites too, so if it asks you to do something, open the ${l.brand} app or type their website yourself.`,
 };
 
-const SIGNAL_COPY: Record<SignalId, string> = {
+export const SIGNAL_COPY: Record<SignalId, string> = {
   "gift-card-or-crypto": "Mentions gift cards or crypto. Genuine organisations don't ask to be paid this way.",
   "family-new-number": "Sounds like someone you know on a new number. Call them on the number you've always had.",
   pressure: "Tries to rush you. Taking a few minutes to check is always fine.",
@@ -436,13 +436,22 @@ function messageScope({ textIssue, links, coverage, signals }: CheckOutcome) {
   return "The words in the message.";
 }
 
+/** The "Do this now" line for a message, by what the check found. Each one is registered (tests/check-anything/claims-coverage.test.tsx). */
+export const MESSAGE_ACTIONS = {
+  adult: "Do not reply or meet them. Show this to an adult you trust.",
+  image: "Do not reply. Tell someone you trust.",
+  family: "Call them on the number you've always had.",
+  bank: "Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you.",
+  link: "Open the app yourself or type the web address you already know.",
+} as const;
+
 function messageAction({ textIssue, signals, links }: CheckOutcome) {
   const has = (id: SignalId) => signals.some((signal) => signal.id === id);
-  if (has("adult-approach")) return "Do not reply or meet them. Show this to an adult you trust.";
-  if (has("image-threat") || has("asks-for-images")) return "Do not reply. Tell someone you trust.";
-  if (has("family-new-number")) return "Call them on the number you've always had.";
-  if (has("payment-alert") || has("safe-account")) return "Call your bank on the number on your card or statement, or dial 159 yourself. 159 will never call you.";
-  if (links.length) return "Open the app yourself or type the web address you already know.";
+  if (has("adult-approach")) return MESSAGE_ACTIONS.adult;
+  if (has("image-threat") || has("asks-for-images")) return MESSAGE_ACTIONS.image;
+  if (has("family-new-number")) return MESSAGE_ACTIONS.family;
+  if (has("payment-alert") || has("safe-account")) return MESSAGE_ACTIONS.bank;
+  if (links.length) return MESSAGE_ACTIONS.link;
   if (textIssue === "empty-input") return TEXT_ISSUES[textIssue];
   return MESSAGE_NEXT_STEP;
 }
@@ -508,7 +517,7 @@ export function MessageResult({ outcome, text, headingRef }: {
   );
 }
 
-function NextSteps({ actions, family }: { actions: string[]; family: boolean }) {
+export function NextSteps({ actions, family }: { actions: string[]; family: boolean }) {
   return (
     <>
       <h3 className={styles.h3}>What to do now</h3>
