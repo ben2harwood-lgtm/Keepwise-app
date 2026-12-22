@@ -294,7 +294,7 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("not monitoring software, not emergency help");
     expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.text).toContain(`What you have bought: ${MEMBERSHIP_INCLUDES}`);
-    expect(r.text).toContain("about 30 days and again about 7 days before each renewal");
+    expect(r.text).toContain("between 30 and 8 days before each renewal, and again in the 7 days before it");
     expect(r.text).not.toContain("reached you after the day you paid");
     expect(r.text).not.toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     expect(r.html).not.toMatch(/<img|utm_/);
@@ -490,7 +490,7 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] },
+function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] },
   onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
@@ -507,6 +507,8 @@ function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown
       onClaim?.();
       return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: "2027-12-20T07:00:00Z" }], error: null };
     }
+    if (name === "kwn_note_missed") return { data: due.missed ?? [], error: null };
+    if (name === "kwn_missed_alerted") return { data: 1, error: null };
     if (name === "kwn_finish") return { data: null, error: null };
     return { data: null, error: { message: "unknown" } };
   } };
@@ -682,7 +684,7 @@ describe("notices job", () => {
     const report = await runNotices(db, { name: "outbox", send }, { ...options, dryRun: true });
     expect(report.due.renewal_late).toBe(1);
     expect(calls.find(c => c.name === "kwn_due_renewals")?.args).toMatchObject({
-      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays, monthly_gap_days: DEFAULT_WINDOWS.monthlyGapDays,
+      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays,
     });
     expect(send).not.toHaveBeenCalled();
     expect(calls.some((c) => c.name === "kwn_claim")).toBe(false);
@@ -729,6 +731,53 @@ describe("notices job", () => {
       expect(report.exceptions).toEqual(renewals.slice(90).map(({ key }) =>
         ({ key, kind: "renewal_late", reason: "capped", lastSafeDay: "2027-12-20" })));
       expect(alert.mock.calls).toEqual([["notice_deadline_exceptions", 210]]);
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
+  });
+  it("a batch limits one run and leaves the rest due, without spending the day's budget on them", async () => {
+    const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2), renewalRow(3)] });
+    const send = vi.fn(async (m: EmailMessage) => ({ id: m.idempotencyKey }));
+    const report = await runNotices(db, { name: "outbox", send }, { ...options, batch: 2 });
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(calls.filter((c) => c.name === "kwn_claim")).toHaveLength(2);
+    expect(report.skipped).toMatchObject({ batched: 1, capped: 0 });
+    expect(report.backlog.renewal_late).toBe(1);
+  });
+  it("emails support about failed and missed reminders when asked, with keys only, and retries a failed alert", async () => {
+    const missed = [{ kind: "renewal_late", key: "sub9:20271201T000000", renewed_at: "2027-12-01T00:00:00Z" }];
+    const { db, calls } = fakeDb({ support: [{ kind: "renewal_early", unresolved: 2 }], missed });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(database, "getDb").mockReturnValue(db);
+    let down = true; const sent: EmailMessage[] = [];
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue({ name: "outbox", async send(m) {
+      if (down) throw new SendFailed("status_503", true);
+      sent.push(m); return { id: m.idempotencyKey };
+    } });
+    vi.stubEnv("NOTICES_JOB_SECRET", SECRET);
+    vi.stubEnv("APP_URL", options.origin);
+    const run = (body: object) => runScheduledNotices(new Request(`${options.origin}/api/ops/notices`, {
+      method: "POST", headers: { Authorization: `Bearer ${SECRET}` }, body: JSON.stringify(body),
+    }));
+    const told = () => calls.filter((c) => c.name === "kwn_missed_alerted");
+    try {
+      // Not asked: nothing recorded or sent beyond the ordinary run.
+      expect((await run({ mode: "send" })).status).toBe(200);
+      expect(calls.some((c) => c.name === "kwn_note_missed")).toBe(false);
+      const failed = await run({ mode: "send", alert: true });
+      expect([failed.status, (await failed.json()).alerted]).toEqual([502, "failed"]);
+      expect(told()).toHaveLength(0);
+      down = false;
+      expect((await run({ mode: "send", alert: true })).status).toBe(200);
+      expect(sent).toHaveLength(1);
+      expect(sent[0].to).toBe("hello@keepwise.uk");
+      expect(sent[0].text).toContain("renewal_late sub9:20271201T000000");
+      expect(sent[0].text).toContain("renewal_early: 2 not confirmed delivered");
+      expect(sent[0].text.replace("hello@keepwise.uk", "")).not.toContain("@");
+      expect(told()[0].args.keys).toEqual(["renewal_late sub9:20271201T000000"]);
+      // A dry run never emails or records.
+      const before = calls.length;
+      await run({ mode: "dry-run", alert: true });
+      expect(calls.slice(before).some((c) => c.name === "kwn_note_missed")).toBe(false);
+      for (const bad of [{ batch: 0 }, { batch: 1.5 }, { batch: "9" }, { alert: "yes" }]) expect((await run({ mode: "send", ...bad })).status).toBe(400);
     } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
   it("respects the daily cap, statutory first, and records each outcome", async () => {

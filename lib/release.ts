@@ -1,5 +1,5 @@
-import { isFreeSiteOnly, deletionRollback } from "./account-release.mjs";
-export { accountPathAllowed, isFreeSiteOnly, deletionRollback } from "./account-release.mjs";
+import { isFreeSiteOnly, isMembersNoCheckout, isSalesPath, deletionRollback } from "./account-release.mjs";
+export { accountPathAllowed, isFreeSiteOnly, isMembersNoCheckout, isSalesPath, deletionRollback } from "./account-release.mjs";
 import { CODE_WORD_JOIN, CODE_WORD_SHARE, isStudyBuild, shouldServe } from "./launch";
 import { isPreviewSite } from "./preview";
 
@@ -24,7 +24,7 @@ export const FREE_SITE_PREFIXES = ["/topics", "/apps", "/guides", "/trust"] as c
 
 /** True when purchase links and the price may be shown. */
 export function salesShown(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
-  return !isFreeSiteOnly(release);
+  return !isFreeSiteOnly(release) && !isMembersNoCheckout(release);
 }
 
 /** True for the free pages (exact match, trailing slash ignored), the free page families and root static files. */
@@ -41,6 +41,8 @@ export function isFreeSitePath(pathname: string): boolean {
 export function servedPath(href: string | undefined, sales: boolean = salesShown()): string | undefined {
   if (!href || isPreviewSite()) return href;
   const path = href.split(/[?#]/, 1)[0];
-  if (!sales && !isFreeSitePath(path) && !(path === "/account/delete" && deletionRollback())) return undefined;
+  // r0m serves member pages but never a buying route.
+  const membersOnly = isMembersNoCheckout() && !isSalesPath(path);
+  if (!sales && !isFreeSitePath(path) && !membersOnly && !(path === "/account/delete" && deletionRollback())) return undefined;
   return shouldServe(path, process.env.LAUNCH_ALL, false, isStudyBuild()) ? href : undefined;
 }

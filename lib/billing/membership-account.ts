@@ -52,6 +52,11 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
   };
 }
 
+/** A binding exists only once checkout has verified the payment, even before the first invoice fills in paid_at. */
+export async function hasSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">): Promise<boolean> {
+  return await subscriptionDetails(db, adult) !== null;
+}
+
 /** The adult's latest subscription with its payments, newest first; null when there is none. Read errors throw. */
 export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<MemberSubscription | null> {
   const sub = await subscriptionDetails(db, adult, subscriptionId);
@@ -192,6 +197,34 @@ export async function setRenewal(config: StripeConfig, sub: MemberSubscription, 
   if (updated.id !== sub.providerSubscription || updated.cancel_at_period_end !== cancel) throw new Error("stripe_subscription");
   return { endsAt: providerTime(updated.cancel_at, sub.currentPeriodEnd), pastDue: updated.status === "past_due",
     cancelledAt: typeof updated.canceled_at === "number" ? updated.canceled_at : null };
+}
+
+/**
+ * What Stripe already holds for the request the adult has just made. Our own record follows by webhook, usually a
+ * few seconds behind the redirect, and an adult who has just cancelled must not be told nothing happened. The
+ * redirect only says what to check: nothing changes unless Stripe's record agrees. For display only.
+ */
+export async function settledAtStripe(config: StripeConfig, sub: MemberSubscription, result: string | undefined,
+  fetcher: typeof fetch = fetch): Promise<MemberSubscription> {
+  if (sub.endedAt || !LIVE.includes(sub.status)) return sub;
+  if (result === "cancelled" || result === "resumed") {
+    // Always ask. A cancel and an undo pressed together can leave our record behind Stripe either way.
+    const provider = await liveSubscription(config, sub, fetcher);
+    return LIVE.includes(String(provider.status)) && provider.ended_at === null && typeof provider.cancel_at_period_end === "boolean"
+      ? { ...sub, cancelAtPeriodEnd: provider.cancel_at_period_end } : sub;
+  }
+  if (result !== "refunded" || sub.payments.some((p) => p.refunded)) return sub;
+  const provider = await liveSubscription(config, sub, fetcher);
+  const payment = sub.payments.find((p) => endedFor(provider, `kws-refund:${p.paymentId}`));
+  // A Plus refund can leave Family running, so only the verified webhook settles that one.
+  if (!payment || payment.invoice === sub.upgradeInvoice) return sub;
+  const query = new URLSearchParams({ payment_intent: payment.paymentId, limit: "100" });
+  const returned = list(await stripeRequest(config, `/v1/refunds?${query}`, undefined, undefined, fetcher))
+    .filter((r) => r.object === "refund" && r.payment_intent === payment.paymentId && r.status === "succeeded" && r.currency === "gbp")
+    .reduce((sum, r) => sum + Number(r.amount), 0);
+  if (returned !== payment.amountPence) return sub;
+  return { ...sub, status: "canceled", endedAt: providerTime(provider.ended_at, new Date().toISOString()),
+    payments: sub.payments.map((p) => p === payment ? { ...p, refunded: true } : p) };
 }
 
 /**

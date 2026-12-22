@@ -4,7 +4,7 @@ import { appCardsEnabled } from "./lib/appcards/flag";
 import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
-import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath, isMembersNoCheckout, isSalesPath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
@@ -80,6 +80,8 @@ function releaseResponse(request: NextRequest) {
   if (!accountPathAllowed(path, process.env.LAUNCH_ALL)) return notFound();
   if (isFreeSiteOnly() && !isFreeSitePath(path) &&
       !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
+  // Members, no checkout (r0m): every route that can start a purchase is closed.
+  if (isMembersNoCheckout() && isSalesPath(path)) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();
