@@ -1,0 +1,30 @@
+/* Family updates: the list on What's changed and the strip on the dashboard. Tokens only (docs/design/DESIGN-SYSTEM.md). */
+.section { margin-block: var(--kw-space-6); }
+.list { display: grid; gap: var(--kw-space-4); margin-block: var(--kw-space-4); }
+.change { display: grid; gap: var(--kw-space-3); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; scroll-margin-top: var(--kw-space-7); }
+.change:target { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
+.change p, .change h3, .change dl { margin: 0; overflow-wrap: anywhere; }
+.change h3 { color: var(--kw-color-text-strong); font-size: var(--kw-text-title-2); line-height: var(--kw-leading-title); }
+.change dl { display: grid; gap: var(--kw-space-1); }
+.change dt { color: var(--kw-color-text-strong); font-weight: 700; }
+.change dt:not(:first-child) { margin-top: var(--kw-space-3); }
+.change dd { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kw-space-2) var(--kw-space-3); color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }
+.kind { padding: var(--kw-space-1) var(--kw-space-3); border-radius: var(--kw-radius-pill); background: var(--kw-sage-100); color: var(--kw-color-text-strong); font-weight: 700; }
+.readMark { margin-inline-start: auto; font-weight: 700; }
+.why { color: var(--kw-color-text-strong); }
+.recheck { padding: var(--kw-space-3); border-radius: var(--kw-radius-md); background: var(--kw-sand-100); color: var(--kw-color-text-strong); }
+.link { display: inline-flex; align-items: center; min-height: var(--kw-tap); font-weight: 700; }
+.foot { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--kw-space-3); }
+.foot summary, .others > summary { display: flex; align-items: center; min-height: var(--kw-tap); cursor: pointer; font-weight: 700; }
+.foot ul { margin: 0; padding-inline-start: var(--kw-space-5); font-size: var(--kw-text-small); }
+.foot li a { overflow-wrap: anywhere; }
+.status:empty { display: none; }
+
+.glance { display: grid; gap: var(--kw-space-3); margin-block: var(--kw-space-5); padding: clamp(var(--kw-space-4), 3vw, var(--kw-space-6)); min-width: 0; }
+.glance h2 { margin: 0; color: var(--kw-color-text-strong); font-family: var(--kw-font-display); font-weight: 400; font-size: var(--kw-text-title-1); line-height: var(--kw-leading-title); }
+.glance ul { list-style: none; margin: 0; padding: 0; }
+.glance li + li { border-top: 1px solid var(--kw-color-border); }
+.glance li a { display: grid; gap: var(--kw-space-1); align-content: center; min-height: var(--kw-tap); padding-block: var(--kw-space-3); color: var(--kw-color-text-strong); text-decoration: none; }
+.glance li a:hover b { text-decoration: underline; }
+.glance small { color: var(--kw-color-text-muted); font-size: var(--kw-text-small); }

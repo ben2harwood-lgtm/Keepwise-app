@@ -139,6 +139,21 @@ describe("watch run", () => {
     expect(s.get("https://example.gov.uk/scam-texts")).toEqual(["/guides/parcel-texts", "/research#src-ofcom-2026"]);
   });
 
+  it("includes family update sources, skipping withdrawn ones and unsafe ids", () => {
+    const root = sandbox();
+    fs.mkdirSync(path.join(root, "content", "changes"), { recursive: true });
+    const sources = (url: string) => [{ title: "Official page", url }];
+    fs.writeFileSync(path.join(root, "content/changes/log.json"), JSON.stringify({ entries: [
+      { id: "CHG-001", sources: sources("https://example.org/rules") },
+      { id: "CHG-002", sources: sources("https://example.org/old"), withdrawnOn: "2026-12-08" },
+      { id: "bad id\"", sources: sources("https://example.org/x") },
+      { id: "CHG-003", sources: sources("http://127.0.0.1/") },
+    ] }));
+    const s = collectSources(root);
+    expect(s.get("https://example.org/rules")).toEqual(["/library/whats-changing#chg-001"]);
+    expect([...s.keys()].filter((url) => url.includes("example.org") || url.includes("127"))).toEqual(["https://example.org/rules"]);
+  });
+
   it("covers every real guide, evidence card and source record link", () => {
     const s = collectSources();
     expect(s.size).toBeGreaterThan(200);

@@ -10,6 +10,7 @@ const CORE_SLICES = [
   ["household-marks", "readHouseholdMarks", "../../lib/household/state"],
   ["household-programmes", "readProgrammes", "../../lib/programmes/state"],
   ["household-sync", "readHouseholdSync", "../../lib/household/state"],
+  ["family-updates", "readFamilyUpdates", "../../lib/changes/state"],
   ["academy-progress", "readAcademyProgress", "../../lib/academy/progress"],
 ];
 
