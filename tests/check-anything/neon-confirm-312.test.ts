@@ -208,3 +208,72 @@ describe("Neon re-confirm of PR 312: scams and grooming get 'Check this before y
     expect(rules(text)).not.toBe("check-first");
   });
 });
+
+// Neon's review of 2e65c34a (22 Dec): its own probes, each one a miss on that commit.
+describe("Neon review of 2e65c34a (PR 312)", () => {
+  it.each([
+    ["1. a stray % stops strict decoding", "https://accounts.google.com/ServiceLogin?continue=https://www.google.com/url%3Fq%3Dhttps%3A%2F%2Fevil-login.top%2F100%off"],
+    ["1. a same-site path that hands on", "https://www.google.com/ServiceLogin?continue=%2Furl%3Fq%3Dhttps%3A%2F%2Fevil-login.top"],
+    ["1. a same-site path that hands on", "https://www.google.com/ServiceLogin?continue=/url?q=https://evil-login.top"],
+  ])("%s: %s", (_finding, address) => {
+    expect(checkLink(address)?.findings).toContain("redirects-elsewhere");
+  });
+
+  it("1. a plain same-site path stays calm", () => {
+    expect(checkLink("https://accounts.google.com/ServiceLogin?next=%2Faccount")?.findings ?? []).not.toContain("redirects-elsewhere");
+    expect(checkLink("https://accounts.google.com/ServiceLogin?continue=/account%2Fsettings&100%off")?.findings ?? []).not.toContain("redirects-elsewhere");
+  });
+
+  it.each([
+    "https://paypal.com\t---evil.example",
+    "https://paypal.com\t___evil.example",
+    "https://paypal.com\t-.evil.example",
+    "https://paypal.com\t_.evil.example",
+  ])("2. joiners after a tab continue the host: %j", (text) => {
+    expect(findLinks(text).map((l) => l.text)).toEqual([text]);
+    expect(shipped(text)).toBe("check-first");
+    expect(rules(text)).toBe("check-first");
+  });
+
+  it.each(["https://paypal.com\n---", "https://paypal.com\n-- text", "https://paypal.com\n--- see you soon"])("2. a line of dashes stays the next line: %j", (text) => {
+    expect(findLinks(text).map((l) => l.text)).toEqual(["https://paypal.com"]);
+  });
+
+  it.each([
+    "If you didn't authorise this, call +44 (0) 330 123 4567 or the number on the back of your card.",
+    "If you didn't authorise this, call (0330) 123 4567 or the number on the back of your card.",
+    "If you didn't authorise this, call (020) 7946 0123 or the number on the back of your card.",
+    "If you didn't authorise this, call 0330.123.4567 or the number on the back of your card.",
+    "If you didn't authorise this, call +1 800 555 0199 or the number on the back of your card.",
+    "Lloyds: £240 spent on hotel reservation. If you didn't authorise this, call (0330) 123 4567",
+  ])("3. a number of its own in any format: %s", (text) => {
+    expect(shipped(text)).toBe("check-first");
+    expect(rules(text)).toBe("check-first");
+  });
+
+  it.each([
+    "Barclays: £120 spent at Argos on 02.03.2026. If you didn't authorise this, call the number on the back of your card.",
+    "Barclays: £120 spent at Argos on 01-05-2026. If you didn't authorise this, call the number on the back of your card.",
+  ])("3. a date is not a number to call: %s", (text) => {
+    expect(rules(text)).not.toBe("check-first");
+  });
+
+  it.each(["Send me a nice photo", "Send me some nice photos"])("4. a nice photo is family chat: %s", (text) => {
+    expect(rules(text)).not.toBe("check-first");
+  });
+
+  it("5. a verb-less demand beside a bill notice stays a warning", () => {
+    const text = "Your council tax is due. Payment of £1,200 required";
+    expect(rules(text)).toBe("check-first");
+    expect(shipped(text)).toBe("check-first");
+  });
+
+  it.each([
+    "Enter the code printed on the back of your Visa card",
+    "Enter the code printed on the back of your Mastercard card",
+    "Enter the code printed on the back of your payment card",
+  ])("6. a branded card's code: %s", (text) => {
+    expect(rules(text)).toBe("check-first");
+    expect(shipped(text)).toBe("check-first");
+  });
+});

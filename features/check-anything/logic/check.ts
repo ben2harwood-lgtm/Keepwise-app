@@ -246,7 +246,8 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
  */
 const BILL_NOTICE = /\b(?:is|are|was|will be|has been|have been) (?:due|taken|collected|paid|debited|charged)\b|\bdirect debit\b|\bminimum payment\b|\busual (?:login|log-in|link|account|app|sign-?in)\b|\bis now open\b/i;
-const ACTIVE_MONEY_ASK = /^(?:please\s+)?(?:pay|send|transfer|wire|move|deposit|bank transfer)\b/i;
+// "Payment of £1,200 required" is a demand too, with no verb (Neon review, PR 312).
+const ACTIVE_MONEY_ASK = /^(?:please\s+)?(?:pay|send|transfer|wire|move|deposit|bank transfer)\b|^(?:payment|balance|amount|sum) of\b/i;
 const TRANSFER_ASK = /^(?:please\s+)?(?:send|transfer|wire|move|deposit|bank transfer)\b/i;
 const FAILED_PAYMENT = /\b(?:direct debit|payment|instalment)\b[^.!?\n]{0,25}\b(?:failed|bounced|declined|unsuccessful|was returned|was rejected|was cancell?ed|did not go through|didn'?t go through|could not be (?:taken|collected|processed)|couldn'?t be (?:taken|collected|processed))\b|\b(?:could not|couldn'?t|unable to|were unable to) (?:take|collect|process)\b[^.!?\n]{0,25}\b(?:direct debit|payment|instalment)\b|\b(?:failed|missed|unpaid|returned|bounced|cancell?ed) (?:direct debit|payment|instalment)\b/i;
 const CHANGED_PAYEE = /\b(?:new|changed|updated) (?:bank|account|payee|details|sort code)\b|\bpay(?:ing)? (?:into|to) (?:this|the following|our new)\b/i;
