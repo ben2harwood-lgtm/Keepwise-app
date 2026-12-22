@@ -952,7 +952,7 @@ const ADULTS: Activity[] = [{
     "Leave them the callback card, and tell them the callback rule in your own words.",
     "Agree one if-then: “If you’re ever unsure about a call or message, then you ring me before you pay or share anything.”",
   ], link: { href: "/library/programmes", label: "Open Programmes" } },
-  talk: ["Where do I step in too fast?", "What would help me trust them to try?", "Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm)."],
+  talk: ["Where do I step in too fast?", "What would help me trust them to try?", "Who could I talk to? A friend, or someone else in the family. If money or bank details are at risk, your relative should ring their bank first, using the callback rule on this page."],
 }];
 
 export const TRACKS: readonly Track[] = [
