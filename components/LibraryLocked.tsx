@@ -33,7 +33,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
     const matched = typeof details.payment === "object" && details.payment.invoice === waiting.invoice;
     return <>
       <aside className="container narrow" aria-label="Membership status">
-        <StandingNote standing="waiting" state={matched ? details.state : undefined} payment={matched ? details.payment : undefined} />
+        <StandingNote sales={false} standing="waiting" state={matched ? details.state : undefined} payment={matched ? details.payment : undefined} />
       </aside>
       <ConfirmationGate waiting={waiting} />
     </>;
@@ -53,7 +53,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  * server for the signed-in adult, so a pending payment reads as pending in any browser (KW-A9).
  * The buy box shows only when nothing is under way.
  */
-export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, endsAt = null, record = null }:
+export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, rejoin, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
@@ -70,7 +70,7 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
           ) : shown === "none" ? (
             <p role="status">Signed in as {email}. This account has no membership yet. {sales ? unpaidMessage() : "Nothing is being charged."}</p>
           ) : (
-            <StandingNote standing={shown} state={state} payment={payment} />
+            <StandingNote standing={shown} state={state} payment={payment} rejoin={rejoin} sales={sales} />
           )}
           {shown === "ended" && endsAt && <p>It ended on {endDateWords(endsAt)}.</p>}
           {!email && (

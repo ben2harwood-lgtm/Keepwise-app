@@ -135,6 +135,10 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
     kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
+  // An earlier membership's window can still be the latest one on record. It ended before this one began, so it says
+  // nothing about whether this one has been confirmed.
+  const ownEnd = ownEndsAt(adult);
+  const confirmed = adult.hasPaidPurchase && (ownEnd === null || !(Date.parse(ownEnd) <= Date.parse(sub.accessStarts)));
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
   // Only verified paid invoices set the renewal window. The adult's own window can come from an
   // earlier purchase or a gift, and the subscription's own window can advance before an invoice is paid.
@@ -160,7 +164,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     // A renewal stopped before it was due has no new period. One stopped afterwards is still being taken.
     if (live && (!sub.cancelAtPeriodEnd || Date.parse(sub.currentPeriodEnd) > Date.parse(periodEnd))) {
       // Never confirmed, so never open: the confirmation comes first.
-      if (!adult.hasPaidPurchase) return { kind: "waiting", source: "automatic", control, message: waiting };
+      if (!confirmed) return { kind: "waiting", source: "automatic", control, message: waiting };
       const collecting = now < Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000;
       const open = accessOpen(ownEndsAt(adult), now) ? ` ${membershipMessages.collectingOpen}` : "";
       return { kind: "expired", source: "automatic", control, message: `Your last paid period ended on ${ukDay(periodEnd)}. ${collecting ? membershipMessages.collecting + open : membershipMessages.unconfirmed} ${guidance} We may still take a payment already due or in progress.` };
@@ -169,7 +173,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       message: live ? `${base} ${guidance} We may still take a payment already due or in progress.` : base };
   }
   const future = Date.parse(sub.accessStarts) > now;
-  if (!adult.hasPaidPurchase || future) return {
+  if (!confirmed || future) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
     message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.` : waiting };
   const date = ukDay(periodEnd);

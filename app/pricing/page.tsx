@@ -10,7 +10,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { getCurrentUser } from "../../lib/access";
-import { lockedStanding } from "../../lib/billing/standing";
+import { lockedMembership } from "../../lib/billing/standing";
 import { checkoutPath, firstRenewalDate } from "../../lib/checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { supplyLimits } from "../../lib/legal";
@@ -61,7 +61,8 @@ function Membership({ plus = false, development = false, now, canBuy }: {
 }
 
 export default async function PricingPage() {
-  const canBuy = await lockedStanding(await getCurrentUser()) === "none";
+  const { standing, rejoin } = await lockedMembership(await getCurrentUser());
+  const canBuy = standing === "none" || rejoin === true;
   const plus = isOfferedPlan("plus-year");
   const development = showPlusPanel();
   const withdrawal = withdrawalCopy();

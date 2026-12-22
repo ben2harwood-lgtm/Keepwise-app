@@ -6,6 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { getDb } from "../db";
+import { salesOpen } from "../sales-open";
 import { stripeConfig, stripeRequest } from "./fulfilment";
 import { accountPurchases } from "./account";
 import { memberSubscription, type MemberPayment } from "./membership-account";
@@ -38,6 +39,14 @@ export interface StandingDetails {
   standing: Standing;
   state?: MembershipState;
   payment?: MemberPayment | string;
+  /** The membership is over and this adult may buy a new one now. */
+  rejoin?: boolean;
+}
+
+/** The database's own answer, the same one checkout uses. Any doubt means no offer. */
+export async function canRejoin(db: SupabaseClient, adult: Pick<AccessUser, "id">): Promise<boolean> {
+  try { return await salesOpen() && (await db.rpc("kws_can_rejoin", { adult: adult.id })).data === true; }
+  catch { return false; }
 }
 
 function details(state: MembershipState, payment?: MemberPayment | string): StandingDetails {
@@ -64,7 +73,11 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
   if (state.kind !== "unpaid") {
     const payment = state.kind === "waiting" ? sub?.payments.find(p => !p.renewal)
       : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
-    return details(state, payment);
+    const found = details(state, payment);
+    if (state.kind !== "ended" || !await canRejoin(db, adult)) return found;
+    // They may already have paid for the next one.
+    const next = await openCheckout(db, adult, fetcher).catch(() => "none" as const);
+    return next === "none" ? { ...found, rejoin: true } : { standing: next };
   }
   try {
     const rows = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
@@ -73,19 +86,28 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
     const purchase = rows.data.find(row => row.refunded || (row.paid_at && !row.retired_at));
     if (purchase) return details(membershipState(adult, sub ?? null, { purchase, own: true }),
       sub === null ? purchase.paid_at : undefined);
-    const open = rows.data.find(row => !row.retired_at && !row.paid_at && typeof row.session_id === "string");
-    const config = stripeConfig();
-    if (!open || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return details(state);
-    const session = await stripeRequest(config, `/v1/checkout/sessions/${open.session_id}`, undefined, undefined, fetcher);
-    const live = config.mode === "live";
-    if (session.object !== "checkout.session" || session.livemode !== live || session.id !== open.session_id ||
-        session.client_reference_id !== open.id || session.status !== "complete") return details(state);
-    if (session.payment_status === "paid") return { standing: "confirming" };
-    if (session.payment_status !== "unpaid" || typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9_]{1,120}$/.test(session.payment_intent)) return details(state);
-    const payment = await stripeRequest(config, `/v1/payment_intents/${session.payment_intent}`, undefined, undefined, fetcher);
-    return { standing: payment.object === "payment_intent" && payment.livemode === live && payment.id === session.payment_intent &&
-      payment.status === "processing" ? "pending" : "none" };
+    const standing = await openCheckout(db, adult, fetcher, rows.data);
+    return standing === "none" ? details(state) : { standing };
   } catch { return details(state); }
+}
+
+/** What the payment provider says about a checkout with no payment on record yet. Read only. */
+async function openCheckout(db: SupabaseClient, adult: AccessUser, fetcher: typeof fetch,
+  known?: { id: string; session_id: string | null; retired_at: string | null; paid_at: string | null }[]): Promise<"confirming" | "pending" | "none"> {
+  const rows = known ?? (await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
+    .eq("user_id", adult.id).eq("tier", "system")).data ?? [];
+  const open = rows.find(row => !row.retired_at && !row.paid_at && typeof row.session_id === "string");
+  const config = stripeConfig();
+  if (!open?.session_id || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return "none";
+  const session = await stripeRequest(config, `/v1/checkout/sessions/${open.session_id}`, undefined, undefined, fetcher);
+  const live = config.mode === "live";
+  if (session.object !== "checkout.session" || session.livemode !== live || session.id !== open.session_id ||
+      session.client_reference_id !== open.id || session.status !== "complete") return "none";
+  if (session.payment_status === "paid") return "confirming";
+  if (session.payment_status !== "unpaid" || typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9_]{1,120}$/.test(session.payment_intent)) return "none";
+  const payment = await stripeRequest(config, `/v1/payment_intents/${session.payment_intent}`, undefined, undefined, fetcher);
+  return payment.object === "payment_intent" && payment.livemode === live && payment.id === session.payment_intent &&
+    payment.status === "processing" ? "pending" : "none";
 }
 
 /** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */

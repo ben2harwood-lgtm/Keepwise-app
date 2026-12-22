@@ -60,4 +60,5 @@ export const SQL_FILES = [
   "supabase/migrations/kws_reviewer_lock.sql",
   "supabase/migrations/kwn_reminder_rules.sql",
   "supabase/migrations/kws_renewal_grace.sql",
+  "supabase/migrations/kws_rejoin.sql",
 ];

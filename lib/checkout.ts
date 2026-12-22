@@ -4,7 +4,7 @@ import { MONTHLY_BILLING } from "./offer";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
-import { membershipAccessDays, renewalOpen } from "./membership";
+import { accessOpen, membershipAccessDays, renewalOpen } from "./membership";
 
 export const CHECKOUT_TIERS = ["system", "stay-current"] as const;
 export type CheckoutTier = (typeof CHECKOUT_TIERS)[number];
@@ -60,7 +60,8 @@ export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWo
   if (startWording !== startNowWording(now, plan).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
   if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase || adult.hasSubscriptionWindow)) ||
-      (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
+      // A membership of their own that has ended may be bought again. kws_create_intent decides whether it is really over.
+      (tier === "system" && adult.hasPaidPurchase && !(adult.hasSubscriptionWindow && !accessOpen(ownEndsAt(adult))))) throw new Error("checkout_denied");
   // KW-A8D: with MEMBERSHIP_ACCESS_DAYS set, renewal opens only once access has ended or is within the window.
   if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(ownEndsAt(adult))) throw new Error("checkout_denied");
   const intent = await io.createIntent(adult.id, tier, plan);
@@ -104,6 +105,8 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         if (result.error || !row) throw new Error("checkout_unavailable");
         if (row.user_id !== adult.id || row.auth_subject !== identity.data.auth_subject || row.refunded ||
             row.tier !== tier || row.currency !== "GBP") throw new Error("checkout_binding");
+        // Already paid for, so never a new session. After a membership is over, the database hands back a fresh row instead.
+        if (tier === "system" && adult.hasPaidPurchase && (row.paid_at || row.payment_id)) throw new Error("checkout_denied");
         const intent: CheckoutIntent = { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
           priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, providerContext: row.provider_context };
         // Old sessions remain readable for terminal proof, but cannot take a new acceptance.

@@ -12,6 +12,7 @@ import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
+import { canRejoin } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
@@ -149,6 +150,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
+  const billing = !unavailable && !queue?.due && own.kind === "ended" && getDb();
+  const rejoin = billing ? await canRejoin(billing, session.user) : false;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
@@ -189,6 +192,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} sales={sales}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
+    {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
@@ -222,7 +226,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
               <button className="button button-secondary" type="submit">{status === "pending" ? "Confirm fictional refund" : "Request fictional full refund"}</button>
             </form>}
           {local && !purchase.refunded && !refundEligible(purchase) && status !== "pending" && <p>The 14-day self-service refund window has ended.</p>}
-          {!local && <p>Self-service provider refunds are not enabled in this candidate. Payment questions: {brand.supportEmail}.</p>}
+          {!local && <p>{!membership && "Self-service provider refunds are not enabled in this candidate. "}Payment questions: {brand.supportEmail}.</p>}
         </> : <><p>Payment has not been confirmed. Access has not been granted.</p>{local && state.kind === "unpaid" && <form action="/api/billing/local" method="post" data-kw-buy>
           <input type="hidden" name="action" value="pay" /><button className="button button-primary">Complete fictional payment</button>
         </form>}</>}
