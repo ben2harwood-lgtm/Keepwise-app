@@ -22,7 +22,7 @@ export const BULLYING = {
   first: "Do this before you block anyone or anything gets deleted, because blocking can hide the messages.",
   noRetell: "Only ask your child to show you messages if they want to. They can tell you instead.",
   crime: "Some bullying is a crime, even when a child does it. If you're not sure, choose the first answer.",
-  police: "Call the police on 101 and tell them what's happened. You don't need to write it down first. Don't delete anything. Call 999 if someone is in danger.",
+  police: "If there are threats of violence, or someone is in danger now, call 999. Otherwise call the police on 101. You don't need to write it down first. Don't delete anything.",
   adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101, or 999 if a child is in danger. You can also call your local children's social services. In Northern Ireland, that's the Gateway team.",
   nspcc: "Not sure what to do? Adults can call the NSPCC on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   app: "Do these with your child, in this order.",

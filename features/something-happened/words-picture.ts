@@ -45,6 +45,8 @@ export const PICTURE = {
 
   ourReview: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
   again: "It can be reported again at any time. Report the new post in the app too. When you've done that, change the date above and choose “We don't know yet”.",
+  /** Matches the emergency page's own draft. Change both together. */
+  schoolToday: "If other children are sharing it, tell the school's safeguarding or child-protection lead today. Don't send them the picture or video.",
   agree: "Talk to your child first about who at school will know. If they aren't safe, you may need to tell the school even if they don't want you to. If they say no and they're safe, ask what worries them and who they'd be happy to tell. You can call the NSPCC for advice first.",
   bullying: "Is the school not doing enough? Go back and choose “A child is being bullied online” to see how to complain.",
   staff: "If someone who works at the school is involved, don't speak to that person about it. If the picture is sexual, or there are threats, call the police on 101 first. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
@@ -62,7 +64,7 @@ export const KIND_WORDS: Record<NonNullable<PictureRecord["kind"]>, string> = {
 export const PRESSURE_WORDS = { yes: "Yes, or I'm not sure", no: "No, none of these" } as const;
 export const PRESSURES = [
   "Threats, or asking for money or more pictures",
-  "A nude or sexual picture passed on without your child's agreement",
+  "A nude or sexual picture passed on without your child's agreement, or shared to hurt or humiliate them",
   "Pressure to send it, or to meet",
   "A nude or sexual picture of a child under 13",
   "An adult, or someone your child only knows online",
@@ -82,7 +84,7 @@ export const PICTURE_STEP_WORDS: Record<PictureStep, { title: string; done: stri
 export const PICTURE_NEXT: Record<PictureNextId, { title: string; text: string }> = {
   child: { title: "Stay with your child", text: "They come first. Everything else can wait a few minutes." },
   what: { title: "Say what's happened", text: "Two questions, so we show you the right people to tell." },
-  police: { title: "Tell the police", text: "Do this today." },
+  police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
   remove: { title: "Ask for it to be taken down", text: "Start with your child beside you." },
   "check-removal": { title: "Check whether it's down", text: "Ask your child to look for a reply. Don't search for the picture yourself. Then say what you know in step 3. If there's no way to tell, tick the last box there." },
   "still-up": { title: "Report it again", text: "Step 3 shows how. If you've done what you can, tick the last box there." },
