@@ -318,10 +318,10 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("explains the billing calendar and the yearly-only Plus plan in the membership terms", async () => {
-    fixture();
+  it.each(["", "1"])("explains the billing calendar, and calls Plus available only when it is on sale (PLUS_ON_SALE=%s)", async (plus) => {
+    fixture(); vi.stubEnv("PLUS_ON_SALE", plus);
     const { terms } = await notices();
-    expect(text(terms)).toContain("Family Plus is available yearly only.");
+    expect(text(terms).includes("Family Plus is available yearly only.")).toBe(plus === "1");
     expect(text(terms)).toContain("If a month is shorter, we use its last day");
     expect(text(terms)).toContain("UK clocks change");
   });
@@ -497,10 +497,11 @@ it("holds the two deletion disclosures pending approval and renders the register
   const current = text((await notices()).privacy);
   for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
   vi.resetModules();
-  vi.doMock("../content/claims/register.json", () => ({
-    claims: claims.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
+  const slim = (await import("../lib/trust/claims-slim.generated.json")).claims;
+  vi.doMock("../lib/trust/claims-slim.generated.json", () => ({
+    claims: slim.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
   }));
-  onTestFinished(() => vi.doUnmock("../content/claims/register.json"));
+  onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
 });

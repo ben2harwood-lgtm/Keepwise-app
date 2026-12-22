@@ -188,7 +188,7 @@ export function affectedRoutes(changed, root = ROOT, config = CONFIG) {
   // Dark routes stay in `routes`: the browser check requires them to answer 404 (browser.mjs statusProblems).
   const dark = [...new Set(routes)].filter((route) => darkRouteFor(route, config))
     .map((route) => ({ route, why: config.darkRoutes[darkRouteFor(route, config)] }));
-  // "all" (push to ultimate, run by hand) holds every route to the full bar, so the report shows the real gap.
+  // "all" (the nightly run, or run by hand) holds every route to the full bar, so the report shows the real gap.
   return { routes: [...new Set(routes)], indirect: changed === "all" ? [] : [...new Set(indirect)], notYetGated, dark, missingSamples, reasons };
 }
 

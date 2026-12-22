@@ -13,6 +13,7 @@ import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
 import { MONTHLY_BILLING, offer } from "../offer";
+import { RECHECK_EMAIL } from "../recheck/copy";
 
 export { followingRenewal };
 export type { Plan } from "../pricing";
@@ -366,6 +367,15 @@ export function checkInReminder(f: { origin: string; unsubscribe: string }): Ren
     { p: "Your household plan stays on your own device, so this email doesn't know what's in it. Open it on the device where you keep it." },
     { link: `${f.origin}/library/household#check-in`, label: "Start the check-in" },
   ], footer("You get this because you asked for a reminder each quarter.", f.unsubscribe));
+}
+
+/** KW-RECHECK (dark): the yearly re-check reminder, for members who asked for it. No household content. */
+export function yearlyRecheckReminder(f: { origin: string; unsubscribe: string }): Rendered {
+  return render(RECHECK_EMAIL.subject, RECHECK_EMAIL.heading, [
+    { p: RECHECK_EMAIL.body },
+    { p: RECHECK_EMAIL.privacy },
+    { link: `${f.origin}/library/household#yearly-recheck`, label: "Open your yearly re-check" },
+  ], footer(RECHECK_EMAIL.reason, f.unsubscribe));
 }
 
 export interface RadarItem { headline: string; whatToDo: string; source: string }

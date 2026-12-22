@@ -6,7 +6,7 @@ import { StudyCard } from "../../components/research/StudyCard";
 import { getSource } from "../../lib/research/library";
 
 // The hub shows approved studies only. Approve every library record here so these layout rules can be checked.
-vi.mock("../../content/claims/register.json", async () => {
+vi.mock("../../lib/trust/claims-slim.generated.json", async () => {
   const shelves = ["ai", "money", "parenting", "rules", "safety", "screens", "social", "wellbeing"];
   const files = await Promise.all(shelves.map((f) => import(`../../content/research/library/${f}.json`)));
   const claims = files.flatMap((m) => (m.sources ?? m.default.sources) as any[]).filter((s) => s.headline).map((s) => ({

@@ -11,6 +11,9 @@ import { checkRegister } from "../claims-check.mjs";
 import { isMemberRoute } from "./browser.mjs";
 import { FIGURES, NEGATION, NEVER } from "./claims-lint.mjs";
 import { affectedRoutes, ROOT } from "./routes.mjs";
+import { visibleText } from "./visible-text.mjs";
+
+export { visibleText };
 
 const read = (file) => JSON.parse(readFileSync(join(ROOT, file), "utf8"));
 
@@ -50,7 +53,7 @@ export function checkRenderedClaims(route, copy, claims) {
   const problems = productClaims(route, copy);
   const spans = [];
   for (const claim of claims) {
-    const wording = normalise(claim.wording);
+    const wording = normalise(visibleText(claim.wording));
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);
@@ -74,6 +77,9 @@ export function checkRenderedClaims(route, copy, claims) {
   return problems;
 }
 
+// Next answers 200 with this built-in screen when a page throws, and it holds no claims, so it would look clean.
+export const CRASH_COPY = "This page couldn’t load";
+
 export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
   // Without saved answers /plan sends visitors back to /start. Use the fictional /sample pairing.
@@ -86,6 +92,7 @@ export async function checkPage(page, base, route, claims) {
   if (page.url() !== url.href) return [`${route}: landed on ${page.url()}`];
   if (route === "/plan") await page.locator("[data-pairing]").waitFor();
   const copy = await page.locator("body").innerText();
+  if (normalise(copy).includes(normalise(CRASH_COPY))) return [`${route}: the page crashed while loading`];
   return checkRenderedClaims(route, copy, claims);
 }
 
