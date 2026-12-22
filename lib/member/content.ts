@@ -1,22 +1,25 @@
-/** Server loader. Raw prepared files, including inactive content, never enter a client import graph. */
-import { readFileSync } from "node:fs";
-import path from "node:path";
+/**
+ * Server loader. Raw prepared files, including inactive content, never enter a client import graph.
+ * The data is imported, not read from disk, because a Worker has no project files. Courses come only from
+ * courses.generated.json (written by the content compile in build, dev and test), so the held courses in
+ * courses.json never enter the server bundle.
+ */
 import { steps } from "../first-phone/facts";
+import appGuides from "./data/app-guides.json";
+import conversations from "./data/conversations.json";
+import courses from "./data/courses.generated.json";
+import tools from "./data/tools.json";
 import type { Conversation, Course, Guide, MemberSchema, Tool } from "./types";
 
-function load<T>(name: string): T {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "lib/member/data", name), "utf8")) as T;
-}
 export const PREPARED_ON = "2026-11-12";
 /** This is the only course lookup, including direct route lookups. Fail closed on any visibility marker. */
 export function getCourses(): Course[] {
-  const catalogue = process.env.NODE_ENV === "production" ? "courses.generated.json" : "courses.json";
-  return load<Course[]>(catalogue).filter((course) => course.visibility === undefined);
+  return (courses as Course[]).filter((course) => course.visibility === undefined);
 }
 export function getCourse(id: string) { return getCourses().find((course) => course.id === id); }
-export function getTools(): Tool[] { return load<Tool[]>("tools.json"); }
-export function getConversations(): Conversation[] { return load<Conversation[]>("conversations.json"); }
-export function getAddedGuides(): Guide[] { return load<Guide[]>("app-guides.json"); }
+export function getTools(): Tool[] { return [...(tools as Tool[])]; }
+export function getConversations(): Conversation[] { return [...(conversations as Conversation[])]; }
+export function getAddedGuides(): Guide[] { return [...(appGuides as Guide[])]; }
 
 export function getMemberSchema(): MemberSchema {
   return {
@@ -28,6 +31,26 @@ export function getMemberSchema(): MemberSchema {
       ...["come-to-me", "show-world", "new-app", "private-chat", "money-rule", "night-rule"].map((id) => `agreement:${id}`),
       ...["good-first", "annoying", "surprises", "one-adjustment", "repeat-promise"].map((id) => `checkin:${id}`),
     ])],
+  };
+}
+
+/**
+ * The member schema with no member text in it, for client components that non-members can render (the sharing page
+ * renders for everyone so any browser can stop sharing). parseMember and validField read only the field keys,
+ * choice ids, type and number limits, so labels are blanked. The lesson keys (course id and lesson number), tool ids
+ * and practice ids stay: parseMember rejects saved progress that names one it does not know. They are route slugs,
+ * not lesson text.
+ */
+export function getMemberValidationSchema(): MemberSchema {
+  const schema = getMemberSchema();
+  return {
+    ...schema,
+    tools: schema.tools.map((tool) => ({
+      id: tool.id,
+      fields: tool.fields.map((field) => ({
+        ...field, label: "", ...(field.choices ? { choices: field.choices.map(([id]) => [id, ""]) } : {}),
+      })),
+    })),
   };
 }
 

@@ -1,21 +1,29 @@
 // Precompiles the library and guide MDX at build time, so the Worker ships neither the MDX compiler
-// (next-mdx-remote, @mdx-js/mdx, micromark, acorn, remark-gfm) nor gray-matter's YAML parser.
-// Writes two gitignored files, rebuilt by build, dev and test (and by next.config.mjs):
-//  - lib/mdx.generated.json: every MDX body the app renders, compiled with the exact options
-//    next-mdx-remote/rsc used at request time, keyed by the SHA-256 of the body (lib/mdx.ts).
+// (next-mdx-remote, @mdx-js/mdx, micromark, acorn, remark-gfm) nor gray-matter's YAML parser, and reads no
+// content file at run time (a Worker has no project files). Writes three gitignored files, rebuilt by build, dev,
+// test and typecheck (and by next.config.mjs):
+//  - lib/mdx.generated.mjs: every MDX body the app renders, compiled with the exact options next-mdx-remote/rsc
+//    used at request time, keyed by the SHA-256 of the body (lib/mdx.ts). Each body is a plain function in the
+//    module, so nothing is evaluated from a string at run time.
+//  - lib/content.generated.mjs: the frontmatter and body of the published legacy library MDX (the same
+//    contentTrace() filter the build trace used) and of the public guides in content/guides (lib/content.ts).
+//    Held legacy MDX is in neither module.
 //  - lib/frontmatter.generated.json: the parsed frontmatter of every content/ MDX file and every published
 //    blocks/ file (the blocks contentTrace ships), keyed by the SHA-256 of the whole file (lib/frontmatter.ts).
-// Both are read from disk at run time, like the MDX files themselves, so neither adds to the server bundle.
-// `--check` writes nothing and exits 1 when either file is missing or differs from a fresh generation.
+//    It is read from disk at run time by the block desk and scripts, so it does not add to the server bundle.
+// The two modules are imported by server code only. Their types are in the committed .d.mts files beside them.
+// `--check` writes nothing and exits 1 when any file is missing or differs from a fresh generation.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { generateClaimsSlim } from "./generate-claims-slim.mjs";
+import { contentTrace } from "./content/legacy-trace.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const COMPILED_FILE = "lib/mdx.generated.json";
+export const COMPILED_FILE = "lib/mdx.generated.mjs";
+export const CONTENT_FILE = "lib/content.generated.mjs";
 export const FRONTMATTER_FILE = "lib/frontmatter.generated.json";
 
 export const sha256 = (text) => createHash("sha256").update(text, "utf8").digest("hex");
@@ -63,10 +71,21 @@ async function scamTextBodies({ check = false } = {}) {
   return mod.scamTextGuides.map((guide) => guide.body);
 }
 
-/** Frontmatter of content/ and published blocks/ MDX files, and every MDX body the app can pass to <Mdx>. */
+/** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
+function servedContent() {
+  const published = new Set(contentTrace(root).published.map((file) => file.replace(/^\.\//, "")));
+  return (rel) => published.has(rel) || /^content\/guides\/[^/]+\.mdx$/.test(rel);
+}
+
+/**
+ * Frontmatter of content/ and published blocks/ MDX files, the served content/ documents, and every MDX body the
+ * app can pass to <Mdx>.
+ */
 export async function collectMdx({ check = false } = {}) {
   const { default: matter } = await import("gray-matter");
+  const served = servedContent();
   const frontmatter = {};
+  const docs = [];
   const bodies = new Set();
   for (const dir of ["content", "blocks"]) {
     for (const file of walk(path.join(root, dir))) {
@@ -81,21 +100,31 @@ export async function collectMdx({ check = false } = {}) {
       }
       if (!raw.endsWith(content)) throw new Error(`${rel}: gray-matter body is not the end of the file`);
       frontmatter[sha256(raw)] = [data, content.length];
-      if (dir === "content") bodies.add(content);
+      if (dir === "content" && served(rel.split(path.sep).join("/"))) {
+        docs.push({ file: rel.split(path.sep).join("/"), data, body: content });
+        bodies.add(content);
+      }
     }
   }
   for (const body of await scamTextBodies({ check })) bodies.add(body);
-  return { frontmatter, bodies: [...bodies] };
+  return { frontmatter, docs, bodies: [...bodies] };
 }
 
 async function render({ check = false } = {}) {
-  const { frontmatter, bodies } = await collectMdx({ check });
+  const { frontmatter, docs, bodies } = await collectMdx({ check });
   const options = await mdxCompileOptions();
   const entries = await Promise.all(bodies.map(async (body) => [sha256(body), await compileMdxBody(body, options)]));
   entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  const compiled = Object.fromEntries(entries);
+  // A function-body compilation reads the JSX runtime from arguments[0] and returns { default: MDXContent }, so
+  // wrapping it in a function gives exactly what next-mdx-remote built from the same string with new Function.
+  const compiled = entries.map(([key, code]) => `${JSON.stringify(key)}: function () {\n${code}\n},\n`).join("");
   const sortedFrontmatter = Object.fromEntries(Object.entries(frontmatter).sort(([a], [b]) => (a < b ? -1 : 1)));
-  return { [COMPILED_FILE]: `${JSON.stringify(compiled)}\n`, [FRONTMATTER_FILE]: `${JSON.stringify(sortedFrontmatter)}\n` };
+  const header = "// Generated by scripts/generate-mdx.mjs. Do not edit. Server code only: it holds member content.\n";
+  return {
+    [COMPILED_FILE]: `${header}export default {\n${compiled}};\n`,
+    [CONTENT_FILE]: `${header}export default ${JSON.stringify(docs)};\n`,
+    [FRONTMATTER_FILE]: `${JSON.stringify(sortedFrontmatter)}\n`,
+  };
 }
 
 /** Writes the generated files (only when changed). With `check`, writes nothing and returns the stale paths. */

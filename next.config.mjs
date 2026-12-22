@@ -109,19 +109,20 @@ export default async function nextConfig(phase) {
     runContentCommand(["--compile"]);
     generateClaimsSlim();
     await generateCapabilityIndex(undefined, launchAll);
-    // MDX is compiled here, not in the Worker. Like lib/content's cache, dev picks up MDX edits on restart.
+    // MDX is compiled and the served content written here, not read in the Worker. Dev picks up MDX edits on restart.
     await generateMdx();
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();
   return {
     ...baseConfig,
-    // Include runtime filesystem reads without tracing the raw authoring tree.
+    // Include runtime filesystem reads without tracing the raw authoring tree. The member data, the legacy library
+    // MDX and the compiled MDX are imported by server modules instead (a Worker has no project files to read).
     outputFileTracingIncludes: {
       "/skins/**": ["./brand-design/**"],
-      // Precompiled MDX and parsed frontmatter, read at run time like the MDX files (scripts/generate-mdx.mjs).
-      "/**": ["./lib/mdx.generated.json", "./lib/frontmatter.generated.json"],
-      "/library/**": [...published, ...["app-guides", "conversations", "courses.generated", "tools"].map((file) => `./lib/member/data/${file}.json`)],
+      // Parsed frontmatter, read at run time by the block desk (scripts/generate-mdx.mjs).
+      "/**": ["./lib/frontmatter.generated.json"],
+      "/library/**": published.filter((file) => file.startsWith("./blocks/")),
     },
     outputFileTracingExcludes: { "/**": [...excluded, "./lib/member/data/courses.json", "./evaluation/**", "./features/**/fixtures/**"] },
   };

@@ -10,6 +10,12 @@
  *
  * It intentionally fails SAFE: if the switch cannot be read for any reason we
  * do not silently assume "running".
+ *
+ * Not on the Worker: there `existsSync` sees no project files and returns false
+ * without throwing, so the flag file can never trip the switch and the catch
+ * below never runs. No served route reaches plan delivery today. If one ever
+ * does, rely on the environment variable there, or treat a missing project
+ * tree as paused.
  */
 
 import fs from "node:fs";
