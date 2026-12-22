@@ -85,7 +85,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     try {
       const current = readBackup(schema);
       const outcome = await downloadBackup(current, schema);
-      if (outcome === "cancelled") return;
+      if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
       setBackup(current);
       setMessage("Download prepared from your saved choices.");

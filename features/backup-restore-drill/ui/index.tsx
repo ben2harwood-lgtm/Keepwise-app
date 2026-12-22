@@ -90,7 +90,7 @@ export default function BackupRestoreDrill() {
 
   async function save(text: string, filename: string, type: string) {
     const outcome = await saveFile({ name: filename, type, data: text });
-    if (!fileDone(outcome) && outcome !== "cancelled") setMessage("Could not prepare this download in your browser.");
+    if (!fileDone(outcome) && outcome !== "cancelled" && outcome !== "busy") setMessage("Could not prepare this download in your browser.");
   }
 
   function clearDrill() {
