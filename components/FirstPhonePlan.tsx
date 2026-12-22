@@ -113,7 +113,7 @@ export function FirstPhonePlanView({
   onClear?: () => void;
   kept?: boolean;
   onKeep?: (keep: boolean) => void;
-  /** Server-made: what signing in or paying does to answers that aren't kept. */
+  /** Server-made: what leaving does to answers that aren't kept. */
   keepNote?: React.ReactNode;
 }) {
   const { pairing } = plan;

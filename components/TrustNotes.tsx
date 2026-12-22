@@ -23,10 +23,10 @@ function approved(wording: string, surface = "/privacy", source = surface === "/
     matches[0].sources.includes(source) && matches[0].surfaces.includes(surface);
 }
 
-const answers = "Signing in or paying clears answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+const answers = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
 /** The free plan's answers live in the open page, so leaving it to sign in or pay loses them unless they are kept. */
 export function KeepAnswersNote() {
-  if (isPreviewSite() || !servedPath("/sign-in") || !approved(answers, "/plan", "components/TrustNotes.tsx")) return null;
+  if (!approved(answers, "/plan", "components/TrustNotes.tsx")) return null;
   return <p className="fine" data-keep-note>{answers}</p>;
 }
 

@@ -187,11 +187,9 @@ it.each(["accredited", "Approved by", "CERTIFIED", "endorsed", "NCSC-approved", 
   },
 );
 
-it("warns that signing in clears answers that aren't kept, only once approved and never to a signed-in adult", async () => {
-  const wording = "Signing in or paying clears answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+it("warns that answers can be lost unless they're kept, only once approved", async () => {
+  const wording = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
   expect(render(<KeepAnswersNote />)).toBe("");
   approve(wording);
   expect(render(<KeepAnswersNote />)).toContain(wording);
-  vi.stubEnv("KEEPWISE_RELEASE", "r0");
-  expect(render(<KeepAnswersNote />)).toBe("");
 });

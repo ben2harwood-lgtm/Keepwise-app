@@ -44032,12 +44032,12 @@
     },
     {
       "id": "CLM-400-002",
-      "wording": "Signing in or paying clears answers you have not kept. To keep them, tick “Keep my answers on this device” first.",
+      "wording": "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.",
       "sources": ["components/TrustNotes.tsx"],
       "surfaces": ["/plan"],
       "kind": "privacy",
-      "evidence": "lib/first-phone/browser.ts holds answers in the open page unless the parent ticks to keep them. Signing in and paying both load a new page. See tests/first-phone-consent.test.tsx.",
-      "scope": "The free first-phone plan, for visitors who are not signed in. Hidden until approved. Renumber to the real pull request.",
+      "evidence": "lib/first-phone/browser.ts holds answers in the open page unless the parent ticks to keep them. Reloading, signing in and paying all load a new page. See tests/first-phone-consent.test.tsx.",
+      "scope": "The free first-phone plan, for anyone without a membership. Hidden until approved. Renumber to the real pull request.",
       "owner": "KW-TRUST-B",
       "status": "pending-ben",
       "withdrawWhen": "Answers survive signing in or paying without being kept."
