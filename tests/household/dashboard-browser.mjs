@@ -4,9 +4,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
+import { generateCapabilityIndex } from "../../features/_shell/generate-index.mjs";
 import { chromium } from "playwright-core";
 
 const origin = "https://fictional-household.test";
+await generateCapabilityIndex(); // Not committed, so a fresh checkout has none.
 const { outputFiles } = await build({
   bundle: true, outdir: "out", write: false, loader: { ".module.css": "local-css" },
   // The design pictures are served files, not modules (public/images).
@@ -75,10 +77,10 @@ try {
   await page.goto(home);
   await page.getByText("Create a map to set phone times").waitFor();
   await seed(3);
-  await page.getByText(/7 pm\. ?Phones away\./).waitFor();
+  await page.getByRole("heading", {name:/7 pm\. ?Phones away\./}).waitFor();
   await page.clock.fastForward(61000);
-  await page.getByText(/9 pm\. ?Phones away\./).waitFor();
-  assert.doesNotMatch(await page.locator("main").innerText(), /22:30/);
+  await page.getByRole("heading", {name:/9 pm\. ?Phones away\./}).waitFor();
+  assert.doesNotMatch(await page.locator("main").innerText(), /22:30|10\.30 pm/);
   assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.backup())), /trusted|routine/);
   assert.match(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /trusted/);
   for (const n of [1,8]) {
@@ -141,7 +143,22 @@ try {
   await seed(3);
   await page.getByText("Open your household", {exact:true}).waitFor();
   assert.equal(await page.locator("dialog [aria-pressed]").count(),0);
-  assert.equal(await page.getByRole("button",{name:"Download your saved plan"}).count(),0);
+  // The adult's controls stay on the page behind the closed card. Nothing there can be tapped, focused or
+  // read by a screen reader (getByRole doesn't leave out content behind a modal, so ask the browser itself).
+  const download = page.getByRole("button",{name:"Download your saved plan"});
+  assert.equal(await download.count(),1);
+  assert.equal(await page.locator("dialog:modal").count(),1);
+  assert.equal(await download.evaluate(button => {
+    button.focus();
+    button.scrollIntoView();
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    return document.activeElement === button || button.contains(hit);
+  }),false);
+  const cdp = await page.context().newCDPSession(page);
+  const read = (await cdp.send("Accessibility.getFullAXTree")).nodes.filter(n => !n.ignored).map(n => n.name?.value);
+  assert.ok(read.includes("Open your household"));
+  assert.ok(!read.includes("Download your saved plan"));
   await page.goto(home);
   await page.evaluate(() => {
     localStorage.setItem("member:slices:v2","bad");

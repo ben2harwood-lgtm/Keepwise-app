@@ -6,6 +6,8 @@ import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { generateCapabilityIndex } from "../../features/_shell/generate-index.mjs";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
@@ -13,13 +15,15 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 const shots = process.argv[2];
 if (shots) mkdirSync(shots, { recursive: true });
 const origin = "https://fictional-household.test";
+await generateCapabilityIndex(); // Not committed, so a fresh checkout has none.
 const { outputFiles } = await build({
   absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "household",
   loader: { ".module.css": "local-css" },
   // The design pictures are served files, not modules (public/images).
   external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
-  banner: { js: "var process = { env: {} };" },
+  // The sections Ben has approved, exactly as an ordinary build shows them (next.config.mjs).
+  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(dashboardApprovals())} } };` },
   plugins: [{ name: "household-navigation", setup(builder) {
     builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
     builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
@@ -382,9 +386,11 @@ try {
 
     // Agreeing and printing a rule leave the phone check open.
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
+    // School nights are one time for the whole family, chosen under Routines.
+    const schoolNights = page.getByRole("combobox", { name: "Family phone times · School nights" });
     const bedtimeKey = "bedtime:p3";
     await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
-    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    await schoolNights.selectOption("20:30");
     await bedtime.getByText("Still to check", { exact: true }).waitFor();
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
@@ -579,7 +585,7 @@ try {
     const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
-    await charging.getByLabel("Phone away on school nights").selectOption("20:30");
+    await schoolNights.selectOption("20:30");
     await charging.getByText("I checked Downtime on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
