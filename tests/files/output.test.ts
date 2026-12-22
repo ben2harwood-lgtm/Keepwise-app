@@ -98,10 +98,12 @@ describe("in the apps", () => {
     const native = vi.fn(async (_file: { name: string; type: string; base64: string }) => ({ outcome: "shared" }));
     const { link } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
     await expect(saveFile({ name: "card.txt", type: "text/plain", data: "Hello £" })).resolves.toBe("shared");
-    expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: Buffer.from("Hello £").toString("base64") });
+    expect(native).toHaveBeenCalledWith({ name: "card.txt", type: "text/plain", base64: "SGVsbG8gwqM=" }); // padded
+    await saveFile({ name: "backup.2026.JSON", type: "application/json", data: "{}" });
+    expect(native).toHaveBeenLastCalledWith(expect.objectContaining({ name: "backup-2026.json" }));
     expect(link.click).not.toHaveBeenCalled();
     for (const [reply, outcome] of [[{ outcome: "saved" }, "saved"], [{ outcome: "cancelled" }, "cancelled"],
-      [{ outcome: "done" }, "failed"], [undefined, "failed"]] as const) {
+      [{ outcome: "busy" }, "busy"], [{ outcome: "done" }, "failed"], [undefined, "failed"]] as const) {
       native.mockResolvedValueOnce(reply as never);
       await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe(outcome);
     }
@@ -123,6 +125,8 @@ describe("in the apps", () => {
     await expect(printPage()).resolves.toBe("opened");
     native.mockResolvedValueOnce({ outcome: "cancelled" });
     await expect(printPage()).resolves.toBe("cancelled");
+    native.mockResolvedValueOnce({ outcome: "busy" });
+    await expect(printPage()).resolves.toBe("busy");
     native.mockRejectedValueOnce(new Error("no printer"));
     await expect(printPage()).resolves.toBe("failed");
     expect(print).not.toHaveBeenCalled();
@@ -131,12 +135,16 @@ describe("in the apps", () => {
   it("turns a download link into a native save, for this page's own data only", async () => {
     const native = vi.fn(async () => ({ outcome: "saved" }));
     setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
-    vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ blob: async () => new Blob([decodeURIComponent(url.split(",")[1])]) })));
+    const fetch = vi.fn(async (url: string) => ({ ok: !url.includes("signed-out"), blob: async () => new Blob([decodeURIComponent(url.split(",")[1] ?? "")]) }));
+    vi.stubGlobal("fetch", fetch);
     const event = (href: string) => ({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => href } });
     const local = event("data:text/plain;charset=utf-8,hi");
     await expect(appSaveClick(local, "a.txt", "text/plain")).resolves.toBe("saved");
     expect(local.preventDefault).toHaveBeenCalledOnce();
     await expect(saveFromUrl({ name: "a.txt", type: "text/plain", url: "https://elsewhere.example/a.txt" })).resolves.toBe("failed");
+    expect(native).toHaveBeenCalledOnce();
+    await expect(saveFromUrl({ name: "a.json", type: "application/json", url: "/api/account/export?signed-out" })).resolves.toBe("failed");
+    expect(fetch).toHaveBeenLastCalledWith("https://keepwise.uk/api/account/export?signed-out", { credentials: "same-origin" });
     expect(native).toHaveBeenCalledOnce();
   });
 });
@@ -147,6 +155,8 @@ describe("honest messages", () => {
     expect(["cancelled", "failed", "unavailable"].some((o) => fileDone(o as never))).toBe(false);
     expect(fileMessage("saved", "Saved.", "Could not save.")).toBe("Saved.");
     expect(fileMessage("cancelled", "Saved.", "Could not save.")).toBe("");
+    expect(fileMessage("busy", "Saved.", "Could not save.")).toBe("");
+    expect(fileDone("busy")).toBe(false);
     expect(fileMessage("unavailable", "Saved.", "Could not save.")).toBe("Could not save.");
   });
 });

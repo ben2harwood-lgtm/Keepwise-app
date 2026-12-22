@@ -27,6 +27,7 @@ import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
+import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 
@@ -234,7 +235,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
+      <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
       <h3>Saved plans and progress on this browser</h3>
       <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.</p>
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>

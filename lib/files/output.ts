@@ -11,8 +11,9 @@
  * (shared or saved), and "opened" means the print sheet completed. Anything else must not be followed by a "saved" or "prepared" line.
  */
 
-export type SaveOutcome = "started" | "saved" | "shared" | "cancelled" | "failed" | "unavailable";
-export type PrintOutcome = "started" | "opened" | "cancelled" | "failed" | "unavailable";
+/** "busy": the app already has a save or print sheet open, so this tap did nothing. */
+export type SaveOutcome = "started" | "saved" | "shared" | "cancelled" | "busy" | "failed" | "unavailable";
+export type PrintOutcome = "started" | "opened" | "cancelled" | "busy" | "failed" | "unavailable";
 export type FileSupport = { save: boolean; print: boolean };
 
 type Reply = { outcome?: unknown } | undefined;
@@ -83,6 +84,19 @@ function browserDownload(name: string, blob: Blob): void {
   }
 }
 
+/**
+ * The app's file-name rules (brief A8): letters, digits, space, dash and underscore, then one dot and a lower-case
+ * extension, at most 100 characters. Extra dots and other characters become dashes. Browsers keep the original name.
+ */
+export function appFileName(name: string): string {
+  const dot = name.lastIndexOf(".");
+  const extension = dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
+  const base = (dot > 0 ? name.slice(0, dot) : name).replace(/[^A-Za-z0-9 _-]/g, "-") || "file";
+  const room = 100 - (extension ? extension.length + 1 : 0);
+  return extension ? `${base.slice(0, room)}.${extension}` : base.slice(0, 100);
+}
+
+/** Standard, padded base64 (as btoa makes it), which the native side requires. */
 async function toBase64(blob: Blob): Promise<string> {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let binary = "";
@@ -100,9 +114,9 @@ export async function saveFile(file: { name: string; type: string; data: string 
   if (!(await fileSupport()).save || typeof native?.saveFile !== "function") return "unavailable";
   if (blob.size > MAX_APP_FILE_BYTES) return "failed";
   try {
-    const reply = await native.saveFile({ name: file.name, type: file.type, base64: await toBase64(blob) });
+    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64: await toBase64(blob) });
     const outcome = reply?.outcome;
-    return outcome === "saved" || outcome === "shared" || outcome === "cancelled" ? outcome : "failed";
+    return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch {
     return "failed";
   }
@@ -114,7 +128,9 @@ export async function saveFromUrl(file: { name: string; type: string; url: strin
     // Only this page's own content: data and blob URLs, or a same-origin path.
     const url = new URL(file.url, window.location.href);
     if (url.protocol !== "data:" && url.protocol !== "blob:" && url.origin !== window.location.origin) return "failed";
-    const blob = await (await fetch(url.href)).blob();
+    const response = await fetch(url.href, { credentials: "same-origin" });
+    if (!response.ok) return "failed";
+    const blob = await response.blob();
     return await saveFile({ name: file.name, type: file.type, data: blob });
   } catch {
     return "failed";
@@ -142,7 +158,8 @@ export async function printPage(): Promise<PrintOutcome> {
   if (!(await fileSupport()).print || typeof native?.print !== "function") return "unavailable";
   try {
     const reply = await native.print();
-    return reply?.outcome === "opened" ? "opened" : reply?.outcome === "cancelled" ? "cancelled" : "failed";
+    const outcome = reply?.outcome;
+    return outcome === "opened" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch {
     return "failed";
   }
@@ -155,7 +172,7 @@ export function fileDone(outcome: SaveOutcome | PrintOutcome): boolean {
 
 /** The line to show after a save or print: the done line, nothing after a cancel, otherwise the failure line. */
 export function fileMessage(outcome: SaveOutcome | PrintOutcome, done: string, failed: string): string {
-  return fileDone(outcome) ? done : outcome === "cancelled" ? "" : failed;
+  return fileDone(outcome) ? done : outcome === "cancelled" || outcome === "busy" ? "" : failed;
 }
 
 /** Test seam: forget the cached answer. */

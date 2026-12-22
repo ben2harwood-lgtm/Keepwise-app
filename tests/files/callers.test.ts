@@ -23,4 +23,18 @@ describe("file and print controls use the helper", () => {
     }
     expect(unmarked).toEqual([]);
   });
+
+  it("every link or form to a server download is routed or hidden in the apps", () => {
+    const attachments = execSync("git grep -l attachment -- app/api", { encoding: "utf8" }).split("\n").filter(Boolean)
+      .map((route) => route.replace(/^app/, "").replace(/\/route\.ts$/, ""));
+    expect(attachments).toContain("/api/account/export");
+    const loose: string[] = [];
+    for (const f of files) {
+      readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+        if (attachments.some((path) => new RegExp(`(href|action)=["{\`]*${path}["\`/?]`).test(line)) &&
+          !/data-kw-(save|web-only|buy)|<AppSaveLink/.test(line)) loose.push(`${f}:${i + 1}`);
+      });
+    }
+    expect(loose).toEqual([]);
+  });
 });
