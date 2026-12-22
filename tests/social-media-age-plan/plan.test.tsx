@@ -87,7 +87,10 @@ describe("what isn't settled", () => {
   it("never states the draft as law", () => {
     for (const age of AGES) {
       const plan = buildPlan(age, [...EXPECTED_APPS], today, rules);
-      expect(plan.notices[0].title).toBe("This isn’t law yet");
+      expect(plan.notices[0].title).toBe("This isn’t law yet, so the date could change");
+      const planned = plan.steps.filter(({ id }) => id === "list" || id === "start");
+      expect(planned.map(({ when }) => when)).toEqual(["planned", "planned"]);
+      expect(planned[1].body[0]).toBe("This date depends on Parliament approving the rules.");
       expect(plan.unsettled[0]).toMatch(/Whether Parliament will approve/);
       expect(JSON.stringify(plan)).not.toMatch(/now law|rules started|will not normally/);
     }
@@ -99,8 +102,8 @@ describe("what isn't settled", () => {
   });
   it("warns when nobody has rechecked, or the start day passes while still a draft", () => {
     const titles = (r: Rules, day: string) => noticesFor(r, day).map(({ title }) => title);
-    expect(titles(rules, "2027-01-22")).toEqual(["This isn’t law yet"]);
-    expect(titles(rules, "2027-01-23")).toEqual(["This page may be out of date", "This isn’t law yet"]);
+    expect(titles(rules, "2027-01-22")).toEqual(["This isn’t law yet, so the date could change"]);
+    expect(titles(rules, "2027-01-23")).toEqual(["This page may be out of date", "This isn’t law yet, so the date could change"]);
     expect(titles({ ...rules, checkedOn: "2027-05-20" }, "2027-05-26")).toEqual(["This page may be out of date"]);
   });
   it("changes its words when it becomes law, moves or stops", () => {
@@ -110,7 +113,7 @@ describe("what isn't settled", () => {
     expect(noticesFor({ ...law, checkedOn: "2027-05-26" }, "2027-05-27")[0].title).toBe("The rules started on 26 May 2027");
     for (const age of AGES) {
       const text = allText(age, [...APP_IDS], "2027-03-02", law);
-      expect(text).not.toMatch(/\bwould have\b|Whether Parliament/);
+      expect(text).not.toMatch(/\bwould have\b|Whether Parliament|depends on Parliament|"planned"/);
       expect(text.replace(/Ofcom’s guidance is a draft/g, "")).not.toMatch(/\bdraft\b/);
     }
     expect(buildPlan("13-15", ["x"], today, { ...rules, starts: "2027-09-01" }).steps.find(({ id }) => id === "start")!.day).toBe("2027-09-01");
@@ -250,7 +253,7 @@ describe("what to do next", () => {
     expect(html.indexOf(">Done</h3>")).toBeLessThan(html.lastIndexOf(step("talk").title));
     expect(html).not.toMatch(/<details[^>]*open/);
     expect(html).not.toContain("<fieldset");
-    expect(html).toContain("This isn’t law yet");
+    expect(html).toContain("This isn’t law yet, so the date could change");
     // An out-of-date warning never folds away.
     expect(view(toggleStep(two, 0, "talk", today), "2027-02-20")).toMatch(/data-tone="caution"><p><strong>This page may be out of date/);
   });

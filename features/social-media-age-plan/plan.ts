@@ -21,8 +21,8 @@ export interface CopyLink { app: ExpectedApp; name: string; href: string; note: 
 export interface PlanStep {
   id: StepId;
   day: string;
-  /** "by" is a day to finish something. "on" is a day something is due to happen. */
-  when: "by" | "on";
+  /** "by" is a day to finish something. "on" is a day something is due to happen. "planned" is that day while it still depends on Parliament. */
+  when: "by" | "on" | "planned";
   title: string;
   /** Used in the calendar file instead of the title, where the title alone would say too much or sound settled. */
   calendarTitle?: string;
@@ -70,7 +70,7 @@ export function noticesFor(rules: Rules, today: string): Notice[] {
       : { tone: "info", title: `This is now law, and starts on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child." });
   } else if (!begun) {
     notices.push({
-      tone: "info", title: "This isn’t law yet",
+      tone: "info", title: "This isn’t law yet, so the date could change",
       text: `The government has put draft rules to Parliament, and both Houses still have to approve them. If they do, the rules start on ${starts}. The start date and the date for Ofcom’s list come from the draft. The other dates are our suggestions. Any of them could change.`,
     });
   }
@@ -161,7 +161,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
       });
     }
     steps.push({
-      id: "list", when: "on", day: listDue, title: "Check Ofcom’s list of apps",
+      id: "list", when: law ? "on" : "planned", day: listDue, title: "Check Ofcom’s list of apps",
       body: [
         `Ofcom ${today > listDue ? "was" : "is"} due to publish its first list of large apps by ${formatDay(listDue)}. Compare it with the apps your ${older ? "teenager" : "child"} uses.`,
         "A smaller app can be covered without being on that list. If you’re not sure, look at the app’s own help pages.",
@@ -178,15 +178,15 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
     }
     if (mayBeCovered) {
       steps.push({
-        id: "start", when: "on", day: starts, title: law ? "The rules start" : "The rules are due to start",
+        id: "start", when: law ? "on" : "planned", day: starts, title: law ? "The rules start" : "The rules are due to start",
         ...(law ? {} : { calendarTitle: "Planned start of the rules (check the date)" }),
-        body: older
+        body: [...(law ? [] : ["This date depends on Parliament approving the rules."]), ...(older
           ? ["If an app wrongly decides your teenager is under 16, follow the app’s own steps to challenge it."]
           : [
               `From this day, covered apps ${law ? "have" : "would have"} to stop under-16s normally using an account.`,
               "Don’t lend your child your account or ID to get past an age check. The app could then treat them as an adult.",
               "Some videos and posts can still be seen without an account.",
-            ],
+            ])],
       });
     }
     if (!older) {

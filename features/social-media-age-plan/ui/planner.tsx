@@ -25,7 +25,7 @@ interface StepProps { step: PlanStep; today: string; doneOn?: string; index: num
 
 function StepDay({ step, today, doneOn }: Pick<StepProps, "step" | "today" | "doneOn">) {
   return <>
-    {step.when === "by" ? "By " : ""}<time dateTime={step.day}>{formatDay(step.day)}</time>
+    {step.when === "by" ? "By " : step.when === "planned" ? "Planned for " : ""}<time dateTime={step.day}>{formatDay(step.day)}</time>
     {!doneOn && step.day < today && step.when === "by" && <span className={styles.late}>Still worth doing</span>}
   </>;
 }
@@ -148,6 +148,7 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
         {child.from && child.apps.length > 0 && <p className={styles.fromMap}>We’ve filled in the apps from your household map. Check them and change anything that’s wrong. The map doesn’t ask about {listOf(NOT_ON_MAP.map((id) => expectedApps[id].name))}, so tick those here if your child uses them.</p>}
         <fieldset disabled={!ready}>
           <legend>{rules.stage === "stopped" || today >= rules.starts ? "How old is your child?" : `How old will your child be on ${formatDay(rules.starts)}?`}</legend>
+          {rules.stage === "draft" && today < rules.starts && <p className={styles.hint}>That’s when the rules would start, if Parliament approves them.</p>}
           <div className={styles.options}>{AGES.map((age) => <label key={age} className={styles.option}>
             <input type="radio" name={`${group}-age`} checked={child.age === age} onChange={() => { setEditing(true); change((s) => setAge(s, index, age)); }} />
             <span>{AGE_LABELS[age]}</span>
