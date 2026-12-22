@@ -15,10 +15,16 @@ import { fileDone } from "../lib/files/output";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { approved } from "../lib/household/copy";
+import { deleteRecord } from "../features/something-happened/browser";
+import { INCIDENT_KEY } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 
 type ClearScope = "all" | "map";
+
+function hasIncident() {
+  try { return window.localStorage.getItem(INCIDENT_KEY) !== null; } catch { return false; }
+}
 
 async function prepareClear() {
   const { sharingHint, markClearedHere } = await import("../lib/sync/client");
@@ -139,6 +145,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         setMessage("Household choices were cleared, but we couldn’t clear course progress. Try again." + pause);
         return;
       }
+      if (scope === "all" && hasIncident() && !deleteRecord()) {
+        setMessage("Household choices were cleared, but we couldn’t clear your Something’s happened record. Try again." + pause);
+        return;
+      }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
         : "All the listed choices and progress were cleared from this browser.") + pause);
@@ -212,6 +222,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               <li>First-phone answers and dated steps</li>
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>
+              {hasIncident() && <li>Your Something’s happened record, with its dates and reference numbers (the household download leaves this out)</li>}
             </>}
             <li>The household map and its done marks</li>
             <li>Programme progress</li>

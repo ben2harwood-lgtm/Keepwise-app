@@ -1,0 +1,173 @@
+// Run with node tests/something-happened/browser.mjs (set PLAYWRIGHT_CHROMIUM_EXECUTABLE if needed). Opens the real
+// path inside the real sign-in gate, without a server, and tries every way a kept record can stay, change or go.
+import { build } from "esbuild";
+import { chromium } from "playwright-core";
+
+const { outputFiles } = await build({
+  bundle: true, write: false, outdir: "out", jsx: "automatic", external: ["/fonts/*", "/images/*"],
+  define: { "process.env.NODE_ENV": '"production"' }, banner: { js: "var process = { env: {} };" },
+  stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+    import "./app/globals.css";
+    import { createRoot } from "react-dom/client";
+    import { BrowserGate } from "./components/household/BrowserBoundary";
+    import { SomethingHappened } from "./features/something-happened/ui/path";
+    const check = async () => {
+      const who = document.cookie.match(/who=(\\w+)/)?.[1];
+      return who ? { owner: who, member: true, backup: btoa(who.repeat(32)), expires: Date.now() + 6e6 } : null;
+    };
+    createRoot(document.getElementById("root")).render(<BrowserGate checkAction={check}>
+      {location.pathname.startsWith("/library/x") ? <SomethingHappened /> : <p id="other">Other page</p>}
+      <form action="/auth/sign-out" method="post"><button>Sign out now</button></form>
+    </BrowserGate>);
+  ` },
+});
+const css = outputFiles.find((file) => file.path.endsWith(".css")).text;
+const js = outputFiles.find((file) => file.path.endsWith(".js")).text;
+
+const KEY = 'member:incident:v1', P = 'http://kw.test/library/x/something-happened', out = [];
+const ok = (n, v, x = '') => out.push(`${v ? 'ok  ' : 'FAIL'} ${n} ${v ? '' : x}`);
+const b = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
+async function world(opts = {}) {
+  const c = await b.newContext({ viewport: { width: 375, height: 800 }, ...opts });
+  c.setDefaultTimeout(6000);
+  const sent = [], errs = [];
+  await c.route('**/*', async (r) => {
+    const q = r.request(), u = new URL(q.url());
+    if (q.method() !== 'GET')
+      sent.push((q.postData() || '') + u);
+    if (u.pathname === '/out.js')
+      return r.fulfill({ body: js, contentType: 'text/javascript' });
+    if (u.pathname === '/out.css')
+      return r.fulfill({ body: css, contentType: 'text/css' });
+    if (u.pathname === '/auth/sign-out') {
+      return r.fulfill({ contentType: 'text/html', body: '<script>document.cookie="who=;max-age=0;path=/";location="/sign-in?signed_out=1"</script>' });
+    }
+    if (u.pathname.startsWith('/fonts') || u.pathname.startsWith('/images') || u.pathname.includes('favicon'))
+      return r.fulfill({ status: 204, body: '' });
+    return r.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><meta name=viewport content="width=device-width"><link rel=stylesheet href=/out.css><body><main id=root></main><script src=/out.js></script>' });
+  });
+  await c.addCookies([{ name: 'who', value: 'a', domain: 'kw.test', path: '/' }]);
+  const open = async (url = P, t = '2027-01-11T10:00:00Z') => { const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); if (t)
+    await p.clock.setFixedTime(new Date(t)); await p.goto(url); await p.waitForSelector(url === P ? '#keep-heading' : '#other'); await p.waitForTimeout(150); return p; };
+  return { c, open, sent, errs };
+}
+const raw = p => p.evaluate(k => localStorage.getItem(k), KEY), txt = p => p.locator('#keep-this').innerText(), next = p => p.locator('#next-heading').innerText();
+const bank = async (p, r = 'AB 123') => { await p.locator('#step-bank input[type=text]').fill(r); await p.getByRole('button', { name: /I've called the bank/ }).click(); };
+const keep = p => p.getByRole('button', { name: 'Keep this on this device' }).click();
+const run = (n, f) => f().catch(e => ok(n + ' threw', false, e.message.slice(0, 300)));
+await Promise.all([
+  run('basic', async () => {
+    const w = await world({ deviceScaleFactor: 2 });
+    let p = await w.open();
+    ok('no keep button before anything is typed', await p.getByRole('button', { name: 'Keep this on this device' }).count() === 0);
+    await bank(p);
+    ok('nothing kept before pressing', await raw(p) === null && !(await p.evaluate(() => JSON.stringify(localStorage))).includes('AB 123'));
+    await keep(p);
+    ok('kept on press', (await raw(p)).includes('AB 123'));
+    ok('says kept', (await txt(p)).includes('Kept on this device.'));
+    ok('focus on heading', await p.evaluate(() => document.activeElement.id) === 'keep-heading');
+    await p.getByRole('button', { name: /Secure your accounts/ }).first().click();
+    await p.locator('#step-secure input').first().check();
+    ok('later tick kept', (await raw(p)).includes('"secure":["password"]'));
+    ok('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+    const before = await raw(p);
+    await p.reload();
+    await p.waitForTimeout(400);
+    ok('comes back', await next(p) === 'Secure your accounts' && (await p.locator('#step-bank').innerText()).includes('AB 123'));
+    ok('opening changes nothing', await raw(p) === before);
+    await p.emulateMedia({ media: 'print' });
+    ok('print shows the facts only', /AB 123/.test(await p.locator('body').innerText()) && !/Hang up/.test(await p.locator('body').innerText()));
+    await p.emulateMedia({ media: 'screen' });
+    await p.getByRole('button', { name: 'Delete this record' }).click();
+    ok('focus on cancel', await p.evaluate(() => document.activeElement.textContent) === 'Don’t delete it');
+    ok('still there while asking', await raw(p) !== null);
+    await p.getByRole('button', { name: 'Don’t delete it' }).click();
+    await p.waitForTimeout(100);
+    ok('cancel keeps it', await raw(p) === before);
+    await p.getByRole('button', { name: 'Delete this record' }).click();
+    await p.getByRole('button', { name: 'Delete it now' }).click();
+    ok('deleted', await raw(p) === null && await next(p) === 'Call the bank' && (await txt(p)).includes('Deleted from this device'));
+    ok('form blank', await p.locator('#step-bank input[type=text]').inputValue() === '');
+    await p.waitForTimeout(200);
+    ok('not written back', await raw(p) === null);
+    await bank(p, 'ZZ 9');
+    ok('after delete nothing kept again', await raw(p) === null);
+    ok('nothing sent', w.sent.length === 0, w.sent.join());
+    ok('no page errors', !w.errs.length, w.errs.join('|').slice(0, 400));
+    await w.c.close();
+  }),
+  run('signout', async () => {
+    const w = await world();
+    const p = await w.open();
+    await bank(p);
+    await keep(p);
+    await p.getByRole('button', { name: 'Sign out now' }).click();
+    await p.waitForSelector('#other');
+    await p.waitForTimeout(300);
+    ok('sign-out clears it', await raw(p) === null);
+    await w.c.addCookies([{ name: 'who', value: 'a', domain: 'kw.test', path: '/' }]);
+    const q = await w.open();
+    ok('same adult back: gone', await next(q) === 'Call the bank');
+    ok('sign-out sent no record', !w.sent.join().includes('AB'));
+    await w.c.close();
+  }),
+  run('other adult', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await w.c.addCookies([{ name: 'who', value: 'b', domain: 'kw.test', path: '/' }]); const q = await w.open(); ok('another adult sees nothing', await raw(q) === null && await next(q) === 'Call the bank'); await p.waitForTimeout(600); ok('old tab dropped it too', !(await p.locator('body').innerText()).includes('AB 123') && await raw(p) === null); await w.c.close(); }),
+  run('expired session', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await w.c.clearCookies(); await p.goto(P); await p.waitForTimeout(500); ok('ended session hides it', !(await p.locator('body').innerText()).includes('AB 123')); await w.c.addCookies([{ name: 'who', value: 'a', domain: 'kw.test', path: '/' }]); const q = await w.open(); ok('back after signing in', (await p.evaluate(k => localStorage.getItem(k), KEY)).includes('AB 123') && await next(q) === 'Secure your accounts'); await w.c.close(); }),
+  run('two tabs', async () => {
+    const w = await world();
+    const p = await w.open(), q = await w.open();
+    await bank(p);
+    await bank(q, 'QQ 1');
+    await keep(p);
+    await q.waitForTimeout(200);
+    ok('second tab told', (await txt(q)).includes('already kept'));
+    await q.getByRole('button', { name: 'Open the kept record' }).click();
+    ok('second tab opens it', (await q.locator('#step-bank').innerText()).includes('AB 123'));
+    await q.getByRole('button', { name: /Secure your accounts/ }).first().click();
+    await q.locator('#step-secure input').first().check();
+    await p.waitForTimeout(200);
+    ok('first tab follows', (await txt(p)).includes('another tab'));
+    await p.getByRole('button', { name: /Secure your accounts/ }).first().click();
+    ok('tick arrived', await p.locator('#step-secure input').first().isChecked());
+    await p.getByRole('button', { name: 'Delete this record' }).click();
+    await p.getByRole('button', { name: 'Delete it now' }).click();
+    await q.waitForTimeout(200);
+    ok('deleted in both', await next(q) === 'Call the bank' && (await txt(q)).includes('deleted in another tab'));
+    await q.locator('#step-secure input').nth(1).check({ force: true }).catch(() => { });
+    ok('never comes back', await raw(q) === null);
+    ok('tabs no errors', !w.errs.length, w.errs.join('|'));
+    await w.c.close();
+  }),
+  run('time', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.close(); let q = await w.open('http://kw.test/library', '2028-01-10T10:00:00Z'); ok('kept at 12 months less a day', await raw(q) !== null); await q.close(); q = await w.open('http://kw.test/library', '2028-01-11T10:00:00Z'); await q.waitForTimeout(200); ok('gone at 12 months from another page', await raw(q) === null); await w.c.close(); }),
+  run('damaged', async () => { const w = await world(); let p = await w.open(); await p.evaluate(k => localStorage.setItem(k, '{oops'), KEY); await p.reload(); await p.waitForTimeout(400); ok('damaged explained', (await txt(p)).includes('can\'t be opened')); await bank(p); ok('damaged not overwritten', await raw(p) === '{oops'); await p.getByRole('button', { name: 'Delete this record' }).click(); await p.getByRole('button', { name: 'Delete it now' }).click(); ok('damaged deleted', await raw(p) === null); await w.c.close(); }),
+  run('full', async () => { const w = await world(); const p = await w.open(); await bank(p); await p.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await keep(p); ok('full storage explained', (await txt(p)).includes("couldn't be kept") && await raw(p) === null); await w.c.close(); }),
+  run('app', async () => { const w = await world({ userAgent: 'Mozilla KeepWiseApp/1' }); const p = await w.open(); await bank(p); ok('no print button in the apps', await p.getByRole('button', { name: 'Print a copy' }).count() === 0 && !/print/i.test((await p.locator('#root').innerText()).replace('or printed', ''))); await w.c.close(); }),
+  run('behind', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.evaluate(() => { const real = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.getByRole('button', { name: /Secure your accounts/ }).first().click(); await p.locator('#step-secure input').first().check(); const all = await p.locator('body').innerText(); ok('a change that is not kept is never called kept', !all.includes('Changes you make are kept') && !all.includes('Kept on this device') && all.split("latest changes aren't kept").length === 2); await p.evaluate(() => window.mend()); await p.getByRole('button', { name: 'Try again' }).click(); ok('try again keeps it', (await raw(p)).includes('"password"') && (await txt(p)).includes('Kept on this device')); await w.c.close(); }),
+  run('replaced date', async () => {
+    const w = await world();
+    const kept = await w.open();
+    await kept.locator('#step-bank input[type=date]').fill('2027-01-08');
+    await bank(kept, 'OLD 1');
+    const p = await w.open();
+    await bank(p, 'NEW 1');
+    const chase = async (page) => {
+      await page.getByRole('button', { name: /Follow up the money/ }).first().click();
+      await page.getByLabel(/A card payment someone/).check();
+    };
+    await chase(p);
+    await p.getByLabel(/bank gave you a date/).fill('2027-02-26');
+    await chase(kept);
+    await keep(kept);
+    await p.getByRole('button', { name: 'Open the kept record' }).click();
+    await p.waitForTimeout(200);
+    ok('a replaced date is gone', await p.getByLabel(/bank gave you a date/).inputValue() === '' && (await raw(p)).includes('"promisedOn":null'));
+    await p.getByLabel(/bank gave you a date/).fill('2027-02-25');
+    await kept.waitForTimeout(200);
+    ok('the other tab gets the next date', await kept.getByLabel(/bank gave you a date/).inputValue() === '2027-02-25');
+    await w.c.close();
+  }),
+  run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#step-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#step-report').innerText()).includes('Not added yet')); await keep(p); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#step-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); await p.getByRole('button', { name: 'Go to step 4' }).click(); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => !document.querySelector('#keep-this').innerText.includes("isn't kept or printed yet")); ok('then kept', (await raw(p)).includes('CR 999') && !(await txt(p)).includes("isn't kept or printed yet")); await w.c.close(); }),
+]);
+console.log(out.join('\n'));
+await b.close();
+process.exitCode = out.some((line) => line.startsWith('FAIL')) ? 1 : 0;
