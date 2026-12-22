@@ -453,6 +453,23 @@
   font-size: 18px;
   line-height: 1.45;
 }
+.fp-urgent {
+  max-width: 640px;
+  margin: 14px 0 0;
+}
+.fp-urgent a {
+  display: block;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--kw-color-urgent);
+  border-radius: 12px;
+  color: var(--text);
+  line-height: 1.45;
+}
+.fp-urgent a:focus-visible {
+  outline: 3px solid var(--kw-color-accent);
+  outline-offset: 2px;
+}
 .fp-section {
   border-top: 0;
   padding: 12px 0 64px;

@@ -69,7 +69,9 @@ describe("off-launch content safety wording", () => {
     const offline = read("mobile/www/emergency.html");
     const warning = "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.";
     expect(offline).toContain(warning);
-    expect(offline.split(warning).join("")).not.toMatch(/screenshot|save the image|forward the image/i);
+    // The blackmail card repeats the ban for everyone, whatever the age of the person pictured.
+    const ban = "never screenshot a nude or sexual image or video.";
+    expect(offline.split(warning).join("").split(ban).join("")).not.toMatch(/screenshot|save the image|forward the image/i);
   });
 
   it.each(["guides/hi-mum-texts", "playbooks/crypto-finance", "playbooks/scams-money-muling", "playbooks/doxxing-swatting"])(

@@ -13,7 +13,7 @@ const links = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m)
 
 it("links straight from the emergency scam card to free first-hour help", () => {
   const html = renderToStaticMarkup(EmergencyPage());
-  const card = html.split("</article>").find((part) => part.includes("A scam, fraud, or money lost")) ?? "";
+  const card = html.split("</article>").find((part) => part.includes("<h3>A scam, fraud, or money lost</h3>")) ?? "";
   expect(card).toMatch(/href="\/first-hour"[^>]*>What to do in the first hour after a scam<\/a>/);
   expect(links(card)).toEqual(["/first-hour"]);
   expect(isFreeSitePath("/first-hour")).toBe(true);
