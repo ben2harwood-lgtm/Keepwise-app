@@ -216,7 +216,8 @@ it("shows a confirmed profile only after its wording clears on the page", () => 
     confirmClaims();
     for (const html of [render(<About />), render(<PeoplePage />)]) {
       expect(html).toContain("Ben, founder");
-      expect(html).toContain("Published author");
+      expect(html).toContain("Educator for 15 years");
+      expect(html).not.toContain("Published author");
       expect(html).not.toMatch(/Lisa|neuroscien/);
       expect(html).toContain("Taught in international schools");
     }
