@@ -11,12 +11,12 @@ export function planCalendar(steps: readonly PlanStep[], today: string, createdA
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     calendarTextLine("PRODID", "-//Household Calendar//Family Plan//EN"),
-    ...ahead.flatMap(({ title, day }) => [
+    ...ahead.flatMap(({ id, title, day }) => [
       "BEGIN:VEVENT",
       `UID:${newId()}`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${day.replace(/-/g, "")}`,
-      calendarTextLine("SUMMARY", `Family plan: ${title}`),
+      calendarTextLine("SUMMARY", `Family plan: ${id === "checks" ? "Talk about it early" : title}`),
       "TRANSP:TRANSPARENT",
       "END:VEVENT",
     ]),

@@ -17,7 +17,7 @@ export const AGE_LABELS: Record<Age, string> = {
 export const STEP_IDS = ["talk", "touch", "copies", "checks", "list", "accounts", "start", "review"] as const;
 export type StepId = (typeof STEP_IDS)[number];
 
-export interface CopyLink { app: ExpectedApp; name: string; href: string; note: string | null }
+export interface CopyLink { app: ExpectedApp; name: string; href: string; note: string }
 export interface PlanStep {
   id: StepId;
   day: string;
@@ -64,12 +64,12 @@ export function noticesFor(rules: Rules, today: string): Notice[] {
     });
   } else if (rules.stage === "law") {
     notices.push(begun
-      ? { tone: "info", title: `The rules started on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child." }
+      ? { tone: "info", title: `The rules started on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child. If your child has turned 16 since then, choose “16 or 17”." }
       : { tone: "info", title: `This is now law, and starts on ${starts}`, text: "The duty is on the companies that run the apps, not on you or your child." });
   } else if (!begun) {
     notices.push({
       tone: "info", title: "This isn’t law yet",
-      text: `The government has put draft rules to Parliament, and both Houses still have to approve them. If they do, the rules start on ${starts}. The dates below come from the draft and could change.`,
+      text: `The government has put draft rules to Parliament, and both Houses still have to approve them. If they do, the rules start on ${starts}. The start date and the date for Ofcom’s list come from the draft. The other dates are our suggestions. Any of them could change.`,
     });
   }
   return notices;
@@ -78,6 +78,9 @@ export function noticesFor(rules: Rules, today: string): Notice[] {
 function summaryFor(age: Age, covered: string[], others: OtherApp[], stage: RuleStage): string {
   const draft = stage === "draft";
   if (age === "16-17") {
+    if (!covered.length && (others.includes("other") || others.includes("youtube-kids"))) {
+      return "We can’t tell yet whether these rules will affect the apps you picked. If they do, your teenager may be asked to show they’re 16 or over.";
+    }
     return covered.length
       ? `These rules ${draft ? "wouldn’t" : "won’t"} stop your teenager having an account, but they may be asked to show they’re 16 or over.`
       : "These rules are about accounts for under-16s, so there’s little for you to do.";
@@ -133,6 +136,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
         body: [
           "List the friends, family and groups your child only reaches through these apps. Agree another way for each one, such as calls, meeting up or a family chat.",
           "Ask clubs and teams how they’ll share news with under-16s.",
+          "If your child has two homes, or other adults look after them, agree the plan together.",
           "If your child gets support from an online group, ask the group what it plans to do. Give this step extra time.",
         ],
       });
@@ -144,7 +148,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
           older
             ? "An age check can get it wrong. A copy of their photos and messages means less to lose if an account is paused by mistake."
             : "Choose the photos, messages and contacts your child wants to keep. Then ask each app for a copy, together.",
-          ...(age === "under-13" ? ["Most of these apps already ask users to be 13 or over, so an account could be closed sooner."] : []),
+          ...(age === "under-13" ? ["Many social media apps already ask users to be 13 or over, so an account could be closed sooner."] : []),
           "Start early. Some apps take up to 30 days, and some only keep the file ready for a few days.",
           "Other people’s messages and photos are private too, so don’t pass them on.",
           ...(begun ? ["If an account is already closed or paused, ask the app for a copy anyway. The rules don’t stop an app letting a child get or delete their own data."] : []),
@@ -156,7 +160,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
     steps.push({
       id: "list", when: "on", day: listDue, title: "Check Ofcom’s list of apps",
       body: [
-        `Ofcom is due to publish its first list of large apps by ${formatDay(listDue)}. Compare it with the apps your ${older ? "teenager" : "child"} uses.`,
+        `Ofcom ${today > listDue ? "was" : "is"} due to publish its first list of large apps by ${formatDay(listDue)}. Compare it with the apps your ${older ? "teenager" : "child"} uses.`,
         "A smaller app can be covered without being on that list. If you’re not sure, look at the app’s own help pages.",
       ],
     });
@@ -187,6 +191,7 @@ export function buildPlan(age: Age, apps: readonly AppId[], today: string, rules
         body: [
           "Ask who they’re missing and what has replaced the time.",
           "If they’ve moved to a new app, look at it together: who can contact them, and what they share.",
+          "Be careful if someone is urging your child to move to an app or private group you don’t know.",
         ],
       });
     }

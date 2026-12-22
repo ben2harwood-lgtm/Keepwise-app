@@ -68,6 +68,9 @@ describe("the dated plan", () => {
     const { day } = buildPlan("13-15", ["discord"], today, rules).steps.find(({ id }) => id === "copies")!;
     expect((Date.parse(rules.starts) - Date.parse(day)) / 86_400_000).toBeGreaterThan(30);
   });
+  it("says which dates are ours and which come from the draft", () => {
+    expect(noticesFor(rules, today)[0].text).toMatch(/Ofcom’s list come from the draft\. The other dates are our suggestions/);
+  });
   it("gives a copy link for each chosen app only, with the image warning", () => {
     const step = buildPlan("13-15", ["snapchat", "reddit", "games"], today, rules).steps.find(({ id }) => id === "copies")!;
     expect(step.links!.map(({ app }) => app).sort()).toEqual(["reddit", "snapchat"]);
@@ -95,15 +98,20 @@ describe("what isn't settled", () => {
     expect(titles(rules, "2027-01-23")).toEqual(["This page may be out of date", "This isn’t law yet"]);
     expect(titles({ ...rules, checkedOn: "2027-05-20" }, "2027-05-26")).toEqual(["This page may be out of date"]);
   });
-  it("changes with one edit when it becomes law, moves or stops", () => {
+  it("changes its words when it becomes law, moves or stops", () => {
     const law: Rules = { ...rules, stage: "law", checkedOn: "2027-03-01" };
+    expect(JSON.stringify(sources)).not.toMatch(/draft rules/i);
     expect(noticesFor(law, "2027-03-02")[0].title).toBe("This is now law, and starts on 26 May 2027");
     expect(noticesFor({ ...law, checkedOn: "2027-05-26" }, "2027-05-27")[0].title).toBe("The rules started on 26 May 2027");
-    expect(allText("13-15", ["x"], "2027-03-02", law)).not.toMatch(/\bwould have\b|Whether Parliament|draft/);
+    for (const age of AGES) {
+      const text = allText(age, [...APP_IDS], "2027-03-02", law);
+      expect(text).not.toMatch(/\bwould have\b|Whether Parliament/);
+      expect(text.replace(/Ofcom’s guidance is a draft/g, "")).not.toMatch(/\bdraft\b/);
+    }
     expect(buildPlan("13-15", ["x"], today, { ...rules, starts: "2027-09-01" }).steps.find(({ id }) => id === "start")!.day).toBe("2027-09-01");
     const stopped = buildPlan("13-15", ["x"], today, { ...rules, stage: "stopped" });
     expect(stopped.steps).toEqual([]);
-    expect(view(setAge(toggleApp(emptyPlan(), 0, "x"), 0, "13-15"), today, { ...rules, stage: "stopped" })).not.toMatch(/Expected to be covered/);
+    expect(view(setAge(toggleApp(emptyPlan(), 0, "x"), 0, "13-15"), today, { ...rules, stage: "stopped" })).not.toMatch(/Expected to be covered|26 May/);
   });
 });
 
@@ -158,6 +166,8 @@ describe("calendar file", () => {
     expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(4);
     expect(file).toContain("DTSTART;VALUE=DATE:20270526");
     expect(file).not.toMatch(/TikTok|13|16 or/);
+    const teen = planCalendar(buildPlan("16-17", ["x"], today, rules).steps, today, new Date(), () => "id")!;
+    expect(teen).not.toMatch(/age check/);
     expect(planCalendar(steps, "2027-12-01", new Date(), () => "id")).toBeNull();
   });
 });

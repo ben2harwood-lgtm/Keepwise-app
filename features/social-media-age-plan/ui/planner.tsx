@@ -31,13 +31,13 @@ function Step({ step, today, doneOn, onToggle }: { step: PlanStep; today: string
     {step.links && <>
       <p className={styles.linksLabel}>How to get a copy from each app</p>
       <ul className={styles.links}>{step.links.map(({ app, name, href, note }) => <li key={app}>
-        <a href={href} rel="noreferrer">{name}</a>{note && <span>{note}</span>}
+        <a href={href} rel="noreferrer">{name}</a><span>{note}</span>
       </li>)}</ul>
     </>}
     {step.warning && <p className={styles.warning}>{step.warning} <a href="/emergency">Official help</a></p>}
     <label className={styles.done}>
       <input type="checkbox" checked={Boolean(doneOn)} onChange={onToggle} />
-      <span>{doneOn ? `Marked complete by you on ${formatDay(doneOn)}` : <>Mark as done<span className={styles.hidden}>: {step.title}</span></>}</span>
+      <span>{doneOn ? `Marked complete by you on ${formatDay(doneOn)}` : "Mark as done"}<span className={styles.hidden}>: {step.title}</span></span>
     </label>
   </li>;
 }
@@ -50,18 +50,23 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
   const index = Math.min(picked, state.children.length - 1);
   const child = state.children[index];
   const plan = child.age && buildPlan(child.age, child.apps, today, rules);
-  const calendar = plan && planCalendar(plan.steps.filter(({ id }) => !child.done.some(({ step }) => step === id)), today, new Date(), () => crypto.randomUUID());
+  const toAdd = plan ? plan.steps.filter(({ id, day }) => day >= today && !child.done.some(({ step }) => step === id)) : [];
+  const [clearing, setClearing] = useState(false);
+  function saveCalendar() {
+    const file = planCalendar(toAdd, today, new Date(), () => crypto.randomUUID());
+    if (file) downloadPlanCalendar(file);
+  }
 
   return <div className={styles.planner}>
     <div className={`kw-glass ${styles.choices} no-print`}>
       {(state.children.length > 1 || child.age) && <div role="group" aria-label="Which child" className={styles.children}>
         {state.children.map((_, i) => <button key={i} type="button" className="button button-secondary" style={memberButton}
-          aria-pressed={i === index} onClick={() => setPicked(i)}>Child {i + 1}</button>)}
+          aria-pressed={i === index} onClick={() => { setPicked(i); setClearing(false); }}>Child {i + 1}</button>)}
         {state.children.length < MAX_CHILDREN && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
           onClick={() => { change(addChild); setPicked(state.children.length); }}>Add another child</button>}
       </div>}
       <fieldset disabled={!ready}>
-        <legend>How old will your child be on {formatDay(rules.starts)}?</legend>
+        <legend>{rules.stage === "stopped" || today >= rules.starts ? "How old is your child?" : `How old will your child be on ${formatDay(rules.starts)}?`}</legend>
         <div className={styles.options}>{AGES.map((age) => <label key={age} className={styles.option}>
           <input type="radio" name={`${group}-age`} checked={child.age === age} onChange={() => change((s) => setAge(s, index, age))} />
           <span>{AGE_LABELS[age]}</span>
@@ -99,13 +104,19 @@ export function PlannerView({ state, ready, message, today, rules = currentRules
         onToggle={() => change((s) => toggleStep(s, index, step.id, today))} />)}</ol>}
 
       <div className={`${styles.actions} no-print`}>
-        {calendar && <button type="button" className="button button-primary" style={memberButton}
-          onClick={() => downloadPlanCalendar(calendar)}>Add these dates to my calendar</button>}
+        {toAdd.length > 0 && <button type="button" className="button button-primary" style={memberButton}
+          onClick={saveCalendar}>Add these dates to my calendar</button>}
         <button type="button" className="button button-secondary" style={memberButton} onClick={() => window.print()}>Print this plan</button>
-        {(state.children.length > 1 || child.apps.length > 0 || child.done.length > 0) && <button type="button"
-          className="button button-secondary" style={memberButton}
-          onClick={() => { change((s) => removeChild(s, index)); setPicked(0); }}>Clear this plan</button>}
+        {!clearing && <button type="button" className="button button-secondary" style={memberButton}
+          onClick={() => setClearing(true)}>Clear this plan</button>}
       </div>
+      {clearing && <div role="group" aria-label="Clear this plan" className={`${styles.actions} ${styles.clear} no-print`}>
+        <p>Clear this child’s age, apps and marks? You can’t undo this.</p>
+        <button type="button" autoFocus className="button button-secondary" style={memberButton}
+          onClick={() => setClearing(false)}>Keep it</button>
+        <button type="button" className="button button-secondary" style={memberButton}
+          onClick={() => { change((s) => removeChild(s, index)); setPicked(0); setClearing(false); }}>Yes, clear it</button>
+      </div>}
 
       {plan.later.length > 0 && <><h2>Later on</h2>{plan.later.map((text) => <p key={text}>{text}</p>)}</>}
       {plan.unsettled.length > 0 && <><h2>What isn’t settled yet</h2>
