@@ -6,6 +6,8 @@ import { parseEnv } from "node:util";
 import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
+// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
 const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn() }));

@@ -22,7 +22,7 @@ const map = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-
 const [stored] = splitHousehold(map);
 const record = (extra: Record<string, unknown> = {}) => ({
   household: "h1", device: "d1", privateKey: null, publicKey: "pk", epoch: 1, version: 1,
-  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, details: 1, ...extra,
+  base: { map: stored, marks: { version: 1, marks: {} } }, key: null, fp: "fp", viewer: null, ...extra,
 });
 function putRecord(value: unknown): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -42,12 +42,9 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchSpy);
   fetchSpy.mockReset();
   fetchSpy.mockImplementation(async () => { throw new Error("no network in this test"); });
-  // Sharing opens only with the notice wording approved (lib/sync/switch.ts), so every browser here has seen the list.
-  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
 });
 afterEach(async () => {
   vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
   await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
 });
 
@@ -414,21 +411,6 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && member.slices).toEqual({ ...(applied && slices), [SLICE]: saved.base!.map });
     const put = JSON.parse(fetchSpy.mock.calls.at(-1)![1]!.body!);
     expect(await openRecord(key, put, { household: "h1", epoch: 1, version: 3 })).toEqual(contents(saved.base!, roster));
-  });
-
-  it("a record that can't be opened is refused as record_rejected, and nothing here changes", async () => {
-    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
-    const { key, base, roster } = await sharedPlan(legacy);
-    const before = store.get("member:slices:v2");
-    // Sealed with a key this browser doesn't hold, then a ciphertext cut short: both fail inside openRecord itself.
-    const wrongKey = await sealRecord(await importHouseholdKey(makeHouseholdKey()), contents(base, roster), { household: "h1", epoch: 1, version: 2 });
-    const good = await sealRecord(key, contents(base, roster), { household: "h1", epoch: 1, version: 2 });
-    for (const sealed of [wrongKey, { ...good, ct: good.ct.slice(0, 8) }]) {
-      fetchSpy.mockResolvedValueOnce(activeState(sealed));
-      await expect(syncNow(schema)).rejects.toThrow("record_rejected");
-      expect(store.get("member:slices:v2")).toBe(before);
-      expect((await loadDevice())?.base).toEqual(base);
-    }
   });
 
   it.each(["remove", "rotate"])("%s tags legacy people without changing their checks or history", async (action) => {

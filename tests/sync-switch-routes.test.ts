@@ -58,11 +58,9 @@ it("the account page can leave every household, live or paused, same origin and 
   expect(leaveAllHouseholds).toHaveBeenLastCalledWith({}, "adult");
   vi.mocked(leaveAllHouseholds).mockRejectedValueOnce(new Error("sync_unavailable"));
   expect((await leaveCall()).headers.get("location")).toBe("/account?result=held");
-  vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
-  expect((await leaveCall()).headers.get("location")).toBe("/account?result=left");
-  // The notice wording lapsing after launch pauses sharing: leaving still works.
+  // Sharing is held off in this build (lib/sync/held.ts), so LAUNCH_ALL alone no longer opens it.
   vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); vi.stubEnv("LAUNCH_ALL", "1");
-  expect((await leaveCall()).headers.get("location")).toBe("/account?result=left");
+  expect((await leaveCall()).status).toBe(404);
 });
 
 it("household library access is looked up only while sharing is live (same switch as the API and legal pages)", () => {

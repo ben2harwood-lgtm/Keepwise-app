@@ -26,15 +26,16 @@ describe("notice and tools together", () => {
     const page = readFileSync("app/privacy/page.tsx", "utf8");
     const gated = [...page.matchAll(/\{toolsNotice\(\) && ([\s\S]*?)\}\n/g)].map((m) => m[1]).join("\n");
     const onPage = noticeRows.filter((c) => c.sources.includes("app/privacy/page.tsx"));
-    expect(onPage.length).toBe(5);
+    expect(onPage.length).toBe(4);
     for (const row of onPage) expect(gated, row.id).toContain(row.wording);
     expect(page).toContain('const toolsNotice = () => groupApproved("notice");');
   });
 
-  it("the sharing screens say the line only when the group is approved", () => {
-    const app = readFileSync("components/sync/SharingApp.tsx", "utf8");
-    expect(app).toContain("{detailsListed() && <li>{CHILD_DETAILS}</li>}");
-    expect(app).toContain('if (code === "new_details" && detailsListed()) return NEW_DETAILS;');
-    expect(readFileSync("lib/sync/client.ts", "utf8")).toContain('export const detailsListed = () => approved("notice");');
+  it("what approved adults see about each child has its own group, inside the sharing section only", () => {
+    const page = readFileSync("app/privacy/page.tsx", "utf8");
+    const row = claims.find((c) => c.id === "CLM-7823")!;
+    expect(row.owner).toBe("KW-352/sharing-details");
+    expect(page).toContain(`{sharingDetails() && <p>${row.wording}`);
+    expect(page).toContain('const sharingDetails = () => groupApproved("sharing-details");');
   });
 });

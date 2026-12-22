@@ -39,10 +39,7 @@ let offline = false;
 const g = globalThis as Record<string, unknown>;
 function use(browser: Browser) { current = browser; g.indexedDB = browser.idb; g.localStorage = browser.storage; }
 
-const copyBefore = process.env.KEEPWISE_DASHBOARD_COPY;
 beforeAll(async () => {
-  // Sharing opens only with the notice wording approved (lib/sync/switch.ts), so these browsers have seen the list.
-  process.env.KEEPWISE_DASHBOARD_COPY = "notice";
   stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "sync-client"), pgPort: await freePort(), apiPort: 0,
     appUrl: "http://localhost:3995", reset: false });
   const realFetch = globalThis.fetch;
@@ -63,10 +60,7 @@ beforeAll(async () => {
     }
   };
 });
-afterAll(async () => {
-  if (copyBefore === undefined) delete process.env.KEEPWISE_DASHBOARD_COPY; else process.env.KEEPWISE_DASHBOARD_COPY = copyBefore;
-  await stack?.stop();
-});
+afterAll(async () => { await stack?.stop(); });
 
 async function adult() {
   const subject = randomUUID();

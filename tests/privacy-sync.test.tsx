@@ -2,6 +2,8 @@ import React from "react";
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
+// Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
@@ -10,9 +12,6 @@ describe("privacy notice: household sharing", () => {
     const { default: Page } = await import("../app/privacy/page");
     const { syncLive, syncPaused } = await import("../lib/sync/switch");
     expect(syncLive(undefined, undefined, undefined)).toBe(false);
-    // Never before the notice wording (what other adults see about each child) is approved.
-    expect(syncLive("1", undefined, undefined)).toBe(false);
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
     expect(syncLive("1", undefined, undefined)).toBe(true);
     expect(syncLive("1", "r0", undefined)).toBe(false);
     expect(syncLive("1", undefined, "1")).toBe(false);
@@ -21,10 +20,6 @@ describe("privacy notice: household sharing", () => {
     expect(syncPaused("1", undefined, "r0", undefined)).toBe(false);
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);
-    vi.unstubAllEnvs();
-    // On the launch list but the notice wording lapsed (withdrawn, expired, being reworded): paused, so anyone can leave.
-    expect(syncPaused(undefined, "1", undefined, undefined)).toBe(true);
-    expect(syncPaused(undefined, "1", "r0", undefined)).toBe(false);
     const html = renderToStaticMarkup(await Page());
     expect(html).not.toContain("household-sharing");
     expect(html).not.toContain("The one exception is the household plan");
@@ -33,7 +28,7 @@ describe("privacy notice: household sharing", () => {
     expect(readFileSync("app/privacy/page.tsx", "utf8")).toContain('export const dynamic = "force-dynamic";');
   });
   it("says what is stored and seen, who can do what, what leaving does, and why", async () => {
-    vi.stubEnv("LAUNCH_ALL", "1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
+    vi.stubEnv("LAUNCH_ALL", "1");
     const { default: Page } = await import("../app/privacy/page");
     const html = renderToStaticMarkup(await Page());
     expect(html).toContain('id="household-sharing"');
@@ -59,14 +54,11 @@ describe("privacy notice: household sharing", () => {
       [{ LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r0" }, false, false],
       [{ SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" }, false, false],
       [{ KEEPWISE_STUDY: "1" }, false, false],
-      [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
+      [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1" }, true, false],
       [{ SYNC_PAUSED: "1" }, true, true],
-      [{ LAUNCH_ALL: "1", KEEPWISE_DASHBOARD_COPY: "notice" }, true, false],
-      // On the launch list without the notice wording approved: sharing is paused, so people can still leave and the
-      // pages still say what we hold.
-      [{ LAUNCH_ALL: "1" }, true, true],
+      [{ LAUNCH_ALL: "1" }, true, false],
     ];
-    const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED", "KEEPWISE_DASHBOARD_COPY"];
+    const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED"];
     for (const [env, shown, paused] of cases) {
       vi.resetModules(); vi.unstubAllEnvs();
       // Every switch is set explicitly, so nothing in the runner's environment leaks in.

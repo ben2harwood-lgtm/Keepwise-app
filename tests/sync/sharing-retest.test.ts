@@ -36,8 +36,6 @@ function browser() {
 
 const api = vi.fn<(request: SyncRequest) => Response>();
 beforeEach(() => {
-  // Sharing opens only with the notice wording approved (lib/sync/switch.ts).
-  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
   api.mockReset().mockImplementation(({ action }) => { throw new Error(`Unexpected ${action}`); });
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
     expect(url).toBe("/api/sync");
@@ -46,7 +44,7 @@ beforeEach(() => {
     return api(request);
   });
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+afterEach(() => { vi.unstubAllGlobals(); });
 
 function pack(plan: HouseholdMap) {
   const [map, marks] = splitHousehold(plan);
