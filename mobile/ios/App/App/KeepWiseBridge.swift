@@ -42,6 +42,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         super.viewDidLoad()
         KeepWiseBridgeViewController.current = self
         SharedInbox.dropIfStale()
+        // A8: a file left behind by a share sheet open when the app was killed.
+        FileSheets.shared.sweep()
         pathMonitor.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async { self?.online = path.status == .satisfied }
         }
@@ -452,7 +454,11 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setPlanSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "planSaved", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "courseResume", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "forgetCourse", returnType: CAPPluginReturnPromise),
+        // A8: save, share and print, for the KeepWise site only (FileSave.swift).
+        CAPPluginMethod(name: "fileSupport", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveFile", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "print", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func openHome(_ call: CAPPluginCall) {
