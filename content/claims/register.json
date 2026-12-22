@@ -13508,7 +13508,7 @@
     },
     {
       "id": "CLM-2049",
-      "wording": "159 will never call you. If it doesn't work for your bank or phone, use the number on your card or statement. For anyone else, call them back from a different phone if you can, on a number you already have, not one they gave you.",
+      "wording": "159 will never call you. It connects you to participating UK banks only. If it doesn't work for your bank or from your phone network, use the number on your card or statement. For anyone else, call them back from a different phone if you can, on a number you already have, not one they gave you.",
       "sources": ["features/check-anything/ui/next-step.ts"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
@@ -14066,7 +14066,7 @@
     },
     {
       "id": "CLM-9655",
-      "wording": "Report it to the police&apos;s child protection team at <a href=\"https://www.ceop.police.uk/safety-centre/\">CEOP</a>.",
+      "wording": "Report online child sexual abuse or grooming to <a href=\"https://www.ceop.police.uk/safety-centre/\">CEOP</a> (part of the National Crime Agency).",
       "sources": ["components/check-anything/CheckAnything.tsx"],
       "surfaces": ["/library/check"],
       "kind": "boundary",
