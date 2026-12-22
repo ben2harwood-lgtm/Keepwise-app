@@ -110,7 +110,7 @@ async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
     <MapHome map={child} today={day} justMade={true} save={() => true} clear={() => {}} />
   </ViewerProvider>);
   expect(output).toContain("Phone away at 20:30 on school nights, charging in the kitchen");
-  expect(output).toContain("Downtime still to check");
+  expect(output).toContain("Bedtime schedule still to check");
   expect(plan.thisWeek).toHaveLength(3);
   expect(plan.actions.find(a => a.key === "phone:p2")).toMatchObject({
     status: "open", link: { href: "/library/first-phone" },
