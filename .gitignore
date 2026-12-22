@@ -36,3 +36,6 @@ gate-out/
 public/ocr/
 # Slim claims for the server bundle, made from content/claims/register.json by scripts/generate-claims-slim.mjs
 /lib/trust/claims-slim.generated.json
+# Precompiled MDX and parsed frontmatter, made by scripts/generate-mdx.mjs (build, dev, test and typecheck run it)
+/lib/mdx.generated.json
+/lib/frontmatter.generated.json

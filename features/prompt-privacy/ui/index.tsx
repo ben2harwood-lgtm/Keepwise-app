@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { memberButton, memberInput } from "../../../lib/member/ui";
-import { sliceTextSpan } from "../../request-check/logic/text-span";
+import { memberButton } from "../../../lib/member/ui";
+import { sliceTextSpan } from "../../_kit/text-span";
+import styles from "./prompt.module.css";
 import { checkPrompt, MAX_PROMPT_LENGTH, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
@@ -70,7 +71,7 @@ export default function PromptPrivacyScreen() {
       id="prompt-privacy-text"
       ref={editor}
       rows={6}
-      style={memberInput}
+      className={styles.editor}
       aria-describedby="prompt-privacy-note prompt-privacy-limits"
       autoComplete="off"
       autoCorrect="off"
@@ -80,22 +81,22 @@ export default function PromptPrivacyScreen() {
       onChange={(event) => updateText(event.currentTarget.value)}
     />
     <p id="prompt-privacy-note">Use up to 4,000 characters. Leave out real messages, passwords and private information.</p>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-      <button type="button" className="button button-secondary" style={memberButton} onClick={runCheck}>Check this text</button>
+    <div className={styles.actions}>
+      <button type="button" className="button button-primary" style={memberButton} onClick={runCheck}>Check this text</button>
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
         updateText("", "Text and results cleared.");
         editor.current?.focus();
       }}>Clear text and results</button>
     </div>
     <p role="status">{summary}</p>
-    {result?.status === "complete" && result.findings.length > 0 && <section aria-labelledby="prompt-privacy-findings">
+    {result?.status === "complete" && result.findings.length > 0 && <section className={`kw-glass ${styles.findings}`} aria-labelledby="prompt-privacy-findings">
       <h2 id="prompt-privacy-findings">Review the highlights</h2>
       <ol>
         {result.findings.map((finding, index) => <li key={finding.start}>
-          <p><strong>{finding.labels.join(", ")}</strong><br /><mark style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+          <p><strong>{finding.labels.join(", ")}</strong><br /><mark className={styles.match}>
             {sliceTextSpan(text, finding)}
           </mark></p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+          <div className={styles.actions}>
             <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
               editor.current?.focus();
               editor.current?.setSelectionRange(finding.start, finding.end);

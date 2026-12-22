@@ -56,11 +56,11 @@ it("uses actual registered availability and a usable fallback for every unavaila
     expect(row.choices.some((choice) => choice.href === "/emergency" || choice.action.length > 0)).toBe(true);
   }
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockImplementation((slug) => slug === "ai-at-home" ? { manifest: {}, Screen: () => null } : undefined);
+  mocks.capability.mockImplementation((slug) => slug === "ai-companion-boundaries" ? { manifest: {}, Screen: () => null } : undefined);
   const preview = renderToStaticMarkup(await FamilyWorriesPage());
-  expect(preview).toContain('href="/library/x/ai-at-home"');
+  expect(preview).toContain('href="/library/x/ai-companion-boundaries"');
   expect(preview).not.toContain('href="/library/x/situation-help"');
-  expect(mocks.capability).toHaveBeenCalledWith("ai-at-home", true);
+  expect(mocks.capability).toHaveBeenCalledWith("ai-companion-boundaries", true);
 });
 
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
@@ -125,7 +125,7 @@ it("credits the existing exact-task school rule instead of replacing its permiss
   expect(schoolRule("homework", "prohibited", "hint")).toContain("without AI");
   expect(schoolRule("homework", "bounded", "feedback")).toContain("feedback on a draft");
   const row = journeys.find((row) => row.id === 5)!;
-  expect(row.capability?.slug).toBe("ai-at-home");
+  expect(row.capability).toBeUndefined(); // ai-at-home withdrawn in the focused release
   expect(row.choices[1].action).toContain("For this explanation task");
 });
 

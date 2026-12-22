@@ -35,7 +35,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
       <li><strong>Hang up, or don’t reply.</strong> Never share a code or a password, and never move money because someone asks.</li>
-      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word. Use a different phone if you can, or wait a few minutes before using the same landline.</li>
+      <li><strong>Call back on a number you already know.</strong> Ignore any number they give you, even if they sound right or know our word. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.</li>
       <li><strong>Not sure? Ask first.</strong> Call the person below before you do anything. Nobody minds being asked.</li>
     </ol>
     <div>

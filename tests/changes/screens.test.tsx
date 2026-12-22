@@ -24,13 +24,13 @@ function family() {
   map.people[1].apps = ["roblox"];
   return map;
 }
-function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { read = [] as string[], ready = true, readError = false, unknown = false, changes = [roblox, twitch] } = {}) {
-  const slices = { ...storeHousehold({}, map), ...(read.length ? { "family-updates": { version: 1, read } } : {}) };
+function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { done = [] as string[], notForUs = [] as string[], ready = true, readError = false, unknown = false, changes = [roblox, twitch] } = {}) {
+  const slices = { ...storeHousehold({}, map), ...(done.length + notForUs.length ? { "family-updates": { version: 1, done, notForUs } } : {}) };
   vi.spyOn(member, "useMember").mockReturnValue({
     state: { ...emptyMember(), version: 2, slices } as never, ready, readError, message: "", update: vi.fn(),
   });
   vi.spyOn(sharing, "useSharingHere").mockReturnValue({ shared: false, viewer: null, loaded: true, unknown });
-  return renderToStaticMarkup(createElement(Screen as typeof FamilyChanges, { changes, baseSchema: getMemberSchema(), sharingEnabled: false }));
+  return renderToStaticMarkup(createElement(Screen as typeof FamilyChanges, { changes, baseSchema: getMemberSchema(), sharingEnabled: false }, Screen === FamilyChanges && "Older content"));
 }
 afterEach(() => vi.restoreAllMocks());
 
@@ -47,7 +47,7 @@ it("shows every change when there is no map or it can't be read", () => {
     expect(html).toContain("Title CHG-902");
     expect(html).not.toContain(COPY.why);
   }
-  expect(render(FamilyChanges, family(), { readError: true })).not.toContain(COPY.markRead);
+  expect(render(FamilyChanges, family(), { readError: true })).not.toContain(COPY.notForUs);
 });
 
 it("shows the full list when the sharing record can't be read", () => {
@@ -62,11 +62,31 @@ it("shows no household detail before the browser has been read", () => {
   expect(html).not.toContain("Your child");
 });
 
-it("lists only unread matches on the dashboard, and nothing when there are none", () => {
+it("folds the page's older content for a family with a map, and leaves it open for everyone else", () => {
+  const fold = new RegExp(`<details[^>]*><summary>${COPY.guides}</summary>Older content</details>`);
+  expect(render(FamilyChanges, family())).toMatch(fold);
+  for (const html of [render(FamilyChanges, null), render(FamilyChanges, family(), { readError: true })]) {
+    expect(html).toContain("Older content");
+    expect(html).not.toContain(COPY.guides);
+  }
+});
+
+it("shows which answer was given", () => {
+  const html = render(FamilyChanges, family(), { done: ["CHG-901"] });
+  expect(html).toMatch(new RegExp(`aria-pressed="true"[^>]*>${COPY.done}<`));
+  expect(html).not.toMatch(new RegExp(`aria-pressed="true"[^>]*>${COPY.notForUs}<`));
+});
+
+it("names one unanswered match on the dashboard, and nothing when there are none", () => {
   const html = render(FamilyChangesGlance, family());
   expect(html).toContain('href="/library/whats-changing#chg-901"');
   expect(html).not.toContain("CHG-902");
-  expect(render(FamilyChangesGlance, family(), { read: ["CHG-901"] })).toBe("");
+  expect(html).not.toContain(COPY.seeAll);
+  const two = render(FamilyChangesGlance, family(), { changes: [roblox, { ...roblox, id: "CHG-903", title: "Title CHG-903" }] });
+  expect(two).toContain(`${COPY.seeAll} 2`);
+  expect(two).not.toContain("CHG-903");
+  expect(render(FamilyChangesGlance, family(), { done: ["CHG-901"] })).toBe("");
+  expect(render(FamilyChangesGlance, family(), { notForUs: ["CHG-901"] })).toBe("");
   expect(render(FamilyChangesGlance, family(), { changes: [{ ...roblox, rechecking: true }] })).toBe("");
   expect(render(FamilyChangesGlance, null)).toBe("");
 });

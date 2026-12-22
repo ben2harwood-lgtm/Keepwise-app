@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Builds a plain-text preview from one selected template.",
   limitations: ["The download contains only the selected template. It goes to this device."],
   sourceIds: ["h11-nspcc-conversations"],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by help-handshake (held), as its copy-the-phrase step.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: ["KW070"],
   supportOwner: "KeepWise",

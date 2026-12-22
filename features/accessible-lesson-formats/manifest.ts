@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Pairs formats to the exact published lesson version and claims.",
   limitations: ["Recordings and caption tracks require a corresponding published media asset."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 21 Dec 2026 (focused release): replaced by the academy lesson page (/library/academy), as a per-lesson format choice once a CUR- lesson is published; formats.ts stays for that.
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

@@ -23,11 +23,14 @@ export function entryProblems(raw: unknown): string[] {
   for (const field of ["date", "publishedOn", "reviewBy"] as const) if (!validDay(e[field])) problems.push(`${field} must be a real YYYY-MM-DD day`);
   if (e.withdrawnOn !== undefined && !validDay(e.withdrawnOn)) problems.push("withdrawnOn must be a real YYYY-MM-DD day");
   if ("hold" in e && !(typeof e.hold === "string" && e.hold.trim())) problems.push("hold needs its reason, or take it out");
-  if (e.link && (!/^\/[a-z0-9/-]+(#[a-z0-9-]+)?$/.test(e.link.href ?? "") || !e.link.label?.trim())) problems.push("link needs a KeepWise path and a label");
-
   const sources = Array.isArray(e.sources) ? e.sources : [];
   if (!sources.length) problems.push("at least one official source is required");
   if (sources.some((s) => !s?.title?.trim() || !httpsUrl(s.url) || !validDay(s.checkedOn))) problems.push("each source needs a title, an https address and the day it was checked");
+
+  // An outside link has to be one of the official pages that were read.
+  if (e.link && (!e.link.label?.trim() || !(/^\/[a-z0-9/-]+(#[a-z0-9-]+)?$/.test(e.link.href ?? "") || sources.some((s) => s?.url === e.link!.href)))) {
+    problems.push("link needs a label, and a KeepWise path or one of its own sources");
+  }
 
   const { who, ages, uses } = e.affects ?? {};
   if (who !== "anyone" && who !== "children") problems.push("affects.who must be anyone or children");

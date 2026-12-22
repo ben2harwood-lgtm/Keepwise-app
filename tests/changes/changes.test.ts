@@ -5,7 +5,7 @@ import { entryProblems } from "../../lib/changes/check";
 import { changeLines, COPY } from "../../lib/changes/copy";
 import { reasons, sortForHousehold } from "../../lib/changes/match";
 import { publishedChanges, screenApproved } from "../../lib/changes/published";
-import { readFamilyUpdates, toggleRead } from "../../lib/changes/state";
+import { answerTo, readFamilyUpdates, toggleAnswer } from "../../lib/changes/state";
 import type { Affects, ChangeEntry } from "../../lib/changes/types";
 import { getGuide } from "../../lib/guides";
 import { startMap, type HouseholdMap } from "../../lib/household/state";
@@ -36,7 +36,7 @@ describe("the change log", () => {
     for (const e of entries) {
       expect(entryProblems(e), e.id).toEqual([]);
       const slug = /^\/guides\/([a-z0-9-]+)$/.exec(e.link?.href ?? "")?.[1];
-      if (e.link) expect(slug && getGuide(slug), e.id).toBeTruthy();
+      if (e.link?.href.startsWith("/")) expect(slug && getGuide(slug), e.id).toBeTruthy();
     }
     expect(new Set(entries.map(({ id }) => id)).size).toBe(entries.length);
   });
@@ -61,7 +61,7 @@ describe("the change log", () => {
     ["a plan still showing on its own day", { state: "planned", date: "2027-01-10", reviewBy: "2027-01-10" }],
     ["no place for a second reader's name", { reviewedBy: undefined }],
     ["a hold with no reason", { hold: "" }],
-    ["an outside link as the action", { link: { href: "https://example.org", label: "Go" } }],
+    ["an outside link that isn't one of its sources", { link: { href: "https://example.org", label: "Go" } }],
   ])("refuses %s", (_, change) => {
     expect(entryProblems({ ...entry, ...change })).not.toEqual([]);
     expect(publishedChanges(day, { entries: [{ ...entry, ...change }], rechecks: [], approved: yes })).toEqual([]);
@@ -145,16 +145,19 @@ describe("matching a change to a household", () => {
   });
 });
 
-describe("read marks", () => {
-  it("turn on and off, and forget changes that have gone", () => {
-    const once = toggleRead(null, "CHG-001", ["CHG-001", "CHG-002"]);
-    expect(once).toEqual({ version: 1, read: ["CHG-001"] });
-    expect(toggleRead(once, "CHG-001", ["CHG-001"]).read).toEqual([]);
-    expect(toggleRead(once, "CHG-002", ["CHG-002"]).read).toEqual(["CHG-002"]);
+describe("answers", () => {
+  const ids = ["CHG-001", "CHG-002"];
+  it("switch, undo, and forget changes that have gone", () => {
+    const done = toggleAnswer(null, "CHG-001", "done", ids);
+    expect(done).toEqual({ version: 1, done: ["CHG-001"], notForUs: [] });
+    expect(toggleAnswer(done, "CHG-001", "notForUs", ids)).toEqual({ version: 1, done: [], notForUs: ["CHG-001"] });
+    expect(answerTo(toggleAnswer(done, "CHG-001", "done", ids), "CHG-001")).toBeNull();
+    expect(toggleAnswer(done, "CHG-002", "done", ["CHG-002"]).done).toEqual(["CHG-002"]);
   });
   it("accept change ids only", () => {
-    expect(readFamilyUpdates({ version: 1, read: ["CHG-001"] })).toEqual({ version: 1, read: ["CHG-001"] });
-    for (const bad of [{ version: 1, read: ["Sam"] }, { version: 1, read: ["CHG-001", "CHG-001"] }, { version: 1, read: [], extra: 1 }, null]) expect(readFamilyUpdates(bad)).toBeNull();
+    const good = { version: 1, done: ["CHG-001"], notForUs: [] };
+    expect(readFamilyUpdates(good)).toEqual(good);
+    for (const bad of [{ ...good, done: ["Sam"] }, { ...good, done: ["CHG-001", "CHG-001"] }, { ...good, extra: 1 }, { version: 1, done: [] }, null]) expect(readFamilyUpdates(bad)).toBeNull();
   });
 });
 

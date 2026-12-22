@@ -50,13 +50,14 @@
       "date": "2026-09-14",
       "title": "New parental controls for iPhone, iPad and Mac",
       "changed": "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari. Communication Safety now covers gore and violent content as well as nudity.",
-      "means": "You’ll only get these once your devices are updated. For the new Screen Time, Apple says every device in your Family Sharing group needs the update. Some features may not be available in every region or on every model.",
-      "todo": "Update your devices and your child’s, then go through Screen Time together.",
-      "link": { "href": "/guides/first-iphone", "label": "Open the iPhone set-up guide" },
+      "means": "You’ll only get these once your devices are updated. For the new Screen Time, Apple says every device in your Family Sharing group needs the update. Website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
+      "todo": "Update your devices and your child’s. Then use Apple’s steps to choose which websites need your approval and to turn on Communication Safety.",
+      "link": { "href": "https://support.apple.com/en-gb/105121", "label": "Open Apple’s steps" },
       "affects": { "who": "children", "uses": ["device:iphone", "device:ipad", "device:mac"] },
       "sources": [
         { "title": "Apple: new child safety features now available", "url": "https://www.apple.com/newsroom/2026/09/apples-new-child-safety-features-now-available/", "checkedOn": "2026-12-22" },
-        { "title": "Apple Support: about iOS 27 updates", "url": "https://support.apple.com/en-gb/149076", "checkedOn": "2026-12-22" }
+        { "title": "Apple Support: about iOS 27 updates", "url": "https://support.apple.com/en-gb/149076", "checkedOn": "2026-12-22" },
+        { "title": "Apple Support: set up parental controls on your child’s iPhone or iPad", "url": "https://support.apple.com/en-gb/105121", "checkedOn": "2026-12-22" }
       ],
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-03-15",

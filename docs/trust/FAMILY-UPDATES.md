@@ -1,14 +1,14 @@
 # Family updates: from a checked change to a notice
 
 Members see a dated notice when a law, app or device changes in a way that affects someone on their household map.
-It shows on `/library/whats-changing`, and unread ones show on the family dashboard.
+It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered.
 
 ## Who sees it, and what stays private
 
 - Every signed-in member is sent the same list. `lib/changes/match.ts` picks out theirs in the browser, from the
   household map already saved there. No request says who matched, and the links don't prefetch, because that would.
 - Changes that don't match are still listed underneath, so a half-finished map never hides one.
-- "Mark as read" keeps the notice's id in the browser (the `family-updates` slice). It isn't shared or sent.
+- "Done" and "Not for us" keep the notice's id in the browser (the `family-updates` slice). It isn't shared or sent.
 
 ## Adding one
 
@@ -17,6 +17,8 @@ It shows on `/library/whats-changing`, and unread ones show on the family dashbo
    - `state` is `planned` (not in force), `announced` (the company says so, reach unconfirmed) or `changed`.
    - `affects`: `who` (`children` or `anyone`), and optionally `ages` and `uses`. Both must fit when both are given.
    - `reviewBy` is at most 45 days after the oldest source check for a planned change, and 90 for the rest.
+   - `link` goes where the parent can do what `todo` says: a KeepWise page that covers it, or one of the entry's own
+     sources until a page does.
    - Say what the page says. If it doesn't mention the UK, say that. Don't promise a setting keeps a child from harm.
 3. A second reader who didn't write it opens every source, then puts their name in `reviewedBy`.
 4. Register the words: one claim, owner `KW-CHANGES/<id>`, `wording` is the title and `lines` are `changeLines(entry)`.
@@ -36,7 +38,7 @@ Then take `hold` out, and update the test that names CHG-001.
 ## First release
 
 Release this with the screens' claim (`KW-CHANGES/screen`) still pending, and approve it in a later release. A version
-from before this one can't read saved data once someone has marked a notice as read: their household shows as
+from before this one can't read saved data once someone has answered a notice: their household shows as
 unreadable until the site moves forward again. So never roll back past the first release that has it.
 
 ## Keeping it right

@@ -23,6 +23,8 @@ import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
 import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
@@ -253,6 +255,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h3>Lost a phone, or signed in on a shared one?</h3>
       {searchParams?.result === "still-signed-in" && <p role="status">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>}
       <p>This signs you out on every phone, tablet and computer, including this one. It can’t remove plans saved on your other devices.</p>
+      {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>
     </section>
   </div></main><SiteFooter /></>;

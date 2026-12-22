@@ -11,7 +11,7 @@ export const manifest = {
   requiredPermissions: [],
   evidenceMethod: "Selected evidence labels apply to one manual review task at a time.",
   limitations: ["This planner cannot see your account, observe a provider action or establish what a model retains.","Provider instructions may vary with your account and settings."],
-  sourceIds: ["h16-chat-history","h16-chat-memory","h16-chat-instructions","h16-chat-files","h16-chat-links"],
+  sourceIds: ["h16-chat-history","h16-chat-memory","h16-chat-instructions","h16-chat-files","h16-chat-links","SRC-14-OPENAI-APPS"],
   reviewStatus: "draft",
   release: "dark",
   dependencies: [],

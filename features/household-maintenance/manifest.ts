@@ -1,5 +1,10 @@
 import type { CapabilityManifest } from "../../contracts/capability";
 
+/**
+ * SUPERSEDED (21 Dec 2026, focused release): folded into household-home (KW001) as its "Recheck session" section (features/household-home/recheck.ts).
+ * Kept in place, dark, until the duplicates are retired. Do not publish this capability; change household-home instead.
+ */
+
 export const manifest = {
   id: "KW126",
   slug: "household-maintenance",

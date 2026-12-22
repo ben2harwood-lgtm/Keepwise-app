@@ -1,6 +1,5 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { afterEach, expect, it, vi } from "vitest";
 import GuideRoute, { generateMetadata, generateStaticParams } from "../../app/guides/[slug]/page";
 import GuidesIndex from "../../app/guides/page";
@@ -71,8 +70,7 @@ it("includes the guides in static paths and sitemap candidates only after releas
 it.each(Object.entries(claimStatuses))("renders a short answer and practical next steps for %s", async (slug, statuses) => {
   vi.stubGlobal("React", React);
   const guide = drafts.scamTextGuides.find(g => g.slug === slug)!;
-  const remote = Mdx({ source: guide.body }).props.children;
-  const html = renderToStaticMarkup(await MDXRemote(remote.props));
+  const html = renderToStaticMarkup(Mdx({ source: guide.body }).props.children);
   const answer = html.split("<h2>")[0].replace(/<[^>]+>/g, " ").trim();
   const words = (guide.summary + " " + answer).split(/\s+/).length;
   expect(words).toBeGreaterThanOrEqual(120);

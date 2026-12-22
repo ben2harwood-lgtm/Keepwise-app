@@ -21,10 +21,10 @@ export function publishedChanges(today: string, {
     const entry = raw as ChangeEntry;
     return !entry.withdrawnOn && !entry.hold && entry.publishedOn <= today && today <= entry.reviewBy
       && entry.reviewedBy.trim() !== "" && entry.reviewedBy !== entry.checkedBy && approved(entry);
-  }).sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.id.localeCompare(b.id))
+  }).sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
     .map(({ id, kind, state, date, title, changed, means, todo, link, affects, sources }) => ({
       id, kind, state, date, title, changed, means, todo, affects, sources,
-      ...(link && servedPath(link.href) ? { link } : {}),
+      ...(link && (link.href.startsWith("https://") || servedPath(link.href)) ? { link } : {}),
       rechecking: sources.some((s) => rechecks.some((r) => r.url === s.url)),
     }));
 }

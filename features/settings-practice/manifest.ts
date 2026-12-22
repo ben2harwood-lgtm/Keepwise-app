@@ -4,7 +4,7 @@ export const manifest = {
   id: "KW129",
   slug: "settings-practice",
   title: "Settings practice",
-  audience: ["adult", "teen"],
+  audience: ["adult"],
   jobToBeDone: "Practise deciding whether a fictional purchase should pause for an adult’s approval.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"] }],
   mode: "guide",
