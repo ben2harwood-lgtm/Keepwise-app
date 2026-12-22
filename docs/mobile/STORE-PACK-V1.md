@@ -134,7 +134,10 @@ Apple (App Review Information), with the A7 in-app subscription: replace the fir
 says the KeepWise membership can be bought in the app as an auto-renewing subscription, and that members who
 joined on keepwise.uk can sign in to use what they already have (Apple 3.1.3(b)). Draft it with the A7 purchase
 screen; it goes to Ben with the prices and the purchase-screen wording, and replaces CLM-5413 for Apple. The
-Apple demo account has no web-paid membership, so the purchase screen shows and can be used in the sandbox.
+Apple submission needs **two demo accounts**, both listed in App Review Information: one with no membership, so
+the purchase screen shows and can be used in the sandbox, and one with a membership, so the reviewer can open
+member content (a member never sees the purchase screen). Name in the note which account does what. Each can be
+deleted in the app; check both are recreated before every submission.
 
 ## 4. Privacy answers (pre-filled, provisional)
 
@@ -287,7 +290,10 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
 9. Widgets (A5): add all three; Who to contact buttons open the confirm-and-call sheet; the code word widget never
    shows the word; check-in shows the right days.
-10. Delete my account: offline note when offline; online, the deletion flow completes and signs out.
+10. Delete my account: offline note when offline; online, the deletion flow completes and signs out. With a
+    running membership (web or, on iPhone, Apple), the page offers both "delete now" and deletion at the end of the
+    paid period (Apple requires the "delete now" choice); for an Apple subscriber, the warning that Apple billing
+    must be cancelled in Apple's settings shows first. Test both choices.
 11. Light and dark mode, largest text size, VoiceOver or TalkBack on home and Who to contact: everything reads
     and nothing overlaps.
 12. iPhone and iPad only (A7, sandbox Apple account): buy each subscription from the purchase screen; access opens;
