@@ -1,3 +1,5 @@
+import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
+import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
@@ -134,6 +136,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <h2>What stays on your device.</h2>
         <FirstPhonePrivacy />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
+        {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
       </section>
       {syncLive() && <section id="household-sharing">
         <h2>If you share your household plan.</h2>

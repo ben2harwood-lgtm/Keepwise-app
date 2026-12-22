@@ -92,14 +92,16 @@ Keep the checker off. Use no real account data, calls or messages.
    show the household plan, not an error. Tick one action, then open the printable pack. Turn airplane mode off, reopen the household page and
    check the tick is still there.
    Then check it stays closed: cancel the lock prompt (no plan); switch the lock off in Settings (the plan must not
-   open offline); set the phone's clock back an hour with automatic time off (the plan must not open offline); leave
-   the phone offline past the hour (no plan); with airplane mode off, set the clock back a day, open the plan online,
+   open offline); set the phone's clock back an hour with automatic time off (the plan must not open offline); signed
+   in without the 30-day tick, leave the phone offline past the hour (no plan); signed in with it, the plan must still
+   open offline the next day, and not after 7 days offline; with airplane mode off, set the clock back a day, open the plan online,
    then go offline and set the clock right (no plan). Sign out, turn airplane mode on: the home's Plan link must be inactive.
    On Android also check that the plan opens offline after the app has been swiped away, since the app's own
    request handling sits in front of the website's offline worker there. Record any page that fails offline.
 
 4. A6, on a test build: sign in with a disposable test account, close the app fully and reopen it within the
-   hour. Check you are still signed in. After the hour, check the app asks you to sign in again. On a preview
+   hour. Check you are still signed in. After the hour, check the app asks you to sign in again if you signed in
+   without the 30-day tick, and doesn't if you ticked it. On a preview
    build (the only one that shows the card until its wording is approved), start the course, tap Home, and check
    "Continue where you left off" opens the right session; forget progress, close the app, and check the card is
    gone. Offline lessons need a non-preview build with `KEEPWISE_PWA=1` and the course published: open a session
