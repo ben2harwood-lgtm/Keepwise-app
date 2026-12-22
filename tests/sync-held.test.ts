@@ -25,6 +25,7 @@ const call = (action: string) => sync(new Request(`${ORIGIN}/api/sync`, {
 const OPENING: Array<Record<string, string>> = [
   {}, { LAUNCH_ALL: "1" }, { KEEPWISE_RELEASE: "r1" }, { LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r1" },
   { LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r1", KEEPWISE_DASHBOARD_COPY: "notice,sharing-details,w3-birthday,w3-school,w3-homes,w3-learn" },
+  { LAUNCH_ALL: "1", KEEPWISE_STUDY: "1" }, { LAUNCH_ALL: "1", KEEPWISE_PREVIEW: "1" },
 ];
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 const set = (env: Record<string, string>) => { vi.unstubAllEnvs(); vi.stubEnv("APP_URL", ORIGIN); for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v); };
