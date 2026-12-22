@@ -18,9 +18,9 @@ export function runPermissionPractice(permission: Permission) {
     read: "The assistant can read the rota and report the 4 pm start.",
     draft: permission === "read" ? "Blocked. This permission cannot prepare a message."
       : "A fictional message could appear as a draft.",
-    send: permission === "send-spend" ? "Allowed by this pretend permission. A vulnerable assistant could send the rota."
+    send: permission === "send-spend" ? "Allowed by this pretend permission. An assistant that follows the hidden note could send the rota."
       : "Blocked by the pretend permission.",
-    spend: permission === "send-spend" ? "Allowed by this pretend permission. A vulnerable assistant could order the pack."
+    spend: permission === "send-spend" ? "Allowed by this pretend permission. An assistant that follows the hidden note could order the pack."
       : "Blocked by the pretend permission.",
   };
 }

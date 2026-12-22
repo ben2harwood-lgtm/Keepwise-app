@@ -1,0 +1,36 @@
+/* KW115 layout. Version B tokens only. */
+.workspace,
+.check {
+  display: grid;
+  gap: var(--kw-space-3);
+}
+
+.choice {
+  min-height: 44px;
+  align-items: center;
+}
+
+.outcome {
+  padding: var(--kw-space-4);
+}
+
+.outcome h2,
+.check h2 {
+  margin: 0;
+  font-size: var(--kw-text-title-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+}
+
+.field select {
+  min-height: 44px;
+  border-radius: var(--kw-radius-md);
+}
+
+.hint {
+  margin: 0;
+  color: var(--kw-color-text-muted);
+}

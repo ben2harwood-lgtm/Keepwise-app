@@ -9,9 +9,9 @@ import { gaming, guideProfile, householdRules, preparation, sources } from "../f
 import PlatformGuides from "../features/platform-guides/ui";
 
 describe("H6 platform guides preview", () => {
-  it("registers one draft preview with declared provider sources", () => {
+  it("stays withdrawn (folded into /library/platforms) with declared provider sources", () => {
     expect(parseCapabilityManifest(manifest)).toEqual(manifest);
-    expect(manifest).toMatchObject({ id: "KW043", slug: "platform-guides", release: "dark", reviewStatus: "draft" });
+    expect(manifest).toMatchObject({ id: "KW043", slug: "platform-guides", release: "dark", reviewStatus: "withdrawn" });
     expect(manifest.sourceIds).toEqual(Object.keys(sources));
   });
 

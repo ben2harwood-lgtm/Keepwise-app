@@ -42,8 +42,8 @@ export function buildSearchIndex({ manifest, guides, courses, tools }: Sources, 
     if (!launchPath(href)) continue;
     for (const [index, lesson] of course.lessons.entries()) {
       if (!legacyVisible(lesson)) continue;
-      // The existing course player has no individual lesson URL; its visible tabs use these titles.
-      entries.push({ id: `lesson:${course.id}:${index}`, kind: "lesson", title: lesson.title, href,
+      // The course player opens the lesson named in the fragment (components/MemberCourse.tsx, lessonFromHash).
+      entries.push({ id: `lesson:${course.id}:${index}`, kind: "lesson", title: lesson.title, href: `${href}#lesson-${index + 1}`,
         context: course.title, terms: [course.summary] });
     }
   }
