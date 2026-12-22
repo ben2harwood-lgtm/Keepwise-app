@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
 import { serialiseChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
 import { isLaunchPath } from "../../lib/launch.ts";
+import { claimText } from "../approved-wording.mjs";
 import { checkRegister } from "../claims-check.mjs";
 import { isMemberRoute } from "./browser.mjs";
 import { FIGURES, NEGATION, NEVER } from "./claims-lint.mjs";
@@ -54,7 +55,7 @@ export function checkRenderedClaims(route, copy, claims) {
   const spans = [];
   const { pathname } = new URL(route, "http://localhost");
   // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
-  const more = (claim) => [claim.lines, claim.fixedParts, claim.scenes].flatMap((list) => list ?? [])
+  const more = (claim) => claimText(claim).slice(1)
     .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5);
   const approved = claims.filter((claim) => claim.status === "approved")
     .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
