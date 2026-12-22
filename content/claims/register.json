@@ -44031,7 +44031,7 @@
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
     },
     {
-      "id": "CLM-9750",
+      "id": "CLM-417-001",
       "wording": "Add the apps your child uses, and their guides will be here at the top.",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44050,7 +44050,7 @@
       ]
     },
     {
-      "id": "CLM-9751",
+      "id": "CLM-417-002",
       "wording": "What your children use",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44069,7 +44069,7 @@
       ]
     },
     {
-      "id": "CLM-9752",
+      "id": "CLM-417-003",
       "wording": "No guide yet for ",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44088,7 +44088,7 @@
       ]
     },
     {
-      "id": "CLM-9753",
+      "id": "CLM-417-004",
       "wording": "1 guide found",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44108,7 +44108,7 @@
       ]
     },
     {
-      "id": "CLM-9754",
+      "id": "CLM-417-005",
       "wording": "We don’t have a guide for that yet.",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44127,7 +44127,7 @@
       ]
     },
     {
-      "id": "CLM-9755",
+      "id": "CLM-417-006",
       "wording": "For an app we don’t cover, look at its minimum age, who can contact your child and what it costs before they join.",
       "sources": [
         "components/GuideFinder.tsx"
@@ -44143,7 +44143,7 @@
       "withdrawWhen": "A guide is added or removed, or the page’s behaviour changes."
     },
     {
-      "id": "CLM-9756",
+      "id": "CLM-417-007",
       "wording": "School, photos and files",
       "sources": [
         "lib/member/guide-list.ts"
@@ -44165,7 +44165,7 @@
       ]
     },
     {
-      "id": "CLM-9757",
+      "id": "CLM-417-008",
       "wording": "Android phone and tablet",
       "sources": [
         "lib/member/guide-list.ts"
@@ -44186,7 +44186,7 @@
       ]
     },
     {
-      "id": "CLM-9758",
+      "id": "CLM-417-009",
       "wording": "All consoles",
       "sources": [
         "lib/member/guide-list.ts"
@@ -44207,7 +44207,7 @@
       ]
     },
     {
-      "id": "CLM-9759",
+      "id": "CLM-417-010",
       "wording": "Google Maps location sharing",
       "sources": [
         "lib/member/guide-list.ts"
